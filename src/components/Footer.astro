@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { NAV, routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
-import { delivery, jumpStart, story } from '../content/shop';
+import { delivery, story } from '../content/shop';
 import type { ShopSettings } from '../lib/data/types';
 
 interface Props { settings: ShopSettings; facts?: boolean }
@@ -40,17 +40,17 @@ const alt = altPhone(s);
         {NAV.map((n) => (
           <li>
             <a href={n.href}>
-              {n.href === routes.jumpStart && <Icon name="bolt" size={16} stroke={1.8} class="bolt" />}
               {n.label}
+              {n.href === routes.jumpStart && <Icon name="bolt" size={16} stroke={1.8} class="bolt" />}
             </a>
           </li>
         ))}
       </ul>
-      <p class="js-note">{jumpStart.pointer}</p>
     </nav>
   </div>
   <div class="wrap base">
     <span>{s.shop_name}, Dehradun. © {year}</span>
+    <a class="privacy" href="/privacy">Privacy</a>
     {socials.length > 0 && (
       <span class="socials">
         {socials.map((x) => <a href={x.href} target="_blank" rel="noopener">{x.label}</a>)}
@@ -87,6 +87,7 @@ const alt = altPhone(s);
   }
   nav :global(.bolt) { color: var(--accent); }
   .js-note { margin-top: 14px; font-size: var(--t-small); color: var(--text-muted); }
+  .privacy { color: inherit; }
   .base {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
     margin-top: 40px; padding-top: 16px; padding-bottom: 24px;

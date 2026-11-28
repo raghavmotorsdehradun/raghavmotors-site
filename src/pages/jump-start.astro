@@ -14,7 +14,7 @@ import { withEnquiry } from '../components/enquiry/message';
 import { jumpMessage, MAPS_LINK } from '../components/jump/message';
 import { jumpStart } from '../content/shop';
 import { getData } from '../lib/data';
-import { altPhone, displayPhone, telHref } from '../lib/format';
+import { altPhone, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 
@@ -55,7 +55,7 @@ const facts = [
 >
   <section class="band">
     <div class="wrap">
-      <p class="eyebrow"><Icon name="bolt" size={14} stroke={1.8} class="bolt" /><span>Jump-start help</span></p>
+      <p class="eyebrow"><span>Jump-start help</span><Icon name="bolt" size={14} stroke={1.8} class="bolt" /></p>
       <h1 class="t-page">Car will not start?</h1>
       <p class="t-lede">Tell us where you are. We reply on WhatsApp. Or just call.</p>
     </div>
@@ -141,11 +141,7 @@ const facts = [
         <p class="note">{jumpStart.availability}. {jumpStart.coverage}.</p>
         <div class="call-list">
           <ContactLink channel="call" source="jump_start" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-          {alt && (
-            <a class="btn-call" href={telHref(alt)} data-tap="call" data-source="jump_start">
-              <Icon name="phone" size={18} stroke={1.8} /><span>Call {displayPhone(alt)}</span>
-            </a>
-          )}
+          {alt && <ContactLink channel="call" source="jump_start" phone={alt} label={`Call ${displayPhone(alt)}`} />}
         </div>
       </aside>
     </div>
