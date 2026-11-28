@@ -17,7 +17,7 @@
  *   words    lift at -0.18x and are faded out by the time the headline would reach the header
  * RANGE (DiscFeature.astro): the disc turns 0.12deg per px scrolled, the rig rises 28px against
  *   the scroll across the screen and grows 4%; the glow follows.
- * WORKSHOP BAND: the headline slides left while the band crosses the screen (max 330px on phones).
+ * WORKSHOP BAND: the headline slides in from the right and settles on the left edge (64px / 180px).
  * FEATURED: the photo drifts +-20px against the scroll.
  */
 import { docTop, f1, f3, onScroll, prog } from './scroll-engine';
@@ -123,18 +123,21 @@ if (df) {
 }
 
 /* ---------- workshop band headline ---------- */
+// The headline slides in from the right and settles on the page's left edge as the band rises
+// into view, so it is never cut off at either side once it is readable.
 const band = q('[data-band]');
 const bandText = q('[data-band-text]');
 if (band && bandText) {
   let top = 0;
-  let range = 0;
+  let dist = 160;
   onScroll(band, (y, vh) => {
-    const x = Math.min(range, Math.max(0, (y + vh - top) * 0.45));
-    bandText.style.transform = `translate3d(${f1(-x)}px,0,0)`;
+    // 0 when the band's top meets the bottom of the screen, 1 when it is 45% up the screen
+    const p = Math.min(1, Math.max(0, (y + vh - top) / (vh * 0.55)));
+    const e = 1 - (1 - p) * (1 - p) * (1 - p);
+    bandText.style.transform = `translate3d(${f1((1 - e) * dist)}px,0,0)`;
   }, () => {
     top = docTop(band);
-    const over = Math.max(0, bandText.scrollWidth - bandText.clientWidth);
-    range = window.innerWidth < 768 ? Math.min(330, over) : over;
+    dist = window.innerWidth < 768 ? 64 : 180;
   });
 }
 

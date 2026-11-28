@@ -21,6 +21,7 @@
 import Icon from '../Icon.astro';
 import { CAR_LINES, KNOCKOUT, SPANNER, REAR_WHEEL, FRONT_WHEEL } from './car-geometry';
 import { routes } from '../../lib/routes';
+import { mapsHref } from '../../lib/format';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings; tree: CategoryNode[] }
@@ -66,7 +67,6 @@ const rows = sorted.map((c, i) => {
 });
 const pctX = (x: number) => (((x - VB.x) / VB.w) * 100).toFixed(2);
 const pctY = (y: number) => (((y - VB.y) / VB.h) * 100).toFixed(2);
-const pad2 = (n: number) => String(n).padStart(2, '0');
 const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy + 1}V${sy + 7}L${ax} ${ay}`;
 ---
 <section class="hero" data-hero aria-labelledby="hero-title">
@@ -74,9 +74,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   <div class="grid" data-grid aria-hidden="true"></div>
 
   <div class="copy wrap" data-hero-copy>
-    <p class="eyebrow">{street}, Dehradun <span class="sep" aria-hidden="true">/</span> <span class="idx">Since 2000</span></p>
+    <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${s.address}, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
     <h1 id="hero-title" class="t-hero">Car parts<br /><span class="nw">&amp; accessories<span class="accent">.</span></span></h1>
-    <p class="sub">Genuine and company-approved parts, budget to premium. Batteries, car care and service too.</p>
+    <p class="sub">Three generations of one family on Rajpur Road. Ask for the genuine part or a trusted alternative, and pick up batteries and accessories while you're here.</p>
     <div class="acts desk">
       <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
       <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
@@ -143,7 +143,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
             <li class:list={['lab', { 'no-c': r.xC === null }]} data-lab={r.n} data-x={(r.x / VB.w).toFixed(4)}
                 style={`--xd:${pctX(r.xD)}%;--yd:${pctY(ROW_D)}%;--xc:${pctX(r.xC ?? r.xD)}%;--yc:${pctY(r.rowC)}%;--k:${r.n}`}>
               <a href={routes.category(r.slug)}>
-                <span class="mono num" aria-hidden="true"><span class="n-d">{pad2(r.n)}</span><span class="n-c">{pad2(r.nc)}</span></span>
                 <span class="nm">{r.name}</span>
               </a>
             </li>
@@ -174,7 +173,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     height: clamp(600px, calc(100svh - var(--bar-h)), 760px);
     background: var(--bg); color: var(--text);
     --t-hero: 46px; --tr-hero: -2.2px;
-    --pw: 112vw; --pl: -9.75vw;
+    --pw: 94vw; --pl: 3vw;
     --g: max(calc(var(--header-h) + 392px), 62.5%);
   }
 
@@ -202,7 +201,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
 
   .copy { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 28px); z-index: 3; will-change: transform, opacity; }
   .eyebrow { margin: 0 0 16px; }
-  .sep { color: var(--text-muted); margin: 0 4px; }
+  .addr { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); margin-block: -12px; color: inherit; text-decoration: none; }
+  .addr :global(.addr-go) { opacity: 0.6; transition: opacity var(--dur-fast), transform var(--dur) var(--ease-out); }
+  @media (hover: hover) { .addr:hover { color: var(--text); } .addr:hover :global(.addr-go) { opacity: 1; color: var(--accent); transform: translate(2px, -2px); } }
   .nw { white-space: nowrap; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   .sub, .acts.desk, .hours.desk { display: none; }
@@ -272,9 +273,8 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .lab a { pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 1px;
     min-width: 44px; min-height: 44px; justify-content: flex-end; padding: 4px 4px 5px;
     color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.15; text-align: center; white-space: nowrap; }
-  .num { font-size: 10px; letter-spacing: 0.04em; color: var(--text-muted); transition: color 0.3s; }
-  .lab.lit .num { color: var(--accent); }
-  .n-d { display: none; }
+  .lab.lit .nm { color: var(--accent); }
+  .nm { transition: color 0.3s; }
   .nm { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
   .lab a:hover .nm, .lab a:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
@@ -287,7 +287,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* narrow phones (360): the two actions wrap to two lines, so the car, floor and band sit a
      little higher and smaller to stay clear of them */
   @media (max-width: 374px) {
-    .hero { --t-hero: 42px; --pw: 108vw; --pl: -7.5vw; --g: max(calc(var(--header-h) + 366px), 60%); }
+    .hero { --t-hero: 42px; --pw: 94vw; --pl: 3vw; --g: max(calc(var(--header-h) + 366px), 60%); }
     .hero :global(.hero-band) { top: calc(var(--g) + 46px); }
     .hero :global(.hero-band .mq-item) { font-size: 34px; letter-spacing: -1.2px; }
   }
@@ -326,7 +326,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .foot { display: none; }
     .ln, .refl path { stroke-width: 1.2; }
     .lab a { font-size: 15px; }
-    .num { font-size: 11px; }
     .floor { height: 200px; }
     .fl-1 { top: 16px; } .fl-2 { top: 40px; } .fl-3 { top: 84px; }
     .hero :global(.hero-band) { top: calc(var(--g) + 60px); }
@@ -342,8 +341,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .ld.d { display: inline; }
     .dot.no-c, .halo.no-c { display: inline; }
     .lab, .lab.no-c { display: block; left: var(--xd); top: var(--yd); }
-    .n-c { display: none; }
-    .n-d { display: inline; }
     .nm { max-width: 14ch; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -355,6 +352,5 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .refl { animation: none; opacity: 0.11; }
     .dot { fill: var(--accent); }
     .halo { opacity: 1; transform: none; }
-    .num { color: var(--accent); }
   }
 </style>

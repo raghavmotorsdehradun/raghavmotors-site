@@ -1,0 +1,88 @@
+---
+/**
+ * Home: the moving band of category names between "Shop by category" and "Shop by car".
+ * Owner (review 3): the grey moving text looked underwhelming, so the words now carry a
+ * chrome gradient over a faint lime-lit band. Phones get a split instead of a full-width line:
+ * a short line and link on the left, the names rolling upwards on the right half.
+ *
+ * Names are the shop's real top-level categories (data layer), never invented. Decorative only:
+ * the same names are links in the category grid just above, so the moving copy is aria-hidden.
+ * prefers-reduced-motion: both are still (Marquee handles its own; the roll stops here).
+ */
+import Marquee from '../Marquee.astro';
+import Icon from '../Icon.astro';
+import { routes } from '../../lib/routes';
+
+interface Props { names: string[] }
+const { names } = Astro.props;
+const words = names.filter(Boolean);
+// the roll needs enough names to fill its window; repeat short lists
+const roll = words.length ? Array.from({ length: Math.max(1, Math.ceil(8 / words.length)) }, () => words).flat() : [];
+---
+{words.length > 0 && (
+  <div class="cb">
+    <div class="cb-wide">
+      <Marquee items={words} size="lg" tone="soft" speed={70} rate={0.3} class="cb-mq" />
+    </div>
+    <div class="cb-phone wrap">
+      <div class="cb-copy">
+        <p class="cb-line">Parts for the whole car<span class="accent">.</span></p>
+        <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+      </div>
+      <div class="cb-roll" aria-hidden="true">
+        <ul class="cb-track" role="list" style={`--n:${roll.length}`}>
+          {[...roll, ...roll].map((w) => <li>{w}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .cb {
+    position: relative; margin-top: var(--section-gap);
+    border-top: 1px solid rgba(212, 245, 66, 0.18); border-bottom: 1px solid rgba(212, 245, 66, 0.18);
+    background:
+      radial-gradient(60% 120% at 50% 50%, rgba(212, 245, 66, 0.08), transparent 70%),
+      linear-gradient(180deg, var(--surface-1), var(--bg));
+    content-visibility: auto; contain-intrinsic-size: auto 240px;
+  }
+  /* chrome words: bright at the top of the letters, falling to a soft grey */
+  .cb :global(.mq-item), .cb-track li {
+    background: linear-gradient(180deg, #ffffff 0%, #f2f0eb 38%, rgba(242, 240, 235, 0.42) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cb :global(.mq-sep) { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+
+  .cb-wide { display: none; }
+  .cb :global(.cb-mq) {
+    padding-block: 26px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  /* phones: text left, names rolling up on the right half */
+  .cb-phone { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 12px; align-items: center; min-height: 220px; }
+  .cb-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 28px; }
+  .cb-line { font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.8px; }
+  .cb-roll {
+    position: relative; height: 220px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
+  }
+  .cb-track { list-style: none; margin: 0; padding: 0; animation: cb-roll calc(var(--n) * 2.2s) linear infinite; will-change: transform; }
+  .cb-track li {
+    font-size: 23px; font-weight: 500; letter-spacing: -0.7px; line-height: 1; height: 40px;
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  }
+  .cb-track li::before { content: ''; width: 10px; height: 2px; background: var(--accent); flex-shrink: 0; opacity: 0.8; }
+  @keyframes cb-roll { to { transform: translate3d(0, -50%, 0); } }
+
+  @media (min-width: 768px) {
+    .cb-wide { display: block; }
+    .cb-phone { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cb-track { animation: none; }
+  }
+</style>

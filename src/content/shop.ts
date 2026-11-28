@@ -15,7 +15,9 @@ export const story = {
     { mark: '2000', text: 'Raghav Motors, started by our father' },
     { mark: 'Today', text: 'Run by his son, the third generation' },
   ],
-  range: 'Genuine parts and parts from company-approved makers, from budget to premium.',
+  /** Home "range" block (owner, review 3: say it like the shop would, not like an ad). */
+  range:
+    "Ask for the carmaker's own part, or one from an approved maker that's easier on the pocket. We'll tell you straight which suits your car.",
 } as const;
 
 /** Where parts go. Dehradun first: delivered. The rest: sent. */
@@ -24,6 +26,8 @@ export const delivery = {
   localText: 'Delivered across Dehradun.',
   sentTo: ['Mussoorie', 'Doiwala', 'Haridwar', 'Uttarkashi', 'Pauri Garhwal'],
   otherText: 'Other places on request.',
+  /** One line for the home page (owner, review 3: don't list the towns there). */
+  short: 'Across Dehradun, and further on request.',
 } as const;
 
 /**
