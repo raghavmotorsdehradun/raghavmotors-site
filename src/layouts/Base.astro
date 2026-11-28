@@ -5,6 +5,7 @@
  */
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
@@ -100,7 +101,64 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:title" content={title ?? settings.shop_name} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline>
+      /* Page transitions (styles: src/styles/motion.css). Inline and in the head so pagereveal is caught
+         before the first frame. The tapped part photo and the product page photo share one name,
+         set on exactly one element per page only for the transition, so they morph into each other. */
+      (function (d, w) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        var q = function () {};
+        if (!('CSSViewTransitionRule' in w)) {
+          // No cross-document View Transitions: a short rise-in on same-site arrivals instead.
+          if (d.referrer.indexOf(location.origin) === 0) c.add('pg-in');
+          return;
+        }
+        var N = 'part-photo';
+        var path = function (u) { try { return new URL(u, location.href).pathname; } catch (e) { return ''; } };
+        var isPart = function (p) { return p.indexOf('/part/') === 0; };
+        var onScreen = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
+        var card = function (p) {
+          var a = d.querySelectorAll('main a[href="' + p + '"] .stage');
+          for (var i = 0; i < a.length; i++) if (onScreen(a[i])) return a[i];
+          return null;
+        };
+        var photo = function () {
+          var g = d.querySelector('[data-gallery]');
+          if (!g) return null;
+          var t = g.querySelector('[data-track]');
+          if (t && t.scrollLeft > 8) return null; // swiped to another photo: no morph
+          var el = g.querySelector('[data-slide] img') || g.querySelector('.stage');
+          return el && onScreen(el) ? el : null;
+        };
+        var tag = function (t, el) {
+          if (!el) return;
+          el.style.viewTransitionName = N;
+          var off = function () { el.style.viewTransitionName = ''; };
+          t.finished.then(off, off);
+        };
+        addEventListener('pageswap', function (e) {
+          var t = e.viewTransition, a = e.activation;
+          if (!t || !a || !a.entry) return;
+          var to = path(a.entry.url), here = location.pathname;
+          // leaving: a card for the part we are going to wins; otherwise our own product photo
+          var el = isPart(to) && to !== here ? card(to) : null;
+          if (!el && isPart(here) && to !== here) el = photo();
+          tag(t, el);
+        });
+        addEventListener('pagereveal', function (e) {
+          var t = e.viewTransition;
+          if (!t) return;
+          t.ready.catch(q); t.updateCallbackDone.catch(q); t.finished.catch(q);
+          var n = w.navigation, from = n && n.activation && n.activation.from ? path(n.activation.from.url) : '';
+          var here = location.pathname;
+          if (!from || from === here) return;
+          // arriving: on a product page our photo; otherwise the card of the part we came from
+          tag(t, isPart(here) ? photo() : isPart(from) ? card(from) : null);
+        });
+      })(document, window);
+    </script>
     {!noindex && <JsonLd data={[businessSchema(settings), ...extra]} />}
     <slot name="head" />
   </head>

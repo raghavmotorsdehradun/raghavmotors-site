@@ -187,7 +187,7 @@
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 150ms;
   --dur: 250ms;
-  --dur-reveal: 700ms;
+  --dur-reveal: 600ms;
 }
 
 @media (min-width: 768px) {
