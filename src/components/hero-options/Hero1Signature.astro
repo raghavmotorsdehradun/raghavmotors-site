@@ -7,8 +7,8 @@
  */
 import HeroCopy from './HeroCopy.astro';
 import { CAR_LINES, KNOCKOUT, SPANNER } from './car-geometry';
-import type { ShopSettings } from '../../lib/data/types';
-interface Props { settings: ShopSettings }
+import type { CategoryNode, ShopSettings } from '../../lib/data/types';
+interface Props { settings: ShopSettings; tree?: CategoryNode[] }
 const { settings } = Astro.props;
 ---
 <section class="hero h1s" data-hero aria-labelledby="hero-title">
@@ -80,7 +80,7 @@ const { settings } = Astro.props;
   .foot { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; }
 
   /* floor: horizon + three hairlines that stream past at different speeds */
-  .floor { position: absolute; left: 0; right: 0; top: 66%; bottom: 0; }
+  .floor { position: absolute; left: 0; right: 0; top: 61%; bottom: 0; }
   .floor::before {
     content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
     background: linear-gradient(90deg, transparent, rgba(242, 240, 235, 0.22) 30%, rgba(242, 240, 235, 0.22) 70%, transparent);
@@ -94,13 +94,13 @@ const { settings } = Astro.props;
   .fl-2 { top: 38px; opacity: 0.45; background-size: 180px 1px; }
   .fl-3 { top: 78px; opacity: 0.28; }
   .glow {
-    position: absolute; left: 50%; top: 66%; width: 900px; height: 260px; margin: -130px 0 0 -450px;
+    position: absolute; left: 50%; top: 61%; width: 900px; height: 260px; margin: -130px 0 0 -450px;
     background: radial-gradient(closest-side, rgba(212, 245, 66, 0.10), rgba(212, 245, 66, 0) 100%);
     pointer-events: none;
   }
 
   /* car: ground line of the drawing (y=100) sits on the horizon */
-  .stage { position: absolute; left: 0; right: 0; top: 66%; height: 0; z-index: 2; }
+  .stage { position: absolute; left: 0; right: 0; top: 61%; height: 0; z-index: 2; }
   .car {
     position: absolute; left: 50%; bottom: 0;
     width: 118vw; margin-left: -60vw;
