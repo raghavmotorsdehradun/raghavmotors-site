@@ -10,6 +10,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import DiscFeature from '../components/home/DiscFeature.astro';
+import GoogleReviews from '../components/home/GoogleReviews.astro';
 import Marquee from '../components/Marquee.astro';
 import CategoryArt from '../components/home/CategoryArt.astro';
 import Icon from '../components/Icon.astro';
@@ -21,7 +22,6 @@ import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
 import { delivery, jumpStart, services, story } from '../content/shop';
-import { googleRating, ratingLine, reviewExcerpts } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
 
 const data = getData();
@@ -51,7 +51,6 @@ const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 ==
 const pad2 = (n: number) => String(n).padStart(2, '0');
 let n = 0;
 const idx = () => pad2(++n);
-const shown = reviewExcerpts.slice(0, 4);
 const blurb: Record<string, string> = {};
 if (accessories) blurb[accessories.id] = accessories.description || 'Accessories and car care products.';
 if (batteries) blurb[batteries.id] = batteries.description || 'Battery change and replacement.';
@@ -202,29 +201,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </div>
   </section>
 
-  {shown.length > 0 && (
-    <section class="wrap block reviews cv" data-reveal aria-labelledby="h-rev">
-      <div class="rev-head">
-        <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Reviews</p>
-        <h2 id="h-rev" class="rev-score">
-          <span class="score">{googleRating.rating}</span>
-          <span class="score-text">on Google from {googleRating.count} reviews</span>
-        </h2>
-        <p class="t-label">As of {googleRating.asOf}. Excerpts from 5-star Google reviews, quoted as written.</p>
-        <a class="link-arrow" href={googleRating.url} target="_blank" rel="noopener">{googleRating.linkText} <Icon name="arrow-up-right" size={18} /></a>
-      </div>
-      <ul class="quotes" role="list" aria-label={ratingLine}>
-        {shown.map((r) => (
-          <li>
-            <blockquote>
-              <p>&ldquo;{r.quote}&rdquo;</p>
-            </blockquote>
-            <p class="who">{r.name}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <GoogleReviews />
 
   <Marquee items={[delivery.local, ...delivery.sentTo]} size="lg" tone="soft" speed={55} rate={0.3} reverse class="places-band" />
 
@@ -393,17 +370,6 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
   .b-row { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 22px; }
   .b-copy { max-width: 34ch; color: var(--text-2); }
 
-  /* ---- reviews ---- */
-  .rev-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-  .rev-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; font-weight: 500; }
-  .score { font-size: var(--t-d1); letter-spacing: var(--tr-d1); line-height: 1; color: var(--accent); }
-  .score-text { font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; }
-  .quotes { list-style: none; margin: 28px 0 0; padding: 0; border-top: var(--rule); }
-  .quotes li { padding: 20px 0; border-bottom: var(--rule); display: flex; flex-direction: column; gap: 10px; }
-  .quotes blockquote p { font-size: 20px; line-height: 1.3; letter-spacing: -0.4px; font-weight: 500; text-wrap: balance; }
-  .who { font-size: var(--t-small); color: var(--text-muted); } /* names exactly as on Google: no case change */
-  .who::before { content: '— '; }
-
   /* ---- delivery places band (moving text) + family + delivery ---- */
   :global(.places-band) { margin-top: var(--section-gap); padding-block: 18px; border-top: var(--rule); border-bottom: var(--rule); }
   .family .eyebrow, .areas .eyebrow { margin-bottom: 12px; }
@@ -454,9 +420,6 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     .band .eyebrow { margin-bottom: 28px; }
     .b-row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px; margin-top: 36px; }
     .b-copy { font-size: var(--t-lede); }
-    .reviews { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
-    .quotes { margin-top: 0; }
-    .quotes blockquote p { font-size: 26px; letter-spacing: -0.7px; }
     .lede { font-size: var(--t-lede); }
     .map { height: 220px; }
     .facts-dl { grid-template-columns: 120px 1fr; font-size: 16px; }

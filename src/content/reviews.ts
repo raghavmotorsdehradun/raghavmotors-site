@@ -1,9 +1,10 @@
 /**
  * Google rating and review excerpts. REAL, read from the shop's Google profile by the project
- * lead. Rules: never invent or rewrite a review; keep reviewers' wording and spelling exactly;
- * excerpts are faithful fragments under 15 words; no per-review star graphics; NO
- * aggregateRating in JSON-LD (self-serving review markup is against Google's rules).
- * To update: change rating/count/asOf here. Nothing else needs editing.
+ * lead or pasted by the owner. Rules: never invent or rewrite a review; keep reviewers' wording
+ * and spelling exactly (a fragment is fine, a paraphrase is not); list 5-star reviews only,
+ * because each card shows 5 stars; NO aggregateRating in JSON-LD (self-serving review markup
+ * is against Google's rules). Shown on the home page by components/home/GoogleReviews.astro.
+ * To update: change rating/count/asOf, or add a { name, quote } entry. Nothing else needs editing.
  */
 export const googleRating = {
   rating: '4.9',
@@ -16,11 +17,11 @@ export const googleRating = {
 export interface ReviewExcerpt {
   /** Reviewer's name exactly as shown on Google. */
   name: string;
-  /** Verbatim fragment, under 15 words. Shown with an ellipsis-free quote. */
+  /** Verbatim text (whole review or an exact fragment). */
   quote: string;
 }
 
-/** 5-star Google reviews (fragments). At most four are shown. */
+/** 5-star Google reviews, all shown in the scrolling row. */
 export const reviewExcerpts: readonly ReviewExcerpt[] = [
   { name: 'Rishu Kanojia', quote: 'they installed the battery at my doorstep the service was quick and fast' },
   { name: 'Vinay Kumar', quote: 'they not only help me to diagnose and fixed it quickly' },
