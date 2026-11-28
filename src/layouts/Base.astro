@@ -1,10 +1,11 @@
 ---
 /**
  * Base layout for every PUBLIC page: head/meta, fonts, header, bottom contact bar, footer.
- * Ships only the tiny shared scripts (taps, reveal, header tone). Admin uses its own layout.
+ * Ships only the tiny shared scripts (taps, reveal, nav loader, header tone). Admin uses its own layout.
  */
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
@@ -100,7 +101,14 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:title" content={title ?? settings.shop_name} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        // No cross-document View Transitions here: a short rise-in on same-site arrivals instead.
+        if (!('CSSViewTransitionRule' in window) && d.referrer.indexOf(location.origin) === 0) c.add('pg-in');
+      })(document);
+    </script>
     {!noindex && <JsonLd data={[businessSchema(settings), ...extra]} />}
     <slot name="head" />
   </head>
@@ -115,6 +123,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script>
       import '../scripts/taps';
       import '../scripts/reveal';
+      import '../scripts/nav-loader';
       import '../scripts/car-pill';
     </script>
   </body>

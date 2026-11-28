@@ -90,18 +90,19 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
   .sec-head > div { display: flex; flex-direction: column; gap: 16px; }
 }
 
-/* Browse link: text, thin underline, arrow. Lime on hover. */
+/* Browse link: text, thin rule, arrow. The lime rule draws in from the left on hover (motion.css). */
 .link-arrow {
+  position: relative;
   display: inline-flex; align-items: center; gap: 10px;
   min-height: var(--target);
   font-size: 16px; font-weight: 500;
   text-decoration: none; color: var(--text);
   border-bottom: 1px solid var(--line-input);
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 .link-arrow svg { transition: transform var(--dur) var(--ease-out); flex-shrink: 0; }
 @media (hover: hover) {
-  .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
+  .link-arrow:hover { color: var(--accent); }
   .link-arrow:hover svg { transform: translateX(4px); }
 }
 
@@ -174,13 +175,7 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 .section { padding-top: var(--section-gap); }
 .section-head { margin-bottom: var(--s-4); }
 
-/* Scroll reveal: data-reveal; JS adds .is-in. Hidden only when JS ran. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
-}
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+/* Scroll reveal, image fade-in, page transitions and hover motion: src/styles/motion.css */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -189,7 +184,6 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .js [data-reveal] { opacity: 1; transform: none; }
 }
 .sample-notice + .site-footer { margin-top: 0 !important; }
 body.no-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }

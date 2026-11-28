@@ -1,0 +1,124 @@
+/*
+ * Page motion, one place: page-to-page transitions, the navigation loader, scroll reveal,
+ * image fade-in and the small hover / press responses. Transform and opacity only.
+ * Everything is progressive: without JS, or without View Transitions, pages simply navigate
+ * and all content is visible. prefers-reduced-motion switches all of it off at the bottom.
+ */
+
+/* ---- 1. Page-to-page transition (native cross-document View Transitions) ----
+   The header and the bottom contact bar are named so they stay put while the content
+   cross-fades and rises ~10px. Chrome 126+, Safari 18.2+. Elsewhere: plain navigation (+ .pg-in below). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-header { view-transition-name: site-header; }
+.contact-bar { view-transition-name: contact-bar; }
+
+::view-transition-group(root) { animation-duration: 300ms; }
+::view-transition-old(root) { animation: vt-out 200ms cubic-bezier(0.4, 0, 1, 1) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: vt-in 300ms var(--ease-out) both; mix-blend-mode: normal; }
+::view-transition-group(site-header),
+::view-transition-group(contact-bar) { animation-duration: 0s; }
+::view-transition-old(site-header),
+::view-transition-old(contact-bar) { animation: none; opacity: 0; }
+::view-transition-new(site-header),
+::view-transition-new(contact-bar) { animation: none; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Browsers without cross-document View Transitions (set by the head script, same-site arrivals only):
+   a short rise-in of the content so navigation still feels continuous. */
+.pg-in main { animation: pg-in 260ms var(--ease-out) both; }
+@keyframes pg-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---- 2. Navigation loader (src/scripts/nav-loader.ts adds the elements and html.is-navigating) ---- */
+.nav-progress {
+  position: fixed; left: 0; top: 0; right: 0; z-index: 300; height: 2px;
+  background: var(--accent); box-shadow: 0 0 10px var(--accent-line);
+  transform: scaleX(0); transform-origin: 0 50%;
+  opacity: 0; pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+.is-navigating .nav-progress {
+  opacity: 1;
+  animation: nl-line 9s cubic-bezier(0.08, 0.6, 0.25, 1) both;
+}
+@keyframes nl-line { from { transform: scaleX(0); } to { transform: scaleX(0.92); } }
+
+.nav-loader {
+  position: fixed; inset: 0; z-index: 290;
+  display: grid; place-items: center;
+  background: rgba(11, 11, 12, 0.74);
+  pointer-events: none;       /* never traps a tap: the user can always go elsewhere */
+  opacity: 0; visibility: hidden;
+  transition: opacity 200ms ease-out, visibility 0s linear 200ms;
+}
+.is-navigating .nav-loader { opacity: 1; visibility: visible; transition-delay: 0s; }
+.nl-mark { width: 124px; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(212, 245, 66, 0.16)); }
+.nl-track { fill: none; stroke: var(--text); stroke-opacity: 0.12; stroke-width: 0.8; stroke-dasharray: 1.5 3.5; }
+.nl-arm { color: var(--accent); fill: currentColor; transform: rotate(-34deg); }
+.nl-nut { fill: var(--text-2); }
+.nl-nut-hole { fill: var(--bg); }
+.is-navigating .nl-arm { animation: nl-arm 1.15s infinite; }
+.is-navigating .nl-nut { animation: nl-nut 1.15s infinite; }
+/* Tighten: a firm eased swing, a beat of hold, then the ratchet back. The nut keeps its quarter turn
+   (a hex looks identical every 60deg, so the loop is seamless). */
+@keyframes nl-arm {
+  0%   { transform: rotate(-34deg); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  52%  { transform: rotate(34deg);  animation-timing-function: linear; }
+  62%  { transform: rotate(34deg);  animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  92%  { transform: rotate(-34deg); }
+  100% { transform: rotate(-34deg); }
+}
+@keyframes nl-nut {
+  0%   { transform: rotate(0); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  52%  { transform: rotate(60deg); }
+  100% { transform: rotate(60deg); }
+}
+.nl-nut, .nl-arm { transform-origin: 0 0; }
+
+/* ---- 3. Scroll reveal (src/scripts/reveal.ts adds .rv to below-the-fold blocks, then .is-in) ---- */
+.js .rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+}
+.js .rv.is-in { opacity: 1; transform: none; }
+
+/* ---- 4. Images fade in once loaded (only lazy images that were still loading when the script ran) ---- */
+img { transition: opacity 400ms ease-out; }
+img.img-wait { opacity: 0; }
+
+/* ---- 5. Hover and press ---- */
+.stage img { transition: transform 600ms var(--ease-out), opacity 400ms ease-out; }
+@media (hover: hover) {
+  a:hover > .stage img, a:hover .stage:has(img) img { transform: scale(1.035); }
+}
+.link-arrow::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 350ms var(--ease-out);
+}
+@media (hover: hover) { .link-arrow:hover::after { transform: scaleX(1); } }
+.link-arrow:focus-visible::after { transform: scaleX(1); }
+.btn-primary svg, .btn-ghost svg, .bar-outline svg { transition: transform var(--dur) var(--ease-out); }
+@media (hover: hover) {
+  .btn-primary:hover svg, .btn-ghost:hover svg, .bar-outline:hover svg { transform: translateX(4px); }
+}
+.btn-primary, .btn-ghost, .bar-outline, .btn-wa, .btn-call { transition-property: transform, background-color, color, border-color; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
+.btn-primary:active, .btn-ghost:active, .bar-outline:active { transform: scale(0.985); }
+.row-link:active { background: rgba(242, 240, 235, 0.04); }
+.icon-btn:active { transform: scale(0.92); }
+
+/* ---- Reduced motion: no page transition, no reveal movement, no hover movement.
+   The loader stays as a static spanner with a plain progress line. ---- */
+@media (prefers-reduced-motion: reduce) {
+  .js .rv { opacity: 1; transform: none; }
+  img.img-wait { opacity: 1; }
+  .pg-in main { animation: none; }
+  .is-navigating .nav-progress { animation: none; transform: scaleX(0.6); }
+  .is-navigating .nl-arm, .is-navigating .nl-nut { animation: none; }
+  .nl-arm { transform: rotate(-12deg); }
+  .stage img, a:hover > .stage img { transform: none !important; }
+  .link-arrow::after { transition: none; }
+}

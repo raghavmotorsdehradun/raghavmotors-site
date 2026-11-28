@@ -1,24 +1,64 @@
 /**
- * Sections rise in when they enter the viewport (handoff: opacity 0->1, translateY 24->0,
- * 600ms cubic-bezier(.2,.7,.2,1)). CSS in base.css; this only adds .is-in.
- * Reduced motion: CSS shows everything immediately; we still mark them so nothing stays hidden.
+ * Shared scroll motion, one IntersectionObserver for the whole site:
+ *  - blocks that start BELOW the fold (sections, [data-reveal], product cards and rows) get .rv
+ *    (hidden, 16px down) and then .is-in as they scroll into view, with a stagger of at most 3 steps.
+ *    Anything already on screen is never hidden, so first paint and LCP are untouched.
+ *  - lazy images that are still loading fade in when they arrive.
+ * Content is fully visible without JS (the hidden state only exists once this runs). CSS: motion.css.
  */
-const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-if (els.length) {
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    els.forEach((el) => el.classList.add('is-in'));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- images: fade in once decoded (lazy ones that are not complete yet) ----
+if (!reduce) {
+  document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"], .site-footer img[loading="lazy"]').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add('img-wait');
+    const done = () => img.classList.remove('img-wait');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+}
+
+// ---- blocks ----
+const vh = window.innerHeight;
+const seen = new Set<Element>();
+const pick: HTMLElement[] = [];
+const add = (el: HTMLElement) => {
+  if (seen.has(el)) return;
+  // do not nest: a block inside an already chosen block moves with it
+  for (const p of pick) if (p.contains(el)) return;
+  seen.add(el);
+  pick.push(el);
+};
+document
+  .querySelectorAll<HTMLElement>('main [data-reveal], main section, main a.card, main a.row, main li.bin, main .site-footer')
+  .forEach((el) => {
+    if (el.closest('[data-hero], dialog, [data-no-reveal]')) return;
+    if (el.getBoundingClientRect().top < vh * 0.92) return; // already in view: leave it alone
+    add(el);
+  });
+
+if (pick.length) {
+  if (!('IntersectionObserver' in window) || reduce) {
+    /* nothing hidden, nothing to do */
   } else {
     const io = new IntersectionObserver(
       (entries) => {
+        let n = 0;
         for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          io.unobserve(el);
+          el.style.transitionDelay = `${Math.min(n++, 3) * 70}ms`;
+          el.classList.add('is-in');
+          setTimeout(() => { el.style.transitionDelay = ''; }, 900);
         }
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
     );
-    els.forEach((el) => io.observe(el));
+    for (const el of pick) {
+      el.classList.add('rv');
+      io.observe(el);
+    }
   }
 }
