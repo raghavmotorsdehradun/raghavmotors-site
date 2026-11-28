@@ -7,10 +7,10 @@
 
 /* ---- 1. Page-to-page transition (native cross-document View Transitions) ----
    The header and the bottom contact bar are named so they stay put while the content
-   cross-fades and rises ~10px. Chrome 126+, Safari 18.2+. Elsewhere: plain navigation (+ .pg-in below). */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
+   cross-fades and rises ~10px. Chrome 126+, Safari 18.2+. Elsewhere: plain navigation (+ .pg-in below).
+   NOTE: the opt-in rule is an inline <style> in the head and not in this file: on a slow network the new
+   page can reveal before a linked stylesheet is applied, and Chrome then drops the transition with an error. */
+/* The opt-in rule itself (@view-transition { navigation: auto }) is inlined in Base.astro's <head>. */
 .site-header { view-transition-name: site-header; }
 .contact-bar { view-transition-name: contact-bar; }
 
@@ -48,14 +48,14 @@
 .nav-loader {
   position: fixed; inset: 0; z-index: 290;
   display: grid; place-items: center;
-  background: rgba(11, 11, 12, 0.74);
+  background: rgba(11, 11, 12, 0.84);
   pointer-events: none;       /* never traps a tap: the user can always go elsewhere */
   opacity: 0; visibility: hidden;
   transition: opacity 200ms ease-out, visibility 0s linear 200ms;
 }
 .is-navigating .nav-loader { opacity: 1; visibility: visible; transition-delay: 0s; }
-.nl-mark { width: 124px; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(212, 245, 66, 0.16)); }
-.nl-track { fill: none; stroke: var(--text); stroke-opacity: 0.12; stroke-width: 0.8; stroke-dasharray: 1.5 3.5; }
+.nl-mark { width: 156px; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(212, 245, 66, 0.16)); }
+.nl-track { fill: none; stroke: var(--text); stroke-opacity: 0.22; stroke-width: 0.9; stroke-dasharray: 1.5 3.5; }
 .nl-arm { color: var(--accent); fill: currentColor; transform: rotate(-34deg); }
 .nl-nut { fill: var(--text-2); }
 .nl-nut-hole { fill: var(--bg); }
@@ -113,6 +113,9 @@ img.img-wait { opacity: 0; }
 /* ---- Reduced motion: no page transition, no reveal movement, no hover movement.
    The loader stays as a static spanner with a plain progress line. ---- */
 @media (prefers-reduced-motion: reduce) {
+  /* the opt-in stays on (see above), so silence the animations: the swap is instant */
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  ::view-transition-old(root) { display: none; }
   .js .rv { opacity: 1; transform: none; }
   img.img-wait { opacity: 1; }
   .pg-in main { animation: none; }

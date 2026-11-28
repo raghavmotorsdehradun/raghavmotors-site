@@ -101,12 +101,18 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:title" content={title ?? settings.shop_name} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
+    <style is:inline>@view-transition{navigation:auto}</style>
     <script is:inline>
       (function (d) {
         var c = d.documentElement.classList;
         c.add('js');
         // No cross-document View Transitions here: a short rise-in on same-site arrivals instead.
         if (!('CSSViewTransitionRule' in window) && d.referrer.indexOf(location.origin) === 0) c.add('pg-in');
+        // A skipped transition (slow stylesheet, tab hidden) rejects its promises: not an error for the visitor.
+        addEventListener('pagereveal', function (e) {
+          var t = e.viewTransition;
+          if (t) { var q = function () {}; t.ready.catch(q); t.finished.catch(q); t.updateCallbackDone.catch(q); }
+        });
       })(document);
     </script>
     {!noindex && <JsonLd data={[businessSchema(settings), ...extra]} />}
