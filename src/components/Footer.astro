@@ -1,6 +1,7 @@
 ---
 /** Footer: real shop facts only (shop_settings + src/content). Social links show only when set. */
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { NAV, routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
 import { delivery, jumpStart, story } from '../content/shop';
@@ -18,7 +19,7 @@ const alt = altPhone(s);
 ---
 <footer class="site-footer">
   <div class="wrap top">
-    <a href={routes.home} class="wordmark"><span class="mark" aria-hidden="true"></span>{s.shop_name}</a>
+    <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="stacked" name={s.shop_name} /></a>
     <p class="line">{story.short}</p>
   </div>
   <div class="wrap grid">
@@ -67,11 +68,8 @@ const alt = altPhone(s);
     font-size: 15px; color: var(--text-2);
   }
   .top { display: flex; flex-direction: column; gap: 10px; }
-  .wordmark {
-    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
-    font-weight: 600; font-size: 22px; letter-spacing: -0.6px; text-decoration: none; color: var(--text);
-  }
-  .mark { width: 10px; height: 10px; background: var(--accent); }
+  .wordmark { align-self: flex-start; text-decoration: none; margin-bottom: 6px; }
+  .wordmark :global(.logo) { height: 84px; }
   .line { color: var(--text-muted); }
   .grid { display: grid; gap: 36px; margin-top: 32px; }
   .facts { display: grid; gap: 18px; line-height: 1.5; }

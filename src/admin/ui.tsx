@@ -118,7 +118,7 @@ export function Notice({ tone = 'info', children, action }: { tone?: 'info' | 'e
 
 /** Dark brand band used on the login, offline and no-access screens. */
 export function BrandBand() {
-  return <div class="a-band"><span class="a-brand"><i aria-hidden="true" />Raghav Motors</span></div>;
+  return <div class="a-band"><span class="a-brand"><img src="/logo-mark.svg" alt="" width="40" height="40" />Raghav Motors</span></div>;
 }
 
 export function Spinner({ label = 'Loading' }: { label?: string }) {

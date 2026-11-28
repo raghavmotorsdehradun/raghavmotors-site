@@ -10,6 +10,7 @@
  * Menu is a <details> overlay: works with no JS, closes on Escape / outside tap with JS.
  */
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import ContactLink from './ContactLink.astro';
 import { NAV, routes } from '../lib/routes';
 import { GENERAL_MESSAGE, waHref } from '../lib/whatsapp';
@@ -48,7 +49,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       </a>
     ) : (
       <a class="wordmark" href={routes.home} aria-label={`${settings.shop_name}, home`}>
-        <span class="mark" aria-hidden="true"></span>{settings.shop_name}
+        <Logo variant="horizontal" name={settings.shop_name} />
       </a>
     )}
     {SAMPLE_MODE && <span class="sample-tag mono" title="Placeholder catalogue for review">SAMPLE</span>}
@@ -188,8 +189,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     text-decoration: none; color: var(--text); white-space: nowrap;
   }
   .wordmark:hover { color: var(--text); }
-  /* the one brand mark until a logo exists: a small lime square */
-  .mark { width: 9px; height: 9px; background: var(--accent); flex-shrink: 0; transform: translateY(-1px); }
+  .wordmark :global(.logo) { height: 40px; }
   .back {
     display: inline-flex; align-items: center; gap: 8px;
     min-height: var(--target);
@@ -219,7 +219,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   .menu[open] :global(.i-open) { display: none; }
 
   @media (min-width: 1024px) {
-    .desk-nav { display: flex; gap: 28px; margin-left: 48px; margin-right: auto; }
+    .desk-nav { display: flex; gap: 22px; margin-left: 28px; margin-right: auto; }
+    .desk-nav a, .desk-call { white-space: nowrap; }
     .desk-nav a, .desk-call {
       position: relative;
       color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500;

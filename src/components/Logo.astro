@@ -1,0 +1,17 @@
+---
+/** Inline brand logo (Spanner Wheels). One accessible name; the drawing itself is decorative. */
+import horizontal from '../assets/logo/lockup-horizontal-dark.svg?raw';
+import stacked from '../assets/logo/lockup-stacked-dark.svg?raw';
+import mark from '../assets/logo/mark-small-dark.svg?raw';
+interface Props { variant?: 'horizontal' | 'stacked' | 'mark'; class?: string; name?: string }
+const { variant = 'horizontal', class: cls, name = 'Raghav Motors' } = Astro.props;
+const src = { horizontal, stacked, mark }[variant];
+const svg = src
+  .replace(/<title>.*?<\/title>/, '')
+  .replace('<svg ', `<svg role="img" aria-label="${name}" focusable="false" `);
+---
+<span class:list={['logo', `logo-${variant}`, cls]} set:html={svg} />
+<style>
+  .logo { display: inline-flex; line-height: 0; }
+  .logo :global(svg) { height: 100%; width: auto; display: block; }
+</style>
