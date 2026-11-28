@@ -48,7 +48,7 @@ const facts = [
 <Base
   settings={settings}
   title="Jump-start help in Dehradun"
-  description={`Car will not start? Jump-start help in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  description={`Jump-start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
   back={{ href: routes.home, label: 'Home' }}
   barText="Hi Raghav Motors, I need jump-start help."
   headerTapSource="jump_start"
@@ -56,7 +56,7 @@ const facts = [
   <section class="band">
     <div class="wrap">
       <p class="eyebrow"><span>Jump-start help</span><Icon name="bolt" size={14} stroke={1.8} class="bolt" /></p>
-      <h1 class="t-page">Car will not start?</h1>
+      <h1 class="t-page">Jump start, anywhere in Dehradun.</h1>
       <p class="t-lede">Tell us where you are. We reply on WhatsApp. Or just call.</p>
     </div>
   </section>
@@ -127,7 +127,7 @@ const facts = [
           <span class="msg" data-preview>{message}</span>
         </div>
 
-        <EnquiryFields prefix="js" required={false} nameValue={name} hint="Add your name and number if you can, so the shop can call you back. WhatsApp sends either way." />
+        <EnquiryFields prefix="js" required={false} nameValue={name} />
 
         <p class="status send-status" data-send-status role="status" aria-live="polite"></p>
         <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="jump_start" target="_blank" rel="noopener">
