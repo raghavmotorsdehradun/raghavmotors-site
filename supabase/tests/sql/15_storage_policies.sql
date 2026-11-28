@@ -7,7 +7,7 @@ select tests.eq((select count(*) from storage.buckets where id in ('product-imag
 select tests.eq((select file_size_limit::text from storage.buckets where id = 'product-images'), '400000', 'product-images size cap is 400 KB (enforced by the Storage server, only recorded here)');
 select tests.eq((select file_size_limit::text from storage.buckets where id = 'site-images'), '600000', 'site-images size cap is 600 KB');
 select tests.eq((select allowed_mime_types::text from storage.buckets where id = 'product-images'), '{image/webp,image/jpeg}', 'product-images allows webp and jpeg only');
-select tests.eq((select count(*) from pg_policies where schemaname = 'storage' and tablename = 'objects')::text, '4', 'exactly 4 storage policies exist');
+select tests.eq((select count(*) from pg_policies where schemaname = 'storage' and tablename = 'objects')::text, '7', 'exactly 7 storage policies exist (4 catalogue + 3 enquiry-photos)');
 
 begin;
 select tests.as_anon();

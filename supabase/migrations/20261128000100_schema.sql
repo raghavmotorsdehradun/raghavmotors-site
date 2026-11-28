@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Raghav Motors catalogue: database schema (Supabase / Postgres 15+)
--- Migration 1 of 5. Source: approved database/01_schema.sql (28 Nov 2026).
+-- Migration 1 of 6. Source: approved database/01_schema.sql (28 Nov 2026).
 -- Changes from the approved file are marked "DEVIATION" (see
 -- docs/data-contract.md, section "Changes from the approved design").
 -- =====================================================================
@@ -200,7 +200,7 @@ create table public.shop_settings (
   whatsapp           text not null check (whatsapp ~ '^91[0-9]{10}$'),   -- for wa.me links
   address            text not null,
   map_url            text,
-  hours_text         text not null default 'Shop counter 10 AM to 8 PM, all 7 days',
+  hours_text         text not null default 'Open 10 AM to 8 PM, all 7 days',
   supply_note        text not null default 'Parts supplied 24x7 on call or WhatsApp',
   instagram_url      text,
   facebook_url       text,

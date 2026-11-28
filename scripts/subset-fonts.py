@@ -1,7 +1,8 @@
 """Subset the self-hosted fonts from the @fontsource packages into public/fonts.
 Run: python3 scripts/subset-fonts.py   (needs: pip install fonttools brotli)
 Glyphs: printable ASCII, Latin-1 letters used in names, typographic quotes,
-dashes, middle dot, ellipsis, multiplication sign, degree, rupee is NOT needed (no prices)."""
+dashes, middle dot, ellipsis, multiplication sign, degree, and a separate tiny
+rupee-only face (U+20B9, from latin-ext) for the one allowed price, "Starts at ₹600" on /jump-start."""
 from pathlib import Path
 from fontTools import subset
 
@@ -25,6 +26,22 @@ for fam, w in jobs:
     font = subset.load_font(str(f), opts)
     s = subset.Subsetter(opts)
     s.populate(unicodes=subset.parse_unicodes(text_ranges))
+    s.subset(font)
+    subset.save_font(font, str(dst), opts)
+    print(dst.name, dst.stat().st_size)
+
+# Rupee sign only (unicode-range U+20B9 in tokens.css), so the main files stay small.
+for w in (400, 500, 600):
+    f = src / "schibsted-grotesk" / "files" / f"schibsted-grotesk-latin-ext-{w}-normal.woff2"
+    dst = out / f"schibsted-grotesk-rupee-{w}.woff2"
+    opts = subset.Options()
+    opts.flavor = "woff2"
+    opts.layout_features = ["kern"]
+    opts.name_IDs = ["*"]
+    opts.notdef_outline = False
+    font = subset.load_font(str(f), opts)
+    s = subset.Subsetter(opts)
+    s.populate(unicodes=[0x20B9])
     s.subset(font)
     subset.save_font(font, str(dst), opts)
     print(dst.name, dst.stat().st_size)

@@ -1,11 +1,12 @@
 ---
 /**
- * Site header. Two tones:
- *  - tone="light": sticky white bar with a hairline (all inner pages)
- *  - tone="hero":  fixed, transparent with light ink over a dark hero; turns white with dark
- *                  ink once the element marked [data-hero] has scrolled under it (handoff:
- *                  "after 600px" of a 700px hero). Switch runs on IntersectionObserver, no
- *                  scroll listener. Without JS it stays readable (dark backdrop over the hero).
+ * Site header, dark on every page.
+ *  - mode "solid": sticky, --bg with a hairline (inner pages)
+ *  - mode "hero":  fixed and transparent over the home hero; turns solid once the element
+ *                  marked [data-hero] has mostly scrolled under it (IntersectionObserver, no
+ *                  scroll listener). Without JS it keeps a dark backdrop, so it is always readable.
+ * Search is the FIRST tool at the very top of every page: a link to /search (works with no JS);
+ * with JS it opens the search overlay (<dialog>) with the field focused.
  * Menu is a <details> overlay: works with no JS, closes on Escape / outside tap with JS.
  */
 import Icon from './Icon.astro';
@@ -18,12 +19,23 @@ import type { ShopSettings } from '../lib/data/types';
 
 interface Props {
   settings: ShopSettings;
-  tone?: 'light' | 'hero';
+  /** 'light' is the round-1 name for the solid header; kept so older pages compile. */
+  tone?: 'light' | 'solid' | 'hero';
   back?: { href: string; label: string };
 }
-const { settings, tone = 'light', back } = Astro.props;
+const { settings, tone = 'solid', back } = Astro.props;
+const mode = tone === 'hero' ? 'hero' : 'solid';
+const path = Astro.url.pathname;
+const desk = [
+  { href: routes.categories, label: 'Categories', match: ['/categories', '/category'] },
+  { href: routes.cars, label: 'Shop by car', match: ['/cars'] },
+  { href: routes.request, label: 'Request a part', match: ['/request'] },
+  { href: routes.workshops, label: 'Workshops', match: ['/workshops'] },
+  { href: routes.contact, label: 'Contact', match: ['/contact'] },
+];
+const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/'));
 ---
-<header class="site-header" data-tone={tone === 'hero' ? 'dark' : 'light'} data-mode={tone}>
+<header class="site-header" data-mode={mode} data-tone={mode === 'hero' ? 'clear' : 'solid'}>
   <div class="bar wrap">
     {back ? (
       <a class="back" href={back.href}>
@@ -31,23 +43,26 @@ const { settings, tone = 'light', back } = Astro.props;
         <span>{back.label}</span>
       </a>
     ) : (
-      <a class="wordmark" href={routes.home} aria-label={`${settings.shop_name}, home`}>{settings.shop_name}</a>
+      <a class="wordmark" href={routes.home} aria-label={`${settings.shop_name}, home`}>
+        <span class="mark" aria-hidden="true"></span>{settings.shop_name}
+      </a>
     )}
     {SAMPLE_MODE && <span class="sample-tag mono" title="Placeholder catalogue for review">SAMPLE</span>}
     <nav class="desk-nav" aria-label="Main">
-      <a href={routes.categories}>Categories</a>
-      <a href={routes.cars}>Shop by car</a>
-      <a href={routes.request}>Request a part</a>
-      <a href={routes.workshops}>Workshops</a>
-      <a href={routes.contact}>Contact</a>
+      {desk.map((n) => (
+        <a href={n.href} aria-current={isOn(n.match) ? 'page' : undefined}>{n.label}</a>
+      ))}
+      <a class="desk-js" href={routes.jumpStart} aria-current={isOn(['/jump-start']) ? 'page' : undefined}>
+        <Icon name="bolt" size={15} stroke={1.8} />Jump start
+      </a>
     </nav>
     <div class="tools">
+      <a class="icon-btn search-btn" href={routes.search()} aria-label="Search parts" data-search-open>
+        <Icon name="search" size={21} />
+      </a>
       <a class="desk-call mono" href={telHref(settings.phone)} data-tap="call" data-source="header">{displayPhone(settings.phone)}</a>
       <a class="desk-wa" href={waHref(settings.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="header">
         <Icon name="whatsapp" size={16} stroke={1.8} />WhatsApp
-      </a>
-      <a class="icon-btn" href={routes.search()} aria-label="Search parts" data-search-open>
-        <Icon name="search" />
       </a>
       <details class="menu" data-menu>
         <summary class="icon-btn" aria-label="Menu">
@@ -59,7 +74,12 @@ const { settings, tone = 'light', back } = Astro.props;
             <ul role="list">
               <li><a class="row-link" href={routes.home}>Home <Icon name="arrow-right" size={18} class="arrow" /></a></li>
               {NAV.map((n) => (
-                <li><a class="row-link" href={n.href}>{n.label} <Icon name="arrow-right" size={18} class="arrow" /></a></li>
+                <li>
+                  <a class:list={['row-link', { 'is-js': n.href === routes.jumpStart }]} href={n.href} aria-current={path === n.href ? 'page' : undefined}>
+                    <span class="lbl">{n.href === routes.jumpStart && <Icon name="bolt" size={18} stroke={1.8} class="bolt" />}{n.label}</span>
+                    <Icon name="arrow-right" size={18} class="arrow" />
+                  </a>
+                </li>
               ))}
             </ul>
             <div class="menu-actions">
@@ -74,18 +94,56 @@ const { settings, tone = 'light', back } = Astro.props;
   </div>
 </header>
 
+<dialog class="search-dialog" data-search-dialog aria-label="Search parts">
+  <form class="sd-form wrap" action={routes.search()} method="get" role="search">
+    <div class="sd-top">
+      <label for="sd-q" class="eyebrow">Search parts</label>
+      <button type="button" class="icon-btn sd-close" aria-label="Close search" data-search-close><Icon name="close" /></button>
+    </div>
+    <div class="sd-field">
+      <Icon name="search" size={22} class="sd-icon" />
+      <input id="sd-q" name="q" type="search" placeholder="Part, part number or car" autocomplete="off" enterkeyhint="search" />
+      <button type="submit" class="sd-go" aria-label="Search"><Icon name="arrow-right" size={22} /></button>
+    </div>
+    <p class="sd-hint">For example <span class="mono">brake pads Swift</span> or <span class="mono">55810M68K00</span></p>
+    <div class="sd-links">
+      <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+      <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </form>
+</dialog>
+
 <script>
-  // Header tone switch (hero pages) and menu dismissal. ~0.5 KB.
+  // Header tone switch (hero pages), search overlay, menu dismissal. ~0.8 KB.
   const header = document.querySelector<HTMLElement>('.site-header');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (header && header.dataset.mode === 'hero' && hero && 'IntersectionObserver' in window) {
-    // Solid once less than 100px of the hero remains below the top edge.
     const io = new IntersectionObserver(
-      ([e]) => { if (e) header.dataset.tone = e.isIntersecting ? 'dark' : 'light'; },
+      ([e]) => { if (e) header.dataset.tone = e.isIntersecting ? 'clear' : 'solid'; },
       { rootMargin: '-100px 0px 0px 0px', threshold: 0 },
     );
     io.observe(hero);
   }
+
+  const dlg = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+  const openBtn = document.querySelector<HTMLAnchorElement>('[data-search-open]');
+  // On /search itself the page has its own field: let the link do a normal navigation.
+  if (dlg && openBtn && typeof dlg.showModal === 'function' && location.pathname !== '/search') {
+    const input = dlg.querySelector<HTMLInputElement>('input');
+    openBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      dlg.showModal();
+      document.documentElement.classList.add('menu-open');
+      input?.focus();
+    });
+    dlg.querySelector('[data-search-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      document.documentElement.classList.remove('menu-open');
+      openBtn.focus();
+    });
+  }
+
   const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
   if (menu) {
     document.addEventListener('keydown', (e) => {
@@ -107,96 +165,139 @@ const { settings, tone = 'light', back } = Astro.props;
     top: 0;
     z-index: 50;
     height: var(--header-h);
-    background: var(--white);
-    border-bottom: 1px solid var(--hairline);
-    color: var(--ink);
-    transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out, color var(--dur) ease-out;
+    background: rgba(11, 11, 12, 0.96);
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out;
   }
-  .site-header[data-mode='hero'] {
-    position: fixed;
-    left: 0; right: 0;
-  }
-  .site-header[data-tone='dark'] {
-    background: transparent;
+  .site-header[data-mode='hero'] { position: fixed; left: 0; right: 0; }
+  .site-header[data-tone='clear'] {
+    background: linear-gradient(rgba(11, 11, 12, 0.7), rgba(11, 11, 12, 0));
     border-bottom-color: transparent;
-    color: var(--hero-ink);
   }
-  .site-header.is-menu { background: var(--white); color: var(--ink); border-bottom-color: var(--hairline); }
-  .bar {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .site-header.is-menu { background: var(--surface-2); border-bottom-color: var(--line); }
+  .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .wordmark {
-    font-weight: 600;
-    font-size: 19px;
-    letter-spacing: -0.6px;
-    text-decoration: none;
-    color: inherit;
+    display: inline-flex; align-items: center; gap: 10px;
     min-height: var(--target);
-    display: inline-flex;
-    align-items: center;
+    font-weight: 600; font-size: 18px; letter-spacing: -0.5px;
+    text-decoration: none; color: var(--text); white-space: nowrap;
   }
+  .wordmark:hover { color: var(--text); }
+  /* the one brand mark until a logo exists: a small lime square */
+  .mark { width: 9px; height: 9px; background: var(--accent); flex-shrink: 0; transform: translateY(-1px); }
   .back {
     display: inline-flex; align-items: center; gap: 8px;
     min-height: var(--target);
-    color: inherit; text-decoration: none; font-weight: 500;
+    color: var(--text); text-decoration: none; font-weight: 500;
     max-width: 60vw; overflow: hidden;
   }
   .back span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tools { display: flex; align-items: center; gap: 4px; margin-right: -12px; }
+  .tools { display: flex; align-items: center; gap: 2px; margin-right: -10px; }
   .sample-tag {
-    font-size: 10px; letter-spacing: 0.04em; line-height: 1;
+    font-size: 10px; letter-spacing: 0.06em; line-height: 1;
     padding: 3px 4px; margin-right: auto; margin-left: -4px;
-    background: #fff4c2; color: var(--ink); border: 1px solid var(--ink);
+    background: var(--sample); color: #0b0b0c;
   }
   .desk-nav, .desk-call, .desk-wa { display: none; }
-  @media (min-width: 1024px) {
-    .desk-nav { display: flex; gap: 28px; margin-left: 40px; margin-right: auto; }
-    .desk-nav a, .desk-call {
-      color: inherit; text-decoration: none; font-size: 15px; font-weight: 500;
-      min-height: var(--target); display: inline-flex; align-items: center;
-    }
-    .desk-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .sample-tag { margin-right: 0; margin-left: 12px; }
-    .desk-call { display: inline-flex; font-size: 14px; margin-right: 12px; }
-    .desk-wa {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 40px; padding: 0 14px; margin-right: 8px;
-      background: var(--wa); color: var(--wa-ink); font-weight: 600; font-size: 15px; text-decoration: none;
-    }
-    .desk-wa:hover { color: var(--wa-ink); }
-    .menu { display: none; }
-  }
   .icon-btn {
     width: var(--target); height: var(--target);
     display: flex; align-items: center; justify-content: center;
-    color: inherit; background: transparent; border: 0;
+    color: var(--text); background: transparent; border: 0;
     list-style: none; cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
   }
+  @media (hover: hover) { .icon-btn:hover { color: var(--accent); } }
   .icon-btn::-webkit-details-marker { display: none; }
   summary.icon-btn::marker { content: ''; }
   .menu :global(.i-close) { display: none; }
   .menu[open] :global(.i-close) { display: block; }
   .menu[open] :global(.i-open) { display: none; }
+
+  @media (min-width: 1024px) {
+    .desk-nav { display: flex; gap: 28px; margin-left: 48px; margin-right: auto; }
+    .desk-nav a, .desk-call {
+      position: relative;
+      color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500;
+      min-height: var(--target); display: inline-flex; align-items: center; gap: 6px;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .desk-nav a:hover, .desk-call:hover { color: var(--text); }
+    .desk-nav a[aria-current='page'] { color: var(--text); }
+    .desk-nav a[aria-current='page']::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--accent);
+    }
+    .desk-js :global(svg) { color: var(--accent); }
+    .sample-tag { margin-right: 0; margin-left: 12px; }
+    .search-btn { margin-right: 10px; }
+    .desk-call { display: inline-flex; font-size: 14px; margin-right: 16px; color: var(--text); }
+    .desk-wa {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 40px; padding: 0 14px; margin-right: 10px;
+      background: var(--wa); color: var(--wa-ink); font-weight: 600; font-size: 15px; text-decoration: none;
+    }
+    .desk-wa:hover { color: var(--wa-ink); background: var(--wa-hover); }
+    .menu { display: none; }
+  }
+
   .menu-panel {
     position: fixed;
     left: 0; right: 0;
     top: var(--header-h);
     bottom: 0;
-    background: var(--white);
-    color: var(--ink);
+    background: var(--surface-2);
+    color: var(--text);
     overflow-y: auto;
     padding: 8px 0 calc(var(--bar-h) + 24px);
     border-top: var(--rule);
   }
-  .menu-panel .row-link { font-size: 20px; letter-spacing: -0.5px; min-height: 56px; }
-  .menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
-  .menu-meta { margin-top: 16px; font-size: var(--t-small); color: var(--muted); }
+  .menu-panel .row-link { font-size: 22px; letter-spacing: -0.6px; min-height: 60px; font-weight: 500; }
+  .menu-panel .row-link[aria-current='page'] { color: var(--accent); }
+  .lbl { display: inline-flex; align-items: center; gap: 10px; }
+  .menu-panel :global(.bolt) { color: var(--accent); }
+  .menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
+  .menu-meta { margin-top: 16px; font-size: var(--t-small); color: var(--text-muted); }
   @media (min-width: 768px) {
-    .menu-panel { left: auto; width: 420px; border-left: var(--rule); }
+    .menu-panel { left: auto; width: 440px; border-left: var(--rule); }
   }
   :global(html.menu-open) { overflow: hidden; }
+
+  /* ---- search overlay ---- */
+  .search-dialog {
+    position: fixed; inset: 0 0 auto 0;
+    width: 100%; max-width: none; max-height: 100dvh; margin: 0;
+    padding: 0 0 32px; border: 0; border-bottom: 1px solid var(--line-strong);
+    background: var(--surface-2); color: var(--text);
+  }
+  .search-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+  .search-dialog[open] { animation: sd-in var(--dur) var(--ease-out); }
+  @keyframes sd-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+  .sd-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  .sd-close { margin-right: -10px; }
+  .sd-field {
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1.5px solid var(--text); height: 64px;
+  }
+  .sd-field:focus-within { border-color: var(--accent); }
+  .sd-field :global(.sd-icon) { color: var(--text-muted); flex-shrink: 0; }
+  .sd-field input {
+    flex: 1; min-width: 0; height: 56px; border: 0; border-radius: 0; background: transparent;
+    font-size: 22px; letter-spacing: -0.4px; color: var(--text); outline: none;
+  }
+  .sd-field input::placeholder { color: var(--text-muted); opacity: 1; }
+  .sd-field input::-webkit-search-cancel-button { display: none; }
+  .sd-go {
+    width: var(--target); height: var(--target); margin-right: -10px;
+    display: flex; align-items: center; justify-content: center;
+    border: 0; background: transparent; color: var(--accent);
+  }
+  .sd-hint { margin-top: 12px; font-size: var(--t-small); color: var(--text-muted); }
+  .sd-hint .mono { color: var(--text-2); font-size: 12px; }
+  .sd-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; }
+  @media (min-width: 768px) {
+    .search-dialog { padding-bottom: 48px; }
+    .sd-form { max-width: 880px; }
+    .sd-field { height: 84px; }
+    .sd-field input { font-size: 34px; letter-spacing: -1px; height: 72px; }
+  }
 </style>

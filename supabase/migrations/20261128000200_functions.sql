@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Raghav Motors: functions and triggers
--- Migration 2 of 5. Source: approved database/02_functions.sql.
+-- Migration 2 of 6. Source: approved database/02_functions.sql.
 -- Changes from the approved file are marked "DEVIATION".
 -- =====================================================================
 

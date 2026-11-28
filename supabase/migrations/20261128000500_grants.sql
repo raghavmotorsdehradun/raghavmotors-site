@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Raghav Motors: explicit table grants for the Data API roles
--- Migration 5 of 5. DEVIATION (addition): not in the approved files.
+-- Migration 5 of 6. DEVIATION (addition): not in the approved files.
 --
 -- Why: the approved design relied on the grants Supabase adds by default
 -- (ALL on every public table to anon and authenticated). That default is

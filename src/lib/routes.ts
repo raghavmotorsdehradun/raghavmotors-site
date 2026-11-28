@@ -11,6 +11,8 @@ export const routes = {
   request: '/request',
   workshops: '/workshops',
   contact: '/contact',
+  /** Built by package C (review round 2). */
+  jumpStart: '/jump-start',
   admin: '/admin',
 } as const;
 
@@ -19,5 +21,6 @@ export const NAV = [
   { href: routes.cars, label: 'Shop by car' },
   { href: routes.request, label: 'Request a part' },
   { href: routes.workshops, label: 'Workshops and bulk' },
+  { href: routes.jumpStart, label: 'Jump-start help' },
   { href: routes.contact, label: 'About and contact' },
 ] as const;
