@@ -9,7 +9,7 @@
  * Visitors cannot read the table, so the insert never asks for the row back (Prefer: return=minimal).
  * In SAMPLE mode (no Supabase configured) nothing is sent: it logs and resolves "not saved".
  */
-import { SAMPLE_MODE, SUPABASE_ANON_KEY, SUPABASE_URL } from '../config';
+import { SAMPLE_MODE, SUPABASE_URL, supabaseKeyHeaders } from '../config';
 
 export type EnquiryType = 'part_request' | 'jump_start' | 'workshop' | 'product' | 'other';
 
@@ -98,12 +98,7 @@ const clip = (s: string | undefined, max: number) => {
   return t || null;
 };
 
-function headers(): Record<string, string> {
-  const h: Record<string, string> = { apikey: SUPABASE_ANON_KEY };
-  // Legacy anon keys are JWTs: also send them as Bearer. New sb_publishable_ keys: apikey only.
-  if (SUPABASE_ANON_KEY.split('.').length === 3) h.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
-  return h;
-}
+const headers = supabaseKeyHeaders;
 
 function reasonFor(status: number): SaveReason {
   if (status === 429) return 'flood';
@@ -147,13 +142,20 @@ export async function saveEnquiry(input: EnquiryInput, opts: SaveOptions = {}): 
   };
 
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+    // The insert is NOT aborted at the timeout: it is a keepalive request, so it can still land
+    // after WhatsApp has opened. We only stop WAITING for it (the message then has no ref).
+    const insert = fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
       method: 'POST',
       keepalive: true,
       headers: { ...headers(), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(row),
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 4000),
     });
+    insert.catch(() => {});
+    const ms = opts.timeoutMs ?? 4000;
+    const r = await Promise.race([
+      insert,
+      new Promise<never>((_, reject) => setTimeout(() => reject(Object.assign(new Error('timeout'), { name: 'TimeoutError' })), ms)),
+    ]);
     if (r.status === 409) {
       // 23505: the same id again (a double tap). It is the same enquiry, already stored.
     } else if (!r.ok) {

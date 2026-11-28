@@ -15,15 +15,19 @@ import { NAV, routes } from '../lib/routes';
 import { GENERAL_MESSAGE, waHref } from '../lib/whatsapp';
 import { displayPhone, telHref } from '../lib/format';
 import { SAMPLE_MODE } from '../lib/config';
-import type { ShopSettings } from '../lib/data/types';
+import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
 interface Props {
   settings: ShopSettings;
   /** 'light' is the round-1 name for the solid header; kept so older pages compile. */
   tone?: 'light' | 'solid' | 'hero';
   back?: { href: string; label: string };
+  /** WhatsApp message for the header and menu buttons (product and jump-start pages pass their own). */
+  waText?: string;
+  /** Tap source for the header and menu buttons (default "header"). */
+  tapSource?: EnquirySource;
 }
-const { settings, tone = 'solid', back } = Astro.props;
+const { settings, tone = 'solid', back, waText = GENERAL_MESSAGE, tapSource = 'header' } = Astro.props;
 const mode = tone === 'hero' ? 'hero' : 'solid';
 const path = Astro.url.pathname;
 const desk = [
@@ -60,8 +64,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       <a class="icon-btn search-btn" href={routes.search()} aria-label="Search parts" data-search-open>
         <Icon name="search" size={21} />
       </a>
-      <a class="desk-call mono" href={telHref(settings.phone)} data-tap="call" data-source="header">{displayPhone(settings.phone)}</a>
-      <a class="desk-wa" href={waHref(settings.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="header">
+      <a class="desk-call mono" href={telHref(settings.phone)} data-tap="call" data-source={tapSource}>{displayPhone(settings.phone)}</a>
+      <a class="desk-wa" href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source={tapSource}>
         <Icon name="whatsapp" size={16} stroke={1.8} />WhatsApp
       </a>
       <details class="menu" data-menu>
@@ -83,8 +87,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
               ))}
             </ul>
             <div class="menu-actions">
-              <ContactLink channel="whatsapp" source="header" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
-              <ContactLink channel="call" source="header" phone={settings.phone} />
+              <ContactLink channel="whatsapp" source={tapSource} whatsapp={settings.whatsapp} text={waText} />
+              <ContactLink channel="call" source={tapSource} phone={settings.phone} />
             </div>
             <p class="menu-meta">{settings.hours_text}. {settings.supply_note}.</p>
           </nav>

@@ -87,7 +87,7 @@ if (form) {
     void sendEnquiry({
       wa,
       baseMessage: jumpMessage(f),
-      timeoutMs: 3000,
+      timeoutMs: 1500, // the person is stranded: WhatsApp opens within 1.5 s whatever the save does
       onStatus: (t) => { give('Please wait'); sendStatus.textContent = t; },
       enquiry: {
         type: 'jump_start',

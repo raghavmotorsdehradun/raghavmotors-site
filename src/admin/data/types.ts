@@ -23,7 +23,7 @@ export interface EnquiryQuery {
   type: EnquiryType | '';
   status: EnquiryStatus | '';
   search: string;
-  /** Only customers who ticked "Send me offers" (the offers list export). */
+  /** Offers list export: rows with offers_ok (every form enquiry; there is no tick box). */
   offersOnly?: boolean;
   page: number; // 0-based, 50 per page
 }

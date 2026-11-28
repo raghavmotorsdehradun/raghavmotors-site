@@ -12,7 +12,7 @@ import SampleNotice from '../components/SampleNotice.astro';
 import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { businessSchema } from '../components/seo/schema';
-import type { ShopSettings } from '../lib/data/types';
+import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
 interface Props {
   settings: ShopSettings;
@@ -29,6 +29,8 @@ interface Props {
   back?: { href: string; label: string };
   /** Product pages: the bar asks about this part. */
   barText?: string;
+  /** Tap source for the header and menu WhatsApp / Call buttons (default "header"). */
+  headerTapSource?: EnquirySource;
   barProductId?: string | null;
   noindex?: boolean;
   /** Pixel size of ogImage when it is not the default 1200x630 (product photos are 1200x1200). */
@@ -51,6 +53,7 @@ const {
   headerTone = 'solid',
   back,
   barText,
+  headerTapSource,
   barProductId,
   noindex = false,
   ogImageSize,
@@ -102,7 +105,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </head>
   <body class:list={[{ 'no-bar': !showBar }]}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header settings={settings} tone={headerTone} back={back} />
+    <Header settings={settings} tone={headerTone} back={back} waText={barText} tapSource={headerTapSource} />
     <main id="main">
       <slot />
     </main>

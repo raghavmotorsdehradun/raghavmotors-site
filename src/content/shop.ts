@@ -1,7 +1,7 @@
 /**
  * REAL shop facts given by the owner (CLAUDE.md, "Owner's review rules", 28 Nov 2026, and the
  * project lead's notes). Not sample data. Pages read these from here, never retype them.
- * Anything not confirmed (second phone number, "authorised retailer" claims) stays OUT.
+ * Anything not confirmed stays OUT. Never claim to be an authorised retailer or dealer (owner: not any more).
  */
 
 /** Family story, one or two lines wherever it is shown. */

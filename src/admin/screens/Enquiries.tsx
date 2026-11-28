@@ -98,7 +98,7 @@ export function EnquiryList() {
           <div class="a-count" aria-live="polite">{state === 'ready' ? (filtered ? `${total} ${total === 1 ? 'enquiry matches' : 'enquiries match'}` : plural(total, 'enquiry', 'enquiries')) : ' '}</div>
           <div class="a-enq-export">
             <button type="button" class="a-btn is-sm" disabled={!!exporting || state !== 'ready'} onClick={() => exportCsv(false)}>{exporting === 'all' ? 'Preparing…' : 'Download CSV'}</button>
-            <button type="button" class="a-btn is-sm" disabled={!!exporting || state !== 'ready'} onClick={() => exportCsv(true)} title="Only customers who ticked Send me offers">{exporting === 'offers' ? 'Preparing…' : 'Offers list CSV'}</button>
+            <button type="button" class="a-btn is-sm" disabled={!!exporting || state !== 'ready'} onClick={() => exportCsv(true)} title="Name, phone and email of everyone who sent a form (the forms say details may be used to share offers)">{exporting === 'offers' ? 'Preparing…' : 'Offers list CSV'}</button>
           </div>
         </div>
       </section>

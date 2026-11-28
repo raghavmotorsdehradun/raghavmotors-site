@@ -19,7 +19,7 @@ const href = requestHref({ part, category, q });
 const h = heading ?? (variant === 'empty' ? "Can't find your part? Ask us." : "Can't see your part?");
 const t = text ?? (variant === 'empty'
   ? "Tell us the car and the part, and we will reply on WhatsApp."
-  : "Not every part is listed online. Can't find your part? Ask us.");
+  : 'Not every part is listed online. Tell us the car and the part, and we will reply on WhatsApp.');
 ---
 <section class:list={['box', variant]} aria-labelledby="request-box-h" data-request-box>
   <h2 id="request-box-h">{h}</h2>
