@@ -197,6 +197,8 @@ create table public.shop_settings (
   id                 smallint primary key default 1 check (id = 1),
   shop_name          text not null default 'Raghav Motors',
   phone              text not null check (phone ~ '^[0-9]{10,13}$'),     -- digits only
+  -- Second shop number (calls only; WhatsApp stays on the main number). Optional.
+  phone_alt          text check (phone_alt ~ '^[0-9]{10,13}$'),        -- digits only
   whatsapp           text not null check (whatsapp ~ '^91[0-9]{10}$'),   -- for wa.me links
   address            text not null,
   map_url            text,

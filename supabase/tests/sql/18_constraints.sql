@@ -51,6 +51,10 @@ select tests.throws($$update public.shop_settings set banner_title = repeat('b',
 select tests.throws($$update public.shop_settings set banner_text = repeat('b', 201)$$, '23514', 'banner text over 200 characters refused');
 select tests.throws($$update public.shop_settings set address = null$$, '23502', 'address cannot be null');
 select tests.lives($$update public.shop_settings set phone = '09719191710', whatsapp = '919719191710'$$, 'the real phone and WhatsApp numbers are valid');
+select tests.lives($$update public.shop_settings set phone_alt = '07536013474'$$, 'second number (phone_alt) accepted');
+select tests.lives($$update public.shop_settings set phone_alt = null$$, 'phone_alt is optional');
+select tests.throws($$update public.shop_settings set phone_alt = '75360 13474'$$, '23514', 'phone_alt with a space refused (digits only)');
+select tests.throws($$update public.shop_settings set phone_alt = '753601'$$, '23514', 'phone_alt with 6 digits refused');
 select tests.eq((select count(*) from public.shop_settings)::text, '1', 'exactly one shop_settings row');
 rollback;
 

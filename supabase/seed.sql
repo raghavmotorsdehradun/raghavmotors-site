@@ -13,13 +13,14 @@
 -- Banner fields are left null: not known.
 -- ---------------------------------------------------------------------
 insert into public.shop_settings (
-  id, shop_name, phone, whatsapp, address, hours_text, supply_note,
+  id, shop_name, phone, phone_alt, whatsapp, address, hours_text, supply_note,
   stock_label_in, stock_label_order, whatsapp_template,
   map_url, google_profile_url, instagram_url, facebook_url
 ) values (
   1,
   'Raghav Motors',
   '09719191710',
+  '07536013474',   -- second number (owner, review round 2); calls only
   '919719191710',
   '87 Rajpur Road, Dilaram Bazaar, opposite Pantaloons Showroom, Dehradun, Uttarakhand 248001',
   'Open 10 AM to 8 PM, all 7 days',
@@ -36,6 +37,7 @@ insert into public.shop_settings (
 on conflict (id) do update set
   shop_name         = excluded.shop_name,
   phone             = excluded.phone,
+  phone_alt         = excluded.phone_alt,
   whatsapp          = excluded.whatsapp,
   address           = excluded.address,
   hours_text        = excluded.hours_text,

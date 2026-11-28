@@ -10,6 +10,7 @@ select tests.ok((select count(*) from public.product_images) >= 10, 'seed: photo
 select tests.eq((select count(*) from public.enquiry_taps)::text, '0', 'seed: no enquiry taps');
 select tests.eq((select count(*) from public.shop_settings)::text, '1', 'seed: exactly one shop_settings row');
 select tests.eq((select shop_name || '|' || phone || '|' || whatsapp from public.shop_settings), 'Raghav Motors|09719191710|919719191710', 'seed: real shop name, phone and WhatsApp');
+select tests.eq((select phone_alt from public.shop_settings), '07536013474', 'seed: second shop number (calls only)');
 select tests.ok((select address from public.shop_settings) ilike '%87 Rajpur Road%Dehradun%248001%', 'seed: real address');
 select tests.eq((select map_url || '|' || google_profile_url || '|' || instagram_url || '|' || facebook_url from public.shop_settings),
                 'https://maps.app.goo.gl/DxaD2XCvkRdXesK8A|https://share.google/Of6qn0ZFUJcKalFS8|https://www.instagram.com/raghav_motors/|https://www.facebook.com/Raghavmotors1/', 'seed: map and social links as given by the owner');

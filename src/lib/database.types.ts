@@ -458,6 +458,8 @@ export type Database = {
           shop_name: string;
           /** Digits only, e.g. 09719191710 */
           phone: string;
+          /** Second shop number for calls, digits only (10 to 13), e.g. 07536013474. WhatsApp stays on `whatsapp`. */
+          phone_alt: string | null;
           /** Country code + number, e.g. 919719191710 (for wa.me links) */
           whatsapp: string;
           address: string;
@@ -481,6 +483,7 @@ export type Database = {
           id?: number;
           shop_name?: string;
           phone: string;
+          phone_alt?: string | null;
           whatsapp: string;
           address: string;
           map_url?: string | null;
@@ -502,6 +505,8 @@ export type Database = {
           id?: number;
           shop_name?: string;
           phone?: string;
+          /** Send null (not '') to clear it. */
+          phone_alt?: string | null;
           whatsapp?: string;
           address?: string;
           map_url?: string | null;
@@ -559,6 +564,84 @@ export type Database = {
           },
         ];
       };
+      /**
+       * Saved enquiries. PERSONAL DATA: only admins can read (RLS). Visitors
+       * may INSERT the columns in Insert only, with return=minimal (never
+       * .select() after insert). The browser makes the id (crypto.randomUUID()).
+       */
+      enquiries: {
+        Row: {
+          id: string;
+          type: Database['public']['Enums']['enquiry_type'];
+          name: string;
+          /** Indian mobile, 10 digits, stored normalised (e.g. 9719191710). */
+          phone: string;
+          email: string | null;
+          message: string | null;
+          car_make: string | null;
+          car_model: string | null;
+          /** 4 digits, e.g. "2016". */
+          car_year: string | null;
+          product_id: string | null;
+          /** Google Maps link only (https://www.google.com/maps?q=lat,lng, maps.app.goo.gl/...). */
+          location_url: string | null;
+          location_text: string | null;
+          battery_details: string | null;
+          /** Customer ticked "Send me offers on WhatsApp". Offers go only to these. */
+          offers_ok: boolean;
+          page_path: string;
+          source: string;
+          status: Database['public']['Enums']['enquiry_status'];
+          admin_note: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        /** Visitor insert: exactly these columns are granted. */
+        Insert: {
+          /** Send it (crypto.randomUUID(), lower-case): photo paths and the WhatsApp link use it. */
+          id?: string;
+          type: Database['public']['Enums']['enquiry_type'];
+          /** 1 to 60 characters after trimming. */
+          name: string;
+          /** Any of 9719191710, +91 97191 91710, 09719191710: stored as 10 digits. Mobile numbers only (6-9 first). */
+          phone: string;
+          email?: string | null;
+          /** Up to 1000 characters. Required for part_request. */
+          message?: string | null;
+          car_make?: string | null;
+          car_model?: string | null;
+          car_year?: string | null;
+          /** Live products only. */
+          product_id?: string | null;
+          /** jump_start needs location_url or location_text. */
+          location_url?: string | null;
+          location_text?: string | null;
+          battery_details?: string | null;
+          offers_ok?: boolean;
+          /** Path only, starts with "/", no query string or hash. */
+          page_path: string;
+          /** Lower-case slug, 1 to 30 of a-z 0-9 _ (default 'form'). */
+          source?: string;
+          status?: never;
+          admin_note?: never;
+          created_at?: never;
+          updated_at?: never;
+        };
+        /** Admins may change status and admin_note only. */
+        Update: {
+          status?: Database['public']['Enums']['enquiry_status'];
+          admin_note?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'enquiries_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       /** Admin list screen. security_invoker: anon has no grant; non-admins see only live rows. */
@@ -604,6 +687,39 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      /** Admin enquiries screen. Admins only (security_invoker; anon has no grant). */
+      admin_enquiry_list: {
+        Row: {
+          id: string;
+          type: Database['public']['Enums']['enquiry_type'];
+          status: Database['public']['Enums']['enquiry_status'];
+          name: string;
+          phone: string;
+          email: string | null;
+          message: string | null;
+          car_make: string | null;
+          car_model: string | null;
+          car_year: string | null;
+          product_id: string | null;
+          product_code: string | null;
+          product_name: string | null;
+          location_url: string | null;
+          location_text: string | null;
+          battery_details: string | null;
+          offers_ok: boolean;
+          page_path: string;
+          source: string;
+          admin_note: string | null;
+          created_at: string;
+          updated_at: string;
+          /** Paths in the PRIVATE bucket enquiry-photos: pass to storage.from('enquiry-photos').createSignedUrls(paths, 3600). */
+          photo_paths: string[];
+          photo_count: number;
+          /** created_at + 90 days: the weekly job deletes the photos after this. */
+          photos_expire_at: string;
+        };
+        Relationships: [];
       };
     };
     Functions: {
@@ -689,7 +805,7 @@ export type Database = {
           last_tap: string;
         }[];
       };
-      /** Admin (and service_role). Sum of product_images.bytes. Show as MB with 1 MB = 1,000,000 bytes: "Storage used: X MB of 1,000 MB". */
+      /** Admin (and service_role). Sum of product_images.bytes plus enquiry-photos file sizes. Show as MB with 1 MB = 1,000,000 bytes: "Storage used: X MB of 1,000 MB". */
       storage_used_bytes: {
         Args: never;
         Returns: number;
@@ -704,10 +820,22 @@ export type Database = {
         Args: { p_limit?: number | null };
         Returns: { storage_path: string }[];
       };
+      /** SERVICE ROLE ONLY (weekly Worker). enquiry-photos files whose enquiry is over 90 days old or deleted; p_limit clamped to 1..1000. */
+      find_expired_enquiry_photos: {
+        Args: { p_limit?: number | null };
+        Returns: { storage_path: string }[];
+      };
+      /** Used by the upload policy on enquiry-photos. The site never needs to call it. */
+      enquiry_photo_upload_ok: {
+        Args: { p_name: string };
+        Returns: boolean;
+      };
     };
     Enums: {
       stock_status: 'in_stock' | 'on_order';
       enquiry_channel: 'whatsapp' | 'call';
+      enquiry_type: 'part_request' | 'jump_start' | 'workshop' | 'product' | 'other';
+      enquiry_status: 'new' | 'contacted' | 'closed';
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -738,6 +866,8 @@ export const Constants = {
     Enums: {
       stock_status: ['in_stock', 'on_order'],
       enquiry_channel: ['whatsapp', 'call'],
+      enquiry_type: ['part_request', 'jump_start', 'workshop', 'product', 'other'],
+      enquiry_status: ['new', 'contacted', 'closed'],
     },
   },
 } as const;
