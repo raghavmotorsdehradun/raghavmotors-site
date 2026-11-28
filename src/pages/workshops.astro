@@ -12,7 +12,7 @@ const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
 const MESSAGE = `Hi ${settings.shop_name}, I run a workshop and I am sending a parts list.`;
 const steps = [
-  'WhatsApp your parts list, or a photo of the job card.',
+  'WhatsApp your parts list.',
   'We check the list and pack your parts.',
   'Collect from the shop, or we send it to you.',
 ];
