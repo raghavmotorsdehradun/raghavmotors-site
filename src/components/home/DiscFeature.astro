@@ -1,0 +1,72 @@
+---
+/**
+ * The brake disc from the first dark hero, moved lower on the home page as the visual of the
+ * "range" block (owner: "the earlier one was also nice, so we can use it somewhere").
+ * Calmer than it was in the hero: as the block crosses the screen the disc turns slowly, rises a
+ * little against the scroll and grows slightly; the lime caliper rides with it and does not spin.
+ * Motion: src/scripts/home-motion.ts ([data-df], [data-df-rig], [data-df-disc]).
+ * No JS / reduced motion: a still disc at rest.
+ */
+import DiscArt from './DiscArt.astro';
+import Icon from '../Icon.astro';
+import { routes } from '../../lib/routes';
+import { story } from '../../content/shop';
+
+interface Props { idx: string; names: string[] }
+const { idx, names } = Astro.props;
+const list = names.slice(0, 3).map((n) => n.toLowerCase());
+const kinds = list.length ? `${list.join(', ')} and more` : '';
+---
+<section class="wrap df" data-df aria-labelledby="h-range">
+  <div class="art" aria-hidden="true">
+    <div class="glow" data-df-glow></div>
+    <div class="rig" data-df-rig>
+      <div class="disc" data-df-disc><DiscArt uid="df" /></div>
+      <svg class="caliper" viewBox="0 0 400 400" focusable="false">
+        <defs>
+          <linearGradient id="df-cal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E4FF6A" />
+            <stop offset="0.55" stop-color="#D4F542" />
+            <stop offset="1" stop-color="#8FA824" />
+          </linearGradient>
+        </defs>
+        <!-- annular sector, r 150..212, -68deg..-22deg (upper right) -->
+        <path d="M256.2 61.0 A150 150 0 0 1 339.1 143.8 L396.6 120.6 A212 212 0 0 0 279.4 3.4 Z" fill="url(#df-cal)" />
+        <path d="M272.8 50.8 A166 166 0 0 1 349.2 127.2" fill="none" stroke="#0B0B0C" stroke-opacity="0.35" stroke-width="2" />
+        <circle cx="309.5" cy="43.6" r="7" fill="#0B0B0C" opacity="0.55" />
+        <circle cx="356.4" cy="90.5" r="7" fill="#0B0B0C" opacity="0.55" />
+      </svg>
+    </div>
+  </div>
+  <div class="txt">
+    <p class="eyebrow"><span class="idx">{idx}</span>&ensp;The range</p>
+    <h2 id="h-range" class="t-section">Genuine or company&#8209;approved<span class="accent">.</span> Budget to premium<span class="accent">.</span></h2>
+    <p class="lede">{story.range}{kinds && <> For {kinds}.</>}</p>
+    <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+  </div>
+</section>
+
+<style>
+  .df { padding-top: var(--section-gap); display: grid; gap: 8px; overflow-x: clip; content-visibility: auto; contain-intrinsic-size: auto 720px; }
+  .art { position: relative; height: 320px; margin-inline: calc(var(--gutter) * -1); overflow: hidden; --d: 280px; }
+  .glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(closest-side, rgba(255, 238, 210, 0.16), rgba(255, 238, 210, 0.04) 60%, rgba(11, 11, 12, 0) 100%);
+    pointer-events: none; will-change: opacity;
+  }
+  .rig { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform; }
+  .disc { position: absolute; inset: 0; will-change: transform; }
+  .disc :global(svg) { width: 100%; height: 100%; }
+  .caliper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55)); }
+  .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .txt .eyebrow { margin: 0; }
+  .lede { color: var(--text-2); max-width: 42ch; }
+  @media (max-width: 374px) { .art { height: 290px; --d: 250px; } }
+  @media (min-width: 768px) {
+    .df { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .art { order: 2; height: 460px; margin-inline: 0; --d: min(380px, 40vw); overflow: visible; }
+    .txt { gap: 18px; }
+    .lede { font-size: var(--t-lede); }
+  }
+  @media (min-width: 1200px) { .art { height: 540px; --d: 460px; } }
+</style>

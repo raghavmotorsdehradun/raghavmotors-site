@@ -1,100 +1,157 @@
 /**
- * Home page scroll motion. Transform and opacity only, one passive scroll listener, one
- * requestAnimationFrame write per frame, no layout reads while scrolling (geometry is measured
- * once and on resize). Each effect runs only while its section is near the viewport
- * (IntersectionObserver). Numbers come from design-handoff.md (y = scrollY):
- *   rig    translateY(y*0.45) scale(1 + min(1, y/600)*0.25)   (disc + lime caliper drop and grow)
- *   disc   rotate(y*0.25deg) inside the rig (the caliper does not spin)
- *   glow   opacity 1 - min(1, y/600)*0.6
- *   text   translateY(y*-0.15) opacity max(0, 1 - y/380)
- *   photo  drifts +-20px against the scroll
- *   band   headline slides left up to -330px (mobile) while the band crosses the screen
- * prefers-reduced-motion: nothing is attached, the page is static and fully visible.
+ * Home page scroll motion, through the shared scroll engine (one passive listener, one rAF write
+ * per frame, each effect only while its section is near the screen, transform / opacity only, no
+ * layout reads while scrolling). prefers-reduced-motion: nothing is attached.
+ *
+ * HERO (src/components/home/Hero.astro). Timings come from the measured top of the call-out
+ * labels, so the call-outs are gone before they could reach the header on any screen:
+ *   stage    drifts down at 0.18x (the car stays a little longer than the page)
+ *   scan     lime line crosses the drawing over [0, 55%] of the release point, lighting call-outs
+ *   release  call-outs fade and lift over [62%, 100%] of the release point, the blueprint lines
+ *            over [55%, 85%]
+ *   drive    from 70% of the release point the car accelerates forward (ease-in) and is out of
+ *            frame before its roof could reach the header
+ *   floor    three hairlines stream left at 0.9x / 1.6x / 2.6x the scroll
+ *   grid     drifts at 0.3x and dims as the blueprint releases
+ *   band     the category band (Marquee) fades out in the last 90px before the header
+ *   words    lift at -0.18x and are faded out by the time the headline would reach the header
+ * RANGE (DiscFeature.astro): the disc turns 0.12deg per px scrolled, the rig rises 28px against
+ *   the scroll across the screen and grows 4%; the glow follows.
+ * WORKSHOP BAND: the headline slides left while the band crosses the screen (max 330px on phones).
+ * FEATURED: the photo drifts +-20px against the scroll.
  */
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const q = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
+import { docTop, f1, f3, onScroll, prog } from './scroll-engine';
 
-const heroEl = q('[data-hero]');
-const rig = q('[data-rig]');
-const disc = q('[data-disc]');
-const glow = q('[data-glow]');
-const copy = q('[data-hero-copy]');
-const band = q('[data-band]');
-const bandText = q('[data-band-text]');
-const feat = q('[data-feat]');
-const featImg = q('[data-feat-img]');
+const q = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s) as T | null;
 
-function start() {
-  let y = window.scrollY;
-  let vh = window.innerHeight;
-  let heroOn = true;
-  let bandOn = false;
-  let featOn = false;
-  let queued = false;
-  // cached geometry (document coordinates)
-  let bandTop = 0;
-  let bandRange = 0;
-  let featMid = 0;
-  let featHalf = 0;
+/* ---------- hero ---------- */
+const hero = q('[data-hero]');
+if (hero) {
+  const stage = q('[data-stage]', hero);
+  const grid = q('[data-grid]', hero);
+  const bp = q<SVGElement>('[data-bp]', hero);
+  const car = q('[data-car]', hero);
+  const scan = q('[data-scan]', hero);
+  const labelsEl = q('[data-labels]', hero);
+  const copy = q('[data-hero-copy]', hero);
+  const header = q('.site-header');
+  const fls = [...hero.querySelectorAll<HTMLElement>('[data-fl]')].map((el) => ({ el, v: Number(el.dataset.fl) || 1 }));
+  const labs = [...hero.querySelectorAll<HTMLElement>('[data-lab]')].map((el) => ({
+    el,
+    lead: hero.querySelector<SVGGElement>(`[data-lead="${el.dataset.lab}"]`),
+    x: Number(el.dataset.x),
+    on: false,
+  }));
+  const K = 0.18;
+  const h1 = q('h1', hero);
+  const bandEl = q('.hero-band', hero);
+  let bandOut = 1e9; // scroll y at which the band reaches the header
+  let release = 300; // scroll y by which the call-outs are gone
+  let gone = 600;    // scroll y by which the car has left (before its roof reaches the header)
+  let words = 300;   // scroll y by which the words have faded (headline clear of the header)
 
-  const measure = () => {
-    vh = window.innerHeight;
-    const sy = window.scrollY;
-    if (band && bandText) {
-      bandTop = band.getBoundingClientRect().top + sy;
-      // distance the headline overflows its section, capped at the mobile 330px
-      const over = Math.max(0, bandText.scrollWidth - bandText.clientWidth);
-      bandRange = window.innerWidth < 768 ? Math.min(330, over) : over;
+  onScroll(hero, (y, _vh, vw) => {
+    const scanP = prog(y, 4, release * 0.55);
+    const rel = prog(y, release * 0.62, release);
+    const bpOut = prog(y, release * 0.55, release * 0.85);
+    const drive = prog(y, release * 0.7, gone);
+    const fade = f3(1 - rel);
+    if (stage) stage.style.transform = `translate3d(0,${f1(y * K)}px,0)`;
+    if (grid) { grid.style.transform = `translate3d(0,${f1(y * 0.3)}px,0)`; grid.style.opacity = f3(1 - rel * 0.65); }
+    if (scan) {
+      scan.style.transform = `translate3d(${f3(scanP * 100)}%,0,0)`;
+      scan.style.opacity = f3(scanP > 0 && scanP < 1 ? Math.min(1, scanP * 8, (1 - scanP) * 8) : 0);
     }
-    if (feat) {
-      const r = feat.getBoundingClientRect();
-      featMid = r.top + sy + r.height / 2;
-      featHalf = r.height / 2;
+    for (const l of labs) {
+      const on = scanP >= l.x;
+      if (on !== l.on) { l.on = on; l.el.classList.toggle('lit', on); l.lead?.classList.toggle('lit', on); }
     }
-  };
-
-  const frame = () => {
-    queued = false;
-    if (heroOn && rig && disc && glow && copy) {
-      const p = Math.min(1, y / 600);
-      rig.style.transform = `translate3d(0,${(y * 0.45).toFixed(1)}px,0) scale(${(1 + p * 0.25).toFixed(3)})`;
-      disc.style.transform = `rotate(calc(var(--disc-rot) + ${(y * 0.25).toFixed(1)}deg))`;
-      glow.style.opacity = (1 - p * 0.6).toFixed(2);
-      copy.style.transform = `translate3d(0,${(y * -0.15).toFixed(1)}px,0)`;
-      copy.style.opacity = Math.max(0, 1 - y / 380).toFixed(2);
+    if (labelsEl) { labelsEl.style.opacity = fade; labelsEl.style.transform = `translate3d(0,${f1(rel * -12)}px,0)`; }
+    if (bp) bp.style.opacity = f3(1 - bpOut);
+    if (bandEl) bandEl.style.opacity = f3(1 - prog(y, bandOut - 90, bandOut));
+    if (car) car.style.transform = `translate3d(${f1(drive * drive * vw * 1.05)}px,0,0)`;
+    for (const f of fls) f.el.style.transform = `translate3d(${f1(-((y * f.v) % 120))}px,0,0)`;
+    if (copy) {
+      copy.style.transform = `translate3d(0,${f1(y * -0.18)}px,0)`;
+      copy.style.opacity = f3(1 - prog(y, words * 0.15, words));
     }
-    if (bandOn && bandText) {
-      const x = Math.min(bandRange, Math.max(0, (y + vh - bandTop) * 0.45));
-      bandText.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
+  }, () => {
+    // highest visible label (viewport-independent: measured with the page at its current scroll)
+    let top = Infinity;
+    for (const l of labs) {
+      const r = l.el.getBoundingClientRect();
+      if (r.height > 0) top = Math.min(top, r.top + window.scrollY);
     }
-    if (featOn && featImg) {
-      const rel = Math.max(-1, Math.min(1, (featMid - (y + vh / 2)) / (vh / 2 + featHalf)));
-      featImg.style.transform = `translate3d(0,${(rel * 20).toFixed(1)}px,0) scale(1.14)`;
-    }
-  };
-  const schedule = () => {
-    if (!queued) { queued = true; requestAnimationFrame(frame); }
-  };
-  addEventListener('scroll', () => { y = window.scrollY; schedule(); }, { passive: true });
-  addEventListener('resize', () => { measure(); y = window.scrollY; schedule(); }, { passive: true });
-
-  measure();
-  if ('IntersectionObserver' in window) {
-    const watch = (el: Element | null, set: (on: boolean) => void) => {
-      if (!el) return;
-      new IntersectionObserver((es) => { for (const e of es) set(e.isIntersecting); schedule(); }, { rootMargin: '100px 0px' }).observe(el);
-    };
-    watch(heroEl, (on) => (heroOn = on));
-    watch(band, (on) => (bandOn = on));
-    watch(feat, (on) => (featOn = on));
-  } else {
-    heroOn = bandOn = featOn = true;
-  }
-  // fonts and late layout can move the cached positions
-  document.fonts?.ready.then(() => { measure(); schedule(); });
-  addEventListener('load', () => { measure(); schedule(); });
-  schedule();
+    const head = header?.offsetHeight ?? 60;
+    // stage moves down at K, so a label's screen top is top - y(1 - K): it reaches the header at
+    // (top - head - gap) / (1 - K). Measured against the resting layout (undo the current shift).
+    const shift = window.scrollY * K;
+    release = Number.isFinite(top) ? Math.max(140, (top - shift - head - 56) / (1 - K)) : Math.max(140, window.innerHeight * 0.35);
+    const cr = car?.getBoundingClientRect();
+    // the car's roof (drawing y 28) sits 53% down the plate box (y -60..106)
+    const roof = cr ? cr.top + window.scrollY - shift + cr.height * 0.53 : top + 120;
+    gone = Math.max(release * 1.2, (roof - head) / (1 - K));
+    // copy moves up at 0.18x: its headline's last line clears the header at (bottom - head) / 1.18
+    const hb = h1 ? h1.getBoundingClientRect().bottom + window.scrollY * 1.18 : 0;
+    words = Math.max(160, (hb - head) / 1.18);
+    // the band scrolls with the page: gone by the time it reaches the header
+    bandOut = bandEl ? bandEl.getBoundingClientRect().top + window.scrollY - head : 1e9;
+  });
 }
 
-if (!reduceMotion.matches) start();
+/* ---------- range: the brake disc, calmer ---------- */
+const df = q('[data-df]');
+if (df) {
+  const rig = q('[data-df-rig]', df);
+  const disc = q('[data-df-disc]', df);
+  const glow = q('[data-df-glow]', df);
+  let mid = 0;
+  let half = 1;
+  onScroll(df, (y, vh) => {
+    // -1 (block below the screen) .. 0 (centred) .. 1 (above)
+    const rel = Math.max(-1, Math.min(1, (y + vh / 2 - mid) / (vh / 2 + half)));
+    const near = 1 - Math.abs(rel);
+    if (rig) rig.style.transform = `translate3d(0,${f1(rel * -28)}px,0) scale(${f3(0.96 + near * 0.08)})`;
+    if (disc) disc.style.transform = `rotate(${f1((y + vh - mid) * 0.12)}deg)`;
+    if (glow) glow.style.opacity = f3(0.5 + near * 0.5);
+  }, () => {
+    const art = df.querySelector('.art') ?? df;
+    const r = art.getBoundingClientRect();
+    mid = r.top + window.scrollY + r.height / 2;
+    half = r.height / 2;
+  });
+}
+
+/* ---------- workshop band headline ---------- */
+const band = q('[data-band]');
+const bandText = q('[data-band-text]');
+if (band && bandText) {
+  let top = 0;
+  let range = 0;
+  onScroll(band, (y, vh) => {
+    const x = Math.min(range, Math.max(0, (y + vh - top) * 0.45));
+    bandText.style.transform = `translate3d(${f1(-x)}px,0,0)`;
+  }, () => {
+    top = docTop(band);
+    const over = Math.max(0, bandText.scrollWidth - bandText.clientWidth);
+    range = window.innerWidth < 768 ? Math.min(330, over) : over;
+  });
+}
+
+/* ---------- featured photo ---------- */
+const feat = q('[data-feat]');
+const featImg = q('[data-feat-img]');
+if (feat && featImg) {
+  let mid = 0;
+  let half = 1;
+  onScroll(feat, (y, vh) => {
+    const rel = Math.max(-1, Math.min(1, (mid - (y + vh / 2)) / (vh / 2 + half)));
+    featImg.style.transform = `translate3d(0,${f1(rel * 20)}px,0) scale(1.14)`;
+  }, () => {
+    const r = feat.getBoundingClientRect();
+    mid = r.top + window.scrollY + r.height / 2;
+    half = r.height / 2;
+  });
+}
+
 export {};

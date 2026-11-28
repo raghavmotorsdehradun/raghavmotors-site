@@ -5,6 +5,7 @@ import PageBand from '../components/catalogue/PageBand.astro';
 import RequestBox from '../components/catalogue/RequestBox.astro';
 import Icon from '../components/Icon.astro';
 import CategoryArt from '../components/home/CategoryArt.astro';
+import Marquee from '../components/Marquee.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
@@ -19,6 +20,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'All categories', path: routes.categories }])]}>
   <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'All categories' }]}
     text="Pick a category, then narrow by car." />
+  <Marquee items={tree.map((c) => c.name)} size="md" speed={80} rate={0.25} class="cat-band" />
   <section class="wrap block" aria-label="Categories">
     {tree.length === 0 && <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>}
     <ul class="cats" role="list">
@@ -70,6 +72,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     .bin:hover .art { transform: translateY(-4px); }
     .bin:hover :global(.go) { color: var(--accent); transform: translate(2px, -2px); }
   }
+  :global(.cat-band) { padding-block: 14px; border-bottom: var(--rule); }
   .none { padding: 32px 0; color: var(--text-muted); }
   .end { padding-top: 40px; }
   @media (min-width: 768px) {

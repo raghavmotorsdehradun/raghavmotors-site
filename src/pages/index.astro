@@ -1,13 +1,16 @@
 ---
 /**
  * HOME, review round 2 (dark theme). Not search-first: search is the header icon.
- * Order: hero -> jump-start pointer -> categories -> shop by car (+ featured) -> also at the shop
- * (accessories, batteries, services) -> workshop band -> reviews -> family + delivery -> visit.
+ * Order: hero -> jump-start pointer -> categories -> shop by car (+ featured) -> the range (brake
+ * disc) -> also at the shop (accessories, batteries, services) -> workshop band -> reviews ->
+ * delivery places band -> family + delivery -> visit.
  * Shop facts come from shop_settings and src/content; categories / cars / parts from the data
  * layer (SAMPLE fixtures or Supabase). Scroll motion: src/scripts/home-motion.ts.
  */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
+import DiscFeature from '../components/home/DiscFeature.astro';
+import Marquee from '../components/Marquee.astro';
 import CategoryArt from '../components/home/CategoryArt.astro';
 import Icon from '../components/Icon.astro';
 import PartImage from '../components/PartImage.astro';
@@ -54,7 +57,7 @@ if (accessories) blurb[accessories.id] = accessories.description || 'Accessories
 if (batteries) blurb[batteries.id] = batteries.description || 'Battery change and replacement.';
 ---
 <Base settings={settings} headerTone="hero" footerFacts={false}>
-  <Hero settings={settings} />
+  <Hero settings={settings} tree={tree} />
 
   <a class="js-strip" href={routes.jumpStart}>
     <span class="wrap js-in">
@@ -82,7 +85,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
   )}
 
   {cats.length > 0 && (
-    <section class="wrap block" data-reveal aria-labelledby="h-cat">
+    <section class="wrap block cv" data-reveal aria-labelledby="h-cat">
       <div class="sec-head">
         <div>
           <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Parts</p>
@@ -107,7 +110,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
   )}
 
   {(makes.length > 0 || featured) && (
-    <div class="wrap pair" data-pair={makes.length > 0 && featured ? 'two' : 'one'}>
+    <div class="wrap pair cv" data-pair={makes.length > 0 && featured ? 'two' : 'one'}>
       {makes.length > 0 && (
         <section class="block" data-reveal aria-labelledby="h-car">
           <div class="sec-head">
@@ -149,7 +152,9 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </div>
   )}
 
-  <section class="wrap block also" data-reveal aria-labelledby="h-also">
+  <DiscFeature idx={idx()} names={tree.map((c) => c.name)} />
+
+  <section class="wrap block also cv" data-reveal aria-labelledby="h-also">
     <div class="sec-head">
       <div>
         <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;More than parts</p>
@@ -184,7 +189,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </div>
   </section>
 
-  <section class="band" data-band aria-labelledby="h-band">
+  <section class="band cv" data-band aria-labelledby="h-band">
     <div class="wrap band-in">
       <p class="eyebrow">For workshops and garages</p>
       <h2 id="h-band" class="b-head" data-band-text>Send the list. We'll have it packed<span class="accent">.</span></h2>
@@ -196,7 +201,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
   </section>
 
   {shown.length > 0 && (
-    <section class="wrap block reviews" data-reveal aria-labelledby="h-rev">
+    <section class="wrap block reviews cv" data-reveal aria-labelledby="h-rev">
       <div class="rev-head">
         <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Reviews</p>
         <h2 id="h-rev" class="rev-score">
@@ -219,7 +224,9 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </section>
   )}
 
-  <div class="wrap duo">
+  <Marquee items={[delivery.local, ...delivery.sentTo]} size="lg" tone="soft" speed={55} rate={0.3} reverse class="places-band" />
+
+  <div class="wrap duo cv">
     <section class="block family" data-reveal aria-labelledby="h-fam">
       <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;The family</p>
       <h2 id="h-fam" class="t-section">Three generations on Rajpur Road</h2>
@@ -228,7 +235,6 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
           <li><span class="t-mark mono">{t.mark}</span><span class="t-text">{t.text}</span></li>
         ))}
       </ol>
-      <p class="range">{story.range}</p>
     </section>
     <section class="block areas" data-reveal aria-labelledby="h-areas">
       <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Delivery</p>
@@ -240,7 +246,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </section>
   </div>
 
-  <div class="wrap duo last">
+  <div class="wrap duo last cv">
     <section class="block req" data-reveal aria-labelledby="h-req">
       <h2 id="h-req" class="t-section">Can't find your part?<br />Ask us.</h2>
       <p class="lede">Tell us your car, year and the part. A photo of the old part helps.</p>
@@ -287,6 +293,9 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
 <style>
   .block { padding-top: var(--section-gap); }
   .head-link { display: none; }
+  /* below-the-fold sections skip style, layout and paint until they near the screen, so the
+     first paint (the hero headline, LCP) does not pay for the whole page */
+  .cv { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 
   /* ---- jump-start pointer: one quiet line, not a takeover ---- */
   .js-strip {
@@ -393,13 +402,13 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
   .who { font-size: var(--t-small); color: var(--text-muted); } /* names exactly as on Google: no case change */
   .who::before { content: '— '; }
 
-  /* ---- family + delivery ---- */
+  /* ---- delivery places band (moving text) + family + delivery ---- */
+  :global(.places-band) { margin-top: var(--section-gap); padding-block: 18px; border-top: var(--rule); border-bottom: var(--rule); }
   .family .eyebrow, .areas .eyebrow { margin-bottom: 12px; }
   .timeline { list-style: none; margin: 24px 0 0; padding: 0; border-top: var(--rule); }
   .timeline li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 14px 0; border-bottom: var(--rule); align-items: baseline; }
   .t-mark { font-size: 12px; color: var(--accent); letter-spacing: 0.02em; }
   .t-text { color: var(--text); }
-  .range { margin-top: 16px; color: var(--text-2); max-width: 44ch; }
   .places { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .places li { border: 1px solid var(--line-strong); padding: 8px 12px; font-size: 15px; }
   .more-places { margin-top: 14px; }
