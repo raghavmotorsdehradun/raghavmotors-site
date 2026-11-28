@@ -6,6 +6,7 @@ import { AppError, MSG, run, toAppError } from './errors';
 import { PAGE_SIZE } from './types';
 import type { AdminData, ListRow, ProductFull, ProductInput, Settings, TapStat } from './types';
 import type { FitmentInput } from '../../lib/database.types';
+import { makeEnquiries } from './enquiries-supabase';
 
 const LIST_COLS =
   'id, code, name, slug, part_number, stock, is_visible, is_featured, deleted_at, category_id, category_name, parent_category_id, parent_category_name, brand_id, brand_name, photo_count, cover_thumb, not_live_reason, updated_at, last_edited_by';
@@ -257,6 +258,8 @@ export function createSupabaseData(): AdminData {
         return Number(n) || 0;
       },
     },
+
+    enquiries: makeEnquiries(sb),
 
     photos: {
       async upload(productId, file, sortOrder) {
