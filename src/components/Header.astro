@@ -13,7 +13,7 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import ContactLink from './ContactLink.astro';
 import { NAV, routes } from '../lib/routes';
-import { GENERAL_MESSAGE } from '../lib/whatsapp';
+import { GENERAL_MESSAGE, waHref } from '../lib/whatsapp';
 import { displayPhone, telHref } from '../lib/format';
 import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
@@ -59,7 +59,12 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       <a class="icon-btn search-btn" href={routes.search()} aria-label="Search parts" data-search-open>
         <Icon name="search" size={21} />
       </a>
-      <a class="desk-call mono" href={telHref(settings.phone)} data-tap="call" data-source={tapSource}>{displayPhone(settings.phone)}</a>
+      <a class="desk-call" href={telHref(settings.phone)} data-tap="call" data-source={tapSource} aria-label={`Call ${displayPhone(settings.phone)}`}>
+        <Icon name="phone" size={16} stroke={1.8} /><span class="mono">{displayPhone(settings.phone)}</span>
+      </a>
+      <a class="desk-wa" href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source={tapSource}>
+        <Icon name="whatsapp" size={16} stroke={1.8} />WhatsApp
+      </a>
       <details class="menu" data-menu>
         <summary class="icon-btn" aria-label="Menu">
           <Icon name="menu" class="i-open" />
@@ -218,7 +223,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       min-height: var(--target); display: inline-flex; align-items: center; gap: 6px;
       transition: color var(--dur-fast) var(--ease-out);
     }
-    .desk-nav a:hover, .desk-call:hover { color: var(--text); }
+    .desk-nav a:hover { color: var(--text); }
     .desk-nav a[aria-current='page'] { color: var(--text); }
     .desk-nav a[aria-current='page']::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--accent);
@@ -226,7 +231,15 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     .desk-js :global(svg) { color: var(--accent); }
     .sample-tag { margin-right: 0; margin-left: 12px; }
     .search-btn { margin-right: 10px; }
-    .desk-call { display: inline-flex; font-size: 14px; margin-right: 16px; color: var(--text); }
+    .desk-call {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 40px; padding: 0 14px; margin-right: 10px;
+      border: 1.5px solid var(--accent); color: var(--text); font-size: 14px;
+      min-height: 0;
+    }
+    .desk-call :global(svg) { color: var(--accent); }
+    .desk-call:hover { background: var(--accent); color: #0b0b0c; }
+    .desk-call:hover :global(svg) { color: #0b0b0c; }
     .desk-wa {
       display: inline-flex; align-items: center; gap: 6px;
       height: 40px; padding: 0 14px; margin-right: 10px;
