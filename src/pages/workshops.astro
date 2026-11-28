@@ -1,13 +1,14 @@
 ---
 /** Workshops and bulk (WirePublic page 6). Delivery areas given by the owner on 28 Nov 2026. */
 import Base from '../layouts/Base.astro';
-import ContactLink from '../components/ContactLink.astro';
 import Placeholder from '../components/enquiry/Placeholder.astro';
 import Icon from '../components/Icon.astro';
+import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import { getData } from '../lib/data';
 import { SAMPLE_MODE } from '../lib/config';
 import { routes } from '../lib/routes';
 import { telHref, displayPhone } from '../lib/format';
+import { waHref } from '../lib/whatsapp';
 
 const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
@@ -38,11 +39,14 @@ const steps = [
         ))}
       </ol>
       <p class="reach">We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
-      <div class="cta">
-        <!-- E1: EnquiryFields -->
-        <ContactLink channel="whatsapp" source="workshops" whatsapp={settings.whatsapp} text={MESSAGE} label="Send your list on WhatsApp" />
-        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call <span class="mono">{displayPhone(settings.phone)}</span></a>
-      </div>
+      <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
+        <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
+        <p class="status" data-send-status role="status" aria-live="polite"></p>
+        <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} stroke={1.8} /><span data-send-label>Send your list on WhatsApp</span>
+        </a>
+        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
+      </form>
       <p class="t-label hrs">{settings.supply_note}. {settings.hours_text}.</p>
     </div>
   </div>
@@ -61,6 +65,7 @@ const steps = [
       </ul>
     </section>
   )}
+  <script>import '../scripts/workshops-form';</script>
 </Base>
 <style>
   .sec-head > div { display: flex; flex-direction: column; gap: 14px; }
@@ -70,8 +75,13 @@ const steps = [
   .steps { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
   .steps li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: var(--rule); font-size: 17px; line-height: 1.4; }
   .n { color: var(--accent); padding-top: 3px; font-size: 12px; letter-spacing: 0.04em; }
-  .cta { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-  .cta :global(.btn-wa) { min-height: 56px; }
+  .cta { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+  .enq-wrap { display: none; }
+  :global(html.js) .enq-wrap { display: block; margin-bottom: 4px; }
+  .send { min-height: 60px; font-size: 17px; gap: 10px; }
+  .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
+  .status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
+  .status:empty { display: none; }
   .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; color: var(--text-2); gap: 8px; }
   .call .mono { font-size: 15px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
   .hrs { line-height: 1.45; }

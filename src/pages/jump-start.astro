@@ -9,6 +9,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
+import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
+import { withEnquiry } from '../components/enquiry/message';
 import { jumpMessage, MAPS_LINK } from '../components/jump/message';
 import { jumpStart } from '../content/shop';
 import { getData } from '../lib/data';
@@ -29,7 +31,8 @@ const f = {
   batteryBrand: get('bb', 60),
   batteryAge: get('ba', 40),
 };
-const message = jumpMessage(f);
+const name = get('name', 60);
+const message = withEnquiry(jumpMessage(f), { name });
 const sendHref = waHref(settings.whatsapp, message);
 const modelsByMake = Object.fromEntries(makes.map((m) => [m.name, m.models.map((x) => x.name)]));
 const listModels = modelsByMake[f.make] ?? [];
@@ -123,8 +126,10 @@ const facts = [
           <span class="msg" data-preview>{message}</span>
         </div>
 
-        <!-- E1: EnquiryFields -->
-        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="other" target="_blank" rel="noopener">
+        <EnquiryFields prefix="js" required={false} nameValue={name} hint="Add your name and number if you can, so the shop can call you back. WhatsApp sends either way." />
+
+        <p class="status send-status" data-send-status role="status" aria-live="polite"></p>
+        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="jump_start" target="_blank" rel="noopener">
           <Icon name="whatsapp" size={22} stroke={1.8} /><span>Send on WhatsApp</span>
         </a>
         <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message above' : 'Add these details to the message'}</button>
@@ -134,9 +139,9 @@ const facts = [
         <h2 id="call-h" class="t-sub">Or call</h2>
         <p class="note">{jumpStart.availability}. {jumpStart.coverage}.</p>
         <div class="call-list">
-          <ContactLink channel="call" source="other" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+          <ContactLink channel="call" source="jump_start" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
           {alt && (
-            <a class="btn-call" href={telHref(alt)} data-tap="call" data-source="other">
+            <a class="btn-call" href={telHref(alt)} data-tap="call" data-source="jump_start">
               <Icon name="phone" size={18} stroke={1.8} /><span>Call {displayPhone(alt)}</span>
             </a>
           )}
@@ -203,6 +208,8 @@ const facts = [
   .preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: var(--rule); padding: 14px 16px; }
   .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
   .send { min-height: 64px; font-size: 18px; gap: 10px; }
+  .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
+  .send-status { margin: 0 0 -10px; }
   .nojs-only { display: none; justify-content: center; }
   :global(html:not(.js)) .nojs-only { display: flex; }
   .js-only { display: none; }

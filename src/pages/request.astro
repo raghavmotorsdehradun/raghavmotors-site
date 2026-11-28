@@ -1,14 +1,18 @@
 ---
 /**
- * Request a part (MockRequest.dc.html). Works without JS: the form is a GET to /request that
- * re-renders the preview and a ready wa.me link. request-form.ts updates both as you type.
- * Prefill: ?part= ?q= ?category= (part), ?make= ?model= ?year= ?pn=
+ * Request a part, review round 2 (package E1): dark, with the shared details fields, up to 5
+ * photos, and a saved enquiry. Works without JS: the form is a GET to /request that re-renders
+ * the preview and a ready wa.me link (no saving and no photos without JS).
+ * Prefill: ?part= ?q= ?category= (part), ?make= ?model= ?year= ?pn= ?name=
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { requestMessage } from '../components/enquiry/message';
+import ContactLink from '../components/ContactLink.astro';
+import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
+import PhotoPicker from '../components/enquiry/PhotoPicker.astro';
+import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { getData } from '../lib/data';
-import { displayPhone, telHref } from '../lib/format';
+import { altPhone, displayPhone, telHref } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 
@@ -20,15 +24,17 @@ const f = {
   make: get('make'),
   model: get('model'),
   year: get('year', 4).replace(/\D/g, ''),
-  part: get('part', 300) || get('q', 300) || get('category', 300),
+  part: get('part', 600) || get('q', 600) || get('category', 600),
   pn: get('pn', 60),
+  name: get('name', 60),
 };
-const message = requestMessage(f);
+const message = withEnquiry(requestMessage(f), { name: f.name });
 const ready = f.part.length > 0;
 const sendHref = ready ? waHref(settings.whatsapp, message) : '#part';
 const modelsByMake = Object.fromEntries(makes.map((m) => [m.name, m.models.map((x) => x.name)]));
 const listModels = modelsByMake[f.make] ?? [];
 const submitted = sp.has('make') || sp.has('part') || sp.has('model');
+const alt = altPhone(settings);
 ---
 <Base
   showBar={false}
@@ -37,18 +43,18 @@ const submitted = sp.has('make') || sp.has('part') || sp.has('model');
   description={`Can't find your part? Tell ${settings.shop_name} the car and the part. We reply on WhatsApp.`}
   back={{ href: routes.home, label: 'Home' }}
 >
-  <section class="band on-dark" data-tone="dark">
+  <section class="band">
     <div class="wrap">
-      <p class="label">Request a part</p>
+      <p class="eyebrow">Request a part</p>
       <h1 class="t-page">Can't find your part?<br />Ask us.</h1>
-      <p class="lead">Tell us the car and the part. We reply on WhatsApp.</p>
+      <p class="t-lede">Tell us the car and the part. We reply on WhatsApp.</p>
     </div>
   </section>
 
   <div class="wrap layout">
     <form
       method="get"
-      action={routes.request}
+      action={`${routes.request}#send`}
       class="form"
       data-request-form
       data-wa={settings.whatsapp}
@@ -56,87 +62,113 @@ const submitted = sp.has('make') || sp.has('part') || sp.has('model');
     >
       <div class="pair">
         <div class="field">
-          <label for="make">Car make</label>
-          <select id="make" name="make">
+          <label class="field-label" for="make">Car make</label>
+          <select id="make" name="make" class="input sel">
             <option value="">Choose make</option>
             {makes.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
             <option value="Other" selected={f.make === 'Other'}>Other</option>
           </select>
         </div>
         <div class="field">
-          <label for="model">Model</label>
-          <input id="model" name="model" value={f.model} list="models" autocomplete="off" autocapitalize="words" />
+          <label class="field-label" for="model">Model</label>
+          <input id="model" name="model" class="input" value={f.model} list="models" maxlength="60" autocomplete="off" autocapitalize="words" />
           <datalist id="models">{listModels.map((n) => <option value={n} />)}</datalist>
         </div>
       </div>
       <div class="field">
-        <label for="year">Year</label>
-        <input id="year" name="year" value={f.year} inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+        <label class="field-label" for="year">Year</label>
+        <input id="year" name="year" class="input" value={f.year} inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
       </div>
       <div class="field">
-        <label for="part">Part you need</label>
-        <textarea id="part" name="part" rows="3" required aria-describedby="part-help part-err">{f.part}</textarea>
-        <span id="part-help" class="help">A part number or a photo of the old part helps. You can add the photo in WhatsApp.</span>
-        <span id="part-err" class="err" role="alert" hidden>Tell us which part you need.</span>
+        <label class="field-label" for="part">Part you need</label>
+        <textarea id="part" name="part" class="input" rows="3" maxlength="600" required aria-describedby="part-help part-err">{f.part}</textarea>
+        <span id="part-help" class="help">A part number or a photo of the old part helps.</span>
+        <p id="part-err" class="err" role="alert" hidden>Tell us which part you need.</p>
       </div>
       <div class="field">
-        <label for="pn">Part number <span class="opt">(optional)</span></label>
-        <input id="pn" name="pn" value={f.pn} class="mono-in" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        <label class="field-label" for="pn">Part number <span class="opt">(optional)</span></label>
+        <input id="pn" name="pn" class="input mono-in" value={f.pn} maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" />
       </div>
+
+      <PhotoPicker />
+
+      <EnquiryFields prefix="rq" nameValue={f.name} />
 
       <div class="preview" aria-live="polite">
-        <span class="t-label">WhatsApp will open with</span>
-        <span class="msg" data-preview>{ready ? `"${message}"` : 'Type the part you need and your message appears here.'}</span>
+        <span class="eyebrow">WhatsApp will open with</span>
+        <span class="msg" data-preview>{ready ? message : 'Type the part you need and your message appears here.'}</span>
       </div>
 
-      <a class="btn-wa send" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
-        <Icon name="whatsapp" size={20} stroke={1.8} /><span>Send on WhatsApp</span>
-      </a>
-      <button type="submit" class="nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>
-      <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="cant_find">
-        Or call the shop: <span class="mono">{displayPhone(settings.phone)}</span>
-      </a>
+      <div class="actions">
+        <p class="status" data-send-status role="status" aria-live="polite"></p>
+        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
+          <Icon name="whatsapp" size={22} stroke={1.8} /><span data-send-label>Send on WhatsApp</span>
+        </a>
+        <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>
+      </div>
     </form>
 
-    <aside class="after" aria-label="Opening hours">
-      <p class="a-h">{settings.supply_note}</p>
-      <p class="a-t">{settings.hours_text}.</p>
+    <aside class="after" aria-labelledby="after-h">
+      <h2 id="after-h" class="t-sub">Prefer to talk?</h2>
+      <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
+      <div class="call-list">
+        <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call the shop ${displayPhone(settings.phone)}`} />
+        {alt && (
+          <a class="btn-call" href={telHref(alt)} data-tap="call" data-source="cant_find">
+            <Icon name="phone" size={18} stroke={1.8} /><span>Call {displayPhone(alt)}</span>
+          </a>
+        )}
+      </div>
     </aside>
   </div>
   <script>import '../scripts/request-form';</script>
 </Base>
 <style>
-  .band { background: var(--hero-bg); color: var(--hero-ink); padding: 32px 0 28px; }
-  .label { font-size: 13px; color: var(--hero-muted); margin-bottom: 10px; }
-  .lead { margin-top: 14px; color: var(--hero-muted); max-width: 46ch; }
-  .layout { display: grid; gap: 28px; padding-top: 24px; }
-  .form { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
+  .band {
+    position: relative; overflow: hidden; background: var(--stage); border-bottom: var(--rule);
+    padding-block: 28px 32px;
+  }
+  .band::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 90% at 50% -10%, var(--stage-glow), transparent 70%);
+  }
+  .band .wrap { position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .band .t-lede { max-width: 34em; }
+  .layout { display: grid; gap: 40px; padding-block: 28px 40px; }
+  .form { display: flex; flex-direction: column; gap: 22px; max-width: 560px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  label { font-size: 13px; color: var(--muted); }
-  .opt { color: var(--muted); }
-  select, input, textarea { border-radius: 0; background: var(--white); color: var(--ink); font-size: 17px; }
-  select, input { height: 52px; border: 0; border-bottom: 1.5px solid var(--ink); padding: 0; min-width: 0; width: 100%; }
-  select { appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center / 16px no-repeat; padding-right: 22px; }
-  /* Same underline as the other fields; the tinted ground marks the bigger writing area. */
-  textarea { width: 100%; border: 0; border-bottom: 1.5px solid var(--ink); background: var(--tile); padding: 12px; line-height: 1.45; resize: vertical; min-height: 96px; }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .opt { color: var(--text-muted); }
+  .sel {
+    appearance: none; padding-right: 36px;
+    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat;
+  }
+  textarea.input { line-height: 1.45; resize: vertical; min-height: 96px; }
   .mono-in { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }
-  .help { font-size: 13px; color: var(--muted); line-height: 1.4; }
-  .err { font-size: 14px; font-weight: 500; color: var(--ink); border-left: 3px solid var(--ink); padding-left: 8px; }
-  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--tile); padding: 16px; }
-  .msg { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
-  .send { height: 56px; font-size: 17px; }
+  .help { margin-top: 8px; font-size: var(--t-small); line-height: 1.4; color: var(--text-muted); }
+  .err { margin: 8px 0 0; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--danger); }
+  .err[hidden] { display: none; }
+  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: var(--rule); padding: 14px 16px; }
+  .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  .send { min-height: 64px; font-size: 18px; gap: 10px; }
   .send[aria-disabled='true'] { background: var(--wa); }
-  .nojs-only { display: none; }
-  :global(html:not(.js)) .nojs-only { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--ink); background: transparent; font-weight: 500; }
-  .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; }
-  .call .mono { margin-left: 6px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
-  .after { border-top: var(--rule); padding-top: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
-  .a-h { font-size: 15px; font-weight: 500; }
-  .a-t { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
+  .status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
+  .status:empty { display: none; }
+  .nojs-only { display: none; justify-content: center; }
+  :global(html:not(.js)) .nojs-only { display: flex; }
+
+  .after { display: flex; flex-direction: column; gap: 10px; max-width: 560px; padding-top: 28px; border-top: var(--rule); }
+  .a-t { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-2); }
+  .call-list { display: grid; gap: 10px; margin-top: 6px; }
+  .call-list :global(.btn-call) { min-height: 56px; font-size: 16px; }
+
+  @media (min-width: 768px) {
+    .band { padding-block: 64px; }
+  }
   @media (min-width: 900px) {
-    .band { padding: 64px 0 56px; }
-    .layout { grid-template-columns: minmax(0, 560px) minmax(0, 320px); gap: 80px; padding-top: 48px; padding-bottom: 24px; }
-    .after { border-top: 0; border-left: var(--rule); padding: 0 0 0 24px; align-self: start; }
+    .layout { grid-template-columns: minmax(0, 560px) minmax(0, 320px); gap: 96px; padding-block: 56px 48px; }
+    .after { border-top: 0; border-left: var(--rule); padding: 0 0 0 32px; align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
   }
 </style>
