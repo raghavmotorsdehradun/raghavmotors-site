@@ -1,0 +1,147 @@
+---
+/**
+ * OPTION 1 "Signature": the logo's car, drawn large in fine light lines on a dark studio floor.
+ * On load the lines draw themselves, the lime spanner slides in to become the wheels and a soft
+ * light sweeps along the body. On scroll the car drives forward out of frame while the floor
+ * lines stream past at different speeds (parallax). Script: src/scripts/hero-options/signature.ts
+ */
+import HeroCopy from './HeroCopy.astro';
+import { CAR_LINES, KNOCKOUT, SPANNER } from './car-geometry';
+import type { CategoryNode, ShopSettings } from '../../lib/data/types';
+interface Props { settings: ShopSettings; tree?: CategoryNode[] }
+const { settings } = Astro.props;
+---
+<section class="hero h1s" data-hero aria-labelledby="hero-title">
+  <div class="floor" aria-hidden="true">
+    <span class="fl fl-1" data-fl="0.9"></span>
+    <span class="fl fl-2" data-fl="1.6"></span>
+    <span class="fl fl-3" data-fl="2.6"></span>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="copy wrap"><HeroCopy settings={settings} part="top" /></div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="car" data-car>
+      <svg class="car-svg" viewBox="4 14 312 92" focusable="false">
+        <defs>
+          <mask id="h1-ko" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="120">
+            <rect x="0" y="0" width="320" height="120" fill="#fff" />
+            <path d={KNOCKOUT} fill="#000" />
+          </mask>
+          <linearGradient id="h1-sweep" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="-20" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0" />
+            <stop offset="0.5" stop-color="#fff" stop-opacity="1" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            <animate attributeName="x1" values="-120;320" dur="2.2s" begin="1.5s" fill="freeze" />
+            <animate attributeName="x2" values="-20;420" dur="2.2s" begin="1.5s" fill="freeze" />
+          </linearGradient>
+          <linearGradient id="h1-sp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E6FF73" />
+            <stop offset="0.5" stop-color="#D4F542" />
+            <stop offset="1" stop-color="#A9C42C" />
+          </linearGradient>
+        </defs>
+        <g mask="url(#h1-ko)" class="lines">
+          {CAR_LINES.map((l, i) => (
+            <path d={l.d} pathLength="1" class="ln" style={`--i:${i}`} />
+          ))}
+        </g>
+        <g mask="url(#h1-ko)" class="sweep">
+          {CAR_LINES.map((l) => <path d={l.d} />)}
+        </g>
+        <path class="spanner" d={SPANNER} fill="url(#h1-sp)" />
+      </svg>
+      <!-- the same car, flipped, as a faint reflection on the polished floor -->
+      <svg class="car-svg refl" viewBox="4 14 312 92" focusable="false">
+        <g mask="url(#h1-ko)" class="lines-r">
+          {CAR_LINES.map((l) => <path d={l.d} />)}
+        </g>
+        <path d={SPANNER} fill="#D4F542" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot wrap"><HeroCopy settings={settings} part="foot" /></div>
+</section>
+
+<script>
+  import '../../scripts/hero-options/signature';
+</script>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden;
+    height: clamp(600px, calc(100svh - var(--bar-h)), 760px);
+    background: radial-gradient(120% 70% at 50% 100%, #17171a 0%, var(--bg) 60%);
+    color: var(--text);
+  }
+  .copy { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 28px); z-index: 3; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; }
+
+  /* floor: horizon + three hairlines that stream past at different speeds */
+  .floor { position: absolute; left: 0; right: 0; top: 61%; bottom: 0; }
+  .floor::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(242, 240, 235, 0.22) 30%, rgba(242, 240, 235, 0.22) 70%, transparent);
+  }
+  .fl {
+    position: absolute; left: -50%; width: 200%; height: 1px;
+    background: repeating-linear-gradient(90deg, rgba(242, 240, 235, 0.16) 0 46px, transparent 46px 120px);
+    will-change: transform;
+  }
+  .fl-1 { top: 14px; opacity: 0.7; }
+  .fl-2 { top: 38px; opacity: 0.45; background-size: 180px 1px; }
+  .fl-3 { top: 78px; opacity: 0.28; }
+  .glow {
+    position: absolute; left: 50%; top: 61%; width: 900px; height: 260px; margin: -130px 0 0 -450px;
+    background: radial-gradient(closest-side, rgba(212, 245, 66, 0.10), rgba(212, 245, 66, 0) 100%);
+    pointer-events: none;
+  }
+
+  /* car: ground line of the drawing (y=100) sits on the horizon */
+  .stage { position: absolute; left: 0; right: 0; top: 61%; height: 0; z-index: 2; }
+  .car {
+    position: absolute; left: 50%; bottom: 0;
+    width: 118vw; margin-left: -60vw;
+    transform: translateY(6%);
+    will-change: transform;
+  }
+  .car-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ln, .lines-r path, .sweep path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ln {
+    stroke: #f2f0eb; stroke-width: 1.7;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: draw 1.6s var(--ease-inout) forwards;
+    animation-delay: calc(0.15s + var(--i) * 0.09s);
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .sweep path { stroke: url(#h1-sweep); stroke-width: 2.4; opacity: 0.9; }
+  .spanner {
+    transform-box: fill-box; transform-origin: center;
+    opacity: 0; transform: translateX(-38%);
+    animation: slide 1.1s var(--ease-out) 1.05s forwards;
+  }
+  @keyframes slide { to { opacity: 1; transform: none; } }
+  .refl {
+    position: absolute; left: 0; top: 100%; transform: scaleY(-1); transform-origin: top;
+    opacity: 0; animation: fade 1s ease-out 1.9s forwards;
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.9) 100%);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.9) 100%);
+  }
+  .refl :global(path) { stroke: #f2f0eb; stroke-width: 1.7; }
+  .refl > path { stroke: none; }
+  @keyframes fade { to { opacity: 0.16; } }
+
+  @media (min-width: 768px) {
+    .hero { height: 820px; background: radial-gradient(80% 60% at 66% 82%, #18181b 0%, var(--bg) 62%); }
+    .copy { top: 190px; }
+    .foot { display: none; }
+    .floor, .stage { top: 78%; }
+    .glow { top: 78%; left: 64%; }
+    .car { left: auto; right: -4vw; width: 64vw; margin-left: 0; transform: translateY(5%); }
+    .ln { stroke-width: 1.3; }
+    .refl :global(path) { stroke-width: 1.3; }
+  }
+  @media (min-width: 1200px) { .copy { top: 200px; } .car { width: 60vw; right: -3vw; } }
+</style>

@@ -1,0 +1,16 @@
+---
+/** Hero prototype, option 4 (dev only, noindex, /dev is disallowed in robots.txt). */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/hero-options/Hero4Photo.astro';
+import AfterHero from '../../components/hero-options/AfterHero.astro';
+import OptionsNav from '../../components/hero-options/OptionsNav.astro';
+import { getData } from '../../lib/data';
+
+const data = getData();
+const [settings, tree, makes] = await Promise.all([data.getSettings(), data.getCategoryTree(), data.getHomeMakes()]);
+---
+<Base settings={settings} title="Hero option 4" headerTone="hero" footerFacts={false} noindex>
+  <Hero settings={settings} tree={tree} />
+  <AfterHero tree={tree} makes={makes} />
+  <OptionsNav current={4} />
+</Base>

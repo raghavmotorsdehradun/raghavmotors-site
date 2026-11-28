@@ -1,0 +1,29 @@
+---
+/** Switcher at the foot of each hero prototype page (dev only), so the owner can compare on his phone. */
+export const OPTIONS = [
+  { n: 1, name: 'Signature', idea: 'The logo car drawn in light, driving out of frame' },
+  { n: 2, name: 'Blueprint', idea: 'The car as a technical drawing, parts called out by category' },
+  { n: 3, name: 'Exploded wheel', idea: 'Tyre, rim, disc and caliper pulled apart in depth' },
+  { n: 4, name: 'Photograph', idea: 'One real photo of the shop, full bleed, with slow parallax' },
+];
+interface Props { current: number }
+const { current } = Astro.props;
+---
+<nav class="wrap opts" aria-label="Hero options">
+  <p class="eyebrow"><span class="idx">Dev</span>&ensp;Hero options</p>
+  <ul role="list">
+    {OPTIONS.map((o) => (
+      <li><a class:list={['row-link', { on: o.n === current }]} href={`/dev/hero-${o.n}`} aria-current={o.n === current ? 'page' : undefined}>
+        <span><span class="mono n">0{o.n}</span> {o.name}<span class="idea">{o.idea}</span></span>
+      </a></li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .opts { padding-block: var(--section-gap); }
+  ul { list-style: none; margin: 16px 0 0; padding: 0; border-top: var(--rule); }
+  .row-link { min-height: 64px; font-size: 18px; font-weight: 500; }
+  .n { color: var(--accent); font-size: 12px; margin-right: 8px; }
+  .idea { display: block; font-size: var(--t-small); font-weight: 400; color: var(--text-2); margin-top: 2px; }
+  .on { color: var(--accent); }
+</style>
