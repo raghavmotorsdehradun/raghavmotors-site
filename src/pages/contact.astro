@@ -3,10 +3,8 @@
 import Base from '../layouts/Base.astro';
 import ContactLink from '../components/ContactLink.astro';
 import MapPanel from '../components/enquiry/MapPanel.astro';
-import Placeholder from '../components/enquiry/Placeholder.astro';
 import Icon from '../components/Icon.astro';
 import { getData } from '../lib/data';
-import { SAMPLE_MODE } from '../lib/config';
 import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
 import { jumpStart, services } from '../content/shop';
 import { googleRating, ratingLine, reviewExcerpts } from '../content/reviews';
@@ -30,7 +28,6 @@ const excerpts = reviewExcerpts.slice(0, 4);
 >
   <div class="wrap layout">
     <div class="intro">
-      {SAMPLE_MODE && <Placeholder label="Shop front photo (needed)" height={240} />}
       <p class="eyebrow">About and contact</p>
       <h1 class="t-page">The shop on Rajpur Road</h1>
       <div class="about">
