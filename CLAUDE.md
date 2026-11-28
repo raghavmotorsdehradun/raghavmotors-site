@@ -1,6 +1,6 @@
 # Raghav Motors website: team brief (read fully before working)
 
-Catalogue website for RAGHAV MOTORS, a car parts and accessories shop at 87 Rajpur Road, Dilaram Bazaar, opp. Pantaloons Showroom, Dehradun 248001. Phone and WhatsApp 097191 91710 (wa.me/919719191710, tel:+919719191710). Counter 10 AM to 8 PM, all 7 days; parts supplied 24x7 on call or WhatsApp. No logo yet (wordmark "Raghav Motors").
+Catalogue website for RAGHAV MOTORS, a car parts and accessories shop at 87 Rajpur Road, Dilaram Bazaar, opp. Pantaloons Showroom, Dehradun 248001. Phone and WhatsApp 097191 91710 (wa.me/919719191710, tel:+919719191710). Open 10 AM to 8 PM, all 7 days; second phone 75360 13474; help available 24x7 on call or WhatsApp. No logo yet (wordmark "Raghav Motors").
 
 ## Hard rules
 - Work only inside /home/user/raghavmotors-site. The repo is github.com/raghavmotorsdehradun/raghavmotors-site; `main` auto-deploys to the live preview (https://raghavmotors-site.shop-raghavmotors.workers.dev, a Cloudflare Worker with static assets). Work on the branch the project lead names (currently `review-2`), commit often with clear messages, only `git add` the paths your package owns. NEVER push, never touch `main`, never create a Supabase project or any cloud resource, never deploy: the project lead reviews, merges and pushes. Never ask for or store passwords or keys. No secrets in the repo (.env is gitignored; commit .env.example only).
@@ -25,7 +25,7 @@ Catalogue website for RAGHAV MOTORS, a car parts and accessories shop at 87 Rajp
 - /mnt/project-files/raghavmotors/frontend-notes.md : earlier frontend outline and risks.
 (/mnt/project-files can be a symlinked network mount: always use a trailing slash on directory paths and never search the whole folder.)
 
-## Design direction in short
+## Design direction in short (RETIRED white layout below; the current dark design system is in docs/frontend-packages-r2.md and src/styles/tokens.css)
 Studio layout: white / #EDEDEB stage, near-black #0A0A0A ink, no accent colour (WhatsApp green only on WhatsApp actions), Schibsted Grotesk (400/500/600, tight tracking at large sizes) + JetBrains Mono for part numbers and RM codes, hairlines not cards, square corners or one pill, text links with arrows. Night Garage motion: dark #0B0B0C spotlight hero with a brake disc that spins, grows and drops on scroll, header that switches from dark to light, sideways-moving workshop headline. Premium, minimal, specific to this shop. Self-host and subset the fonts (no Google Fonts request at runtime).
 
 ## Stack (decided by the project lead)
