@@ -345,7 +345,7 @@ The owner wants every enquiry kept, so the shop can follow up and later send off
 - **The anon (publishable) key cannot read any of it.** A visitor can add an enquiry and attach photos to it within the hour, and that is all: no reading back (not even their own), no list, no update, no delete. A logged-in non-admin has the same rights as a visitor.
 - The secret key (weekly job only, never in a browser) can read everything; the job only calls `find_expired_enquiry_photos()` and deletes the expired files.
 - Customer photos are deleted **90 days** after the enquiry. Enquiry rows are kept until an admin deletes them (retention period for rows: see "Questions" in the backend report).
-- Offers may only go to rows with `offers_ok = true` (the customer ticked "Send me offers on WhatsApp", unticked by default).
+- Every enquiry is saved with `offers_ok = true`: the forms have no tick box (owner's decision), only the line "We save these details so the shop can reply and share offers with you." Set a row to false if a customer asks not to get offers.
 - WhatsApp messages and CSV exports leave the database: they are as private as the phone or laptop holding them.
 
 ### 13.2 The table
@@ -365,7 +365,7 @@ The owner wants every enquiry kept, so the shop can follow up and later send off
 | `location_text` | optional, up to 200 | typed landmark or area |
 | `jump_start` rule | needs `location_url` **or** `location_text` | `enquiry_jump_start_location` |
 | `battery_details` | optional, up to 200 | e.g. "Amaron 35Ah, 3 years old" |
-| `offers_ok` | boolean, default false | the "Send me offers" box |
+| `offers_ok` | boolean, default false | always true from the site (no tick box); false = customer asked for no offers |
 | `page_path` | same rule as taps: bare path, `^/[^\s?#]{0,199}$` | `location.pathname` |
 | `source` | default `form`; 1 to 30 of `a-z 0-9 _` | e.g. `part_request_form`, `jump_start_form`, `workshops_form`, `product_page` |
 | `status` | `new` (default), `contacted`, `closed` | **admin only** |
