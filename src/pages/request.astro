@@ -12,7 +12,7 @@ import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import PhotoPicker from '../components/enquiry/PhotoPicker.astro';
 import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { getData } from '../lib/data';
-import { altPhone, displayPhone, telHref } from '../lib/format';
+import { altPhone, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 
@@ -81,14 +81,10 @@ const alt = altPhone(settings);
       </div>
       <div class="field">
         <label class="field-label" for="part">Part you need</label>
-        <textarea id="part" name="part" class="input" rows="3" maxlength="600" required aria-describedby="part-help part-err">{f.part}</textarea>
-        <span id="part-help" class="help">A part number or a photo of the old part helps.</span>
+        <textarea id="part" name="part" class="input" rows="3" maxlength="600" required aria-describedby="part-err">{f.part}</textarea>
         <p id="part-err" class="err" role="alert" hidden>Tell us which part you need.</p>
       </div>
-      <div class="field">
-        <label class="field-label" for="pn">Part number <span class="opt">(optional)</span></label>
-        <input id="pn" name="pn" class="input mono-in" value={f.pn} maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-      </div>
+      <input id="pn" name="pn" type="hidden" value={f.pn} />
 
       <PhotoPicker />
 
@@ -112,12 +108,8 @@ const alt = altPhone(settings);
       <h2 id="after-h" class="t-sub">Prefer to talk?</h2>
       <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
       <div class="call-list">
-        <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call the shop ${displayPhone(settings.phone)}`} />
-        {alt && (
-          <a class="btn-call" href={telHref(alt)} data-tap="call" data-source="cant_find">
-            <Icon name="phone" size={18} stroke={1.8} /><span>Call {displayPhone(alt)}</span>
-          </a>
-        )}
+        <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+        {alt && <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />}
       </div>
     </aside>
   </div>

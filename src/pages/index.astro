@@ -58,8 +58,8 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
 
   <a class="js-strip" href={routes.jumpStart}>
     <span class="wrap js-in">
-      <span class="js-icon" aria-hidden="true"><Icon name="bolt" size={18} stroke={1.8} /></span>
       <span class="js-text">{jumpStart.pointer}</span>
+      <span class="js-icon" aria-hidden="true"><Icon name="bolt" size={18} stroke={1.8} /></span>
       <span class="js-go">Get help <Icon name="arrow-right" size={18} /></span>
     </span>
   </a>
@@ -177,7 +177,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
           <li><span class="svc-name">{x.name}</span>{x.text && <span class="svc-text">{x.text}</span>}</li>
         ))}
         <li class="svc-js">
-          <a href={routes.jumpStart}><Icon name="bolt" size={16} stroke={1.8} /> Jump start, 24x7 <Icon name="arrow-right" size={16} /></a>
+          <a href={routes.jumpStart}>Jump start, 24x7 <Icon name="bolt" size={16} stroke={1.8} /> <Icon name="arrow-right" size={16} /></a>
         </li>
       </ul>
       <p class="svc-note">Help is available 24x7 on call.</p>
@@ -294,11 +294,11 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     border-top: var(--rule); border-bottom: var(--rule);
   }
   .js-in { display: flex; align-items: center; gap: 12px; min-height: 60px; padding-block: 10px; }
-  .js-icon {
+  .js-icon { margin-right: auto;
     width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--accent-line); color: var(--accent);
   }
-  .js-text { flex: 1; font-size: var(--t-small); line-height: 1.35; color: var(--text-2); }
+  .js-text { font-size: var(--t-small); line-height: 1.35; color: var(--text-2); }
   .js-go { display: none; align-items: center; gap: 8px; font-weight: 500; color: var(--text); white-space: nowrap; }
   .js-strip::after { content: ''; }
   @media (hover: hover) { .js-strip:hover .js-go { color: var(--accent); } .js-strip:hover { color: var(--text); } }

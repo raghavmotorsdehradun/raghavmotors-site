@@ -52,7 +52,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
         <a href={n.href} aria-current={isOn(n.match) ? 'page' : undefined}>{n.label}</a>
       ))}
       <a class="desk-js" href={routes.jumpStart} aria-current={isOn(['/jump-start']) ? 'page' : undefined}>
-        <Icon name="bolt" size={15} stroke={1.8} />Jump start
+        Jump start<Icon name="bolt" size={15} stroke={1.8} />
       </a>
     </nav>
     <div class="tools">
@@ -72,7 +72,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
               {NAV.map((n) => (
                 <li>
                   <a class:list={['row-link', { 'is-js': n.href === routes.jumpStart }]} href={n.href} aria-current={path === n.href ? 'page' : undefined}>
-                    <span class="lbl">{n.href === routes.jumpStart && <Icon name="bolt" size={18} stroke={1.8} class="bolt" />}{n.label}</span>
+                    <span class="lbl">{n.label}{n.href === routes.jumpStart && <Icon name="bolt" size={18} stroke={1.8} class="bolt" />}</span>
                     <Icon name="arrow-right" size={18} class="arrow" />
                   </a>
                 </li>

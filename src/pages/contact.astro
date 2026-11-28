@@ -64,8 +64,8 @@ const excerpts = reviewExcerpts.slice(0, 4);
         <ContactLink channel="call" source="contact" phone={settings.phone} />
       </div>
       <a class="jump" href={routes.jumpStart}>
-        <Icon name="bolt" size={18} stroke={1.8} class="bolt" />
         <span>{jumpStart.pointer}</span>
+        <Icon name="bolt" size={18} stroke={1.8} class="bolt" />
         <Icon name="arrow-right" size={18} class="arrow" />
       </a>
       {socials.length > 0 && (
@@ -116,7 +116,7 @@ const excerpts = reviewExcerpts.slice(0, 4);
   .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .jump { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; border-block: var(--rule); text-decoration: none; color: var(--text); font-size: 15px; line-height: 1.35; }
   .jump :global(.bolt) { color: var(--accent); flex-shrink: 0; }
-  .jump span { flex: 1; }
+  .jump :global(.bolt) { margin-right: auto; }
   .jump :global(.arrow) { color: var(--text-muted); flex-shrink: 0; transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
   @media (hover: hover) { .jump:hover { color: var(--text); } .jump:hover :global(.arrow) { color: var(--accent); transform: translateX(4px); } }
   .socials { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 0; list-style: none; }
