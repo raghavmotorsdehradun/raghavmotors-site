@@ -7,7 +7,8 @@ Steps (each independent; if one fails the rest still run and the run is marked f
 1. **Keep-alive**: reads one `shop_settings` row so the free project is not paused.
 2. **Purge**: calls `purge_old_data()` (products deleted over 30 days ago, taps over 400 days) and deletes the returned photo files from `product-images`, 100 per request, at most 1,000 files per run. Rows are already gone, so any file left over (cap reached, or a failed delete) is picked up by step 3 next week.
 3. **Orphans**: one call to `find_orphan_files(500)`. The database returns files in `product-images` under `products/` whose created and updated times are both known and older than 24 hours, and which no `product_images` row names (`path_full` or `path_thumb`). The Worker deletes them (at most 500 per run) and never deletes a path outside `products/`. If the lookup fails or answers with anything that is not a list of paths, nothing is deleted.
-4. **Storage check**: calls `storage_used_bytes()` (sum of `product_images.bytes`). Above `STORAGE_WARN_MB` (default 800; **1 MB = 1,000,000 bytes**, same as the admin meter) it logs a warning. **Log only by default**; see "Optional email".
+4. **Customer photos (90-day retention)**: one call to `find_expired_enquiry_photos(500)`. The database returns files in the private `enquiry-photos` bucket whose enquiry is over 90 days old or has been deleted (file over an hour old). The Worker deletes them (at most 500 per run, 100 per call) and never deletes a name that is not `<enquiry uuid>/<file>`. Enquiry rows are kept. If the lookup fails, nothing is deleted.
+5. **Storage check**: calls `storage_used_bytes()` (sum of `product_images.bytes` plus enquiry photo file sizes). Above `STORAGE_WARN_MB` (default 800; **1 MB = 1,000,000 bytes**, same as the admin meter) it logs a warning. **Log only by default**; see "Optional email".
 
 ### Subrequest budget
 
@@ -18,10 +19,11 @@ Cloudflare's free plan allows 50 subrequests per run. Nothing is listed or paged
 | Keep-alive | 1 |
 | Purge RPC + deletes (1,000 files max, 100 per call) | 1 + 10 |
 | Orphan RPC + deletes (500 files max) | 1 + 5 |
+| Enquiry-photo RPC + deletes (500 files max) | 1 + 5 |
 | Storage RPC | 1 |
-| **Worst case** | **19** |
+| **Worst case** | **25** |
 
-The test "worst case at 2,000 products" checks this (12,000 purge paths and 3,000 orphans give 19 calls). A guard in the client refuses a 46th call anyway.
+The "worst case" test checks this (12,000 purge paths, 3,000 orphans and 4,000 expired customer photos give 25 calls). Customer photos beyond 500 in a week wait for the next run. A guard in the client refuses a 46th call anyway.
 
 One JSON summary line is logged per run. `fetch()` always answers 404: there is no public trigger.
 
@@ -30,7 +32,7 @@ One JSON summary line is logged per run. `fetch()` always answers 404: there is 
 ```
 cd workers/weekly-job
 npm install
-npm test             # vitest, mocked fetch, no network (which files count as orphans is tested in supabase/tests/sql/19_review_fixes.sql)
+npm test             # vitest, mocked fetch, no network (which files count as orphans or expired is tested in supabase/tests/sql/19_review_fixes.sql and 20_enquiries.sql)
 npx tsc --noEmit
 npm run build:check  # wrangler dry-run bundle, uploads nothing
 ```

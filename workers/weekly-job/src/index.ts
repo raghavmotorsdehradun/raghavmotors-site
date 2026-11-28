@@ -4,7 +4,9 @@
  * 1. keep-alive ping so the free Supabase project is not paused
  * 2. purge_old_data() and delete the returned photo files
  * 3. find_orphan_files() and delete those files (old, no product_images row)
- * 4. storage size check via storage_used_bytes() (log; email only if enabled)
+ * 4. find_expired_enquiry_photos() and delete those customer photos (enquiry
+ *    older than 90 days, or deleted); the enquiry rows themselves are kept
+ * 5. storage size check via storage_used_bytes() (log; email only if enabled)
  *
  * Plain fetch only, no supabase-js. Each step is independent; if any step
  * fails the others still run and the handler throws at the end so
@@ -14,7 +16,8 @@
  * invocation. Every step is a fixed number of calls, whatever the catalogue
  * size (nothing is listed or paged):
  *   keep-alive 1 + purge RPC 1 + purge deletes <= 10 + orphan RPC 1
- *   + orphan deletes <= 5 + storage RPC 1  =  at most 19 (MAX_SUBREQUESTS).
+ *   + orphan deletes <= 5 + enquiry-photo RPC 1 + enquiry-photo deletes <= 5
+ *   + storage RPC 1  =  at most 25 (MAX_SUBREQUESTS).
  * The client refuses to go past SUBREQUEST_GUARD as a second line of defence.
  */
 
@@ -40,8 +43,15 @@ export const DELETE_BATCH = 100;
 export const MAX_PURGE_DELETES = 1000;
 /** Files deleted by the orphan step per run (also the p_limit of find_orphan_files). */
 export const MAX_ORPHAN_DELETES = 500;
+/** Private bucket of customer photos (Request a part form). */
+export const ENQUIRY_BUCKET = 'enquiry-photos';
+/** Only ever delete names shaped like <enquiry uuid>/<file>. */
+export const ENQUIRY_PATH = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[^/]+$/;
+/** Customer photos deleted per run (also the p_limit of find_expired_enquiry_photos). */
+export const MAX_ENQUIRY_PHOTO_DELETES = 500;
 export const MAX_SUBREQUESTS =
-  1 + 1 + MAX_PURGE_DELETES / DELETE_BATCH + 1 + MAX_ORPHAN_DELETES / DELETE_BATCH + 1; // 19
+  1 + 1 + MAX_PURGE_DELETES / DELETE_BATCH + 1 + MAX_ORPHAN_DELETES / DELETE_BATCH
+  + 1 + MAX_ENQUIRY_PHOTO_DELETES / DELETE_BATCH + 1; // 25
 export const SUBREQUEST_GUARD = 45;
 /** 1 MB = 1,000,000 bytes everywhere (Worker, admin meter, docs). */
 export const BYTES_PER_MB = 1_000_000;
@@ -126,14 +136,14 @@ function pathsFrom(rows: unknown, what: string): string[] {
 }
 
 /** Delete storage objects in batches. A failed batch does not stop the others. */
-async function deleteObjects(c: Client, paths: string[]) {
+async function deleteObjects(c: Client, paths: string[], bucket: string = BUCKET) {
   let deleted = 0;
   let failed = 0;
   const errors: string[] = [];
   for (let i = 0; i < paths.length; i += DELETE_BATCH) {
     const batch = paths.slice(i, i + DELETE_BATCH);
     try {
-      await c.call(`/storage/v1/object/${BUCKET}`, {
+      await c.call(`/storage/v1/object/${bucket}`, {
         method: 'DELETE',
         headers: jsonHeaders,
         body: JSON.stringify({ prefixes: batch }),
@@ -189,6 +199,28 @@ async function orphans(c: Client): Promise<StepResult> {
   return out;
 }
 
+async function enquiryPhotos(c: Client): Promise<StepResult> {
+  // One call: the database decides (bucket enquiry-photos, enquiry over 90
+  // days old or gone, file over an hour old). If the lookup fails, nothing is deleted.
+  const found = pathsFrom(
+    await c.rpc('find_expired_enquiry_photos', { p_limit: MAX_ENQUIRY_PHOTO_DELETES }),
+    'find_expired_enquiry_photos',
+  );
+  const toDelete = found.filter((p) => ENQUIRY_PATH.test(p)).slice(0, MAX_ENQUIRY_PHOTO_DELETES);
+  const r = await deleteObjects(c, toDelete, ENQUIRY_BUCKET);
+  const out: StepResult = {
+    step: 'enquiryPhotos',
+    ok: r.failed === 0,
+    found: found.length,
+    skipped_bad_path: found.length - toDelete.length,
+    deleted: r.deleted,
+    failed: r.failed,
+    capped: found.length >= MAX_ENQUIRY_PHOTO_DELETES,
+  };
+  if (r.failed) out.error = `${r.failed} file(s) not deleted (tried again next week): ${r.errors.join(' | ')}`;
+  return out;
+}
+
 async function defaultSendEmail(env: Env, subject: string, body: string) {
   const { EmailMessage } = await import('cloudflare:email');
   const raw = [
@@ -222,7 +254,7 @@ async function storage(c: Client, env: Env, deps: Deps): Promise<StepResult> {
         await (deps.sendEmail ?? defaultSendEmail)(
           env,
           'Raghav Motors website: photo storage is getting full',
-          `Product photos use ${mb} MB. The free limit is 1,000 MB. Consider fewer photos per product.`,
+          `Photos (products and customer enquiries) use ${mb} MB. The free limit is 1,000 MB. Consider fewer photos per product.`,
         );
         out.emailed = true;
       } catch (e) {
@@ -243,6 +275,7 @@ export async function runJob(env: Env, deps: Deps = {}) {
     ['keepAlive', () => keepAlive(c)],
     ['purge', () => purge(c)],
     ['orphans', () => orphans(c)],
+    ['enquiryPhotos', () => enquiryPhotos(c)],
     ['storage', () => storage(c, env, deps)],
   ];
   const results: StepResult[] = [];
