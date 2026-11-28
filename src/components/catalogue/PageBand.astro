@@ -1,7 +1,7 @@
 ---
 /**
- * Grey header band for catalogue pages (MockCategory): breadcrumbs, name at 48 px, one line of
- * text, and an optional part drawing cropped off the bottom-right corner.
+ * Dark spotlight band for catalogue pages: breadcrumbs, name, one line of text, and an optional
+ * part drawing cropped off the bottom-right corner under a soft disc mask.
  */
 import Crumbs, { type Crumb } from './Crumbs.astro';
 interface Props {
@@ -19,32 +19,34 @@ const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
   <div class="wrap inner">
     <Crumbs items={crumbs} />
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
+    <h1 class="t-page">{title}</h1>
     {text && <p class="text">{text}</p>}
   </div>
   {art && <img class="art" src={art} alt="" width="440" height="440" decoding="async" />}
 </section>
 <style>
-  .band { position: relative; overflow: hidden; background: var(--stage); border-bottom: var(--rule); }
-  .inner { position: relative; z-index: 1; padding-top: 20px; padding-bottom: 28px; min-height: 196px; display: flex; flex-direction: column; align-items: flex-start; }
-  .band:not(.has-art) .inner { min-height: 0; padding-bottom: 36px; }
-  .tall .inner { min-height: 232px; }
-  .eyebrow { margin-top: 18px; font-size: var(--t-label); color: var(--muted); }
-  h1 {
-    margin-top: 14px; font-weight: 500; font-size: var(--t-page); line-height: 1; letter-spacing: var(--tr-page);
-    max-width: 78%; text-wrap: balance; overflow-wrap: anywhere;
+  .band {
+    position: relative; overflow: hidden; border-bottom: var(--rule);
+    background: radial-gradient(90% 120% at 82% -10%, rgba(242, 240, 235, 0.10), transparent 62%), var(--surface-1);
   }
-  .eyebrow + h1 { margin-top: 6px; }
-  .has-art h1 { max-width: 70%; }
-  .text { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 46%; }
+  .inner { position: relative; z-index: 1; padding-top: 20px; padding-bottom: 32px; min-height: 196px; display: flex; flex-direction: column; align-items: flex-start; }
+  .band:not(.has-art) .inner { min-height: 0; padding-bottom: 40px; }
+  .tall .inner { min-height: 232px; }
+  .eyebrow { margin-top: 22px; }
+  h1 { margin-top: 12px; max-width: 78%; }
+  .eyebrow + h1 { margin-top: 8px; }
+  .has-art h1 { max-width: 68%; }
+  .text { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--text-2); max-width: 46%; }
+  .band:not(.has-art) .text, .band:not(.has-art) h1 { max-width: 100%; }
+  .band:not(.has-art) .text { max-width: 34em; }
   .art {
-    position: absolute; right: -64px; bottom: -78px; width: 230px; height: 230px; max-width: none;
-    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-    mix-blend-mode: multiply; pointer-events: none;
+    position: absolute; right: -64px; bottom: -78px; width: 240px; height: 240px; max-width: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+    opacity: 0.95; pointer-events: none;
   }
   @media (min-width: 768px) {
-    .inner { min-height: 260px; padding-top: 28px; padding-bottom: 40px; }
+    .inner { min-height: 260px; padding-top: 28px; padding-bottom: 48px; }
     h1 { max-width: 60%; }
     .text { font-size: 17px; max-width: 420px; }
     .art { width: 380px; height: 380px; right: 4%; bottom: -110px; }

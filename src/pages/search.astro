@@ -122,13 +122,15 @@ const noResults = hasQuery && items.length === 0;
   <script>import '../scripts/filter-sheet';</script>
 </Base>
 <style>
-  .top { padding-top: 22px; padding-bottom: 16px; }
-  .lead { padding-bottom: 20px; }
-  .tools { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; }
-  .head { margin: 6px 0 12px; }
-  .hint { font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 52ch; margin-bottom: 20px; }
-  .tips { margin: 0 0 20px; padding: 0; list-style: none; color: var(--ink-2); font-size: 15px; line-height: 1.5; display: grid; gap: 4px; }
+  .top { padding-top: 24px; padding-bottom: 20px; }
+  .lead { padding-bottom: 24px; }
+  .tools { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; }
+  .head { margin: 6px 0 16px; }
+  .hint { font-size: 17px; line-height: 1.45; color: var(--text-2); max-width: 52ch; margin-bottom: 24px; }
+  .hint .mono { color: var(--text); }
+  .tips { margin: 0 0 24px; padding: 0; list-style: none; color: var(--text-2); font-size: 15px; line-height: 1.5; display: grid; gap: 4px; }
+  .tips a { color: var(--text); }
   .cats { margin: 0; padding: 0; list-style: none; border-top: var(--rule); max-width: 720px; }
-  .end { padding-top: 24px; }
-  @media (min-width: 768px) { .top { padding-top: 40px; padding-bottom: 28px; } .tools { padding-bottom: 20px; } .end { padding-top: 40px; } }
+  .end { padding-top: 32px; }
+  @media (min-width: 768px) { .top { padding-top: 56px; padding-bottom: 36px; } .tools { padding-bottom: 28px; } .end { padding-top: 64px; } }
 </style>

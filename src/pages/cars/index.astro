@@ -38,21 +38,22 @@ const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()
   <script>import '../../scripts/car-pill';</script>
 </Base>
 <style>
-  .grid { display: grid; grid-template-columns: 1fr; padding-top: 8px; }
-  .make { border-bottom: var(--rule); padding: 20px 0 14px; }
-  .mhead { display: flex; align-items: center; justify-content: space-between; text-decoration: none; min-height: 52px; }
-  .mhead h2 { font-size: 28px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.05; }
-  .mhead :global(.arrow) { color: #6b6b6b; transition: transform var(--dur) var(--ease-out); }
-  @media (hover: hover) { .mhead:hover :global(.arrow) { transform: translateX(4px); } }
-  .models { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .models a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--ink-2); text-underline-offset: 3px; }
-  .empty, .none { font-size: 15px; color: var(--muted); padding: 8px 0 16px; }
-  .end { padding-top: 36px; }
+  .grid { display: grid; grid-template-columns: 1fr; padding-top: 24px; border-top: 0; }
+  .make { border-top: 1px solid var(--line); padding: 6px 0 22px; }
+  .mhead { display: flex; align-items: center; justify-content: space-between; text-decoration: none; min-height: 64px; color: var(--text); }
+  .mhead h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.6px; line-height: 1.1; }
+  .mhead :global(.arrow) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
+  @media (hover: hover) { .mhead:hover { color: var(--text); } .mhead:hover :global(.arrow) { transform: translateX(4px); color: var(--accent); } }
+  .models { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .models a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--text-2); text-underline-offset: 3px; }
+  .empty, .none { font-size: 15px; color: var(--text-muted); padding: 8px 0 16px; }
+  .end { padding-top: 40px; }
   @media (min-width: 768px) {
-    .grid { grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 16px; }
-    .make { padding: 28px 0 18px; }
-    .mhead h2 { font-size: 34px; letter-spacing: -1.4px; }
-    .end { padding-top: 56px; }
+    .grid { grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 40px; }
+    .make { padding: 10px 0 30px; }
+    .mhead { min-height: 80px; }
+    .mhead h2 { font-size: 30px; letter-spacing: -1px; }
+    .end { padding-top: 72px; }
   }
   @media (min-width: 1200px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
 </style>

@@ -4,33 +4,36 @@ import Base from '../layouts/Base.astro';
 import PageBand from '../components/catalogue/PageBand.astro';
 import RequestBox from '../components/catalogue/RequestBox.astro';
 import Icon from '../components/Icon.astro';
+import CategoryArt from '../components/home/CategoryArt.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
-import { sampleDrawing } from '../components/catalogue/lib';
 import { breadcrumbSchema } from '../components/seo/schema';
 
 const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
-const art = (c: { slug: string; image_path: string | null }) => (c.image_path ? imageUrl(c.image_path, 'site-images') : sampleDrawing(c.slug));
+const pad2 = (n: number) => String(n).padStart(2, '0');
 ---
 <Base settings={settings} title="All categories"
   description="Brakes, filters, lighting, suspension, electrical and accessories: every category of car parts at Raghav Motors, Dehradun, with part numbers and car fit."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'All categories', path: routes.categories }])]}>
   <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'All categories' }]}
     text="Pick a category, then narrow by car." />
-  <section class="wrap" aria-label="Categories">
-    {tree.length === 0 && <p class="none">No categories are listed yet. Ask the shop on WhatsApp for the part you need.</p>}
-    <ul class="grid" role="list">
-      {tree.map((c) => (
+  <section class="wrap block" aria-label="Categories">
+    {tree.length === 0 && <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>}
+    <ul class="cats" role="list">
+      {tree.map((c, i) => (
         <li class="bin" data-reveal>
-          <a class="head" href={routes.category(c.slug)}>
-            <img src={art(c)} alt="" width="96" height="96" loading="lazy" decoding="async" />
-            <span class="name">{c.name}</span>
-            <Icon name="arrow-right" size={20} class="arrow" />
-          </a>
+          <p class="num mono" aria-hidden="true">{pad2(i + 1)}</p>
+          <a class="name" href={routes.category(c.slug)}>{c.name}</a>
+          <Icon name="arrow-up-right" size={18} class="go" />
+          <span class="art">
+            {c.image_path
+              ? <img src={imageUrl(c.image_path, 'site-images')} alt="" width="96" height="96" loading="lazy" decoding="async" />
+              : <CategoryArt slug={c.slug} />}
+          </span>
           {c.children.length > 0 && (
-            <ul class="subs" role="list">
+            <ul class="subs" role="list" aria-label={`${c.name} types`}>
               {c.children.map((s) => <li><a href={routes.category(s.slug)}>{s.name}</a></li>)}
             </ul>
           )}
@@ -42,24 +45,42 @@ const art = (c: { slug: string; image_path: string | null }) => (c.image_path ? 
   <script>import '../scripts/car-pill';</script>
 </Base>
 <style>
-  .grid { margin: 0; padding: 8px 0 0; list-style: none; display: grid; grid-template-columns: 1fr; }
-  .bin { border-bottom: var(--rule); padding: 20px 0 16px; }
-  .head { display: flex; align-items: center; gap: 16px; text-decoration: none; min-height: 72px; }
-  .head img { width: 72px; height: 72px; background: var(--stage); object-fit: cover; flex-shrink: 0; }
-  .name { flex: 1; font-size: 28px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.05; }
-  .head :global(.arrow) { color: #6b6b6b; flex-shrink: 0; transition: transform var(--dur) var(--ease-out); }
-  @media (hover: hover) { .head:hover :global(.arrow) { transform: translateX(4px); } .head:hover .name { text-decoration: underline; text-underline-offset: 4px; } }
-  .subs { margin: 6px 0 0 88px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 18px; }
-  .subs a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--ink-2); text-underline-offset: 3px; }
-  .none { padding: 32px 0; color: var(--muted); }
-  .end { padding-top: 36px; }
-  @media (min-width: 768px) {
-    .grid { grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 16px; }
-    .bin { padding: 28px 0 20px; }
-    .head img { width: 96px; height: 96px; }
-    .subs { margin-left: 112px; }
-    .name { font-size: 34px; letter-spacing: -1.4px; }
-    .end { padding-top: 56px; }
+  .block { padding-top: 32px; }
+  /* Labelled bins on a hairline grid, as on the home page. The whole bin opens the category
+     (stretched link); the subcategory links sit above it. */
+  .cats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
+  .bin {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    min-height: 188px; padding: 16px; background: var(--surface-1);
+    border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+    transition: background-color var(--dur) var(--ease-out);
   }
-  @media (min-width: 1200px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .num { font-size: 11px; color: var(--accent); }
+  .name { font-size: var(--t-sub); font-weight: 500; letter-spacing: var(--tr-sub); line-height: 1.15; color: var(--text); text-decoration: none; max-width: calc(100% - 120px); overflow-wrap: anywhere; }
+  .name::after { content: ''; position: absolute; inset: 0; }
+  .bin :global(.go) { position: absolute; top: 16px; right: 16px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .art { position: absolute; right: 14px; bottom: 14px; display: flex; transition: transform var(--dur) var(--ease-out); pointer-events: none; }
+  .art :global(.art), .art img { max-height: 88px; width: auto; max-width: 110px; }
+  .art img { aspect-ratio: 1; object-fit: cover; background: var(--stage); }
+  .subs { position: relative; z-index: 1; margin: auto 0 0; padding: 12px 120px 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .subs a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; color: var(--text-2); text-decoration: none; border-bottom: 1px solid transparent; }
+  .subs a:hover { color: var(--accent); }
+  @media (hover: hover) {
+    .bin:hover { background: var(--surface-2); }
+    .bin:hover .art { transform: translateY(-4px); }
+    .bin:hover :global(.go) { color: var(--accent); transform: translate(2px, -2px); }
+  }
+  .none { padding: 32px 0; color: var(--text-muted); }
+  .end { padding-top: 40px; }
+  @media (min-width: 768px) {
+    .block { padding-top: 48px; }
+    .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bin { min-height: 232px; padding: 22px; }
+    .name { font-size: 28px; letter-spacing: -1px; max-width: calc(100% - 150px); }
+    .art { right: 18px; bottom: 18px; }
+    .art :global(.art), .art img { max-height: 112px; max-width: 140px; }
+    .subs { padding-right: 150px; }
+    .end { padding-top: 72px; }
+  }
+  @media (min-width: 1100px) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

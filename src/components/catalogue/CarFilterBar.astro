@@ -18,7 +18,7 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
 ---
 <div class="bar">
   {carShort ? (
-    <a class="pill on" href={clearHref} data-clear-car data-car-pill aria-label={`Your car: ${carShort}. Clear car filter`}
+    <a class="pill on" href={clearHref} data-clear-car data-car-pill aria-current="true" aria-label={`Your car: ${carShort}. Clear car filter`}
       data-car={car ? JSON.stringify(car) : undefined}>
       <span class="txt">Your car: <b data-car-label>{carShort}</b></span>
       <Icon name="close" size={18} />
@@ -39,14 +39,17 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
   .bar { display: flex; gap: 8px; }
   .pill, .filter {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    height: 48px; padding: 0 14px; border: 1px solid var(--ink); background: var(--white);
-    color: var(--ink); text-decoration: none; font-size: 15px;
+    height: 48px; padding: 0 14px; border: 1px solid var(--line-strong); background: transparent;
+    color: var(--text); text-decoration: none; font-size: 15px;
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   .pill { flex: 1; min-width: 0; }
   .pill .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pill b { font-weight: 600; }
-  .filter { width: 108px; justify-content: center; flex-shrink: 0; position: relative; }
-  .n { font-size: 12px; font-weight: 600; background: var(--ink); color: var(--white); min-width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
-  @media (hover: hover) { .pill:hover, .filter:hover { background: var(--tile); color: var(--ink); } }
-  @media (min-width: 768px) { .pill { flex: 0 1 360px; } .filter { width: 130px; } }
+  /* the car pill, when a car is chosen: same active rule as the chips */
+  .pill.on { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 0.5px var(--accent); }
+  .filter { width: 116px; justify-content: center; flex-shrink: 0; position: relative; }
+  .n { font-size: 12px; font-weight: 600; font-family: var(--font-mono); color: var(--accent); border: 1px solid var(--accent-line); min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
+  @media (hover: hover) { .pill:not(.on):hover, .filter:hover { border-color: var(--text-muted); color: var(--text); } .pill.on:hover { color: var(--accent); } }
+  @media (min-width: 768px) { .pill { flex: 0 1 360px; } .filter { width: 136px; } }
 </style>

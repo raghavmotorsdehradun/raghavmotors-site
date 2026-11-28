@@ -20,26 +20,28 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
 <script>import '../../scripts/search';</script>
 <style>
   .sb { position: relative; }
-  label { display: block; font-size: var(--t-label); color: var(--muted); margin-bottom: 4px; }
-  .field { position: relative; display: flex; border-bottom: 1.5px solid var(--ink); }
+  label { display: block; font-size: var(--t-label); color: var(--text-muted); margin-bottom: 4px; }
+  .field { position: relative; display: flex; align-items: center; border-bottom: 1.5px solid var(--text); transition: border-color var(--dur-fast); }
+  .field:focus-within { border-color: var(--accent); }
   input {
-    flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; border-radius: 0; padding: 0;
-    font-size: 22px; letter-spacing: -0.6px; font-weight: 500; outline-offset: 6px; appearance: none; -webkit-appearance: none;
+    flex: 1; min-width: 0; height: 64px; border: 0; background: transparent; border-radius: 0; padding: 0; color: var(--text);
+    font-size: 22px; letter-spacing: -0.6px; font-weight: 500; outline: none; appearance: none; -webkit-appearance: none;
   }
-  input::placeholder { color: #6b6b6b; font-weight: 400; font-size: 17px; letter-spacing: -0.2px; }
+  input::placeholder { color: var(--text-muted); opacity: 1; font-weight: 400; font-size: 17px; letter-spacing: -0.2px; }
   input::-webkit-search-cancel-button { display: none; }
-  button { width: var(--target); height: 56px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+  button { width: var(--target); height: 64px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--accent); margin-right: -10px; }
   .list {
     position: absolute; z-index: 30; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none;
-    background: var(--white); border: 1px solid var(--ink); border-top: 0; max-height: 60vh; overflow-y: auto;
+    background: var(--surface-2); border: 1px solid var(--line-strong); border-top: 0; max-height: 60vh; overflow-y: auto;
   }
   .list :global(li) { border-bottom: var(--rule); }
   .list :global(li:last-child) { border-bottom: 0; }
-  .list :global(a) { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; min-height: var(--target); text-decoration: none; justify-content: center; }
-  .list :global(li[aria-selected='true']) { background: var(--tile); }
-  .list :global(li[aria-selected='true'] a) { text-decoration: underline; text-underline-offset: 3px; }
+  .list :global(a) { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; min-height: var(--target); text-decoration: none; justify-content: center; color: var(--text); }
+  .list :global(li[aria-selected='true']) { background: var(--surface-3); }
+  .list :global(li[aria-selected='true'] a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .list :global(.sg-name) { font-size: 16px; font-weight: 500; letter-spacing: -0.3px; }
-  .list :global(.sg-meta) { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+  .list :global(.sg-meta) { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
   .list :global(.sg-all) { font-size: 15px; font-weight: 500; }
-  @media (min-width: 768px) { input { font-size: 30px; height: 68px; } button { height: 68px; } }
+  @media (hover: hover) { .list :global(li:hover) { background: var(--surface-3); } .list :global(a:hover) { color: var(--text); } }
+  @media (min-width: 768px) { input { font-size: 34px; letter-spacing: -1px; height: 84px; } input::placeholder { font-size: 22px; } button { height: 84px; } }
 </style>

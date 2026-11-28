@@ -103,8 +103,8 @@ const ld = [breadcrumbSchema([
     {empty && (
       <div class="empty">
         <RequestBox variant="empty" category={category.name}
-          heading={filtered ? "Nothing here fits that. Can't find it? Send us your car model." : `No ${category.name.toLowerCase()} listed yet. Can't find it? Send us your car model.`}
-          text={filtered ? "Tell us the car and the part, and we will reply on WhatsApp." : "Not everything is listed online yet. Tell us the car and the part, and we will reply on WhatsApp."} />
+          heading={filtered ? "Nothing here fits that. Can't find your part? Ask us." : `No ${category.name.toLowerCase()} listed yet. Can't find your part? Ask us.`}
+          text="Send us your car model and the part, and we will reply on WhatsApp." />
         <ul class="next" role="list">
           {filtered && <li><a class="row-link" href={here} data-keep><span>Show all {category.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
           {siblings.slice(0, 6).map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
@@ -123,19 +123,19 @@ const ld = [breadcrumbSchema([
   <script>import '../../scripts/filter-sheet';</script>
 </Base>
 <style>
-  .pills { padding-top: 14px; padding-bottom: 2px; }
-  .bar-sec { padding-top: 12px; padding-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .note { font-size: var(--t-label); color: var(--muted); }
-  .note a { color: var(--ink); margin-left: 6px; }
+  .pills { padding-top: 16px; padding-bottom: 2px; }
+  .bar-sec { padding-top: 14px; padding-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .note { font-size: var(--t-label); color: var(--text-muted); }
+  .note a { color: var(--text); margin-left: 6px; }
   .results { padding-bottom: 8px; }
-  .end { padding-top: 24px; padding-bottom: 8px; }
-  .empty { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
+  .end { padding-top: 32px; padding-bottom: 8px; }
+  .empty { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
   .next { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
   .next .row-link { font-size: 17px; letter-spacing: -0.3px; }
   @media (min-width: 768px) {
-    .pills { padding-top: 22px; }
-    .bar-sec { padding-top: 18px; padding-bottom: 22px; }
-    .end { padding-top: 40px; }
+    .pills { padding-top: 28px; }
+    .bar-sec { padding-top: 20px; padding-bottom: 28px; }
+    .end { padding-top: 64px; }
     .empty { max-width: 760px; }
   }
 </style>
