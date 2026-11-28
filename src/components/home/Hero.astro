@@ -170,7 +170,8 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
    */
   .hero {
     position: relative; overflow: hidden;
-    height: clamp(600px, calc(100svh - var(--bar-h)), 760px);
+    /* phones: tall enough that the actions always sit below the car (ground at header + 392px) */
+    height: clamp(calc(var(--header-h) + 610px), calc(100svh - var(--bar-h)), calc(var(--header-h) + 700px));
     background: var(--bg); color: var(--text);
     --t-hero: 46px; --tr-hero: -2.2px;
     --pw: 94vw; --pl: 3vw;
