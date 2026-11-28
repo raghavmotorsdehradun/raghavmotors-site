@@ -353,6 +353,18 @@ await check('anon: upload 2 photos to the fresh enquiry (webp + jpg)', async () 
   ok(await anon.storage.from('enquiry-photos').upload(`${enqId}/2.jpg`, img(2500, 'image/jpeg'), { contentType: 'image/jpeg', upsert: false }));
   return `${enqId}/1.webp, ${enqId}/2.jpg`;
 });
+await check('anon: raw fetch photo upload (contract 13.3: apikey + Bearer for a JWT key, x-upsert false) -> 200', async () => {
+  const H = { apikey: anonKey };
+  if (anonKey.split('.').length === 3) H.Authorization = `Bearer ${anonKey}`;
+  const u = await fetch(`${url}/storage/v1/object/enquiry-photos/${enqId}/3.webp`, { method: 'POST', headers: { ...H, 'Content-Type': 'image/webp', 'x-upsert': 'false', 'cache-control': '3600' }, body: img(1200) });
+  must(u.status === 200, `HTTP ${u.status} ${await u.text()}`);
+  return 'HTTP 200';
+});
+await check('anon: the same enquiry id sent twice -> HTTP 409 (23505), never overwritten', async () => {
+  const r = await fetch(`${url}/rest/v1/enquiries`, { method: 'POST', headers: anonHeaders, body: JSON.stringify({ id: jumpId, type: 'other', name: 'Overwrite?', phone: smokePhone, page_path: '/' }) });
+  const b = await r.json();
+  must(r.status === 409 && b.code === '23505', `HTTP ${r.status} ${JSON.stringify(b)}`); return `HTTP 409 ${b.code}`;
+});
 await check('anon: upload refused: same name again, upsert, number 6, other folder, unknown enquiry', async () => {
   const tries = {
     again: () => anon.storage.from('enquiry-photos').upload(`${enqId}/1.webp`, img(10), { contentType: 'image/webp' }),
@@ -396,10 +408,10 @@ await check('non-admin: reads no enquiries and no customer photos', async () => 
   must(!e.error && e.data.length === 0, 'rows ' + JSON.stringify(e)); must(l.error || l.data.length === 0, 'listed'); must(sgn.error, 'signed');
   return '0 rows, list empty, sign refused';
 });
-await check('admin: admin_enquiry_list shows the enquiry normalised, with 2 photos', async () => {
+await check('admin: admin_enquiry_list shows the enquiry normalised, with 3 photos', async () => {
   const d = ok(await admin.from('admin_enquiry_list').select('*').eq('id', enqId).single());
   must(d.phone === smokePhone && d.name === 'Smoke Test' && d.email === 'smoke@example.com' && d.status === 'new', JSON.stringify(d));
-  must(d.photo_count === 2 && d.photo_paths.join(',') === `${enqId}/1.webp,${enqId}/2.jpg`, 'photos ' + d.photo_count);
+  must(d.photo_count === 3 && d.photo_paths.join(',') === `${enqId}/1.webp,${enqId}/2.jpg,${enqId}/3.webp`, 'photos ' + d.photo_count);
   const j = ok(await admin.from('admin_enquiry_list').select('type, location_url, photo_count').eq('id', jumpId).single());
   must(j.type === 'jump_start' && j.photo_count === 0, JSON.stringify(j));
   return `${d.phone}, ${d.photo_count} photos, expires ${d.photos_expire_at.slice(0, 10)}`;
@@ -418,6 +430,22 @@ await check('admin: set status and note; cannot change what the customer sent', 
   must(r.error && r.error.code === '42501', 'phone changed');
   const d = ok(await admin.from('enquiries').select('status, admin_note').eq('id', enqId).single());
   must(d.status === 'contacted', d.status); return `status ${d.status}, phone change ${r.error.code}`;
+});
+await check('admin: delete an enquiry as the contract says (photos first, then the row)', async () => {
+  const id = crypto.randomUUID();
+  ok(await anon.from('enquiries').insert({ id, type: 'part_request', name: 'Smoke Delete', phone: smokePhone, message: 'x', page_path: '/request-a-part', source: 'smoke' }));
+  ok(await anon.storage.from('enquiry-photos').upload(`${id}/1.webp`, img(800), { contentType: 'image/webp' }));
+  const e = ok(await admin.from('admin_enquiry_list').select('photo_paths').eq('id', id).single());
+  const rm = ok(await admin.storage.from('enquiry-photos').remove(e.photo_paths));
+  must(rm.length === 1, 'removed ' + rm.length);
+  const del = ok(await admin.from('enquiries').delete().eq('id', id).select('id'));
+  must(del.length === 1, 'row not deleted');
+  const left = await admin.storage.from('enquiry-photos').list(id);
+  must(!left.error && left.data.length === 0, 'files left'); return '1 photo removed, row deleted';
+});
+await check('admin: search the list (contract 13.7 .or on name and phone)', async () => {
+  const d = ok(await admin.from('admin_enquiry_list').select('id').or(`name.ilike.*smoke test*,phone.like.*${smokePhone.slice(3)}*`));
+  must(d.some((x) => x.id === enqId), 'not found'); return `${d.length} match(es)`;
 });
 await check('admin: storage_used_bytes includes customer photos', async () => {
   const b = Number(ok(await admin.rpc('storage_used_bytes'))); must(b >= 4000, String(b)); return `${b} bytes`;
@@ -471,7 +499,7 @@ await check('worker: customer photos older than 90 days are purged, the enquiry 
   const quiet = console.log; console.log = () => {};
   let s; try { s = await runJob({ SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: svc }); } finally { console.log = quiet; }
   const st = s.steps.find((x) => x.step === 'enquiryPhotos');
-  must(s.ok && st.deleted >= 2, JSON.stringify(st));
+  must(s.ok && st.deleted >= 3, JSON.stringify(st));
   must(sql(`select count(*) from storage.objects where bucket_id = 'enquiry-photos' and name like '${enqId}/%'`) === '0', 'objects left');
   must(sql(`select count(*) from public.enquiries where id = '${enqId}'`) === '1', 'row gone');
   const d = ok(await admin.from('admin_enquiry_list').select('photo_count').eq('id', enqId).single());
