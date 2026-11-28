@@ -19,6 +19,8 @@ export interface ReviewExcerpt {
   name: string;
   /** Verbatim text (whole review or an exact fragment). */
   quote: string;
+  /** Where the review was posted. Default 'google'. Justdial cards are labelled as Justdial. */
+  source?: 'google' | 'justdial';
 }
 
 /** 5-star Google reviews, all shown in the scrolling row. */
