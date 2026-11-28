@@ -259,7 +259,7 @@ create table public.enquiry_taps (
   product_id uuid references public.products (id) on delete set null,  -- null = not on a product page
   channel    public.enquiry_channel not null,
   source     text not null default 'product'
-               check (source in ('product', 'sticky_bar', 'header', 'cant_find', 'workshops', 'contact', 'home', 'other')),
+               check (source in ('product', 'sticky_bar', 'header', 'cant_find', 'workshops', 'contact', 'home', 'jump_start', 'other')),
   -- DEVIATION: also refuses "?" and "#", so a query string or hash (which can
   -- carry personal data) is rejected, as the comment always intended.
   page_path  text not null check (page_path ~ '^/[^\s?#]{0,199}$'),    -- path only, no domain or query string

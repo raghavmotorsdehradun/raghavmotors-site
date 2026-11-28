@@ -33,6 +33,7 @@ export type EnquirySource =
   | 'workshops'
   | 'contact'
   | 'home'
+  | 'jump_start'
   | 'other';
 
 /** One element of the p_fitments array passed to set_product_fitments. */
