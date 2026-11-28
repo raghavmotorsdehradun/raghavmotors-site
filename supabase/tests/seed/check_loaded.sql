@@ -12,7 +12,8 @@ select tests.eq((select count(*) from public.shop_settings)::text, '1', 'seed: e
 select tests.eq((select shop_name || '|' || phone || '|' || whatsapp from public.shop_settings), 'Raghav Motors|09719191710|919719191710', 'seed: real shop name, phone and WhatsApp');
 select tests.ok((select address from public.shop_settings) ilike '%87 Rajpur Road%Dehradun%248001%', 'seed: real address');
 select tests.eq((select map_url || '|' || google_profile_url || '|' || instagram_url || '|' || facebook_url from public.shop_settings),
-                'https://share.google/Of6qn0ZFUJcKalFS8|https://share.google/Of6qn0ZFUJcKalFS8|https://www.instagram.com/raghav_motors/|https://www.facebook.com/Raghavmotors1/', 'seed: map and social links as given by the owner');
+                'https://maps.app.goo.gl/DxaD2XCvkRdXesK8A|https://share.google/Of6qn0ZFUJcKalFS8|https://www.instagram.com/raghav_motors/|https://www.facebook.com/Raghavmotors1/', 'seed: map and social links as given by the owner');
+select tests.eq((select hours_text from public.shop_settings), 'Open 10 AM to 8 PM, all 7 days', 'seed: opening hours wording (no "counter", owner review 28 Nov 2026)');
 select tests.ok((select banner_title is null and banner_text is null and banner_image_path is null from public.shop_settings), 'seed: banner is left null (nothing invented)');
 select tests.eq((select count(distinct code) from public.products)::text, (select count(*) from public.products)::text, 'seed: RM codes are unique');
 select tests.eq((select string_agg(code, ',' order by code) from public.products where code not between 'RM1001' and 'RM1031'), 'RM1099', 'seed: codes are RM1001..RM1031 plus RM1099 (ids and codes are stable for fixtures)');
