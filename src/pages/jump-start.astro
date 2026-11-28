@@ -1,0 +1,231 @@
+---
+/**
+ * Jump-start help (review round 2, package C). Written for someone stranded at night, one
+ * hand, a bad signal: three short fields, big targets, one green button that ALWAYS works.
+ * No JS: the form is a GET to /jump-start that re-renders with a ready WhatsApp link; the link
+ * itself is on the page from the first byte. With JS: live message + "Use my location".
+ * Facts (24x7, all of Dehradun, "Starts at ₹600") come from src/content/shop.ts.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactLink from '../components/ContactLink.astro';
+import { jumpMessage, MAPS_LINK } from '../components/jump/message';
+import { jumpStart } from '../content/shop';
+import { getData } from '../lib/data';
+import { altPhone, displayPhone, telHref } from '../lib/format';
+import { routes } from '../lib/routes';
+import { waHref } from '../lib/whatsapp';
+
+const data = getData();
+const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()]);
+const sp = Astro.url.searchParams;
+const get = (k: string, max = 120) => (sp.get(k) ?? '').trim().slice(0, max);
+const loc = get('loc', 80);
+const f = {
+  make: get('make'),
+  model: get('model'),
+  area: get('area', 160),
+  loc: MAPS_LINK.test(loc) ? loc : '',
+  batteryBrand: get('bb', 60),
+  batteryAge: get('ba', 40),
+};
+const message = jumpMessage(f);
+const sendHref = waHref(settings.whatsapp, message);
+const modelsByMake = Object.fromEntries(makes.map((m) => [m.name, m.models.map((x) => x.name)]));
+const listModels = modelsByMake[f.make] ?? [];
+const alt = altPhone(settings);
+const batteryOpen = Boolean(f.batteryBrand || f.batteryAge);
+const submitted = sp.has('make') || sp.has('area') || sp.has('model');
+const facts = [
+  { label: 'Hours', value: jumpStart.availability },
+  { label: 'Where', value: jumpStart.coverage },
+  { label: 'Jump start', value: jumpStart.price },
+];
+---
+<Base
+  settings={settings}
+  title="Jump-start help in Dehradun"
+  description={`Car will not start? Jump-start help in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  back={{ href: routes.home, label: 'Home' }}
+  barText="Hi Raghav Motors, I need jump-start help."
+>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow"><Icon name="bolt" size={14} stroke={1.8} class="bolt" /><span>Jump-start help</span></p>
+      <h1 class="t-page">Car will not start?</h1>
+      <p class="t-lede">Tell us where you are. We reply on WhatsApp. Or just call.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="facts" aria-label="Jump-start details">
+      {facts.map((x) => (
+        <div class="fact"><span class="mark" aria-hidden="true"></span><dt>{x.label}</dt><dd>{x.value}</dd></div>
+      ))}
+    </dl>
+
+    <div class="layout">
+      <form
+        method="get"
+        action={`${routes.jumpStart}#send`}
+        class="form"
+        data-jump-form
+        data-wa={settings.whatsapp}
+        data-models={JSON.stringify(modelsByMake)}
+      >
+        <div class="pair">
+          <div class="field">
+            <label class="field-label" for="make">Car make</label>
+            <select id="make" name="make" class="input sel">
+              <option value="">Choose make</option>
+              {makes.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+              <option value="Other" selected={f.make === 'Other'}>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="model">Model</label>
+            <input id="model" name="model" class="input" value={f.model} list="models" autocomplete="off" autocapitalize="words" />
+            <datalist id="models">{listModels.map((n) => <option value={n} />)}</datalist>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="area">Area or landmark</label>
+          <input id="area" name="area" class="input" value={f.area} autocomplete="street-address" autocapitalize="words" aria-describedby="loc-status" />
+          <input type="hidden" name="loc" value={f.loc} />
+
+          <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)}>
+            <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
+          </button>
+          <p class="loc-added js-only" data-loc-added hidden={!f.loc}>
+            <span class="loc-main"><Icon name="check" size={16} stroke={2} class="ok" /><strong>Location added</strong><button type="button" class="remove" data-loc-remove>Remove</button></span>
+            <span class="loc-line mono" data-loc-line>{f.loc}</span>
+          </p>
+          <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
+        </div>
+
+        <details class="battery" open={batteryOpen}>
+          <summary><span>Battery details (optional)</span><Icon name="chevron-down" size={18} class="chev" /></summary>
+          <div class="pair">
+            <div class="field">
+              <label class="field-label" for="bb">Battery brand</label>
+              <input id="bb" name="bb" class="input" value={f.batteryBrand} autocomplete="off" autocapitalize="words" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="ba">Battery age</label>
+              <input id="ba" name="ba" class="input" value={f.batteryAge} autocomplete="off" placeholder="e.g. 3 years" />
+            </div>
+          </div>
+        </details>
+
+        <div class="preview" aria-live="polite">
+          <span class="eyebrow">WhatsApp will open with</span>
+          <span class="msg" data-preview>{message}</span>
+        </div>
+
+        <!-- E1: EnquiryFields -->
+        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="other" target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={22} stroke={1.8} /><span>Send on WhatsApp</span>
+        </a>
+        <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message above' : 'Add these details to the message'}</button>
+      </form>
+
+      <aside class="call" aria-labelledby="call-h">
+        <h2 id="call-h" class="t-sub">Or call</h2>
+        <p class="note">{jumpStart.availability}. {jumpStart.coverage}.</p>
+        <div class="call-list">
+          <ContactLink channel="call" source="other" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+          {alt && (
+            <a class="btn-call" href={telHref(alt)} data-tap="call" data-source="other">
+              <Icon name="phone" size={18} stroke={1.8} /><span>Call {displayPhone(alt)}</span>
+            </a>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>import '../scripts/jump-start';</script>
+</Base>
+<style>
+  .band {
+    position: relative; overflow: hidden; background: var(--stage); border-bottom: var(--rule);
+    padding-block: 28px 32px;
+  }
+  .band::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 100%; pointer-events: none;
+    background: radial-gradient(ellipse 70% 90% at 50% -10%, var(--stage-glow), transparent 70%);
+  }
+  .band .wrap { position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .band .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+  .band :global(.bolt) { color: var(--accent); }
+  .band .t-lede { max-width: 34em; text-wrap: balance; }
+
+  .facts { display: grid; border-bottom: var(--rule); margin: 0; }
+  .fact {
+    display: grid; grid-template-columns: 8px 92px 1fr; align-items: center; gap: 12px;
+    min-height: 52px; border-top: var(--rule);
+  }
+  .fact:first-child { border-top: 0; }
+  .mark { width: 8px; height: 8px; background: var(--accent); }
+  dt { font-family: var(--font-mono); font-weight: 500; font-size: var(--t-eyebrow); letter-spacing: var(--tr-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+  dd { font-size: 17px; font-weight: 500; letter-spacing: -0.3px; }
+
+  .layout { display: grid; gap: 40px; padding-block: 28px 32px; }
+  .form { display: flex; flex-direction: column; gap: 22px; max-width: 560px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .sel {
+    appearance: none; padding-right: 36px;
+    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat;
+  }
+
+  .locate { margin-top: 10px; min-height: 56px; justify-content: center; gap: 10px; width: 100%; font-size: 17px; }
+  .locate[hidden], .loc-added[hidden] { display: none; }
+  .locate[aria-busy='true'] { color: var(--text-2); }
+  .loc-added { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--accent-line); }
+  .loc-main { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+  .loc-main :global(.ok) { color: var(--accent); flex-shrink: 0; }
+  .remove { margin-left: auto; min-height: 44px; padding: 0 4px; background: none; border: 0; color: var(--text); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  .loc-line { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; line-height: 1.4; }
+  .status { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+  .status:empty { display: none; }
+
+  .battery { border-top: var(--rule); border-bottom: var(--rule); }
+  .battery summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer;
+    list-style: none; font-weight: 500;
+  }
+  .battery summary::-webkit-details-marker { display: none; }
+  .battery :global(.chev) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out); }
+  .battery[open] :global(.chev) { transform: rotate(180deg); }
+  .battery .pair { padding-bottom: 18px; }
+
+  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: var(--rule); padding: 14px 16px; }
+  .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
+  .send { min-height: 64px; font-size: 18px; gap: 10px; }
+  .nojs-only { display: none; justify-content: center; }
+  :global(html:not(.js)) .nojs-only { display: flex; }
+  .js-only { display: none; }
+  :global(html.js) .js-only { display: flex; }
+  :global(html.js) .js-only[hidden] { display: none; }
+
+  .call { display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: var(--rule); max-width: 560px; }
+  .note { color: var(--text-2); font-size: var(--t-small); }
+  .call-list { display: grid; gap: 10px; margin-top: 4px; }
+  .call-list :global(.btn-call) { min-height: 60px; font-size: 17px; }
+
+  @media (min-width: 768px) {
+    .band { padding-block: 64px 64px; }
+    .fact { grid-template-columns: 8px 140px 1fr; }
+    .layout { grid-template-columns: minmax(0, 560px) minmax(0, 340px); gap: 96px; padding-block: 56px 40px; }
+    .call { border-top: 0; border-left: var(--rule); padding: 0 0 0 32px; align-self: start; }
+  }
+  @media (min-width: 900px) {
+    .facts { grid-template-columns: repeat(3, 1fr); }
+    .fact { grid-template-columns: 8px 1fr; grid-template-areas: 'm dt' 'm dd'; row-gap: 2px; padding-block: 22px; border-top: 0; border-left: var(--rule); padding-left: 20px; column-gap: 14px; align-items: start; }
+    .fact:first-child { border-left: 0; padding-left: 0; }
+    .fact .mark { grid-area: m; margin-top: 4px; }
+    .fact dt { grid-area: dt; }
+    .fact dd { grid-area: dd; font-size: 22px; letter-spacing: -0.6px; }
+  }
+</style>
