@@ -13,11 +13,11 @@ export function e164India(phone: string): string {
 
 export const telHref = (phone: string) => `tel:${e164India(phone)}`;
 
-/** "+919719191710" -> "097191 91710" (how the shop writes it). */
+/** "+919719191710" -> "9719191710" (10 digits, no leading 0, no space: owner's choice). */
 export function displayPhone(phone: string): string {
   const d = e164India(phone).slice(3);
   if (d.length !== 10) return phone;
-  return `0${d.slice(0, 5)} ${d.slice(5)}`;
+  return d;
 }
 
 /** "2018", "2023" -> "2018–23" (short) or "2018–2023" (long) */

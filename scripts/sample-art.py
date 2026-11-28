@@ -19,7 +19,6 @@ def wrap(body, shadow=(200, 318, 120, 9)):
 <rect width="400" height="400" fill="url(#sweep)"/>
 <ellipse cx="{sx}" cy="{sy}" rx="{rx}" ry="{ry}" fill="url(#shadow)"/>
 {body}
-<text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing=".6" fill="#8A8A87">SAMPLE DRAWING</text>
 </svg>
 '''
 

@@ -15,5 +15,4 @@
 <path d="M0 170 L160 170 Q170 170 170 182 L164 236 Q162 246 150 246 L10 246 Q-2 246 -4 236 L-10 182 Q-10 170 0 170 Z" fill="#3A3C40"/>
 <path d="M44 176 V240 M116 176 V240" stroke="#55585C" stroke-width="3"/>
 </g>
-<text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing=".6" fill="#8A8A87">SAMPLE DRAWING</text>
 </svg>

@@ -13,9 +13,8 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import ContactLink from './ContactLink.astro';
 import { NAV, routes } from '../lib/routes';
-import { GENERAL_MESSAGE, waHref } from '../lib/whatsapp';
+import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import { displayPhone, telHref } from '../lib/format';
-import { SAMPLE_MODE } from '../lib/config';
 import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
 interface Props {
@@ -33,10 +32,6 @@ const mode = tone === 'hero' ? 'hero' : 'solid';
 const path = Astro.url.pathname;
 const desk = [
   { href: routes.categories, label: 'Categories', match: ['/categories', '/category'] },
-  { href: routes.cars, label: 'Shop by car', match: ['/cars'] },
-  { href: routes.request, label: 'Request a part', match: ['/request'] },
-  { href: routes.workshops, label: 'Workshops', match: ['/workshops'] },
-  { href: routes.contact, label: 'Contact', match: ['/contact'] },
 ];
 const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/'));
 ---
@@ -52,7 +47,6 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
         <Logo variant="horizontal" name={settings.shop_name} />
       </a>
     )}
-    {SAMPLE_MODE && <span class="sample-tag mono" title="Placeholder catalogue for review">SAMPLE</span>}
     <nav class="desk-nav" aria-label="Main">
       {desk.map((n) => (
         <a href={n.href} aria-current={isOn(n.match) ? 'page' : undefined}>{n.label}</a>
@@ -66,9 +60,6 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
         <Icon name="search" size={21} />
       </a>
       <a class="desk-call mono" href={telHref(settings.phone)} data-tap="call" data-source={tapSource}>{displayPhone(settings.phone)}</a>
-      <a class="desk-wa" href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source={tapSource}>
-        <Icon name="whatsapp" size={16} stroke={1.8} />WhatsApp
-      </a>
       <details class="menu" data-menu>
         <summary class="icon-btn" aria-label="Menu">
           <Icon name="menu" class="i-open" />

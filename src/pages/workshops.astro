@@ -1,11 +1,9 @@
 ---
 /** Workshops and bulk (WirePublic page 6). Delivery areas given by the owner on 28 Nov 2026. */
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/enquiry/Placeholder.astro';
 import Icon from '../components/Icon.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import { getData } from '../lib/data';
-import { SAMPLE_MODE } from '../lib/config';
 import { routes } from '../lib/routes';
 import { telHref, displayPhone } from '../lib/format';
 import { waHref } from '../lib/whatsapp';
@@ -26,7 +24,6 @@ const steps = [
   back={{ href: routes.home, label: 'Home' }}
 >
   <div class="wrap layout">
-    {SAMPLE_MODE && <div class="photo"><Placeholder label="Shop or shelves photo (needed)" height={240} /></div>}
     <div class="main">
       <p class="eyebrow">For workshops and garages</p>
       <h1 class="t-page">Send the list. We'll have it packed.</h1>
