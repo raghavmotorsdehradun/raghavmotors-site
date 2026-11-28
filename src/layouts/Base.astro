@@ -9,6 +9,7 @@ import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
+import NavLoader from '../components/NavLoader.astro';
 import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { businessSchema } from '../components/seo/schema';
@@ -170,6 +171,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </main>
     <Footer settings={settings} facts={footerFacts} />
     {showBar && <ContactBar settings={settings} text={barText} productId={barProductId} />}
+    <NavLoader />
     <script>
       import '../scripts/taps';
       import '../scripts/reveal';
