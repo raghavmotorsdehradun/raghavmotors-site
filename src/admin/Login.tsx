@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { AdminData } from './data/types';
 import { AppError } from './data/errors';
-import { Field, Notice } from './ui';
+import { BrandBand, Field, Notice } from './ui';
 
 export function Login({ data, notice, onDone }: { data: AdminData; notice?: string | null; onDone: () => void }) {
   const [email, setEmail] = useState('');
@@ -37,9 +37,11 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
   }
 
   return (
+    <>
+    <BrandBand />
     <main class="a-login">
-      <h1 class="a-login-title">Raghav Motors</h1>
-      <p class="a-login-sub">Admin. Log in to change products and shop details.</p>
+      <h1 class="a-login-title">Admin log in</h1>
+      <p class="a-login-sub">Log in to change products and shop details.</p>
       {notice && <Notice tone="warn">{notice}</Notice>}
 
       {mode === 'sent' ? (
@@ -72,11 +74,14 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
         </form>
       )}
     </main>
+    </>
   );
 }
 
 export function NoAdmin({ onOut }: { data: AdminData; onOut: () => void }) {
   return (
+    <>
+    <BrandBand />
     <main class="a-login">
       <h1 class="a-login-title">No admin access</h1>
       <div class="a-login-form">
@@ -84,5 +89,6 @@ export function NoAdmin({ onOut }: { data: AdminData; onOut: () => void }) {
         <button type="button" class="a-btn is-primary is-big" onClick={onOut}>Sign out</button>
       </div>
     </main>
+    </>
   );
 }

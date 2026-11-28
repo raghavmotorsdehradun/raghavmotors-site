@@ -15,6 +15,8 @@ export function validateSettings(s: Settings): Errs {
   if (!/^91[0-9]{10}$/.test(wa)) e.whatsapp = 'WhatsApp number must be 91 then 10 digits, like 919719191710. No spaces or plus sign.';
   const ph = s.phone.replace(/\D/g, '');
   if (!/^[0-9]{10,13}$/.test(ph)) e.phone = 'Phone number must be 10 to 13 digits, like 09719191710.';
+  const alt = (s.phone_alt ?? '').replace(/[\s-]/g, '');
+  if (alt && !/^[0-9]{10,13}$/.test(alt)) e.phone_alt = 'Second phone must be 10 to 13 digits, like 07536013474, or leave it empty.';
   if (!s.address.trim()) e.address = 'Type the shop address.';
   if (!s.hours_text.trim()) e.hours_text = 'Type the opening hours.';
   if (!s.supply_note.trim()) e.supply_note = 'Type the supply note.';
@@ -41,6 +43,7 @@ const clean = (s: Settings): Settings => {
     ...s,
     shop_name: s.shop_name.trim(), address: s.address.trim(), hours_text: s.hours_text.trim(), supply_note: s.supply_note.trim(),
     whatsapp: s.whatsapp.replace(/\D/g, ''), phone: s.phone.replace(/\D/g, ''),
+    phone_alt: (s.phone_alt ?? '').replace(/\D/g, '') || null,
     map_url: n(s.map_url), instagram_url: n(s.instagram_url), facebook_url: n(s.facebook_url), google_profile_url: n(s.google_profile_url),
     banner_title: n(s.banner_title), banner_text: n(s.banner_text), banner_link: n(s.banner_link),
     stock_label_in: s.stock_label_in.trim(), stock_label_order: s.stock_label_order.trim(), whatsapp_template: s.whatsapp_template.trim(),
@@ -115,6 +118,7 @@ export function SettingsScreen() {
     <form class="a-form" onSubmit={save} noValidate>
       <h2 class="a-h">Contact</h2>
       {text('phone', 'Phone number (for calls)', { mono: true, inputMode: 'tel', hint: 'Digits only, like 09719191710.' })}
+      {text('phone_alt', 'Second phone (calls only)', { mono: true, inputMode: 'tel', hint: 'Optional. Shown as a second number to call. WhatsApp and the Call button use the main number.' })}
       {text('whatsapp', 'WhatsApp number', { mono: true, inputMode: 'numeric', hint: 'Country code 91 then 10 digits, like 919719191710.' })}
 
       <h2 class="a-h">Shop</h2>
@@ -122,7 +126,7 @@ export function SettingsScreen() {
       <Field label="Address" id="s-address" error={errs.address}>
         <textarea id="s-address" rows={2} value={s.address} aria-invalid={!!errs.address} onInput={(e) => set('address', (e.target as HTMLTextAreaElement).value)} />
       </Field>
-      {text('hours_text', 'Opening hours')}
+      {text('hours_text', 'Opening hours', { hint: 'Like "Open 10 AM to 8 PM, all 7 days".' })}
       {text('supply_note', 'Supply note', { hint: 'Shown with the hours, like "Parts supplied 24x7 on call or WhatsApp".' })}
       {text('map_url', 'Google Maps link', { type: 'url', inputMode: 'url', hint: 'Optional. Leave empty to search the address.' })}
 

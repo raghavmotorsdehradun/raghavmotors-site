@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { getAdminData, IS_DEMO } from './data';
 import type { AdminData } from './data/types';
 import { AppError } from './data/errors';
-import { AppCtx, Icon, Notice, Spinner, useConfirm, useToasts, type Ctx } from './ui';
+import { AppCtx, BrandBand, Icon, Notice, Spinner, useConfirm, useToasts, type Ctx } from './ui';
 import { Login, NoAdmin } from './Login';
 import { ProductList } from './screens/ProductList';
 import { DeletedList } from './screens/DeletedList';
@@ -106,8 +106,9 @@ export default function App() {
     return (
       <>
         {banner}
+        <BrandBand />
         <main class="a-login">
-          <h1 class="a-login-title">Raghav Motors</h1>
+          <h1 class="a-login-title">Admin</h1>
           <Notice tone="error" action={{ label: 'Retry', run: boot }}>No internet. Tap Retry when you are back online.</Notice>
         </main>
       </>
@@ -135,8 +136,16 @@ export default function App() {
       {!isForm && (
         <header class="a-top">
           <div class="a-top-in">
-            <h1 class="a-top-title">{title} <span>· Admin</span></h1>
-            <button type="button" class="a-iconbtn" aria-label="Admin menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <div class="a-top-text">
+              <span class="a-brand"><i aria-hidden="true" />Raghav Motors <span class="a-brand-sub">Admin</span></span>
+              <h1 class="a-top-title">{title}</h1>
+            </div>
+            <div class="a-top-links">
+              <span class="a-top-who">{email}</span>
+              <a href="/" target="_blank" rel="noopener">View website</a>
+              <button type="button" onClick={async () => { await signOut(data); setLoginNote(null); setPhase('login'); }}>Sign out</button>
+            </div>
+            <button type="button" class="a-iconbtn a-menubtn" aria-label="Admin menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
               <Icon name={menu ? 'close' : 'menu'} />
             </button>
           </div>

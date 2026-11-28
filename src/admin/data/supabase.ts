@@ -10,7 +10,7 @@ import type { FitmentInput } from '../../lib/database.types';
 const LIST_COLS =
   'id, code, name, slug, part_number, stock, is_visible, is_featured, deleted_at, category_id, category_name, parent_category_id, parent_category_name, brand_id, brand_name, photo_count, cover_thumb, not_live_reason, updated_at, last_edited_by';
 const SETTINGS_COLS =
-  'shop_name, phone, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
+  'shop_name, phone, phone_alt, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
 
 const escLike = (s: string) => s.replace(/[\\%_]/g, (m) => '\\' + m);
 
