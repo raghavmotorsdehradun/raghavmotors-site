@@ -35,7 +35,7 @@ npx tsc --noEmit
 npm run build:check  # wrangler dry-run bundle, uploads nothing
 ```
 
-**Always go through the npm scripts (or pass `-c wrangler.toml`).** The repo root has the site's `wrangler.jsonc` (Cloudflare Pages), and wrangler 4.169 picked that one up even from inside this folder. A bare `npx wrangler deploy` or `npx wrangler secret put` here can act on the wrong project.
+**Always go through the npm scripts (or pass `-c wrangler.toml`).** The repo root has the site's `wrangler.jsonc` (the website Worker), and wrangler 4.169 picked that one up even from inside this folder. A bare `npx wrangler deploy` or `npx wrangler secret put` here can act on the wrong project.
 
 ## Deploy later (not done yet)
 

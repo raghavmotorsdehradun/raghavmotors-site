@@ -1,7 +1,12 @@
-// Cloudflare Pages config: used by local preview and read by Cloudflare Pages on deploy.
+// Cloudflare Workers config: used by local preview (npm run preview) and by Cloudflare's build on deploy.
 {
   "name": "raghavmotors-site",
-  "pages_build_output_dir": "./dist",
+  "main": "./dist/_worker.js/index.js",
   "compatibility_date": "2025-09-01",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "observability": { "enabled": true }
 }
