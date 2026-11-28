@@ -1,6 +1,7 @@
 // Smoke test for the local backend, using the repo's real @supabase/supabase-js.
 // Run via: scripts/local-backend.sh smoke  (env comes from `local-backend.sh env`)
-// Writes: one enquiry tap, one duplicated product (deleted again at the end), one uploaded test file (removed).
+// Writes: one enquiry tap, one duplicated product (deleted again at the end), one uploaded test file (removed),
+// a few smoke enquiries with 2 customer photos (photos purged by the Worker check, rows deleted at the end).
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -297,6 +298,131 @@ await check('non-admin: storage upload refused', async () => {
   must(r.error, 'upload accepted'); return r.error.message;
 });
 
+// ------------------------------------------------------------- enquiries + private customer photos
+// Data contract section 13. Ids are made in the "browser" (crypto.randomUUID()).
+const enqId = crypto.randomUUID();
+const jumpId = crypto.randomUUID();
+const smokePhone = '9' + String(Math.floor(Math.random() * 1e9)).padStart(9, '0');
+const img = (n, type = 'image/webp') => new Blob([new Uint8Array(n)], { type });
+const anonHeaders = { apikey: anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+
+await check('anon: send a part request (supabase-js insert, no .select())', async () => {
+  ok(await anon.from('enquiries').insert({
+    id: enqId, type: 'part_request', name: ' Smoke Test ', phone: `+91 ${smokePhone.slice(0, 5)} ${smokePhone.slice(5)}`,
+    email: 'Smoke@Example.com', message: 'Rear wiper motor, photo attached', car_make: 'Maruti Suzuki', car_model: 'Swift', car_year: '2016',
+    page_path: '/request-a-part', source: 'part_request_form', offers_ok: true,
+  }));
+  return enqId;
+});
+await check('anon: raw fetch jump-start enquiry (apikey only, return=minimal) -> 201', async () => {
+  const r = await fetch(`${url}/rest/v1/enquiries`, { method: 'POST', headers: anonHeaders, keepalive: true, body: JSON.stringify({
+    id: jumpId, type: 'jump_start', name: 'Smoke Jump', phone: smokePhone, car_make: 'Hyundai', car_model: 'i20',
+    location_url: 'https://www.google.com/maps?q=30.3255,78.0437', location_text: 'Near Clock Tower', battery_details: '35Ah, 3 years',
+    page_path: '/jump-start', source: 'jump_start_form' }) });
+  must(r.status === 201, `HTTP ${r.status} ${await r.text()}`);
+  return 'HTTP 201, empty body';
+});
+await check('anon: cannot read enquiries back (42501)', async () => {
+  const r = await anon.from('enquiries').select('id').eq('id', enqId);
+  must(r.error && r.error.code === '42501', 'readable: ' + JSON.stringify(r.data)); return r.error.code;
+});
+await check('anon: insert with .select() is refused (no SELECT right)', async () => {
+  const r = await anon.from('enquiries').insert({ type: 'other', name: 'X', phone: smokePhone, page_path: '/' }).select();
+  must(r.error && r.error.code === '42501', 'accepted'); return r.error.code;
+});
+await check('anon: cannot set status / admin_note / created_at', async () => {
+  const codes = [];
+  for (const extra of [{ status: 'closed' }, { admin_note: 'x' }, { created_at: '2020-01-01T00:00:00Z' }]) {
+    const r = await anon.from('enquiries').insert({ type: 'other', name: 'X', phone: smokePhone, page_path: '/', ...extra });
+    must(r.error && r.error.code === '42501', 'accepted ' + JSON.stringify(extra)); codes.push(r.error.code);
+  }
+  return codes.join(',');
+});
+await check('anon: bad phone refused with the constraint name in the message (23514, HTTP 400)', async () => {
+  const r = await fetch(`${url}/rest/v1/enquiries`, { method: 'POST', headers: anonHeaders, body: JSON.stringify({ type: 'other', name: 'X', phone: '12345', page_path: '/' }) });
+  const b = await r.json();
+  must(r.status === 400 && b.code === '23514' && /enquiry_phone_format/.test(b.message), `HTTP ${r.status} ${JSON.stringify(b)}`);
+  return `HTTP 400 ${b.code} ${b.message.match(/"(enquiry_[a-z_]+)"/)[1]}`;
+});
+await check('anon: jump start without a location refused (enquiry_jump_start_location)', async () => {
+  const r = await anon.from('enquiries').insert({ type: 'jump_start', name: 'X', phone: smokePhone, page_path: '/jump-start' });
+  must(r.error && /enquiry_jump_start_location/.test(r.error.message), 'accepted'); return r.error.code;
+});
+await check('anon: upload 2 photos to the fresh enquiry (webp + jpg)', async () => {
+  ok(await anon.storage.from('enquiry-photos').upload(`${enqId}/1.webp`, img(1500), { contentType: 'image/webp', upsert: false }));
+  ok(await anon.storage.from('enquiry-photos').upload(`${enqId}/2.jpg`, img(2500, 'image/jpeg'), { contentType: 'image/jpeg', upsert: false }));
+  return `${enqId}/1.webp, ${enqId}/2.jpg`;
+});
+await check('anon: upload refused: same name again, upsert, number 6, other folder, unknown enquiry', async () => {
+  const tries = {
+    again: () => anon.storage.from('enquiry-photos').upload(`${enqId}/1.webp`, img(10), { contentType: 'image/webp' }),
+    upsert: () => anon.storage.from('enquiry-photos').upload(`${enqId}/1.webp`, img(10), { contentType: 'image/webp', upsert: true }),
+    six: () => anon.storage.from('enquiry-photos').upload(`${enqId}/6.webp`, img(10), { contentType: 'image/webp' }),
+    folder: () => anon.storage.from('enquiry-photos').upload(`x/${enqId}/1.webp`, img(10), { contentType: 'image/webp' }),
+    unknown: () => anon.storage.from('enquiry-photos').upload(`${crypto.randomUUID()}/1.webp`, img(10), { contentType: 'image/webp' }),
+  };
+  const out = [];
+  for (const [k, f] of Object.entries(tries)) { const r = await f(); must(r.error, k + ' accepted'); out.push(`${k}:${r.error.statusCode ?? r.error.status ?? '?'}`); }
+  return out.join(' ');
+});
+await check('anon: upload refused over 400000 bytes and as PNG', async () => {
+  const big = await anon.storage.from('enquiry-photos').upload(`${enqId}/3.webp`, img(400001), { contentType: 'image/webp' });
+  const png = await anon.storage.from('enquiry-photos').upload(`${enqId}/3.jpg`, img(10, 'image/png'), { contentType: 'image/png' });
+  must(big.error && png.error, 'accepted'); return 'both refused';
+});
+await check('anon: cannot list, download, sign, use a public URL or remove customer photos', async () => {
+  const l = await anon.storage.from('enquiry-photos').list(enqId);
+  must(!l.error ? l.data.length === 0 : true, 'listed ' + JSON.stringify(l.data));
+  const d = await anon.storage.from('enquiry-photos').download(`${enqId}/1.webp`); must(d.error, 'downloaded');
+  const sgn = await anon.storage.from('enquiry-photos').createSignedUrl(`${enqId}/1.webp`, 60); must(sgn.error, 'signed');
+  const pub = await fetch(anon.storage.from('enquiry-photos').getPublicUrl(`${enqId}/1.webp`).data.publicUrl); must(!pub.ok, 'public URL served');
+  const rm = await anon.storage.from('enquiry-photos').remove([`${enqId}/1.webp`]); must(rm.error || rm.data.length === 0, 'removed');
+  return `list ${l.error ? 'error' : '0 rows'}, download/sign refused, public URL HTTP ${pub.status}, remove 0`;
+});
+await check('anon: flood guard: 6th enquiry from one number in 10 minutes -> HTTP 429', async () => {
+  const phone = '8' + String(Math.floor(Math.random() * 1e9)).padStart(9, '0');
+  const st = [];
+  for (let i = 0; i < 6; i++) {
+    const r = await fetch(`${url}/rest/v1/enquiries`, { method: 'POST', headers: anonHeaders, body: JSON.stringify({ type: 'other', name: 'Flood ' + i, phone, page_path: '/', source: 'smoke' }) });
+    st.push(r.status);
+  }
+  must(st.slice(0, 5).every((x) => x === 201) && st[5] === 429, st.join(','));
+  return st.join(',');
+});
+await check('non-admin: reads no enquiries and no customer photos', async () => {
+  const e = await visitor.from('admin_enquiry_list').select('id');
+  const l = await visitor.storage.from('enquiry-photos').list(enqId);
+  const sgn = await visitor.storage.from('enquiry-photos').createSignedUrl(`${enqId}/1.webp`, 60);
+  must(!e.error && e.data.length === 0, 'rows ' + JSON.stringify(e)); must(l.error || l.data.length === 0, 'listed'); must(sgn.error, 'signed');
+  return '0 rows, list empty, sign refused';
+});
+await check('admin: admin_enquiry_list shows the enquiry normalised, with 2 photos', async () => {
+  const d = ok(await admin.from('admin_enquiry_list').select('*').eq('id', enqId).single());
+  must(d.phone === smokePhone && d.name === 'Smoke Test' && d.email === 'smoke@example.com' && d.status === 'new', JSON.stringify(d));
+  must(d.photo_count === 2 && d.photo_paths.join(',') === `${enqId}/1.webp,${enqId}/2.jpg`, 'photos ' + d.photo_count);
+  const j = ok(await admin.from('admin_enquiry_list').select('type, location_url, photo_count').eq('id', jumpId).single());
+  must(j.type === 'jump_start' && j.photo_count === 0, JSON.stringify(j));
+  return `${d.phone}, ${d.photo_count} photos, expires ${d.photos_expire_at.slice(0, 10)}`;
+});
+await check('admin: createSignedUrls for the photos, then fetch one (no login needed for the signed URL)', async () => {
+  const d = ok(await admin.storage.from('enquiry-photos').createSignedUrls([`${enqId}/1.webp`, `${enqId}/2.jpg`], 600));
+  must(d.length === 2 && d.every((x) => !x.error && x.signedUrl), JSON.stringify(d));
+  const r = await fetch(d[0].signedUrl);
+  must(r.ok && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength === 1500, `HTTP ${r.status}`);
+  const bad = await fetch(d[0].signedUrl.replace(/token=[^&]+/, 'token=x.y.z')); must(!bad.ok, 'forged token served');
+  return 'signed, served 1500 bytes, forged token refused';
+});
+await check('admin: set status and note; cannot change what the customer sent', async () => {
+  ok(await admin.from('enquiries').update({ status: 'contacted', admin_note: 'Smoke: called back' }).eq('id', enqId));
+  const r = await admin.from('enquiries').update({ phone: '9000000000' }).eq('id', enqId);
+  must(r.error && r.error.code === '42501', 'phone changed');
+  const d = ok(await admin.from('enquiries').select('status, admin_note').eq('id', enqId).single());
+  must(d.status === 'contacted', d.status); return `status ${d.status}, phone change ${r.error.code}`;
+});
+await check('admin: storage_used_bytes includes customer photos', async () => {
+  const b = Number(ok(await admin.rpc('storage_used_bytes'))); must(b >= 4000, String(b)); return `${b} bytes`;
+});
+
 // ------------------------------------------------------------- weekly Worker, end to end
 // Runs the real workers/weekly-job/src/index.ts runJob() against this backend
 // with the local service-role token. Sets up (as postgres, via psql) one
@@ -333,6 +459,29 @@ await check('worker: real runJob() against the local backend (purge + orphans + 
   must(old.headers.get('x-local-placeholder') === '1', 'old orphan file still on disk');
   ok(await admin.storage.from('product-images').remove([youngOrphan]));   // clean up
   return `ok, ${s.subrequests} subrequests; purge deleted 2 files, orphans ${stepOf('orphans').deleted}, young file kept; storage ${stepOf('storage').mb} MB`;
+});
+
+await check('worker: customer photos older than 90 days are purged, the enquiry row is kept', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const db = process.env.LOCAL_DATABASE_URL, svc = process.env.LOCAL_SERVICE_ROLE_TOKEN;
+  const sql = (q) => execFileSync('psql', ['-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', db, '-c', q], { encoding: 'utf8' }).trim();
+  sql(`update public.enquiries set created_at = now() - interval '91 days' where id = '${enqId}'`);
+  sql(`update storage.objects set created_at = now() - interval '91 days' where bucket_id = 'enquiry-photos' and name like '${enqId}/%'`);
+  const { runJob } = await import(join(repo, 'workers/weekly-job/src/index.ts'));
+  const quiet = console.log; console.log = () => {};
+  let s; try { s = await runJob({ SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: svc }); } finally { console.log = quiet; }
+  const st = s.steps.find((x) => x.step === 'enquiryPhotos');
+  must(s.ok && st.deleted >= 2, JSON.stringify(st));
+  must(sql(`select count(*) from storage.objects where bucket_id = 'enquiry-photos' and name like '${enqId}/%'`) === '0', 'objects left');
+  must(sql(`select count(*) from public.enquiries where id = '${enqId}'`) === '1', 'row gone');
+  const d = ok(await admin.from('admin_enquiry_list').select('photo_count').eq('id', enqId).single());
+  must(d.photo_count === 0, 'photo_count ' + d.photo_count);
+  return `deleted ${st.deleted}, row kept, ${s.subrequests} subrequests`;
+});
+await check('admin: delete the smoke enquiries (cleanup)', async () => {
+  const a = ok(await admin.from('enquiries').delete().in('id', [enqId, jumpId]).select('id'));
+  const f = ok(await admin.from('enquiries').delete().eq('source', 'smoke').select('id'));
+  must(a.length === 2, 'deleted ' + a.length); return `${a.length + f.length} rows`;
 });
 
 await admin.auth.signOut(); await visitor.auth.signOut();
