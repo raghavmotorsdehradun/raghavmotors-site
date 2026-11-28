@@ -87,13 +87,22 @@ because supabase-js only needs the response shape.
   lets a `service_role` token through, as real Storage does for the secret key; 403 otherwise.
 - Enforces the migration's limits: product-images 400000 bytes, webp/jpeg; site-images
   600000 bytes, webp/jpeg/svg/png (413 / 415 otherwise).
-- Not implemented (501): signed URLs, move, copy, resumable/TUS, image transforms
-  (`/render/image`), bucket management.
+- **Private bucket `enquiry-photos`** (customer photos, migration 6) works differently: every
+  upload, list, download, signed-URL request and delete is decided by the **real
+  `storage.objects` policies**, run in Postgres as the caller (role and JWT claims set like
+  PostgREST does), so a visitor's upload passes only under `<enquiry id>/<1-5>.webp|jpg`
+  for a fresh enquiry, and only admins can list, read, sign and delete. The row is written
+  first and the file only after the policy allowed it. Answers follow Supabase's shape:
+  `409` duplicate, `403` policy refused, `413`/`415` limits, `400 not_found` for the public
+  URL of a private bucket. Signed URLs (`createSignedUrl`, `createSignedUrls`) are HS256
+  tokens over `<bucket>/<path>` with the given expiry, served at `GET /object/sign/...`.
+- Not implemented (501): move, copy, resumable/TUS, image transforms (`/render/image`),
+  bucket management, signed URLs for the public buckets.
 - Uploads and deletes are **mirrored into the stand-in `storage.objects` table** (bucket,
   name, size, mimetype, created/updated times) through `psql`, so `find_orphan_files()` and
   the weekly Worker see what real Supabase would show. The gateway itself writes those rows
-  as `postgres`, so the `storage.objects` policies are not exercised here (the SQL suite
-  covers them).
+  as `postgres` for the two public buckets, so their `storage.objects` policies are not
+  exercised here (the SQL suite covers them); for `enquiry-photos` they are (above).
 
 **Other**: no Realtime, no Edge Functions, no `/graphql`. The `service_role` token is printed
 for curl tests and works against `/rest/v1` (BYPASSRLS) and storage deletes; the smoke test
@@ -103,7 +112,7 @@ real GoTrue behaviour, real Storage API behaviour, real Supabase grant defaults.
 
 ## Smoke test
 
-`scripts/local-backend.sh smoke` runs 38 checks and prints `N passed, M failed`; exit code is
+`scripts/local-backend.sh smoke` runs 61 checks and prints `N passed, M failed`; exit code is
 non-zero on failure. Covered: anon reads (home, product page embeds, search with embed,
 part-number search), the tap insert both through supabase-js and as a **raw PostgREST POST
 with only the `apikey` header, `Prefer: return=minimal` and `keepalive: true`** (what public
@@ -113,7 +122,15 @@ list/update (product_edits)/duplicate/trash/restore/stats, storage upload and li
 non-admin refusals, and the **real weekly Worker (`workers/weekly-job/src/index.ts`, imported
 by Node 22) run end to end** with the service token: a product deleted 40 days ago is purged
 with its 2 files, an old orphan is deleted, a young one kept, within the subrequest budget.
-Each run leaves two rows in `enquiry_taps` (anon cannot delete; `reset` clears them).
+**Enquiries and customer photos** (data contract section 13): insert through supabase-js and
+raw `fetch`, no read-back, admin fields refused, bad phone (`23514`, constraint name), a
+reused id (`409`), the flood guard (`429` on the sixth from one number), photo uploads
+allowed and refused (name, number, size, type, overwrite, unknown enquiry), no list,
+download, sign or public URL for visitors and non-admins, the admin list with photo counts,
+signed URLs that serve the file, status update, delete (photos, then row), search, and the
+real Worker deleting photos of an enquiry over 90 days old while keeping the row.
+Each run leaves two rows in `enquiry_taps` (anon cannot delete; `reset` clears them); the
+smoke enquiries are deleted at the end.
 
 ## Files
 
