@@ -157,6 +157,30 @@ select tests.as_user();
 select tests.throws($$insert into storage.objects (bucket_id, name) values ('enquiry-photos', '1e000000-0000-4000-8000-000000000021/1.jpg')$$, '42501', 'a logged-in non-admin is limited the same way');
 rollback;
 
+-- Storage guard: 100 customer photos an hour, 300 MB in the bucket
+begin;
+insert into public.enquiries (id, type, name, phone, message, page_path) values
+ ('1e000000-0000-4000-8000-000000000041', 'part_request', 'Guard', '9719191710', 'Mirror', '/request-a-part');
+insert into storage.objects (bucket_id, name, created_at, metadata)
+  select 'enquiry-photos', 'aa000000-0000-4000-8000-' || lpad(g::text, 12, '0') || '/1.webp', now() - interval '30 minutes', '{"size": 1000}'
+    from generate_series(1, 99) g;
+select tests.as_anon();
+select tests.eq(tests.rows($$insert into storage.objects (bucket_id, name) values ('enquiry-photos', '1e000000-0000-4000-8000-000000000041/1.webp')$$)::text, '1', 'photo number 100 in an hour is accepted');
+select tests.throws($$insert into storage.objects (bucket_id, name) values ('enquiry-photos', '1e000000-0000-4000-8000-000000000041/2.webp')$$, '42501', 'photo number 101 in an hour is refused');
+select tests.reset();
+update storage.objects set created_at = now() - interval '2 hours' where name like 'aa000000-%';
+select tests.as_anon();
+select tests.eq(tests.rows($$insert into storage.objects (bucket_id, name) values ('enquiry-photos', '1e000000-0000-4000-8000-000000000041/2.webp')$$)::text, '1', 'older photos do not count towards the hourly limit');
+select tests.reset();
+update storage.objects set metadata = '{"size": 3030000}' where name like 'aa000000-%';   -- 99 x 3.03 MB = 299.97 MB
+select tests.as_anon();
+select tests.eq(tests.rows($$insert into storage.objects (bucket_id, name) values ('enquiry-photos', '1e000000-0000-4000-8000-000000000041/3.webp')$$)::text, '1', 'accepted while the bucket is under 300 MB');
+select tests.reset();
+update storage.objects set metadata = '{"size": 30000}' where name = '1e000000-0000-4000-8000-000000000041/3.webp';   -- now 300.00 MB
+select tests.as_anon();
+select tests.throws($$insert into storage.objects (bucket_id, name) values ('enquiry-photos', '1e000000-0000-4000-8000-000000000041/4.webp')$$, '42501', 'refused once customer photos reach 300 MB (product photos keep 700 MB)');
+rollback;
+
 -- Bucket settings
 select tests.eq((select public::text || '|' || file_size_limit::text || '|' || allowed_mime_types::text from storage.buckets where id = 'enquiry-photos'),
                 'false|400000|{image/webp,image/jpeg}', 'enquiry-photos is PRIVATE, 400 KB, webp/jpeg (limits enforced by the Storage server)');

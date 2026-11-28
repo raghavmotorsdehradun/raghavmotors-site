@@ -156,6 +156,12 @@ on conflict (id) do nothing;
 -- most 5 files. No overwrite: there is no update policy, and the name is
 -- unique per bucket. SECURITY DEFINER: visitors cannot read enquiries or
 -- storage.objects.
+-- Storage guard (the free plan has 1 GB for ALL photos and the anon key is
+-- public): at most 100 customer photos in any hour from everyone, and the
+-- bucket stops taking new photos at 300 MB (1 MB = 1,000,000 bytes), so
+-- product photos always keep at least 700 MB. Over either limit the upload
+-- is refused like any other (HTTP 403) and the customer sends the photos in
+-- WhatsApp instead.
 create or replace function public.enquiry_photo_upload_ok(p_name text)
 returns boolean language plpgsql stable security definer set search_path = ''
 as $$
@@ -171,8 +177,16 @@ begin
                   where e.id = v_id and e.created_at > now() - interval '1 hour') then
     return false;
   end if;
-  return (select count(*) from storage.objects o
-           where o.bucket_id = 'enquiry-photos' and o.name like v_id::text || '/%') < 5;
+  if (select count(*) from storage.objects o
+       where o.bucket_id = 'enquiry-photos' and o.name like v_id::text || '/%') >= 5 then
+    return false;
+  end if;
+  if (select count(*) from storage.objects o
+       where o.bucket_id = 'enquiry-photos' and o.created_at > now() - interval '1 hour') >= 100 then
+    return false;
+  end if;
+  return (select coalesce(sum((o.metadata ->> 'size')::bigint), 0) from storage.objects o
+           where o.bucket_id = 'enquiry-photos') < 300000000;
 end $$;
 grant execute on function public.enquiry_photo_upload_ok(text) to anon, authenticated;
 
