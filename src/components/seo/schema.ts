@@ -3,7 +3,7 @@
  * coordinates. Products carry no `offers` because the site shows no prices.
  */
 import { absoluteUrl } from '../../lib/config';
-import { e164India } from '../../lib/format';
+import { altPhone, e164India } from '../../lib/format';
 import type { ProductDetail, ShopSettings } from '../../lib/data/types';
 
 type Json = Record<string, unknown>;
@@ -28,7 +28,8 @@ export function businessSchema(s: ShopSettings): Json {
     name: s.shop_name,
     url: absoluteUrl('/'),
     image: absoluteUrl('/og-default.png'),
-    telephone: e164India(s.phone),
+    // second number (calls only) when the shop has set one
+    telephone: altPhone(s) ? [e164India(s.phone), e164India(altPhone(s) as string)] : e164India(s.phone),
     address: {
       '@type': 'PostalAddress',
       streetAddress: '87 Rajpur Road, Dilaram Bazaar, opp. Pantaloons Showroom',

@@ -139,21 +139,22 @@ const long = !!p && p.name.length > 48;
   .media { margin-inline: calc(-1 * var(--gutter)); }
   .info { display: flex; flex-direction: column; gap: 36px; padding-top: 16px; min-width: 0; }
   .head { display: flex; flex-direction: column; gap: 10px; }
-  .crumb { font-size: 14px; color: var(--muted); }
-  .crumb a { color: inherit; display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .crumb { font-size: 14px; color: var(--text-muted); }
+  .crumb a { color: var(--text-2); }
+  .crumb a { display: inline-block; padding-block: 12px; margin-block: -12px; }
   .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -1.4px; overflow-wrap: anywhere; text-wrap: balance; }
   .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -1.1px; }
   .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
-  .ask-note { font-size: 13px; color: var(--muted); }
+  .ask-note { font-size: 13px; color: var(--text-muted); }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
   .actions :global(a) { min-height: 54px; }
   .note { line-height: 1.45; }
-  .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 10px; }
-  .about p { line-height: 1.55; color: #1f1f1f; max-width: 62ch; overflow-wrap: anywhere; }
+  .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
+  .about p { line-height: var(--lh-body); color: var(--text-2); max-width: 62ch; overflow-wrap: anywhere; }
   .alts ul { display: flex; flex-wrap: wrap; gap: 8px; }
-  .alts li { font-size: 13px; border: 1px solid var(--hairline-strong); padding: 6px 9px; overflow-wrap: anywhere; }
-  .ask { font-size: 15px; margin-top: -12px; border-top: 0; }
+  .alts li { font-size: 13px; border: 1px solid var(--line-strong); color: var(--text-2); padding: 6px 9px; overflow-wrap: anywhere; }
+  .ask { font-size: 15px; margin-top: -12px; }
   .related { padding-top: var(--section-gap); }
   .related .h2 { margin-bottom: 14px; }
   .scroller {

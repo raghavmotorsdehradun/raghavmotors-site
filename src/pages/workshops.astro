@@ -27,22 +27,21 @@ const steps = [
   <div class="wrap layout">
     {SAMPLE_MODE && <div class="photo"><Placeholder label="Shop or shelves photo (needed)" height={240} /></div>}
     <div class="main">
-      <p class="t-label">For workshops and garages</p>
+      <p class="eyebrow">For workshops and garages</p>
       <h1 class="t-page">Send the list. We'll have it packed.</h1>
       <ol class="steps" role="list">
         {steps.map((s, i) => (
           <li>
             <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
-            <span>
-              {s}
-            </span>
+            <span>{s}</span>
           </li>
         ))}
       </ol>
       <p class="reach">We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
       <div class="cta">
+        <!-- E1: EnquiryFields -->
         <ContactLink channel="whatsapp" source="workshops" whatsapp={settings.whatsapp} text={MESSAGE} label="Send your list on WhatsApp" />
-        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call: <span class="mono">{displayPhone(settings.phone)}</span></a>
+        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call <span class="mono">{displayPhone(settings.phone)}</span></a>
       </div>
       <p class="t-label hrs">{settings.supply_note}. {settings.hours_text}.</p>
     </div>
@@ -50,37 +49,43 @@ const steps = [
 
   {tree.length > 0 && (
     <section class="wrap supply" aria-labelledby="sup-h">
-      <h2 id="sup-h" class="t-h3">What we supply</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="idx">01</span>&ensp;Range</p>
+          <h2 id="sup-h" class="t-section">What we supply</h2>
+        </div>
+        <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+      </div>
       <ul class="chips" role="list">
         {tree.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
       </ul>
-      <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
     </section>
   )}
 </Base>
 <style>
-  .layout { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; }
+  .sec-head > div { display: flex; flex-direction: column; gap: 14px; }
+  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; }
   .photo:empty { display: none; }
-  .main { display: flex; flex-direction: column; gap: 14px; }
-  .steps { border-top: 1px solid var(--ink); margin-top: 4px; }
-  .steps li { display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-bottom: 1px solid var(--hairline-strong); font-size: 16px; line-height: 1.4; }
-  .n { color: var(--muted); padding-top: 2px; }
-  .todo { font-size: 12px; background: #fff4c2; padding: 1px 4px; }
-  .cta { display: flex; flex-direction: column; gap: 6px; }
-  .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; }
-  .call .mono { margin-left: 6px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  .main { display: flex; flex-direction: column; gap: 18px; }
+  .steps { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: var(--rule); font-size: 17px; line-height: 1.4; }
+  .n { color: var(--accent); padding-top: 3px; font-size: 12px; letter-spacing: 0.04em; }
+  .cta { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .cta :global(.btn-wa) { min-height: 56px; }
+  .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; color: var(--text-2); gap: 8px; }
+  .call .mono { font-size: 15px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
   .hrs { line-height: 1.45; }
-  .supply { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: var(--section-gap); }
+  .reach { max-width: 60ch; line-height: var(--lh-body); margin: 0; color: var(--text-2); }
+  .supply { padding-top: var(--section-gap); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hairline-strong); text-decoration: none; font-size: 15px; }
-  @media (hover: hover) { .chips a:hover { border-color: var(--ink); color: var(--ink); } }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); text-decoration: none; font-size: 15px; color: var(--text); transition: border-color var(--dur-fast), color var(--dur-fast); }
+  @media (hover: hover) { .chips a:hover { border-color: var(--accent); color: var(--accent); } }
   h1 { overflow-wrap: anywhere; }
   @media (min-width: 900px) {
-    .layout { flex-direction: row-reverse; align-items: flex-start; gap: 72px; padding-top: 56px; }
+    .layout { flex-direction: row-reverse; align-items: flex-start; gap: 96px; padding-top: 64px; }
     .main { flex: 1 1 0; max-width: 560px; }
     .photo { flex: 1 1 0; position: sticky; top: calc(var(--header-h) + 16px); }
     .photo :global(.ph) { min-height: 480px !important; }
-    .cta { max-width: 360px; }
+    .cta { max-width: 400px; }
   }
-  .reach { max-width: 60ch; line-height: 1.5; margin: 0; }
 </style>
