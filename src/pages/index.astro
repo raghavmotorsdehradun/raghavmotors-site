@@ -109,6 +109,8 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </section>
   )}
 
+  {tree.length > 0 && <Marquee items={tree.map((c) => c.name)} size="lg" tone="soft" speed={70} rate={0.3} class="places-band" />}
+
   {(makes.length > 0 || featured) && (
     <div class="wrap pair cv" data-pair={makes.length > 0 && featured ? 'two' : 'one'}>
       {makes.length > 0 && (
@@ -152,7 +154,6 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </div>
   )}
 
-  {tree.length > 0 && <Marquee items={tree.map((c) => c.name)} size="lg" tone="soft" speed={70} rate={0.3} class="places-band" />}
   <DiscFeature idx={idx()} names={tree.map((c) => c.name)} />
 
   <section class="wrap block also cv" data-reveal aria-labelledby="h-also">
