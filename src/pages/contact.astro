@@ -28,10 +28,10 @@ const socials = [
   <div class="wrap layout">
     <div class="intro">
       {SAMPLE_MODE && <Placeholder label="Shop front photo (needed)" height={240} />}
-      <h1 class="t-page">The counter on Rajpur Road</h1>
+      <h1 class="t-page">The shop on Rajpur Road</h1>
       <div class="about">
-        <p>Three generations at the parts counter. The family business began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the counter.</p>
-        <p>We keep genuine parts and parts from company-approved makers, from budget to premium, and we source what is not on the shelf.</p>
+        <p>A third-generation family business. It began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the shop.</p>
+        <p>We keep genuine parts and parts from company-approved makers, from budget to premium. Can't find your part? Ask us.</p>
         <p>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
       </div>
     </div>
@@ -40,7 +40,7 @@ const socials = [
       <MapPanel settings={settings} />
       <dl class="facts">
         <div><dt>Address</dt><dd>{settings.address}</dd></div>
-        <div><dt>Counter</dt><dd>{settings.hours_text}</dd></div>
+        <div><dt>Hours</dt><dd>{settings.hours_text}</dd></div>
         <div><dt>Parts</dt><dd>{settings.supply_note}</dd></div>
         <div><dt>Phone</dt><dd><a class="mono" href={telHref(settings.phone)} data-tap="call" data-source="contact">{displayPhone(settings.phone)}</a></dd></div>
       </dl>

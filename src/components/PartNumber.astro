@@ -12,9 +12,10 @@ const { value, code, variant = 'inline', label = true } = Astro.props;
   <span class="pn mono">{value ? <>{label && 'Part no. '}{value}</> : null}{value && code ? ' · ' : ''}{code}</span>
 )}
 <style>
-  .pn { font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .pn { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
   .pn-box { display: inline-flex; flex-wrap: wrap; align-self: flex-start; }
-  .pn-box .mono { font-size: 14px; border: 1px solid var(--ink); padding: 5px 9px; overflow-wrap: anywhere; }
+  .pn-box .mono { font-size: 14px; color: var(--text); border: 1px solid var(--line-input); padding: 6px 10px; overflow-wrap: anywhere; }
   .pn-box .mono + .mono { border-left: 0; }
-  .pn-box .code { color: var(--ink-2); }
+  /* RM code: the shop's own code, marked with the accent */
+  .pn-box .code { color: var(--accent); }
 </style>

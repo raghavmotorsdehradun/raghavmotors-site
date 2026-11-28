@@ -7,6 +7,8 @@
 interface Props { slug: string }
 const { slug } = Astro.props;
 const kind =
+  /batter/.test(slug) ? 'battery' :
+  /accessor|care|cover|mat/.test(slug) ? 'wheel' :
   /brake/.test(slug) ? 'brake' :
   /filter|oil/.test(slug) ? 'filter' :
   /light|lamp|bulb/.test(slug) ? 'light' :
@@ -27,6 +29,12 @@ const kind =
 )}
 {kind === 'shock' && (
   <svg class="art" viewBox="0 0 40 110" width="40" height="110" aria-hidden="true" focusable="false"><rect x="17" y="2" width="6" height="30" fill="#8C8F93" /><rect x="12" y="30" width="16" height="70" rx="3" fill="#B6B9BC" /><rect x="12" y="30" width="16" height="6" fill="#6E7175" /><path d="M6 44h28M6 52h28M6 60h28M6 68h28M6 76h28" stroke="#2B2D30" stroke-width="2.4" /><rect x="14" y="100" width="12" height="8" rx="2" fill="#2B2D30" /></svg>
+)}
+{kind === 'battery' && (
+  <svg class="art" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true" focusable="false"><rect x="22" y="8" width="16" height="10" fill="#8C8F93" /><rect x="82" y="8" width="16" height="10" fill="#8C8F93" /><rect x="6" y="18" width="108" height="72" fill="#3A3C40" /><rect x="6" y="18" width="108" height="14" fill="#55585C" /><rect x="16" y="44" width="40" height="30" fill="#2B2D30" /><path d="M24 59h12M30 53v12" stroke="#C9CBCD" stroke-width="3" /><path d="M84 59h14" stroke="#C9CBCD" stroke-width="3" /><rect x="6" y="18" width="10" height="72" fill="#FFFFFF" opacity="0.06" /></svg>
+)}
+{kind === 'wheel' && (
+  <svg class="art" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="42" fill="none" stroke="#8C8F93" stroke-width="9" /><circle cx="50" cy="50" r="42" fill="none" stroke="#B6B9BC" stroke-width="2" stroke-dasharray="40 224" stroke-dashoffset="-150" /><path d="M10 52 Q50 40 90 52" fill="none" stroke="#6E7175" stroke-width="10" /><path d="M50 56 V90" stroke="#6E7175" stroke-width="10" /><circle cx="50" cy="54" r="12" fill="#3A3C40" stroke="#8C8F93" stroke-width="2" /></svg>
 )}
 {kind === 'generic' && (
   <svg class="art" viewBox="0 0 400 400" width="84" height="84" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="170" fill="none" stroke="#B5B7BA" stroke-width="40" /><circle cx="200" cy="200" r="52" fill="#6E7175" /></svg>

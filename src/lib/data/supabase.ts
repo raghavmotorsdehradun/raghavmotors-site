@@ -36,7 +36,7 @@ interface FitEmbed {
 type ListRow = ProductRow & { brands: { name: string } | null; product_images: ImgEmbed[]; product_fitments: FitEmbed[] };
 
 const SETTINGS_SELECT =
-  'shop_name, phone, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
+  'shop_name, phone, phone_alt, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
 const CATEGORY_SELECT = 'id, parent_id, name, slug, description, image_path, sort_order, is_visible';
 const LIST_SELECT =
   'id, code, name, slug, category_id, brand_id, part_number, stock, is_universal, is_featured, featured_order, updated_at, brands(name), product_images(path_thumb, path_full, width, height, sort_order, alt), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))';

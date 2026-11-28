@@ -18,8 +18,8 @@ const { variant = 'end', part, category, q, heading, text } = Astro.props;
 const href = requestHref({ part, category, q });
 const h = heading ?? (variant === 'empty' ? "Can't find it? Send us your car model." : "Can't see your part?");
 const t = text ?? (variant === 'empty'
-  ? "Tell us the car and the part. We'll check the shelves or source it, and reply on WhatsApp."
-  : "Not every part is listed online. Tell us what you need and we'll check or source it.");
+  ? "Tell us the car and the part, and we will reply on WhatsApp."
+  : "Not every part is listed online. Can't find your part? Ask us.");
 ---
 <section class:list={['box', variant]} aria-labelledby="request-box-h" data-request-box>
   <h2 id="request-box-h">{h}</h2>

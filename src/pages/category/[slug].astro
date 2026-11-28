@@ -104,7 +104,7 @@ const ld = [breadcrumbSchema([
       <div class="empty">
         <RequestBox variant="empty" category={category.name}
           heading={filtered ? "Nothing here fits that. Can't find it? Send us your car model." : `No ${category.name.toLowerCase()} listed yet. Can't find it? Send us your car model.`}
-          text={filtered ? "Tell us the car and the part and we'll check the shelves or source it." : "The shelf is still being photographed. Tell us the car and the part and we'll check or source it."} />
+          text={filtered ? "Tell us the car and the part, and we will reply on WhatsApp." : "Not everything is listed online yet. Tell us the car and the part, and we will reply on WhatsApp."} />
         <ul class="next" role="list">
           {filtered && <li><a class="row-link" href={here} data-keep><span>Show all {category.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
           {siblings.slice(0, 6).map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}

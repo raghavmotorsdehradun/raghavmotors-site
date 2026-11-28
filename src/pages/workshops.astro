@@ -14,18 +14,18 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 const MESSAGE = `Hi ${settings.shop_name}, I run a workshop and I am sending a parts list.`;
 const steps = [
   'WhatsApp your parts list, or a photo of the job card.',
-  "We check stock and source what's missing.",
-  'Collect from the counter, or we send it to you.',
+  'We check the list and pack your parts.',
+  'Collect from the shop, or we send it to you.',
 ];
 ---
 <Base
   settings={settings}
   title="Workshops and bulk orders"
-  description={`Garages and workshops: send your parts list to ${settings.shop_name} on WhatsApp. We check stock and source what is missing. ${settings.supply_note}.`}
+  description={`Garages and workshops: send your parts list to ${settings.shop_name} on WhatsApp. We check the list and pack your parts. ${settings.supply_note}.`}
   back={{ href: routes.home, label: 'Home' }}
 >
   <div class="wrap layout">
-    {SAMPLE_MODE && <div class="photo"><Placeholder label="Counter or shelves photo (needed)" height={240} /></div>}
+    {SAMPLE_MODE && <div class="photo"><Placeholder label="Shop or shelves photo (needed)" height={240} /></div>}
     <div class="main">
       <p class="t-label">For workshops and garages</p>
       <h1 class="t-page">Send the list. We'll have it packed.</h1>
