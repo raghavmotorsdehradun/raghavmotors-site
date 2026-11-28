@@ -157,7 +157,7 @@ export default function App() {
         <header class="a-top">
           <div class="a-top-in">
             <div class="a-top-text">
-              <span class="a-brand"><i aria-hidden="true" />Raghav Motors <span class="a-brand-sub">Admin</span></span>
+              <span class="a-brand"><img src="/logo-mark.svg" alt="" width="22" height="22" />Raghav Motors <span class="a-brand-sub">Admin</span></span>
               <h1 class="a-top-title">{title}</h1>
             </div>
             <div class="a-top-links">

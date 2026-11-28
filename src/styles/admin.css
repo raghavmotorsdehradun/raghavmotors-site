@@ -35,12 +35,12 @@ body.admin ::selection { background: var(--ink); color: var(--white); }
 .a-top-title { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.2; }
 .a-top-text { display: grid; gap: 2px; min-width: 0; }
 .a-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: #cfcfcf; line-height: 1; }
-.a-brand i { width: 8px; height: 8px; background: var(--brand-lime); display: block; flex-shrink: 0; }
+.a-brand img { width: 22px; height: 22px; display: block; flex-shrink: 0; }
 .a-brand-sub { color: #a8a8a8; }
 .a-brand-sub::before { content: '·'; margin-right: 7px; }
 .a-band { background: var(--brand-dark); height: 60px; display: flex; align-items: center; padding-inline: var(--pad); }
 .a-band .a-brand { font-size: 15px; font-weight: 600; color: var(--white); letter-spacing: -0.1px; }
-.a-band .a-brand i { width: 10px; height: 10px; }
+.a-band .a-brand img { width: 34px; height: 34px; }
 .a-top-links { display: none; }
 .a-top-links a, .a-top-links button { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 0; background: transparent; color: var(--white); font-size: 15px; font-weight: 500; text-decoration: none; }
 .a-top-links a:hover, .a-top-links button:hover { text-decoration: underline; text-underline-offset: 4px; }

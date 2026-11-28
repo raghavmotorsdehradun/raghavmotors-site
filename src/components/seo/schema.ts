@@ -28,6 +28,7 @@ export function businessSchema(s: ShopSettings): Json {
     name: s.shop_name,
     url: absoluteUrl('/'),
     image: absoluteUrl('/og-default.png'),
+    logo: absoluteUrl('/logo.png'),
     // second number (calls only) when the shop has set one
     telephone: altPhone(s) ? [e164India(s.phone), e164India(altPhone(s) as string)] : e164India(s.phone),
     address: {
