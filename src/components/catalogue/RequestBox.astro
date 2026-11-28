@@ -1,0 +1,42 @@
+---
+/**
+ * "Can't see your part?" box (category end) and its stronger "Can't find it?" form for empty
+ * results (search, empty category). Always links to /request, carrying what we know.
+ */
+import Icon from '../Icon.astro';
+import { requestHref } from './lib';
+interface Props {
+  variant?: 'end' | 'empty';
+  /** Prefill for the /request form. */
+  part?: string;
+  category?: string;
+  q?: string;
+  heading?: string;
+  text?: string;
+}
+const { variant = 'end', part, category, q, heading, text } = Astro.props;
+const href = requestHref({ part, category, q });
+const h = heading ?? (variant === 'empty' ? "Can't find it? Send us your car model." : "Can't see your part?");
+const t = text ?? (variant === 'empty'
+  ? "Tell us the car and the part. We'll check the shelves or source it, and reply on WhatsApp."
+  : "Not every part is listed online. Tell us what you need and we'll check or source it.");
+---
+<section class:list={['box', variant]} aria-labelledby="request-box-h" data-request-box>
+  <h2 id="request-box-h">{h}</h2>
+  <p>{t}</p>
+  <a class="bar-outline" href={href} data-request-link>
+    <span>Request a part</span>
+    <Icon name="arrow-right" size={18} />
+  </a>
+</section>
+<style>
+  .box { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--tile); }
+  h2 { font-size: var(--t-h3); font-weight: 500; letter-spacing: var(--tr-h3); line-height: 1.25; }
+  p { font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 52ch; }
+  .bar-outline { background: var(--white); margin-top: 4px; }
+  .empty h2 { font-size: var(--t-sub); letter-spacing: var(--tr-sub); }
+  @media (min-width: 768px) {
+    .box { padding: 28px; }
+    .bar-outline { max-width: 360px; }
+  }
+</style>

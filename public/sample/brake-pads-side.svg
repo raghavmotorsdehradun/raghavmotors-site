@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">
+<defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F2F0"/><stop offset=".62" stop-color="#EDEDEB"/><stop offset="1" stop-color="#E4E4E1"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CBCD"/><stop offset=".55" stop-color="#8E9194"/><stop offset="1" stop-color="#5E6164"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4D51"/><stop offset="1" stop-color="#23252A"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F7F5"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDDDB"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#sweep)"/>
+<ellipse cx="200" cy="236" rx="150" ry="8" fill="url(#shadow)"/>
+<g transform="translate(70 150)">
+<rect x="0" y="40" width="260" height="22" fill="url(#metal)"/>
+<rect x="10" y="10" width="240" height="30" fill="#3A3C40"/>
+<rect x="10" y="10" width="240" height="6" fill="#55585C"/>
+<rect x="124" y="10" width="4" height="30" fill="#2A2C2F"/>
+<rect x="0" y="62" width="260" height="4" fill="#4E5154"/>
+<path d="M-6 44 h12 v14 h-12z M254 44 h12 v14 h-12z" fill="#6E7175"/>
+</g>
+<text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing=".6" fill="#8A8A87">SAMPLE DRAWING</text>
+</svg>

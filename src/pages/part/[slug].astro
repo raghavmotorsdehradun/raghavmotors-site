@@ -1,0 +1,177 @@
+---
+/**
+ * Product page (MockProduct.dc.html). Order: photos, brand and category, name, part number box,
+ * "Fits" chips, stock, Ask on WhatsApp + Call the shop right under the facts, about, fitment list,
+ * alternatives, "Not sure it fits?", "Goes with". No prices.
+ */
+import Base from '../../layouts/Base.astro';
+import ContactLink from '../../components/ContactLink.astro';
+import FitmentChips from '../../components/FitmentChips.astro';
+import PartNumber from '../../components/PartNumber.astro';
+import StockLabel from '../../components/StockLabel.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import ProductGallery from '../../components/product/ProductGallery.astro';
+import FitTable from '../../components/product/FitTable.astro';
+import PartNotFound from '../../components/product/PartNotFound.astro';
+import { productLinks, fitQuestion } from '../../components/product/wa';
+import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
+import { getData } from '../../lib/data';
+import { fitmentShort } from '../../lib/format';
+import { routes } from '../../lib/routes';
+
+const data = getData();
+const settings = await data.getSettings();
+const slug = Astro.params.slug ?? '';
+const p = await data.getProductBySlug(slug);
+
+if (!p) Astro.response.status = 404;
+const related = p ? await data.getRelated(p, 6) : [];
+const links = p ? productLinks(settings, p) : null;
+
+let description: string | undefined;
+if (p) {
+  const fits = p.isUniversal ? 'Fits all cars' : [...new Set(p.fitments.map(fitmentShort))].slice(0, 3).join(', ');
+  description = [
+    p.name + (p.partNumber ? `, part no. ${p.partNumber}` : ''),
+    fits ? `Fits ${fits.replace(/^Fits /, '')}` : null,
+    `Ask on WhatsApp or call ${settings.shop_name}, Dehradun`,
+  ].filter(Boolean).join('. ') + '.';
+}
+const fitsData = p ? JSON.stringify(p.fitments.map((f) => [f.makeSlug, f.modelSlug, f.yearFrom, f.yearTo])) : '[]';
+const long = !!p && p.name.length > 48;
+---
+{!p ? (
+  <Base settings={settings} title="Part not found" noindex back={{ href: routes.categories, label: 'All categories' }}>
+    <PartNotFound />
+  </Base>
+) : (
+  <Base
+    settings={settings}
+    title={p.name + (p.partNumber ? ` ${p.partNumber}` : '')}
+    description={description}
+    ogImage={p.images[0]?.src}
+    ogType="product"
+    ogImageSize={p.images[0] ? { width: p.images[0].width, height: p.images[0].height } : undefined}
+    ogImageAlt={p.images[0]?.alt}
+    jsonLd={[productSchema(p, routes.product(p.slug)), breadcrumbSchema(productCrumbs(p, routes.product(p.slug)))]}
+    back={{ href: routes.category(p.category.slug), label: p.category.name }}
+    barText={links!.text}
+    barProductId={p.id}
+  >
+    <div class="wrap product">
+      <div class="media"><ProductGallery images={p.images} name={p.name} /></div>
+
+      <div class="info">
+        <section class="head" aria-labelledby="pname">
+          <p class="crumb">
+            {p.brand && <span>{p.brand}</span>}
+            {p.brand && <span aria-hidden="true"> · </span>}
+            <a href={routes.category(p.category.slug)}>{p.category.name}</a>
+          </p>
+          <h1 id="pname" class:list={['name', { long }]}>{p.name}</h1>
+          <PartNumber variant="box" value={p.partNumber} code={p.code} />
+
+          {(p.isUniversal || p.fitments.length > 0) && (
+            <div class="fitsrow">
+              <span class="t-label">Fits</span>
+              <FitmentChips fitments={p.fitments} universal={p.isUniversal} max={3} size="md" seeAllHref={p.fitments.length > 3 ? '#fits' : undefined} />
+            </div>
+          )}
+
+          <div class="stock">
+            <StockLabel stock={p.stock} settings={settings} size="md" />
+            <span class="ask-note">Ask on WhatsApp for price and availability</span>
+          </div>
+
+          <div class="actions">
+            <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} />
+            <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
+          </div>
+          <p class="t-label note">WhatsApp opens with the part name, number and this link already typed.</p>
+        </section>
+
+        {p.description && (
+          <section class="about" aria-labelledby="about-h">
+            <h2 id="about-h" class="h2">About this part</h2>
+            <p>{p.description}</p>
+          </section>
+        )}
+
+        <FitTable fitments={p.fitments} universal={p.isUniversal} />
+
+        {p.altPartNumbers.length > 0 && (
+          <section class="alts" aria-labelledby="alts-h">
+            <h2 id="alts-h" class="h2">Other part numbers</h2>
+            <ul role="list">{p.altPartNumbers.map((n) => <li class="mono">{n}</li>)}</ul>
+          </section>
+        )}
+
+        <a class="row-link ask" href={fitQuestion(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}>
+          <span>Not sure it fits? Ask us with your car number</span>
+          <Icon name="arrow-right" size={18} class="arrow" />
+        </a>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="rel-h">
+        <h2 id="rel-h" class="h2 wrap">Goes with</h2>
+        <ul class="scroller" role="list">
+          {related.map((r) => <li><ProductCard product={r} settings={settings} chips={1} /></li>)}
+        </ul>
+      </section>
+    )}
+
+    <div
+      hidden
+      data-wa-car
+      data-plain={links!.href}
+      data-with-car={links!.hrefWithCar ?? ''}
+      data-universal={p.isUniversal ? '1' : '0'}
+      data-fits={fitsData}
+    ></div>
+    {links!.hrefWithCar && <script>import '../../scripts/product-car';</script>}
+  </Base>
+)}
+<style>
+  .product { padding-top: 0; }
+  .media { margin-inline: calc(-1 * var(--gutter)); }
+  .info { display: flex; flex-direction: column; gap: 36px; padding-top: 16px; min-width: 0; }
+  .head { display: flex; flex-direction: column; gap: 10px; }
+  .crumb { font-size: 14px; color: var(--muted); }
+  .crumb a { color: inherit; display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -1.4px; overflow-wrap: anywhere; text-wrap: balance; }
+  .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -1.1px; }
+  .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
+  .ask-note { font-size: 13px; color: var(--muted); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+  .actions :global(a) { min-height: 54px; }
+  .note { line-height: 1.45; }
+  .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 10px; }
+  .about p { line-height: 1.55; color: #1f1f1f; max-width: 62ch; overflow-wrap: anywhere; }
+  .alts ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .alts li { font-size: 13px; border: 1px solid var(--hairline-strong); padding: 6px 9px; overflow-wrap: anywhere; }
+  .ask { font-size: 15px; margin-top: -12px; border-top: 0; }
+  .related { padding-top: var(--section-gap); }
+  .related .h2 { margin-bottom: 14px; }
+  .scroller {
+    display: flex; gap: 12px; margin: 0; padding: 0 var(--gutter) 4px; list-style: none;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    scroll-padding-inline: var(--gutter);
+  }
+  .scroller::-webkit-scrollbar { display: none; }
+  .scroller li { flex: 0 0 172px; scroll-snap-align: start; min-width: 0; }
+
+  @media (min-width: 900px) {
+    .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: start; padding-top: 32px; }
+    .media { margin-inline: 0; position: sticky; top: calc(var(--header-h) + 16px); }
+    .info { padding-top: 0; }
+    .name { font-size: 44px; letter-spacing: -1.8px; }
+    .name.long { font-size: 32px; }
+    .scroller { max-width: calc(var(--max-w) + 2 * var(--gutter)); margin-inline: auto; }
+    /* Desktop: the related cards share the content width instead of running past the gutter. */
+    .scroller li { flex: 1 1 0; min-width: 160px; max-width: 280px; }
+  }
+</style>

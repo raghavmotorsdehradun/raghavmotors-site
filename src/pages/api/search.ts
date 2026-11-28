@@ -1,0 +1,49 @@
+/**
+ * Type-ahead and count endpoint for search.
+ *   GET /api/search?q=brake pad            -> { items: [{ code, name, slug, partNumber, thumb }], more }  (max 6)
+ *   GET /api/search?q=..&model=..&count=1  -> { count, more }  (filter sheet "Show N parts", counted up to 60)
+ * Optional filters, all slugs: category, brand, model. Same rules as /search (RLS shows live parts only).
+ */
+import type { APIRoute } from 'astro';
+import { getData } from '../../lib/data';
+import { cleanQuery, resolveFilters } from '../../components/catalogue/lib';
+
+const HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=600',
+  'X-Content-Type-Options': 'nosniff',
+};
+
+export const GET: APIRoute = async ({ url }) => {
+  const sp = url.searchParams;
+  const q = cleanQuery(sp.get('q'));
+  const count = sp.get('count') === '1';
+  const hasFilter = !!(sp.get('category') || sp.get('brand') || sp.get('model'));
+  if (!q && !hasFilter) return new Response(JSON.stringify({ items: [], more: false }), { headers: HEADERS });
+  try {
+    const data = getData();
+    const f = await resolveFilters(data, { q, category: sp.get('category'), brand: sp.get('brand'), model: sp.get('model') });
+    // A filter that names something unknown or hidden matches nothing, never everything.
+    const bad = (sp.get('category') && !f.category) || (sp.get('brand') && !f.brand) || (sp.get('model') && !f.car);
+    if (bad) return new Response(JSON.stringify(count ? { count: 0, more: false } : { items: [], more: false }), { headers: HEADERS });
+    const res = await data.listProducts({
+      q,
+      categoryId: f.category?.category.id ?? null,
+      brandId: f.brand?.id ?? null,
+      modelId: f.car?.model.id ?? null,
+      limit: count ? 50 : 6,
+      offset: 0,
+    });
+    if (count) return new Response(JSON.stringify({ count: res.items.length, more: res.hasMore }), { headers: HEADERS });
+    const items = res.items.map((p) => ({
+      code: p.code,
+      name: p.name,
+      slug: p.slug,
+      partNumber: p.partNumber,
+      thumb: p.thumb?.src ?? null,
+    }));
+    return new Response(JSON.stringify({ items, more: res.hasMore }), { headers: HEADERS });
+  } catch {
+    return new Response(JSON.stringify({ items: [], more: false, error: true }), { status: 500, headers: { ...HEADERS, 'Cache-Control': 'no-store' } });
+  }
+};

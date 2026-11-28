@@ -1,0 +1,86 @@
+/**
+ * JSON-LD builders. Real facts only: no ratings, reviews, price range, founding date or geo
+ * coordinates. Products carry no `offers` because the site shows no prices.
+ */
+import { absoluteUrl } from '../../lib/config';
+import { e164India } from '../../lib/format';
+import type { ProductDetail, ShopSettings } from '../../lib/data/types';
+
+type Json = Record<string, unknown>;
+
+/** "10 AM to 8 PM" style text is free-form, so the structured hours are fixed to the brief. */
+const OPENING_HOURS = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '10:00',
+    closes: '20:00',
+  },
+];
+
+/** The shop. Address is parsed only for the postcode; the street line stays as typed by the owner. */
+export function businessSchema(s: ShopSettings): Json {
+  const sameAs = [s.instagram_url, s.facebook_url, s.google_profile_url].filter(Boolean) as string[];
+  const out: Json = {
+    '@context': 'https://schema.org',
+    '@type': 'AutoPartsStore',
+    '@id': absoluteUrl('/#shop'),
+    name: s.shop_name,
+    url: absoluteUrl('/'),
+    image: absoluteUrl('/og-default.png'),
+    telephone: e164India(s.phone),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '87 Rajpur Road, Dilaram Bazaar, opp. Pantaloons Showroom',
+      addressLocality: 'Dehradun',
+      addressRegion: 'Uttarakhand',
+      postalCode: '248001',
+      addressCountry: 'IN',
+    },
+    openingHoursSpecification: OPENING_HOURS,
+  };
+  if (s.map_url) out.hasMap = s.map_url;
+  if (sameAs.length) out.sameAs = sameAs;
+  return out;
+}
+
+export interface Crumb { name: string; path: string }
+
+export function breadcrumbSchema(crumbs: Crumb[]): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: absoluteUrl(c.path),
+    })),
+  };
+}
+
+/** Product without offers. sku = RM code, mpn = part number. */
+export function productSchema(p: ProductDetail, path: string): Json {
+  const out: Json = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    sku: p.code,
+    url: absoluteUrl(path),
+  };
+  if (p.partNumber) out.mpn = p.partNumber;
+  if (p.brand) out.brand = { '@type': 'Brand', name: p.brand };
+  if (p.description) out.description = p.description;
+  const imgs = p.images.map((i) => (i.src.startsWith('http') ? i.src : absoluteUrl(i.src)));
+  if (imgs.length) out.image = imgs;
+  return out;
+}
+
+/** Breadcrumb trail for a product: Categories > parent > category > product. */
+export function productCrumbs(p: ProductDetail, path: string): Crumb[] {
+  const trail: Crumb[] = [{ name: 'Categories', path: '/categories' }];
+  if (p.parentCategory) trail.push({ name: p.parentCategory.name, path: `/category/${p.parentCategory.slug}` });
+  trail.push({ name: p.category.name, path: `/category/${p.category.slug}` });
+  trail.push({ name: p.name, path });
+  return trail;
+}

@@ -1,0 +1,22 @@
+---
+/** "Fits these cars": every fitment row, hairline list (MockProduct). */
+import { fitmentLong } from '../../lib/format';
+import type { Fitment } from '../../lib/data/types';
+interface Props { fitments: Fitment[]; universal: boolean }
+const { fitments, universal } = Astro.props;
+---
+{(universal || fitments.length > 0) && (
+  <section class="fits" id="fits" aria-labelledby="fits-h">
+    <h2 id="fits-h" class="h2">{universal && fitments.length === 0 ? 'Fits' : 'Fits these cars'}</h2>
+    <ul role="list">
+      {universal && <li>Fits all cars</li>}
+      {fitments.map((f) => <li>{fitmentLong(f)}</li>)}
+    </ul>
+  </section>
+)}
+<style>
+  .fits { scroll-margin-top: calc(var(--header-h) + 8px); }
+  .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 6px; }
+  ul { border-top: var(--rule); }
+  li { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: var(--rule); font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,23 @@
+/** Every public URL in one place, so pages and packages link consistently. */
+export const routes = {
+  home: '/',
+  categories: '/categories',
+  category: (slug: string) => `/category/${slug}`,
+  search: (q?: string) => (q ? `/search?q=${encodeURIComponent(q)}` : '/search'),
+  cars: '/cars',
+  make: (make: string) => `/cars/${make}`,
+  model: (make: string, model: string) => `/cars/${make}/${model}`,
+  product: (slug: string) => `/part/${slug}`,
+  request: '/request',
+  workshops: '/workshops',
+  contact: '/contact',
+  admin: '/admin',
+} as const;
+
+export const NAV = [
+  { href: routes.categories, label: 'All categories' },
+  { href: routes.cars, label: 'Shop by car' },
+  { href: routes.request, label: 'Request a part' },
+  { href: routes.workshops, label: 'Workshops and bulk' },
+  { href: routes.contact, label: 'About and contact' },
+] as const;

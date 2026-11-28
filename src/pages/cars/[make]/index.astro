@@ -1,0 +1,47 @@
+---
+/** /cars/<make>: the make's models as row links. */
+import Base from '../../../layouts/Base.astro';
+import PageBand from '../../../components/catalogue/PageBand.astro';
+import RequestBox from '../../../components/catalogue/RequestBox.astro';
+import Icon from '../../../components/Icon.astro';
+import { getData } from '../../../lib/data';
+import { routes } from '../../../lib/routes';
+import { breadcrumbSchema } from '../../../components/seo/schema';
+
+const data = getData();
+const [settings, make] = await Promise.all([data.getSettings(), data.getMakeBySlug(Astro.params.make ?? '')]);
+if (!make) return Astro.rewrite('/404');
+const years = (a: number | null, b: number | null) => (a && b ? (a === b ? `${a}` : `${a} to ${b}`) : a ? `${a} onwards` : b ? `up to ${b}` : '');
+---
+<Base settings={settings} title={`${make.name} parts`}
+  description={`Choose your ${make.name} model to see the parts that fit it at Raghav Motors, Dehradun.`}
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
+  <PageBand title={make.name} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
+    text="Choose your model." />
+  <section class="wrap" aria-label={`${make.name} models`}>
+    {make.models.length === 0 && <p class="none">No {make.name} models are listed yet. Send us your model and the part you need.</p>}
+    <ul class="list" role="list">
+      {make.models.map((m) => (
+        <li><a class="row-link" href={routes.model(make.slug, m.slug)}>
+          <span class="n">{m.name}{years(m.year_from, m.year_to) && <span class="y mono">{years(m.year_from, m.year_to)}</span>}</span>
+          <Icon name="arrow-right" size={18} class="arrow" />
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap end"><RequestBox heading="Model not listed? Send us your car model." text="Tell us the model and the part you need. We'll check or source it." /></section>
+</Base>
+<style>
+  .list { margin: 0; padding: 4px 0 0; list-style: none; border-top: var(--rule); }
+  .row-link { min-height: 60px; font-size: 20px; letter-spacing: -0.5px; }
+  .n { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .y { font-size: 12px; color: var(--muted); }
+  .none { padding: 24px 0; color: var(--muted); }
+  .end { padding-top: 36px; }
+  @media (min-width: 768px) {
+    .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 0; }
+    .row-link { min-height: 68px; font-size: 24px; letter-spacing: -0.8px; }
+    .end { padding-top: 56px; }
+  }
+  @media (min-width: 1200px) { .list { grid-template-columns: 1fr 1fr 1fr; } }
+</style>

@@ -1,0 +1,82 @@
+---
+/** About and contact (WirePublic page 7). Only facts from shop settings; shop story given by the owner on 28 Nov 2026. */
+import Base from '../layouts/Base.astro';
+import ContactLink from '../components/ContactLink.astro';
+import MapPanel from '../components/enquiry/MapPanel.astro';
+import Placeholder from '../components/enquiry/Placeholder.astro';
+import Icon from '../components/Icon.astro';
+import { getData } from '../lib/data';
+import { SAMPLE_MODE } from '../lib/config';
+import { displayPhone, mapsHref, telHref } from '../lib/format';
+import { routes } from '../lib/routes';
+import { GENERAL_MESSAGE } from '../lib/whatsapp';
+
+const settings = await getData().getSettings();
+const socials = [
+  settings.instagram_url && { href: settings.instagram_url, label: 'Instagram' },
+  settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
+  settings.google_profile_url && { href: settings.google_profile_url, label: 'Google reviews' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<Base
+  footerFacts={false}
+  settings={settings}
+  title="About and contact"
+  description={`${settings.shop_name}, ${settings.address}. ${settings.hours_text}. ${settings.supply_note}. Phone ${displayPhone(settings.phone)}.`}
+  back={{ href: routes.home, label: 'Home' }}
+>
+  <div class="wrap layout">
+    <div class="intro">
+      {SAMPLE_MODE && <Placeholder label="Shop front photo (needed)" height={240} />}
+      <h1 class="t-page">The counter on Rajpur Road</h1>
+      <div class="about">
+        <p>Three generations at the parts counter. The family business began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the counter.</p>
+        <p>We keep genuine parts and parts from company-approved makers, from budget to premium, and we source what is not on the shelf.</p>
+        <p>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
+      </div>
+    </div>
+
+    <div class="detail">
+      <MapPanel settings={settings} />
+      <dl class="facts">
+        <div><dt>Address</dt><dd>{settings.address}</dd></div>
+        <div><dt>Counter</dt><dd>{settings.hours_text}</dd></div>
+        <div><dt>Parts</dt><dd>{settings.supply_note}</dd></div>
+        <div><dt>Phone</dt><dd><a class="mono" href={telHref(settings.phone)} data-tap="call" data-source="contact">{displayPhone(settings.phone)}</a></dd></div>
+      </dl>
+      <a class="link-arrow" href={mapsHref(settings)} target="_blank" rel="noopener">Get directions <Icon name="arrow-up-right" size={18} /></a>
+      <div class="cta">
+        <ContactLink channel="whatsapp" source="contact" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
+        <ContactLink channel="call" source="contact" phone={settings.phone} />
+      </div>
+      {socials.length > 0 && (
+        <ul class="socials" role="list">
+          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</Base>
+<style>
+  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 20px; }
+  .intro { display: flex; flex-direction: column; gap: 18px; }
+  .about { display: flex; flex-direction: column; gap: 12px; max-width: 60ch; line-height: 1.5; }
+  .story { font-size: 14px; line-height: 1.45; background: #fff4c2; padding: 10px 12px; }
+  .story .mono { font-size: 11px; border: 1px solid var(--ink); padding: 1px 4px; margin-right: 6px; }
+  .detail { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+  .detail .link-arrow { align-self: flex-start; }
+  .facts { border-top: 1px solid var(--ink); }
+  .facts > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-bottom: var(--rule); line-height: 1.4; }
+  dt { color: var(--muted); font-size: 14px; padding-top: 1px; }
+  dd { overflow-wrap: anywhere; }
+  dd a { text-decoration: none; font-size: 16px; display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .socials { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 0; list-style: none; }
+  .socials a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+  h1 { overflow-wrap: anywhere; }
+  @media (min-width: 900px) {
+    .layout { flex-direction: row; gap: 80px; padding-top: 56px; align-items: flex-start; }
+    .intro { flex: 1 1 0; }
+    .detail { flex: 1 1 0; max-width: 520px; }
+  }
+</style>

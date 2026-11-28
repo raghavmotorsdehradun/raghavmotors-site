@@ -1,0 +1,33 @@
+---
+/**
+ * Fitment chips: "Swift 2018–23", "Dzire 2017+", "All Hyundai", or "Fits all cars".
+ * Shows up to `max` chips, then "+N more" (or a "See all" link when seeAllHref is given).
+ */
+import { fitmentLong, fitmentShort } from '../lib/format';
+import type { Fitment } from '../lib/data/types';
+
+interface Props { fitments: Fitment[]; universal?: boolean; max?: number; size?: 'sm' | 'md'; seeAllHref?: string }
+const { fitments, universal = false, max = 3, size = 'sm', seeAllHref } = Astro.props;
+// collapse duplicate chip text (two year ranges of one model show once in chip form)
+const seen = new Set<string>();
+const chips = fitments.filter((f) => { const k = fitmentShort(f); if (seen.has(k)) return false; seen.add(k); return true; });
+const shown = chips.slice(0, max);
+const rest = chips.length - shown.length;
+---
+{(universal || chips.length > 0) && (
+  <ul class:list={['chips', size]} role="list" aria-label="Fits">
+    {universal && <li class="chip">Fits all cars</li>}
+    {shown.map((f) => <li class="chip" title={fitmentLong(f)}>{fitmentShort(f)}</li>)}
+    {rest > 0 && (seeAllHref
+      ? <li><a class="more" href={seeAllHref}>See all {chips.length}</a></li>
+      : <li class="more">+{rest} more</li>)}
+  </ul>
+)}
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .chip { border: 1px solid var(--hairline-strong); color: var(--ink); line-height: 1.2; }
+  .sm .chip { font-size: 13px; padding: 5px 8px; }
+  .md .chip { font-size: 14px; padding: 7px 10px; }
+  .more { font-size: 13px; color: var(--muted); padding: 5px 2px; display: inline-flex; align-items: center; }
+  .md .more { font-size: 14px; color: var(--ink); padding: 7px 4px; min-height: 32px; }
+</style>

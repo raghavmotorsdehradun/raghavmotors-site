@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">
+<defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F2F0"/><stop offset=".62" stop-color="#EDEDEB"/><stop offset="1" stop-color="#E4E4E1"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CBCD"/><stop offset=".55" stop-color="#8E9194"/><stop offset="1" stop-color="#5E6164"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4D51"/><stop offset="1" stop-color="#23252A"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F7F5"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDDDB"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#sweep)"/>
+<ellipse cx="200" cy="290" rx="50" ry="6" fill="url(#shadow)"/>
+<g transform="translate(170 40)">
+<rect x="22" y="0" width="16" height="22" rx="3" fill="#8C8F93"/>
+<rect x="14" y="22" width="32" height="96" rx="9" fill="#F2F2F0" stroke="#C9CBCD"/>
+<g fill="#D9DADB"><rect x="14" y="40" width="32" height="3"/><rect x="14" y="58" width="32" height="3"/><rect x="14" y="76" width="32" height="3"/><rect x="14" y="94" width="32" height="3"/></g>
+<polygon points="4,124 56,124 56,154 4,154" fill="#9EA1A5"/>
+<rect x="4" y="124" width="52" height="6" fill="#B8BBBE"/>
+<rect x="12" y="154" width="36" height="66" fill="#B6B9BC"/>
+<g stroke="#8F9296" stroke-width="2.4"><path d="M12 162h36M12 172h36M12 182h36M12 192h36M12 202h36M12 212h36"/></g>
+<rect x="26" y="220" width="8" height="18" fill="#6E7175"/><rect x="26" y="236" width="20" height="6" fill="#6E7175"/>
+</g>
+<text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing=".6" fill="#8A8A87">SAMPLE DRAWING</text>
+</svg>

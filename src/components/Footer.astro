@@ -1,0 +1,65 @@
+---
+/** Footer: real shop facts only, all from shop_settings. Social links show only when set. */
+import { NAV, routes } from '../lib/routes';
+import { displayPhone, mapsHref, telHref } from '../lib/format';
+import type { ShopSettings } from '../lib/data/types';
+
+interface Props { settings: ShopSettings; facts?: boolean }
+const { settings: s, facts = true } = Astro.props;
+const socials = [
+  s.instagram_url && { href: s.instagram_url, label: 'Instagram' },
+  s.facebook_url && { href: s.facebook_url, label: 'Facebook' },
+  s.google_profile_url && { href: s.google_profile_url, label: 'Google reviews' },
+].filter(Boolean) as { href: string; label: string }[];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="col shop">
+      <a href={routes.home} class="wordmark">{s.shop_name}</a>
+      {facts && <dl class="facts">
+        <dt>Address</dt><dd><a href={mapsHref(s)} target="_blank" rel="noopener">{s.address}</a></dd>
+        <dt>Counter</dt><dd>{s.hours_text}</dd>
+        <dt>Parts</dt><dd>{s.supply_note}</dd>
+        <dt>Phone</dt><dd><a class="mono phone" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></dd>
+      </dl>}
+    </div>
+    <nav class="col" aria-label="Footer">
+      <ul role="list">
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap base">
+    <span>{s.shop_name}, Dehradun. © {year}</span>
+    {socials.length > 0 && (
+      <span class="socials">
+        {socials.map((x, i) => (<>{i > 0 && <span aria-hidden="true"> · </span>}<a href={x.href} target="_blank" rel="noopener">{x.label}</a></>))}
+      </span>
+    )}
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--section-gap); border-top: var(--rule); padding-top: 28px; font-size: 15px; }
+  .grid { display: grid; gap: 28px; }
+  .wordmark { font-weight: 600; font-size: 19px; letter-spacing: -0.6px; text-decoration: none; }
+  .facts { margin-top: 16px; display: grid; grid-template-columns: 88px 1fr; row-gap: 10px; line-height: 1.45; }
+  .facts dt { color: var(--muted); }
+  .facts a { text-decoration: none; }
+  .facts a[href^='https'] { text-decoration: underline; text-decoration-color: var(--hairline-strong); }
+  .phone { font-size: 14px; display: inline-flex; min-height: var(--target); align-items: center; margin-block: -12px; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  nav a { display: flex; align-items: center; min-height: var(--target); text-decoration: none; border-bottom: var(--rule); }
+  .base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+    margin-top: 24px; padding-top: 20px; padding-bottom: 28px;
+    font-size: var(--t-label); color: var(--muted);
+  }
+  .base a { color: var(--muted); }
+  .socials a { display: inline-flex; min-height: var(--target); align-items: center; }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: 1.4fr 1fr; gap: 48px; }
+    .base { margin-top: 40px; }
+  }
+</style>

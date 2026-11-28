@@ -1,0 +1,84 @@
+---
+/**
+ * 404: says what happened, offers search, categories and the request form.
+ * Astro serves this with status 404 for unmatched routes; pages that cannot find a product or
+ * category slug use Astro.rewrite('/404') (or set the status) to land here.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getData } from '../lib/data';
+import { routes } from '../lib/routes';
+
+Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60');
+
+const data = getData();
+const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
+---
+<Base
+  settings={settings}
+  title="Page not found"
+  description="That page is not on the site. Search for a part, browse the categories or ask the shop."
+  noindex
+>
+  <section class="wrap section lost">
+    <div class="inner">
+    <p class="mono code" aria-hidden="true">404</p>
+    <h1 class="t-page">That page isn't here.</h1>
+    <p class="lede">
+      The link may be old, or the part may have been taken off the counter. Search by name or part number, or ask the shop and we will find it.
+    </p>
+
+    <form class="search" action={routes.search()} method="get" role="search">
+      <label class="sr-only" for="nf-q">Search parts</label>
+      <input id="nf-q" name="q" type="search" placeholder="Part name or part number" autocomplete="off" enterkeyhint="search" />
+      <button type="submit"><Icon name="search" size={20} /><span class="sr-only">Search</span></button>
+    </form>
+
+    <a class="bar-outline request" href={routes.request}>
+      <span>Request a part</span><Icon name="arrow-right" size={20} />
+    </a>
+    </div>
+  </section>
+
+  {tree.length > 0 && (
+    <section class="wrap section cats">
+      <h2 class="t-h3 section-head">Browse by category</h2>
+      <ul role="list">
+        {tree.map((c) => (
+          <li>
+            <a class="row-link" href={routes.category(c.slug)}>
+              <span>{c.name}</span>
+              <Icon class="arrow" name="arrow-right" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="link-arrow all" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+    </section>
+  )}
+</Base>
+
+<style>
+  .inner { max-width: 760px; }
+  .code { color: var(--muted); margin-bottom: var(--s-3); letter-spacing: 2px; }
+  .lede { margin-top: var(--s-4); color: var(--ink-2); max-width: 46ch; }
+  .search {
+    margin-top: var(--s-8); display: flex; border-bottom: 1px solid var(--ink);
+    max-width: 520px;
+  }
+  .search input {
+    flex: 1; min-width: 0; min-height: var(--btn-h); border: 0; background: transparent;
+    font-size: 18px; padding: 0; border-radius: 0; -webkit-appearance: none; appearance: none;
+  }
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+  .search input:focus-visible { outline-offset: 6px; }
+  .search button {
+    width: var(--target); min-height: var(--btn-h); border: 0; background: transparent;
+    display: grid; place-items: center; padding: 0;
+  }
+  .request { margin-top: var(--s-6); max-width: 520px; }
+  .cats ul { padding: 0; margin: 0; border-top: var(--rule); }
+  @media (min-width: 768px) { .cats ul { columns: 2; column-gap: 40px; } .cats li { break-inside: avoid; } }
+  .all { margin-top: var(--s-4); }
+</style>

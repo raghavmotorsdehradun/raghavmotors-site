@@ -1,0 +1,16 @@
+---
+/** Hairline list of ProductRows: one column on phones, two on wide screens. */
+import ProductRow from '../ProductRow.astro';
+import type { ProductSummary, ShopSettings } from '../../lib/data/types';
+interface Props { items: ProductSummary[]; settings: ShopSettings; eagerFirst?: number; label: string }
+const { items, settings, eagerFirst = 2, label } = Astro.props;
+---
+<ul class="list" role="list" aria-label={label}>
+  {items.map((p, i) => <li><ProductRow product={p} settings={settings} eager={i < eagerFirst} /></li>)}
+</ul>
+<style>
+  .list { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
+  @media (min-width: 1000px) {
+    .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  }
+</style>

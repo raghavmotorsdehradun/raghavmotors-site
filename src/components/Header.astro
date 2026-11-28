@@ -1,0 +1,202 @@
+---
+/**
+ * Site header. Two tones:
+ *  - tone="light": sticky white bar with a hairline (all inner pages)
+ *  - tone="hero":  fixed, transparent with light ink over a dark hero; turns white with dark
+ *                  ink once the element marked [data-hero] has scrolled under it (handoff:
+ *                  "after 600px" of a 700px hero). Switch runs on IntersectionObserver, no
+ *                  scroll listener. Without JS it stays readable (dark backdrop over the hero).
+ * Menu is a <details> overlay: works with no JS, closes on Escape / outside tap with JS.
+ */
+import Icon from './Icon.astro';
+import ContactLink from './ContactLink.astro';
+import { NAV, routes } from '../lib/routes';
+import { GENERAL_MESSAGE, waHref } from '../lib/whatsapp';
+import { displayPhone, telHref } from '../lib/format';
+import { SAMPLE_MODE } from '../lib/config';
+import type { ShopSettings } from '../lib/data/types';
+
+interface Props {
+  settings: ShopSettings;
+  tone?: 'light' | 'hero';
+  back?: { href: string; label: string };
+}
+const { settings, tone = 'light', back } = Astro.props;
+---
+<header class="site-header" data-tone={tone === 'hero' ? 'dark' : 'light'} data-mode={tone}>
+  <div class="bar wrap">
+    {back ? (
+      <a class="back" href={back.href}>
+        <Icon name="arrow-left" size={18} />
+        <span>{back.label}</span>
+      </a>
+    ) : (
+      <a class="wordmark" href={routes.home} aria-label={`${settings.shop_name}, home`}>{settings.shop_name}</a>
+    )}
+    {SAMPLE_MODE && <span class="sample-tag mono" title="Placeholder catalogue for review">SAMPLE</span>}
+    <nav class="desk-nav" aria-label="Main">
+      <a href={routes.categories}>Categories</a>
+      <a href={routes.cars}>Shop by car</a>
+      <a href={routes.request}>Request a part</a>
+      <a href={routes.workshops}>Workshops</a>
+      <a href={routes.contact}>Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="desk-call mono" href={telHref(settings.phone)} data-tap="call" data-source="header">{displayPhone(settings.phone)}</a>
+      <a class="desk-wa" href={waHref(settings.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="header">
+        <Icon name="whatsapp" size={16} stroke={1.8} />WhatsApp
+      </a>
+      <a class="icon-btn" href={routes.search()} aria-label="Search parts" data-search-open>
+        <Icon name="search" />
+      </a>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Menu">
+          <Icon name="menu" class="i-open" />
+          <Icon name="close" class="i-close" />
+        </summary>
+        <div class="menu-panel">
+          <nav aria-label="Site" class="wrap">
+            <ul role="list">
+              <li><a class="row-link" href={routes.home}>Home <Icon name="arrow-right" size={18} class="arrow" /></a></li>
+              {NAV.map((n) => (
+                <li><a class="row-link" href={n.href}>{n.label} <Icon name="arrow-right" size={18} class="arrow" /></a></li>
+              ))}
+            </ul>
+            <div class="menu-actions">
+              <ContactLink channel="whatsapp" source="header" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
+              <ContactLink channel="call" source="header" phone={settings.phone} />
+            </div>
+            <p class="menu-meta">{settings.hours_text}. {settings.supply_note}.</p>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Header tone switch (hero pages) and menu dismissal. ~0.5 KB.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (header && header.dataset.mode === 'hero' && hero && 'IntersectionObserver' in window) {
+    // Solid once less than 100px of the hero remains below the top edge.
+    const io = new IntersectionObserver(
+      ([e]) => { if (e) header.dataset.tone = e.isIntersecting ? 'dark' : 'light'; },
+      { rootMargin: '-100px 0px 0px 0px', threshold: 0 },
+    );
+    io.observe(hero);
+  }
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('toggle', () => {
+      document.documentElement.classList.toggle('menu-open', menu.open);
+      header?.classList.toggle('is-menu', menu.open);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: var(--white);
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink);
+    transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out, color var(--dur) ease-out;
+  }
+  .site-header[data-mode='hero'] {
+    position: fixed;
+    left: 0; right: 0;
+  }
+  .site-header[data-tone='dark'] {
+    background: transparent;
+    border-bottom-color: transparent;
+    color: var(--hero-ink);
+  }
+  .site-header.is-menu { background: var(--white); color: var(--ink); border-bottom-color: var(--hairline); }
+  .bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .wordmark {
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.6px;
+    text-decoration: none;
+    color: inherit;
+    min-height: var(--target);
+    display: inline-flex;
+    align-items: center;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: var(--target);
+    color: inherit; text-decoration: none; font-weight: 500;
+    max-width: 60vw; overflow: hidden;
+  }
+  .back span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tools { display: flex; align-items: center; gap: 4px; margin-right: -12px; }
+  .sample-tag {
+    font-size: 10px; letter-spacing: 0.04em; line-height: 1;
+    padding: 3px 4px; margin-right: auto; margin-left: -4px;
+    background: #fff4c2; color: var(--ink); border: 1px solid var(--ink);
+  }
+  .desk-nav, .desk-call, .desk-wa { display: none; }
+  @media (min-width: 1024px) {
+    .desk-nav { display: flex; gap: 28px; margin-left: 40px; margin-right: auto; }
+    .desk-nav a, .desk-call {
+      color: inherit; text-decoration: none; font-size: 15px; font-weight: 500;
+      min-height: var(--target); display: inline-flex; align-items: center;
+    }
+    .desk-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .sample-tag { margin-right: 0; margin-left: 12px; }
+    .desk-call { display: inline-flex; font-size: 14px; margin-right: 12px; }
+    .desk-wa {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 40px; padding: 0 14px; margin-right: 8px;
+      background: var(--wa); color: var(--wa-ink); font-weight: 600; font-size: 15px; text-decoration: none;
+    }
+    .desk-wa:hover { color: var(--wa-ink); }
+    .menu { display: none; }
+  }
+  .icon-btn {
+    width: var(--target); height: var(--target);
+    display: flex; align-items: center; justify-content: center;
+    color: inherit; background: transparent; border: 0;
+    list-style: none; cursor: pointer;
+  }
+  .icon-btn::-webkit-details-marker { display: none; }
+  summary.icon-btn::marker { content: ''; }
+  .menu :global(.i-close) { display: none; }
+  .menu[open] :global(.i-close) { display: block; }
+  .menu[open] :global(.i-open) { display: none; }
+  .menu-panel {
+    position: fixed;
+    left: 0; right: 0;
+    top: var(--header-h);
+    bottom: 0;
+    background: var(--white);
+    color: var(--ink);
+    overflow-y: auto;
+    padding: 8px 0 calc(var(--bar-h) + 24px);
+    border-top: var(--rule);
+  }
+  .menu-panel .row-link { font-size: 20px; letter-spacing: -0.5px; min-height: 56px; }
+  .menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+  .menu-meta { margin-top: 16px; font-size: var(--t-small); color: var(--muted); }
+  @media (min-width: 768px) {
+    .menu-panel { left: auto; width: 420px; border-left: var(--rule); }
+  }
+  :global(html.menu-open) { overflow: hidden; }
+</style>

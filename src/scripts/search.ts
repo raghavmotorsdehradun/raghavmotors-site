@@ -1,0 +1,73 @@
+/**
+ * Search type-ahead: an ARIA combobox over /api/search (debounced 150 ms, max 6).
+ * The page works without this: the form submits GET /search.
+ */
+import { routes } from '../lib/routes';
+
+interface Item { code: string; name: string; slug: string; partNumber: string | null; thumb: string | null }
+
+const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+const list = document.querySelector<HTMLUListElement>('[data-search-list]');
+if (input && list) {
+  const form = input.form!;
+  let items: Item[] = [];
+  let active = -1;
+  let timer = 0;
+  let ctl: AbortController | null = null;
+
+  const setOpen = (o: boolean) => { list.hidden = !o; input.setAttribute('aria-expanded', String(o)); if (!o) { active = -1; input.removeAttribute('aria-activedescendant'); } };
+  const mark = (i: number) => {
+    active = i;
+    [...list.children].forEach((li, n) => { li.setAttribute('aria-selected', String(n === i)); });
+    if (i >= 0) { input.setAttribute('aria-activedescendant', list.children[i]!.id); list.children[i]!.scrollIntoView({ block: 'nearest' }); }
+    else input.removeAttribute('aria-activedescendant');
+  };
+
+  const render = (q: string, more: boolean) => {
+    list.replaceChildren();
+    items.forEach((it, i) => {
+      const li = document.createElement('li');
+      li.id = `sg-${i}`; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      const a = document.createElement('a');
+      a.href = routes.product(it.slug); a.tabIndex = -1;
+      const n = document.createElement('span'); n.className = 'sg-name'; n.textContent = it.name;
+      const m = document.createElement('span'); m.className = 'sg-meta'; m.textContent = it.partNumber ?? it.code;
+      a.append(n, m); li.append(a); list.append(li);
+    });
+    const all = document.createElement('li');
+    all.id = 'sg-all'; all.setAttribute('role', 'option'); all.setAttribute('aria-selected', 'false');
+    const a = document.createElement('a'); a.href = routes.search(q); a.tabIndex = -1; a.className = 'sg-all';
+    a.textContent = more ? `See all results for “${q}”` : `Search for “${q}”`;
+    all.append(a); list.append(all);
+    setOpen(true);
+  };
+
+  const run = async () => {
+    const q = input.value.trim();
+    if (q.length < 2) { setOpen(false); return; }
+    ctl?.abort(); ctl = new AbortController();
+    const sp = new URLSearchParams({ q });
+    const model = new FormData(form).get('model');
+    if (typeof model === 'string' && model) sp.set('model', model);
+    try {
+      const r = await fetch('/api/search?' + sp, { signal: ctl.signal });
+      if (!r.ok) return;
+      const j = (await r.json()) as { items: Item[]; more: boolean };
+      items = j.items;
+      if (input.value.trim() !== q) return;
+      render(q, j.more || j.items.length > 0);
+    } catch { /* aborted or offline: the plain form still works */ }
+  };
+
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 150); });
+  input.addEventListener('keydown', (e) => {
+    const n = list.children.length;
+    if (e.key === 'ArrowDown' && list.hidden && n && input.value.trim().length >= 2) { e.preventDefault(); setOpen(true); mark(0); }
+    else if (e.key === 'ArrowDown' && !list.hidden && n) { e.preventDefault(); mark((active + 1) % n); }
+    else if (e.key === 'ArrowUp' && !list.hidden && n) { e.preventDefault(); mark(active <= 0 ? n - 1 : active - 1); }
+    else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); setOpen(false); }
+    else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); (list.children[active]!.querySelector('a') as HTMLAnchorElement).click(); }
+  });
+  document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) setOpen(false); });
+  input.addEventListener('focus', () => { if (items.length && input.value.trim().length >= 2) setOpen(true); });
+}

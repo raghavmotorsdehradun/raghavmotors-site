@@ -1,0 +1,36 @@
+---
+/** Fixed bottom bar on every public page: Ask on WhatsApp + Call the shop (handoff: "Bottom bar"). */
+import ContactLink from './ContactLink.astro';
+import { GENERAL_MESSAGE } from '../lib/whatsapp';
+import type { ShopSettings } from '../lib/data/types';
+
+interface Props {
+  settings: ShopSettings;
+  /** Product pages pass the product message so the bar asks about that part. */
+  text?: string;
+  productId?: string | null;
+}
+const { settings, text = GENERAL_MESSAGE, productId = null } = Astro.props;
+---
+<nav class="contact-bar" aria-label="Contact the shop">
+  <ContactLink channel="whatsapp" source="sticky_bar" whatsapp={settings.whatsapp} text={text} productId={productId} />
+  <ContactLink channel="call" source="sticky_bar" phone={settings.phone} productId={productId} />
+</nav>
+
+<style>
+  .contact-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--white);
+    border-top: var(--rule);
+  }
+  /* Desktop: the header carries the phone number and a WhatsApp button, so the bar goes. */
+  @media (min-width: 1024px) {
+    .contact-bar { display: none; }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+/** Workshops and bulk (WirePublic page 6). Delivery areas given by the owner on 28 Nov 2026. */
+import Base from '../layouts/Base.astro';
+import ContactLink from '../components/ContactLink.astro';
+import Placeholder from '../components/enquiry/Placeholder.astro';
+import Icon from '../components/Icon.astro';
+import { getData } from '../lib/data';
+import { SAMPLE_MODE } from '../lib/config';
+import { routes } from '../lib/routes';
+import { telHref, displayPhone } from '../lib/format';
+
+const data = getData();
+const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
+const MESSAGE = `Hi ${settings.shop_name}, I run a workshop and I am sending a parts list.`;
+const steps = [
+  'WhatsApp your parts list, or a photo of the job card.',
+  "We check stock and source what's missing.",
+  'Collect from the counter, or we send it to you.',
+];
+---
+<Base
+  settings={settings}
+  title="Workshops and bulk orders"
+  description={`Garages and workshops: send your parts list to ${settings.shop_name} on WhatsApp. We check stock and source what is missing. ${settings.supply_note}.`}
+  back={{ href: routes.home, label: 'Home' }}
+>
+  <div class="wrap layout">
+    {SAMPLE_MODE && <div class="photo"><Placeholder label="Counter or shelves photo (needed)" height={240} /></div>}
+    <div class="main">
+      <p class="t-label">For workshops and garages</p>
+      <h1 class="t-page">Send the list. We'll have it packed.</h1>
+      <ol class="steps" role="list">
+        {steps.map((s, i) => (
+          <li>
+            <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              {s}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="reach">We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
+      <div class="cta">
+        <ContactLink channel="whatsapp" source="workshops" whatsapp={settings.whatsapp} text={MESSAGE} label="Send your list on WhatsApp" />
+        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call: <span class="mono">{displayPhone(settings.phone)}</span></a>
+      </div>
+      <p class="t-label hrs">{settings.supply_note}. {settings.hours_text}.</p>
+    </div>
+  </div>
+
+  {tree.length > 0 && (
+    <section class="wrap supply" aria-labelledby="sup-h">
+      <h2 id="sup-h" class="t-h3">What we supply</h2>
+      <ul class="chips" role="list">
+        {tree.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
+      </ul>
+      <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+    </section>
+  )}
+</Base>
+<style>
+  .layout { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; }
+  .photo:empty { display: none; }
+  .main { display: flex; flex-direction: column; gap: 14px; }
+  .steps { border-top: 1px solid var(--ink); margin-top: 4px; }
+  .steps li { display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-bottom: 1px solid var(--hairline-strong); font-size: 16px; line-height: 1.4; }
+  .n { color: var(--muted); padding-top: 2px; }
+  .todo { font-size: 12px; background: #fff4c2; padding: 1px 4px; }
+  .cta { display: flex; flex-direction: column; gap: 6px; }
+  .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; }
+  .call .mono { margin-left: 6px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  .hrs { line-height: 1.45; }
+  .supply { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: var(--section-gap); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hairline-strong); text-decoration: none; font-size: 15px; }
+  @media (hover: hover) { .chips a:hover { border-color: var(--ink); color: var(--ink); } }
+  h1 { overflow-wrap: anywhere; }
+  @media (min-width: 900px) {
+    .layout { flex-direction: row-reverse; align-items: flex-start; gap: 72px; padding-top: 56px; }
+    .main { flex: 1 1 0; max-width: 560px; }
+    .photo { flex: 1 1 0; position: sticky; top: calc(var(--header-h) + 16px); }
+    .photo :global(.ph) { min-height: 480px !important; }
+    .cta { max-width: 360px; }
+  }
+  .reach { max-width: 60ch; line-height: 1.5; margin: 0; }
+</style>

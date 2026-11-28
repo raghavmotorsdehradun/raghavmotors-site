@@ -1,0 +1,23 @@
+name = "raghavmotors-weekly-job"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Sunday 03:00 IST = Saturday 21:30 UTC.
+[triggers]
+crons = ["30 21 * * 6"]
+
+[vars]
+# Placeholder: set to the project URL, e.g. "https://<project-ref>.supabase.co",
+# before deploying. Not a secret.
+SUPABASE_URL = ""
+# Log a warning when photo storage is above this. 1 MB = 1,000,000 bytes.
+STORAGE_WARN_MB = "800"
+# Email alert: OFF. The warning is only logged. To enable later you need ALL of:
+# a send_email binding named SEND_EMAIL (Cloudflare Email Routing), ALERT_EMAIL,
+# ALERT_FROM, and ALERT_EMAIL_ENABLED = "true". See README.md.
+ALERT_EMAIL_ENABLED = "false"
+# ALERT_EMAIL = ""
+# ALERT_FROM = ""
+
+# SECRET (never put it in this file): the Supabase service-role / secret key.
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY

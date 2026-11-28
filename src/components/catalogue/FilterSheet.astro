@@ -1,0 +1,167 @@
+---
+/**
+ * Filter bottom sheet (WirePublic "Filter sheet"). A <dialog> that slides up from the bottom
+ * (side panel on desktop). Without JS it is a plain GET form: the Filter link points at #filters
+ * and CSS shows the dialog through :target. With JS (filter-sheet.ts) it opens with showModal():
+ * focus trap, Escape closes, focus returns to the button that opened it.
+ *
+ * Year is collected here only to remember the visitor's car ("Swift 2019" in the pill and the
+ * WhatsApp message). The database has no per-year filter, so the year is never sent in the URL.
+ */
+import Icon from '../Icon.astro';
+import { modelKey } from './lib';
+import type { BrandRow, MakeWithModels } from '../../lib/data/types';
+
+export interface TypeOption { value: string; label: string }
+interface Props {
+  action: string;
+  hidden?: Record<string, string | null | undefined>;
+  makes: MakeWithModels[];
+  brands: BrandRow[];
+  /** Selected model key (see modelKey), brand slug, type value. */
+  model: string | null;
+  brand: string | null;
+  type?: string | null;
+  types?: TypeOption[];
+  typeName?: string;
+  typeLabel?: string;
+  clearHref: string;
+  /** For the live "Show N parts" count (api/search). */
+  countQ?: string;
+  countCategory?: string;
+}
+const { action, hidden = {}, makes, brands, model, brand, type = '', types = [], typeName = 'sub', typeLabel = 'Type', clearHref, countQ = '', countCategory = '' } = Astro.props;
+const selectedMakeSlug = makes.find((m) => m.models.some((x) => modelKey(makes, m, x) === model))?.slug ?? '';
+---
+<dialog id="filters" class="sheet" aria-labelledby="sheet-h" data-filter-sheet data-count-q={countQ} data-count-category={countCategory}>
+  <form method="get" action={action} class="form">
+    {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
+    <header class="head">
+      <h2 id="sheet-h">Filter</h2>
+      <a class="clear" href={clearHref}>Clear all</a>
+      <a class="x" href="#" data-sheet-close aria-label="Close filters"><Icon name="close" size={20} /></a>
+    </header>
+    <div class="body">
+      <fieldset class="grp" id="sheet-car">
+        <legend>Your car</legend>
+        <label class="field">
+          <span>Make</span>
+          <select data-make aria-label="Make">
+            <option value="">Any make</option>
+            {makes.map((m) => <option value={m.slug} selected={m.slug === selectedMakeSlug}>{m.name}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <select name="model" data-model>
+            <option value="">Any model</option>
+            {makes.map((m) => (
+              <optgroup label={m.name} data-make={m.slug}>
+                {m.models.map((x) => {
+                  const key = modelKey(makes, m, x);
+                  return <option value={key} selected={key === model} data-make={m.slug} data-name={x.name} data-make-name={m.name}>{x.name}</option>;
+                })}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <label class="field">
+          <span>Year <i>(optional)</i></span>
+          <input type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" data-year placeholder="2019" />
+        </label>
+        <p class="hint">Parts are matched to the car model. The year only goes into your WhatsApp message.</p>
+      </fieldset>
+
+      {types.length > 0 && (
+        <fieldset class="grp">
+          <legend>{typeLabel}</legend>
+          <ul role="list" class="opts">
+            <li><label class="opt"><input type="radio" name={typeName} value="" checked={!type} /><span>All</span></label></li>
+            {types.map((t) => <li><label class="opt"><input type="radio" name={typeName} value={t.value} checked={type === t.value} /><span>{t.label}</span></label></li>)}
+          </ul>
+        </fieldset>
+      )}
+
+      {brands.length > 0 && (
+        <fieldset class="grp">
+          <legend>Brand</legend>
+          <ul role="list" class="opts">
+            <li><label class="opt"><input type="radio" name="brand" value="" checked={!brand} /><span>Any brand</span></label></li>
+            {brands.map((b) => <li><label class="opt"><input type="radio" name="brand" value={b.slug} checked={brand === b.slug} /><span>{b.name}{b.is_oem && <i> Genuine</i>}</span></label></li>)}
+          </ul>
+        </fieldset>
+      )}
+    </div>
+    <footer class="foot">
+      <button type="submit" class="show" data-show>Show parts</button>
+      <span class="sr-only" role="status" aria-live="polite" data-count-status></span>
+    </footer>
+  </form>
+</dialog>
+<style>
+  /* Closed dialog is display:none; with no JS, :target reveals it as a plain page overlay. */
+  .sheet {
+    margin: auto 0 0; padding: 0; border: 0; border-top: 1px solid var(--ink);
+    width: 100%; max-width: none; max-height: 90dvh;
+    background: var(--white); color: var(--ink); overflow: hidden;
+  }
+  :global(html:not(.js)) .sheet:target { display: block; position: fixed; inset: auto 0 0 0; z-index: 90; box-shadow: 0 0 0 100vmax rgba(10, 10, 10, 0.5); }
+  .sheet::backdrop { background: rgba(10, 10, 10, 0.5); }
+  .sheet[open] { animation: sheet-up var(--dur) var(--ease-out) both; }
+  .sheet[open]::backdrop { animation: sheet-fade var(--dur) ease-out both; }
+  .sheet.is-closing { animation: sheet-down var(--dur-fast) ease-in both; }
+  .sheet.is-closing::backdrop { opacity: 0; transition: opacity var(--dur-fast); }
+  @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes sheet-down { from { transform: none; } to { transform: translateY(100%); } }
+  @keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .form { display: flex; flex-direction: column; max-height: 90dvh; }
+  .head { display: flex; align-items: center; gap: 4px; padding: 0 4px 0 20px; min-height: 60px; border-bottom: var(--rule); flex-shrink: 0; }
+  .head h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.5px; margin-right: auto; }
+  .clear { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 8px; font-size: 15px; }
+  .x { width: var(--target); height: var(--target); display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 16px; flex: 1 1 auto; }
+  .grp { border: 0; margin: 0; padding: 18px 0 8px; min-width: 0; border-bottom: var(--rule); }
+  .grp:last-child { border-bottom: 0; }
+  legend { float: left; width: 100%; padding: 0; font-size: var(--t-label); line-height: 1.2; color: var(--muted); letter-spacing: 0.2px; margin-bottom: 8px; }
+  legend + * { clear: both; }
+  .field { display: block; margin-bottom: 12px; }
+  .field > span { display: block; font-size: 14px; margin-bottom: 4px; color: var(--ink-2); }
+  .field i { font-style: normal; color: var(--muted); }
+  select, input[type='text'] {
+    width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--white);
+    font-size: 16px; appearance: none; -webkit-appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px;
+  }
+  .hint { font-size: 13px; color: var(--muted); margin: -2px 0 10px; line-height: 1.4; }
+  .opts { margin: 0; padding: 0; list-style: none; }
+  .opt { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; cursor: pointer; border-bottom: 1px solid var(--tile); }
+  .opts li:last-child .opt { border-bottom: 0; }
+  .opt input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); flex-shrink: 0; }
+  .opt i { font-style: normal; font-size: 13px; color: var(--muted); }
+  .foot { padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: var(--rule); background: var(--white); flex-shrink: 0; }
+  .show {
+    width: 100%; min-height: var(--btn-h); border: 0; background: var(--ink); color: var(--white);
+    font-weight: 600; font-size: 16px; letter-spacing: -0.2px;
+  }
+  .show:active { transform: scale(0.99); }
+  :global(html.sheet-open) { overflow: hidden; }
+
+  @media (min-width: 768px) {
+    .sheet { margin: 0 0 0 auto; width: 440px; max-height: none; height: 100dvh; border-top: 0; border-left: 1px solid var(--ink); }
+    :global(html:not(.js)) .sheet:target { inset: 0 0 0 auto; }
+    .form { max-height: 100dvh; height: 100%; }
+    .sheet[open] { animation-name: sheet-in-right; }
+    .sheet.is-closing { animation-name: sheet-out-right; }
+    @keyframes sheet-in-right { from { transform: translateX(100%); } to { transform: none; } }
+    @keyframes sheet-out-right { from { transform: none; } to { transform: translateX(100%); } }
+    .body { padding-inline: 28px; }
+    .head { padding-left: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet[open], .sheet[open]::backdrop, .sheet.is-closing { animation: none; }
+  }
+</style>

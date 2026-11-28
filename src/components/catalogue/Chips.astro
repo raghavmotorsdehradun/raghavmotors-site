@@ -1,0 +1,27 @@
+---
+/** Refine chips (search, cars): active ones are filled with a close icon, suggestions are outlined. */
+import Icon from '../Icon.astro';
+export interface Chip { label: string; href: string; active?: boolean }
+interface Props { chips: Chip[]; label: string; removable?: boolean }
+const { chips, label, removable = false } = Astro.props;
+---
+{chips.length > 0 && (
+  <ul class="chips" role="list" aria-label={label}>
+    {chips.map((c) => (
+      <li><a class:list={['chip', { on: c.active }]} href={c.href} data-keep={removable ? '' : undefined} aria-label={removable && c.active ? `${c.label}, remove` : undefined} aria-current={!removable && c.active ? 'true' : undefined}>
+        {c.label}{removable && c.active && <Icon name="close" size={14} />}
+      </a></li>
+    ))}
+  </ul>
+)}
+<style>
+  .chips { display: flex; gap: 6px; margin: 0; padding: 0 0 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+    border: 1px solid var(--hairline-strong); color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap;
+  }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  @media (hover: hover) { .chip:not(.on):hover { border-color: var(--ink); color: var(--ink); } .chip.on:hover { color: var(--white); } }
+  @media (min-width: 768px) { .chips { flex-wrap: wrap; overflow: visible; } }
+</style>

@@ -1,0 +1,52 @@
+---
+/**
+ * "Your car" pill + Filter button (MockCategory). Server-rendered from the URL only (pages are
+ * edge-cached and never vary on the visitor):
+ *   - ?model= present: "Your car: Swift" and a close icon that clears it
+ *   - otherwise "Add your car" (opens the sheet); car-pill.ts upgrades it from the remembered car.
+ */
+import Icon from '../Icon.astro';
+interface Props {
+  /** Display name of the car filter, e.g. "Swift". */
+  carShort?: string | null;
+  /** Data for car-pill.ts so it can remember the car (and add the year to the label). */
+  car?: { makeSlug: string; makeName: string; modelSlug: string; modelName: string; modelKey: string } | null;
+  clearHref: string;
+  activeCount: number;
+}
+const { carShort, car, clearHref, activeCount } = Astro.props;
+---
+<div class="bar">
+  {carShort ? (
+    <a class="pill on" href={clearHref} data-clear-car data-car-pill aria-label={`Your car: ${carShort}. Clear car filter`}
+      data-car={car ? JSON.stringify(car) : undefined}>
+      <span class="txt">Your car: <b data-car-label>{carShort}</b></span>
+      <Icon name="close" size={18} />
+    </a>
+  ) : (
+    <a class="pill" href="#filters" data-filter-open data-focus="car" data-car-pill>
+      <span class="txt" data-car-empty>Add your car</span>
+      <Icon name="chevron-down" size={18} />
+    </a>
+  )}
+  <a class="filter" href="#filters" data-filter-open>
+    <Icon name="filter" size={18} />
+    <span>Filter</span>
+    {activeCount > 0 && <span class="n" aria-label={`${activeCount} active`}>{activeCount}</span>}
+  </a>
+</div>
+<style>
+  .bar { display: flex; gap: 8px; }
+  .pill, .filter {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    height: 48px; padding: 0 14px; border: 1px solid var(--ink); background: var(--white);
+    color: var(--ink); text-decoration: none; font-size: 15px;
+  }
+  .pill { flex: 1; min-width: 0; }
+  .pill .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill b { font-weight: 600; }
+  .filter { width: 108px; justify-content: center; flex-shrink: 0; position: relative; }
+  .n { font-size: 12px; font-weight: 600; background: var(--ink); color: var(--white); min-width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+  @media (hover: hover) { .pill:hover, .filter:hover { background: var(--tile); color: var(--ink); } }
+  @media (min-width: 768px) { .pill { flex: 0 1 360px; } .filter { width: 130px; } }
+</style>

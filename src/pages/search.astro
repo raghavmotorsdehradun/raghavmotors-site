@@ -1,0 +1,134 @@
+---
+/**
+ * /search?q=  Server-rendered results (works without JS). Matching is done by the database
+ * (part numbers with or without dashes, RM code, words in any order, small typos).
+ * Filters: ?model= ?brand= ?category= (slugs), ?page=N. Search pages are noindex.
+ */
+import Base from '../layouts/Base.astro';
+import SearchBox from '../components/catalogue/SearchBox.astro';
+import Chips, { type Chip } from '../components/catalogue/Chips.astro';
+import CarFilterBar from '../components/catalogue/CarFilterBar.astro';
+import FilterSheet from '../components/catalogue/FilterSheet.astro';
+import ResultList from '../components/catalogue/ResultList.astro';
+import Pager from '../components/catalogue/Pager.astro';
+import RequestBox from '../components/catalogue/RequestBox.astro';
+import Icon from '../components/Icon.astro';
+import { getData } from '../lib/data';
+import { routes } from '../lib/routes';
+import { PAGE_SIZE, carName, categoriesWithParts, modelKey, pageNumber, resolveFilters, topModels, withQuery } from '../components/catalogue/lib';
+
+const sp = Astro.url.searchParams;
+const data = getData();
+const [settings, makes, brands, tree] = await Promise.all([data.getSettings(), data.getMakes(), data.getBrands(), data.getCategoryTree()]);
+const f = await resolveFilters(data, { q: sp.get('q'), category: sp.get('category'), brand: sp.get('brand'), model: sp.get('model') }, { makes, brands });
+const { q, car, brand } = f;
+const cat = f.category?.category ?? null;
+const page = pageNumber(sp.get('page'));
+// A filter that names something unknown matches nothing (never everything).
+const badFilter = (sp.get('category') && !cat) || (sp.get('brand') && !brand) || (sp.get('model') && !car);
+const carKey = car ? modelKey(makes, car.make, car.model) : null;
+const hasQuery = q.length > 0 || !!(cat || brand || car);
+
+const res = hasQuery && !badFilter
+  ? await data.listProducts({ q, categoryId: cat?.id ?? null, brandId: brand?.id ?? null, modelId: car?.model.id ?? null, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE })
+  : { items: [], hasMore: false };
+const items = res.items;
+
+const base = { q: q || null, model: carKey, brand: brand?.slug ?? null, category: cat?.slug ?? null };
+const href = (over: Partial<typeof base>) => withQuery(routes.search(), { ...base, ...over });
+
+// Refine chips: active filters (tap to remove), then suggestions taken from the results.
+const chips: Chip[] = [];
+if (car) chips.push({ label: `Fits ${car.model.name}`, href: href({ model: null }), active: true });
+if (cat) chips.push({ label: cat.name, href: href({ category: null }), active: true });
+if (brand) chips.push({ label: brand.name, href: href({ brand: null }), active: true });
+if (q && items.length > 1 && page === 1) {
+  if (!car) for (const name of topModels(items, 2)) {
+    const m = makes.flatMap((mk) => mk.models.map((x) => ({ mk, x }))).find(({ x }) => x.name === name);
+    if (m) chips.push({ label: `Fits ${name}`, href: href({ model: modelKey(makes, m.mk, m.x) }) });
+  }
+  if (!cat) {
+    const withParts = await categoriesWithParts(data, tree, { q, brandId: brand?.id ?? null, modelId: car?.model.id ?? null });
+    if (withParts.length > 1 || (withParts.length === 1 && items.length > 3)) for (const c of withParts.slice(0, 4)) chips.push({ label: c.name, href: href({ category: c.slug }) });
+  }
+}
+
+const filtered = !!(cat || brand || car);
+const title = q ? `Results for ${q}` : 'Search parts';
+const here = routes.search();
+const noResults = hasQuery && items.length === 0;
+---
+<Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number, RM code or car." noindex>
+  <section class="wrap top">
+    <h1 class="sr-only">{q ? `Results for ${q}` : 'Search parts'}</h1>
+    <SearchBox q={q} model={carKey} autofocus={!q && !filtered} />
+  </section>
+
+  {noResults && (
+    <section class="wrap lead"><RequestBox variant="empty" q={q || undefined} /></section>
+  )}
+
+  {hasQuery && (
+    <section class="wrap tools" aria-label="Refine results">
+      <CarFilterBar carShort={car?.model.name ?? null} clearHref={href({ model: null })} activeCount={(car ? 1 : 0) + (brand ? 1 : 0) + (cat ? 1 : 0)}
+        car={car ? { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } : null} />
+      <Chips chips={chips} label="Refine" removable />
+    </section>
+  )}
+
+  <section class="wrap results" aria-live="polite">
+    {hasQuery && !noResults && (
+      <>
+        <h2 class="head t-h3">{q ? <>Results for “{q}”</> : 'Parts'}{car && <> that fit a {carName(car)}</>}</h2>
+        <ResultList items={items} settings={settings} label="Search results" />
+        <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE}
+          prevHref={page > 1 ? withQuery(here, { ...base, page: page > 2 ? page - 1 : null }) : null}
+          nextHref={res.hasMore ? withQuery(here, { ...base, page: page + 1 }) : null} />
+      </>
+    )}
+
+    {noResults && (
+      <div class="none">
+        <h2 class="head t-h3">{q ? <>No parts found for “{q}”</> : 'No parts match those filters'}</h2>
+        <ul class="tips" role="list">
+          {q && <li>Check the spelling, or try the part number without dashes.</li>}
+          {q && <li>Try fewer words, for example the part and the car.</li>}
+          {filtered && <li><a href={withQuery(here, { q: q || null })} data-keep>Clear the filters</a> to search everything.</li>}
+        </ul>
+        <ul class="cats" role="list" aria-label="Browse categories">
+          {tree.slice(0, 6).map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
+          <li><a class="row-link" href={routes.categories}><span>All categories</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>
+        </ul>
+      </div>
+    )}
+
+    {!hasQuery && (
+      <div class="start">
+        <p class="hint">Type a part name, a part number (dashes optional), an RM code, or a car, for example <span class="mono">brake pad swift</span>.</p>
+        <ul class="cats" role="list" aria-label="Browse categories">
+          {tree.map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
+          <li><a class="row-link" href={routes.cars}><span>Shop by car</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>
+        </ul>
+      </div>
+    )}
+  </section>
+
+  {hasQuery && !noResults && <section class="wrap end"><RequestBox q={q || undefined} /></section>}
+
+  {hasQuery && (
+    <FilterSheet action={here} hidden={{ q: q || null, category: cat?.slug }} makes={makes} brands={brands} model={carKey} brand={brand?.slug ?? null}
+      clearHref={withQuery(here, { q: q || null })} countQ={q} />
+  )}
+  <script>import '../scripts/filter-sheet';</script>
+</Base>
+<style>
+  .top { padding-top: 22px; padding-bottom: 16px; }
+  .lead { padding-bottom: 20px; }
+  .tools { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; }
+  .head { margin: 6px 0 12px; }
+  .hint { font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 52ch; margin-bottom: 20px; }
+  .tips { margin: 0 0 20px; padding: 0; list-style: none; color: var(--ink-2); font-size: 15px; line-height: 1.5; display: grid; gap: 4px; }
+  .cats { margin: 0; padding: 0; list-style: none; border-top: var(--rule); max-width: 720px; }
+  .end { padding-top: 24px; }
+  @media (min-width: 768px) { .top { padding-top: 40px; padding-bottom: 28px; } .tools { padding-bottom: 20px; } .end { padding-top: 40px; } }
+</style>

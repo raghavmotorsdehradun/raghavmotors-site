@@ -1,0 +1,30 @@
+/** Data layer smoke test, `astro dev` only (404 in builds). Compare fixture vs local backend output. */
+import type { APIRoute } from 'astro';
+import { getData } from '../../lib/data';
+export const GET: APIRoute = async () => {
+  if (!import.meta.env.DEV) return new Response('Not found', { status: 404 });
+  const d = getData();
+  const out: Record<string, unknown> = { mode: d.mode };
+  const tree = await d.getCategoryTree();
+  out.tree = tree.map((c) => `${c.slug}[${c.children.map((x) => x.slug).join(',')}]`);
+  out.cat = await d.getCategoryBySlug('brake-pads').then((c) => c && [c.category.name, c.parent?.name, c.children.length]);
+  out.hiddenCat = await d.getCategoryBySlug('seasonal');
+  out.hiddenSub = await d.getCategoryBySlug('winter-care');
+  const brakes = tree.find((c) => c.slug === 'brakes')!;
+  out.listBrakes = (await d.listProducts({ categoryId: brakes.id })).items.map((p) => p.code);
+  out.searchPn = (await d.listProducts({ q: 'SAMPLEPN001' })).items.map((p) => p.code);
+  out.searchWords = (await d.listProducts({ q: 'brake pad swift' })).items.map((p) => p.code);
+  const make = await d.getMakeBySlug('maruti-suzuki');
+  const swift = make!.models.find((m) => m.slug === 'swift')!;
+  out.swift = (await d.listProducts({ modelId: swift.id, limit: 5 })).items.map((p) => p.code);
+  const page2 = await d.listProducts({ limit: 5, offset: 5 });
+  out.page2 = [page2.items.map((p) => p.code), page2.hasMore];
+  const p = await d.getProductBySlug('front-brake-pad-set');
+  out.product = p && { code: p.code, imgs: p.images.length, fits: p.fitments, cat: p.category.slug, parent: p.parentCategory?.slug, brand: p.brand };
+  out.related = p && (await d.getRelated(p)).map((x) => x.code);
+  out.hiddenProduct = await d.getProductBySlug('discontinued-sample-clutch-cable');
+  out.slugs = (await d.listProductSlugs()).length;
+  out.homeMakes = (await d.getHomeMakes()).map((m) => m.name);
+  out.settings = Object.keys(await d.getSettings()).length;
+  return new Response(JSON.stringify(out, null, 1), { headers: { 'Content-Type': 'application/json' } });
+};

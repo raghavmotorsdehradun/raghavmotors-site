@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">
+<defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F2F0"/><stop offset=".62" stop-color="#EDEDEB"/><stop offset="1" stop-color="#E4E4E1"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CBCD"/><stop offset=".55" stop-color="#8E9194"/><stop offset="1" stop-color="#5E6164"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4D51"/><stop offset="1" stop-color="#23252A"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F7F5"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDDDB"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#sweep)"/>
+<ellipse cx="200" cy="334" rx="130" ry="10" fill="url(#shadow)"/>
+<g transform="translate(60 52) scale(.7)">
+<circle cx="200" cy="200" r="196" fill="#5A5C5F"/>
+<circle cx="200" cy="200" r="191" fill="url(#metal)"/>
+<circle cx="200" cy="200" r="178" fill="none" stroke="#B4B6B8" stroke-width=".8"/>
+<circle cx="200" cy="200" r="150" fill="none" stroke="#B9BBBD" stroke-width=".6" opacity=".7"/>
+<circle cx="328.0" cy="200.0" r="5.2" fill="#2A2B2D"/><circle cx="346.2" cy="223.2" r="5.2" fill="#2A2B2D"/><circle cx="359.8" cy="251.9" r="5.2" fill="#2A2B2D"/><circle cx="310.9" cy="264.0" r="5.2" fill="#2A2B2D"/><circle cx="315.0" cy="293.1" r="5.2" fill="#2A2B2D"/><circle cx="312.4" cy="324.8" r="5.2" fill="#2A2B2D"/><circle cx="264.0" cy="310.9" r="5.2" fill="#2A2B2D"/><circle cx="253.0" cy="338.2" r="5.2" fill="#2A2B2D"/><circle cx="234.9" cy="364.3" r="5.2" fill="#2A2B2D"/><circle cx="200.0" cy="328.0" r="5.2" fill="#2A2B2D"/><circle cx="176.8" cy="346.2" r="5.2" fill="#2A2B2D"/><circle cx="148.1" cy="359.8" r="5.2" fill="#2A2B2D"/><circle cx="136.0" cy="310.9" r="5.2" fill="#2A2B2D"/><circle cx="106.9" cy="315.0" r="5.2" fill="#2A2B2D"/><circle cx="75.2" cy="312.4" r="5.2" fill="#2A2B2D"/><circle cx="89.1" cy="264.0" r="5.2" fill="#2A2B2D"/><circle cx="61.8" cy="253.0" r="5.2" fill="#2A2B2D"/><circle cx="35.7" cy="234.9" r="5.2" fill="#2A2B2D"/><circle cx="72.0" cy="200.0" r="5.2" fill="#2A2B2D"/><circle cx="53.8" cy="176.8" r="5.2" fill="#2A2B2D"/><circle cx="40.2" cy="148.1" r="5.2" fill="#2A2B2D"/><circle cx="89.1" cy="136.0" r="5.2" fill="#2A2B2D"/><circle cx="85.0" cy="106.9" r="5.2" fill="#2A2B2D"/><circle cx="87.6" cy="75.2" r="5.2" fill="#2A2B2D"/><circle cx="136.0" cy="89.1" r="5.2" fill="#2A2B2D"/><circle cx="147.0" cy="61.8" r="5.2" fill="#2A2B2D"/><circle cx="165.1" cy="35.7" r="5.2" fill="#2A2B2D"/><circle cx="200.0" cy="72.0" r="5.2" fill="#2A2B2D"/><circle cx="223.2" cy="53.8" r="5.2" fill="#2A2B2D"/><circle cx="251.9" cy="40.2" r="5.2" fill="#2A2B2D"/><circle cx="264.0" cy="89.1" r="5.2" fill="#2A2B2D"/><circle cx="293.1" cy="85.0" r="5.2" fill="#2A2B2D"/><circle cx="324.8" cy="87.6" r="5.2" fill="#2A2B2D"/><circle cx="310.9" cy="136.0" r="5.2" fill="#2A2B2D"/><circle cx="338.2" cy="147.0" r="5.2" fill="#2A2B2D"/><circle cx="364.3" cy="165.1" r="5.2" fill="#2A2B2D"/>
+<circle cx="200" cy="200" r="112" fill="#46484B"/>
+<circle cx="200" cy="200" r="106" fill="url(#dark)"/>
+<circle cx="200.0" cy="138.0" r="10" fill="#1A1B1D"/><circle cx="259.0" cy="180.8" r="10" fill="#1A1B1D"/><circle cx="236.4" cy="250.2" r="10" fill="#1A1B1D"/><circle cx="163.6" cy="250.2" r="10" fill="#1A1B1D"/><circle cx="141.0" cy="180.8" r="10" fill="#1A1B1D"/>
+<circle cx="200" cy="200" r="34" fill="#2A2B2E"/><circle cx="200" cy="200" r="27" fill="#141517"/>
+<path d="M70 120 A150 150 0 0 1 200 50" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".45"/>
+</g>
+<text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="9" letter-spacing=".6" fill="#8A8A87">SAMPLE DRAWING</text>
+</svg>

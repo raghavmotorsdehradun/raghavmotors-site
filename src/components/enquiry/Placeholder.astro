@@ -1,0 +1,16 @@
+---
+/** A marked placeholder panel. Shown in SAMPLE mode only; renders nothing in production. */
+import { SAMPLE_MODE } from '../../lib/config';
+interface Props { label: string; height?: number }
+const { label, height = 220 } = Astro.props;
+---
+{SAMPLE_MODE && (
+  <div class="ph" style={`min-height:${height}px`} role="note">
+    <span class="mono">SAMPLE</span>
+    <span>{label}</span>
+  </div>
+)}
+<style>
+  .ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--stage); border: 1px dashed var(--ink-2); padding: 16px; text-align: center; font-size: 15px; }
+  .mono { font-size: 11px; border: 1px solid var(--ink); padding: 1px 4px; }
+</style>

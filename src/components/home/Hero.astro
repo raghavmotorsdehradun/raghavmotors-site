@@ -1,0 +1,102 @@
+---
+/**
+ * Dark spotlight hero. [data-hero] drives the header tone switch (Header.astro), [data-disc],
+ * [data-glow] and [data-hero-copy] are moved by src/scripts/home-motion.ts.
+ * Mobile: headline, then "Find your part" row. Desktop (768+): search lives in the hero.
+ */
+import DiscArt from './DiscArt.astro';
+import Icon from '../Icon.astro';
+import { routes } from '../../lib/routes';
+import type { ShopSettings } from '../../lib/data/types';
+
+interface Props { settings: ShopSettings }
+const { settings: s } = Astro.props;
+// "87 Rajpur Road, Dehradun · Parts supplied 24x7" from the shop's own settings
+const street = s.address.split(',')[0]?.trim();
+const eyebrow = `${street}, Dehradun · ${s.supply_note.split(' on ')[0]}`;
+const hours = s.hours_text.replace(/^Shop counter/i, 'Counter');
+---
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="glow" data-glow aria-hidden="true"></div>
+  <div class="disc" data-disc><DiscArt uid="hd" /></div>
+  <div class="copy" data-hero-copy>
+    <div class="wrap">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 id="hero-title" class="t-hero">Car parts,<br />found fast.</h1>
+      <form class="hero-search" action={routes.search()} method="get" role="search">
+        <label for="hero-q">Search by part, part number or car</label>
+        <div class="field">
+          <input id="hero-q" name="q" type="search" placeholder="e.g. Swift brake pads, 55810M68K00" autocomplete="off" enterkeyhint="search" />
+          <button type="submit">Search <Icon name="arrow-right" size={18} /></button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="foot">
+    <p>Genuine and company-approved parts, budget to premium. {hours}.</p>
+    <a class="find" href="#search">Find your part <Icon name="arrow-down" size={18} /></a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 700px;
+    overflow: hidden;
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    --disc-size: 330px;
+    --disc-rot: 0deg;
+  }
+  .glow {
+    position: absolute; left: 50%; top: 400px;
+    width: 620px; height: 620px; margin: -310px 0 0 -310px;
+    background: radial-gradient(closest-side, rgba(255, 236, 205, 0.2), rgba(255, 236, 205, 0.05) 55%, rgba(11, 11, 12, 0) 100%);
+  }
+  .disc {
+    position: absolute; left: 50%; top: 420px;
+    width: var(--disc-size); height: var(--disc-size);
+    margin: calc(var(--disc-size) / -2) 0 0 calc(var(--disc-size) / -2);
+    transform: rotate(var(--disc-rot));
+    will-change: transform;
+  }
+  .disc :global(svg) { width: 100%; height: 100%; }
+  .copy { position: absolute; left: 0; right: 0; top: 92px; z-index: 2; }
+  .eyebrow { margin: 0 0 14px; font-size: var(--t-label); color: var(--hero-label); letter-spacing: -0.1px; }
+  .hero-search { display: none; }
+  .foot {
+    position: absolute; left: var(--gutter); right: var(--gutter); bottom: 28px; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  }
+  .foot p { margin: 0; max-width: 220px; font-size: 15px; line-height: 1.5; color: var(--hero-muted); }
+  .find {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px;
+    min-height: var(--target); font-size: 16px; font-weight: 500;
+    text-decoration: none; color: var(--hero-ink); border-bottom: 1px solid var(--hero-ink);
+  }
+  .find:hover { color: var(--hero-ink); }
+  :global(.hero a:focus-visible), .hero :focus-visible { outline-color: var(--focus-on-dark); }
+
+  @media (min-width: 768px) {
+    .hero { height: 760px; --disc-size: clamp(380px, 38.9vw, 560px); --disc-rot: -12deg; }
+    .glow { left: 66%; width: 900px; height: 900px; margin: -450px 0 0 -450px; }
+    .disc { left: 66%; }
+    .copy { top: 196px; }
+    .eyebrow { font-size: 15px; margin-bottom: 18px; }
+    .t-hero { line-height: 0.92; }
+    .hero-search { display: block; margin-top: 48px; max-width: 560px; }
+    .hero-search label { display: block; font-size: var(--t-small); color: var(--hero-muted); margin-bottom: 8px; }
+    .field { display: flex; align-items: center; border-bottom: 1.5px solid var(--hero-ink); height: 60px; }
+    .field input {
+      flex: 1; min-width: 0; height: 56px; border: 0; background: transparent;
+      font-size: 20px; color: var(--hero-ink); border-radius: 0; outline-offset: 6px;
+    }
+    .field input::placeholder { color: var(--hero-label); opacity: 1; }
+    .field input::-webkit-search-cancel-button { display: none; }
+    .field button {
+      display: inline-flex; align-items: center; gap: 8px; height: var(--target);
+      border: 0; background: transparent; color: var(--hero-ink); font-size: 16px; font-weight: 500;
+    }
+    .foot { display: none; }
+  }
+</style>

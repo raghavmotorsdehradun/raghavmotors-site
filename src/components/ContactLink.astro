@@ -1,0 +1,36 @@
+---
+/**
+ * Ask on WhatsApp / Call the shop, with tap tracking attributes.
+ * The message text is built by the caller (src/lib/whatsapp.ts).
+ */
+import Icon from './Icon.astro';
+import { telHref } from '../lib/format';
+import { waHref } from '../lib/whatsapp';
+import type { EnquirySource } from '../lib/data/types';
+
+interface Props {
+  channel: 'whatsapp' | 'call';
+  source: EnquirySource;
+  whatsapp?: string;
+  phone?: string;
+  text?: string;
+  productId?: string | null;
+  label?: string;
+  class?: string;
+}
+const { channel, source, whatsapp = '', phone = '', text, productId, label, class: cls } = Astro.props;
+const href = channel === 'whatsapp' ? waHref(whatsapp, text) : telHref(phone);
+const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : 'Call the shop';
+---
+<a
+  href={href}
+  class:list={[channel === 'whatsapp' ? 'btn-wa' : 'btn-call', cls]}
+  data-tap={channel}
+  data-source={source}
+  data-product={productId || undefined}
+  target={channel === 'whatsapp' ? '_blank' : undefined}
+  rel={channel === 'whatsapp' ? 'noopener' : undefined}
+>
+  <Icon name={channel === 'whatsapp' ? 'whatsapp' : 'phone'} size={18} stroke={1.8} />
+  <span>{label ?? defaultLabel}</span>
+</a>

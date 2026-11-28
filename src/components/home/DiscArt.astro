@@ -1,0 +1,37 @@
+---
+/**
+ * The hero brake disc (inline SVG from Combined.dc.html). Holes and lugs are computed here at
+ * build time; nothing is calculated in the browser. Ids are suffixed so two copies never clash.
+ */
+interface Props { uid?: string }
+const { uid = 'hd' } = Astro.props;
+const holes: { x: string; y: string }[] = [];
+for (let i = 0; i < 12; i++) {
+  for (let k = 0; k < 3; k++) {
+    const a = ((i * 30 + k * 9) * Math.PI) / 180;
+    const r = 128 + k * 20;
+    holes.push({ x: (200 + r * Math.cos(a)).toFixed(1), y: (200 + r * Math.sin(a)).toFixed(1) });
+  }
+}
+const lugs = Array.from({ length: 5 }, (_, j) => {
+  const b = ((j * 72 - 90) * Math.PI) / 180;
+  return { x: (200 + 62 * Math.cos(b)).toFixed(1), y: (200 + 62 * Math.sin(b)).toFixed(1) };
+});
+---
+<svg viewBox="0 0 400 400" role="img" aria-label="Ventilated, cross-drilled brake disc under a spotlight" focusable="false">
+  <defs>
+    <radialGradient id={`${uid}-metal`} cx="50%" cy="30%" r="75%"><stop offset="0%" stop-color="#CFD0D2" /><stop offset="55%" stop-color="#727578" /><stop offset="100%" stop-color="#2A2B2D" /></radialGradient>
+    <radialGradient id={`${uid}-hat`} cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#5B5E61" /><stop offset="100%" stop-color="#1F2022" /></radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="#1A1B1D" />
+  <circle cx="200" cy="200" r="191" fill={`url(#${uid}-metal)`} />
+  <circle cx="200" cy="200" r="178" fill="none" stroke="#8C8F92" stroke-width="0.8" />
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#9EA1A4" stroke-width="0.6" opacity="0.6" />
+  {holes.map((h) => <circle cx={h.x} cy={h.y} r="5.2" fill="#0E0E0F" />)}
+  <circle cx="200" cy="200" r="112" fill="#232426" />
+  <circle cx="200" cy="200" r="106" fill={`url(#${uid}-hat)`} />
+  {lugs.map((l) => <circle cx={l.x} cy={l.y} r="10" fill="#08080A" />)}
+  <circle cx="200" cy="200" r="34" fill="#111214" />
+  <circle cx="200" cy="200" r="27" fill="#050506" />
+  <path d="M70 120 A150 150 0 0 1 200 50" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.35" />
+</svg>

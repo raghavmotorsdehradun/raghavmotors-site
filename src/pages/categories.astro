@@ -1,0 +1,65 @@
+---
+/** /categories: every visible top-level category with its visible subcategories. */
+import Base from '../layouts/Base.astro';
+import PageBand from '../components/catalogue/PageBand.astro';
+import RequestBox from '../components/catalogue/RequestBox.astro';
+import Icon from '../components/Icon.astro';
+import { getData } from '../lib/data';
+import { routes } from '../lib/routes';
+import { imageUrl } from '../lib/config';
+import { sampleDrawing } from '../components/catalogue/lib';
+import { breadcrumbSchema } from '../components/seo/schema';
+
+const data = getData();
+const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
+const art = (c: { slug: string; image_path: string | null }) => (c.image_path ? imageUrl(c.image_path, 'site-images') : sampleDrawing(c.slug));
+---
+<Base settings={settings} title="All categories"
+  description="Brakes, filters, lighting, suspension, electrical and accessories: every category of car parts at Raghav Motors, Dehradun, with part numbers and car fit."
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'All categories', path: routes.categories }])]}>
+  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'All categories' }]}
+    text="Pick a category, then narrow by car." />
+  <section class="wrap" aria-label="Categories">
+    {tree.length === 0 && <p class="none">No categories are listed yet. Ask the shop on WhatsApp for the part you need.</p>}
+    <ul class="grid" role="list">
+      {tree.map((c) => (
+        <li class="bin" data-reveal>
+          <a class="head" href={routes.category(c.slug)}>
+            <img src={art(c)} alt="" width="96" height="96" loading="lazy" decoding="async" />
+            <span class="name">{c.name}</span>
+            <Icon name="arrow-right" size={20} class="arrow" />
+          </a>
+          {c.children.length > 0 && (
+            <ul class="subs" role="list">
+              {c.children.map((s) => <li><a href={routes.category(s.slug)}>{s.name}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap end"><RequestBox /></section>
+  <script>import '../scripts/car-pill';</script>
+</Base>
+<style>
+  .grid { margin: 0; padding: 8px 0 0; list-style: none; display: grid; grid-template-columns: 1fr; }
+  .bin { border-bottom: var(--rule); padding: 20px 0 16px; }
+  .head { display: flex; align-items: center; gap: 16px; text-decoration: none; min-height: 72px; }
+  .head img { width: 72px; height: 72px; background: var(--stage); object-fit: cover; flex-shrink: 0; }
+  .name { flex: 1; font-size: 28px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.05; }
+  .head :global(.arrow) { color: #6b6b6b; flex-shrink: 0; transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) { .head:hover :global(.arrow) { transform: translateX(4px); } .head:hover .name { text-decoration: underline; text-underline-offset: 4px; } }
+  .subs { margin: 6px 0 0 88px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .subs a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--ink-2); text-underline-offset: 3px; }
+  .none { padding: 32px 0; color: var(--muted); }
+  .end { padding-top: 36px; }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 16px; }
+    .bin { padding: 28px 0 20px; }
+    .head img { width: 96px; height: 96px; }
+    .subs { margin-left: 112px; }
+    .name { font-size: 34px; letter-spacing: -1.4px; }
+    .end { padding-top: 56px; }
+  }
+  @media (min-width: 1200px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+</style>

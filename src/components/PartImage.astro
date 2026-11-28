@@ -1,0 +1,42 @@
+---
+/**
+ * Product photo on the stage-grey square. Always reserves a 1:1 box (no layout shift).
+ * No image -> a neutral "Photo coming" stage, never a broken icon.
+ */
+import type { ImageRef } from '../lib/data/types';
+interface Props {
+  image: ImageRef | null;
+  /** CSS size hint for the browser, e.g. "96px" or "(min-width: 768px) 50vw, 100vw" */
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  alt?: string;
+}
+const { image, eager = false, class: cls, alt } = Astro.props;
+---
+<div class:list={['stage', cls]}>
+  {image ? (
+    <img
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={alt ?? image.alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  ) : (
+    <span class="none">Photo coming</span>
+  )}
+</div>
+<style>
+  .stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--stage);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .none { font-size: 11px; color: var(--muted); }
+</style>

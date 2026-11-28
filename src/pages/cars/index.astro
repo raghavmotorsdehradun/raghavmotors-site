@@ -1,0 +1,58 @@
+---
+/** /cars: every make with its models, as plain links (works without JS). */
+import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/catalogue/PageBand.astro';
+import RequestBox from '../../components/catalogue/RequestBox.astro';
+import Icon from '../../components/Icon.astro';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+import { breadcrumbSchema } from '../../components/seo/schema';
+
+const data = getData();
+const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()]);
+---
+<Base settings={settings} title="Shop by car"
+  description="Pick your car's make and model to see the parts that fit it at Raghav Motors, Dehradun."
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }])]}>
+  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]}
+    text="Choose your make, then your model. We show the parts that fit." />
+  <section class="wrap" aria-label="Makes">
+    {makes.length === 0 && <p class="none">No cars are listed yet. Send us your car model and the part you need.</p>}
+    <div class="grid">
+      {makes.map((m) => (
+        <section class="make" data-reveal aria-labelledby={`mk-${m.slug}`}>
+          <a class="mhead" href={routes.make(m.slug)}>
+            <h2 id={`mk-${m.slug}`}>{m.name}</h2>
+            <Icon name="arrow-right" size={20} class="arrow" />
+          </a>
+          {m.models.length > 0 ? (
+            <ul class="models" role="list">
+              {m.models.map((x) => <li><a href={routes.model(m.slug, x.slug)}>{x.name}</a></li>)}
+            </ul>
+          ) : <p class="empty">No models listed yet.</p>}
+        </section>
+      ))}
+    </div>
+  </section>
+  <section class="wrap end"><RequestBox heading="Not your car? Send us your car model." text="Tell us the make, model and the part you need. We'll check or source it." /></section>
+  <script>import '../../scripts/car-pill';</script>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr; padding-top: 8px; }
+  .make { border-bottom: var(--rule); padding: 20px 0 14px; }
+  .mhead { display: flex; align-items: center; justify-content: space-between; text-decoration: none; min-height: 52px; }
+  .mhead h2 { font-size: 28px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.05; }
+  .mhead :global(.arrow) { color: #6b6b6b; transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) { .mhead:hover :global(.arrow) { transform: translateX(4px); } }
+  .models { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .models a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--ink-2); text-underline-offset: 3px; }
+  .empty, .none { font-size: 15px; color: var(--muted); padding: 8px 0 16px; }
+  .end { padding-top: 36px; }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 16px; }
+    .make { padding: 28px 0 18px; }
+    .mhead h2 { font-size: 34px; letter-spacing: -1.4px; }
+    .end { padding-top: 56px; }
+  }
+  @media (min-width: 1200px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+</style>

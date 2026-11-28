@@ -1,0 +1,24 @@
+---
+/** Static stand-in for a map: stage panel with a pin and the address. No Google iframe. */
+import Icon from '../Icon.astro';
+import { mapsHref } from '../../lib/format';
+import type { ShopSettings } from '../../lib/data/types';
+interface Props { settings: ShopSettings }
+const { settings: s } = Astro.props;
+---
+<a class="map" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`Open ${s.shop_name} on the map: ${s.address}`}>
+  <span class="grid" aria-hidden="true"></span>
+  <span class="pin" aria-hidden="true"><Icon name="pin" size={36} stroke={1.5} /></span>
+  <span class="addr">
+    <span class="t-label">{s.shop_name}</span>
+    <span class="a">Open in maps <Icon name="arrow-up-right" size={16} /></span>
+  </span>
+</a>
+<style>
+  .map { position: relative; display: block; min-height: 220px; background: var(--stage); color: var(--ink); text-decoration: none; overflow: hidden; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--hairline-strong) 1px, transparent 1px), linear-gradient(90deg, var(--hairline-strong) 1px, transparent 1px); background-size: 44px 44px; opacity: 0.55; }
+  .pin { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); }
+  .addr { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 14px var(--s-5); background: var(--white); border-top: var(--rule); }
+  .a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; line-height: 1.4; }
+  @media (min-width: 768px) { .map { min-height: 320px; } }
+</style>

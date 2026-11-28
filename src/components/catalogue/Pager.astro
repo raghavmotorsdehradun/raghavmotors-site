@@ -1,0 +1,22 @@
+---
+/** "Show more" paging with ?page=N (no infinite scroll). Works without JS and is cacheable. */
+import Icon from '../Icon.astro';
+interface Props { page: number; hasMore: boolean; count: number; size: number; prevHref: string | null; nextHref: string | null }
+const { page, hasMore, count, size, prevHref, nextHref } = Astro.props;
+const from = (page - 1) * size + 1;
+const to = (page - 1) * size + count;
+---
+{(prevHref || nextHref) && (
+  <nav class="pager" aria-label="More parts">
+    <p class="range">{count > 0 ? <>Parts {from} to {to}</> : <>No more parts</>}</p>
+    <div class="links">
+      {prevHref && <a class="link-arrow back" href={prevHref} rel="prev"><Icon name="arrow-left" size={18} /> Previous {size}</a>}
+      {nextHref && hasMore && <a class="link-arrow" href={nextHref} rel="next">Show more <Icon name="arrow-right" size={18} /></a>}
+    </div>
+  </nav>
+)}
+<style>
+  .pager { padding-top: 24px; display: flex; flex-direction: column; gap: 6px; }
+  .range { font-size: var(--t-label); color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+</style>

@@ -1,0 +1,20 @@
+---
+/** Part number in mono. variant "box": 1px outlined tag (product page); "inline": plain (lists). */
+interface Props { value: string | null; code?: string; variant?: 'box' | 'inline'; label?: boolean }
+const { value, code, variant = 'inline', label = true } = Astro.props;
+---
+{variant === 'box' ? (
+  <span class="pn-box">
+    {value ? <span class="mono">{label && 'Part no. '}{value}</span> : null}
+    {code && <span class="mono code">{code}</span>}
+  </span>
+) : (
+  <span class="pn mono">{value ? <>{label && 'Part no. '}{value}</> : null}{value && code ? ' · ' : ''}{code}</span>
+)}
+<style>
+  .pn { font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .pn-box { display: inline-flex; flex-wrap: wrap; align-self: flex-start; }
+  .pn-box .mono { font-size: 14px; border: 1px solid var(--ink); padding: 5px 9px; overflow-wrap: anywhere; }
+  .pn-box .mono + .mono { border-left: 0; }
+  .pn-box .code { color: var(--ink-2); }
+</style>
