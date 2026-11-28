@@ -1,0 +1,9 @@
+---
+/** Same admin app, opened from the WhatsApp link /admin/enquiries/?id=<uuid> (data-contract 13.6). */
+import Admin from '../../../layouts/Admin.astro';
+import App from '../../../admin/App';
+export const prerender = true;
+---
+<Admin title="Enquiry | Raghav Motors">
+  <App client:only="preact" />
+</Admin>

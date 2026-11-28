@@ -1,5 +1,5 @@
 ---
-/** Tile for featured ("On the counter") and related products: square stage, then facts. */
+/** Tile for featured and related products: square stage, then facts. */
 import PartImage from './PartImage.astro';
 import StockLabel from './StockLabel.astro';
 import FitmentChips from './FitmentChips.astro';
@@ -23,10 +23,14 @@ const { product: p, settings, eager = false, chips = 2 } = Astro.props;
   </span>
 </a>
 <style>
-  .card { display: block; text-decoration: none; color: var(--ink); }
+  .card { display: block; text-decoration: none; color: var(--text); }
+  .card :global(.stage) { transition: transform var(--dur) var(--ease-out); }
+  .card:hover { color: var(--text); }
   .facts { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; }
   .top { display: flex; flex-direction: column; gap: 2px; }
   .name { font-size: 18px; font-weight: 500; letter-spacing: -0.4px; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .brand { font-size: 14px; color: var(--muted); order: -1; }
-  @media (hover: hover) { .card:hover .name { text-decoration: underline; text-underline-offset: 3px; } }
+  .brand { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); order: -1; }
+  @media (hover: hover) {
+    .card:hover .name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  }
 </style>

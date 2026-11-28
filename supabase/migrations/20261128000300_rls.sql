@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Raghav Motors: Row Level Security
--- Migration 3 of 5. Source: approved database/03_rls.sql.
+-- Migration 3 of 6. Source: approved database/03_rls.sql.
 --
 -- Rules in one line each:
 --   Visitors (anon) read only what is live: visible, not deleted, has a

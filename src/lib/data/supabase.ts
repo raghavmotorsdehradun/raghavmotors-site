@@ -36,7 +36,7 @@ interface FitEmbed {
 type ListRow = ProductRow & { brands: { name: string } | null; product_images: ImgEmbed[]; product_fitments: FitEmbed[] };
 
 const SETTINGS_SELECT =
-  'shop_name, phone, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
+  'shop_name, phone, phone_alt, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
 const CATEGORY_SELECT = 'id, parent_id, name, slug, description, image_path, sort_order, is_visible';
 const LIST_SELECT =
   'id, code, name, slug, category_id, brand_id, part_number, stock, is_universal, is_featured, featured_order, updated_at, brands(name), product_images(path_thumb, path_full, width, height, sort_order, alt), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))';
@@ -53,6 +53,26 @@ function fit(f: FitEmbed): Fitment {
   };
 }
 
+/*
+ * SAMPLE ONLY. The seeded SAMPLE catalogue's photo paths look like products/<id>/sample-N-1200.webp
+ * and have no files in storage. Pointed at a database holding that catalogue, map them to the
+ * SAMPLE drawings in public/sample/ (picked from the product name) so no image is broken.
+ * Real photo paths never match this pattern and go through the /img proxy as before.
+ */
+const SAMPLE_PHOTO = /\/sample-\d+-\d+\.webp$/;
+const SAMPLE_DRAWING: [RegExp, string][] = [
+  [/brake pad/i, 'brake-pads'], [/brake disc/i, 'brake-disc'], [/oil filter/i, 'oil-filter'],
+  [/air filter/i, 'air-filter'], [/cabin filter/i, 'cabin-filter'], [/headlamp/i, 'headlamp'],
+  [/bulb/i, 'bulb'], [/fog lamp/i, 'fog-lamp'], [/shock/i, 'shock'], [/stabiliser|bush/i, 'link'],
+  [/battery/i, 'battery'], [/spark plug/i, 'spark-plug'], [/floor mat/i, 'floor-mat'],
+  [/body cover/i, 'body-cover'], [/seat cover/i, 'seat-cover'], [/scraper/i, 'scraper'],
+];
+function photoUrl(path: string, productName: string): string {
+  if (!SAMPLE_PHOTO.test(path)) return imageUrl(path);
+  const hit = SAMPLE_DRAWING.find(([re]) => re.test(productName));
+  return imageUrl(`sample/${hit ? hit[1] : 'part'}.svg`);
+}
+
 function toSummary(r: ListRow): ProductSummary {
   const cover = [...(r.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order)[0];
   return {
@@ -64,8 +84,8 @@ function toSummary(r: ListRow): ProductSummary {
     stock: r.stock,
     brand: r.brands?.name ?? null,
     isUniversal: r.is_universal,
-    thumb: cover ? { src: imageUrl(cover.path_thumb), width: 400, height: 400, alt: cover.alt || r.name } : null,
-    cover: cover?.path_full ? { src: imageUrl(cover.path_full), width: cover.width ?? 1200, height: cover.height ?? 1200, alt: cover.alt || r.name } : null,
+    thumb: cover ? { src: photoUrl(cover.path_thumb, r.name), width: 400, height: 400, alt: cover.alt || r.name } : null,
+    cover: cover?.path_full ? { src: photoUrl(cover.path_full, r.name), width: cover.width ?? 1200, height: cover.height ?? 1200, alt: cover.alt || r.name } : null,
     fitments: (r.product_fitments ?? []).map(fit),
   };
 }
@@ -181,7 +201,7 @@ export function createSupabaseSource(): DataSource {
         brandIsOem: r.brands?.is_oem ?? false,
         category: { id: r.categories.id, name: r.categories.name, slug: r.categories.slug },
         parentCategory: r.categories.parent,
-        images: imgs.map((i) => ({ src: imageUrl(i.path_full), width: i.width, height: i.height, alt: i.alt || r.name })),
+        images: imgs.map((i) => ({ src: photoUrl(i.path_full, r.name), width: i.width, height: i.height, alt: i.alt || r.name })),
         modelIds: r.product_fitments.map((f) => f.model_id).filter((x): x is string => !!x),
         updatedAt: r.updated_at,
       };

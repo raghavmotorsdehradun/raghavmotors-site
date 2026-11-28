@@ -15,6 +15,18 @@ export type Model = Tables<'car_models'>;
 export type Settings = Omit<Tables<'shop_settings'>, 'id' | 'updated_at'>;
 export type ListRow = Tables<'admin_product_list'>;
 export type Fitment = Tables<'product_fitments'>;
+export type EnquiryRow = Tables<'admin_enquiry_list'>;
+export type EnquiryType = EnquiryRow['type'];
+export type EnquiryStatus = EnquiryRow['status'];
+
+export interface EnquiryQuery {
+  type: EnquiryType | '';
+  status: EnquiryStatus | '';
+  search: string;
+  /** Offers list export: rows with offers_ok (every form enquiry; there is no tick box). */
+  offersOnly?: boolean;
+  page: number; // 0-based, 50 per page
+}
 
 export interface ListQuery {
   search: string;
@@ -143,6 +155,19 @@ export interface AdminData {
   stats: {
     taps(days: number): Promise<TapStat[]>;
     storageBytes(): Promise<number>;
+  };
+
+  /** Saved enquiries (docs/data-contract.md section 13). Admins only. */
+  enquiries: {
+    list(q: EnquiryQuery): Promise<{ rows: EnquiryRow[]; total: number; hasMore: boolean }>;
+    get(id: string): Promise<EnquiryRow>;
+    /** Signed URLs (1 hour) for photo paths of the private bucket; null for one that cannot be signed. */
+    photoUrls(paths: string[]): Promise<(string | null)[]>;
+    update(id: string, v: { status: EnquiryStatus; admin_note: string | null }): Promise<void>;
+    remove(id: string, photoPaths: string[]): Promise<void>;
+    newCount(): Promise<number>;
+    /** Every row of the filter (pages of 1,000 behind the scenes), for the CSV. */
+    exportRows(q: Omit<EnquiryQuery, 'page'>): Promise<EnquiryRow[]>;
   };
 
   /** Photo storage, used by the photo component (package E). */

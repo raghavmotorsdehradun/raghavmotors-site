@@ -1,5 +1,8 @@
 ---
-/** Refine chips (search, cars): active ones are filled with a close icon, suggestions are outlined. */
+/**
+ * Refine chips (search, cars, subcategories). Inactive: --line-strong outline. Active: 1.5px lime
+ * outline + lime text (never a fill); aria-current on filter pages, "remove" label on removable ones.
+ */
 import Icon from '../Icon.astro';
 export interface Chip { label: string; href: string; active?: boolean }
 interface Props { chips: Chip[]; label: string; removable?: boolean }
@@ -15,13 +18,15 @@ const { chips, label, removable = false } = Astro.props;
   </ul>
 )}
 <style>
-  .chips { display: flex; gap: 6px; margin: 0; padding: 0 0 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .chips { display: flex; gap: 8px; margin: 0; padding: 2px 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
-    border: 1px solid var(--hairline-strong); color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap;
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--line-strong); color: var(--text); text-decoration: none; font-size: 14px; white-space: nowrap;
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
-  .chip.on { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  @media (hover: hover) { .chip:not(.on):hover { border-color: var(--ink); color: var(--ink); } .chip.on:hover { color: var(--white); } }
+  /* 1.5px outline without shifting layout: the extra half pixel is drawn inside via box-shadow */
+  .chip.on { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 0.5px var(--accent); }
+  @media (hover: hover) { .chip:not(.on):hover { border-color: var(--text-muted); color: var(--text); } .chip.on:hover { color: var(--accent); } }
   @media (min-width: 768px) { .chips { flex-wrap: wrap; overflow: visible; } }
 </style>

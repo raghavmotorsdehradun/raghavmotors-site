@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Raghav Motors: photo storage buckets and their rules
--- Migration 4 of 5. Source: approved database/04_storage.sql. See storage.md.
+-- Migration 4 of 6. Source: approved database/04_storage.sql. See storage.md.
 -- =====================================================================
 
 -- Two PUBLIC buckets (public = files readable by URL without a token;

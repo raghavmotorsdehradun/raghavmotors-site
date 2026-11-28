@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { getAdminData, IS_DEMO } from './data';
 import type { AdminData } from './data/types';
 import { AppError } from './data/errors';
-import { AppCtx, Icon, Notice, Spinner, useConfirm, useToasts, type Ctx } from './ui';
+import { AppCtx, BrandBand, Icon, Notice, Spinner, useConfirm, useToasts, type Ctx } from './ui';
 import { Login, NoAdmin } from './Login';
 import { ProductList } from './screens/ProductList';
 import { DeletedList } from './screens/DeletedList';
@@ -10,11 +10,22 @@ import { ProductForm } from './screens/ProductForm';
 import { Lists } from './screens/Lists';
 import { SettingsScreen } from './screens/Settings';
 import { StatsScreen } from './screens/Stats';
+import { EnquiryDetail, EnquiryList } from './screens/Enquiries';
 
 type Phase = 'boot' | 'offline' | 'login' | 'noadmin' | 'app';
 
+/** The WhatsApp link /admin/enquiries/?id=<uuid> opens that enquiry (data-contract 13.6). */
+function startHash(): string {
+  if (location.hash) return location.hash;
+  if (/^\/admin\/enquiries\/?$/.test(location.pathname)) {
+    const id = new URLSearchParams(location.search).get('id') || '';
+    return /^[0-9a-f-]{36}$/i.test(id) ? `#/enquiries/${id.toLowerCase()}` : '#/enquiries';
+  }
+  return '#/products';
+}
+
 export function useHash(): [string, (h: string, replace?: boolean) => void] {
-  const [hash, setHash] = useState(() => location.hash || '#/products');
+  const [hash, setHash] = useState(startHash);
   useEffect(() => {
     const on = () => { setHash(location.hash || '#/products'); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
@@ -30,6 +41,7 @@ export function useHash(): [string, (h: string, replace?: boolean) => void] {
 
 const NAV = [
   { href: '#/products', label: 'Products', match: /^#\/products\/?$/ },
+  { href: '#/enquiries', label: 'Enquiries', match: /^#\/enquiries/ },
   { href: '#/deleted', label: 'Deleted', match: /^#\/deleted/ },
   { href: '#/lists/categories', label: 'Lists', match: /^#\/lists/ },
   { href: '#/settings', label: 'Settings', match: /^#\/settings/ },
@@ -42,6 +54,7 @@ export default function App() {
   const [loginNote, setLoginNote] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [bytes, setBytes] = useState<number | null>(null);
+  const [newEnq, setNewEnq] = useState(0);
   const [menu, setMenu] = useState(false);
   const quiet = useRef(false);
   const signOut = async (d: AdminData) => { quiet.current = true; await d.auth.signOut(); setTimeout(() => (quiet.current = false), 500); };
@@ -76,6 +89,11 @@ export default function App() {
     data.stats.storageBytes().then(setBytes).catch(() => {});
   }, [phase, data]);
 
+  useEffect(() => {
+    if (phase !== 'app' || !data) return;
+    data.enquiries.newCount().then(setNewEnq).catch(() => {});
+  }, [phase, data, hash]);
+
   const ctx = useMemo<Ctx | null>(() => data && {
     data,
     toast: toasts.show,
@@ -106,8 +124,9 @@ export default function App() {
     return (
       <>
         {banner}
+        <BrandBand />
         <main class="a-login">
-          <h1 class="a-login-title">Raghav Motors</h1>
+          <h1 class="a-login-title">Admin</h1>
           <Notice tone="error" action={{ label: 'Retry', run: boot }}>No internet. Tap Retry when you are back online.</Notice>
         </main>
       </>
@@ -118,16 +137,18 @@ export default function App() {
   if (!ctx || !data) return null;
 
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  const isForm = parts[0] === 'products' && parts.length > 1;
+  const isForm = (parts[0] === 'products' || parts[0] === 'enquiries') && parts.length > 1;
   let screen;
-  if (isForm) screen = <ProductForm key={parts[1] ?? 'x'} id={parts[1] === 'new' ? null : (parts[1] ?? null)} />;
+  if (parts[0] === 'enquiries' && parts[1]) screen = <EnquiryDetail key={parts[1]} id={parts[1]} />;
+  else if (parts[0] === 'enquiries') screen = <EnquiryList />;
+  else if (isForm) screen = <ProductForm key={parts[1] ?? 'x'} id={parts[1] === 'new' ? null : (parts[1] ?? null)} />;
   else if (parts[0] === 'deleted') screen = <DeletedList />;
   else if (parts[0] === 'lists') screen = <Lists tab={(parts[1] as 'categories' | 'cars' | 'brands') || 'categories'} />;
   else if (parts[0] === 'settings') screen = <SettingsScreen />;
   else if (parts[0] === 'stats') screen = <StatsScreen />;
   else screen = <ProductList />;
 
-  const title = parts[0] === 'deleted' ? 'Recently deleted' : parts[0] === 'lists' ? 'Lists' : parts[0] === 'settings' ? 'Shop settings' : parts[0] === 'stats' ? 'Stats' : 'Products';
+  const title = parts[0] === 'enquiries' ? 'Enquiries' : parts[0] === 'deleted' ? 'Recently deleted' : parts[0] === 'lists' ? 'Lists' : parts[0] === 'settings' ? 'Shop settings' : parts[0] === 'stats' ? 'Stats' : 'Products';
 
   return (
     <AppCtx.Provider value={ctx}>
@@ -135,8 +156,16 @@ export default function App() {
       {!isForm && (
         <header class="a-top">
           <div class="a-top-in">
-            <h1 class="a-top-title">{title} <span>· Admin</span></h1>
-            <button type="button" class="a-iconbtn" aria-label="Admin menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <div class="a-top-text">
+              <span class="a-brand"><i aria-hidden="true" />Raghav Motors <span class="a-brand-sub">Admin</span></span>
+              <h1 class="a-top-title">{title}</h1>
+            </div>
+            <div class="a-top-links">
+              <span class="a-top-who">{email}</span>
+              <a href="/" target="_blank" rel="noopener">View website</a>
+              <button type="button" onClick={async () => { await signOut(data); setLoginNote(null); setPhase('login'); }}>Sign out</button>
+            </div>
+            <button type="button" class="a-iconbtn a-menubtn" aria-label="Admin menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
               <Icon name={menu ? 'close' : 'menu'} />
             </button>
           </div>
@@ -154,7 +183,9 @@ export default function App() {
       {!isForm && (
         <nav class="a-nav" aria-label="Admin sections">
           {NAV.map((n) => (
-            <a href={n.href} aria-current={n.match.test(hash) || (n.href === '#/products' && hash === '#/') ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={n.match.test(hash) || (n.href === '#/products' && hash === '#/') ? 'page' : undefined}>
+              {n.label}{n.href === '#/enquiries' && newEnq > 0 && <span class="a-nav-n" aria-label={`, ${newEnq} new`}>{newEnq > 99 ? '99+' : newEnq}</span>}
+            </a>
           ))}
         </nav>
       )}

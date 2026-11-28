@@ -7,6 +7,7 @@ import {
   SAMPLE_BRANDS, SAMPLE_CATEGORIES, SAMPLE_FITMENTS, SAMPLE_IMAGES, SAMPLE_MAKES, SAMPLE_MODELS, SAMPLE_PRODUCTS, SAMPLE_SETTINGS,
 } from '../../lib/data/sample-data';
 import { AppError } from './errors';
+import { makeDemoEnquiries } from './enquiries-demo';
 import { PAGE_SIZE } from './types';
 import type { AdminData, Brand, Category, ListRow, Make, Model, ProductFull, ProductInput, Settings, TapStat } from './types';
 import type { NotLiveReason, Tables } from '../../lib/database.types';
@@ -313,6 +314,8 @@ export function createDemoData(): AdminData {
       },
       async storageBytes() { return bytesNow(); },
     },
+
+    enquiries: makeDemoEnquiries(),
 
     photos: {
       async upload(productId, file, sortOrder) {

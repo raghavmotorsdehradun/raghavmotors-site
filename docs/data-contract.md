@@ -1,6 +1,6 @@
 # Data contract: admin panel and public site
 
-Status: brought up to date with the committed migrations after the backend review, 28 Nov 2026. This is what the Frontend stream builds against. It is the approved `admin-contract.md` plus every change the migrations made, checked against the SQL in `supabase/migrations/` and the types in `src/lib/database.types.ts`.
+Status: brought up to date with the committed migrations after review round 2 (saved enquiries, customer photos, second shop number), 28 Nov 2026. This is what the Frontend stream builds against. It is the approved `admin-contract.md` plus every change the migrations made, checked against the SQL in `supabase/migrations/` and the types in `src/lib/database.types.ts`.
 
 All calls use `supabase-js` v2 with the **anon key** (it is safe in the browser, because RLS does the protecting). The service-role key is used only by the weekly job and never goes to a browser.
 
@@ -10,13 +10,13 @@ All calls use `supabase-js` v2 with the **anon key** (it is safe in the browser,
 2. `src/lib/database.types.ts`: the typed form of this contract. Use `createClient<Database>(...)`. It is hand-written to match the migrations. After the real project exists, regenerate and diff it (see `docs/backend-setup.md`, step 8). If this document and the types ever disagree, the SQL decides, and the lead should be told.
 3. This document: why, and how to call it.
 
-The approved design files (`01_schema.sql` to `04_storage.sql`, `storage.md`) are the starting point. The migrations differ from them only in the twelve places listed next.
+The approved design files (`01_schema.sql` to `04_storage.sql`, `storage.md`) are the starting point. The migrations differ from them only in the fourteen places listed next.
 
 ---
 
 ## Changes from the approved design
 
-Every change is marked `DEVIATION` in the SQL. There are twelve. Nothing else differs (the other lines that differ are comments and the "migration N of 5" headers). The migrations have not been applied anywhere, so they were edited in place rather than stacked as later migrations.
+Every change is marked `DEVIATION` in the SQL. There are fourteen. Nothing else differs (the other lines that differ are comments, the "migration N of 6" headers, and the `hours_text` default, which no longer says "counter"). The migrations have not been applied anywhere, so they were edited in place rather than stacked as later migrations.
 
 | # | Change | Where | What it means for the frontend |
 |---|---|---|---|
@@ -32,6 +32,8 @@ Every change is marked `DEVIATION` in the SQL. There are twelve. Nothing else di
 | 10 | **`set_product_fitments` refuses the same car and years twice with different notes**, with a readable message: "The same car and years are listed twice with different notes. Keep one row and put both notes in it." (`23505`). Exact repeats are still merged silently. | migration 2 | Before, this failed on the unique index with Postgres's raw text. The form should still stop it first (one row per make, model and years). |
 | 11 | **New function `find_orphan_files(p_limit)`**, service role only: photo files in `product-images` under `products/`, created and updated more than 24 hours ago, with no `product_images` row naming them. | migration 2, grants in 2 and 5 | Not for the browser. The weekly job calls it once instead of listing the bucket folder by folder (which broke Cloudflare's 50-subrequest limit at about 30 products). |
 | 12 | **Search: typo matching only for words without digits.** Part numbers and codes must match as text (dashes and spaces ignored), not "nearly". | migration 2 | Before, a part number typed without dashes also returned every product whose part number shared a few characters (24 of 31 sample products for one query). Name typos ("brak pad") still work. |
+| 13 | **New migration 6: saved enquiries and customer photos** (owner review, 28 Nov 2026). Table `enquiries` (visitors insert only, admins read, update status and note, delete), view `admin_enquiry_list`, PRIVATE bucket `enquiry-photos` (visitors upload only), `find_expired_enquiry_photos()` for the weekly job (photos deleted after 90 days, rows kept), and `storage_used_bytes()` now also counts customer photos. | migration 6 | Section 13. The forms on the site save first, upload photos, then open WhatsApp. **Personal data: only admins can read it.** |
+| 14 | **`shop_settings.phone_alt`**: an optional second shop number for calls (digits only, same rule as `phone`), seeded `07536013474`. WhatsApp stays on `whatsapp` (the main number). | migration 1, seed Part 1 | Show it beside the main number as a second "Call" link (`tel:+917536013474`); never as a WhatsApp link. Section 6. |
 
 ### Who can do what (the result of migrations 3 and 5)
 
@@ -44,17 +46,20 @@ RLS decides which **rows**; the grants decide which **actions**.
 | `products`, `product_images`, `product_fitments` | read **live** products and their photos and fitments | same | read all (including hidden, photo-less and deleted); insert, update, delete |
 | `shop_settings` | read | read | read; **update only** (no insert or delete) |
 | `enquiry_taps` | **insert** 4 columns, never read | same | insert; read (no update, no delete) |
+| `enquiries` (personal data) | **insert** 16 columns, never read, update or delete | same | insert; read; update `status` and `admin_note` only; delete |
+| `admin_enquiry_list` (view) | no access (permission denied) | select, but 0 rows | all rows, with photo paths and counts |
+| bucket `enquiry-photos` (private) | **upload only**, under `<enquiry id>/<1-5>.webp|jpg`, to an enquiry less than an hour old; never list, read, sign, replace or delete | same | list, read, signed URLs, delete (no upload, no replace) |
 | `admin_users` | no access (permission denied) | select, but RLS shows 0 rows | read all rows |
 | `admin_product_list` (view) | no access (permission denied) | select; sees only live rows, `last_edited_by` null | all rows |
 | `product_edits` | no access (permission denied) | select, but RLS shows 0 rows | read (no writes: only the trigger writes) |
 | `search_products` | yes | yes | yes (and an admin also gets hidden, not deleted, products back) |
 | admin functions (`duplicate_product`, `reorder_product_images`, `set_product_fitments`, `trash_product`, `restore_product`, `enquiry_stats`, `storage_used_bytes`) | no | can call, but each raises `Not allowed` (`42501`), or for `enquiry_stats` returns 0 rows | yes |
-| `purge_old_data()`, `find_orphan_files()` | no | no | no (service role only) |
+| `purge_old_data()`, `find_orphan_files()`, `find_expired_enquiry_photos()` | no | no | no (service role only) |
 | TRUNCATE, REFERENCES, TRIGGER | nobody | nobody | nobody |
 
 "Live" means: visible, not deleted, has at least one photo, and its category and its parent category are visible.
 
-A few helper functions are also callable by anyone: `is_admin()`, `product_is_live(id)`, `category_is_public(id)`, `slugify(text)`, `norm_part(text)`. They reveal nothing private (`is_admin()` is false for visitors). `refresh_product_search(uuid)` is not callable from the browser.
+A few helper functions are also callable by anyone: `is_admin()`, `product_is_live(id)`, `category_is_public(id)`, `slugify(text)`, `norm_part(text)`, `enquiry_photo_upload_ok(name)` (the photo upload rule; it says only yes or no). They reveal nothing private (`is_admin()` is false for visitors). `refresh_product_search(uuid)` is not callable from the browser.
 
 Two things to remember in code:
 
@@ -188,6 +193,7 @@ A single row: `select * from shop_settings where id = 1`, and `update` it. There
 
 - `whatsapp` is digits with the country code: exactly `91` followed by 10 digits, for example `919719191710` (used in `https://wa.me/919719191710?text=…`). The database refuses anything else (`23514`).
 - `phone` is digits only, 10 to 13 of them, for example `09719191710` (the site builds the `tel:+919719191710` link from it; the database only checks that it is 10 to 13 digits).
+- `phone_alt` (optional) is the second shop number, same rule: digits only, 10 to 13, for example `07536013474` (`tel:+917536013474`). It is for calls only; WhatsApp always uses `whatsapp`. To clear it send `null`, **not** an empty string (`''` fails the check with `23514`). Admin form: strip spaces and dashes before saving, and show "Digits only, for example 07536013474".
 - `banner_title` up to 80 characters, `banner_text` up to 200.
 - `whatsapp_template` placeholders are `{name} {code} {part_number} {car} {link}`. When the product has no part number, the site removes the "Part no." part. The database does not check the placeholders.
 - `stock_label_in` and `stock_label_order` are the wording of the two stock states.
@@ -213,7 +219,7 @@ A single row: `select * from shop_settings where id = 1`, and `update` it. There
   - Fire and forget. Don't wait for it before opening WhatsApp. Don't use `sendBeacon`, because it can't send the apikey header; `fetch` with `keepalive: true` is the replacement.
   - `product_id` must be a live product or null. Otherwise the insert is refused with `42501` (row-level security), also for an id that does not exist.
   - `page_path` must be a bare path (deviation 2): starts with `/`, no spaces, no `?`, no `#`, no domain, at most 200 characters. `location.pathname` is right. Anything else fails with `23514`.
-  - `source` must be one of the 8 values (`23514` otherwise); it defaults to `product`. `channel` is `whatsapp` or `call` and is required.
+  - `source` must be one of the 9 values: `product`, `sticky_bar`, `header`, `cant_find`, `workshops`, `contact`, `home`, `jump_start` (the /jump-start page, added in review round 2), `other` (`23514` otherwise); it defaults to `product`. `channel` is `whatsapp` or `call` and is required.
   - Visitors can only insert these 4 columns (`product_id`, `channel`, `source`, `page_path`) and can never read the table. Sending `id` or `created_at` is refused (`42501`); the type marks both `never` on Insert, so TypeScript stops it too.
   - Logged-in users (admin or not) follow the same rule.
 - **Admin side:** `rpc('enquiry_stats', { p_days: 30 })` returns one row per product with `product_name`, `product_code`, `whatsapp_taps`, `call_taps` and `last_tap`, most taps first. `p_days` is limited to 1 to 400. The row with `product_id` null holds taps not made on a product page. A non-admin gets an empty list. **Taps for a product that was later removed for good (purged after 30 days in Recently deleted) also land in the null row**: the tap is kept, its `product_id` becomes null. The stats screen can label that row "Other pages and removed products".
@@ -297,6 +303,7 @@ The brother fills in a Google Sheet or Excel file, downloads it as CSV or XLSX, 
 | `42501` | not allowed. Either the message is "Not allowed" (a non-admin called an admin function), or "new row violates row-level security policy" (for example a tap for a product that is not live, or a visitor trying to write), or "permission denied for table …" (a visitor reading an admin table) | "Your login doesn't have admin access" |
 | `P0002` | `duplicate_product` could not find the product (or it is deleted) | "That product no longer exists" |
 | `PGRST116` | `.single()` found no row, or more than one | Depends on the call. After a save it usually means "Not saved". |
+| `PT429` / HTTP 429 | too many enquiries (5 from one number, or 60 from everyone, in 10 minutes) | Site: still open WhatsApp; section 13 |
 | `22P02` | not a valid id (uuid) | A bug in the form, not for the admin to see |
 | `PGRST301` / 401 | session expired | Send to login, and keep the unsaved form in sessionStorage |
 | network | offline | "No internet. Your changes are kept, tap Retry" |
@@ -310,17 +317,239 @@ The brother fills in a Google Sheet or Excel file, downloads it as CSV or XLSX, 
 
 ## 11. Storage buckets and rules (for reference; full detail in storage.md)
 
-Created by migration 4. Both buckets are public (files readable by URL, no token).
+Created by migration 4 (`product-images`, `site-images`, both public: files readable by URL, no token) and migration 6 (`enquiry-photos`, **private**).
 
-| Bucket | Size cap per file | Allowed types |
-|---|---|---|
-| `product-images` | 400,000 bytes | `image/webp`, `image/jpeg` |
-| `site-images` | 600,000 bytes | `image/webp`, `image/jpeg`, `image/svg+xml`, `image/png` |
+| Bucket | Public | Size cap per file | Allowed types |
+|---|---|---|---|
+| `product-images` | yes | 400,000 bytes | `image/webp`, `image/jpeg` |
+| `site-images` | yes | 600,000 bytes | `image/webp`, `image/jpeg`, `image/svg+xml`, `image/png` |
+| `enquiry-photos` | **no** | 400,000 bytes | `image/webp`, `image/jpeg` |
 
-Four policies on `storage.objects` (all for logged-in users who are admins, and only for those two buckets): list (select), upload (insert), replace (update) and delete. Visitors and non-admins can do none of them. The size and type caps are enforced by Supabase's Storage service, not by Postgres, so they are checked only on the real project.
+Four policies on `storage.objects` for the two public buckets (all for logged-in users who are admins): list (select), upload (insert), replace (update) and delete. Visitors and non-admins can do none of them. Three more for `enquiry-photos`: visitors upload (insert, with the rules in section 13), admins read (select) and admins delete. Nobody may replace (update) a customer photo. The `/img/` proxy route must **not** serve `enquiry-photos` (it would make customer photos public): keep it to `product-images` and `site-images`. The size and type caps are enforced by Supabase's Storage service, not by Postgres, so they are checked only on the real project.
 
 ## 12. What was checked, and what was not
 
-- **Checked on a throwaway Postgres 16** with a stand-in for Supabase's roles, `auth` and `storage` schemas: `bash supabase/tests/run.sh` (819 assertions on 28 Nov 2026, covering every rule in this document, the seed and its wipe).
-- **Checked through real PostgREST v12.2.3** with real supabase-js: `scripts/local-backend.sh smoke` (38 checks: the public queries in section 8, the raw `fetch` tap in section 7, admin calls, storage stubs, and the real weekly Worker run end to end).
-- **Not checked until the real project exists:** real sign-in, invite and reset emails (GoTrue); Storage's size and type limits and its own owner checks; whether the storage policies and the `find_orphan_files` read of `storage.objects` behave the same on Supabase's real `storage` schema; Supabase's real default grants (migration 5 states them, so the result should be the same); Supabase's API gateway in front of PostgREST (the local gateway imitates it); PostgREST's exact error text on the hosted version.
+- **Checked on a throwaway Postgres 16** with a stand-in for Supabase's roles, `auth` and `storage` schemas: `bash supabase/tests/run.sh` (1005 assertions on 28 Nov 2026, covering every rule in this document, the seed and its wipe, and the two generated setup files in `supabase/setup/`).
+- **Checked through real PostgREST v12.2.3** with real supabase-js: `scripts/local-backend.sh smoke` (61 checks: the public queries in section 8, the raw `fetch` tap in section 7, admin calls, storage stubs, enquiries and customer photos (section 13), and the real weekly Worker run end to end).
+- **Not checked until the real project exists:** real sign-in, invite and reset emails (GoTrue); Storage's size and type limits and its own owner checks; whether the storage policies and the `find_orphan_files` and `find_expired_enquiry_photos` reads of `storage.objects` behave the same on Supabase's real `storage` schema; Supabase's real default grants (migrations 5 and 6 state them, so the result should be the same); Supabase's API gateway in front of PostgREST (the local gateway imitates it); PostgREST's exact error text on the hosted version. Section 13.8 lists the enquiry-specific ones.
+
+## 13. Saved enquiries and customer photos (review round 2)
+
+The owner wants every enquiry kept, so the shop can follow up and later send offers. The forms on the site (Request a part, Jump start, Workshops; also usable for a product enquiry) collect a name, a phone number, an optional email and what was asked, **save it**, then open WhatsApp as before. Request a part can carry up to 5 photos. Migration 6 has it all; the types are `enquiries`, `admin_enquiry_list` and the enums `enquiry_type` and `enquiry_status` in `src/lib/database.types.ts`.
+
+### 13.1 Privacy: who can read it
+
+`enquiries` holds **personal data**: names, phone numbers, emails, locations, and the customers' photos.
+
+- **Only the admins** (logged in and listed in `admin_users`) can read, change the status of, or delete enquiries, and only they can see or sign the photos.
+- **The anon (publishable) key cannot read any of it.** A visitor can add an enquiry and attach photos to it within the hour, and that is all: no reading back (not even their own), no list, no update, no delete. A logged-in non-admin has the same rights as a visitor.
+- The secret key (weekly job only, never in a browser) can read everything; the job only calls `find_expired_enquiry_photos()` and deletes the expired files.
+- Customer photos are deleted **90 days** after the enquiry. Enquiry rows are kept until an admin deletes them (retention period for rows: see "Questions" in the backend report).
+- Every enquiry is saved with `offers_ok = true`: the forms have no tick box (owner's decision), only the line "We save these details so the shop can reply and share offers with you." Set a row to false if a customer asks not to get offers.
+- WhatsApp messages and CSV exports leave the database: they are as private as the phone or laptop holding them.
+
+### 13.2 The table
+
+| Column | Rule (database) | Notes |
+|---|---|---|
+| `id` | uuid, **made by the browser**: `crypto.randomUUID()` | Photos and the WhatsApp link use it before the row could ever be read back. A repeated id is refused (`23505`), never overwritten. |
+| `type` | `part_request`, `jump_start`, `workshop`, `product`, `other` | required |
+| `name` | 1 to 60 characters after trimming | required; blank is refused (`23502`) |
+| `phone` | Indian **mobile**: stored as 10 digits starting 6 to 9 | Send what the customer typed: `9719191710`, `+91 97191 91710`, `097191-91710` and `919719191710` are all stored as `9719191710`. Landlines and foreign numbers are refused (`23514`, `enquiry_phone_format`). |
+| `email` | optional; up to 120 characters, looks like an email | stored lower-case; blank becomes null |
+| `message` | optional, up to 1000 | **required for `part_request`** (`enquiry_part_request_message`) |
+| `car_make`, `car_model` | optional text, up to 40 / 60 | free text, not ids (the customer may own a car the catalogue does not list) |
+| `car_year` | optional, 4 digits, 1950 to 2099 | text |
+| `product_id` | optional; a **live** product | otherwise `42501`; becomes null if the product is later removed for good |
+| `location_url` | optional; a Google Maps link only: `https://www.google.com/maps...`, `https://maps.google.com...` (`.com` or `.co.in`), `https://maps.app.goo.gl/...`, `https://goo.gl/maps/...`; up to 300 | Build it from the browser's location: `https://www.google.com/maps?q=${lat.toFixed(5)},${lng.toFixed(5)}`. Any other link is refused (`enquiry_location_url_format`), so nothing else ever reaches the admin screen as a link. |
+| `location_text` | optional, up to 200 | typed landmark or area |
+| `jump_start` rule | needs `location_url` **or** `location_text` | `enquiry_jump_start_location` |
+| `battery_details` | optional, up to 200 | e.g. "Amaron 35Ah, 3 years old" |
+| `offers_ok` | boolean, default false | always true from the site (no tick box); false = customer asked for no offers |
+| `page_path` | same rule as taps: bare path, `^/[^\s?#]{0,199}$` | `location.pathname` |
+| `source` | default `form`; 1 to 30 of `a-z 0-9 _` | e.g. `part_request_form`, `jump_start_form`, `workshops_form`, `product_page` |
+| `status` | `new` (default), `contacted`, `closed` | **admin only** |
+| `admin_note` | up to 1000 | **admin only** |
+| `created_at`, `updated_at` | set by the database | nobody can send them |
+
+All text is trimmed; empty optional fields are stored as null.
+
+**Flood guard.** At most 5 enquiries from one phone number in 10 minutes, and at most 60 from everyone in 10 minutes. Beyond that the insert fails with code `PT429`, which the Data API turns into **HTTP 429**. Counted in the database, so the anon key cannot get round it.
+
+### 13.3 Site: send an enquiry (order matters)
+
+1. `const id = crypto.randomUUID()` when the form is submitted.
+2. **Save the row** (await it, with a timeout of about 8 seconds). Never `.select()` after it, and never `Prefer: return=representation`: visitors cannot read the table, so asking for the row back fails with `42501`.
+3. **If the save worked and there are photos, upload them**, one after the other, as `${id}/1.webp`, `${id}/2.webp` ... (`.jpg` with `image/jpeg` if the browser cannot make WebP). Shrink first in the browser to at most 1200 px on the long side and under 400,000 bytes (the same canvas code as the admin photo pipeline in `storage.md`; HEIC from iPhones must go through the canvas, which also removes the GPS data photos carry).
+4. **Open WhatsApp** with the details (see 13.6). Use `location.href = waUrl` after the awaits; `window.open` after an `await` is blocked as a pop-up on iPhones.
+5. **If the save failed for any reason** (offline, timeout, `429`, `5xx`), still open WhatsApp with all the details, just without the admin link, and say "Please attach your photos in WhatsApp" if there were photos. The enquiry must never be lost because the database was unreachable. Only a field error (`400` with code `23514`, below) should keep the customer on the form to correct it.
+
+With supabase-js (the admin bundle, or a page that loads it):
+
+```ts
+const { error } = await supabase.from('enquiries').insert({
+  id, type: 'part_request', name, phone, email: email || null,
+  message, car_make, car_model, car_year: year || null,
+  page_path: location.pathname, source: 'part_request_form', offers_ok,
+});                                          // no .select()
+
+// then, for each photo (n = 1..5):
+const { error: upErr } = await supabase.storage
+  .from('enquiry-photos')
+  .upload(`${id}/${n}.webp`, blob, { contentType: 'image/webp', upsert: false });
+```
+
+Raw `fetch`, for public pages that do not load supabase-js (both checked against the local stand-in: `201` for the insert, `200` for the upload):
+
+```js
+const H = { apikey: PUBLIC_SUPABASE_ANON_KEY };
+// legacy anon keys are JWTs ("eyJ..."): also send them as Bearer. New sb_publishable_ keys: apikey only.
+if (PUBLIC_SUPABASE_ANON_KEY.split('.').length === 3) H.Authorization = `Bearer ${PUBLIC_SUPABASE_ANON_KEY}`;
+
+const r = await fetch(`${PUBLIC_SUPABASE_URL}/rest/v1/enquiries`, {
+  method: 'POST',
+  headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+  body: JSON.stringify({ id, type: 'jump_start', name, phone, car_make, car_model,
+                         location_url, location_text, battery_details,
+                         page_path: location.pathname, source: 'jump_start_form' }),
+  signal: AbortSignal.timeout(8000),
+});
+// r.status: 201 saved (empty body) | 400 field error (JSON {code, message}) | 409 id reused | 429 too many | other: not saved
+
+const u = await fetch(`${PUBLIC_SUPABASE_URL}/storage/v1/object/enquiry-photos/${id}/${n}.webp`, {
+  method: 'POST',
+  headers: { ...H, 'Content-Type': 'image/webp', 'x-upsert': 'false', 'cache-control': '3600' },
+  body: blob,
+  signal: AbortSignal.timeout(20000),
+});
+// u.ok: stored | otherwise: not stored (body JSON {statusCode, error, message})
+```
+
+**Errors to handle on the site:**
+
+| Answer | Meaning | Do |
+|---|---|---|
+| `201` | saved | upload photos, open WhatsApp with the admin link |
+| `400`, `code: '23514'`, constraint name in `message` | a field is wrong: `enquiry_phone_format`, `enquiry_email_format`, `enquiry_name_length`, `enquiry_message_length`, `enquiry_car_year_format`, `enquiry_location_url_format`, `enquiry_jump_start_location`, `enquiry_part_request_message`, `enquiry_page_path_format`, `enquiry_source_format` (and `_length` for the other text fields) | Check the same rules in the form first; if one slips through, show the matching sentence by the field ("Enter a 10-digit mobile number") |
+| `400`, `code: '23502'` | name missing or blank | "Please enter your name" |
+| `409`, `code: '23505'` | the id was used before (double submit) | treat as saved (it is the same form sent twice), or make a new id and send once more |
+| `401`/`403`, `code: '42501'` | not allowed: a `product_id` that is not live, or a column the visitor may not send | send again without `product_id`; if it still fails, go on to WhatsApp |
+| `429`, `code: 'PT429'` | flood guard | go on to WhatsApp without the admin link |
+| network error, timeout, `5xx` | not saved | go on to WhatsApp without the admin link |
+
+Photo upload answers: `200` stored. Anything else means not stored; with supabase-js read `error.statusCode`: `'403'` the rules refused it (wrong name, enquiry older than an hour, already 5 photos, more than 100 customer photos in the last hour from everyone, or customer photos already at 300 MB), `'409'` that name is taken, `'413'` too big, `'415'` not WebP or JPEG. Do not retry a `403`. If some photos failed, the WhatsApp message should say how many were stored and ask for the rest in WhatsApp.
+
+### 13.4 Customer photos: rules and why
+
+- **Bucket `enquiry-photos` is private.** There is no public URL; `getPublicUrl()` gives a link that answers "not found". The site's `/img/` route only serves `product-images` and `site-images` and must stay that way.
+- **Name:** exactly `<enquiry id>/<n>.webp` or `<enquiry id>/<n>.jpg`, `n` from 1 to 5, the id in lower case (as `crypto.randomUUID()` makes it). No folders, no other names.
+- **When:** only to an enquiry that exists and is **less than an hour old**. Old enquiries cannot be filled up later.
+- **How many:** at most **5 files per enquiry**. No overwrite (no update rule for anyone; `upsert: true` is refused), no delete by visitors.
+- **Size and type:** 400,000 bytes, WebP or JPEG, enforced by Supabase Storage.
+- **Storage guard:** at most 100 customer photos in any hour from everyone, and no new customer photos once they total **300 MB**, so product photos always have at least 700 MB of the free 1 GB.
+- **Retention:** the weekly job deletes customer photos when the enquiry is over 90 days old, or when the enquiry has been deleted. The enquiry row stays.
+
+### 13.5 Abuse on the free plan, and what to do
+
+The anon key is public, so anyone can call these endpoints without the form. What that allows, and the limits chosen:
+
+| Risk | Limit in place | Worst case with the limits |
+|---|---|---|
+| Junk enquiries filling the 500 MB database | 60 per 10 minutes from everyone, 5 per number; rows are small (about 0.5 KB) | about 4 MB a day of junk; months before it matters; admins can delete with one SQL statement (`delete from public.enquiries where source = ...` or by time) |
+| Junk photos filling the 1 GB of storage | 5 per enquiry, 400 KB each, 100 an hour, stop at 300 MB in all | customer photos are full (300 MB) after about 8 hours of a determined attack; product photos are not affected; new customers' photos are refused until the 90-day purge or an admin clears them |
+| A flood blocking real customers | the save is never required: WhatsApp always opens | the shop still gets the WhatsApp message; only the saved copy is missing |
+| Phishing links shown to the admin | `location_url` accepts Google Maps links only; other fields are plain text | none: the admin screen must show text fields as text, never as HTML |
+| CSV formula injection (a name like `=HYPERLINK(...)`) | the export must escape (13.7) | none if the export follows 13.7 |
+
+**Signs of abuse:** many enquiries from the same few numbers or with nonsense names, the dashboard's storage line jumping, `429` answers for real customers.
+
+**What to add if it happens** (in this order; all free):
+
+1. **Cloudflare Turnstile + a small Worker route** (`/api/enquiry` on the site's own Worker): the form sends the Turnstile token there; the Worker checks it, applies a per-IP rate limit (Cloudflare's rate-limiting binding or a KV counter), then inserts and uploads with the secret key. Then remove the visitor rights in one migration: `revoke insert on public.enquiries from anon, authenticated;` and drop the policy `visitors upload enquiry photos`. The site code only changes the URL it posts to.
+2. Lower the limits in `enquiry_before_insert()` and `enquiry_photo_upload_ok()` (one `create or replace` each).
+3. Clean up: `delete from public.enquiries where created_at > '<start of attack>' and <pattern>;` The photos of deleted enquiries go with the next weekly run (or delete them in Storage straight away).
+
+### 13.6 How the shop sees the photos from the WhatsApp message
+
+**Decided: the WhatsApp message carries a link to the admin enquiry screen, never photo links.** Photo links in a chat would have to be public or long-lived signed URLs, and chats get forwarded. The admin link is useless without an admin login.
+
+Suggested message (the site builds it; `ref` is the first 8 characters of the id in capitals):
+
+```
+Hi Raghav Motors, I need a part.
+Name: Amit
+Car: Maruti Suzuki Swift 2016
+Part: Rear wiper motor
+Photos: 2 sent on the website
+Ref: 1E8A40C2
+https://<site>/admin/enquiries/?id=<id>
+```
+
+- The link goes in only if the save worked (13.3, step 5).
+- The admin route name is the Frontend stream's choice; `/admin/enquiries/?id=<uuid>` is suggested (a query string keeps it one static admin page). It opens the enquiry after login, with the photos shown through signed URLs.
+- A customer who prefers can still attach photos in WhatsApp itself; nothing stops both.
+
+### 13.7 Admin: enquiries screens
+
+List, newest first, 50 a page (the view has everything the list and detail screens show):
+
+```ts
+let q = supabase.from('admin_enquiry_list')
+  .select('id, type, status, name, phone, car_make, car_model, car_year, product_code, photo_count, created_at', { count: 'exact' })
+  .order('created_at', { ascending: false })
+  .range(page * 50, page * 50 + 49);
+if (status) q = q.eq('status', status);               // 'new' | 'contacted' | 'closed'
+if (type) q = q.eq('type', type);
+if (search) q = q.or(`name.ilike.*${s}*,phone.like.*${digits}*`);   // s: strip , ( ) * from the input first
+const { data, count, error } = await q;
+```
+
+Badge "N new": `supabase.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new')`.
+
+Detail and photos:
+
+```ts
+const { data: e } = await supabase.from('admin_enquiry_list').select('*').eq('id', id).single();
+const { data: urls } = e.photo_paths.length
+  ? await supabase.storage.from('enquiry-photos').createSignedUrls(e.photo_paths, 3600)   // 1 hour
+  : { data: [] };
+// urls: [{ path, signedUrl, error }]; show <img src={signedUrl}>. Do not store the URLs; ask again next time.
+```
+
+- `photos_expire_at` (created + 90 days): show "Photos are deleted on <date>"; after that `photo_count` is 0.
+- Buttons: WhatsApp the customer `https://wa.me/91${e.phone}`, call `tel:+91${e.phone}`, open the location `e.location_url` (always a Google Maps link).
+- Show every customer-typed field as **text** (Preact does this by default; never `dangerouslySetInnerHTML`).
+
+Change status or note (only these two columns can be changed; anything else is `42501`):
+
+```ts
+const { data, error } = await supabase.from('enquiries')
+  .update({ status: 'contacted', admin_note })
+  .eq('id', id).select('id, status');
+// data.length === 0  ->  "Not saved" (not an admin)
+```
+
+Delete (photos first, then the row; if the photo delete fails, the weekly job removes them within a week):
+
+```ts
+if (e.photo_paths.length) await supabase.storage.from('enquiry-photos').remove(e.photo_paths);
+await supabase.from('enquiries').delete().eq('id', id).select('id');
+```
+
+**CSV export (client side, from the list).** Page through `admin_enquiry_list` with `.range()` 1,000 rows at a time (the Data API returns at most 1,000 per request) with the same filters, then build the file in the browser and download it as `enquiries-YYYY-MM-DD.csv`:
+
+- Columns: created (Indian time, `YYYY-MM-DD HH:mm`), type, status, name, phone as `+91XXXXXXXXXX`, email, car make, model, year, product code, message, location (link or text), battery, offers OK (yes/no), photo count, admin note. No photo links.
+- Quote every field (`"` doubled inside), CRLF line ends, start the file with a UTF-8 BOM (`﻿`) so Excel shows Hindi names correctly.
+- **Formula injection:** any customer-typed cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a `'` in front. (The phone column is made by the export itself from 10 digits, so its `+91` is safe.)
+- "Offers list" is the same export with `.eq('offers_ok', true)`.
+
+### 13.8 Checked, and not checked until the real project exists
+
+Checked here (numbers in section 12): every rule in 13.2 and 13.4 in the SQL suite (`supabase/tests/sql/20_enquiries.sql`); through real PostgREST and supabase-js in the local smoke test (insert by supabase-js and raw `fetch`, no read-back, admin fields refused, bad phone `23514` with the constraint name, `429` on the sixth from one number, uploads allowed and refused, no list, download, sign or public URL for visitors, admin list with photo counts, signed URLs that serve the file, status update, delete); the weekly Worker purging expired customer photos end to end. In the local gateway the private bucket's decisions are made by the **real** `storage.objects` policies run in Postgres as the caller.
+
+**Not checked until a real Supabase project exists:**
+
+- Supabase Storage itself: that an upload with **only** the insert rule (no select rule) works for anon with `upsert: false` (Supabase's docs say insert is enough; if it refuses, tell the backend lead: do **not** add a select rule for visitors, which would make the photos readable); its exact error codes (`403`/`409`/`413`/`415`) and the 400 KB and type limits; signed URL format and expiry.
+- That the `postgres` role reads `storage.objects` in the upload rule and the weekly lookups (setup step 4f checks `rolbypassrls`).
+- That `PT429` comes out as HTTP 429 through Supabase's gateway, and that `auth.role()` is `anon` for the new `sb_publishable_` keys (the flood guard uses it to tell visitors from the SQL editor).
+- The raw `fetch` upload header rules for `sb_publishable_` keys (apikey only) versus legacy JWT anon keys (apikey and Bearer).

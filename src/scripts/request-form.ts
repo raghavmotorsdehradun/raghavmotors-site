@@ -1,9 +1,17 @@
-/** Request a part: live WhatsApp preview and link, models list follows the make. */
-import { requestMessage } from '../components/enquiry/message';
+/**
+ * Request a part: live WhatsApp preview and link, models list follows the make, and the send
+ * step: check the details, shrink and upload the photos, save the enquiry, open WhatsApp.
+ * Without JS the page is a GET form with a ready link (nothing is saved, no photos).
+ * WhatsApp opens even when the save fails; only missing part / name / mobile stop the send.
+ */
+import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { waHref } from '../lib/whatsapp';
+import { bindDetails, sendEnquiry, takeOverTap } from './enquiry';
+import { initPhotoPicker } from './enquiry-photos';
 
 const form = document.querySelector<HTMLFormElement>('[data-request-form]');
 if (form) {
+  form.noValidate = true; // our own messages, in the page's voice
   const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
   const make = $<HTMLSelectElement>('#make');
   const model = $<HTMLInputElement>('#model');
@@ -13,9 +21,19 @@ if (form) {
   const list = $<HTMLDataListElement>('#models');
   const preview = $<HTMLElement>('[data-preview]');
   const send = $<HTMLAnchorElement>('[data-send]');
+  const label = $<HTMLElement>('[data-send-label]');
+  const status = $<HTMLElement>('[data-send-status]');
   const err = $<HTMLElement>('#part-err');
   const models: Record<string, string[]> = JSON.parse(form.dataset.models || '{}');
   const wa = form.dataset.wa || '';
+  const details = bindDetails($<HTMLElement>('[data-enq-fields]'));
+  const picker = initPhotoPicker($<HTMLElement>('[data-photo-picker]'));
+  const tap = takeOverTap(send);
+  const idleLabel = label.textContent || 'Send on WhatsApp';
+  const nameField = $<HTMLInputElement>('[data-enq-name]');
+
+  const fields = () => ({ make: make.value, model: model.value, year: year.value, part: part.value.trim(), pn: pn.value });
+  const baseMessage = () => requestMessage(fields());
 
   const update = () => {
     const part_ = part.value.trim();
@@ -25,16 +43,58 @@ if (form) {
       send.setAttribute('aria-disabled', 'true');
       send.setAttribute('href', '#part');
       send.removeAttribute('target');
-      send.removeAttribute('data-tap'); // an empty request is not an enquiry
       return;
     }
-    const msg = requestMessage({ make: make.value, model: model.value, year: year.value, part: part_, pn: pn.value });
-    preview.textContent = `"${msg}"`;
+    const msg = withEnquiry(baseMessage(), { name: nameField.value });
+    preview.textContent = msg;
     send.setAttribute('href', waHref(wa, msg));
-    send.setAttribute('target', '_blank');
     send.removeAttribute('aria-disabled');
-    send.dataset.tap = 'whatsapp';
   };
+
+  const busy = (on: boolean, text = '') => {
+    if (on) send.setAttribute('aria-busy', 'true'); else send.removeAttribute('aria-busy');
+    label.textContent = on ? 'Please wait' : idleLabel;
+    status.textContent = text;
+  };
+
+  let sending = false;
+  async function go() {
+    if (sending) return;
+    if (!part.value.trim()) {
+      err.hidden = false;
+      part.focus();
+      return;
+    }
+    const d = details.validate(true);
+    if (!d.ok) return;
+    sending = true;
+    busy(true, 'Getting your photos ready');
+    try {
+      await picker.whenIdle();
+      const f = fields();
+      await sendEnquiry({
+        wa,
+        baseMessage: baseMessage(),
+        tap,
+        onStatus: (t) => busy(true, t),
+        photos: picker.photos(),
+        enquiry: {
+          type: 'part_request',
+          source: 'part_request_form',
+          name: d.values.name,
+          phone: d.values.phone,
+          email: d.values.email,
+          message: f.pn.trim() ? `${f.part} (part no. ${f.pn.trim()})` : f.part,
+          car_make: /^other$/i.test(f.make) ? '' : f.make,
+          car_model: f.model,
+          car_year: f.year,
+        },
+      });
+    } finally {
+      // Normally the page is already leaving; this runs if the tab stays (or on Back).
+      setTimeout(() => { sending = false; busy(false); }, 1500);
+    }
+  }
 
   make.addEventListener('change', () => {
     list.replaceChildren(...(models[make.value] ?? []).map((n) => Object.assign(document.createElement('option'), { value: n })));
@@ -42,13 +102,11 @@ if (form) {
   });
   year.addEventListener('input', () => { year.value = year.value.replace(/\D/g, '').slice(0, 4); });
   form.addEventListener('input', update);
-  form.addEventListener('submit', (e) => e.preventDefault()); // Enter in a field must not reload; the link does the work
+  form.addEventListener('submit', (e) => { e.preventDefault(); void go(); }); // Enter / Go key sends too
   send.addEventListener('click', (e) => {
-    if (send.getAttribute('aria-disabled') === 'true') {
-      e.preventDefault();
-      err.hidden = false;
-      part.focus();
-    }
+    e.preventDefault(); // the link is only the no-JS fallback
+    void go();
   });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { sending = false; busy(false); } });
   update();
 }

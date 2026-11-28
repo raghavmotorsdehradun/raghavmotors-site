@@ -6,10 +6,10 @@
  * The link opens immediately; tracking never blocks or breaks it.
  * No-op in SAMPLE mode (no Supabase configured).
  */
-import { SAMPLE_MODE, SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/config';
+import { SAMPLE_MODE, SUPABASE_URL, supabaseKeyHeaders } from '../lib/config';
 import type { EnquiryChannel, EnquirySource } from '../lib/data/types';
 
-const SOURCES: EnquirySource[] = ['product', 'sticky_bar', 'header', 'cant_find', 'workshops', 'contact', 'home', 'other'];
+const SOURCES: EnquirySource[] = ['product', 'sticky_bar', 'header', 'cant_find', 'workshops', 'contact', 'home', 'jump_start', 'other'];
 
 export function trackTap(channel: EnquiryChannel, source: EnquirySource, productId: string | null): void {
   const page_path = (location.pathname || '/').slice(0, 200);
@@ -22,8 +22,7 @@ export function trackTap(channel: EnquiryChannel, source: EnquirySource, product
       method: 'POST',
       keepalive: true,
       headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        ...supabaseKeyHeaders(),
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       },

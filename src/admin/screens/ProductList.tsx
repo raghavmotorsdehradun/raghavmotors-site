@@ -154,7 +154,7 @@ export function ProductList() {
         </div>
       )}
 
-      <a class="a-fab" href="#/products/new"><Icon name="plus" size={22} /> Add product</a>
+      <div class="a-addbar"><a class="a-btn is-primary is-big" href="#/products/new"><Icon name="plus" size={22} /> Add product</a></div>
     </>
   );
 }

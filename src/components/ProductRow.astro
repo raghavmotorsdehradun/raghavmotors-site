@@ -25,13 +25,14 @@ const more = p.isUniversal ? 0 : Math.max(0, new Set(p.fitments.map(fitmentShort
     display: flex; gap: 14px;
     padding: 16px 0;
     border-bottom: var(--rule);
-    text-decoration: none; color: var(--ink);
+    text-decoration: none; color: var(--text);
   }
+  .row:hover { color: var(--text); }
   .row :global(.thumb) { width: 96px; height: 96px; flex-shrink: 0; align-self: flex-start; }
   .body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .name { font-size: 16px; font-weight: 500; letter-spacing: -0.3px; line-height: 1.25; }
-  .meta { font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
-  .fits { font-size: 13px; color: var(--muted); }
-  @media (hover: hover) { .row:hover .name { text-decoration: underline; text-underline-offset: 3px; } }
+  .meta { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
+  .fits { font-size: 13px; color: var(--text-muted); }
+  @media (hover: hover) { .row:hover .name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; } }
   @media (min-width: 768px) { .row :global(.thumb) { width: 128px; height: 128px; } }
 </style>

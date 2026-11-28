@@ -1,7 +1,9 @@
 ---
-/** Footer: real shop facts only, all from shop_settings. Social links show only when set. */
+/** Footer: real shop facts only (shop_settings + src/content). Social links show only when set. */
+import Icon from './Icon.astro';
 import { NAV, routes } from '../lib/routes';
-import { displayPhone, mapsHref, telHref } from '../lib/format';
+import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
+import { delivery, jumpStart, story } from '../content/shop';
 import type { ShopSettings } from '../lib/data/types';
 
 interface Props { settings: ShopSettings; facts?: boolean }
@@ -12,54 +14,94 @@ const socials = [
   s.google_profile_url && { href: s.google_profile_url, label: 'Google reviews' },
 ].filter(Boolean) as { href: string; label: string }[];
 const year = new Date().getFullYear();
+const alt = altPhone(s);
 ---
 <footer class="site-footer">
+  <div class="wrap top">
+    <a href={routes.home} class="wordmark"><span class="mark" aria-hidden="true"></span>{s.shop_name}</a>
+    <p class="line">{story.short}</p>
+  </div>
   <div class="wrap grid">
-    <div class="col shop">
-      <a href={routes.home} class="wordmark">{s.shop_name}</a>
-      {facts && <dl class="facts">
-        <dt>Address</dt><dd><a href={mapsHref(s)} target="_blank" rel="noopener">{s.address}</a></dd>
-        <dt>Counter</dt><dd>{s.hours_text}</dd>
-        <dt>Parts</dt><dd>{s.supply_note}</dd>
-        <dt>Phone</dt><dd><a class="mono phone" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></dd>
-      </dl>}
-    </div>
+    {facts && (
+      <dl class="facts">
+        <div><dt class="eyebrow">Shop</dt><dd><a href={mapsHref(s)} target="_blank" rel="noopener">{s.address}</a></dd></div>
+        <div><dt class="eyebrow">Hours</dt><dd>{s.hours_text}</dd></div>
+        <div><dt class="eyebrow">Parts</dt><dd>{s.supply_note}</dd></div>
+        <div><dt class="eyebrow">Delivery</dt><dd>{delivery.localText} Sent to {delivery.sentTo.join(', ')}. {delivery.otherText}</dd></div>
+        <div><dt class="eyebrow">Phone</dt><dd class="phones">
+          <a class="mono phone" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a>
+          {alt && <a class="mono phone" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a>}
+        </dd></div>
+      </dl>
+    )}
     <nav class="col" aria-label="Footer">
       <ul role="list">
-        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {NAV.map((n) => (
+          <li>
+            <a href={n.href}>
+              {n.href === routes.jumpStart && <Icon name="bolt" size={16} stroke={1.8} class="bolt" />}
+              {n.label}
+            </a>
+          </li>
+        ))}
       </ul>
+      <p class="js-note">{jumpStart.pointer}</p>
     </nav>
   </div>
   <div class="wrap base">
     <span>{s.shop_name}, Dehradun. © {year}</span>
     {socials.length > 0 && (
       <span class="socials">
-        {socials.map((x, i) => (<>{i > 0 && <span aria-hidden="true"> · </span>}<a href={x.href} target="_blank" rel="noopener">{x.label}</a></>))}
+        {socials.map((x) => <a href={x.href} target="_blank" rel="noopener">{x.label}</a>)}
       </span>
     )}
   </div>
 </footer>
 
 <style>
-  .site-footer { margin-top: var(--section-gap); border-top: var(--rule); padding-top: 28px; font-size: 15px; }
-  .grid { display: grid; gap: 28px; }
-  .wordmark { font-weight: 600; font-size: 19px; letter-spacing: -0.6px; text-decoration: none; }
-  .facts { margin-top: 16px; display: grid; grid-template-columns: 88px 1fr; row-gap: 10px; line-height: 1.45; }
-  .facts dt { color: var(--muted); }
-  .facts a { text-decoration: none; }
-  .facts a[href^='https'] { text-decoration: underline; text-decoration-color: var(--hairline-strong); }
-  .phone { font-size: 14px; display: inline-flex; min-height: var(--target); align-items: center; margin-block: -12px; }
-  ul { padding: 0; margin: 0; list-style: none; }
-  nav a { display: flex; align-items: center; min-height: var(--target); text-decoration: none; border-bottom: var(--rule); }
-  .base {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
-    margin-top: 24px; padding-top: 20px; padding-bottom: 28px;
-    font-size: var(--t-label); color: var(--muted);
+  .site-footer {
+    margin-top: var(--section-gap);
+    background: var(--surface-1);
+    border-top: var(--rule);
+    padding-top: 40px;
+    font-size: 15px; color: var(--text-2);
   }
-  .base a { color: var(--muted); }
-  .socials a { display: inline-flex; min-height: var(--target); align-items: center; }
+  .top { display: flex; flex-direction: column; gap: 10px; }
+  .wordmark {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    font-weight: 600; font-size: 22px; letter-spacing: -0.6px; text-decoration: none; color: var(--text);
+  }
+  .mark { width: 10px; height: 10px; background: var(--accent); }
+  .line { color: var(--text-muted); }
+  .grid { display: grid; gap: 36px; margin-top: 32px; }
+  .facts { display: grid; gap: 18px; line-height: 1.5; }
+  .facts > div { display: grid; gap: 4px; }
+  .facts dd { color: var(--text); max-width: 42ch; }
+  .facts a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); }
+  .facts a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .phones { display: flex; flex-direction: column; margin-block: -10px; }
+  .phones .phone { margin-block: 0; }
+  .phone { font-size: 15px; display: inline-flex; min-height: var(--target); align-items: center; margin-block: -10px; text-decoration: none !important; }
+  ul { padding: 0; margin: 0; list-style: none; border-top: var(--rule); }
+  nav a {
+    display: flex; align-items: center; gap: 8px; min-height: 48px;
+    text-decoration: none; border-bottom: var(--rule); color: var(--text);
+  }
+  nav :global(.bolt) { color: var(--accent); }
+  .js-note { margin-top: 14px; font-size: var(--t-small); color: var(--text-muted); }
+  .base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+    margin-top: 40px; padding-top: 16px; padding-bottom: 24px;
+    border-top: var(--rule);
+    font-size: var(--t-label); color: var(--text-muted);
+  }
+  .socials { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .socials a { display: inline-flex; min-height: var(--target); align-items: center; color: var(--text-2); }
+  .socials a:hover { color: var(--accent); }
   @media (min-width: 768px) {
-    .grid { grid-template-columns: 1.4fr 1fr; gap: 48px; }
-    .base { margin-top: 40px; }
+    .site-footer { padding-top: 64px; }
+    .grid { grid-template-columns: 1.3fr 1fr; gap: 64px; margin-top: 40px; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+    .base { margin-top: 64px; }
   }
 </style>

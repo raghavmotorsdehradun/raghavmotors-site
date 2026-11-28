@@ -60,17 +60,17 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
       </>
     ) : (
       <div class="empty">
-        <RequestBox variant="empty" part={chosen ? chosen.name : undefined} heading={`Nothing listed for the ${car} yet. Can't find it? Send us your car model.`}
-          text="We may still have it on the shelf or can source it. Tell us the part you need." />
+        <RequestBox variant="empty" part={chosen ? chosen.name : undefined} heading={`Nothing listed for the ${car} yet. Can't find your part? Ask us.`}
+          text="Not everything is listed online yet. Tell us the part you need and we will reply on WhatsApp." />
       </div>
     )}
   </section>
   {items.length > 0 && <section class="wrap end"><RequestBox part={chosen?.name} /></section>}
 </Base>
 <style>
-  .pills { padding-top: 14px; padding-bottom: 14px; }
-  .more { padding-top: 20px; }
-  .end { padding-top: 24px; }
-  .empty { padding-top: 8px; max-width: 760px; }
-  @media (min-width: 768px) { .pills { padding-top: 22px; padding-bottom: 22px; } .end { padding-top: 40px; } }
+  .pills { padding-top: 16px; padding-bottom: 16px; }
+  .more { padding-top: 24px; }
+  .end { padding-top: 32px; }
+  .empty { padding-top: 24px; max-width: 760px; }
+  @media (min-width: 768px) { .pills { padding-top: 28px; padding-bottom: 24px; } .end { padding-top: 56px; } .empty { padding-top: 40px; } }
 </style>

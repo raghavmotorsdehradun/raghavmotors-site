@@ -67,3 +67,13 @@ export function mapsHref(s: Pick<ShopSettings, 'map_url' | 'shop_name' | 'addres
   if (s.map_url) return s.map_url;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.shop_name}, ${s.address}`)}`;
 }
+
+/**
+ * Second shop number (shop_settings.phone_alt, added in review round 2). Calls only: the fixed
+ * Call button and WhatsApp always use the main number. Read defensively so pages compile and
+ * render whether or not the column is in the generated types / sample data yet.
+ */
+export function altPhone(s: ShopSettings): string | null {
+  const v = (s as ShopSettings & { phone_alt?: string | null }).phone_alt;
+  return v && digits(v).length >= 10 ? v : null;
+}

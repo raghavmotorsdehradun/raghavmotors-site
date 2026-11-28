@@ -108,8 +108,8 @@ rollback;
 
 begin;
 select tests.as_admin();
-update public.shop_settings set hours_text = 'Counter 10 to 8';
-select tests.eq((select hours_text from public.shop_settings), 'Counter 10 to 8', 'admin updates shop_settings');
+update public.shop_settings set hours_text = 'Open 10 to 8';
+select tests.eq((select hours_text from public.shop_settings), 'Open 10 to 8', 'admin updates shop_settings');
 select tests.ok((select updated_at from public.shop_settings) > now() - interval '1 minute', 'shop_settings.updated_at moves on a real edit');
 select tests.reset();
 set local session_replication_role = replica;

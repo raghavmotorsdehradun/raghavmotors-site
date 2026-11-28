@@ -23,27 +23,32 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 >
   <section class="wrap section lost">
     <div class="inner">
-    <p class="mono code" aria-hidden="true">404</p>
-    <h1 class="t-page">That page isn't here.</h1>
-    <p class="lede">
-      The link may be old, or the part may have been taken off the counter. Search by name or part number, or ask the shop and we will find it.
-    </p>
+      <p class="eyebrow">Error <span class="idx">404</span></p>
+      <h1 class="t-page">That page isn't here.</h1>
+      <p class="t-lede">The link may be old, or the part may no longer be listed. Search by name or part number. Can't find your part? Ask us.</p>
 
-    <form class="search" action={routes.search()} method="get" role="search">
-      <label class="sr-only" for="nf-q">Search parts</label>
-      <input id="nf-q" name="q" type="search" placeholder="Part name or part number" autocomplete="off" enterkeyhint="search" />
-      <button type="submit"><Icon name="search" size={20} /><span class="sr-only">Search</span></button>
-    </form>
+      <form class="search" action={routes.search()} method="get" role="search">
+        <label class="sr-only" for="nf-q">Search parts</label>
+        <input id="nf-q" name="q" type="search" placeholder="Part name or part number" autocomplete="off" enterkeyhint="search" />
+        <button type="submit"><Icon name="search" size={22} /><span class="sr-only">Search</span></button>
+      </form>
 
-    <a class="bar-outline request" href={routes.request}>
-      <span>Request a part</span><Icon name="arrow-right" size={20} />
-    </a>
+      <div class="go">
+        <a class="btn-primary" href={routes.request}><span>Can't find it? Ask us</span><Icon name="arrow-right" size={20} /></a>
+        <a class="link-arrow" href={routes.jumpStart}><Icon name="bolt" size={16} stroke={1.8} class="bolt" /> Car will not start? Jump-start help <Icon name="arrow-right" size={18} /></a>
+      </div>
     </div>
   </section>
 
   {tree.length > 0 && (
     <section class="wrap section cats">
-      <h2 class="t-h3 section-head">Browse by category</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="idx">01</span>&ensp;Categories</p>
+          <h2 class="t-section">Browse by category</h2>
+        </div>
+        <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
+      </div>
       <ul role="list">
         {tree.map((c) => (
           <li>
@@ -54,31 +59,28 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
           </li>
         ))}
       </ul>
-      <a class="link-arrow all" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
     </section>
   )}
 </Base>
 
 <style>
-  .inner { max-width: 760px; }
-  .code { color: var(--muted); margin-bottom: var(--s-3); letter-spacing: 2px; }
-  .lede { margin-top: var(--s-4); color: var(--ink-2); max-width: 46ch; }
-  .search {
-    margin-top: var(--s-8); display: flex; border-bottom: 1px solid var(--ink);
-    max-width: 520px;
-  }
+  .sec-head > div { display: flex; flex-direction: column; gap: 14px; }
+  .lost { padding-top: 48px; }
+  .inner { max-width: 760px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .inner .eyebrow { margin-bottom: 2px; }
+  .inner .t-page { font-size: clamp(48px, 15vw, 96px); letter-spacing: -0.045em; }
+  .t-lede { max-width: 40ch; }
+  .search { align-self: stretch; margin-top: 14px; display: flex; border-bottom: 1.5px solid var(--line-input); max-width: 560px; transition: border-color var(--dur-fast); }
+  .search:focus-within { border-color: var(--accent); }
   .search input {
-    flex: 1; min-width: 0; min-height: var(--btn-h); border: 0; background: transparent;
-    font-size: 18px; padding: 0; border-radius: 0; -webkit-appearance: none; appearance: none;
+    flex: 1; min-width: 0; height: 60px; border: 0; background: transparent; color: var(--text);
+    font-size: 20px; padding: 0; border-radius: 0; -webkit-appearance: none; appearance: none;
   }
-  .search input::placeholder { color: var(--muted); opacity: 1; }
-  .search input:focus-visible { outline-offset: 6px; }
-  .search button {
-    width: var(--target); min-height: var(--btn-h); border: 0; background: transparent;
-    display: grid; place-items: center; padding: 0;
-  }
-  .request { margin-top: var(--s-6); max-width: 520px; }
-  .cats ul { padding: 0; margin: 0; border-top: var(--rule); }
-  @media (min-width: 768px) { .cats ul { columns: 2; column-gap: 40px; } .cats li { break-inside: avoid; } }
-  .all { margin-top: var(--s-4); }
+  .search input::placeholder { color: var(--text-muted); opacity: 1; }
+  .search input:focus-visible { outline: none; }
+  .search button { width: var(--target); height: 60px; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; padding: 0; }
+  .go { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 12px; }
+  .go :global(.bolt) { color: var(--accent); }
+  .cats ul { list-style: none; padding: 0; margin: 0; border-top: var(--rule); }
+  @media (min-width: 768px) { .cats ul { columns: 2; column-gap: 56px; } .cats li { break-inside: avoid; } .lost { padding-top: 80px; } }
 </style>

@@ -10,6 +10,9 @@ interface Mock {
   purgePaths: string[];
   /** What find_orphan_files returns (the SQL suite tests which files qualify). */
   orphanPaths: string[];
+  /** What find_expired_enquiry_photos returns. */
+  enquiryPaths: string[];
+  enquiryDeleted: string[];
   storageBytes: unknown;
   failOn?: (method: string, path: string, body: any) => Response | undefined;
   calls: { method: string; path: string; headers: Headers; body: any }[];
@@ -21,7 +24,7 @@ const json = (v: unknown, status = 200) =>
 
 /** Fake Supabase: the three RPCs, keep-alive and the Storage delete call. Anything else is a 500. */
 function makeMock(init: Partial<Mock> = {}) {
-  const m: Mock = { purgePaths: [], orphanPaths: [], storageBytes: 0, calls: [], deleted: [], ...init };
+  const m: Mock = { purgePaths: [], orphanPaths: [], enquiryPaths: [], enquiryDeleted: [], storageBytes: 0, calls: [], deleted: [], ...init };
   const fn = vi.fn(async (input: string | URL | Request, req?: RequestInit) => {
     const u = new URL(String(input));
     const method = req?.method ?? 'GET';
@@ -36,6 +39,12 @@ function makeMock(init: Partial<Mock> = {}) {
     if (u.pathname === '/rest/v1/rpc/purge_old_data' && method === 'POST') return json(m.purgePaths.map((storage_path) => ({ storage_path })));
     if (u.pathname === '/rest/v1/rpc/find_orphan_files' && method === 'POST')
       return json(m.orphanPaths.slice(0, body?.p_limit ?? 500).map((storage_path) => ({ storage_path })));
+    if (u.pathname === '/rest/v1/rpc/find_expired_enquiry_photos' && method === 'POST')
+      return json(m.enquiryPaths.slice(0, body?.p_limit ?? 500).map((storage_path) => ({ storage_path })));
+    if (u.pathname === '/storage/v1/object/enquiry-photos' && method === 'DELETE') {
+      m.enquiryDeleted.push(...body.prefixes);
+      return json(body.prefixes.map((name: string) => ({ name })));
+    }
     if (u.pathname === '/rest/v1/rpc/storage_used_bytes' && method === 'POST') return json(m.storageBytes);
     if (u.pathname === '/storage/v1/object/product-images' && method === 'DELETE') {
       m.deleted.push(...body.prefixes);
@@ -49,6 +58,8 @@ function makeMock(init: Partial<Mock> = {}) {
 const run = (mock: ReturnType<typeof makeMock>, e: Env = env(), extra = {}) =>
   runJob(e, { fetch: mock.fn as unknown as typeof fetch, now: () => NOW, ...extra });
 const step = (s: Awaited<ReturnType<typeof runJob>>, n: string) => s.steps.find((x) => x.step === n)!;
+const enqPaths = (n: number) =>
+  Array.from({ length: n }, (_, i) => `1e000000-0000-4000-8000-${String(Math.floor(i / 5)).padStart(12, '0')}/${(i % 5) + 1}.webp`);
 const paths = (n: number, pre = 'products/p') => Array.from({ length: n }, (_, i) => `${pre}${i}/x-1200.webp`);
 
 beforeEach(() => {
@@ -59,24 +70,26 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('happy path', () => {
-  it('runs all four steps with exactly 4 calls when there is nothing to delete', async () => {
+  it('runs all five steps with exactly 5 calls when there is nothing to delete', async () => {
     const mock = makeMock({ storageBytes: 150_000 });
     const s = await run(mock);
     expect(s.ok).toBe(true);
-    expect(s.steps.map((x) => x.step)).toEqual(['keepAlive', 'purge', 'orphans', 'storage']);
+    expect(s.steps.map((x) => x.step)).toEqual(['keepAlive', 'purge', 'orphans', 'enquiryPhotos', 'storage']);
     expect(mock.m.calls.map((c) => `${c.method} ${c.path}`)).toEqual([
       'GET /rest/v1/shop_settings?select=id&limit=1',
       'POST /rest/v1/rpc/purge_old_data',
       'POST /rest/v1/rpc/find_orphan_files',
+      'POST /rest/v1/rpc/find_expired_enquiry_photos',
       'POST /rest/v1/rpc/storage_used_bytes',
     ]);
     expect(mock.m.calls[2]!.body).toEqual({ p_limit: 500 });
     expect(mock.m.calls[0]!.headers.get('apikey')).toBe(JWT);
     expect(mock.m.calls[0]!.headers.get('authorization')).toBe(`Bearer ${JWT}`);
-    expect(s.subrequests).toBe(4);
+    expect(mock.m.calls[3]!.body).toEqual({ p_limit: 500 });
+    expect(s.subrequests).toBe(5);
     expect(mock.m.deleted).toEqual([]);
     expect(console.log).toHaveBeenCalledTimes(1);
-    expect(JSON.parse((console.log as any).mock.calls[0][0])).toMatchObject({ ok: true, subrequests: 4 });
+    expect(JSON.parse((console.log as any).mock.calls[0][0])).toMatchObject({ ok: true, subrequests: 5 });
   });
 
   it('sb_secret_ keys are sent as apikey only, no Authorization header', async () => {
@@ -98,17 +111,20 @@ describe('happy path', () => {
 });
 
 describe('subrequest budget (Cloudflare free plan: 50 per invocation)', () => {
-  it('MAX_SUBREQUESTS is 19 and the guard sits below 50', () => {
-    expect(MAX_SUBREQUESTS).toBe(19);
+  it('MAX_SUBREQUESTS is 25 and the guard sits between it and 50', () => {
+    expect(MAX_SUBREQUESTS).toBe(25);
+    expect(SUBREQUEST_GUARD).toBeGreaterThan(MAX_SUBREQUESTS);
     expect(SUBREQUEST_GUARD).toBeLessThan(50);
   });
 
-  it('worst case at 2,000 products (12,000 purge paths, 3,000 orphans) stays at 19 calls', async () => {
-    // 2,000 products x 6 photos x 2 files, all purged in one week, plus 3,000 orphans.
-    const mock = makeMock({ purgePaths: paths(12_000), orphanPaths: paths(3_000, 'products/o'), storageBytes: 900_000_000 });
+  it('worst case (12,000 purge paths, 3,000 orphans, 4,000 expired customer photos) stays at 25 calls', async () => {
+    // 2,000 products x 6 photos x 2 files, all purged in one week, plus 3,000 orphans,
+    // plus 800 enquiries x 5 photos expiring in the same week.
+    const mock = makeMock({ purgePaths: paths(12_000), orphanPaths: paths(3_000, 'products/o'), enquiryPaths: enqPaths(4_000), storageBytes: 900_000_000 });
     const s = await run(mock);
-    expect(mock.m.calls.length).toBe(19);
-    expect(s.subrequests).toBe(19);
+    expect(mock.m.calls.length).toBe(25);
+    expect(s.subrequests).toBe(25);
+    expect(step(s, 'enquiryPhotos')).toMatchObject({ ok: true, found: 500, deleted: 500, capped: true });
     expect(mock.m.calls.length).toBeLessThan(50);
     expect(step(s, 'purge')).toMatchObject({ ok: true, files: 12_000, deleted: 1000, deferred: 11_000 });
     expect(step(s, 'orphans')).toMatchObject({ ok: true, found: 500, deleted: 500, capped: true });
@@ -226,6 +242,51 @@ describe('orphans', () => {
   });
 });
 
+describe('enquiry photos (private bucket, 90-day retention)', () => {
+  it('deletes exactly what find_expired_enquiry_photos returns, from enquiry-photos only, in batches of 100', async () => {
+    const mock = makeMock({ enquiryPaths: enqPaths(230) });
+    const s = await run(mock);
+    expect(step(s, 'enquiryPhotos')).toMatchObject({ ok: true, found: 230, deleted: 230, failed: 0, capped: false });
+    const dels = mock.m.calls.filter((c) => c.method === 'DELETE');
+    expect(dels.map((c) => c.path)).toEqual(Array(3).fill('/storage/v1/object/enquiry-photos'));
+    expect(dels.map((c) => c.body.prefixes.length)).toEqual([100, 100, 30]);
+    expect(mock.m.enquiryDeleted).toEqual(enqPaths(230));
+    expect(mock.m.deleted).toEqual([]); // nothing from product-images
+  });
+
+  it('never deletes a name that is not <enquiry uuid>/<file>', async () => {
+    const good = enqPaths(1)[0]!;
+    const mock = makeMock({ enquiryPaths: [good, 'products/p1/x-1200.webp', '', 'abc/1.webp', '1e000000-0000-4000-8000-000000000001/a/b.webp', '1E000000-0000-4000-8000-000000000001/1.webp'].filter(Boolean) });
+    const s = await run(mock);
+    expect(mock.m.enquiryDeleted).toEqual([good]);
+    expect(step(s, 'enquiryPhotos')).toMatchObject({ ok: true, found: 5, skipped_bad_path: 4, deleted: 1 });
+  });
+
+  it('a failed lookup deletes nothing and fails the run; the other steps still run', async () => {
+    const mock = makeMock({ orphanPaths: ['products/a/1.webp'], failOn: (_m, p) => (p.includes('find_expired_enquiry_photos') ? new Response('err', { status: 500 }) : undefined) });
+    const s = await run(mock);
+    expect(step(s, 'enquiryPhotos').ok).toBe(false);
+    expect(mock.m.enquiryDeleted).toEqual([]);
+    expect(step(s, 'orphans').ok && step(s, 'storage').ok).toBe(true);
+    expect(s.ok).toBe(false);
+  });
+
+  it('a malformed lookup answer deletes nothing', async () => {
+    const mock = makeMock({ failOn: (_m, p) => (p.includes('find_expired_enquiry_photos') ? json({ storage_path: 'x' }) : undefined) });
+    const s = await run(mock);
+    expect(step(s, 'enquiryPhotos').ok).toBe(false);
+    expect(mock.m.calls.some((c) => c.path.includes('enquiry-photos'))).toBe(false);
+  });
+
+  it('a failed delete batch is reported, the next batch still goes', async () => {
+    let n = 0;
+    const mock = makeMock({ enquiryPaths: enqPaths(150), failOn: (m, p) => (m === 'DELETE' && p.includes('enquiry-photos') && n++ === 0 ? new Response('no', { status: 500 }) : undefined) });
+    const s = await run(mock);
+    expect(step(s, 'enquiryPhotos')).toMatchObject({ ok: false, deleted: 50, failed: 100 });
+    expect(mock.m.enquiryDeleted).toHaveLength(50);
+  });
+});
+
 describe('failure isolation', () => {
   it('Supabase fully down: every step reports failure, none throws mid-run, run is failed', async () => {
     const fn = vi.fn(async () => {
@@ -233,16 +294,16 @@ describe('failure isolation', () => {
     });
     const s = await runJob(env(), { fetch: fn as unknown as typeof fetch, now: () => NOW });
     expect(s.ok).toBe(false);
-    expect(s.steps).toHaveLength(4);
+    expect(s.steps).toHaveLength(5);
     expect(s.steps.every((x) => !x.ok && x.error!.includes('fetch failed'))).toBe(true);
-    expect(fn).toHaveBeenCalledTimes(4);
+    expect(fn).toHaveBeenCalledTimes(5);
   });
 
   it('keep-alive failing does not stop the other steps', async () => {
     const mock = makeMock({ failOn: (_m, p) => (p.startsWith('/rest/v1/shop_settings') ? new Response('', { status: 500 }) : undefined) });
     const s = await run(mock);
     expect(step(s, 'keepAlive').ok).toBe(false);
-    expect(['purge', 'orphans', 'storage'].every((n) => step(s, n).ok)).toBe(true);
+    expect(['purge', 'orphans', 'enquiryPhotos', 'storage'].every((n) => step(s, n).ok)).toBe(true);
     expect(s.ok).toBe(false);
   });
 
@@ -258,7 +319,7 @@ describe('failure isolation', () => {
     const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
     const bad = vi.fn(async () => new Response('x', { status: 500 }));
     vi.stubGlobal('fetch', bad);
-    await expect(worker.scheduled({} as ScheduledController, env(), ctx)).rejects.toThrow(/weekly job failed in: keepAlive, purge, orphans, storage/);
+    await expect(worker.scheduled({} as ScheduledController, env(), ctx)).rejects.toThrow(/weekly job failed in: keepAlive, purge, orphans, enquiryPhotos, storage/);
     const good = makeMock();
     vi.stubGlobal('fetch', good.fn);
     await expect(worker.scheduled({} as ScheduledController, env(), ctx)).resolves.toBeUndefined();

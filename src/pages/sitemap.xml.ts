@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
     { path: routes.cars },
     { path: routes.request },
     { path: routes.workshops },
+    { path: routes.jumpStart },
     { path: routes.contact },
   ];
   for (const c of tree) {

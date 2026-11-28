@@ -1,7 +1,11 @@
 /*
  * Raghav Motors design tokens. THE single place for colour, type, space and motion.
- * Source: design/design-handoff.md (working direction, 28 Nov 2026) and Combined.dc.html.
- * A refinement pass is coming: change values here, never hard-code them in components.
+ * Review round 2 (28 Nov 2026): DARK theme, "night garage". Near-black surfaces in steps,
+ * warm off-white ink, one lime accent used sparingly, WhatsApp green only on WhatsApp actions.
+ * Research notes and rules: docs/frontend-packages-r2.md. Change values here, never in components.
+ *
+ * Contrast (WCAG 2.x, measured): see the comment next to each text colour. Every text colour
+ * passes 4.5:1 on every surface step (--bg .. --surface-3); --line / --line-strong are decorative.
  */
 
 @font-face {
@@ -25,6 +29,31 @@
   font-display: swap;
   src: url('/fonts/schibsted-grotesk-600.woff2') format('woff2');
 }
+/* Rupee sign only (the one allowed price, on /jump-start). Downloaded only if a page uses it. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk-rupee-400.woff2') format('woff2');
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk-rupee-500.woff2') format('woff2');
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk-rupee-600.woff2') format('woff2');
+  unicode-range: U+20B9;
+}
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -42,51 +71,91 @@
 }
 
 :root {
-  /* ---- colour ---- */
-  --ink: #0a0a0a;
-  --ink-2: #333333;          /* secondary text on white, 12.6:1 */
-  --muted: #4d4d4d;          /* labels on white, 8.4:1 (never lighter for text) */
-  --white: #ffffff;
-  --stage: #ededeb;          /* product photo stage */
-  --tile: #f5f5f4;           /* category tiles */
-  --hairline: #dadada;
-  --hairline-strong: #cfcfcf; /* chip borders */
-  --hover-ink: #555555;
+  color-scheme: dark;
 
-  --hero-bg: #0b0b0c;
-  --hero-ink: #f2f0eb;
-  --hero-muted: #c8c5be;     /* 11:1 on hero-bg */
-  --hero-label: #b9b6af;
-  --band-bg: #0a0a0a;
-  --band-ink: #f5f5f4;
-  --band-muted: #cfcfcf;
-  --band-label: #a8a8a8;
+  /* ---- surfaces: depth comes from stepping these, never from shadows ---- */
+  --bg: #0b0b0c;             /* page canvas, hero */
+  --surface-1: #131315;      /* bands, tiles, the bottom bar */
+  --surface-2: #1b1b1e;      /* raised: menu, sheets, inputs, search overlay */
+  --surface-3: #242428;      /* hover / pressed on surfaces */
 
-  --wa: #25d366;             /* WhatsApp actions ONLY */
-  --wa-ink: #08261a;         /* 8.3:1 on --wa */
-  --danger: #b3261e;         /* admin destructive actions only */
-  --focus: #0a0a0a;
-  --focus-on-dark: #f2f0eb;
+  /* ---- ink (warm off-white, never pure white) ---- */
+  --text: #f2f0eb;           /* 17.3 on bg · 15.1 on surface-2 · 13.6 on surface-3 */
+  --text-2: #c9c6be;         /* secondary copy · 11.5 bg · 10.1 s2 · 9.1 s3 */
+  --text-muted: #a19e96;     /* labels, meta · 7.4 bg · 6.4 s2 · 5.8 s3 (floor for any text) */
+
+  /* ---- lines ---- */
+  --line: #2b2a28;           /* hairlines between rows (decorative) */
+  --line-strong: #3e3c39;    /* chip outlines, tile grid (decorative) */
+  --line-input: #6e6c67;     /* form field and control borders · 3.3:1 on s2 (WCAG 1.4.11) */
+
+  /* ---- the one accent: lime, yellow-leaning (hue 71deg; WhatsApp green is 142deg) ----
+     USE FOR: key numbers, section index numerals, active states, small marks, the primary
+     non-WhatsApp action (as OUTLINE + text), focus ring, links on hover.
+     NEVER: large fills, backgrounds behind body text, anything next to a WhatsApp button
+     in a filled form. A filled lime button is allowed only for hover/pressed states on desktop. */
+  --accent: #d4f542;         /* 15.9 on bg · 13.9 on s2 */
+  --accent-ink: #0b0b0c;     /* text on a lime fill · 15.9 */
+  --accent-line: rgba(212, 245, 66, 0.4); /* thin lime rules, underlines at rest */
+
+  /* ---- actions ---- */
+  --wa: #25d366;             /* WhatsApp actions ONLY, always a SOLID fill */
+  --wa-ink: #08261a;         /* 8.1 on --wa */
+  --wa-hover: #3ee07c;
+  --call-bg: #f2f0eb;        /* Call the shop: solid warm white, clearly not green, not lime */
+  --call-ink: #0b0b0c;       /* 17.3 on --call-bg */
+  --danger: #ff7a6e;         /* errors on dark · 7.6 bg */
+
+  /* ---- image stages ---- */
+  --stage: #161618;          /* graphite stage behind drawings and photos */
+  --stage-glow: rgba(242, 240, 235, 0.07); /* soft top spotlight on the stage */
+  --photo-plate: #e9e8e4;    /* behind a light-background product photo while it loads */
+  --photo-dim: 0.94;         /* light photos are taken down 6% so a white plate never glares at night */
+
+  --focus: var(--accent);
+  --sample: #ffe680;         /* SAMPLE tag only (review mode) */
+
+  /* ---- legacy names (Studio round 1). Kept so not-yet-converted pages render dark.
+     Builders: replace these with the names above in the files you own. Do not add new uses. */
+  --ink: var(--text);
+  --ink-2: var(--text-2);
+  --muted: var(--text-muted);
+  --white: var(--bg);
+  --tile: var(--surface-1);
+  --hairline: var(--line);
+  --hairline-strong: var(--line-strong);
+  --hover-ink: var(--text-2);
+  --hero-bg: var(--bg);
+  --hero-ink: var(--text);
+  --hero-muted: var(--text-2);
+  --hero-label: var(--text-muted);
+  --band-bg: var(--surface-1);
+  --band-ink: var(--text);
+  --band-muted: var(--text-2);
+  --band-label: var(--text-muted);
+  --focus-on-dark: var(--accent);
 
   /* ---- type ---- */
   --font-sans: 'Schibsted Grotesk', 'Schibsted Fallback', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* size / tracking pairs (handoff: 54/-2.4, 40/-1.6, 30/-1.2, 20/-0.5, 16/-0.2, 13) */
-  --t-hero: 54px;    --tr-hero: -2.4px;
+  /* size / tracking pairs: display tight, body near zero, mono labels open */
+  --t-hero: 52px;    --tr-hero: -2.4px;
   --t-d1: 40px;      --tr-d1: -1.6px;
   --t-d2: 30px;      --tr-d2: -1.2px;
-  --t-page: 44px;    --tr-page: -1.8px;   /* h1 of inner pages */
-  --t-section: 30px; --tr-section: -1.2px; /* section titles ("Shop by category") */
-  --t-sub: 22px;     --tr-sub: -0.6px;     /* headings inside a page ("About this part") */
+  --t-page: 42px;    --tr-page: -1.8px;   /* h1 of inner pages */
+  --t-section: 30px; --tr-section: -1.2px; /* section titles */
+  --t-sub: 22px;     --tr-sub: -0.6px;
   --t-h3: 20px;      --tr-h3: -0.5px;
-  --t-body: 16px;    --tr-body: -0.2px;
+  --t-lede: 18px;
+  --t-body: 16px;    --tr-body: -0.1px;
   --t-small: 14px;
   --t-label: 13px;
   --t-mono: 13px;
-  --lh-tight: 0.98;
+  --t-eyebrow: 11px; --tr-eyebrow: 0.12em; /* mono, uppercase: section index, small labels */
+  --lh-tight: 0.96;
   --lh-head: 1.05;
-  --lh-body: 1.5;
+  --lh-body: 1.55;
 
   /* ---- space (4px base) ---- */
   --s-1: 4px;
@@ -99,47 +168,92 @@
   --s-10: 40px;
   --s-12: 48px;
   --s-16: 64px;
-  --gutter: 20px;
-  --section-gap: 44px;
-  --max-w: 1200px;
+  --s-24: 96px;
+  --gutter: 16px;
+  --section-gap: 64px;
+  --max-w: 1240px;
 
   /* ---- shape ---- */
   --radius: 0;
-  --radius-pill: 999px;
-  --rule: 1px solid var(--hairline);
-  --target: 44px;           /* minimum tap target */
-  --btn-h: 52px;            /* WhatsApp / Call buttons */
+  --radius-pill: 999px;      /* one use only: round icon buttons */
+  --rule: 1px solid var(--line);
+  --target: 44px;
+  --btn-h: 52px;
   --header-h: 60px;
-  --bar-h: 74px;            /* bottom bar incl. padding */
+  --bar-h: 76px;
 
   /* ---- motion ---- */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 150ms;
   --dur: 250ms;
-  --dur-reveal: 600ms;
+  --dur-reveal: 700ms;
 }
 
 @media (min-width: 768px) {
   :root {
     --gutter: 40px;
-    --section-gap: 72px;
+    --section-gap: 112px;
     --t-hero: 88px;  --tr-hero: -4px;
-    --t-d1: 56px;    --tr-d1: -2.4px;
+    --t-d1: 64px;    --tr-d1: -2.8px;
     --t-d2: 40px;    --tr-d2: -1.6px;
     --t-page: 60px;  --tr-page: -2.4px;
-    --t-section: 40px; --tr-section: -1.6px;
+    --t-section: 44px; --tr-section: -1.8px;
+    --t-lede: 20px;
+    --t-eyebrow: 12px;
   }
 }
 @media (min-width: 1024px) {
-  :root { --bar-h: 0px; }
+  :root { --bar-h: 0px; --header-h: 68px; }
 }
 @media (min-width: 1200px) {
   :root {
-    --gutter: 48px;
-    --t-hero: 112px; --tr-hero: -5px;
-    --t-d1: 96px;    --tr-d1: -4px;
+    --gutter: 56px;
+    --t-hero: 120px; --tr-hero: -5.6px;
+    --t-d1: 96px;    --tr-d1: -4.2px;
     --t-page: 72px;  --tr-page: -3px;
     --t-section: 56px; --tr-section: -2.4px;
     --t-sub: 24px;   --tr-sub: -0.7px;
   }
+}
+
+/*
+ * ADMIN stays a LIGHT, dense working tool (decision in docs/frontend-packages-r2.md, package D):
+ * the owner's brother uses it on an iPhone, often in daylight. Same names, light values.
+ * Custom properties that reference others resolve where they are declared, so the legacy
+ * names are redeclared here too.
+ */
+body.admin {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface-1: #f5f5f4;
+  --surface-2: #ffffff;
+  --surface-3: #ededeb;
+  --text: #0a0a0a;
+  --text-2: #333333;
+  --text-muted: #4d4d4d;
+  --line: #dadada;
+  --line-strong: #cfcfcf;
+  --line-input: #8a8a8a;
+  --accent: #0a0a0a;          /* no lime on white: it fails contrast. Lime appears only in the admin top bar. */
+  --accent-ink: #ffffff;
+  --accent-line: #0a0a0a;
+  --danger: #b3261e;
+  --stage: #ededeb;
+  --stage-glow: transparent;
+  --photo-dim: 1;
+  --focus: #0a0a0a;
+  --brand-lime: #d4f542;      /* for the dark admin top bar only */
+  --brand-dark: #0b0b0c;
+
+  --ink: #0a0a0a;
+  --ink-2: #333333;
+  --muted: #4d4d4d;
+  --white: #ffffff;
+  --tile: #f5f5f4;
+  --hairline: #dadada;
+  --hairline-strong: #cfcfcf;
+  --hover-ink: #555555;
+  --rule: 1px solid #dadada;
+  --focus-on-dark: #f2f0eb;
 }

@@ -1,0 +1,59 @@
+---
+/**
+ * Name, mobile number and optional email, the same on every form that saves an enquiry.
+ * No tick box (owner's decision): one plain line says what happens to the details.
+ *
+ * Without JS nothing is saved, so only the name stays (it goes into the WhatsApp message);
+ * the number and email appear once JS runs. src/scripts/enquiry.ts validates and reads them.
+ * The phone and email inputs have NO name attribute on purpose: a no-JS GET form must never
+ * put a phone number in the address bar or the server logs.
+ */
+interface Props {
+  /** Prefix for ids, so two forms on one page never clash. */
+  prefix?: string;
+  nameLabel?: string;
+  /** false on jump-start: nothing may block the green button, so the fields are not marked required. */
+  required?: boolean;
+  /** One short line above the fields (optional). */
+  hint?: string;
+  nameValue?: string;
+}
+const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValue = '' } = Astro.props;
+---
+<fieldset class="enq" data-enq-fields data-required={required ? 'true' : 'false'}>
+  <legend class="eyebrow">Your details</legend>
+  <div class="enq-body">
+  {hint && <p class="enq-hint">{hint}</p>}
+  <div class="enq-field">
+    <label class="field-label" for={`${prefix}-name`}>{nameLabel}{required ? '' : <span class="opt"> (optional)</span>}</label>
+    <input class="input" id={`${prefix}-name`} name="name" value={nameValue} data-enq-name autocomplete="name" autocapitalize="words" maxlength="60" aria-describedby={`${prefix}-name-err`} />
+    <p class="enq-err" id={`${prefix}-name-err`} role="alert" hidden></p>
+  </div>
+  <div class="enq-field js-only">
+    <label class="field-label" for={`${prefix}-phone`}>Mobile number{required ? '' : <span class="opt"> (optional)</span>}</label>
+    <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98765 43210" aria-describedby={`${prefix}-phone-err`} />
+    <p class="enq-err" id={`${prefix}-phone-err`} role="alert" hidden></p>
+  </div>
+  <div class="enq-field js-only">
+    <label class="field-label" for={`${prefix}-email`}>Email <span class="opt">(optional)</span></label>
+    <input class="input" id={`${prefix}-email`} data-enq-email type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby={`${prefix}-email-err`} />
+    <p class="enq-err" id={`${prefix}-email-err`} role="alert" hidden></p>
+  </div>
+  <p class="enq-note js-only">We save these details so the shop can reply and share offers with you.</p>
+  </div>
+</fieldset>
+<style>
+  .enq { border: 0; border-top: var(--rule); padding: 22px 0 0; margin: 0; min-width: 0; }
+  .enq legend { padding: 0; margin-bottom: 14px; }
+  .enq-body { display: flex; flex-direction: column; gap: 18px; }
+  .enq-hint { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
+  .enq-field { display: flex; flex-direction: column; min-width: 0; }
+  .opt { color: var(--text-muted); }
+  .enq-err { margin: 8px 0 0; font-size: var(--t-small); line-height: 1.4; font-weight: 500; color: var(--danger); }
+  .enq-err[hidden] { display: none; }
+  .enq-note { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
+  .input[aria-invalid='true'] { border-color: var(--danger); }
+  .js-only { display: none; }
+  :global(html.js) .js-only { display: flex; }
+  :global(html.js) .enq-note.js-only { display: block; }
+</style>

@@ -3,7 +3,8 @@
  * requestAnimationFrame write per frame, no layout reads while scrolling (geometry is measured
  * once and on resize). Each effect runs only while its section is near the viewport
  * (IntersectionObserver). Numbers come from design-handoff.md (y = scrollY):
- *   disc   translateY(y*0.45) rotate(y*0.25deg) scale(1 + min(1, y/600)*0.25)
+ *   rig    translateY(y*0.45) scale(1 + min(1, y/600)*0.25)   (disc + lime caliper drop and grow)
+ *   disc   rotate(y*0.25deg) inside the rig (the caliper does not spin)
  *   glow   opacity 1 - min(1, y/600)*0.6
  *   text   translateY(y*-0.15) opacity max(0, 1 - y/380)
  *   photo  drifts +-20px against the scroll
@@ -14,6 +15,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const q = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
 
 const heroEl = q('[data-hero]');
+const rig = q('[data-rig]');
 const disc = q('[data-disc]');
 const glow = q('[data-glow]');
 const copy = q('[data-hero-copy]');
@@ -53,9 +55,10 @@ function start() {
 
   const frame = () => {
     queued = false;
-    if (heroOn && disc && glow && copy) {
+    if (heroOn && rig && disc && glow && copy) {
       const p = Math.min(1, y / 600);
-      disc.style.transform = `translate3d(0,${(y * 0.45).toFixed(1)}px,0) rotate(calc(var(--disc-rot) + ${(y * 0.25).toFixed(1)}deg)) scale(${(1 + p * 0.25).toFixed(3)})`;
+      rig.style.transform = `translate3d(0,${(y * 0.45).toFixed(1)}px,0) scale(${(1 + p * 0.25).toFixed(3)})`;
+      disc.style.transform = `rotate(calc(var(--disc-rot) + ${(y * 0.25).toFixed(1)}deg))`;
       glow.style.opacity = (1 - p * 0.6).toFixed(2);
       copy.style.transform = `translate3d(0,${(y * -0.15).toFixed(1)}px,0)`;
       copy.style.opacity = Math.max(0, 1 - y / 380).toFixed(2);

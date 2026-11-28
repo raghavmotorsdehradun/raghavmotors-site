@@ -1,19 +1,25 @@
 ---
 /**
- * HOME. Built from Combined.dc.html (phone) and MockDesktopHome.dc.html (1440).
- * Scroll motion lives in src/scripts/home-motion.ts; all copy about the shop comes from settings,
- * all categories / cars / parts come from the data layer (SAMPLE fixtures or Supabase).
+ * HOME, review round 2 (dark theme). Not search-first: search is the header icon.
+ * Order: hero -> jump-start pointer -> categories -> shop by car (+ featured) -> also at the shop
+ * (accessories, batteries, services) -> workshop band -> reviews -> family + delivery -> visit.
+ * Shop facts come from shop_settings and src/content; categories / cars / parts from the data
+ * layer (SAMPLE fixtures or Supabase). Scroll motion: src/scripts/home-motion.ts.
  */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import CategoryArt from '../components/home/CategoryArt.astro';
 import Icon from '../components/Icon.astro';
+import PartImage from '../components/PartImage.astro';
 import PartNumber from '../components/PartNumber.astro';
 import FitmentChips from '../components/FitmentChips.astro';
 import StockLabel from '../components/StockLabel.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { displayPhone, mapsHref, telHref } from '../lib/format';
+import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
+import { delivery, jumpStart, services, story } from '../content/shop';
+import { googleRating, ratingLine, reviewExcerpts } from '../content/reviews';
+import type { CategoryRow } from '../lib/data/types';
 
 const data = getData();
 const [settings, tree, makes, featuredList] = await Promise.all([
@@ -22,15 +28,41 @@ const [settings, tree, makes, featuredList] = await Promise.all([
   data.getHomeMakes(),
   data.getFeatured(1),
 ]);
-const cats = tree.slice(0, 8);
-const featured = featuredList[0] ?? null;
 const s = settings;
+const alt = altPhone(s);
+
+// Accessories and batteries are things the shop sells: surface their REAL categories when they
+// exist (top level or subcategory). Nothing shows if the shop has no such category.
+const flat: CategoryRow[] = tree.flatMap((c) => [c, ...c.children]);
+const findCat = (re: RegExp) => flat.find((c) => re.test(c.slug));
+const accessories = findCat(/accessor/);
+const batteries = findCat(/batter/);
+const highlight = [accessories, batteries].filter(Boolean) as CategoryRow[];
+const highlightIds = new Set(highlight.map((c) => c.id));
+const cats = tree.filter((c) => !highlightIds.has(c.id)).slice(0, 8);
+
+const featured = featuredList[0] ?? null;
 const banner = s.banner_title ? { title: s.banner_title, text: s.banner_text, href: s.banner_link } : null;
-const catCols = cats.length % 3 === 0 && cats.length % 4 !== 0 ? 3 : 4;
+// desktop columns so the last row is never a lonely tile: 1-5 in one row, 6 and 9 in threes, else fours
+const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 === 0 && cats.length % 4 !== 0 ? 3 : 4;
 const pad2 = (n: number) => String(n).padStart(2, '0');
+let n = 0;
+const idx = () => pad2(++n);
+const shown = reviewExcerpts.slice(0, 4);
+const blurb: Record<string, string> = {};
+if (accessories) blurb[accessories.id] = accessories.description || 'Accessories and car care products.';
+if (batteries) blurb[batteries.id] = batteries.description || 'Battery change and replacement.';
 ---
 <Base settings={settings} headerTone="hero" footerFacts={false}>
   <Hero settings={settings} />
+
+  <a class="js-strip" href={routes.jumpStart}>
+    <span class="wrap js-in">
+      <span class="js-icon" aria-hidden="true"><Icon name="bolt" size={18} stroke={1.8} /></span>
+      <span class="js-text">{jumpStart.pointer}</span>
+      <span class="js-go">Get help <Icon name="arrow-right" size={18} /></span>
+    </span>
+  </a>
 
   {banner && (
     banner.href ? (
@@ -49,20 +81,13 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     )
   )}
 
-  <section id="search" class="wrap search-m" aria-label="Search">
-    <form action={routes.search()} method="get" role="search">
-      <label for="q">Search by part, part number or car</label>
-      <div class="field">
-        <input id="q" name="q" type="search" placeholder="e.g. Swift brake pads, 55810M68K00" autocomplete="off" enterkeyhint="search" />
-        <button type="submit" aria-label="Search"><Icon name="search" size={20} /></button>
-      </div>
-    </form>
-  </section>
-
   {cats.length > 0 && (
     <section class="wrap block" data-reveal aria-labelledby="h-cat">
-      <div class="head-row">
-        <h2 id="h-cat" class="h2">Shop by category</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Parts</p>
+          <h2 id="h-cat" class="t-section">Shop by category</h2>
+        </div>
         <a class="link-arrow head-link" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
       </div>
       <ul class="cats" role="list" style={`--cols:${catCols}`}>
@@ -72,6 +97,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
               <span class="num mono" aria-hidden="true">{pad2(i + 1)}</span>
               <span class="cname">{c.name}</span>
               <span class="cart"><CategoryArt slug={c.slug} /></span>
+              <Icon name="arrow-up-right" size={18} class="cgo" />
             </a>
           </li>
         ))}
@@ -84,38 +110,34 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     <div class="wrap pair" data-pair={makes.length > 0 && featured ? 'two' : 'one'}>
       {makes.length > 0 && (
         <section class="block" data-reveal aria-labelledby="h-car">
-          <h2 id="h-car" class="h2">Shop by car</h2>
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Your car</p>
+              <h2 id="h-car" class="t-section">Shop by car</h2>
+            </div>
+          </div>
           <ul class="makes" role="list">
             {makes.map((m) => (
-              <li><a class="row-link make" href={routes.make(m.slug)}>{m.name} <Icon name="arrow-right" size={18} class="arrow" /></a></li>
+              <li><a class="row-link make" href={routes.make(m.slug)}>{m.name} <Icon name="arrow-right" size={20} class="arrow" /></a></li>
             ))}
-            <li><a class="row-link make all" href={routes.cars}>All cars <Icon name="arrow-right" size={18} class="arrow" /></a></li>
+            <li><a class="row-link make all" href={routes.cars}>All cars <Icon name="arrow-right" size={20} class="arrow" /></a></li>
           </ul>
         </section>
       )}
       {featured && (
         <section class="block feat-block" data-reveal aria-labelledby="h-feat">
-          <h2 id="h-feat" class="h2">On the counter</h2>
+          <p class="eyebrow feat-label">Featured</p>
+          <h2 id="h-feat" class="sr-only">Featured part</h2>
           <a class="feat" href={routes.product(featured.slug)}>
-            <div class="stage" data-feat>
-              {(featured.cover ?? featured.thumb) ? (
-                <img
-                  data-feat-img
-                  src={(featured.cover ?? featured.thumb)!.src}
-                  width={(featured.cover ?? featured.thumb)!.width}
-                  height={(featured.cover ?? featured.thumb)!.height}
-                  alt={(featured.cover ?? featured.thumb)!.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <span class="none">Photo coming</span>
-              )}
+            <div class="feat-stage" data-feat>
+              <div class="feat-img" data-feat-img>
+                <PartImage image={featured.cover ?? featured.thumb} />
+              </div>
             </div>
             <div class="facts">
               <div class="top">
-                <span class="fname">{featured.name}</span>
                 {featured.brand && <span class="brand">{featured.brand}</span>}
+                <span class="fname">{featured.name}</span>
               </div>
               <PartNumber value={featured.partNumber} code={featured.partNumber ? undefined : featured.code} label />
               <FitmentChips fitments={featured.fitments} universal={featured.isUniversal} max={2} />
@@ -127,28 +149,108 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     </div>
   )}
 
+  <section class="wrap block also" data-reveal aria-labelledby="h-also">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;More than parts</p>
+        <h2 id="h-also" class="t-section">Also at the shop</h2>
+      </div>
+    </div>
+    {highlight.length > 0 && (
+      <ul class="hl" role="list" data-count={highlight.length}>
+        {highlight.map((c) => (
+          <li>
+            <a class="hl-tile" href={routes.category(c.slug)}>
+              <span class="hl-art" aria-hidden="true"><CategoryArt slug={c.slug} /></span>
+              <span class="hl-name t-sub">{c.name}</span>
+              <span class="hl-text">{blurb[c.id]}</span>
+              <span class="hl-go">See {c.name.toLowerCase()} <Icon name="arrow-right" size={18} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="svc">
+      <p class="eyebrow">Services</p>
+      <ul role="list" class="svc-list">
+        {services.map((x) => (
+          <li><span class="svc-name">{x.name}</span>{x.text && <span class="svc-text">{x.text}</span>}</li>
+        ))}
+        <li class="svc-js">
+          <a href={routes.jumpStart}><Icon name="bolt" size={16} stroke={1.8} /> Jump start, 24x7 <Icon name="arrow-right" size={16} /></a>
+        </li>
+      </ul>
+      <p class="svc-note">Help is available 24x7 on call.</p>
+    </div>
+  </section>
+
   <section class="band" data-band aria-labelledby="h-band">
     <div class="wrap band-in">
-      <p class="b-label">For workshops and garages</p>
-      <h2 id="h-band" class="b-head" data-band-text>Send the list. We'll have it packed.</h2>
+      <p class="eyebrow">For workshops and garages</p>
+      <h2 id="h-band" class="b-head" data-band-text>Send the list. We'll have it packed<span class="accent">.</span></h2>
       <div class="b-row">
-        <p class="b-copy">One WhatsApp message with your parts list. We check stock, source what's missing and tell you when to collect.</p>
-        <a class="b-link" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
+        <p class="b-copy">One WhatsApp message with your parts list. We check it, pack it and tell you when it is ready to collect.</p>
+        <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
   </section>
 
+  {shown.length > 0 && (
+    <section class="wrap block reviews" data-reveal aria-labelledby="h-rev">
+      <div class="rev-head">
+        <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Reviews</p>
+        <h2 id="h-rev" class="rev-score">
+          <span class="score">{googleRating.rating}</span>
+          <span class="score-text">on Google from {googleRating.count} reviews</span>
+        </h2>
+        <p class="t-label">As of {googleRating.asOf}. Excerpts from 5-star Google reviews, quoted as written.</p>
+        <a class="link-arrow" href={googleRating.url} target="_blank" rel="noopener">{googleRating.linkText} <Icon name="arrow-up-right" size={18} /></a>
+      </div>
+      <ul class="quotes" role="list" aria-label={ratingLine}>
+        {shown.map((r) => (
+          <li>
+            <blockquote>
+              <p>&ldquo;{r.quote}&rdquo;</p>
+            </blockquote>
+            <p class="who">{r.name}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <div class="wrap duo">
+    <section class="block family" data-reveal aria-labelledby="h-fam">
+      <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;The family</p>
+      <h2 id="h-fam" class="t-section">Three generations on Rajpur Road</h2>
+      <ol class="timeline" role="list">
+        {story.timeline.map((t) => (
+          <li><span class="t-mark mono">{t.mark}</span><span class="t-text">{t.text}</span></li>
+        ))}
+      </ol>
+      <p class="range">{story.range}</p>
+    </section>
+    <section class="block areas" data-reveal aria-labelledby="h-areas">
+      <p class="eyebrow"><span class="idx">{idx()}</span>&ensp;Delivery</p>
+      <h2 id="h-areas" class="t-section">Delivered in {delivery.local}<span class="accent">.</span> Sent beyond.</h2>
+      <ul class="places" role="list">
+        {delivery.sentTo.map((p) => <li>{p}</li>)}
+      </ul>
+      <p class="t-label more-places">{delivery.otherText}</p>
+    </section>
+  </div>
+
+  <div class="wrap duo last">
     <section class="block req" data-reveal aria-labelledby="h-req">
-      <h2 id="h-req" class="h2">Not on the shelf?<br />We'll source it.</h2>
+      <h2 id="h-req" class="t-section">Can't find your part?<br />Ask us.</h2>
       <p class="lede">Tell us your car, year and the part. A photo of the old part helps.</p>
-      <a class="bar-outline req-bar" href={routes.request}>Request a part <Icon name="arrow-right" size={18} /></a>
+      <a class="btn-primary req-btn" href={routes.request}>Request a part <Icon name="arrow-right" size={18} /></a>
     </section>
     <section class="block visit" data-reveal aria-labelledby="h-visit">
-      <h2 id="h-visit" class="h2">Visit the counter</h2>
-      <div class="map" aria-hidden="true">
-        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <g fill="none" stroke="#ffffff" stroke-linecap="square">
+      <h2 id="h-visit" class="t-section">Visit the shop</h2>
+      <a class="map" href={mapsHref(s)} target="_blank" rel="noopener" aria-label="Open the shop in Google Maps">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#2b2a28" stroke-linecap="square">
             <path d="M-10 150 L410 118" stroke-width="14" />
             <path d="M150 -10 L190 230" stroke-width="9" />
             <path d="M-10 60 L410 82" stroke-width="5" />
@@ -157,18 +259,23 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
             <path d="M60 -10 L72 230" stroke-width="3" />
             <path d="M345 -10 L352 230" stroke-width="3" />
           </g>
-          <circle cx="200" cy="128" r="22" fill="#0a0a0a" opacity="0.08" />
-          <rect x="192" y="120" width="16" height="16" fill="#0a0a0a" />
-          <rect x="197" y="125" width="6" height="6" fill="#ffffff" />
+          <circle cx="200" cy="128" r="26" fill="#d4f542" opacity="0.12" />
+          <rect x="192" y="120" width="16" height="16" fill="#d4f542" />
+          <rect x="197" y="125" width="6" height="6" fill="#0b0b0c" />
         </svg>
-      </div>
+        <span class="map-label mono">Rajpur Road</span>
+      </a>
       <dl class="facts-dl">
-        <dt>Address</dt><dd>{s.address}</dd>
-        <dt>Counter</dt><dd>{s.hours_text}</dd>
-        <dt>Parts</dt><dd>{s.supply_note}</dd>
-        <dt>Phone</dt><dd><a class="mono ph" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></dd>
+        <dt class="eyebrow">Address</dt><dd>{s.address}</dd>
+        <dt class="eyebrow">Hours</dt><dd>{s.hours_text}</dd>
+        <dt class="eyebrow">Parts</dt><dd>{s.supply_note}</dd>
+        <dt class="eyebrow">Phone</dt>
+        <dd class="phones">
+          <a class="mono ph" href={telHref(s.phone)} data-tap="call" data-source="home">{displayPhone(s.phone)}</a>
+          {alt && <a class="mono ph" href={telHref(alt)} data-tap="call" data-source="home">{displayPhone(alt)}</a>}
+        </dd>
       </dl>
-      <a class="link-arrow dir" href={mapsHref(s)} target="_blank" rel="noopener">Get directions <Icon name="arrow-right" size={18} /></a>
+      <a class="link-arrow dir" href={mapsHref(s)} target="_blank" rel="noopener">Get directions <Icon name="arrow-up-right" size={18} /></a>
     </section>
   </div>
 </Base>
@@ -178,139 +285,175 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <style>
-  /* ---- shared ---- */
-  .block { padding-top: var(--s-10); }
-  .h2 { font-weight: 500; font-size: var(--t-section); line-height: var(--lh-head); letter-spacing: var(--tr-section); margin-bottom: var(--s-4); }
-  .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .block { padding-top: var(--section-gap); }
   .head-link { display: none; }
 
+  /* ---- jump-start pointer: one quiet line, not a takeover ---- */
+  .js-strip {
+    display: block; background: var(--surface-1); color: var(--text); text-decoration: none;
+    border-top: var(--rule); border-bottom: var(--rule);
+  }
+  .js-in { display: flex; align-items: center; gap: 12px; min-height: 60px; padding-block: 10px; }
+  .js-icon {
+    width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--accent-line); color: var(--accent);
+  }
+  .js-text { flex: 1; font-size: var(--t-small); line-height: 1.35; color: var(--text-2); }
+  .js-go { display: none; align-items: center; gap: 8px; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .js-strip::after { content: ''; }
+  @media (hover: hover) { .js-strip:hover .js-go { color: var(--accent); } .js-strip:hover { color: var(--text); } }
+
   /* ---- banner (shop_settings.banner_*) ---- */
-  .banner { display: block; background: var(--tile); border-bottom: var(--rule); color: var(--ink); text-decoration: none; }
+  .banner { display: block; background: var(--surface-2); border-bottom: var(--rule); color: var(--text); text-decoration: none; }
   .banner-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding-block: 10px; }
   .b-text { display: flex; flex-direction: column; font-size: var(--t-small); line-height: 1.4; }
   .b-text strong { font-weight: 600; }
-  .b-sub { color: var(--ink-2); }
+  .b-sub { color: var(--text-2); }
 
-  /* ---- mobile search ---- */
-  .search-m { padding-top: 32px; padding-bottom: 0; }
-  .search-m label { display: block; font-size: var(--t-label); color: var(--muted); margin-bottom: 6px; }
-  .field { display: flex; align-items: center; border-bottom: 1.5px solid var(--ink); height: 52px; }
-  .field input {
-    flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 0; background: transparent;
-    font-size: 17px; outline-offset: 4px;
-  }
-  .field input::placeholder { color: #6b6b6b; opacity: 1; }
-  .field input::-webkit-search-cancel-button { display: none; }
-  .field button { width: var(--target); height: var(--target); margin-right: -12px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; }
-
-  /* ---- categories ---- */
-  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--rule); border-left: var(--rule); }
+  /* ---- categories: labelled bins on a hairline grid ---- */
+  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
   .cats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cat {
     position: relative; display: flex; flex-direction: column; justify-content: space-between;
-    height: 176px; padding: 14px; background: var(--tile);
-    border-right: var(--rule); border-bottom: var(--rule);
-    color: var(--ink); text-decoration: none;
+    height: 176px; padding: 14px; background: var(--surface-1);
+    border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+    color: var(--text); text-decoration: none;
+    transition: background-color var(--dur) var(--ease-out);
   }
-  .num { display: none; }
-  .cname { font-size: 16px; font-weight: 500; letter-spacing: -0.3px; }
-  .cart { align-self: flex-end; display: flex; transition: transform var(--dur) var(--ease-out); }
-  .cart :global(.art) { max-height: 110px; width: auto; }
-  @media (hover: hover) { .cat:hover { background: #efefed; color: var(--ink); } .cat:hover .cart { transform: translateY(-3px); } }
+  .num { font-size: 11px; color: var(--accent); }
+  .cname { font-size: 16px; font-weight: 500; letter-spacing: -0.3px; line-height: 1.2; }
+  .cart { position: absolute; right: 12px; bottom: 12px; display: flex; transition: transform var(--dur) var(--ease-out); }
+  .cart :global(.art) { max-height: 96px; width: auto; }
+  .cat :global(.cgo) { position: absolute; top: 14px; right: 14px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  @media (hover: hover) {
+    .cat:hover { background: var(--surface-2); color: var(--text); }
+    .cat:hover .cart { transform: translateY(-4px); }
+    .cat:hover :global(.cgo) { color: var(--accent); transform: translate(2px, -2px); }
+  }
   .all-cats { font-weight: 500; }
 
   /* ---- shop by car + featured ---- */
   .makes { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
-  .make { font-size: 18px; letter-spacing: -0.4px; }
-  .make.all { font-weight: 500; }
-  .feat-block { padding-top: var(--s-12); }
-  .feat { display: block; color: var(--ink); text-decoration: none; }
-  .stage {
-    height: 300px; background: var(--stage); overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .stage img { width: 100%; height: 100%; object-fit: cover; }
-  .none { font-size: 11px; color: var(--muted); }
-  .facts { padding-top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-  .top { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .make { font-size: 22px; letter-spacing: -0.6px; font-weight: 500; min-height: 60px; }
+  .make.all { font-size: 17px; color: var(--text-2); }
+  .feat-label { margin-bottom: 16px; }
+  .feat { display: block; color: var(--text); text-decoration: none; }
+  .feat:hover { color: var(--text); }
+  .feat-stage { overflow: hidden; aspect-ratio: 1 / 1; max-height: 440px; }
+  .feat-img { height: 100%; transform: scale(1.1); will-change: transform; }
+  .feat-img :global(.stage) { height: 100%; }
+  .facts { padding-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .top { display: flex; flex-direction: column; gap: 4px; }
   .fname { font-size: var(--t-h3); font-weight: 500; letter-spacing: var(--tr-h3); line-height: 1.2; }
-  .brand { font-size: var(--t-small); color: var(--muted); flex-shrink: 0; }
-  .facts :global(.pn) { font-size: var(--t-mono); }
-  @media (hover: hover) { .feat:hover .fname { text-decoration: underline; text-underline-offset: 3px; } }
+  .brand { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  @media (hover: hover) { .feat:hover .fname { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; } }
 
-  /* ---- workshop band ---- */
-  .band { margin-top: var(--s-12); background: var(--band-bg); color: var(--band-ink); overflow: hidden; }
-  .band-in { padding-top: 44px; padding-bottom: 40px; }
-  .b-label { font-size: var(--t-label); color: var(--band-label); margin-bottom: 12px; }
-  .b-head { font-weight: 500; font-size: var(--t-d1); line-height: 1; letter-spacing: var(--tr-d1); white-space: nowrap; }
-  .b-row { display: flex; flex-direction: column; align-items: flex-start; }
-  .b-copy { margin-top: 16px; max-width: 310px; color: var(--band-muted); }
-  .b-link {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; min-height: var(--target);
-    font-weight: 500; text-decoration: none; color: var(--band-ink); border-bottom: 1px solid var(--band-ink);
+  /* ---- also at the shop ---- */
+  .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .hl-tile {
+    position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 6px 16px;
+    min-height: 168px; padding: 18px; background: var(--surface-1); border: 1px solid var(--line-strong);
+    color: var(--text); text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out);
   }
-  .b-link:hover { color: var(--band-ink); }
-  .band :focus-visible { outline-color: var(--focus-on-dark); }
+  .hl-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .hl-art :global(.art) { max-height: 104px; width: auto; }
+  .hl-name { grid-column: 1; }
+  .hl-text { grid-column: 1; color: var(--text-2); font-size: var(--t-small); }
+  .hl-go { grid-column: 1; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; color: var(--text); min-height: var(--target); }
+  @media (hover: hover) { .hl-tile:hover { border-color: var(--accent); color: var(--text); } .hl-tile:hover .hl-go { color: var(--accent); } }
+  .svc { margin-top: 32px; }
+  .svc-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: var(--rule); }
+  .svc-list li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: var(--rule); }
+  .svc-name { font-size: 17px; font-weight: 500; letter-spacing: -0.3px; }
+  .svc-text { font-size: var(--t-small); color: var(--text-2); }
+  .svc-list .svc-js { padding: 0; }
+  .svc-js a { display: flex; align-items: center; gap: 10px; min-height: 52px; color: var(--text); text-decoration: none; font-size: 17px; font-weight: 500; }
+  .svc-js a :global(svg:first-child) { color: var(--accent); }
+  .svc-js a :global(svg:last-child) { margin-left: auto; color: var(--text-muted); }
+  @media (hover: hover) { .svc-js a:hover :global(svg:last-child) { color: var(--accent); } }
+  .svc-note { margin-top: 12px; font-size: var(--t-small); color: var(--text-muted); }
+
+  /* ---- workshop band: the headline slides sideways on scroll ---- */
+  .band { margin-top: var(--section-gap); background: var(--surface-1); border-top: var(--rule); border-bottom: var(--rule); overflow: hidden; }
+  .band-in { padding-top: 56px; padding-bottom: 52px; }
+  .band .eyebrow { margin-bottom: 18px; }
+  .b-head { font-weight: 500; font-size: var(--t-d1); line-height: 1; letter-spacing: var(--tr-d1); white-space: nowrap; will-change: transform; }
+  .b-row { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 22px; }
+  .b-copy { max-width: 34ch; color: var(--text-2); }
+
+  /* ---- reviews ---- */
+  .rev-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .rev-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; font-weight: 500; }
+  .score { font-size: var(--t-d1); letter-spacing: var(--tr-d1); line-height: 1; color: var(--accent); }
+  .score-text { font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; }
+  .quotes { list-style: none; margin: 28px 0 0; padding: 0; border-top: var(--rule); }
+  .quotes li { padding: 20px 0; border-bottom: var(--rule); display: flex; flex-direction: column; gap: 10px; }
+  .quotes blockquote p { font-size: 20px; line-height: 1.3; letter-spacing: -0.4px; font-weight: 500; text-wrap: balance; }
+  .who { font-size: var(--t-small); color: var(--text-muted); } /* names exactly as on Google: no case change */
+  .who::before { content: '— '; }
+
+  /* ---- family + delivery ---- */
+  .family .eyebrow, .areas .eyebrow { margin-bottom: 12px; }
+  .timeline { list-style: none; margin: 24px 0 0; padding: 0; border-top: var(--rule); }
+  .timeline li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 14px 0; border-bottom: var(--rule); align-items: baseline; }
+  .t-mark { font-size: 12px; color: var(--accent); letter-spacing: 0.02em; }
+  .t-text { color: var(--text); }
+  .range { margin-top: 16px; color: var(--text-2); max-width: 44ch; }
+  .places { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .places li { border: 1px solid var(--line-strong); padding: 8px 12px; font-size: 15px; }
+  .more-places { margin-top: 14px; }
 
   /* ---- request + visit ---- */
-  .lede { margin-top: 12px; color: var(--ink-2); }
-  .req-bar { margin-top: 18px; }
-  .map { height: 180px; background: var(--stage); overflow: hidden; }
+  .lede { margin-top: 14px; color: var(--text-2); max-width: 40ch; }
+  .req-btn { margin-top: 22px; }
+  .map { position: relative; display: block; height: 180px; background: var(--surface-1); border: 1px solid var(--line); overflow: hidden; margin-top: 20px; }
   .map svg { width: 100%; height: 100%; }
-  .facts-dl { margin: 16px 0 0; display: grid; grid-template-columns: 96px 1fr; row-gap: 12px; font-size: 15px; line-height: 1.45; }
-  .facts-dl dt { color: var(--muted); }
-  .facts-dl dd { margin: 0; }
-  .ph { font-size: var(--t-small); color: var(--ink); display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .map-label { position: absolute; left: 12px; bottom: 10px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .facts-dl { margin: 18px 0 0; display: grid; grid-template-columns: 92px 1fr; row-gap: 14px; column-gap: 12px; font-size: 15px; line-height: 1.45; align-items: baseline; }
+  .facts-dl dd { margin: 0; color: var(--text); }
+  .phones { display: flex; flex-direction: column; margin-block: -10px; }
+  .phones .ph { margin-block: 0; padding-block: 10px; }
+  .ph { font-size: var(--t-small); color: var(--text); text-decoration: none; display: inline-block; padding-block: 12px; margin-block: -12px; }
   .dir { margin-top: 18px; }
-  .duo { padding-bottom: 32px; }
-  .duo .visit { padding-top: 44px; }
+  .duo.last { padding-bottom: 8px; }
 
   /* ---- 768 and up ---- */
   @media (min-width: 768px) {
-    .search-m { display: none; }
-    .block { padding-top: 72px; }
-    .head-row { margin-bottom: 28px; }
-    .head-row .h2 { margin-bottom: 0; }
+    .js-go { display: inline-flex; }
+    .js-text { font-size: 15px; }
     .head-link { display: inline-flex; }
     .all-cats { display: none; }
     .cats { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
     .cats li:last-child:nth-child(odd) { grid-column: auto; }
-    .cat { height: 260px; padding: 22px; }
-    .num { display: block; font-size: 12px; color: var(--muted); }
-    .cart { position: absolute; top: 22px; right: 22px; align-self: auto; }
-    .cart :global(.art) { max-height: 84px; }
+    .cat { height: 300px; padding: 24px; }
+    .num { font-size: 12px; }
     .cname { font-size: 24px; letter-spacing: -0.8px; }
-    .make { min-height: 60px; font-size: 22px; letter-spacing: -0.6px; }
-    .feat-block { padding-top: 72px; }
-    .stage { height: 360px; }
-    .fname { font-size: 24px; letter-spacing: -0.6px; }
-    .band { margin-top: 112px; }
-    .band-in { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 20px; }
-    .b-label { font-size: 15px; margin: 0; }
-    .b-head { line-height: 0.95; }
-    .b-row { flex-direction: row; align-items: flex-end; gap: 48px; flex-wrap: wrap; margin-top: 12px; }
-    .b-copy { margin: 0; max-width: 520px; font-size: 18px; }
-    .b-link { margin: 0; font-size: 17px; }
-    .lede { font-size: 18px; max-width: 480px; margin-top: 16px; }
-    .req-bar { display: inline-flex; gap: 40px; min-height: 56px; padding: 0 20px; font-size: 17px; margin-top: 24px; }
+    .cart { right: 24px; bottom: 24px; }
+    .cart :global(.art) { max-height: 120px; }
+    .cat :global(.cgo) { top: 24px; right: 24px; }
+    .make { min-height: 72px; font-size: 30px; letter-spacing: -1px; }
+    .hl[data-count='2'] { grid-template-columns: 1fr 1fr; }
+    .hl-tile { min-height: 240px; padding: 28px; }
+    .hl-art :global(.art) { max-height: 150px; }
+    .svc { display: grid; grid-template-columns: 220px 1fr; gap: 24px; margin-top: 48px; }
+    .svc-list { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+    .svc-note { grid-column: 2; margin-top: 0; }
+    .band-in { padding-top: 104px; padding-bottom: 104px; }
+    .band .eyebrow { margin-bottom: 28px; }
+    .b-row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px; margin-top: 36px; }
+    .b-copy { font-size: var(--t-lede); }
+    .reviews { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+    .quotes { margin-top: 0; }
+    .quotes blockquote p { font-size: 26px; letter-spacing: -0.7px; }
+    .lede { font-size: var(--t-lede); }
     .map { height: 220px; }
-    .facts-dl { grid-template-columns: 120px 1fr; row-gap: 10px; font-size: 16px; }
-    .duo { padding-bottom: 96px; }
+    .facts-dl { grid-template-columns: 120px 1fr; font-size: 16px; }
   }
   @media (min-width: 1024px) {
-    .h2 { line-height: 1; margin-bottom: 20px; }
-    .pair[data-pair='two'] { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
-    .pair .block { padding-top: 96px; }
-    .pair .feat-block { padding-top: 96px; }
-    .block { padding-top: 96px; }
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-top: 96px; }
-    .duo .block { padding-top: 0; }
-    .duo .req { display: flex; flex-direction: column; align-items: flex-start; }
-    .duo .req .h2 { margin-bottom: 16px; }
-    .duo .req .lede { margin-top: 0; }
-    .visit .h2 { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .visit { display: flex; flex-direction: column; gap: 16px; }
-    .visit .facts-dl { margin: 0; }
-    .visit .dir { align-self: flex-start; margin: 0; }
+    .pair[data-pair='two'] { display: grid; grid-template-columns: 7fr 5fr; gap: 96px; align-items: start; }
+    .feat-block { padding-top: calc(var(--section-gap) + 8px); }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+    .duo.last { padding-top: 0; }
   }
 </style>

@@ -26,6 +26,9 @@ select tests.throws($$insert into public.enquiry_taps (channel, page_path) value
 select tests.lives($$insert into public.enquiry_taps (channel, page_path) values ('call', '/' || repeat('a', 199))$$, 'page_path of 200 characters accepted');
 select tests.throws($$insert into public.enquiry_taps (channel, page_path) values ('call', '/' || repeat('a', 200))$$, '23514', 'page_path of 201 characters refused');
 select tests.throws($$insert into public.enquiry_taps (channel, source, page_path) values ('call', 'banana', '/x')$$, '23514', 'unknown source refused');
+select tests.eq(tests.rows($$insert into public.enquiry_taps (channel, source, page_path) values ('call', 'jump_start', '/jump-start')$$)::text, '1', 'source jump_start accepted (the /jump-start page)');
+select tests.eq((select string_agg(v, ',' order by v) from (select unnest(regexp_matches(pg_get_constraintdef(oid), '''([a-z_]+)''', 'g')) v from pg_constraint where conname = 'enquiry_taps_source_check') x),
+  'cant_find,contact,header,home,jump_start,other,product,sticky_bar,workshops', 'tap sources are exactly the 9 in EnquirySource');
 select tests.throws($$insert into public.enquiry_taps (channel, page_path) values ('email', '/x')$$, '22P02', 'unknown channel refused');
 select tests.throws($$insert into public.enquiry_taps (page_path) values ('/x')$$, '23502', 'missing channel refused');
 rollback;

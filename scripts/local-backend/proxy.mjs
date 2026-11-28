@@ -2,6 +2,10 @@
 //   /rest/v1/*     -> PostgREST (real RLS, real grants)
 //   /auth/v1/*     -> STUB: two fixed local users, HS256 tokens (not GoTrue)
 //   /storage/v1/*  -> minimal on-disk implementation under .local-backend/storage/
+//                     Public buckets: anyone reads; admin/service write.
+//                     PRIVATE bucket enquiry-photos: uploads, reads and signed
+//                     URLs are decided by the REAL storage.objects policies, run
+//                     in Postgres as the caller's role (like the Storage server).
 // LOCAL ONLY. Never expose this beyond 127.0.0.1.
 import http from 'node:http';
 import { readFileSync, mkdirSync, writeFileSync, existsSync, readdirSync, statSync, rmSync } from 'node:fs';
@@ -25,10 +29,27 @@ function mirror(sqlText, vars) {
   execFileSync('psql', [...args, dbUrl], { input: sqlText, stdio: ['pipe', 'ignore', 'pipe'] });
 }
 
-// Same limits as supabase/migrations/20261128000400_storage.sql
+// Run SQL in Postgres AS THE CALLER (role + JWT claims, like PostgREST and the
+// Storage server do), so storage.objects RLS decides. Returns { ok, out, err }.
+function dbAs(claims, sqlText, vars) {
+  if (!dbUrl) return { ok: false, err: 'LB_DATABASE_URL not set' };
+  const role = ['anon', 'authenticated', 'service_role'].includes(claims?.role) ? claims.role : 'anon';
+  const args = ['-X', '-q', '-t', '-A', '-v', 'ON_ERROR_STOP=1', '-v', `r=${role}`, '-v', `c=${JSON.stringify(claims || { role: 'anon' })}`];
+  for (const [k, v] of Object.entries(vars)) args.push('-v', `${k}=${v}`);
+  const script = `begin;\nselect set_config('request.jwt.claims', :'c', true) \\g /dev/null\nset local role :"r";\n${sqlText}\ncommit;\n`;
+  try {
+    const out = execFileSync('psql', [...args, dbUrl], { input: script, stdio: ['pipe', 'pipe', 'pipe'] }).toString();
+    return { ok: true, out: out.trim() };
+  } catch (e) {
+    return { ok: false, err: String(e.stderr || e.message) };
+  }
+}
+
+// Same limits as supabase/migrations/20261128000400_storage.sql and ..0600_enquiries.sql
 const BUCKETS = {
   'product-images': { max: 400000, mime: ['image/webp', 'image/jpeg'] },
   'site-images': { max: 600000, mime: ['image/webp', 'image/jpeg', 'image/svg+xml', 'image/png'] },
+  'enquiry-photos': { max: 400000, mime: ['image/webp', 'image/jpeg'], private: true },
 };
 const PASSWORDS = { 'admin@local.test': secrets.adminPassword, 'visitor@local.test': secrets.visitorPassword };
 
@@ -63,6 +84,13 @@ function bearer(req) {
   const a = req.headers.authorization || '';
   if (/^bearer /i.test(a)) return a.slice(7).trim();
   return null;
+}
+
+// Claims of the caller: Bearer token, else a JWT apikey, else plain anon.
+function callerClaims(req) {
+  const t = bearer(req) || (typeof req.headers.apikey === 'string' && req.headers.apikey.split('.').length === 3 ? req.headers.apikey : null);
+  if (!t) return { role: 'anon' };
+  return verify(t, secrets.jwtSecret);   // null = bad or expired token
 }
 
 // ---------------------------------------------------------------- REST
@@ -167,9 +195,141 @@ function walk(root, rel = '') {
   return out;
 }
 
+const notFound = (req, res) => json(req, res, 400, { statusCode: '404', error: 'not_found', message: 'Object not found' });
+
+function sendFile(req, res, full, cache) {
+  cors(req, res);
+  res.writeHead(200, { 'content-type': MIME_BY_EXT[full.split('.').pop().toLowerCase()] || 'application/octet-stream', 'cache-control': cache });
+  return res.end(req.method === 'HEAD' ? undefined : readFileSync(full));
+}
+
+// Can this caller SELECT the object (RLS)? Used for private reads and signing.
+function canRead(claims, bucket, name) {
+  const r = dbAs(claims, `select count(*) from storage.objects where bucket_id = :'b' and name = :'n';`, { b: bucket, n: name });
+  return r.ok && r.out === '1';
+}
+
+const signToken = (bucket, name, expiresIn) => {
+  const now = Math.floor(Date.now() / 1000);
+  return sign({ url: `${bucket}/${name}`, iat: now, exp: now + Math.max(1, Math.min(Number(expiresIn) || 60, 7 * 86400)) }, secrets.jwtSecret);
+};
+const signedPath = (bucket, name, expiresIn) => `/object/sign/${bucket}/${name.split('/').map(encodeURIComponent).join('/')}?token=${signToken(bucket, name, expiresIn)}`;
+
+// Private buckets: everything goes through the caller's own RLS.
+async function handlePrivate(req, res, url, p) {
+  let m;
+  // Signed URL download: GET /object/sign/<bucket>/<path>?token=...
+  if ((m = p.match(/^\/object\/sign\/([^/]+)\/(.+)$/)) && (req.method === 'GET' || req.method === 'HEAD')) {
+    const [, bucket, name] = m;
+    const c = verify(url.searchParams.get('token'), secrets.jwtSecret);
+    if (!c || c.url !== `${bucket}/${name}`) return json(req, res, 400, { statusCode: '400', error: 'InvalidJWT', message: 'invalid signature or expired' });
+    const sp = safePath(bucket, name);
+    if (!sp || !existsSync(sp.full)) return notFound(req, res);
+    return sendFile(req, res, sp.full, 'private, max-age=60');
+  }
+  const claims = callerClaims(req);
+  if (!claims) return json(req, res, 400, { statusCode: '403', error: 'Unauthorized', message: 'invalid JWT' });
+
+  // Create signed URLs: POST /object/sign/<bucket>/<path> {expiresIn} or /object/sign/<bucket> {expiresIn, paths}
+  if ((m = p.match(/^\/object\/sign\/([^/]+)(?:\/(.+))?$/)) && req.method === 'POST') {
+    const [, bucket, one] = m;
+    const b = JSON.parse((await readBody(req)).toString() || '{}');
+    if (one) {
+      if (!canRead(claims, bucket, one)) return notFound(req, res);
+      return json(req, res, 200, { signedURL: signedPath(bucket, one, b.expiresIn) });
+    }
+    const out = (b.paths || []).map((path) => canRead(claims, bucket, path)
+      ? { error: null, path, signedURL: signedPath(bucket, path, b.expiresIn) }
+      : { error: 'Either the object does not exist or you do not have access to it', path, signedURL: null });
+    return json(req, res, 200, out);
+  }
+
+  // Public URL of a private bucket: refused, like the real server.
+  if ((m = p.match(/^\/object\/public\/([^/]+)\/(.+)$/))) return json(req, res, 400, { statusCode: '404', error: 'not_found', message: 'Bucket not found' });
+
+  // Authenticated download: GET /object/authenticated/<bucket>/<path> or /object/<bucket>/<path>
+  if ((m = p.match(/^\/object\/(?:authenticated\/)?([^/]+)\/(.+)$/)) && (req.method === 'GET' || req.method === 'HEAD')) {
+    const [, bucket, name] = m;
+    const sp = safePath(bucket, name);
+    if (!sp || !existsSync(sp.full) || !canRead(claims, bucket, name)) return notFound(req, res);
+    return sendFile(req, res, sp.full, 'private, no-store');
+  }
+
+  // List: POST /object/list/<bucket> {prefix}. Rows the caller may SELECT.
+  if ((m = p.match(/^\/object\/list\/([^/]+)$/)) && req.method === 'POST') {
+    const bucket = m[1];
+    const b = JSON.parse((await readBody(req)).toString() || '{}');
+    const pre = String(b.prefix || '').replace(/^\/+/, '').replace(/([^/])$/, '$1/');
+    const r = dbAs(claims, `select coalesce(json_agg(json_build_object('name', substr(name, length(:'p') + 1), 'id', id, 'created_at', created_at, 'updated_at', updated_at, 'last_accessed_at', last_accessed_at, 'metadata', metadata) order by name), '[]') from storage.objects where bucket_id = :'b' and name like :'p' || '%';`, { b: bucket, p: pre === '/' ? '' : pre });
+    if (!r.ok) return json(req, res, 400, { statusCode: '400', error: 'error', message: r.err.split('\n')[0] });
+    return json(req, res, 200, JSON.parse(r.out || '[]'));
+  }
+
+  // Delete: DELETE /object/<bucket> {prefixes}. Only rows RLS lets the caller delete.
+  if ((m = p.match(/^\/object\/([^/]+)$/)) && req.method === 'DELETE') {
+    const bucket = m[1];
+    const b = JSON.parse((await readBody(req)).toString() || '{}');
+    const removed = [];
+    for (const name of b.prefixes || []) {
+      const sp = safePath(bucket, name); if (!sp) continue;
+      const r = dbAs(claims, `delete from storage.objects where bucket_id = :'b' and name = :'n' returning name;`, { b: bucket, n: name });
+      if (r.ok && r.out) { if (existsSync(sp.full)) rmSync(sp.full); removed.push({ name, bucket_id: bucket }); }
+    }
+    return json(req, res, 200, removed);
+  }
+
+  // Upload: POST (new) or PUT/x-upsert (overwrite, needs an UPDATE policy: none exists).
+  if ((m = p.match(/^\/object\/([^/]+)\/(.+)$/)) && (req.method === 'POST' || req.method === 'PUT')) {
+    const [, bucket, name] = m;
+    const cfg = BUCKETS[bucket];
+    const got = await readUpload(req, res); if (!got) return;
+    const { data, mime } = got;
+    if (data.length > cfg.max) return json(req, res, 413, { statusCode: '413', error: 'Payload too large', message: `The object exceeded the maximum allowed size (${cfg.max} bytes)` });
+    if (!cfg.mime.includes(mime)) return json(req, res, 415, { statusCode: '415', error: 'invalid_mime_type', message: `mime type ${mime} is not supported` });
+    const sp = safePath(bucket, name); if (!sp) return json(req, res, 400, { message: 'invalid path' });
+    const upsert = req.method === 'PUT' || req.headers['x-upsert'] === 'true';
+    const r = dbAs(claims, `insert into storage.objects (bucket_id, name, metadata) values (:'b', :'n', jsonb_build_object('size', :'s'::bigint, 'mimetype', :'m'))${upsert ? ` on conflict (bucket_id, name) do update set metadata = excluded.metadata, updated_at = now()` : ''};`,
+      { b: bucket, n: name, s: data.length, m: mime });
+    if (!r.ok) {
+      if (/duplicate key/.test(r.err)) return json(req, res, 400, { statusCode: '409', error: 'Duplicate', message: 'The resource already exists' });
+      if (/row-level security|permission denied/.test(r.err)) return json(req, res, 400, { statusCode: '403', error: 'Unauthorized', message: 'new row violates row-level security policy' });
+      return json(req, res, 400, { statusCode: '400', error: 'error', message: r.err.split('\n')[0] });
+    }
+    mkdirSync(dirname(sp.full), { recursive: true }); writeFileSync(sp.full, data);
+    return json(req, res, 200, { Id: `${bucket}/${name}`, Key: `${bucket}/${name}` });
+  }
+  return json(req, res, 501, { statusCode: '501', error: 'not_implemented_locally', message: `Local storage stub: ${req.method} ${p} is not implemented for private buckets` });
+}
+
+// Body of an upload: raw bytes, or supabase-js's FormData with one file part.
+async function readUpload(req, res) {
+  const ct = (req.headers['content-type'] || '').split(';')[0];
+  if (ct !== 'multipart/form-data') return { data: await readBody(req, 2_000_000), mime: ct };
+  const raw = await readBody(req, 2_000_000);
+  const boundary = '--' + /boundary=(.+)$/.exec(req.headers['content-type'])[1];
+  const sepB = Buffer.from(boundary);
+  let start = raw.indexOf(sepB) + sepB.length;
+  let end = raw.indexOf(sepB, start);
+  while (end > -1) {
+    const part = raw.subarray(start + 2, end - 2);
+    const hdrEnd = part.indexOf('\r\n\r\n');
+    const hdr = part.subarray(0, hdrEnd).toString();
+    if (/filename=/.test(hdr)) return { data: part.subarray(hdrEnd + 4), mime: (/content-type:\s*([^\r\n]+)/i.exec(hdr) || [])[1] };
+    start = end + sepB.length; end = raw.indexOf(sepB, start);
+  }
+  json(req, res, 400, { statusCode: '400', error: 'invalid_request', message: 'no file in multipart body' });
+  return null;
+}
+
+const bucketOf = (p) => {
+  const m = p.match(/^\/object\/(?:(?:public|authenticated|sign|list)\/)?([^/]+)/);
+  return m ? m[1] : null;
+};
+
 async function handleStorage(req, res, url) {
   const p = decodeURIComponent(url.pathname.replace(/^\/storage\/v1/, ''));
   let m;
+  if (BUCKETS[bucketOf(p)]?.private) return handlePrivate(req, res, url, p);
   // Public read: any path returns a placeholder unless a real file was uploaded.
   if ((m = p.match(/^\/object\/(?:public\/)?([^/]+)\/(.+)$/)) && (req.method === 'GET' || req.method === 'HEAD') && (p.startsWith('/object/public/') || !p.startsWith('/object/list/'))) {
     const [, bucket, path] = m;
@@ -223,24 +383,8 @@ async function handleStorage(req, res, url) {
   if ((m = p.match(/^\/object\/([^/]+)\/(.+)$/)) && (req.method === 'POST' || req.method === 'PUT')) {
     const [, bucket, path] = m;
     const cfg = BUCKETS[bucket]; if (!cfg) return json(req, res, 404, { statusCode: '404', error: 'Bucket not found', message: 'Bucket not found' });
-    const ct = (req.headers['content-type'] || '').split(';')[0];
-    let data, mime;
-    if (ct === 'multipart/form-data') {
-      // supabase-js sends FormData with one file part. Minimal parser.
-      const raw = await readBody(req, 2_000_000);
-      const boundary = '--' + /boundary=(.+)$/.exec(req.headers['content-type'])[1];
-      const sep = Buffer.from(boundary);
-      let start = raw.indexOf(sep) + sep.length;
-      let end = raw.indexOf(sep, start);
-      while (end > -1) {
-        const part = raw.subarray(start + 2, end - 2);
-        const hdrEnd = part.indexOf('\r\n\r\n');
-        const hdr = part.subarray(0, hdrEnd).toString();
-        if (/filename=/.test(hdr)) { data = part.subarray(hdrEnd + 4); mime = (/content-type:\s*([^\r\n]+)/i.exec(hdr) || [])[1]; break; }
-        start = end + sep.length; end = raw.indexOf(sep, start);
-      }
-      if (!data) return json(req, res, 400, { statusCode: '400', error: 'invalid_request', message: 'no file in multipart body' });
-    } else { data = await readBody(req, 2_000_000); mime = ct; }
+    const got = await readUpload(req, res); if (!got) return;
+    const { data, mime } = got;
     if (data.length > cfg.max) return json(req, res, 413, { statusCode: '413', error: 'Payload too large', message: `The object exceeded the maximum allowed size (${cfg.max} bytes)` });
     if (!cfg.mime.includes(mime)) return json(req, res, 415, { statusCode: '415', error: 'invalid_mime_type', message: `mime type ${mime} is not supported` });
     const sp = safePath(bucket, path); if (!sp) return json(req, res, 400, { message: 'invalid path' });
@@ -251,7 +395,7 @@ async function handleStorage(req, res, url) {
     return json(req, res, 200, { Id: `${bucket}/${path}`, Key: `${bucket}/${path}` });
   }
 
-  return json(req, res, 501, { statusCode: '501', error: 'not_implemented_locally', message: `Local storage stub: ${req.method} ${p} is not implemented (only public GET, upload, list, remove)` });
+  return json(req, res, 501, { statusCode: '501', error: 'not_implemented_locally', message: `Local storage stub: ${req.method} ${p} is not implemented (only public GET, upload, list, remove; private buckets also signed URLs)` });
 }
 
 // ---------------------------------------------------------------- server

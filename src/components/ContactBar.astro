@@ -1,5 +1,8 @@
 ---
-/** Fixed bottom bar on every public page: Ask on WhatsApp + Call the shop (handoff: "Bottom bar"). */
+/**
+ * Fixed bottom bar on every public page (phone and tablet): Ask on WhatsApp (solid green) +
+ * Call the shop (solid warm white). Desktop: the header carries both, so the bar goes.
+ */
 import ContactLink from './ContactLink.astro';
 import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import type { ShopSettings } from '../lib/data/types';
@@ -26,10 +29,9 @@ const { settings, text = GENERAL_MESSAGE, productId = null } = Astro.props;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
-    background: var(--white);
-    border-top: var(--rule);
+    background: rgba(19, 19, 21, 0.97);
+    border-top: 1px solid var(--line-strong);
   }
-  /* Desktop: the header carries the phone number and a WhatsApp button, so the bar goes. */
   @media (min-width: 1024px) {
     .contact-bar { display: none; }
   }

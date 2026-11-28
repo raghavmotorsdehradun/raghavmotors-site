@@ -1,7 +1,7 @@
 ---
 /**
- * Photo stage: CSS scroll-snap swipe gallery on stage grey (MockProduct: 1:1, line indicators,
- * mono "1 / 4"). Works with no JS (swipe); gallery.ts adds the counter, indicators and arrow keys.
+ * Photo stage: CSS scroll-snap swipe gallery on the graphite stage (1:1, line indicators in a strip
+ * under the photo, mono "1 / 4"). Works with no JS (swipe); gallery.ts adds the counter, indicators and arrow keys.
  */
 import PartImage from '../PartImage.astro';
 import type { ImageRef } from '../../lib/data/types';
@@ -50,7 +50,8 @@ const many = images.length > 1;
   )}
 </div>
 <style>
-  .gallery { position: relative; background: var(--stage); }
+  /* Graphite stage with a soft top spotlight; real photos fill the square as a lit plate. */
+  .gallery { position: relative; background: radial-gradient(120% 60% at 50% 0%, var(--stage-glow), transparent 70%), var(--stage); }
   .track {
     display: flex; margin: 0; padding: 0; list-style: none;
     overflow-x: auto; scroll-snap-type: x mandatory;
@@ -59,26 +60,26 @@ const many = images.length > 1;
   }
   .track::-webkit-scrollbar { display: none; }
   .track:focus-visible { outline-offset: -3px; }
-  .slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 1 / 1; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; }
-  /* Indicators and counter need JS; hidden without it so they never lie. */
-  /* Overlaid on the bottom of the stage (MockProduct), so the facts start higher on a phone. */
+  .slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 1 / 1; background: var(--photo-plate); }
+  .slide:has(img[src^='/sample/']) { background: var(--stage); }
+  .slide::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(242, 240, 235, 0.06); }
+  .slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--photo-dim)); }
+  /* Indicators and counter need JS; hidden without it so they never lie. They sit in a strip
+     under the photo, on the stage, so the mono counter never lands on a light photo. */
   .ui {
     display: none; align-items: center; justify-content: space-between;
-    position: absolute; left: 0; right: 0; bottom: 0;
     padding: 0 var(--gutter) 0 calc(var(--gutter) - 6px);
-    pointer-events: none;
+    border-top: 1px solid var(--line);
   }
-  .ui .dot { pointer-events: auto; }
-  @media (min-width: 900px) { .ui { padding-inline: 14px 20px; } }
+  @media (min-width: 900px) { .ui { padding-inline: 8px 16px; } }
   :global(.js) .ui { display: flex; }
-  .dots { display: flex; margin-left: -6px; }
-  .dot { all: unset; box-sizing: border-box; cursor: pointer; width: 30px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .dots { display: flex; }
+  .dot { all: unset; box-sizing: border-box; cursor: pointer; width: 34px; height: 44px; display: flex; align-items: center; justify-content: center; }
   .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-  .dot span { display: block; width: 18px; height: 2px; background: #b5b5b3; }
-  .dot[aria-current='true'] span { background: var(--ink); }
-  .count { font-size: 12px; color: var(--muted); }
-  .dots { margin-left: 0; }
+  .dot span { display: block; width: 22px; height: 2px; background: var(--line-input); transition: background var(--dur-fast); }
+  .dot[aria-current='true'] span { background: var(--accent); }
+  @media (hover: hover) { .dot:hover span { background: var(--text-2); } }
+  .count { font-size: 12px; color: var(--text-muted); letter-spacing: 0.08em; }
 </style>
 <script>
   import '../../scripts/gallery';

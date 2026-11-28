@@ -7,7 +7,9 @@ import Placeholder from '../components/enquiry/Placeholder.astro';
 import Icon from '../components/Icon.astro';
 import { getData } from '../lib/data';
 import { SAMPLE_MODE } from '../lib/config';
-import { displayPhone, mapsHref, telHref } from '../lib/format';
+import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
+import { jumpStart, services } from '../content/shop';
+import { googleRating, ratingLine, reviewExcerpts } from '../content/reviews';
 import { routes } from '../lib/routes';
 import { GENERAL_MESSAGE } from '../lib/whatsapp';
 
@@ -15,8 +17,9 @@ const settings = await getData().getSettings();
 const socials = [
   settings.instagram_url && { href: settings.instagram_url, label: 'Instagram' },
   settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
-  settings.google_profile_url && { href: settings.google_profile_url, label: 'Google reviews' },
 ].filter(Boolean) as { href: string; label: string }[];
+const alt = altPhone(settings);
+const excerpts = reviewExcerpts.slice(0, 4);
 ---
 <Base
   footerFacts={false}
@@ -28,27 +31,46 @@ const socials = [
   <div class="wrap layout">
     <div class="intro">
       {SAMPLE_MODE && <Placeholder label="Shop front photo (needed)" height={240} />}
-      <h1 class="t-page">The counter on Rajpur Road</h1>
+      <p class="eyebrow">About and contact</p>
+      <h1 class="t-page">The shop on Rajpur Road</h1>
       <div class="about">
-        <p>Three generations at the parts counter. The family business began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the counter.</p>
-        <p>We keep genuine parts and parts from company-approved makers, from budget to premium, and we source what is not on the shelf.</p>
+        <p>A third-generation family business. It began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the shop.</p>
+        <p>We keep genuine parts and parts from company-approved makers, from budget to premium. Can't find your part? Ask us.</p>
         <p>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
       </div>
+
+      <section class="services" aria-labelledby="svc-h">
+        <h2 id="svc-h" class="eyebrow">Also at the shop</h2>
+        <ul role="list">
+          {services.map((x) => <li>{x.name}</li>)}
+        </ul>
+      </section>
     </div>
 
     <div class="detail">
       <MapPanel settings={settings} />
       <dl class="facts">
-        <div><dt>Address</dt><dd>{settings.address}</dd></div>
-        <div><dt>Counter</dt><dd>{settings.hours_text}</dd></div>
-        <div><dt>Parts</dt><dd>{settings.supply_note}</dd></div>
-        <div><dt>Phone</dt><dd><a class="mono" href={telHref(settings.phone)} data-tap="call" data-source="contact">{displayPhone(settings.phone)}</a></dd></div>
+        <div><dt class="eyebrow">Address</dt><dd>{settings.address}</dd></div>
+        <div><dt class="eyebrow">Hours</dt><dd>{settings.hours_text}</dd></div>
+        <div><dt class="eyebrow">Parts</dt><dd>{settings.supply_note}</dd></div>
+        <div>
+          <dt class="eyebrow">Phone</dt>
+          <dd class="phones">
+            <a class="mono" href={telHref(settings.phone)} data-tap="call" data-source="contact">{displayPhone(settings.phone)}</a>
+            {alt && <a class="mono" href={telHref(alt)} data-tap="call" data-source="contact">{displayPhone(alt)}</a>}
+          </dd>
+        </div>
       </dl>
       <a class="link-arrow" href={mapsHref(settings)} target="_blank" rel="noopener">Get directions <Icon name="arrow-up-right" size={18} /></a>
       <div class="cta">
         <ContactLink channel="whatsapp" source="contact" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
         <ContactLink channel="call" source="contact" phone={settings.phone} />
       </div>
+      <a class="jump" href={routes.jumpStart}>
+        <Icon name="bolt" size={18} stroke={1.8} class="bolt" />
+        <span>{jumpStart.pointer}</span>
+        <Icon name="arrow-right" size={18} class="arrow" />
+      </a>
       {socials.length > 0 && (
         <ul class="socials" role="list">
           {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
@@ -56,27 +78,70 @@ const socials = [
       )}
     </div>
   </div>
+
+  {excerpts.length > 0 && (
+    <section class="wrap reviews" aria-labelledby="rev-h">
+      <div class="rev-head">
+        <p class="eyebrow">Reviews</p>
+        <h2 id="rev-h" class="rev-score">
+          <span class="score">{googleRating.rating}</span>
+          <span class="score-text">on Google from {googleRating.count} reviews</span>
+        </h2>
+        <p class="t-label">As of {googleRating.asOf}. Excerpts from 5-star Google reviews, quoted as written.</p>
+        <a class="link-arrow" href={googleRating.url} target="_blank" rel="noopener">{googleRating.linkText} <Icon name="arrow-up-right" size={18} /></a>
+      </div>
+      <ul class="quotes" role="list" aria-label={ratingLine}>
+        {excerpts.map((r) => (
+          <li>
+            <blockquote><p>&ldquo;{r.quote}&rdquo;</p></blockquote>
+            <p class="who">{r.name}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
 <style>
-  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 20px; }
+  .layout { display: flex; flex-direction: column; gap: 40px; padding-top: 24px; }
   .intro { display: flex; flex-direction: column; gap: 18px; }
-  .about { display: flex; flex-direction: column; gap: 12px; max-width: 60ch; line-height: 1.5; }
-  .story { font-size: 14px; line-height: 1.45; background: #fff4c2; padding: 10px 12px; }
-  .story .mono { font-size: 11px; border: 1px solid var(--ink); padding: 1px 4px; margin-right: 6px; }
-  .detail { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+  .intro .eyebrow { margin-top: 6px; }
+  .about { display: flex; flex-direction: column; gap: 14px; max-width: 58ch; line-height: var(--lh-body); color: var(--text-2); }
+  .services { margin-top: 14px; }
+  .services ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: var(--rule); }
+  .services li { padding: 11px 0; border-bottom: var(--rule); color: var(--text-2); font-size: 15px; }
+  .detail { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }
   .detail .link-arrow { align-self: flex-start; }
-  .facts { border-top: 1px solid var(--ink); }
-  .facts > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-bottom: var(--rule); line-height: 1.4; }
-  dt { color: var(--muted); font-size: 14px; padding-top: 1px; }
-  dd { overflow-wrap: anywhere; }
-  dd a { text-decoration: none; font-size: 16px; display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .facts { border-top: 1px solid var(--line-strong); margin: 0; }
+  .facts > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 14px 0; border-bottom: var(--rule); line-height: 1.4; align-items: baseline; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .phones { display: flex; flex-direction: column; gap: 0; }
+  .phones a { text-decoration: none; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
   .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .jump { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; border-block: var(--rule); text-decoration: none; color: var(--text); font-size: 15px; line-height: 1.35; }
+  .jump :global(.bolt) { color: var(--accent); flex-shrink: 0; }
+  .jump span { flex: 1; }
+  .jump :global(.arrow) { color: var(--text-muted); flex-shrink: 0; transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
+  @media (hover: hover) { .jump:hover { color: var(--text); } .jump:hover :global(.arrow) { color: var(--accent); transform: translateX(4px); } }
   .socials { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 0; list-style: none; }
-  .socials a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+  .socials a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--text-2); }
   h1 { overflow-wrap: anywhere; }
+
+  .reviews { padding-top: var(--section-gap); }
+  .rev-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .rev-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; font-weight: 500; }
+  .score { font-size: var(--t-d1); letter-spacing: var(--tr-d1); line-height: 1; color: var(--accent); }
+  .score-text { font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; }
+  .quotes { list-style: none; margin: 28px 0 0; padding: 0; border-top: var(--rule); }
+  .quotes li { padding: 20px 0; border-bottom: var(--rule); display: flex; flex-direction: column; gap: 10px; }
+  .quotes blockquote { margin: 0; }
+  .quotes blockquote p { font-size: 20px; line-height: 1.3; letter-spacing: -0.4px; font-weight: 500; text-wrap: balance; }
+  .who { font-size: var(--t-small); color: var(--text-muted); }
+  .who::before { content: '\2014'; margin-right: 6px; }
+
   @media (min-width: 900px) {
-    .layout { flex-direction: row; gap: 80px; padding-top: 56px; align-items: flex-start; }
+    .layout { flex-direction: row; gap: 96px; padding-top: 64px; align-items: flex-start; }
     .intro { flex: 1 1 0; }
     .detail { flex: 1 1 0; max-width: 520px; }
+    .quotes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
   }
 </style>

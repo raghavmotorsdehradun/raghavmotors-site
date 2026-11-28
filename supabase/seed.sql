@@ -10,25 +10,26 @@
 
 -- ---------------------------------------------------------------------
 -- PART 1: REAL SHOP FACTS (keep at launch)
--- Map, social, Google profile and banner fields are left null: not known.
+-- Banner fields are left null: not known.
 -- ---------------------------------------------------------------------
 insert into public.shop_settings (
-  id, shop_name, phone, whatsapp, address, hours_text, supply_note,
+  id, shop_name, phone, phone_alt, whatsapp, address, hours_text, supply_note,
   stock_label_in, stock_label_order, whatsapp_template,
   map_url, google_profile_url, instagram_url, facebook_url
 ) values (
   1,
   'Raghav Motors',
   '09719191710',
+  '07536013474',   -- second number (owner, review round 2); calls only
   '919719191710',
   '87 Rajpur Road, Dilaram Bazaar, opposite Pantaloons Showroom, Dehradun, Uttarakhand 248001',
-  'Shop counter 10 AM to 8 PM, all 7 days',
+  'Open 10 AM to 8 PM, all 7 days',
   'Parts supplied 24x7 on call or WhatsApp',
   'In stock',
   'Available on order',
   'Hi Raghav Motors, I''m interested in {name} (Part no. {part_number}, code {code}) for my {car}. {link}',
-  -- Links given by the owner on 28 Nov 2026.
-  'https://share.google/Of6qn0ZFUJcKalFS8',
+  -- Links given by the owner on 28 Nov 2026 (map link updated in review round 2).
+  'https://maps.app.goo.gl/DxaD2XCvkRdXesK8A',
   'https://share.google/Of6qn0ZFUJcKalFS8',
   'https://www.instagram.com/raghav_motors/',
   'https://www.facebook.com/Raghavmotors1/'
@@ -36,6 +37,7 @@ insert into public.shop_settings (
 on conflict (id) do update set
   shop_name         = excluded.shop_name,
   phone             = excluded.phone,
+  phone_alt         = excluded.phone_alt,
   whatsapp          = excluded.whatsapp,
   address           = excluded.address,
   hours_text        = excluded.hours_text,

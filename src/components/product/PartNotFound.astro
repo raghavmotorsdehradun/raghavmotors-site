@@ -4,27 +4,33 @@ import { routes } from '../../lib/routes';
 import Icon from '../Icon.astro';
 ---
 <section class="wrap nf">
-  <p class="t-label">Part not found</p>
-  <h1 class="t-d2">This part is not on the site right now.</h1>
-  <p class="lead">It may have been removed, or the link is old. Search by name or part number, or tell us what you need and we will source it.</p>
+  <p class="eyebrow">Part not found</p>
+  <h1 class="t-page">This part is not on the site right now.</h1>
+  <p class="t-lede">It may have been removed, or the link is old. Search by name or part number. Can't find your part? Ask us.</p>
   <form action={routes.search()} method="get" role="search" class="find">
-    <label for="nf-q" class="t-label">Search parts</label>
+    <label for="nf-q" class="field-label">Search parts</label>
     <div class="field">
-      <input id="nf-q" name="q" type="search" autocomplete="off" placeholder="Part name or part number" />
+      <input id="nf-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Part name or part number" />
       <button type="submit" aria-label="Search"><Icon name="search" /></button>
     </div>
   </form>
-  <a class="bar-outline" href={routes.request}>Request a part <Icon name="arrow-right" size={18} /></a>
-  <a class="link-arrow" href={routes.categories}>Browse all categories <Icon name="arrow-right" size={18} /></a>
+  <div class="go">
+    <a class="btn-primary" href={routes.request}>Can't find it? Ask us <Icon name="arrow-right" size={18} /></a>
+    <a class="link-arrow" href={routes.categories}>Browse all categories <Icon name="arrow-right" size={18} /></a>
+    <a class="link-arrow" href={routes.jumpStart}><Icon name="bolt" size={16} stroke={1.8} /> Car will not start? Jump-start help <Icon name="arrow-right" size={18} /></a>
+  </div>
 </section>
 <style>
-  .nf { padding-top: 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; max-width: 640px; margin-inline: 0; }
-  .nf :global(.bar-outline) { align-self: stretch; }
-  .lead { color: var(--muted); }
-  .find { align-self: stretch; display: flex; flex-direction: column; gap: 6px; }
-  .field { display: flex; border-bottom: 1.5px solid var(--ink); }
-  input { flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 0; background: transparent; font-size: 17px; padding: 0; }
+  .nf { padding-top: 40px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; max-width: 680px; margin-inline: 0; }
+  .nf h1 { max-width: 14ch; }
+  .find { align-self: stretch; display: flex; flex-direction: column; margin-top: 8px; }
+  .field { display: flex; border-bottom: 1.5px solid var(--line-input); transition: border-color var(--dur-fast); }
+  .field:focus-within { border-color: var(--accent); }
+  input { flex: 1; min-width: 0; height: 56px; border: 0; border-radius: 0; background: transparent; color: var(--text); font-size: 20px; padding: 0; -webkit-appearance: none; appearance: none; }
+  input::placeholder { color: var(--text-muted); opacity: 1; }
   input:focus-visible { outline: none; }
-  .field:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
-  button { width: 52px; height: 52px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+  button { width: 52px; height: 56px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; }
+  .go { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; }
+  .go :global(.btn-primary) { margin-bottom: 10px; }
+  .go :global(.link-arrow svg:first-child:not(:last-child)) { color: var(--accent); }
 </style>

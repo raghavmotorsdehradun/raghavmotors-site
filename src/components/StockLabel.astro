@@ -12,7 +12,11 @@ const { stock, settings, size = 'sm' } = Astro.props;
   {stockLabel(stock, settings)}
 </span>
 <style>
-  .stock { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .stock { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
+  /* Words + icon carry the meaning; the lime check is only a mark. */
+  .in_stock :global(svg) { color: var(--accent); }
+  .on_order { color: var(--text-2); }
+  .on_order :global(svg) { color: var(--text-muted); }
   .sm { font-size: 13px; }
   .md { font-size: 16px; font-weight: 500; }
 </style>

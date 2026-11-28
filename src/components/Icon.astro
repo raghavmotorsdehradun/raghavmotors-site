@@ -3,7 +3,7 @@
  * One stroke icon set (24px grid, 1.6 stroke, square caps) so every icon matches.
  * Arrows are drawn here because Schibsted Grotesk has no arrow glyphs.
  */
-type IconName = 'search' | 'menu' | 'close' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'check' | 'clock' | 'filter' | 'chevron-down' | 'pin' | 'share';
+type IconName = 'search' | 'menu' | 'close' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'check' | 'clock' | 'filter' | 'chevron-down' | 'pin' | 'share' | 'bolt' | 'locate';
 interface Props {
   name: IconName;
   size?: number;
@@ -28,6 +28,8 @@ const paths: Record<IconName, string> = {
   'chevron-down': '<path d="M6 9l6 6 6-6"/>',
   pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   share: '<path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/>',
+  bolt: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  locate: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
 };
 ---
 <svg

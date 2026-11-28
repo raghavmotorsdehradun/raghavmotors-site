@@ -1,0 +1,46 @@
+---
+/**
+ * Up to 5 photos of the old part. JS only (it needs the canvas to shrink them): without JS the
+ * hint says to add the photo in WhatsApp. Behaviour: src/scripts/enquiry-photos.ts.
+ */
+interface Props { max?: number }
+const { max = 5 } = Astro.props;
+---
+<div class="photos" data-photo-picker>
+  <p class="field-label" id="photos-label">Photos of the old part <span class="opt">(optional, up to {max})</span></p>
+  <p class="nojs-note">You can add photos of the part in WhatsApp.</p>
+  <div class="js-only photos-js">
+    <input type="file" accept="image/*" multiple hidden data-photo-input aria-labelledby="photos-label" />
+    <input type="file" accept="image/*" capture="environment" hidden data-photo-camera aria-label="Take a photo" />
+    <div class="photo-actions">
+      <button type="button" class="btn-ghost" data-photo-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Add photos</span></button>
+      <button type="button" class="btn-ghost take" data-photo-take><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg><span>Take a photo</span></button>
+    </div>
+    <ul class="enq-thumbs" data-photo-list role="list" hidden></ul>
+    <p class="photo-status" data-photo-status role="status" aria-live="polite"></p>
+    <p class="photo-help">We shrink photos on your phone before they are sent.</p>
+  </div>
+</div>
+<style>
+  .photos { display: flex; flex-direction: column; }
+  .opt { color: var(--text-muted); }
+  .nojs-note { margin: 0; font-size: var(--t-small); color: var(--text-muted); }
+  :global(html.js) .nojs-note { display: none; }
+  .js-only { display: none; }
+  :global(html.js) .js-only { display: flex; }
+  .photos-js { flex-direction: column; gap: 12px; }
+  .photo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photo-actions .btn-ghost { justify-content: center; gap: 8px; min-height: 52px; font-size: 15px; padding: 0 12px; }
+  .photo-actions .btn-ghost:disabled { opacity: 0.45; }
+  @media (hover: hover) and (pointer: fine) { .take { display: none; } .photo-actions { grid-template-columns: 1fr; } }
+  .photo-status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
+  .photo-status:empty { display: none; }
+  .photo-help { margin: 0; font-size: var(--t-small); color: var(--text-muted); }
+  :global(.enq-thumbs) { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  :global(.enq-thumbs[hidden]) { display: none; }
+  :global(.enq-thumb) { position: relative; width: 96px; height: 96px; background: var(--stage); border: 1px solid var(--line-strong); }
+  :global(.enq-thumb img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  :global(.enq-thumb-wait) { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--t-eyebrow); letter-spacing: var(--tr-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+  :global(.enq-thumb-x) { position: absolute; top: -1px; right: -1px; width: 44px; height: 44px; display: grid; place-items: start end; padding: 6px; background: none; border: 0; color: var(--text); cursor: pointer; }
+  :global(.enq-thumb-x svg) { background: rgba(11, 11, 12, 0.82); padding: 4px; box-sizing: content-box; width: 16px; height: 16px; }
+</style>

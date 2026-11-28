@@ -32,8 +32,21 @@ const msgs = items.slice(0, 4).map((p) =>
     <h1 class="t-d2">Component kit</h1>
     <p class="t-label">Shared pieces from the foundation, on SAMPLE data.</p>
 
+    <h2 class="t-h3">Colour</h2>
+    <ul class="sw" role="list">
+      {[
+        ['--bg', 'canvas'], ['--surface-1', 'bands, tiles'], ['--surface-2', 'raised, inputs'], ['--surface-3', 'hover'],
+        ['--text', 'text 17.3:1'], ['--text-2', 'secondary 11.5:1'], ['--text-muted', 'muted 7.4:1'],
+        ['--line', 'hairline'], ['--line-strong', 'grid, chips'], ['--line-input', 'field border 3.3:1'],
+        ['--accent', 'lime 15.9:1'], ['--wa', 'WhatsApp only'], ['--call-bg', 'Call'], ['--stage', 'photo stage'],
+      ].map(([v, l]) => (
+        <li><span class="chip-c" style={`background:var(${v})`}></span><span class="mono">{v}</span><span class="t-label">{l}</span></li>
+      ))}
+    </ul>
+
     <h2 class="t-h3">Type</h2>
-    <p class="t-hero">Car parts,<br />found fast.</p>
+    <p class="eyebrow"><span class="idx">01</span>&ensp;Eyebrow, mono uppercase</p>
+    <p class="t-hero">Car parts<br />&amp; accessories<span class="accent">.</span></p>
     <p class="t-d1">Send the list.</p>
     <p class="t-d2">Shop by category</p>
     <p class="t-h3">Front brake pads</p>
@@ -46,7 +59,14 @@ const msgs = items.slice(0, 4).map((p) =>
       <ContactLink channel="call" source="other" phone={settings.phone} />
     </div>
     <p><a class="link-arrow" href="/categories">All categories <Icon name="arrow-right" size={18} /></a></p>
-    <a class="bar-outline" href="/request">Request a part <Icon name="arrow-right" size={18} /></a>
+    <div class="row-btns">
+      <a class="btn-primary" href="/request">Request a part (primary) <Icon name="arrow-right" size={18} /></a>
+      <a class="btn-ghost" href="/cars">Secondary <Icon name="arrow-right" size={18} /></a>
+    </div>
+    <div>
+      <label class="field-label" for="kit-in">Field label</label>
+      <input class="input" id="kit-in" placeholder="Placeholder text" />
+    </div>
 
     <h2 class="t-h3">Facts</h2>
     <PartNumber value="55810M68K00" code="RM1001" variant="box" />
@@ -76,6 +96,10 @@ const msgs = items.slice(0, 4).map((p) =>
   .kit { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; }
   .kit h2 { margin-top: 32px; border-top: var(--rule); padding-top: 16px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sw { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw li { display: flex; flex-direction: column; gap: 4px; }
+  .chip-c { height: 48px; border: 1px solid var(--line-strong); }
+  .row-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
   .msg { font-size: 14px; margin-bottom: 8px; }
 </style>

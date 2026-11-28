@@ -3,6 +3,17 @@ export const SUPABASE_URL = (import.meta.env.PUBLIC_SUPABASE_URL || '').replace(
 export const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
 export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || 'http://localhost:4321').replace(/\/+$/, '');
 
+/**
+ * Headers for raw fetch() calls to Supabase REST/Storage. Legacy anon keys are JWTs (3 dot-parts)
+ * and are also sent as Bearer; new `sb_publishable_...` keys go as apikey only (a Bearer with a
+ * non-JWT key is rejected). supabase-js handles this itself.
+ */
+export function supabaseKeyHeaders(): Record<string, string> {
+  const h: Record<string, string> = { apikey: SUPABASE_ANON_KEY };
+  if (SUPABASE_ANON_KEY.split('.').length === 3) h.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
+  return h;
+}
+
 /** Fixture (SAMPLE) mode whenever Supabase is not configured. */
 export const SAMPLE_MODE = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 

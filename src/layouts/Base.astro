@@ -12,7 +12,7 @@ import SampleNotice from '../components/SampleNotice.astro';
 import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { businessSchema } from '../components/seo/schema';
-import type { ShopSettings } from '../lib/data/types';
+import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
 interface Props {
   settings: ShopSettings;
@@ -24,10 +24,13 @@ interface Props {
   /** Absolute or site-relative image for Open Graph / WhatsApp previews. */
   ogImage?: string;
   ogType?: 'website' | 'product';
-  headerTone?: 'light' | 'hero';
+  /** 'hero' only on the home page. 'light' is the round-1 name for 'solid' (both render dark). */
+  headerTone?: 'light' | 'solid' | 'hero';
   back?: { href: string; label: string };
   /** Product pages: the bar asks about this part. */
   barText?: string;
+  /** Tap source for the header and menu WhatsApp / Call buttons (default "header"). */
+  headerTapSource?: EnquirySource;
   barProductId?: string | null;
   noindex?: boolean;
   /** Pixel size of ogImage when it is not the default 1200x630 (product photos are 1200x1200). */
@@ -43,13 +46,14 @@ interface Props {
 const {
   settings,
   title,
-  description = `${settings.shop_name}, ${settings.address}. Car parts and accessories. ${settings.hours_text}. ${settings.supply_note}.`,
+  description = `${settings.shop_name}, ${settings.address}. Car parts, accessories and batteries. ${settings.hours_text}. ${settings.supply_note}.`,
   path = Astro.url.pathname,
   ogImage = '/og-default.png',
   ogType = 'website',
-  headerTone = 'light',
+  headerTone = 'solid',
   back,
   barText,
+  headerTapSource,
   barProductId,
   noindex = false,
   ogImageSize,
@@ -63,7 +67,7 @@ const canonical = absoluteUrl(path);
 const og = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
 const isDefaultOg = ogImage === '/og-default.png';
 const ogSize = ogImageSize ?? (isDefaultOg ? { width: 1200, height: 630 } : null);
-const ogAlt = ogImageAlt ?? (isDefaultOg ? `${settings.shop_name}. Car parts, found fast.` : (title ?? settings.shop_name));
+const ogAlt = ogImageAlt ?? (isDefaultOg ? `${settings.shop_name}, car parts in Dehradun` : (title ?? settings.shop_name));
 // Sample mode (no Supabase env) is never indexable.
 const hideFromSearch = noindex || SAMPLE_MODE;
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -77,7 +81,8 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content={headerTone === 'hero' ? '#0B0B0C' : '#FFFFFF'} />
+    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/schibsted-grotesk-500.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:site_name" content={settings.shop_name} />
@@ -100,7 +105,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </head>
   <body class:list={[{ 'no-bar': !showBar }]}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header settings={settings} tone={headerTone} back={back} />
+    <Header settings={settings} tone={headerTone} back={back} waText={barText} tapSource={headerTapSource} />
     <main id="main">
       <slot />
     </main>

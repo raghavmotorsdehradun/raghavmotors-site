@@ -1,7 +1,11 @@
 ---
 /**
- * Product photo on the stage-grey square. Always reserves a 1:1 box (no layout shift).
- * No image -> a neutral "Photo coming" stage, never a broken icon.
+ * Product photo on the graphite stage. Always reserves a 1:1 box (no layout shift).
+ * Real photos arrive as square shots on a plain LIGHT background: they fill the square edge to
+ * edge as a "lit plate" (warm plate colour while loading, dimmed by --photo-dim so white never
+ * glares at night, a faint inner hairline so the plate edge reads cleanly on the dark page).
+ * SAMPLE drawings carry their own graphite background and sit the same way.
+ * No image -> the graphite stage with "Photo coming", never a broken icon.
  */
 import type { ImageRef } from '../lib/data/types';
 interface Props {
@@ -33,10 +37,16 @@ const { image, eager = false, class: cls, alt } = Astro.props;
   .stage {
     position: relative;
     aspect-ratio: 1 / 1;
-    background: var(--stage);
+    background: radial-gradient(120% 80% at 50% 0%, var(--stage-glow), transparent 70%), var(--stage);
     overflow: hidden;
     display: flex; align-items: center; justify-content: center;
   }
-  img { width: 100%; height: 100%; object-fit: cover; }
-  .none { font-size: 11px; color: var(--muted); }
+  .stage:has(img) { background: var(--photo-plate); }
+  .stage:has(img[src^='/sample/']) { background: var(--stage); }
+  .stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(242, 240, 235, 0.06);
+  }
+  img { width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--photo-dim)); }
+  .none { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
 </style>

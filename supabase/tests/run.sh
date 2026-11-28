@@ -129,6 +129,46 @@ case "seed" in *"$FILTER"*)
   fi ;;
 esac
 
+# ---------------------------------------------------------------------
+# Paste-in setup files (supabase/setup/): up to date, and they build a
+# working database on their own (stand-in + 1-setup.sql [+ 2-sample]).
+# ---------------------------------------------------------------------
+CURRENT="setup"
+case "setup" in *"$FILTER"*)
+  echo "== setup"
+  p0=$PASSED; f0=$FAILED
+  if out="$(bash "$REPO/supabase/setup/build.sh" --check 2>&1)"; then record ok "supabase/setup files are up to date with migrations + seed"
+  else record "not ok" "supabase/setup files are up to date: $out"; fi
+  SETUP_DB="rm_setup"
+  setup_fresh() {
+    psql_as postgres -c "drop database if exists \"$SETUP_DB\" with (force)" -c "create database \"$SETUP_DB\"" >/dev/null 2>&1
+    psql_as "$SETUP_DB" -f "$HERE/standin/supabase_standin.sql" >/dev/null 2>&1
+    psql_as "$SETUP_DB" -f "$HERE/lib/helpers.sql" >/dev/null 2>&1
+  }
+  setup_apply() {  # setup_apply <file> <label>
+    if out="$(psql_as "$SETUP_DB" -v ON_ERROR_STOP=1 -f "$REPO/supabase/setup/$1" 2>&1 >/dev/null)"; then record ok "$2"
+    else record "not ok" "$2: $(echo "$out" | grep -m1 ERROR)"; fi
+  }
+  setup_fresh
+  setup_apply 1-setup.sql "1-setup.sql applies in one go to an empty project"
+  out="$(psql_as "$SETUP_DB" -t -A -v ON_ERROR_STOP=0 -v VERBOSITY=terse 2>&1 <<'SQL'
+select tests.eq((select phone || '|' || coalesce(phone_alt, '-') || '|' || whatsapp from public.shop_settings), '09719191710|07536013474|919719191710', 'setup: shop settings (Part 1) loaded');
+select tests.eq((select count(*) from public.products)::text, '0', 'setup: no SAMPLE products without file 2');
+select tests.eq((select count(*) from storage.buckets where id in ('product-images', 'site-images', 'enquiry-photos'))::text, '3', 'setup: the 3 buckets exist');
+select tests.eq((select count(*) from pg_policies where schemaname = 'public' and tablename = 'enquiries')::text, '4', 'setup: enquiries policies in place');
+SQL
+)"
+  parse_output <<< "$out"
+  if out="$(psql_as "$SETUP_DB" -v ON_ERROR_STOP=1 -f "$REPO/supabase/setup/1-setup.sql" 2>&1 >/dev/null)"; then record "not ok" "running 1-setup.sql twice should fail and change nothing"
+  else record ok "running 1-setup.sql a second time fails cleanly (one transaction, nothing half-applied)"; fi
+  setup_apply 2-sample-catalogue.sql "2-sample-catalogue.sql applies after 1-setup.sql"
+  setup_apply 2-sample-catalogue.sql "2-sample-catalogue.sql is safe to run twice"
+  out="$(psql_as "$SETUP_DB" -t -A -v ON_ERROR_STOP=0 -v VERBOSITY=terse -f "$HERE/seed/check_loaded.sql" 2>&1)"
+  parse_output <<< "$out"
+  psql_as postgres -c "drop database if exists \"$SETUP_DB\" with (force)" >/dev/null 2>&1
+  echo "   $((PASSED - p0)) passed, $((FAILED - f0)) failed"
+;; esac
+
 echo
 if [ "${#FAIL_LINES[@]}" -gt 0 ]; then
   echo "FAILURES:"
