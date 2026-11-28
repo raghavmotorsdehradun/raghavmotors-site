@@ -1,14 +1,23 @@
 ---
-/** Footer: real shop facts only (shop_settings + src/content). Social links show only when set. */
+/**
+ * Footer: real shop facts only (shop_settings + src/content). Social links show only when set.
+ * Layout: brand + story on top, then link columns (Shop, Help, Visit, Follow) in a grid:
+ * two columns on phones, four from 1024px. The base row carries the year and Privacy.
+ */
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { NAV, routes } from '../lib/routes';
+import { routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
+import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
 import { delivery, story } from '../content/shop';
 import type { ShopSettings } from '../lib/data/types';
 
-interface Props { settings: ShopSettings; facts?: boolean }
-const { settings: s, facts = true } = Astro.props;
+interface Props {
+  settings: ShopSettings;
+  /** Kept for older callers; the footer now always shows the shop details (one compact column). */
+  facts?: boolean;
+}
+const { settings: s } = Astro.props;
 const socials = [
   s.instagram_url && { href: s.instagram_url, label: 'Instagram' },
   s.facebook_url && { href: s.facebook_url, label: 'Facebook' },
@@ -16,46 +25,69 @@ const socials = [
 ].filter(Boolean) as { href: string; label: string }[];
 const year = new Date().getFullYear();
 const alt = altPhone(s);
+const shop = [
+  { href: routes.categories, label: 'All categories' },
+  { href: routes.cars, label: 'Shop by car' },
+  { href: routes.request, label: 'Request a part' },
+  { href: routes.jumpStart, label: 'Jump start', bolt: true },
+];
+const help = [
+  { href: routes.workshops, label: 'Workshops and bulk' },
+  { href: routes.contact, label: 'About and contact' },
+  { href: routes.search(), label: 'Search parts' },
+];
 ---
 <footer class="site-footer">
   <div class="wrap top">
-    <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="stacked" name={s.shop_name} /></a>
+    <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
     <p class="line">{story.short}</p>
   </div>
-  <div class="wrap grid">
-    {facts && (
-      <dl class="facts">
-        <div><dt class="eyebrow">Shop</dt><dd><a href={mapsHref(s)} target="_blank" rel="noopener">{s.address}</a></dd></div>
-        <div><dt class="eyebrow">Hours</dt><dd>{s.hours_text}</dd></div>
-        <div><dt class="eyebrow">Parts</dt><dd>{s.supply_note}</dd></div>
-        <div><dt class="eyebrow">Delivery</dt><dd>{delivery.localText} Sent to {delivery.sentTo.join(', ')}. {delivery.otherText}</dd></div>
-        <div><dt class="eyebrow">Phone</dt><dd class="phones">
-          <a class="mono phone" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a>
-          {alt && <a class="mono phone" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a>}
-        </dd></div>
-      </dl>
-    )}
-    <nav class="col" aria-label="Footer">
+
+  <div class="wrap cols">
+    <nav class="col" aria-labelledby="ft-shop">
+      <h2 id="ft-shop" class="eyebrow">Shop</h2>
       <ul role="list">
-        {NAV.map((n) => (
-          <li>
-            <a href={n.href}>
-              {n.label}
-              {n.href === routes.jumpStart && <Icon name="bolt" size={16} stroke={1.8} class="bolt" />}
-            </a>
-          </li>
+        {shop.map((n) => (
+          <li><a href={n.href}>{n.label}{n.bolt && <Icon name="bolt" size={15} stroke={1.8} class="bolt" />}</a></li>
         ))}
       </ul>
     </nav>
+
+    <nav class="col" aria-labelledby="ft-help">
+      <h2 id="ft-help" class="eyebrow">Help</h2>
+      <ul role="list">
+        {help.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="col visit">
+      <h2 class="eyebrow">Visit the shop</h2>
+      <ul role="list" class="facts">
+        <li><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener">{s.address}<Icon name="arrow-up-right" size={15} class="ext" /></a></li>
+        <li class="plain">{s.hours_text}</li>
+        <li class="plain">{delivery.localText} {delivery.otherText}</li>
+      </ul>
+    </div>
+
+    <div class="col reach">
+      <h2 class="eyebrow">Call or WhatsApp</h2>
+      <ul role="list">
+        <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
+        {alt && <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>}
+        <li><a href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp the shop</a></li>
+        <li class="plain">{s.supply_note}</li>
+      </ul>
+      {socials.length > 0 && (
+        <ul role="list" class="socials">
+          {socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
+        </ul>
+      )}
+    </div>
   </div>
+
   <div class="wrap base">
-    <span>{s.shop_name}, Dehradun. © {year}</span>
+    <span>© {year} {s.shop_name}, Dehradun</span>
     <a class="privacy" href="/privacy">Privacy</a>
-    {socials.length > 0 && (
-      <span class="socials">
-        {socials.map((x) => <a href={x.href} target="_blank" rel="noopener">{x.label}</a>)}
-      </span>
-    )}
   </div>
 </footer>
 
@@ -67,40 +99,57 @@ const alt = altPhone(s);
     padding-top: 40px;
     font-size: 15px; color: var(--text-2);
   }
-  .top { display: flex; flex-direction: column; gap: 10px; }
-  .wordmark { align-self: flex-start; text-decoration: none; margin-bottom: 6px; }
-  .wordmark :global(.logo) { height: 84px; }
-  .line { color: var(--text-muted); }
-  .grid { display: grid; gap: 36px; margin-top: 32px; }
-  .facts { display: grid; gap: 18px; line-height: 1.5; }
-  .facts > div { display: grid; gap: 4px; }
-  .facts dd { color: var(--text); max-width: 42ch; }
-  .facts a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); }
-  .facts a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-  .phones { display: flex; flex-direction: column; margin-block: -10px; }
-  .phones .phone { margin-block: 0; }
-  .phone { font-size: 15px; display: inline-flex; min-height: var(--target); align-items: center; margin-block: -10px; text-decoration: none !important; }
-  ul { padding: 0; margin: 0; list-style: none; border-top: var(--rule); }
-  nav a {
-    display: flex; align-items: center; gap: 8px; min-height: 48px;
-    text-decoration: none; border-bottom: var(--rule); color: var(--text);
+  .top { position: relative; display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px; }
+  /* rules sit inside the gutters, aligned with the text */
+  .top::after, .base::before {
+    content: ''; position: absolute; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line);
   }
-  nav :global(.bolt) { color: var(--accent); }
-  .js-note { margin-top: 14px; font-size: var(--t-small); color: var(--text-muted); }
-  .privacy { color: inherit; }
+  .top::after { bottom: 0; }
+  .base::before { top: 0; }
+  .wordmark { align-self: flex-start; text-decoration: none; }
+  .wordmark :global(.logo) { height: 44px; }
+  .line { color: var(--text-muted); max-width: 40ch; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; padding-top: 32px; }
+  .col { min-width: 0; }
+  .col h2 { margin: 0 0 10px; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  li a {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px;
+    color: var(--text); text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  li a:hover { color: var(--accent); }
+  li a.mono { font-size: 15px; letter-spacing: 0; }
+  .plain { color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; padding-block: 6px; }
+  .col :global(.bolt) { color: var(--accent); }
+  .visit, .reach { grid-column: span 2; }
+  .facts .addr { display: inline; line-height: 1.5; min-height: 0; }
+  .facts li:first-child { padding-block: 4px 6px; }
+  .facts :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--accent); }
+  .socials { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 10px; padding-top: 6px; border-top: var(--rule); }
+  .socials a { color: var(--text-2); }
+
   .base {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
-    margin-top: 40px; padding-top: 16px; padding-bottom: 24px;
-    border-top: var(--rule);
+    position: relative;
+    margin-top: 40px; padding-top: 12px; padding-bottom: 20px;
     font-size: var(--t-label); color: var(--text-muted);
   }
-  .socials { display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .socials a { display: inline-flex; min-height: var(--target); align-items: center; color: var(--text-2); }
-  .socials a:hover { color: var(--accent); }
+  .privacy { color: var(--text-2); display: inline-flex; min-height: var(--target); align-items: center; }
+  .privacy:hover { color: var(--accent); }
+
+  @media (min-width: 600px) {
+    .visit, .reach { grid-column: auto; }
+  }
   @media (min-width: 768px) {
     .site-footer { padding-top: 64px; }
-    .grid { grid-template-columns: 1.3fr 1fr; gap: 64px; margin-top: 40px; }
-    .facts { grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+    .top { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: 40px; }
+    .cols { padding-top: 48px; gap: 40px 32px; }
     .base { margin-top: 64px; }
+  }
+  @media (min-width: 1024px) {
+    .cols { grid-template-columns: 1fr 1fr 1.3fr 1.1fr; gap: 48px; }
   }
 </style>

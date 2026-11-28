@@ -3,12 +3,19 @@
 import horizontal from '../assets/logo/lockup-horizontal-dark.svg?raw';
 import stacked from '../assets/logo/lockup-stacked-dark.svg?raw';
 import mark from '../assets/logo/mark-small-dark.svg?raw';
-interface Props { variant?: 'horizontal' | 'stacked' | 'mark'; class?: string; name?: string }
+/**
+ * 'car' and 'name' are the two halves of the horizontal lockup (same drawing, cropped viewBox), so the
+ * header can show the name alone and bring the car in beside it. Placed side by side at one height they
+ * rebuild the lockup exactly. Both halves are decorative: the link around them carries the name.
+ */
+interface Props { variant?: 'horizontal' | 'stacked' | 'mark' | 'car' | 'name'; class?: string; name?: string }
 const { variant = 'horizontal', class: cls, name = 'Raghav Motors' } = Astro.props;
-const src = { horizontal, stacked, mark }[variant];
+const CROP = { car: '5.71 20.57 312.29 82.63', name: '318 20.57 163.96 82.63' } as const;
+const half = variant === 'car' || variant === 'name';
+const src = half ? horizontal.replace(/viewBox="[^"]+"/, `viewBox="${CROP[variant]}"`) : { horizontal, stacked, mark }[variant];
 const svg = src
   .replace(/<title>.*?<\/title>/, '')
-  .replace('<svg ', `<svg role="img" aria-label="${name}" focusable="false" `);
+  .replace('<svg ', half ? '<svg aria-hidden="true" focusable="false" ' : `<svg role="img" aria-label="${name}" focusable="false" `);
 ---
 <span class:list={['logo', `logo-${variant}`, cls]} set:html={svg} />
 <style>
