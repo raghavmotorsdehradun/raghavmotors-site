@@ -19,7 +19,6 @@
  * transparent-to-solid switch (Header.astro).
  */
 import Icon from '../Icon.astro';
-import Marquee from '../Marquee.astro';
 import { CAR_LINES, KNOCKOUT, SPANNER, REAR_WHEEL, FRONT_WHEEL } from './car-geometry';
 import { routes } from '../../lib/routes';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
@@ -69,7 +68,6 @@ const pctX = (x: number) => (((x - VB.x) / VB.w) * 100).toFixed(2);
 const pctY = (y: number) => (((y - VB.y) / VB.h) * 100).toFixed(2);
 const pad2 = (n: number) => String(n).padStart(2, '0');
 const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy + 1}V${sy + 7}L${ax} ${ay}`;
-const bandNames = tree.map((c) => c.name);
 ---
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="light" aria-hidden="true"></div>
@@ -86,7 +84,6 @@ const bandNames = tree.map((c) => c.name);
     <p class="hours desk">{s.hours_text}. {s.supply_note}.</p>
   </div>
 
-  {bandNames.length > 0 && <Marquee items={bandNames} size="xl" speed={70} rate={0.5} class="hero-band" />}
 
   <div class="stage" data-stage>
     <div class="floor" aria-hidden="true">

@@ -152,6 +152,7 @@ if (batteries) blurb[batteries.id] = batteries.description || 'Battery change an
     </div>
   )}
 
+  {tree.length > 0 && <Marquee items={tree.map((c) => c.name)} size="lg" tone="soft" speed={70} rate={0.3} class="places-band" />}
   <DiscFeature idx={idx()} names={tree.map((c) => c.name)} />
 
   <section class="wrap block also cv" data-reveal aria-labelledby="h-also">
