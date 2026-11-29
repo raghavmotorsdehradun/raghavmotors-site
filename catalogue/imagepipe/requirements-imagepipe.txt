@@ -1,0 +1,4 @@
+# extra to the shared requirements.txt (please merge)
+pillow-heif
+numpy
+scipy

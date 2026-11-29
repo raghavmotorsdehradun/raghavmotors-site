@@ -1,0 +1,7 @@
+{"key":"T-amaron-agm-1","name":"Amaron AGM battery (test)","image_urls":["https://amaron-prod-images.s3.ap-south-1.amazonaws.com/Product%20Images/Battery4.png"],"image_files":[]}
+{"key":"T-amaron-asg-1","name":"Amaron ASG battery (test)","image_urls":["https://amaron-prod-images.s3.ap-south-1.amazonaws.com/Product%20Images/Battery1.png","https://amaron-prod-images.s3.ap-south-1.amazonaws.com/Product%20Images/Battery2.png"],"image_files":[]}
+{"key":"T-oilfilter-phone","name":"Oil filter phone photo, Wikimedia Commons CC BY-SA 4.0 (test)","image_urls":[],"image_files":["cache/imagepipe/testimgs/oilfilter_phone.jpg"]}
+{"key":"T-battery-remy","name":"Battery cluttered photo, Wikimedia Commons CC BY-SA 4.0 (test)","image_urls":[],"image_files":["cache/imagepipe/testimgs/battery_remy.jpg"]}
+{"key":"T-battery-starter","name":"Battery, Wikimedia Commons CC BY-SA 4.0 (test)","image_urls":[],"image_files":["cache/imagepipe/testimgs/battery_starter.jpg"]}
+{"key":"T-bad-404","name":"missing url (test)","image_urls":["https://amaron-prod-images.s3.ap-south-1.amazonaws.com/Product%20Images/nope.png"],"image_files":[]}
+{"key":"T-tiny","name":"tiny icon (test)","image_urls":["https://amaron-prod-images.s3.ap-south-1.amazonaws.com/2022-07/Passanger-Veehicle.png"],"image_files":[]}
