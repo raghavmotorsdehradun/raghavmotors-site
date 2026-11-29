@@ -1,0 +1,110 @@
+# DRAFT for owner review: 2-level categories + keyword rules.
+# Matching: product_type is tried first, then name_raw. Words are compared lower-case with a trailing "s" ignored.
+# The longest keyword wins (then the earlier subcategory).
+# noun: the word used in the customer-facing name. template (optional) overrides the default name template.
+# Template fields: brand series position detail noun viscosity pack_size capacity. "[...]" is dropped if a field in it is empty.
+default_template: "{brand} {series} {position} {detail} {noun}[, {pack_size}]"
+categories:
+  - name: Engine Oil & Fluids
+    subs:
+      - {name: Engine Oil, noun: Engine Oil, template: "{brand} {series} {viscosity} {noun}[, {pack_size}]", keywords: [engine oil, motor oil, synthetic oil, semi synthetic oil, lubricant oil]}
+      - {name: Gear Oil, noun: Gear Oil, template: "{brand} {series} {viscosity} {noun}[, {pack_size}]", keywords: [gear oil, transmission oil, atf, gearbox oil, transmission fluid, differential oil, mtf, cvt fluid, automatic transmission fluid]}
+      - {name: Coolant, noun: Coolant, keywords: [coolant, antifreeze, radiator coolant]}
+      - {name: Brake Fluid, noun: Brake Fluid, keywords: [brake fluid, clutch fluid, dot 3, dot 4, dot 5.1]}
+      - {name: Additives & Other Fluids, noun: "", keywords: [additive, fuel additive, injector cleaner, engine flush, oil treatment, power steering fluid, grease, stop leak, radiator flush, fuel system cleaner, diesel additive, petrol additive]}
+  - name: Filters
+    subs:
+      - {name: Oil Filters, noun: Oil Filter, keywords: [oil filter]}
+      - {name: Air Filters, noun: Air Filter, keywords: [air filter, air cleaner element]}
+      - {name: Fuel Filters, noun: Fuel Filter, keywords: [fuel filter, diesel filter, petrol filter]}
+      - {name: Cabin Filters, noun: Cabin Filter, keywords: [cabin filter, cabin air filter, ac filter, a c filter, pollen filter, ac cabin filter]}
+  - name: Brakes
+    subs:
+      - {name: Brake Pads, noun: Brake Pads, keywords: [brake pad, disc pad, disc brake pad, pad set]}
+      - {name: Brake Shoes, noun: Brake Shoes, keywords: [brake shoe, brake lining, rear brake shoe]}
+      - {name: Brake Discs, noun: Brake Discs, keywords: [brake disc, brake rotor, disc rotor, rotor disc]}
+      - {name: Brake Drums, noun: Brake Drums, keywords: [brake drum]}
+      - {name: Brake Cylinders & Calipers, noun: Brake Cylinder, keywords: [wheel cylinder, master cylinder, brake caliper, caliper, brake booster]}
+      - {name: Brake Hoses & Cables, noun: Brake Hose, keywords: [brake hose, brake cable, handbrake cable, hand brake cable, parking brake cable]}
+  - name: Clutch
+    subs:
+      - {name: Clutch Plates, noun: Clutch Plate, keywords: [clutch plate, clutch disc, friction plate, clutch disk]}
+      - {name: Clutch Covers, noun: Clutch Cover, keywords: [clutch cover, pressure plate, clutch pressure plate]}
+      - {name: Clutch Kits, noun: Clutch Kit, keywords: [clutch kit, clutch set, clutch assembly]}
+      - {name: Clutch Bearings, noun: Clutch Bearing, keywords: [release bearing, clutch bearing, throw out bearing, clutch release bearing]}
+      - {name: Clutch Cables & Cylinders, noun: Clutch Part, keywords: [clutch cable, clutch cylinder, clutch master cylinder, clutch slave cylinder, flywheel]}
+  - name: Suspension & Steering
+    subs:
+      - {name: Shock Absorbers, noun: Shock Absorber, keywords: [shock absorber, shocker, damper, shock]}
+      - {name: Struts, noun: Strut, keywords: [strut, strut assembly]}
+      - {name: Stabiliser Links, noun: Stabiliser Link, keywords: [stabilizer link, stabiliser link, sway bar link, anti roll bar link, drop link, stabilizer bar link, stabilizer rod]}
+      - {name: Bushes, noun: Bush, keywords: [bush, bushing, control arm bush, silent block, rubber bush]}
+      - {name: Tie Rod Ends, noun: Tie Rod End, keywords: [tie rod, tie rod end, rack end, steering rack end, steering tie rod]}
+      - {name: Ball Joints, noun: Ball Joint, keywords: [ball joint, lower ball joint, upper ball joint]}
+      - {name: Control Arms, noun: Control Arm, keywords: [control arm, wishbone, lower arm, suspension arm]}
+      - {name: Wheel Bearings & Hubs, noun: Wheel Bearing, keywords: [wheel bearing, hub bearing, hub assembly, wheel hub]}
+      - {name: Steering Parts, noun: Steering Part, keywords: [steering rack, steering column, steering box, power steering pump, steering pump, steering gear]}
+      - {name: Springs, noun: Coil Spring, keywords: [coil spring, suspension spring, spring]}
+      - {name: Mounts, noun: Mount, keywords: [engine mount, gearbox mount, strut mount, shock absorber mount, top mount, mounting]}
+  - name: Belts & Pulleys
+    subs:
+      - {name: Timing Belts & Kits, noun: Timing Belt, keywords: [timing belt, cam belt, timing belt kit, timing kit, timing chain kit]}
+      - {name: Timing Chains, noun: Timing Chain, keywords: [timing chain]}
+      - {name: Fan & Drive Belts, noun: Belt, keywords: [fan belt, v belt, ribbed belt, serpentine belt, poly v belt, drive belt, accessory belt, multi rib belt, aux belt, belt]}
+      - {name: Pulleys & Tensioners, noun: Pulley, keywords: [pulley, tensioner, idler, belt tensioner, idler pulley]}
+  - name: Batteries
+    subs:
+      - {name: Car Batteries, noun: Car Battery, template: "{brand} {series} {capacity} {detail} {noun}", keywords: [battery, car battery, automotive battery, 12v battery, maintenance free battery]}
+      - {name: Jump Leads & Terminals, noun: Jump Lead, keywords: [jump lead, jumper cable, booster cable, jump cable, battery terminal, battery clamp, terminal clamp, jump starter]}
+  - name: Lighting
+    subs:
+      - {name: LED Bulbs, noun: LED Bulb, keywords: [led bulb, led headlight, led lamp, led light, led kit, led headlamp]}
+      - {name: Headlights, noun: Headlight, keywords: [headlight, headlamp, head light, head lamp]}
+      - {name: Tail Lights, noun: Tail Light, keywords: [tail light, tail lamp, rear lamp, brake light, stop lamp, rear combination lamp]}
+      - {name: Fog Lamps, noun: Fog Lamp, keywords: [fog lamp, fog light]}
+      - {name: Bulbs, noun: Bulb, keywords: [bulb, halogen bulb, headlight bulb, indicator bulb, filament bulb, xenon bulb, hid bulb, hid kit, xenon]}
+      - {name: Indicators & Other Lamps, noun: Lamp, keywords: [indicator, turn signal, side marker, number plate lamp, interior lamp, drl, daytime running light, combination lamp, reflector, lamp]}
+  - name: Ignition
+    subs:
+      - {name: Spark Plugs, noun: Spark Plug, keywords: [spark plug, iridium plug, platinum plug, sparkplug]}
+      - {name: Glow Plugs, noun: Glow Plug, keywords: [glow plug]}
+      - {name: Ignition Coils, noun: Ignition Coil, keywords: [ignition coil, coil pack]}
+      - {name: HT Leads, noun: HT Lead, keywords: [ht lead, spark plug cable, ht cable, plug wire, ht cord]}
+  - name: Electricals
+    subs:
+      - {name: Horns, noun: Horn, keywords: [horn, car horn, disc horn, air horn, snail horn]}
+      - {name: Sensors, noun: Sensor, keywords: [sensor, oxygen sensor, o2 sensor, map sensor, crank sensor, abs sensor, lambda sensor, parking sensor, camshaft sensor, throttle position sensor]}
+      - {name: "Relays, Switches & Fuses", noun: Switch, keywords: [relay, switch, flasher, fuse, combination switch, flasher relay]}
+      - {name: Starters & Alternators, noun: Starter Motor, keywords: [starter motor, alternator, self starter, starter, dynamo]}
+      - {name: Fuel Pumps, noun: Fuel Pump, keywords: [fuel pump, electric fuel pump]}
+  - name: Wipers
+    subs:
+      - {name: Wiper Blades, noun: Wiper Blade, keywords: [wiper blade, wiper, wiper refill, wiper rubber, wiper blades set]}
+      - {name: Wiper Motors & Parts, noun: Wiper Part, keywords: [wiper motor, wiper arm, wiper linkage, washer pump, washer jet, wiper link]}
+  - name: Mirrors
+    subs:
+      - {name: Side Mirrors, noun: Side Mirror, keywords: [side mirror, rear view mirror, outside mirror, mirror assembly, orvm, door mirror, wing mirror]}
+      - {name: Mirror Glass, noun: Mirror Glass, keywords: [mirror glass, mirror plate, mirror lens]}
+  - name: Exhaust
+    subs:
+      - {name: Silencers, noun: Silencer, keywords: [silencer, muffler, resonator]}
+      - {name: Exhaust Pipes & Parts, noun: Exhaust Pipe, keywords: [exhaust pipe, tail pipe, exhaust manifold, catalytic converter, flex pipe, exhaust gasket, exhaust]}
+  - name: Car Accessories
+    subs:
+      - {name: Floor Mats, noun: Floor Mats, keywords: [floor mat, car mat, mat, foot mat, carpet mat, boot mat]}
+      - {name: Rain Visors, noun: Rain Visors, keywords: [rain visor, door visor, window visor, rain guard, wind deflector]}
+      - {name: Seat Covers, noun: Seat Covers, keywords: [seat cover]}
+      - {name: Steering Covers, noun: Steering Cover, keywords: [steering cover, steering wheel cover]}
+      - {name: Car Covers, noun: Car Cover, keywords: [car cover, body cover]}
+      - {name: Sun Shades, noun: Sun Shade, keywords: [sunshade, sun shade, window curtain]}
+      - {name: Mud Flaps, noun: Mud Flaps, keywords: [mud flap, mudflap]}
+      - {name: Gadgets & Tools, noun: "", keywords: [phone holder, mobile holder, usb charger, tyre inflator, air compressor, tool kit, car vacuum cleaner, dash camera, dashcam]}
+  - name: Car Audio
+    subs:
+      - {name: Speakers, noun: Car Speakers, keywords: [speaker, tweeter, woofer, component speaker, coaxial speaker]}
+      - {name: Music Systems, noun: Car Stereo, keywords: [stereo, head unit, music system, car stereo, android player, infotainment, android stereo]}
+      - {name: Amplifiers & Subwoofers, noun: Amplifier, keywords: [amplifier, subwoofer, amp]}
+  - name: Car Care
+    subs:
+      - {name: Cleaners & Polish, noun: "", keywords: [car shampoo, polish, wax, cleaner, ceramic coating, dashboard polish, tyre polish, glass cleaner, shampoo, microfibre cloth, microfiber cloth, car wash]}
+      - {name: Air Fresheners, noun: Air Freshener, keywords: [air freshener, car perfume, perfume, fragrance, car freshener]}

@@ -1,0 +1,50 @@
+# Canonical brands. DRAFT for owner review.
+# name: shown to customers. aliases: other spellings seen in price lists / sites.
+# genuine: true only for the car makers' own genuine-parts labels (none seeded as partners; the owner confirms).
+# parent: product line that belongs to another brand (kept as its own entry so names read "Amaron Hi-Life ...").
+brands:
+  - {name: Lumax, aliases: [Lumax Industries, Lumax Auto]}
+  - {name: Uno Minda, aliases: [Minda, UNO MINDA, Uno-Minda, Minda Industries, Mindarika]}
+  - {name: Philips, aliases: [Philips Automotive, Philips Auto]}
+  - {name: Castrol, aliases: [Castrol India, Castrol Lubricants]}
+  - {name: Liqui Moly, aliases: [LiquiMoly, Liqui-Moly, LIQUI MOLY]}
+  - {name: Delphi, aliases: [Delphi TVS, Delphi Technologies]}
+  - {name: Bosch, aliases: [Robert Bosch, Bosch India, Bosch Limited]}
+  - {name: TVS Girling, aliases: [TVS, Girling, TVS Brakes, TVS-Girling]}
+  - {name: Rane, aliases: [Raane, Rane Brake Lining, Rane Madras]}
+  - {name: Shell, aliases: [Shell Helix, Shell Lubricants]}
+  - {name: Mobil, aliases: [Mobil Lubricants, ExxonMobil, Exxon Mobil]}
+  - {name: Amaron, aliases: [Amara Raja, Amaron Batteries]}
+  - {name: Amaron Hi-Life, aliases: [Amaron Hi Life, Hi-Life, Hilife], parent: Amaron}
+  - {name: Exide, aliases: [Exide Industries, Exide Batteries, SF Sonic, SF-Sonic, SF Sonic Batteries]}
+  - {name: Hella, aliases: [HELLA]}
+  - {name: Motul, aliases: [MOTUL]}
+  - {name: Bardahl, aliases: [BARDAHL]}
+  - {name: Fenner, aliases: [Fenner India]}
+  - {name: Continental, aliases: [ContiTech, Continental Automotive]}
+  - {name: Optibelt, aliases: [OPTIBELT]}
+  - {name: Valeo, aliases: [VALEO]}
+  - {name: Exedy, aliases: [EXEDY]}
+  - {name: LuK, aliases: [LUK, Schaeffler LuK]}
+  - {name: Monroe, aliases: [MONROE]}
+  - {name: Gabriel, aliases: [Gabriel India]}
+  - {name: TRW, aliases: [TRW Automotive, ZF TRW]}
+  - {name: Galio, aliases: [GALIO]}
+  - {name: Servo, aliases: [Servo Lubricants, IndianOil Servo, Indian Oil Servo]}
+  - {name: Blaupunkt, aliases: [BLAUPUNKT]}
+  - {name: Talbros, aliases: [Talbros Automotive]}
+  - {name: Auto Koi, aliases: [AutoKoi, Auto-Koi, Autokoi]}
+  - {name: Sona, aliases: [Sona Comstar, Sona BLW]}
+  - {name: Lemforder, aliases: [Lemförder, Lemfoerder, Lemforder ZF, ZF Lemforder]}
+  - {name: Mahle, aliases: [MAHLE, Mahle Filter, Mahle Behr]}
+  - {name: Shiva, aliases: [Shiva Auto]}
+  - {name: Koito, aliases: [KOITO]}
+  - {name: Fox, aliases: [FOX]}
+  - {name: Carwell, aliases: [CARWELL, Car Well]}
+  - {name: Champion, aliases: [Champion Spark Plugs, Champion Lubricants]}
+  - {name: NGK, aliases: [NGK Spark Plugs, NGK Sparkplugs]}
+  - {name: Osram, aliases: [OSRAM, Osram Automotive]}
+  - {name: ZIP, aliases: [Zip Filters, Zip Auto, Zip Autoparts]}
+  # Car makers' own genuine-parts labels (flag only; the owner confirms what the shop stocks).
+  - {name: Maruti Suzuki Genuine Parts, aliases: [MGP, Maruti Genuine Parts, Maruti Suzuki Genuine Part], genuine: true}
+  - {name: Hyundai Mobis, aliases: [Mobis, Hyundai Genuine Parts, Hyundai Genuine], genuine: true}

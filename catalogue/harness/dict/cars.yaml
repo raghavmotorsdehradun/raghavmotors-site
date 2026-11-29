@@ -1,0 +1,386 @@
+# Indian-market car makes and models. Real models only. Add as you meet new ones.
+# Model entry: "Name|alias|alias". A leading "!" means the name is too generic to match on its own
+# (it only matches with the make in front, e.g. "Datsun Go").
+makes:
+  Maruti Suzuki:
+    aliases: [Maruti, MSIL, Maruti Udyog, Suzuki, Marutisuzuki, Maruthi]
+    models:
+      - Alto|Alto 800|Alto800
+      - Alto K10|Altok10
+      - WagonR|Wagon R|Wagonr|Wagon-R
+      - Swift
+      - Dzire|Swift Dzire|Desire|Dezire
+      - Baleno
+      - Ertiga
+      - Brezza|Vitara Brezza|Vitara Breeza
+      - Eeco|Eco
+      - Celerio
+      - S-Presso|S Presso|SPresso
+      - Ciaz
+      - XL6
+      - Fronx
+      - Grand Vitara
+      - Ignis
+      - Gypsy
+      - Omni
+      - Esteem
+      - Zen|Zen Estilo
+      - A-Star|Astar
+      - Ritz
+      - SX4
+      - Maruti 800
+      - Jimny
+      - Invicto
+      - S-Cross|S Cross
+      - Kizashi
+      - Versa
+  Hyundai:
+    aliases: [Hyundai Motor, Hyundia, Hundai, Hyundi]
+    models:
+      - Santro|Santro Xing|Xing
+      - Eon
+      - i10|Hyundai i10
+      - Grand i10|Grand i10 Nios|Nios
+      - i20|Elite i20|Active i20|i20 N Line
+      - Verna|Fluidic Verna
+      - Creta
+      - Venue
+      - Accent
+      - Getz
+      - Alcazar
+      - Exter
+      - Aura
+      - Xcent
+      - Elantra
+      - Tucson
+      - Sonata
+      - Santa Fe
+      - Kona
+      - Ioniq 5
+  Tata:
+    aliases: [Tata Motors, Tata Motor]
+    models:
+      - Nexon
+      - Tiago
+      - Tigor
+      - Altroz
+      - Punch
+      - Harrier
+      - Safari|Safari Storme|Storme
+      - Indica|Indica V2|Indica Vista|Vista
+      - Indigo|Indigo CS|Indigo Marina|Marina
+      - Nano
+      - Sumo|Sumo Gold|Sumo Victa
+      - Zest
+      - "!Bolt"
+      - Manza
+      - Aria
+      - Hexa
+      - Curvv
+      - Sierra
+      - Spacio
+      - "!Venture"
+      - Ace|Ace Gold|Ace Super
+      - Intra
+      - Winger
+      - "!Estate"
+  Mahindra:
+    aliases: [Mahindra and Mahindra, M and M, M&M, Mahindra Mahindra, Mahendra]
+    models:
+      - Bolero
+      - Bolero Neo
+      - Scorpio|Scorpio Classic|Scorpio Getaway|Scorpio S11
+      - Scorpio N|Scorpio-N
+      - XUV300|XUV 300
+      - XUV 3XO|XUV3XO|3XO
+      - XUV500|XUV 500
+      - XUV700|XUV 700
+      - XUV400|XUV 400
+      - Thar|Thar Roxx
+      - KUV100|KUV 100|KUV100 NXT
+      - Marazzo
+      - Xylo
+      - Quanto
+      - Verito
+      - TUV300|TUV 300
+      - Armada
+      - Commander
+      - Alturas G4
+      - BE 6
+      - XEV 9e
+  Honda:
+    aliases: [Honda Cars, Honda Siel]
+    models:
+      - City|City ZX|Honda City
+      - Amaze
+      - Jazz
+      - WR-V|WRV
+      - Brio
+      - Civic
+      - CR-V|CRV
+      - BR-V|BRV
+      - Mobilio
+      - Accord
+      - Elevate
+  Toyota:
+    aliases: [Toyota Kirloskar, TKM]
+    models:
+      - Innova|Innova Crysta|Crysta|Qualis
+      - Innova Hycross|Hycross
+      - Fortuner|Fortuner Legender|Legender
+      - Etios|Etios Liva|Liva|Etios Cross
+      - Corolla|Corolla Altis|Altis
+      - Glanza
+      - Urban Cruiser
+      - Hyryder|Urban Cruiser Hyryder
+      - Taisor|Urban Cruiser Taisor
+      - Camry
+      - Hilux
+      - Land Cruiser
+      - Vellfire
+      - Rumion
+      - Yaris
+      - Prius
+  Kia:
+    aliases: [Kia Motors, Kia India]
+    models:
+      - Seltos
+      - Sonet
+      - Carens
+      - Carnival
+      - EV6
+      - EV9
+      - Syros
+  Renault:
+    aliases: [Renault India]
+    models:
+      - Kwid
+      - Duster
+      - Triber
+      - Kiger
+      - "!Pulse"
+      - Scala
+      - Fluence
+      - Lodgy
+      - Captur
+      - Koleos
+      - Logan
+  Nissan:
+    aliases: [Nissan Motor, Nissan India]
+    models:
+      - Micra
+      - Sunny
+      - Terrano
+      - Magnite
+      - Kicks
+      - Evalia
+      - X-Trail|XTrail
+  Skoda:
+    aliases: [Skoda Auto, Škoda]
+    models:
+      - Rapid
+      - Octavia
+      - Kushaq
+      - Slavia
+      - Superb
+      - Fabia
+      - Laura
+      - Yeti
+      - Kodiaq
+      - Kylaq
+  Volkswagen:
+    aliases: [VW, Volks Wagen, Volkswagon, Volkswagen India]
+    models:
+      - Polo
+      - Vento
+      - Virtus
+      - Taigun
+      - Ameo
+      - Jetta
+      - Passat
+      - Tiguan
+  Ford:
+    aliases: [Ford India, Ford Motor]
+    models:
+      - EcoSport|Eco Sport
+      - Figo
+      - Aspire|Figo Aspire
+      - Endeavour
+      - Fiesta|Fiesta Classic
+      - Ikon
+      - Fusion
+      - "!Classic"
+      - Freestyle
+  Chevrolet:
+    aliases: [Chevy, General Motors, GM, Chevrolet India]
+    models:
+      - Beat
+      - Spark
+      - Cruze
+      - Sail|Sail UVA|Sail Hatchback
+      - Enjoy
+      - Aveo
+      - Aveo U-VA|U-VA|UVA
+      - Optra
+      - Tavera
+      - Captiva
+  Fiat:
+    aliases: [Fiat India, Fiat Chrysler]
+    models:
+      - Punto|Grande Punto|Punto Evo
+      - Linea
+      - Palio|Palio Stile|Stile
+      - Siena
+      - Uno
+      - Petra
+      - Avventura
+      - "!500"
+  MG:
+    aliases: [MG Motor, Morris Garages, MG Motor India]
+    models:
+      - Hector|Hector Plus
+      - Astor
+      - Gloster
+      - ZS EV
+      - "!Comet EV|Comet"
+      - Windsor EV|Windsor
+  Jeep:
+    aliases: [Jeep India]
+    models:
+      - Compass
+      - Meridian
+      - Wrangler
+      - Grand Cherokee
+  Citroen:
+    aliases: [Citroën, Citreon]
+    models:
+      - C3
+      - C3 Aircross
+      - C5 Aircross
+      - eC3
+      - Basalt
+  Datsun:
+    aliases: [Datsun India]
+    models:
+      - "!Go"
+      - "!Go Plus"
+      - Redi-Go|Redi Go|Redigo
+  Mitsubishi:
+    aliases: [Mitsubishi Motors]
+    models:
+      - Pajero|Pajero Sport|Montero
+      - Lancer
+      - Outlander
+      - Cedia
+  Isuzu:
+    aliases: [Isuzu Motors]
+    models:
+      - D-Max|D-Max V-Cross|V-Cross
+      - MU-X|MUX
+      - MU7
+  Force:
+    aliases: [Force Motors]
+    models:
+      - Gurkha
+      - Trax
+  BYD:
+    aliases: [BYD India]
+    models:
+      - Atto 3
+      - "!Seal"
+      - e6
+      - eMAX 7
+  Hindustan Motors:
+    aliases: [HM, Hindustan]
+    models:
+      - Ambassador
+  Mercedes-Benz:
+    aliases: [Mercedes, Benz, Merc, Mercedes Benz]
+    models:
+      - A-Class|A Class
+      - B-Class|B Class
+      - C-Class|C Class
+      - E-Class|E Class
+      - S-Class|S Class
+      - CLA
+      - GLA
+      - GLB
+      - GLC
+      - GLE
+      - GLS
+  BMW:
+    aliases: [Bayerische Motoren Werke]
+    models:
+      - 1 Series
+      - 3 Series
+      - 5 Series
+      - 7 Series
+      - X1
+      - X3
+      - X5
+      - X7
+  Audi:
+    aliases: [Audi India]
+    models:
+      - A3
+      - A4
+      - A6
+      - A8
+      - Q3
+      - Q5
+      - Q7
+  Volvo:
+    aliases: [Volvo Cars]
+    models:
+      - XC40
+      - XC60
+      - XC90
+      - S60
+      - S90
+  Jaguar:
+    aliases: [Jaguar Land Rover, JLR]
+    models:
+      - XE
+      - XF
+      - XJ
+      - F-Pace|F Pace
+  Land Rover:
+    aliases: [Landrover, Land-Rover]
+    models:
+      - Range Rover
+      - Range Rover Evoque|Evoque
+      - Discovery
+      - Defender
+      - Freelander
+  Porsche:
+    aliases: [Porsche India]
+    models:
+      - Cayenne
+      - Macan
+      - Panamera
+  Lexus:
+    aliases: [Lexus India]
+    models:
+      - "!ES"
+      - "!NX"
+      - "!RX"
+  Mini:
+    aliases: [MINI]
+    models:
+      - Cooper
+  Daewoo:
+    aliases: [Daewoo Motors]
+    models:
+      - Cielo
+      - Matiz
+      - Nexia
+  Opel:
+    aliases: [Opel India]
+    models:
+      - Astra
+      - Corsa
+      - Vectra
+  SsangYong:
+    aliases: [Ssang Yong, Ssangyong Motors]
+    models:
+      - Rexton|Ssang Yong Rexton
