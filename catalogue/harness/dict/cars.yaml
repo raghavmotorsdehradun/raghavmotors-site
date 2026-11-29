@@ -7,21 +7,21 @@ makes:
     models:
       - Alto|Alto 800|Alto800
       - Alto K10|Altok10
-      - WagonR|Wagon R|Wagonr|Wagon-R
-      - Swift
-      - Dzire|Swift Dzire|Desire|Dezire
-      - Baleno
+      - WagonR|Wagon R|Wagonr|Wagon-R|Wgnr
+      - Swift|Swft
+      - Dzire|Swift Dzire|Swft Dezr|Desire|Dezire|Dezr
+      - Baleno|Baleno RS
       - Ertiga
       - Brezza|Vitara Brezza|Vitara Breeza
       - Eeco|Eco
-      - Celerio
+      - Celerio|Celro
       - S-Presso|S Presso|SPresso
       - Ciaz
       - XL6
       - Fronx
       - Grand Vitara
       - Ignis
-      - Gypsy
+      - Gypsy|Gpsy
       - Omni
       - Esteem
       - Zen|Zen Estilo
@@ -67,8 +67,8 @@ makes:
       - Punch
       - Harrier
       - Safari|Safari Storme|Storme
-      - Indica|Indica V2|Indica Vista|Vista
-      - Indigo|Indigo CS|Indigo Marina|Marina
+      - Indica|Indica V2|Indica Vista|Vista|Indca
+      - Indigo|Indigo CS|Indigo Marina|Marina|Indgo
       - Nano
       - Sumo|Sumo Gold|Sumo Victa
       - Zest
@@ -85,11 +85,11 @@ makes:
       - Winger
       - "!Estate"
   Mahindra:
-    aliases: [Mahindra and Mahindra, M and M, M&M, Mahindra Mahindra, Mahendra]
+    aliases: [Mhnd, Mahindra and Mahindra, M and M, M&M, Mahindra Mahindra, Mahendra]
     models:
-      - Bolero
+      - Bolero|Bolr
       - Bolero Neo
-      - Scorpio|Scorpio Classic|Scorpio Getaway|Scorpio S11
+      - Scorpio|Scorpio Classic|Scorpio Getaway|Scorpio S11|Scrp
       - Scorpio N|Scorpio-N
       - XUV300|XUV 300
       - XUV 3XO|XUV3XO|3XO
@@ -99,7 +99,7 @@ makes:
       - Thar|Thar Roxx
       - KUV100|KUV 100|KUV100 NXT
       - Marazzo
-      - Xylo
+      - Xylo|Xyl
       - Quanto
       - Verito
       - TUV300|TUV 300
@@ -125,10 +125,10 @@ makes:
   Toyota:
     aliases: [Toyota Kirloskar, TKM]
     models:
-      - Innova|Innova Crysta|Crysta|Qualis
+      - Innova|Innova Crysta|Crysta|Crst|Qualis|Inova
       - Innova Hycross|Hycross
       - Fortuner|Fortuner Legender|Legender
-      - Etios|Etios Liva|Liva|Etios Cross
+      - Etios|Etios Liva|Liva|Etios Cross|Etos
       - Corolla|Corolla Altis|Altis
       - Glanza
       - Urban Cruiser

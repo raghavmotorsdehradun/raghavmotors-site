@@ -21,6 +21,11 @@ class Report:
     conflicts: list[str] = field(default_factory=list)
     excluded_segment: Counter = field(default_factory=Counter)
     products: list[dict] = field(default_factory=list)
+    corrections: list[str] = field(default_factory=list)
+    excluded_nocar: Counter = field(default_factory=Counter)
+    brochure_only: list[str] = field(default_factory=list)
+    missing_images: list[str] = field(default_factory=list)
+    duplicate_names: list[str] = field(default_factory=list)
     csv_rows: int = 0
     not_in_csv: list[str] = field(default_factory=list)
 
@@ -78,9 +83,14 @@ def render(r: Report) -> str:
     noimg = [p for p in imp if not p["image_urls"] and not p["image_files"]]
     L += ["", f"## Importable products without images ({len(noimg)} of {len(imp)})", ""]
     L += _lst([f"{p['key']} ({p['name']})" for p in noimg], len(noimg))
-    dup = Counter(p["name"] for p in imp)
-    dups = [(n, c) for n, c in dup.items() if c > 1]
-    L += ["", f"## Duplicate customer-facing names ({len(dups)} names, {sum(c for _, c in dups)} products)", "",
-          "Allowed by the database (slug is unique), but the shop may want a distinguishing series or size.", ""]
-    L += _lst([f"{n} x{c}" for n, c in sorted(dups, key=lambda x: -x[1])])
+    L += ["", f"## Names still shared by importable products ({len(r.duplicate_names)} names)", "",
+          "Names are made distinct with series, specs, then fitment (never the part number). What remains:", ""]
+    L += _lst(r.duplicate_names)
+    L += ["", f"## Product type corrected from the part-number prefix ({len(r.corrections)})", ""] + _lst(r.corrections)
+    L += ["", "## Excluded: not a car product", ""]
+    L += _lst([f"`{k}` x{n}" for k, n in r.excluded_nocar.most_common()]) if r.excluded_nocar else ["- none"]
+    L += ["", f"## Brochure-only Liqui Moly-style records (article not on an India price list): {len(r.brochure_only)}", "",
+          "Not imported on their own. Where the same article is on a price list they only add description, approvals and images.", ""]
+    L += _lst(r.brochure_only)
+    L += ["", f"## image_files that do not exist under catalogue/ ({len(r.missing_images)})", ""] + _lst(r.missing_images)
     return "\n".join(L) + "\n"

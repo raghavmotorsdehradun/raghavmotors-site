@@ -123,6 +123,23 @@ class Taxonomy:
                 self.subs.append(Sub(cat["name"], s["name"], s["noun"], s.get("template", self.default_template),
                                      [stem_words(k) for k in s["keywords"]]))
         self.categories = [c["name"] for c in d["categories"]]
+        self.excluded = [(stem_words(k), bool(e.get("unless_car"))) for e in d.get("excluded", []) for k in e["keywords"]]
+        self.pn_rules = _load("pn_rules.yaml", path) or {}
+
+    def is_excluded(self, *texts: str | None) -> tuple[str, bool] | None:
+        """(keyword, unless_car) of the first non-car keyword found in the texts."""
+        for text in texts:
+            padded = f" {stem_words(text or '')} "
+            for kw, unless_car in self.excluded:
+                if f" {kw} " in padded:
+                    return kw, unless_car
+        return None
+
+    def pn_rule(self, brand: str | None, pn: str | None) -> str | None:
+        for r in self.pn_rules.get(brand or "", []):
+            if (pn or "").upper().startswith(r["prefix"]):
+                return r["product_type"]
+        return None
 
     def classify(self, *texts: str | None) -> tuple[Sub, str] | None:
         """First text with a keyword hit wins (product_type, then name). Longest keyword, then earlier sub."""

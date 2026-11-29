@@ -9,11 +9,12 @@ from pydantic import ValidationError
 
 from .dicts import Brands, Cars, Taxonomy
 from .models import RawRecord
+from .names import disambiguate
+from .pipeline_paths import CATALOGUE
 from .normalize import FOUR_WHEELER, Tools, identity_key, normalize
 from .report import Report, render
 from .textutil import cut, has_price_text, pn_key, price_key, slugify
 
-CATALOGUE = Path(__file__).resolve().parent.parent
 CSV_COLUMNS = ["code", "name", "category", "subcategory", "brand", "part_number", "other_part_numbers", "fits",
                "fits_all_cars", "description", "stock", "featured", "show"]
 RANK = {"high": 3, "medium": 2, "low": 1}
@@ -78,7 +79,7 @@ def spec_sig(v: str) -> str:
 
 
 def merge(group: list[dict], key: str, rep: Report) -> dict:
-    group = sorted(group, key=lambda n: (-RANK[n["confidence"]], -len(n["specs"])))
+    group = sorted(group, key=lambda n: (n["enrich_only"], -RANK[n["confidence"]], -len(n["specs"])))   # brochure-only records enrich, never lead
     best = group[0]
     specs, conflicts = {}, defaultdict(lambda: defaultdict(list))
     for n in group:
@@ -111,7 +112,7 @@ def merge(group: list[dict], key: str, rep: Report) -> dict:
     sub = next((n["sub"] for n in group if n["sub"]), None)
     uniq = lambda xs: list(dict.fromkeys(xs))
     return dict(
-        key=key, slug="", name=best["name"], brand=best["brand"], genuine=best["genuine"],
+        key=key, slug="", name=best["name"], name_hint=best["hint"], brand=best["brand"], genuine=best["genuine"],
         category=sub.category if sub else None, subcategory=sub.name if sub else None,
         part_number=best["pn"], part_number_key=best["pn_key"] or None, alt_part_numbers=alts, specs=specs,
         fitments=fits, fitment_unmatched=uniq(u for n in group for u in n["fit_unmatched"]),
@@ -122,7 +123,8 @@ def merge(group: list[dict], key: str, rep: Report) -> dict:
         vehicle_segment=segment, confidence=best["confidence"],
         product_type_raw=uniq(n["product_type"] for n in group if n["product_type"]),
         name_raw=uniq(n["name_raw"] for n in group if n["name_raw"]),
-        sources=uniq_dicts(n["src"] for n in group), import_=True, not_imported_reason=None)
+        sources=uniq_dicts(n["src"] for n in group), import_=True, not_imported_reason=None,
+        nocar=best["nocar"] if all(n["nocar"] for n in group) else None, brochure_only=all(n["enrich_only"] for n in group))
 
 
 def uniq_dicts(ds):
@@ -183,10 +185,20 @@ def run(files: list[Path] | None = None, out_dir: Path | None = None, dict_dir: 
         if p["vehicle_segment"] not in FOUR_WHEELER:
             p["import_"], p["not_imported_reason"] = False, f"segment {p['vehicle_segment']}"
             rep.excluded_segment[p["vehicle_segment"]] += 1
+        elif p["nocar"]:
+            p["import_"], p["not_imported_reason"] = False, "excluded: not a car product"
+            rep.excluded_nocar[p["nocar"]] += 1
+        elif p["brochure_only"]:
+            p["import_"], p["not_imported_reason"] = False, "brochure only: article not on an India price list"
+            rep.brochure_only.append(key)
         elif not p["category"]:
             p["import_"], p["not_imported_reason"] = False, "no category matched"
             rep.not_in_csv.append(f"{key}: no category ({', '.join(p['product_type_raw']) or p['name']})")
+        for f in p["image_files"]:
+            if not (CATALOGUE / f).exists():
+                rep.missing_images.append(f"{key}: {f}")
         products.append(p)
+    rep.duplicate_names = disambiguate([p for p in products if p["import_"]])
     with (out_dir / "products.jsonl").open("w", encoding="utf-8") as fh:
         for p in products:
             d = {("import" if k == "import_" else k): v for k, v in p.items()}

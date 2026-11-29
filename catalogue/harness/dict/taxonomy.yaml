@@ -11,7 +11,7 @@ categories:
       - {name: Gear Oil, noun: Gear Oil, template: "{brand} {series} {viscosity} {noun}[, {pack_size}]", keywords: [gear oil, transmission oil, atf, gearbox oil, transmission fluid, differential oil, mtf, cvt fluid, automatic transmission fluid]}
       - {name: Coolant, noun: Coolant, keywords: [coolant, antifreeze, radiator coolant]}
       - {name: Brake Fluid, noun: Brake Fluid, keywords: [brake fluid, clutch fluid, dot 3, dot 4, dot 5.1]}
-      - {name: Additives & Other Fluids, noun: "", keywords: [additive, fuel additive, injector cleaner, engine flush, oil treatment, power steering fluid, grease, stop leak, radiator flush, fuel system cleaner, diesel additive, petrol additive]}
+      - {name: Additives & Other Fluids, noun: "", keywords: [diesel exhaust fluid, adblue, additive, fuel additive, injector cleaner, engine flush, oil treatment, power steering fluid, grease, stop leak, radiator flush, fuel system cleaner, diesel additive, petrol additive]}
   - name: Filters
     subs:
       - {name: Oil Filters, noun: Oil Filter, keywords: [oil filter]}
@@ -108,3 +108,9 @@ categories:
     subs:
       - {name: Cleaners & Polish, noun: "", keywords: [car shampoo, polish, wax, cleaner, ceramic coating, dashboard polish, tyre polish, glass cleaner, shampoo, microfibre cloth, microfiber cloth, car wash]}
       - {name: Air Fresheners, noun: Air Freshener, keywords: [air freshener, car perfume, perfume, fragrance, car freshener]}
+# Not car products: kept in products.jsonl, never in import.csv, listed in the report as "excluded: not a car product".
+# unless_car: still excluded unless the record is a car/SUV with fitment that resolved to car models.
+excluded:
+  - keywords: [hydraulic oil, industrial oil, industrial grease, home ups, inverter, ups battery, battery charger, e rickshaw charger, tubular battery, transformer oil]
+  - unless_car: true
+    keywords: [foam filter, warning light]

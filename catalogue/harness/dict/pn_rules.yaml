@@ -1,0 +1,9 @@
+# Part-number prefix -> product type, per brand. Used to correct an obviously wrong product_type in the raw data.
+# A rule only fires when the printed product_type already means a DIFFERENT subcategory (never on unknown types).
+# Verified on the ZIP catalogue (2026-03): ZA air, ZC cabin, ZD diesel/fuel, ZO oil, ZP petrol/fuel filters.
+ZIP:
+  - {prefix: ZA, product_type: air filter}
+  - {prefix: ZC, product_type: cabin filter}
+  - {prefix: ZD, product_type: fuel filter}
+  - {prefix: ZO, product_type: oil filter}
+  - {prefix: ZP, product_type: fuel filter}

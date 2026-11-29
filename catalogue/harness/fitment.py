@@ -56,10 +56,43 @@ def extract_years(text: str) -> tuple[int | None, int | None, str]:
     return yf, yt, text
 
 
+# Engine, trim and generation words: they go into the fitment note instead of being left over.
+TRIM_WORDS = {"crde": "CRDe", "crdi": "CRDi", "dicor": "DiCOR", "dicr": "DiCOR", "vtvt": "VTVT", "vvt": "VVT",
+              "ddis": "DDiS", "tdi": "TDI", "mpfi": "MPFI", "cdi": "CDI", "dtq": "DTQ", "mhawk": "mHawk",
+              "vtec": "VTEC", "tsi": "TSI", "tfsi": "TFSI", "tdci": "TDCi", "dci": "dCi", "hdi": "HDi",
+              "multijet": "MultiJet", "revotron": "Revotron", "revotorq": "Revotorq", "kappa": "Kappa"}
+TRIM_RE = re.compile(r"\b(" + "|".join(TRIM_WORDS) + r")\b|\b(k[\s-]?series)\b|\b(k10\s*c)\b|\bbs[\s-]?(iv|vi|4|6)\b|"
+                     r"\bt[\s-]?([1-6])\b|\b([no])\s*/\s*m\b|(?<![\d.])(\d\.\d)\s*(?:ltr|lt|litre|l)\b", re.I)
+
+
+def extract_trims(text: str) -> tuple[list[str], str]:
+    found = []
+
+    def take(m):
+        g = m.groups()
+        if g[0]:
+            found.append(TRIM_WORDS[g[0].lower()])
+        elif g[1]:
+            found.append("K-Series")
+        elif g[2]:
+            found.append("K10C")
+        elif g[3]:
+            found.append("BS-" + {"iv": "4", "4": "4", "vi": "6", "6": "6"}[g[3].lower()])
+        elif g[4]:
+            found.append("T" + g[4])
+        elif g[5]:
+            found.append("New model" if g[5].lower() == "n" else "Old model")
+        else:
+            found.append(g[6] + "L")
+        return " "
+    return found, TRIM_RE.sub(take, text)
+
+
 def parse_segment(text: str, cars: Cars):
     """One ';'-free chunk. Returns (items, leftover_words, ambiguous)."""
     yf, yt, rest = extract_years(text)
-    notes = [w.capitalize() for w in re.findall(r"[A-Za-z]+", rest) if w.lower() in FUEL_NOTES]
+    trims, rest = extract_trims(rest)
+    notes = [w.capitalize() for w in re.findall(r"[A-Za-z]+", rest) if w.lower() in FUEL_NOTES] + trims
     note = ", ".join(dict.fromkeys(notes)) or None
     tokens, ents, covered, base = [], [], set(), 0
     for group in re.split(r"[/,&]", rest.lower()):          # separators stop "Swift / Dzire" merging into one model
@@ -83,8 +116,9 @@ def parse_segment(text: str, cars: Cars):
             ambiguous.append(f"{pick[0][1]} ({' / '.join(p[0] for p in pick)})")
         items.append(dict(make=pick[0][0], model=pick[0][1]))
         used.add(pick[0][0])
-    if ctx and ctx not in used:
+    if ctx and ctx not in used and not items:
         items.append(dict(make=ctx, model=None))
+    items = [i for n, i in enumerate(items) if i not in items[:n]]       # "INOVA CRST" = one model, twice
     for i in items:
         i.update(year_from=yf, year_to=yt, note=note)
     return items, leftover, ambiguous
