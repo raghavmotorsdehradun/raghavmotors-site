@@ -24,7 +24,7 @@ const steps = [
   back={{ href: routes.home, label: 'Home' }}
 >
   <div class="wrap layout">
-    <div class="main">
+    <div class="intro">
       <p class="eyebrow">For workshops and garages</p>
       <h1 class="t-page">Send the list. We'll have it packed.</h1>
       <ol class="steps" role="list">
@@ -36,43 +36,38 @@ const steps = [
         ))}
       </ol>
       <p class="reach">We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
-      <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
-        <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
-        <p class="status" data-send-status role="status" aria-live="polite"></p>
-        <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={18} stroke={1.8} /><span data-send-label>Send your list on WhatsApp</span>
-        </a>
-        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
-      </form>
-      <p class="t-label hrs">{settings.supply_note}. {settings.hours_text}.</p>
+      {tree.length > 0 && (
+        <section class="supply" aria-labelledby="sup-h">
+          <div class="sup-head">
+            <h2 id="sup-h" class="eyebrow">What we supply</h2>
+            <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={16} /></a>
+          </div>
+          <ul class="chips" role="list">
+            {tree.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
+          </ul>
+        </section>
+      )}
     </div>
+    <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
+      <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
+      <p class="status" data-send-status role="status" aria-live="polite"></p>
+      <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} stroke={1.8} /><span data-send-label>Send your list on WhatsApp</span>
+      </a>
+      <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
+      <p class="t-label hrs">{settings.supply_note}. {settings.hours_text}.</p>
+    </form>
   </div>
-
-  {tree.length > 0 && (
-    <section class="wrap supply" aria-labelledby="sup-h">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="idx">01</span>&ensp;Range</p>
-          <h2 id="sup-h" class="t-section">What we supply</h2>
-        </div>
-        <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
-      </div>
-      <ul class="chips" role="list">
-        {tree.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
-      </ul>
-    </section>
-  )}
   <script>import '../scripts/workshops-form';</script>
 </Base>
 <style>
-  .sec-head > div { display: flex; flex-direction: column; gap: 14px; }
-  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; }
-  .photo:empty { display: none; }
-  .main { display: flex; flex-direction: column; gap: 18px; }
+  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; padding-bottom: 32px; }
+  .intro { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   .steps { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
   .steps li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: var(--rule); font-size: 17px; line-height: 1.4; }
   .n { color: var(--accent); padding-top: 3px; font-size: 12px; letter-spacing: 0.04em; }
-  .cta { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+  .reach { max-width: 60ch; line-height: var(--lh-body); margin: 0; color: var(--text-2); }
+  .cta { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .enq-wrap { display: none; }
   :global(html.js) .enq-wrap { display: block; margin-bottom: 4px; }
   .send { min-height: 60px; font-size: 17px; gap: 10px; }
@@ -81,18 +76,28 @@ const steps = [
   .status:empty { display: none; }
   .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; color: var(--text-2); gap: 8px; }
   .call .mono { font-size: 15px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
-  .hrs { line-height: 1.45; }
-  .reach { max-width: 60ch; line-height: var(--lh-body); margin: 0; color: var(--text-2); }
-  .supply { padding-top: var(--section-gap); }
+  .hrs { line-height: 1.45; margin: 0; text-align: center; }
+  /* Phone: one page, just the intro and the form. The range lives on Categories. */
+  .supply { display: none; }
+  .sup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .sup-head h2 { margin: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); text-decoration: none; font-size: 15px; color: var(--text); transition: border-color var(--dur-fast), color var(--dur-fast); }
+  .chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); text-decoration: none; font-size: 14px; color: var(--text); transition: border-color var(--dur-fast), color var(--dur-fast); }
   @media (hover: hover) { .chips a:hover { border-color: var(--accent); color: var(--accent); } }
   h1 { overflow-wrap: anywhere; }
   @media (min-width: 900px) {
-    .layout { flex-direction: row-reverse; align-items: flex-start; gap: 96px; padding-top: 64px; }
-    .main { flex: 1 1 0; max-width: 560px; }
-    .photo { flex: 1 1 0; position: sticky; top: calc(var(--header-h) + 16px); }
-    .photo :global(.ph) { min-height: 480px !important; }
-    .cta { max-width: 560px; }
+    .layout {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+      gap: clamp(48px, 7vw, 112px); align-items: start;
+      padding-top: 56px; padding-bottom: 64px;
+    }
+    .intro { gap: 20px; }
+    .steps li { padding: 14px 0; }
+    .supply { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; padding-top: 22px; border-top: var(--rule); }
+    .cta {
+      position: sticky; top: calc(var(--header-h) + 24px);
+      padding: 32px; background: var(--surface-1); border: 1px solid var(--line);
+    }
+    .cta :global(.enq) { border-top: 0; padding-top: 0; }
   }
 </style>
