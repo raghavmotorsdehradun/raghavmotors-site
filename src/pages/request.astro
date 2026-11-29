@@ -43,13 +43,9 @@ const alt = altPhone(settings);
   description={`Can't find your part? Tell ${settings.shop_name} the car and the part. We reply on WhatsApp.`}
   back={{ href: routes.home, label: 'Home' }}
 >
-  <section class="band">
-    <div class="wrap">
-      <p class="eyebrow">Request a part</p>
-      <h1 class="t-page">Can't find your part?<br />Ask us.</h1>
-      <p class="t-lede">Tell us the car and the part. We reply on WhatsApp.</p>
-    </div>
-  </section>
+  <div class="wrap head">
+    <h1 class="t-sub">Request a part</h1>
+  </div>
 
   <div class="wrap layout">
     <form
@@ -60,6 +56,7 @@ const alt = altPhone(settings);
       data-wa={settings.whatsapp}
       data-models={JSON.stringify(modelsByMake)}
     >
+      <div class="col col-car">
       <div class="pair">
         <div class="field">
           <label class="field-label" for="make">Car make</label>
@@ -74,10 +71,10 @@ const alt = altPhone(settings);
           <input id="model" name="model" class="input" value={f.model} list="models" maxlength="60" autocomplete="off" autocapitalize="words" />
           <datalist id="models">{listModels.map((n) => <option value={n} />)}</datalist>
         </div>
-      </div>
-      <div class="field">
-        <label class="field-label" for="year">Year</label>
-        <input id="year" name="year" class="input" value={f.year} inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+        <div class="field year">
+          <label class="field-label" for="year">Year</label>
+          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+        </div>
       </div>
       <div class="field">
         <label class="field-label" for="part">Part you need</label>
@@ -87,7 +84,9 @@ const alt = altPhone(settings);
       <input id="pn" name="pn" type="hidden" value={f.pn} />
 
       <PhotoPicker />
+      </div>
 
+      <div class="col col-you">
       <EnquiryFields prefix="rq" nameValue={f.name} />
 
       <div class="preview" aria-live="polite">
@@ -101,6 +100,7 @@ const alt = altPhone(settings);
           <Icon name="whatsapp" size={22} stroke={1.8} /><span data-send-label>Send on WhatsApp</span>
         </a>
         <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>
+      </div>
       </div>
     </form>
 
@@ -116,19 +116,13 @@ const alt = altPhone(settings);
   <script>import '../scripts/request-form';</script>
 </Base>
 <style>
-  .band {
-    position: relative; overflow: hidden; background: var(--stage); border-bottom: var(--rule);
-    padding-block: 28px 32px;
-  }
-  .band::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 70% 90% at 50% -10%, var(--stage-glow), transparent 70%);
-  }
-  .band .wrap { position: relative; display: flex; flex-direction: column; gap: 14px; }
-  .band .t-lede { max-width: 34em; }
-  .layout { display: grid; gap: 40px; padding-block: 28px 40px; }
+  .head { padding-block: 20px 0; }
+  .head h1 { margin: 0; }
+  .layout { display: grid; gap: 36px; padding-block: 18px 0; }
   .form { display: flex; flex-direction: column; gap: 22px; max-width: 560px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 10px; }
+  .pair .year { grid-column: 1 / -1; }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .opt { color: var(--text-muted); }
   .sel {
@@ -156,11 +150,18 @@ const alt = altPhone(settings);
   .call-list { display: grid; gap: 10px; margin-top: 6px; }
   .call-list :global(.btn-call) { min-height: 56px; font-size: 16px; }
 
-  @media (min-width: 768px) {
-    .band { padding-block: 64px; }
-  }
   @media (min-width: 900px) {
-    .layout { grid-template-columns: minmax(0, 560px) minmax(0, 320px); gap: 96px; padding-block: 56px 48px; }
+    .head { padding-block: 32px 0; }
+    .layout { grid-template-columns: minmax(0, 560px) minmax(0, 320px); gap: 64px; padding-block: 24px 0; }
     .after { border-top: 0; border-left: var(--rule); padding: 0 0 0 32px; align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
+  }
+  /* Wide screens: car and part on the left, your details and Send in the middle, calls on the right. */
+  @media (min-width: 1180px) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 56px; }
+    .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; max-width: none; align-items: start; }
+    .pair { grid-template-columns: 1fr 1fr 0.6fr; }
+    .pair .year { grid-column: auto; }
+    .col-you :global(.enq) { border-top: 0; padding-top: 0; }
+    .col-you :global(.enq legend) { margin-bottom: 0; padding-bottom: 14px; }
   }
 </style>
