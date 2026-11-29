@@ -10,3 +10,5 @@ pytest
 pillow-heif
 numpy
 scipy
+fonttools
+brotli

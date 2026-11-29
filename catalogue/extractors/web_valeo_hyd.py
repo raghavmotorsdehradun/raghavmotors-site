@@ -31,7 +31,7 @@ def chart(key):
             model = ' '.join(t for x, t in a if cfg["model"][0] <= x < cfg["model"][1] and (cfg["make_in_row"] or x < 170))
             if not cfg["make_in_row"]:
                 if not cap and not yrs and not pns and model and model.replace(' ', '').isupper() and len(a) <= 3 and not any(c.isdigit() for c in model):
-                    make = model if len(model) <= 3 else model.title(); pend_model = None; prev = None; continue
+                    make = model if model in ('MG', 'BMW') else model.title(); pend_model = None; prev = None; continue
                 mk = make or ''
             if cap or (yrs and model):
                 if prev is not None and False: pass
