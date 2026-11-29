@@ -14,13 +14,19 @@
 import Icon from '../Icon.astro';
 import { googleRating, ratingLine, reviewExcerpts } from '../../content/reviews';
 
+interface Props {
+  /** 'compact': the contact page version. No band background, the rating, count and link on one
+   *  line, smaller cards clamped to four lines, so the whole page fits one desktop screen. */
+  variant?: 'band' | 'compact';
+}
+const { variant = 'band' } = Astro.props;
 const reviews = reviewExcerpts;
 const stars = [0, 1, 2, 3, 4];
 const pct = Math.max(0, Math.min(100, (Number(googleRating.rating) / 5) * 100));
 const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 ---
 {reviews.length > 0 && (
-  <section class="grv" data-reveal aria-labelledby="h-grv">
+  <section class:list={['grv', variant === 'compact' && 'is-compact']} data-reveal={variant === 'band' ? '' : undefined} aria-labelledby="h-grv">
     <div class="wrap grv-head">
       <div class="grv-brand">
         <svg class="g-logo" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
@@ -78,7 +84,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
         ))}
       </ul>
     </div>
-    <p class="wrap grv-note">Real customer reviews, quoted as written. Google rating as of {googleRating.asOf}.</p>
+    <p class="wrap grv-note" hidden={variant === 'compact'}>Real customer reviews, quoted as written. Google rating as of {googleRating.asOf}.</p>
   </section>
 )}
 
@@ -141,8 +147,30 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .c-more:hover { text-decoration-color: var(--accent); }
   .grv-note { margin-top: 18px; font-size: var(--t-label); color: var(--text-muted); }
 
+  /* compact (contact page) */
+  .is-compact { margin-top: 0; padding-block: 0; background: none; border: 0; }
+  .is-compact .grv-head { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .is-compact .grv-brand { flex-basis: auto; }
+  .is-compact .grv-brand svg { width: 22px; height: 22px; }
+  .is-compact .grv-num { font-size: 28px; letter-spacing: -0.8px; }
+  .is-compact .grv-score { gap: 10px; }
+  .is-compact .grv-meta { flex-direction: row; align-items: center; gap: 10px; }
+  .is-compact .grv-stars svg { width: 16px; height: 16px; }
+  .is-compact .grv-link { margin-left: 0; font-size: var(--t-small); min-height: 36px; }
+  .is-compact .grv-row { margin-top: 16px; }
+  .is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: 12px; }
+  .is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
+  .is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
+  .is-compact .c-more { margin-top: -10px; min-height: 32px; }
+
   @media (min-width: 768px) {
     .grv { padding-block: 80px 64px; }
+    .is-compact { padding-block: 0; }
+    .is-compact .grv-head { flex-wrap: nowrap; }
+    .is-compact .grv-link { margin-left: auto; }
+    .is-compact .grv-row { margin-top: 18px; }
+    .is-compact .grv-card { width: 340px; padding: 18px 20px; }
+    .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
     .grv-head { flex-direction: row; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; }
     .grv-brand { flex-basis: 100%; }
     .grv-link { margin-left: auto; }
