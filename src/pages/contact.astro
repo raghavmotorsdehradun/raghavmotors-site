@@ -1,15 +1,13 @@
 ---
 /** About and contact (WirePublic page 7). Only facts from shop settings; shop story given by the owner on 28 Nov 2026. */
 import Base from '../layouts/Base.astro';
-import ContactLink from '../components/ContactLink.astro';
 import MapPanel from '../components/enquiry/MapPanel.astro';
 import Icon from '../components/Icon.astro';
 import { getData } from '../lib/data';
 import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
-import { jumpStart, services } from '../content/shop';
-import { googleRating, ratingLine, reviewExcerpts } from '../content/reviews';
+import { services } from '../content/shop';
+import GoogleReviews from '../components/home/GoogleReviews.astro';
 import { routes } from '../lib/routes';
-import { GENERAL_MESSAGE } from '../lib/whatsapp';
 
 const settings = await getData().getSettings();
 const socials = [
@@ -17,8 +15,6 @@ const socials = [
   settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
 ].filter(Boolean) as { href: string; label: string }[];
 const alt = altPhone(settings);
-// the contact page quotes short ones in large type; the home page row shows them all
-const excerpts = reviewExcerpts.filter((r) => r.quote.length <= 140).slice(0, 4);
 ---
 <Base
   footerFacts={false}
@@ -59,87 +55,48 @@ const excerpts = reviewExcerpts.filter((r) => r.quote.length <= 140).slice(0, 4)
           </dd>
         </div>
       </dl>
-      <a class="link-arrow" href={mapsHref(settings)} target="_blank" rel="noopener">Get directions <Icon name="arrow-up-right" size={18} /></a>
-      <div class="cta">
-        <ContactLink channel="whatsapp" source="contact" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
-        <ContactLink channel="call" source="contact" phone={settings.phone} />
+      <div class="links">
+        <a class="link-arrow" href={mapsHref(settings)} target="_blank" rel="noopener">Get directions <Icon name="arrow-up-right" size={18} /></a>
+        {socials.length > 0 && (
+          <ul class="socials" role="list">
+            {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+          </ul>
+        )}
       </div>
-      <a class="jump" href={routes.jumpStart}>
-        <span>{jumpStart.pointer}</span>
-        <Icon name="bolt" size={18} stroke={1.8} class="bolt" />
-        <Icon name="arrow-right" size={18} class="arrow" />
-      </a>
-      {socials.length > 0 && (
-        <ul class="socials" role="list">
-          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
-        </ul>
-      )}
     </div>
   </div>
 
-  {excerpts.length > 0 && (
-    <section class="wrap reviews" aria-labelledby="rev-h">
-      <div class="rev-head">
-        <p class="eyebrow">Reviews</p>
-        <h2 id="rev-h" class="rev-score">
-          <span class="score">{googleRating.rating}</span>
-          <span class="score-text">on Google from {googleRating.count} reviews</span>
-        </h2>
-        <p class="t-label">As of {googleRating.asOf}. Excerpts from 5-star Google reviews, quoted as written.</p>
-        <a class="link-arrow" href={googleRating.url} target="_blank" rel="noopener">{googleRating.linkText} <Icon name="arrow-up-right" size={18} /></a>
-      </div>
-      <ul class="quotes" role="list" aria-label={ratingLine}>
-        {excerpts.map((r) => (
-          <li>
-            <blockquote><p>&ldquo;{r.quote}&rdquo;</p></blockquote>
-            <p class="who">{r.name}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <div class="reviews"><GoogleReviews variant="compact" /></div>
 </Base>
 <style>
-  .layout { display: flex; flex-direction: column; gap: 40px; padding-top: 24px; }
-  .intro { display: flex; flex-direction: column; gap: 18px; }
-  .intro .eyebrow { margin-top: 6px; }
-  .about { display: flex; flex-direction: column; gap: 14px; max-width: 58ch; line-height: var(--lh-body); color: var(--text-2); }
-  .services { margin-top: 14px; }
-  .services ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: var(--rule); }
-  .services li { padding: 11px 0; border-bottom: var(--rule); color: var(--text-2); font-size: 15px; }
-  .detail { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }
-  .detail .link-arrow { align-self: flex-start; }
+  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 20px; }
+  .intro { display: flex; flex-direction: column; gap: 14px; }
+  .intro .eyebrow { margin-top: 4px; }
+  .about { display: flex; flex-direction: column; gap: 10px; max-width: 60ch; line-height: 1.55; color: var(--text-2); font-size: 15px; }
+  .services { margin-top: 6px; }
+  /* one compact run of items, not a tall ruled list */
+  .services ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .services li { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font-size: 14px; line-height: 1.3; }
+  .detail { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  .detail :global(.map) { min-height: 150px; }
   .facts { border-top: 1px solid var(--line-strong); margin: 0; }
-  .facts > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 14px 0; border-bottom: var(--rule); line-height: 1.4; align-items: baseline; }
+  .facts > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 11px 0; border-bottom: var(--rule); line-height: 1.4; align-items: baseline; }
   dd { margin: 0; overflow-wrap: anywhere; }
-  .phones { display: flex; flex-direction: column; gap: 0; }
-  .phones a { text-decoration: none; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
-  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .jump { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; border-block: var(--rule); text-decoration: none; color: var(--text); font-size: 15px; line-height: 1.35; }
-  .jump :global(.bolt) { color: var(--accent); flex-shrink: 0; }
-  .jump :global(.bolt) { margin-right: auto; }
-  .jump :global(.arrow) { color: var(--text-muted); flex-shrink: 0; transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
-  @media (hover: hover) { .jump:hover { color: var(--text); } .jump:hover :global(.arrow) { color: var(--accent); transform: translateX(4px); } }
+  .phones { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .phones a { text-decoration: none; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
   .socials { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 0; list-style: none; }
   .socials a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--text-2); }
   h1 { overflow-wrap: anywhere; }
-
-  .reviews { padding-top: var(--section-gap); }
-  .rev-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-  .rev-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; font-weight: 500; }
-  .score { font-size: var(--t-d1); letter-spacing: var(--tr-d1); line-height: 1; color: var(--accent); }
-  .score-text { font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; }
-  .quotes { list-style: none; margin: 28px 0 0; padding: 0; border-top: var(--rule); }
-  .quotes li { padding: 20px 0; border-bottom: var(--rule); display: flex; flex-direction: column; gap: 10px; }
-  .quotes blockquote { margin: 0; }
-  .quotes blockquote p { font-size: 20px; line-height: 1.3; letter-spacing: -0.4px; font-weight: 500; text-wrap: balance; }
-  .who { font-size: var(--t-small); color: var(--text-muted); }
-  .who::before { content: '\2014'; margin-right: 6px; }
+  .reviews { padding-block: 36px 8px; }
 
   @media (min-width: 900px) {
-    .layout { flex-direction: row; gap: 96px; padding-top: 64px; align-items: flex-start; }
-    .intro { flex: 1 1 0; }
+    .layout { flex-direction: row; gap: 80px; padding-top: 28px; align-items: flex-start; }
+    .intro { flex: 1 1 0; gap: 16px; }
+    .intro .t-page { font-size: 52px; letter-spacing: -2px; }
     .detail { flex: 1 1 0; max-width: 520px; }
-    .quotes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+    .detail :global(.map) { min-height: 168px; }
+    .facts > div { padding: 9px 0; }
+    .reviews { padding-block: 24px 40px; }
   }
 </style>
