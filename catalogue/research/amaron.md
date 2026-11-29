@@ -9,3 +9,6 @@ All fetches used a generic UA (`Mozilla/5.0 (compatible; catalogue-bot)`), at mo
 
 ## Coverage at hand-off
 Finder lookups completed: 365 vehicle/fuel combinations (Maruti Suzuki and Hyundai fully, Tata mostly, Mahindra partial); 45 battery codes, 40 with a (small) image. Honda, Toyota, Kia, Renault, Nissan, Ford, VW, Skoda, MG still to crawl (resume command above).
+
+## Round 2 update
+Crawl completed for Maruti, Hyundai, Tata, Mahindra, Honda, Toyota, Kia, Renault, Nissan, Ford, VW, Skoda, MG, Jeep, Chevrolet, Fiat (636 lookups). 53 battery codes; 46 now carry the larger 450x350 `product_detail_img_450x350` front image from the product page (itok removed, still serves); 7 keep the thumbnail or have none (placeholder).

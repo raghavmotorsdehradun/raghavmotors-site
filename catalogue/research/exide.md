@@ -10,3 +10,6 @@ All fetches used a generic UA (`Mozilla/5.0 (compatible; catalogue-bot)`), at mo
 
 ## Coverage at hand-off
 Finder lookups completed: 149 vehicle/fuel combinations, all Maruti Suzuki (65 models) plus a few Hyundai; 25 battery codes. Hyundai, Tata, M&M, Honda, Toyota, Kia, Renault etc. still to crawl (resume command above).
+
+## Round 2 update
+Crawl completed for Maruti, Hyundai, Tata, Mahindra, Honda, Toyota, Kia, Renault, Nissan, Ford, VW, Skoda, MG, Jeep (480 vehicle/fuel lookups, 3 s between requests; Chevrolet/GM returned no models). 64 battery codes. Model names normalised (case/punctuation/"Non-LPG/CNG" variants merged to one display form; raw variants kept in fitment_raw).

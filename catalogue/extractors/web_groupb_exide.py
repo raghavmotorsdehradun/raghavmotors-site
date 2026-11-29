@@ -118,6 +118,10 @@ def build():
     det_f = CACHE / "exide_details.json"
     det = json.loads(det_f.read_text()) if det_f.exists() else details(prods)
     det_f.write_text(json.dumps(det))
+    allv = {}
+    for key in cache:
+        mk_, mo_, fu_ = key.split("|")
+        allv.setdefault((mk_, norm_model(mo_)), []).append(mo_)
     out = []
     for code, p in prods.items():
         fit, raw = [], []
@@ -126,7 +130,7 @@ def build():
             raw.append(f"{LABEL.get(mk, mk)} {mo} ({fu})")
             groups.setdefault((mk, norm_model(mo), fu), []).append(mo)
         for (mk, nm, fu), variants in sorted(groups.items()):
-            fit.append({"make": LABEL.get(mk, mk.title()), "model": pretty_model(variants), "year_from": None, "year_to": None, "note": fu})
+            fit.append({"make": LABEL.get(mk, mk.title()), "model": pretty_model(allv.get((mk, nm), variants)), "year_from": None, "year_to": None, "note": fu})
         d = det.get(code, {})
         out.append(rec("web-exide-finder", FORM + " (battery finder form)" + (" ; " + BASE + p["detail"] if p["detail"] else ""), "Exide", "battery",
                        f"{p['series']} {code}", part_number=code,
