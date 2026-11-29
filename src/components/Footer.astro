@@ -1,15 +1,15 @@
 ---
 /**
  * Footer: real shop facts only (shop_settings + src/content). Social links show only when set.
- * Layout: brand + story on top, then link columns (Shop, Help, Visit, Follow) in a grid:
- * two columns on phones, four from 1024px. The base row carries the year and Privacy.
+ * Layout (compact, owner 29 Nov 2026): brand, Shop, Help, Visit, Call in one row from 1024px;
+ * on phones brand on top, Shop and Help side by side, the two numbers side by side. The base row carries the year and Privacy.
  */
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
-import { delivery, story } from '../content/shop';
+import { story } from '../content/shop';
 import type { ShopSettings } from '../lib/data/types';
 
 interface Props {
@@ -38,12 +38,17 @@ const help = [
 ];
 ---
 <footer class="site-footer">
-  <div class="wrap top">
-    <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
-    <p class="line">{story.short}</p>
-  </div>
+  <div class="wrap grid">
+    <div class="brand">
+      <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
+      <p class="line">{story.short}</p>
+      {socials.length > 0 && (
+        <ul role="list" class="socials">
+          {socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
+        </ul>
+      )}
+    </div>
 
-  <div class="wrap cols">
     <nav class="col" aria-labelledby="ft-shop">
       <h2 id="ft-shop" class="eyebrow">Shop</h2>
       <ul role="list">
@@ -62,26 +67,17 @@ const help = [
 
     <div class="col visit">
       <h2 class="eyebrow">Visit the shop</h2>
-      <ul role="list" class="facts">
-        <li><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener">{s.address}<Icon name="arrow-up-right" size={15} class="ext" /></a></li>
-        <li class="plain">{s.hours_text}</li>
-        <li class="plain">{delivery.localText} {delivery.otherText}</li>
-      </ul>
+      <a class="addr" href={mapsHref(s)} target="_blank" rel="noopener">{s.address}<Icon name="arrow-up-right" size={15} class="ext" /></a>
+      <p class="plain">{s.hours_text}</p>
     </div>
 
     <div class="col reach">
       <h2 class="eyebrow">Call or WhatsApp</h2>
-      <ul role="list">
+      <ul role="list" class="nums">
         <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
         {alt && <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>}
-        <li><a href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp the shop</a></li>
-        <li class="plain">{s.supply_note}</li>
       </ul>
-      {socials.length > 0 && (
-        <ul role="list" class="socials">
-          {socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
-        </ul>
-      )}
+      <a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp the shop</a>
     </div>
   </div>
 
@@ -96,60 +92,53 @@ const help = [
     margin-top: var(--section-gap);
     background: var(--surface-1);
     border-top: var(--rule);
-    padding-top: 40px;
+    padding-top: 32px;
     font-size: 15px; color: var(--text-2);
   }
-  .top { position: relative; display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px; }
-  /* rules sit inside the gutters, aligned with the text */
-  .top::after, .base::before {
-    content: ''; position: absolute; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line);
-  }
-  .top::after { bottom: 0; }
-  .base::before { top: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .brand { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .wordmark { align-self: flex-start; text-decoration: none; }
-  .wordmark :global(.logo) { height: 44px; }
-  .line { color: var(--text-muted); max-width: 40ch; }
-
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; padding-top: 32px; }
+  .wordmark :global(.logo) { height: 40px; }
+  .line { margin: 0; color: var(--text-muted); max-width: 40ch; font-size: var(--t-small); line-height: 1.5; }
   .col { min-width: 0; }
-  .col h2 { margin: 0 0 10px; }
+  .col h2 { margin: 0 0 6px; }
   ul { padding: 0; margin: 0; list-style: none; }
-  li a {
+  .col a, .socials a {
     display: inline-flex; align-items: center; gap: 6px;
     min-height: 40px;
     color: var(--text); text-decoration: none;
     transition: color var(--dur-fast) var(--ease-out);
   }
-  li a:hover { color: var(--accent); }
-  li a.mono { font-size: 15px; letter-spacing: 0; }
-  .plain { color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; padding-block: 6px; }
+  .col a:hover, .socials a:hover { color: var(--accent); }
+  .col a.mono { font-size: 15px; letter-spacing: 0; }
   .col :global(.bolt) { color: var(--accent); }
-  .visit, .reach { grid-column: span 2; }
-  .facts .addr { display: inline; line-height: 1.5; min-height: 0; }
-  .facts li:first-child { padding-block: 4px 6px; }
-  .facts :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--accent); }
-  .socials { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 10px; padding-top: 6px; border-top: var(--rule); }
-  .socials a { color: var(--text-2); }
+  .visit, .reach { grid-column: 1 / -1; }
+  .visit .addr { display: inline; min-height: 0; line-height: 1.5; }
+  .visit :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--accent); }
+  .plain { margin: 6px 0 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .socials { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .socials a { color: var(--text-2); font-size: var(--t-small); }
 
   .base {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
-    position: relative;
-    margin-top: 40px; padding-top: 12px; padding-bottom: 20px;
+    position: relative; margin-top: 24px;
+    padding-top: 4px; padding-bottom: 12px;
     font-size: var(--t-label); color: var(--text-muted);
   }
+  .base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
   .privacy { color: var(--text-2); display: inline-flex; min-height: var(--target); align-items: center; }
   .privacy:hover { color: var(--accent); }
 
-  @media (min-width: 600px) {
-    .visit, .reach { grid-column: auto; }
-  }
   @media (min-width: 768px) {
-    .site-footer { padding-top: 64px; }
-    .top { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: 40px; }
-    .cols { padding-top: 48px; gap: 40px 32px; }
-    .base { margin-top: 64px; }
+    .site-footer { padding-top: 48px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+    .visit, .reach { grid-column: span 2; }
+    .base { margin-top: 40px; }
   }
   @media (min-width: 1024px) {
-    .cols { grid-template-columns: 1fr 1fr 1.3fr 1.1fr; gap: 48px; }
+    .grid { grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr 1.1fr; gap: 40px; }
+    .brand, .visit, .reach { grid-column: auto; }
+    .nums { grid-template-columns: auto auto; justify-content: start; gap: 0 24px; }
   }
 </style>
