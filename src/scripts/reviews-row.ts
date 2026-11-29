@@ -19,6 +19,7 @@ function init(row: HTMLElement) {
       const c = li.cloneNode(true) as HTMLElement;
       c.setAttribute('aria-hidden', 'true');
       c.dataset.clone = '1';
+      c.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
       list.appendChild(c);
     }
   };
@@ -72,8 +73,32 @@ function init(row: HTMLElement) {
   }, { threshold: 0.2 }).observe(row);
 }
 
+/** Long reviews are clamped to six lines; show "Read more" only on cards that are cut. */
+function initMore(row: HTMLElement) {
+  if (row.dataset.grvMore) return;
+  row.dataset.grvMore = '1';
+  row.querySelectorAll<HTMLElement>('.grv-card').forEach((card) => {
+    const p = card.querySelector<HTMLElement>('[data-clamp] p');
+    const btn = card.querySelector<HTMLButtonElement>('[data-more]');
+    if (!p || !btn) return;
+    if (p.scrollHeight - p.clientHeight > 2) btn.hidden = false;
+  });
+  row.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-more]');
+    if (!btn) return;
+    const card = btn.closest('.grv-card');
+    const open = !card?.classList.contains('is-open');
+    card?.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show less' : 'Read more';
+  });
+}
+
 function boot() {
-  document.querySelectorAll<HTMLElement>('[data-grv]').forEach(init);
+  document.querySelectorAll<HTMLElement>('[data-grv]').forEach((row) => {
+    initMore(row);
+    init(row);
+  });
 }
 boot();
 document.addEventListener('astro:page-load', boot);

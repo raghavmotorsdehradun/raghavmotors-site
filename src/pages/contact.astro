@@ -17,7 +17,8 @@ const socials = [
   settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
 ].filter(Boolean) as { href: string; label: string }[];
 const alt = altPhone(settings);
-const excerpts = reviewExcerpts.slice(0, 4);
+// the contact page quotes short ones in large type; the home page row shows them all
+const excerpts = reviewExcerpts.filter((r) => r.quote.length <= 140).slice(0, 4);
 ---
 <Base
   footerFacts={false}
