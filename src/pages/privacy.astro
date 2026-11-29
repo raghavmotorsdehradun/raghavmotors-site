@@ -18,6 +18,7 @@ const REMOVE_MESSAGE = `Hi ${settings.shop_name}, please remove my details from 
   <div class="wrap page">
     <p class="eyebrow">Privacy</p>
     <h1 class="t-page">Your details</h1>
+    <div class="sections">
     <section>
       <h2>What we save</h2>
       <p>When you send a part request, a workshop enquiry or a jump-start request from this website, we save what you typed in the form: your name, phone number, email if you gave one, your car, your message, and any photos or location you chose to share.</p>
@@ -37,12 +38,19 @@ const REMOVE_MESSAGE = `Hi ${settings.shop_name}, please remove my details from 
         or call <a class="mono" href={telHref(settings.phone)}>{displayPhone(settings.phone)}</a> and we will delete your details.
       </p>
     </section>
+    </div>
     <p class="who">{settings.shop_name}, {settings.address}</p>
   </div>
 </Base>
 
 <style>
-  .page { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; max-width: 720px; margin-inline: 0; }
+  .page { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; }
+  .page > * { max-width: 720px; }
+  .sections { display: flex; flex-direction: column; gap: 28px; }
+  /* Desktop: the four short sections in two columns instead of one narrow strip. */
+  @media (min-width: 1024px) {
+    .page > .sections { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
+  }
   section { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: var(--rule); }
   h2 { margin: 0; font-size: 17px; font-weight: 500; color: var(--text); }
   p { margin: 0; line-height: 1.55; color: var(--text-2); }
