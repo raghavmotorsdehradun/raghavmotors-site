@@ -1,0 +1,9 @@
+# Gabriel (shock absorbers, struts)
+- Official: Gabriel India Ltd, part of ANAND Group: https://www.anandgroupindia.com/aftermarketproducts/shock-absorbers/ . The domain gabriel.in did not resolve. robots.txt allows crawling.
+- Official PDF: **GIL All Products Catalogue, June 2025** (111 pages): https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf . Saved as `inputs/web/groupb/gabriel_GIL_All_Products_Catalogue_Jun25.pdf`. Sections: 4W shock absorbers (pdf p13-19), CV (p20-25), struts (p26-41), mounts/bushes, suspension parts (p70-78, tie rod ends, ball joints, rack ends), brake pads (p79-87), gas springs, drive shafts, coolant, brake fluid, etc.
+- Format: price-list style (item code AM-..., application text, std pack, MRP). The MRP column is dropped. Application text is abbreviated (make prefix + short model code, e.g. `TK INNVA GAS SA RR` = Toyota Innova gas shock absorber rear), position FR/RR, LH/RH, gas/oil where printed. The extractor sets make from the prefix and keeps the abbreviated text; models are NOT expanded (needs an abbreviation dictionary, a harness job).
+- Images: none in the PDF text layer used; no per-part photos on the Anand site.
+- Records: 1453 in `gabriel.jsonl` (shock absorbers, struts, suspension parts, brake pads for cars; CV/2W/3W pages excluded: 4W SA p13-19, struts p26-41, suspension p70-78, brake pads p79-87). The strut pages (p26-41) contain some 3W entries (e.g. Piaggio) that were not filtered out: check make/segment in the harness.
+- Extractor: `extractors/web_groupb_gabriel.py`. Not done: bush kits / mounts pages (p42-47, 65-69), gas springs, drive shafts.
+
+All fetches used a generic UA (`Mozilla/5.0 (compatible; catalogue-bot)`), at most 1 request/second per host, cached under `catalogue/cache/groupb/`. No prices were captured.

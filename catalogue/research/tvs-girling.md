@@ -1,0 +1,7 @@
+# TVS Girling (Brakes India) brake pads
+- Official: https://tvsgirling.com (Brakes India aftermarket brand). WARNING: the site's HTML appears to be compromised: the home page source carries dozens of hidden spam links to unrelated domains (slot/garment sites). Do not fetch it with a browser from the production network without care; use it only as a source of facts listed below.
+- Real catalogue: **Brakes India Parts Catalogue**, https://partscatalogue.brakesindia.com/ (ASP.NET WebForms). Search by Make -> Segment -> Model -> Model Year/Type, or by part number / BI number / OEM number / child number / casting number. A "PDF Catalogue" page only has a tractor brake catalogue. robots.txt: none (404). Brochures: https://tvsgirling.com/brochures/ (platinum, ZAP EV brake pads, brakes brochures; marketing only).
+- I tried the make/segment/model postback chain with a plain HTTP client: the segment list did not populate (the page uses ASP.NET UpdatePanel async postbacks); not pursued further.
+- Records: 0. To pull the full range: reproduce the UpdatePanel postbacks (`X-MicrosoftAjax: Delta=true`, `ScriptManager` fields) per make/model, or ask Brakes India for their passenger car pad application list. Part numbers for pads follow the `GDB...`/`BI...` style (not verified).
+
+All fetches used a generic UA (`Mozilla/5.0 (compatible; catalogue-bot)`), at most 1 request/second per host, cached under `catalogue/cache/groupb/`. No prices were captured.

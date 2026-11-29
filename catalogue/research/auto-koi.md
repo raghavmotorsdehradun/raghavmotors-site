@@ -1,0 +1,8 @@
+# Auto Koi (Autokoi Private Limited)
+- Official: https://www.autokoi.com (WordPress; Plot 75, Sector 4, IMT Manesar, Gurgaon). Real manufacturer of steering and suspension chassis parts for passenger vehicles. robots.txt is a 404 page (no rules). Pages: `/products/`, `/product/<family>/` (21 families: tie rod end assy, rack end, ball joint, stabilizer link, track control arm, bushes, strut mounts, steering gears, power steering pump, brake pad, ...), `/download/`.
+- Official PDF catalogue (with MRP printed, dropped): https://www.autokoi.com/wp-content/uploads/2021/12/autokoi-catalouge-with-mrp-2025.pdf (96 pages, saved to `inputs/web/groupb/autokoi_catalogue_2025.pdf`). Card layout: name over a photo, code bottom-left (`KMSF1081`, `KHSF5013`...). The code prefix encodes the make (KMSF Maruti, KHMF Hyundai, KMMF Mahindra, KTAF Tata, KHSF Honda, KTMF Toyota, KFOF Ford, KREF Renault, KGMF GM, KKIF Kia...; KRPF = rubber parts, make not in prefix). A second copy of the catalogue is on a staging host (nextstep.net.in); not used.
+- Images: product pages carry photos named by code (`https://www.autokoi.com/wp-content/uploads/2021/12/KHSF5013.jpg`); mapped for the codes on the site pages (93 of 1367 records). The rest could be cropped from the PDF.
+- Records: 1367 in `auto-koi.jsonl`. Names were assembled from text positions: spot-check. For KRPF (rubber) parts fitment make is unknown (empty) unless the page header gives it; model only exists inside the name text (e.g. "Swift Dzire / Ritz Front Lower Arm Bush Kit").
+- Extractor: `extractors/web_groupb_autokoi.py`.
+
+All fetches used a generic UA (`Mozilla/5.0 (compatible; catalogue-bot)`), at most 1 request/second per host, cached under `catalogue/cache/groupb/`. No prices were captured.
