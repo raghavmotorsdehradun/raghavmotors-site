@@ -15,3 +15,4 @@ catalogue/cache/
 catalogue/out/images/
 __pycache__/
 .pytest_cache/
+*.whl
