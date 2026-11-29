@@ -90,7 +90,7 @@ const help = [
 
 <style>
   .site-footer {
-    margin-top: var(--section-gap);
+    margin-top: 48px;
     background: var(--surface-1);
     border-top: var(--rule);
     padding-top: 24px;
@@ -139,8 +139,8 @@ const help = [
   .privacy:hover { color: var(--accent); }
 
   @media (min-width: 768px) {
-    .site-footer { padding-top: 48px; }
-    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+    .site-footer { margin-top: 64px; padding-top: 36px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; }
     .wordmark { display: inline-flex; }
     .base-logo { display: none; }
     .nm { display: inline; }
@@ -148,8 +148,8 @@ const help = [
     .wordmark :global(.logo) { height: 40px; }
     .line { display: block; }
     .visit, .reach { grid-column: span 2; }
-    .col a { min-height: 40px; }
-    .base { margin-top: 32px; padding-top: 4px; padding-bottom: 12px; }
+    .col a { min-height: 32px; }
+    .base { margin-top: 20px; padding-top: 4px; padding-bottom: 12px; }
     .base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
   }
   @media (min-width: 1024px) {
