@@ -1,0 +1,80 @@
+"""Philips automotive lighting India (philips.co.in) via Philips' public PRX product API -> research/philips.jsonl.
+API: https://www.philips.co.in/prx/product/B2C/en_IN/CONSUMER/products/<CTN>.{summary,specification,assets}
+CTNs are NOT listed in any sitemap, so we probe candidate CTNs (family code x pack suffix, plus codes seen on listing pages);
+a candidate is kept only if the API answers success with a product title. Nothing is invented: unanswered codes are dropped.
+No prices exist in this API; the EAN/ordering code are kept as alt numbers. 1 req/s, cached under cache/groupa/philips/.
+Run: python3 -I extractors/web_groupa_philips.py"""
+import json, time, hashlib, itertools
+from pathlib import Path
+import requests
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / "cache/groupa/philips"; CACHE.mkdir(parents=True, exist_ok=True)
+OUT = ROOT / "research/philips.jsonl"
+UA = {"User-Agent": "Mozilla/5.0 (compatible; catalogue-bot)"}
+API = "https://www.philips.co.in/prx/product/B2C/en_IN/CONSUMER/products/{}.{}"
+BASES = {"12258": "H1", "12336": "H3", "12342": "H4", "12972": "H7", "12360": "H8", "12362": "H11", "12361": "H9", "9005": "HB3", "9006": "HB4",
+         "12580": "H15", "12366": "H16", "9012": "HIR2", "12593": "H4/ECE 24V?", "13972": "H7 24V", "13342": "H4 24V"}
+SUF = ["PRB1", "PRC1", "PRC2", "B1", "C1", "S2", "XVB1", "XVS2", "XVPS2", "XVPB1", "XVPC1", "CVB1", "CVSM", "CVPS2", "CVPB1", "WHVB1", "WHVS2", "RVS2", "RVB1",
+       "RGTB1", "LLECOS2", "LLECOB1", "LLECOC1", "VPB1", "VPS2", "BVB1", "BVS2", "WVUB1", "WVUSM", "XVGB1", "XVGS2", "MDC1", "LLB1", "LLS2"]
+LED = [c + s for c in ("11342", "11972", "11005", "11362", "11366", "11336", "12953", "12985") for s in ("ULX2", "UEX2", "XUX2", "BWX2", "UE2X2", "UL2X2", "ULB1")]
+OTHER = ["12834UNIX2", "12825WLEDX1", "12498B2", "12499B2", "12961B2", "12821B2", "12496NAB2", "12499CP", "12066CP", "12821CP", "12256B2", "12929B2",
+         "12036B2", "12335B2", "12961CP", "12498CP", "12040CP", "12594B2", "11499B2", "12346B2", "13821B2", "12341B2", "13258B2", "13972MDC1",
+         "12874B2", "12256CP", "12256B1", "12961C1", "12498B1", "12499B1", "12821B1", "12496B2", "12827B2", "13496B2", "12850B2"]
+SEEN = ["11336UE2X2", "129446000KX1", "12972RVS2", "12972XVGB1", "9005XVS2", "9006XVS2", "12342RGTB1", "12258XVPS2", "12972XVPS2", "12972XVS2", "12342XVPS2", "12342CVSM"]
+
+def call(ctn, kind):
+    f = CACHE / f"{ctn}.{kind}.json"
+    if f.exists():
+        t = f.read_text()
+    else:
+        time.sleep(1.0)
+        try:
+            t = requests.get(API.format(ctn, kind), headers=UA, timeout=30).text
+        except Exception:
+            return None
+        f.write_text(t)
+    try:
+        j = json.loads(t)
+    except Exception:
+        return None
+    return j.get("data") if j.get("success") else None
+
+def main():
+    cands = list(dict.fromkeys(SEEN + OTHER + LED + [b + s for b in BASES for s in SUF]))
+    recs = []
+    for ctn in cands:
+        s = call(ctn, "summary")
+        if not s or not s.get("productTitle"):
+            continue
+        if s.get("grpCode") != "AUTOMOTIVE_GR":
+            continue
+        spec = call(ctn, "specification") or {"csChapter": []}
+        kv = {}
+        for c in spec["csChapter"]:
+            for i in c["csItem"]:
+                kv.setdefault(i["csItemName"], [v["csValueName"] for v in i["csValue"]])
+        g = lambda k: (kv.get(k) or [None])[0]
+        assets = call(ctn, "assets") or {"assets": {"asset": []}}
+        imgs = [a["asset"] for a in assets["assets"]["asset"] if a.get("extension") == "jpg" and a.get("type") in ("IMS", "A1P", "PID", "MI1", "A2P")]
+        main_img = s.get("imageURL")
+        imgs = list(dict.fromkeys(([main_img] if main_img else []) + imgs))[:4]
+        pdfs = [a["asset"] for a in assets["assets"]["asset"] if a.get("extension") == "pdf"][:2]
+        alt = [x for x in [g("Ordering code"), g("EAN1")] if x]
+        tech = g("Technology")
+        ptype = "LED bulb" if tech and "LED" in tech else ("halogen bulb" if tech and "alogen" in tech else (s.get("descriptor") or "bulb").lower())
+        seg = "car" if (g("Voltage") or "12") == "12" else "cv"
+        specs = {"bulb_type": g("Type"), "designation": g("Designation"), "range": g("Range") or s.get("familyName"), "technology": tech,
+                 "base": g("Base"), "voltage": (g("Voltage") + " V") if g("Voltage") else None, "wattage": g("Wattage"), "lumens": g("Lumens"),
+                 "colour_temperature_k": g("Color temperature"), "life_hours": g("Life time"), "ece_approved": g("Homologation ECE"),
+                 "application": ", ".join(kv.get("Application", [])) or None, "pack": ", ".join(s.get("versions") or []) or None,
+                 "highlight": g("Product highlight"), "philips_status": s.get("productStatus")}
+        recs.append({"source": "web-philips-india-prx", "source_ref": "https://www.philips.co.in" + s["productURL"], "source_type": "web", "brand": "Philips",
+            "product_type": ptype, "name_raw": f'{s["productTitle"].strip()} {ctn}', "part_number": ctn, "alt_part_numbers": alt,
+            "specs": {k: v for k, v in specs.items() if v}, "fitment": [], "fitment_raw": [], "fits_all_cars": False, "vehicle_segment": seg,
+            "description_raw": s.get("wow"), "image_urls": imgs, "image_files": [], "confidence": "high",
+            "notes": "Official Philips India PRX API. Fitment not in API (use Philips car-finder). Leaflet: " + (pdfs[0] if pdfs else "n/a")})
+    with open(OUT, "w") as f:
+        for r in recs: f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(len(recs), "records ->", OUT)
+if __name__ == "__main__":
+    main()
