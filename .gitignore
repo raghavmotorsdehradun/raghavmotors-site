@@ -9,3 +9,9 @@ dist/
 .DS_Store
 .local-backend/
 docs/screenshots/
+# catalogue harness
+catalogue/inputs/
+catalogue/cache/
+catalogue/out/images/
+__pycache__/
+.pytest_cache/

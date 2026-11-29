@@ -1,0 +1,9 @@
+pydantic>=2
+pyyaml
+pymupdf
+pdfplumber
+rembg
+onnxruntime
+pillow
+requests
+pytest
