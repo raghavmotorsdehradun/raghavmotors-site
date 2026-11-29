@@ -2,12 +2,12 @@
 /**
  * Footer: real shop facts only (shop_settings + src/content). Social links show only when set.
  * Layout (compact, owner 29 Nov 2026): brand, Shop, Help, Visit, Call in one row from 1024px;
- * on phones brand on top, Shop and Help side by side, the two numbers side by side. The base row carries the year and Privacy.
+ * on phones Shop | Help, one-line address, numbers in one row, socials, then logo + year + Privacy.
  */
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { routes } from '../lib/routes';
-import { altPhone, displayPhone, mapsHref, telHref } from '../lib/format';
+import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
 import { story } from '../content/shop';
 import type { ShopSettings } from '../lib/data/types';
@@ -67,7 +67,7 @@ const help = [
 
     <div class="col visit">
       <h2 class="eyebrow">Visit the shop</h2>
-      <a class="addr" href={mapsHref(s)} target="_blank" rel="noopener">{s.address}<Icon name="arrow-up-right" size={15} class="ext" /></a>
+      <a class="addr" href={mapsHref(s)} target="_blank" rel="noopener">{shortAddress(s)}<Icon name="arrow-up-right" size={15} class="ext" /></a>
       <p class="plain">{s.hours_text}</p>
     </div>
 
@@ -76,13 +76,14 @@ const help = [
       <ul role="list" class="nums">
         <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
         {alt && <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>}
+        <li><a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp</a></li>
       </ul>
-      <a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp the shop</a>
     </div>
   </div>
 
   <div class="wrap base">
-    <span>© {year} {s.shop_name}, Dehradun</span>
+    <a href={routes.home} class="base-logo" aria-hidden="true" tabindex="-1"><Logo variant="horizontal" name={s.shop_name} /></a>
+    <span>© {year}<span class="nm"> {s.shop_name}, Dehradun</span></span>
     <a class="privacy" href="/privacy">Privacy</a>
   </div>
 </footer>
@@ -92,20 +93,28 @@ const help = [
     margin-top: var(--section-gap);
     background: var(--surface-1);
     border-top: var(--rule);
-    padding-top: 32px;
+    padding-top: 24px;
     font-size: 15px; color: var(--text-2);
   }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-  .brand { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .wordmark { align-self: flex-start; text-decoration: none; }
-  .wordmark :global(.logo) { height: 40px; }
-  .line { margin: 0; color: var(--text-muted); max-width: 40ch; font-size: var(--t-small); line-height: 1.5; }
+  /* Phone: Shop | Help, then Visit and Call one row each, then logo + socials, then the base line. */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 20px; }
+  .brand {
+    grid-column: 1 / -1; order: 9;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+    padding-top: 8px; border-top: 1px solid var(--line); min-width: 0;
+  }
+  .wordmark { display: none; text-decoration: none; }
+  .base-logo { display: inline-flex; margin-right: auto; }
+  .base-logo :global(.logo) { height: 26px; }
+  .nm { display: none; }
+  .wordmark :global(.logo) { height: 32px; }
+  .line { display: none; margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; white-space: nowrap; }
   .col { min-width: 0; }
-  .col h2 { margin: 0 0 6px; }
+  .col h2 { margin: 0 0 4px; }
   ul { padding: 0; margin: 0; list-style: none; }
   .col a, .socials a {
     display: inline-flex; align-items: center; gap: 6px;
-    min-height: 40px;
+    min-height: 36px;
     color: var(--text); text-decoration: none;
     transition: color var(--dur-fast) var(--ease-out);
   }
@@ -115,30 +124,36 @@ const help = [
   .visit, .reach { grid-column: 1 / -1; }
   .visit .addr { display: inline; min-height: 0; line-height: 1.5; }
   .visit :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--accent); }
-  .plain { margin: 6px 0 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; }
-  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
-  .socials { display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .socials a { color: var(--text-2); font-size: var(--t-small); }
+  .plain { margin: 2px 0 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; }
+  .nums { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .socials { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .socials a { color: var(--text-2); font-size: var(--t-small); min-height: 40px; }
 
   .base {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
-    position: relative; margin-top: 24px;
-    padding-top: 4px; padding-bottom: 12px;
+    position: relative;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px;
+    margin-top: 4px; padding-bottom: 8px;
     font-size: var(--t-label); color: var(--text-muted);
   }
-  .base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
-  .privacy { color: var(--text-2); display: inline-flex; min-height: var(--target); align-items: center; }
+  .privacy { color: var(--text-2); display: inline-flex; min-height: 40px; align-items: center; }
   .privacy:hover { color: var(--accent); }
 
   @media (min-width: 768px) {
     .site-footer { padding-top: 48px; }
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+    .wordmark { display: inline-flex; }
+    .base-logo { display: none; }
+    .nm { display: inline; }
+    .brand { order: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; flex-wrap: nowrap; padding-top: 0; border-top: 0; gap: 10px; }
+    .wordmark :global(.logo) { height: 40px; }
+    .line { display: block; }
     .visit, .reach { grid-column: span 2; }
-    .base { margin-top: 40px; }
+    .col a { min-height: 40px; }
+    .base { margin-top: 32px; padding-top: 4px; padding-bottom: 12px; }
+    .base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
   }
   @media (min-width: 1024px) {
-    .grid { grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr 1.1fr; gap: 40px; }
+    .grid { grid-template-columns: 1.35fr 0.8fr 0.95fr 1.5fr 1.1fr; gap: 36px; }
     .brand, .visit, .reach { grid-column: auto; }
-    .nums { grid-template-columns: auto auto; justify-content: start; gap: 0 24px; }
   }
 </style>

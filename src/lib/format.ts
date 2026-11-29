@@ -62,6 +62,14 @@ export function stockLabel(stock: StockStatus, s: Pick<ShopSettings, 'stock_labe
   return stock === 'in_stock' ? s.stock_label_in : s.stock_label_order;
 }
 
+/**
+ * Address as shown on the page (owner, 29 Nov 2026): street, bazaar and landmark only.
+ * People know it is Dehradun; the full address stays in meta, the privacy page and the map link.
+ */
+export function shortAddress(s: Pick<ShopSettings, 'address'>): string {
+  return s.address.replace(/,\s*Dehradun\b.*$/i, '').trim();
+}
+
 /** Google Maps link for the shop: the settings map_url wins, else a search for the address. */
 export function mapsHref(s: Pick<ShopSettings, 'map_url' | 'shop_name' | 'address'>): string {
   if (s.map_url) return s.map_url;

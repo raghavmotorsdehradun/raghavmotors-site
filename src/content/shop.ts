@@ -6,7 +6,7 @@
 
 /** Family story, one or two lines wherever it is shown. */
 export const story = {
-  short: 'A third-generation family business on Rajpur Road.',
+  short: 'Third-generation family business.',
   long:
     'It began about 50 years ago as Das Sons, opened by our grandfather. Our father started Raghav Motors in 2000, and today his son runs the shop.',
   /** For the small spec-style timeline on the home page. Years only where known. */
