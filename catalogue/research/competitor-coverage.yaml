@@ -1,0 +1,63 @@
+# Which product lines competitor sites list under each brand. Facts only, short.
+# Source codes: IB=IndustryBuying, MG=Moglix, IM=IndiaMART (category/seller pages),
+# FK=Flipkart, BM=Boodmo, GM=GoMechanic brochure, UM=UnoMindaKart/press, HB=Hunarsetu/MyStore listing titles.
+# "not evidenced" means this survey did not see the brand on a competitor page; it does NOT mean the brand is absent online.
+# No prices. Nothing here claims the shop stocks anything.
+surveyed: 2026-11-29
+limits: "Boodmo, Koovers, Sparesh, Autodukan and Amazon.in listings could not be read; coverage is from Moglix, IndustryBuying, IndiaMART, Flipkart, Boodmo article pages and search-result titles."
+brands:
+  Lumax: {lines: ["halogen headlight bulbs (IB, FK)"], source: [IB, FK]}
+  Uno Minda: {lines: ["halogen and LED headlight bulbs, H4 etc. (IB, FK)", "shock absorbers (MG)", "lighting, lubricants/maintenance category (IB)", "own D2C store UnoMindaKart with 24+ spares categories (UM)"], source: [IB, FK, MG, UM]}
+  Philips: {lines: [], source: [], note: "not evidenced"}
+  Osram: {lines: ["halogen bulbs, LED headlight bulbs (IM, FK)"], source: [IM, FK]}
+  Hella: {lines: ["headlight bulbs, tilting lamp unit, work lamp (IB)"], source: [IB]}
+  Blaupunkt: {lines: [], source: [], note: "not evidenced"}
+  NGK: {lines: [], source: [], note: "not evidenced on Indian competitor pages seen"}
+  Champion: {lines: ["spark plugs (only on a non-Indian marketplace seen)"], source: [], note: "weak evidence for India"}
+  Bosch: {lines: ["brake pads, wiper blades (BM)", "car batteries (IM seller page)"], source: [BM, IM]}
+  Koito: {lines: [], source: [], note: "not evidenced"}
+  Shiva: {lines: [], source: [], note: "not evidenced"}
+  Fox: {lines: [], source: [], note: "not evidenced"}
+  Galio: {lines: [], source: [], note: "not evidenced"}
+  Delphi: {lines: [], source: [], note: "not evidenced"}
+  Castrol: {lines: ["engine oil (FK)"], source: [FK]}
+  Shell: {lines: ["engine oil (IM, FK)"], source: [IM, FK]}
+  Mobil: {lines: ["engine oil, e.g. 20W-50 (IB)"], source: [IB]}
+  Servo: {lines: ["engine oil, e.g. 10W-30 (IB, IM, FK)"], source: [IB, IM, FK]}
+  Bardahl: {lines: [], source: [], note: "not evidenced"}
+  Fenner: {lines: ["timing belts (IM)"], source: [IM]}
+  Continental: {lines: ["ContiTech timing belts (IM)", "Continental CTAM catalogue exists on 7zap (catalogue, not a shop)"], source: [IM]}
+  Optibelt: {lines: ["timing belts (IM, IB)"], source: [IM, IB]}
+  Valeo: {lines: [], source: [], note: "not evidenced"}
+  Exedy: {lines: ["clutch set: disc and pressure plate (HB listing)"], source: [HB]}
+  LuK: {lines: [], source: [], note: "not evidenced"}
+  Monroe: {lines: ["shock absorbers (MG)"], source: [MG]}
+  Gabriel: {lines: ["shock absorbers, rubber and metal parts (MG, IM)"], source: [MG, IM]}
+  TRW: {lines: [], source: [], note: "not evidenced"}
+  TVS Girling: {lines: ["front brake pad set (HB listing)"], source: [HB]}
+  Rane: {lines: ["maker's own aftermarket page lists auto parts (ranegroup.com)"], source: [], note: "no retailer listing seen"}
+  Talbros: {lines: [], source: [], note: "not evidenced"}
+  Auto Koi: {lines: [], source: [], note: "not evidenced"}
+  Sona: {lines: [], source: [], note: "not evidenced"}
+  Lemförder: {lines: [], source: [], note: "not evidenced"}
+  Mahle: {lines: [], source: [], note: "not evidenced"}
+  Carwell: {lines: [], source: [], note: "not evidenced"}
+  Exide: {lines: ["car batteries (BM article, IM, IB)"], source: [BM, IM, IB]}
+  Amaron: {lines: ["car batteries (BM article, IM)"], source: [BM, IM]}
+  Motul: {lines: ["engine oil (IM, FK)"], source: [IM, FK]}
+  Liqui Moly: {lines: ["oils and lubricants (FK brand filter)"], source: [FK]}
+  ZIP: {lines: [], source: [], note: "not evidenced (shop's own catalogue is the source for ZIP)"}
+suggestions:
+  note: "Seen on competitor pages but not on the shop's list. NOT claimed as stocked. Shop owner to decide."
+  items:
+    - {brand: Gates, lines: ["timing belts (IM)"]}
+    - {brand: SKF, lines: ["timing belt kits (MG)"]}
+    - {brand: Motherson, lines: ["listed in shock absorber and 'reputable brands' section (MG)"]}
+    - {brand: Prestolite, lines: ["car batteries (BM article)"]}
+    - {brand: SF Sonic, lines: ["car batteries (BM article)"]}
+    - {brand: Okaya, lines: ["batteries (BM article)"]}
+    - {brand: Gulf, lines: ["oils and lubricants (FK)"]}
+    - {brand: Michelin, lines: ["listed under oils/lubricants and car-care (FK)"]}
+    - {brand: 3M, lines: ["car-care products (FK)"]}
+    - {brand: Maruti Suzuki Genuine Parts, lines: ["maker catalogue by model and system, e.g. spark plug and struts pages"]}
+    - {brand: KYB, lines: [], note: "searched for, not confirmed on a retailer page; common Indian-market shock absorber brand to check with the owner"}
