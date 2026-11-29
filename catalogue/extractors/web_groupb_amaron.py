@@ -3,7 +3,7 @@ Prices in the result table are deliberately dropped. Resumable: results cached i
 import json, re, sys, time
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import requests
-from web_groupb_common import rec, write, CACHE
+from web_groupb_common import rec, write, CACHE, fetch
 
 BASE = "https://www.amaron.com"
 PAGE = BASE + "/passenger-vehicles"
@@ -28,7 +28,7 @@ def init():
 
 def post(d):
     global fb
-    time.sleep(1.1)
+    time.sleep(3.0)
     d = dict(d, **{"select-vehicle": "5618", "form_build_id": fb, "form_id": "batteries_info"})
     for attempt in range(3):
         try:
@@ -112,13 +112,18 @@ def build():
                         "year_to": int(yt.group(1)) if yt else None, "note": fu})
             raw.append(f"{mk.title()} {mo} ({fu})")
         img = it["img"].split("?")[0] if it["img"] and "default_small" not in it["img"] else None
+        if it["link"]:
+            ph = fetch(BASE + it["link"], host_delay=3.0)
+            big = re.search(r'src="(https://amaron-prod-images[^"]*product_detail_img_450x350/s3/product-front-image/[^"?]+)', ph)
+            if big and "default" not in big.group(1):
+                img = big.group(1)
         out.append(rec("web-amaron-finder", PAGE + " (battery finder form)" + (" ; " + BASE + it["link"] if it["link"] else ""), "Amaron", "battery",
                        f"Amaron {it['series']} {it['model']}", part_number=it["item_code"],
                        specs={"series": it["series"], "model_code": it["model"], "capacity_ah": it["ah"], "cca": it["cca"], "voltage": it["v"],
                               "dimensions_lxbxh_mm": it["dim"], "warranty_months": it["war"], "free_warranty_months": it["free"],
                               "prorata_warranty_months": it["pro"]},
                        fitment=fit, fitment_raw=raw, image_urls=[img] if img else [], confidence="high",
-                       notes="From Amaron battery finder (passenger vehicles). Fitment = every finder result listing this battery; prices dropped. Image is the small 165x100 compare thumbnail (itok token removed; still serves)."))
+                       notes="From Amaron battery finder (passenger vehicles). Fitment = every finder result listing this battery; prices dropped. Image: 450x350 product-detail front image from the product page (itok token removed, still serves); falls back to the 165x100 finder thumbnail."))
     write("amaron", out)
 
 if __name__ == "__main__":

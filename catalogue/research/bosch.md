@@ -20,3 +20,6 @@ Research date 2026-11-29. Output: `research/bosch.jsonl` (179 records: 99 brake 
 
 ## Later
 Parse the wiper vehicle table properly (pdfplumber word coordinates), crawl ap.boschaftermarket.com product pages for photos, and find Bosch India spark plug and lubricant catalogues.
+
+## Round 2 update
+Wiper fitment is now extracted from the older `bosch-wiper-blades-india-catalogue.pdf` (clean "Model from till part-numbers" rows, 290 rows): each wiper SKU's `fitment_raw` lists "Make Model from-till (driver/passenger side)", e.g. 3 397 011 650 -> Maruti Suzuki A-Star, Ertiga, Ritz, SX4... Make comes from the heading lines (carried down pages); part-number roles are decided by prefix (3 397 011 6xx Eco, 3 397 016 5xx Clear Advantage, others Eco sets). 38 wiper SKUs now (6 more than before), 185 records total. Wrapped model fragments (e.g. "[M20M]") are not appended to the model name. Sizes are only known where the 2023 catalogue map covered them.

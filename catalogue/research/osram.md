@@ -15,3 +15,6 @@ No prices on the site. `image_urls` empty (photos on ZMP pages).
 
 ## To pull the full range later
 Fetch each ZMP product page from the family page links (about 30 per family) for photos and extra specs (lumen, colour temperature, life); add parsers for LED families; consider the eCat's per-vehicle "lamp replacement guide" (Services > Lamp Replacement Guide) for fitment.
+
+## Round 2 update
+117 records. Added 14 from product pages (`ZMP_`): LEDriving HL EASY (H1, H7/H18, GEN 2 H4/H19, H7/H18, H15), HL BRIGHT (H1, HB3, HB4), HL INTENSE NXT (H4, H7), EASY XEN D1S, EASY FREE H7, and NIGHT BREAKER LASER H4/H7 (64193NL, 64210NL). Family pages for LEDriving XTR, SUPER BRIGHT PREMIUM, ORIGINAL MINIWATT and glass-wedge lamps are not served (404) and ORIGINAL festoon gave no product links, so they remain missing; the Laser family page also returns 404 (only two product pages known from search). India availability is UNCONFIRMED for everything (EU eCat); Osram's own text says many LEDriving retrofit lamps are not ECE approved for road use.

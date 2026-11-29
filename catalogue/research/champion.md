@@ -11,3 +11,6 @@ Research date 2026-11-29. Output: `research/champion.jsonl` (15 spark plug recor
 
 ## Later
 OCR the catalogue or fetch https://www.championautoparts.com/en-in/Products/ignition.html sub-pages (spark plug / coil details); Champion India's own model coverage for newer cars is not published in this PDF.
+
+## Round 2 update
+Re-read the 4W chart with tesseract OCR: all 28 row/code pairs agree with the earlier typed values. Corrected two fitment assignments (Optra/Aveo belong to RC8YC4, not RC8YC; City/Brio petrol vs CNG split between RC10YC4 and RC10YC) and added Daewoo Cielo/Matiz (RN9YC) and Nexia (RC8YC4). Confidence raised to high for these 15 plugs.

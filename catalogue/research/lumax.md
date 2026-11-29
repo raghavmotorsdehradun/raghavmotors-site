@@ -20,3 +20,9 @@ No product web pages. Photos are embedded in the PDFs only (extractable with pym
 
 ## To pull the full range later
 OCR (e.g. tesseract; not installed here) or manual reading of the image-only PDFs (horn, mirror, filter, electrical, accessories, 2025 PV lighting); render rotated pages (`page.set_rotation` / mirror) to recover the skipped lamp pages; crop embedded photos per part with pymupdf `get_image_info` bounding boxes.
+
+## Round 2 update (2026-11-29)
+tesseract-ocr installed (apt). Counts now: 756 records (697 lamp assemblies, 59 bulbs).
+- Lamp PDF: the "reversed" pages are not mirrored; their text layer is just garbled, so those 143 records come from OCR (header strip + 3 column strips per page, `OMP_THREAD_LIMIT=1`). OCR records are confidence low and noted; part numbers were cleaned but a few still carry stray characters (12 do not match the usual pattern, e.g. `081-HLU--10 T-2R`). 72 of 92 pages yield records; the rest are index/cover pages.
+- Images: each page is one flat background image, so product photos are cropped from the page render (grid cell between the MODEL line and the PART line), saved as `cache/groupa/lumax/<part>.png` (110 dpi, 27 MB total) and listed in `image_files` (755 records). A sampled contact sheet of 12 matched their part numbers; column border lines sometimes show at the crop edge.
+- Bulbs: red "PART NO." banners are found by colour and read by OCR (reliable on the Rally Plus halogen pages 4-6, e.g. `12-H4P43-60-55W-RL`, `12V-H7-55W-RL`, `12V-HB3-60W-RL`); other pages use the text-layer anchors (wedge, LED, HID). Descriptions come from the text layer by position. 59 bulb records (halogen, wedge/indicator, LED kits, HID kits), confidence medium on halogen pages, low elsewhere; one or two OCR slips possible (e.g. a trailing letter removed by a rule).

@@ -102,6 +102,46 @@ for (role, size), (pn, n) in sorted(best.items()):
         fr = []  # row model text from the ragged table proved unreliable; fitment must be read from the catalogue pages
         rec(f"{U_WIPE}", "wiper blades", name, pn, {"range": rng, "size_inches": size}, fr, conf="medium",
             notes="Derived from consistent part/size rows in the catalogue (n=%d). Per-model fitment is in the catalogue pages (not machine-readable here)." % n)
+# ---- wiper fitment from the older India wiper catalogue (clean 'Model from till PN PN PN PN PN' rows)
+U_WIPE_OLD = BASE + "parts_11/pdf_8/bosch-wiper-blades-india-catalogue.pdf"
+MAKES = ["Maruti Suzuki", "Maruti", "Hyundai", "Tata", "Mahindra", "Honda", "Toyota", "Kia", "Nissan", "Renault", "Ford", "Chevrolet", "Skoda", "Volkswagen",
+         "Datsun", "Fiat", "MG", "Jeep", "Force", "Isuzu", "Opel", "Ashok Leyland", "Hindustan", "Piaggio", "Premier", "Mitsubishi", "Daewoo", "Dacia", "Citroen", "Peugeot"]
+ROW = re.compile(r"^(.*?)\s?(\d{4}\.\d{2})\s(\d{4}\.\d{2}|~)\s((?:3 397 \d{3} \d{3}\s?)+)$")
+pn_size = {pn: size for (role, size), (pn, n) in best.items() if not role.endswith("Set")}
+po = pdfplumber.open(IN / "bosch-wiper-blades-india-catalogue.pdf")
+make = None; last = None; nrows = 0
+for pg in po.pages[5:]:
+    txt = pg.extract_text() or ""
+    if "Eco Wiper Blade" not in txt: continue
+    for ln in txt.split("\n"):
+        ln = ln.strip()
+        if not ln or ln.startswith(("Vehicle Application", "Brand Fitment", "From Till", "Side Side", "Eco Wiper")): continue
+        m = ROW.match(ln)
+        if m:
+            model, f, t, pns = m.group(1).strip(), m.group(2), m.group(3), re.findall(PN, m.group(4))
+            last = {"make": make, "model": model, "from": f, "till": t, "pns": pns}
+            nrows += 1
+            eco = [x for x in pns if x.startswith("3 397 011 6")]
+            ca = [x for x in pns if x.startswith("3 397 016 5")]
+            sets = [x for x in pns if x not in eco and x not in ca]
+            label = f"{make or '?'} {model} {f.replace('.', '/')}-{'on' if t == '~' else t.replace('.', '/')}"
+            for role, lst in (("Eco", eco), ("Clear Advantage", ca)):
+                for k, pn in enumerate(lst[:2]):
+                    side = "driver" if k == 0 else "passenger"
+                    rec(U_WIPE_OLD, "wiper blades", f"Bosch {role} wiper blade {pn_size.get(pn, '?')} inch", pn,
+                        {"range": role, "size_inches": pn_size.get(pn)}, [f"{label} ({side} side)"], conf="medium",
+                        notes="Fitment from the Bosch India wiper catalogue row (make heading carried down the page; verify make).")
+            for pn in sets:
+                rec(U_WIPE_OLD, "wiper blades", f"Bosch Eco wiper blade set {pn}", pn, {"range": "Eco", "pack": "set (driver + passenger)"},
+                    [label], conf="medium", notes="Fitment from the Bosch India wiper catalogue row.")
+            continue
+        base = re.sub(r"\s*\(.*\)$", "", ln)
+        mk = next((x for x in MAKES if base.lower().startswith(x.lower()) and len(base) < 30 and not re.search(r"\d{3}", base)), None)
+        if mk:
+            make = base; last = None; continue
+        if last and len(ln) < 30 and not re.match(r"^\d", ln) and last["make"] == make:
+            pass  # wrapped model fragment: not appended (kept simple)
+print("wiper fitment rows:", nrows)
 # dedupe by part number
 seen = {}; out = []
 for r in recs:

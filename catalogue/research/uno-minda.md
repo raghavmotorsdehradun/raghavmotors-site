@@ -14,3 +14,6 @@ Slugs crawled: head-light (6 pp), tail-light, fog-light, horns (disc/trumpet/rev
 
 ## To pull the full range
 Crawl all pages of each car-relevant slug (head-light has 25 pages, but mostly 2W), then product detail pages for descriptions/warranty; use /make-model?segment=cars for a proper fitment list (needs form/JS inspection, not done).
+
+## Round 2 update
+Cause of the 0 records: the store hides out-of-stock products unless `?show_out_of_stock=1` is passed (wipers, mats, batteries showed "0 Products Found"); we want catalogue data, not their stock. Also, newer items have titles without a part number (wipers, mats) or an empty alt (batteries); the extractor now takes the title from the card heading and the part code from the product-image folder name (e.g. WPR-4024-MT, UNO-MATS-KUSHAQ). Batteries have a placeholder image (dropped). Now 828 records: 550 car, 141 2W, 137 unknown; includes 66 car mats, 13 wiper blades, 27 batteries (ERK/ER/... Energie), 72 brake pads, 72 air filters. Still only listing-card data; wiper fitment is not given (size only).

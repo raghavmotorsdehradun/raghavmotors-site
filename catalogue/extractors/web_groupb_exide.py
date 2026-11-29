@@ -21,7 +21,7 @@ s.verify = "/root/.ccr/ca-bundle.crt"
 cache = json.loads(CACHE_F.read_text()) if CACHE_F.exists() else {}
 
 def get(url, **kw):
-    time.sleep(1.1)
+    time.sleep(3.0)
     for a in range(3):
         try:
             return s.get(url, timeout=40, **kw)
@@ -70,7 +70,7 @@ def collect():
                     continue
                 d = hidden()
                 d.update(__EVENTTARGET="btnGetIt", DDLManufacture=mk, DDLModel=mo, DDLStartType=fu, HiddenFieldModel=mo, HiddenFieldStartType=fu)
-                time.sleep(1.1)
+                time.sleep(3.0)
                 try:
                     r = s.post(FORM, data=d, allow_redirects=False, timeout=40)
                     loc = r.headers.get("location")
@@ -96,6 +96,16 @@ def details(prods):
                      "ah": re.sub(r"\D", "", ah.group(1)) if ah else None, "layout": lay.group(1).strip() if lay else None}
     return out
 
+def norm_model(m):
+    m = re.sub(r"\((?:non|NON)[^)]*(?:lpg|LPG)[^)]*\)", " ", m)   # "(Non-LPG/CNG)" suffix variants
+    return re.sub(r"[^a-z0-9]+", " ", m.lower()).strip()
+
+def pretty_model(variants):
+    v = min(variants, key=lambda x: (len(x), x))
+    v = re.sub(r"\s*\((?:non|NON)[^)]*(?:lpg|LPG)[^)]*\)", "", v).strip()
+    v = v.replace("_", " ")
+    return v.title() if v.isupper() else v
+
 def build():
     prods = {}
     for key, items in cache.items():
@@ -111,9 +121,12 @@ def build():
     out = []
     for code, p in prods.items():
         fit, raw = [], []
+        groups = {}
         for mk, mo, fu in sorted(set(p["fit"])):
-            fit.append({"make": LABEL.get(mk, mk.title()), "model": mo.title(), "year_from": None, "year_to": None, "note": fu})
             raw.append(f"{LABEL.get(mk, mk)} {mo} ({fu})")
+            groups.setdefault((mk, norm_model(mo), fu), []).append(mo)
+        for (mk, nm, fu), variants in sorted(groups.items()):
+            fit.append({"make": LABEL.get(mk, mk.title()), "model": pretty_model(variants), "year_from": None, "year_to": None, "note": fu})
         d = det.get(code, {})
         out.append(rec("web-exide-finder", FORM + " (battery finder form)" + (" ; " + BASE + p["detail"] if p["detail"] else ""), "Exide", "battery",
                        f"{p['series']} {code}", part_number=code,

@@ -77,3 +77,61 @@ def main():
         for r in recs: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(len(recs), "->", OUT)
 main()
+
+# ---- round 2: families whose page lists product (ZMP) pages instead of a table; each product page's Technical Data is parsed
+FP = "-{}-Car%20lighting-Automotive/com/en/GPS01_"
+ZMP_FAMS = [  # (family path, ZMP pages to try when the family page itself is not served, product_type)
+ ("LEDriving%20HL%20EASY-LED%20high%20and%20low%20beam%20lamps-Car%20lighting-Automotive/com/en/GPS01_3836251", [], "LED bulb"),
+ ("LEDriving%20HL%20BRIGHT-LED%20high%20and%20low%20beam%20lamps-Car%20lighting-Automotive/com/en/GPS01_3871350", [], "LED bulb"),
+ ("LEDriving%20HL%20INTENSE%20NXT-LED%20high%20and%20low%20beam%20lamps-Car%20lighting-Automotive/com/en/GPS01_33096678", [], "LED bulb"),
+ ("LEDriving%20XTR-LED%20high%20and%20low%20beam%20lamps-Car%20lighting-Automotive/com/en/GPS01_4099970", [], "LED bulb"),
+ ("LEDriving%20HL%20EASY%20XEN-LED%20high%20and%20low%20beam%20lamps-Car%20lighting-Automotive/com/en/GPS01_33096206", [], "LED bulb"),
+ ("LEDriving%20HL%20EASY%20FREE-LED%20high%20and%20low%20beam%20lamps-Car%20lighting-Automotive/com/en/GPS01_43641395", [], "LED bulb"),
+ ("NIGHT%20BREAKER%20LASER-Halogen%20headlight%20lamps-Car%20lighting-Automotive/com/en/GPS01_3043435",
+  ["NIGHT%20BREAKER%20LASER-Halogen%20headlight%20lamps-Car%20lighting-Automotive/com/en/GPS01_3043435/ZMP_4057695/",
+   "NIGHT%20BREAKER%20LASER-Halogen%20headlight%20lamps-Car%20lighting-Automotive/com/en/GPS01_3043435/ZMP_4057697/"], "halogen bulb"),
+ ("SUPER%20BRIGHT%20PREMIUM%20-%20SUPER%20BRIGHT-Halogen%20headlight%20lamps-Car%20lighting-Automotive/com/en/GPS01_1090070", [], "halogen bulb"),
+ ("ORIGINAL%20-%20FESTOON-Signal%20lamps-Car%20lighting-Automotive/com/en/GPS01_1057062", [], "signal bulb"),
+ ("ORIGINAL%20MINIWATT-Signal%20lamps-Car%20lighting-Automotive/com/en/GPS01_1057058", [], "signal bulb"),
+ ("Lamps%20with%20glass%20wedge%20bases-Signal%20lamps-Car%20lighting-Automotive/com/en/GPS01_1057061", [], "signal bulb"),
+]
+KEYS = ["Global order reference", "Power input", "Nominal voltage", "Nominal wattage", "Color temperature", "Nominal luminous flux", "Lamp base", "ECE category",
+        "Lifespan B3", "Technology", "Diameter", "Length", "Application (Category and Product specific)"]
+def ztext(h):
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S)
+    t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "|", t)))
+    return re.sub(r"(\| ?)+", "|", t)
+def zparse(h):
+    t = ztext(h); i = t.find("Technical Data")
+    if i < 0: return None
+    seg = t[i:i + 3000].split("|")
+    kv = {k: seg[seg.index(k) + 1].strip() for k in KEYS if k in seg}
+    m = re.search(r"Back to family ([^|]+)\|", t)
+    tm = re.search(r"<title>([^<]*)</title>", h)
+    return kv, (m.group(1) if m else None), (html.unescape(tm.group(1)).split("|")[0].strip() if tm else None)
+more = []
+for path, known, ptype in ZMP_FAMS:
+    urls = []
+    h = get(B + path + "/")
+    if h:
+        urls = ["https://www.osram.com" + u for u in dict.fromkeys(re.findall(r'href="(/ecat/[^"]*GPS01_[0-9]+/ZMP_\d+/)"', h))][:40]
+    urls += [B + k for k in known]
+    fam = urllib.parse.unquote(path.split("-")[0])
+    if not urls: print("round2: family page not served / no products:", fam)
+    for u in dict.fromkeys(urls):
+        z = zparse(get(u))
+        if not z or not z[0].get("Global order reference"): continue
+        kv, famname, title = z
+        more.append({"source": "web-osram-ecat", "source_ref": u, "source_type": "web", "brand": "Osram",
+            "product_type": "LED bulb" if "LED" in (kv.get("Technology") or "") + (title or "") + fam else ptype,
+            "name_raw": f"OSRAM {title or famname or fam}".strip(), "part_number": kv["Global order reference"], "alt_part_numbers": [],
+            "specs": {**{k.lower().replace(" ", "_"): v for k, v in kv.items() if k != "Global order reference"}, "family": fam},
+            "fitment": [], "fitment_raw": [], "fits_all_cars": False, "vehicle_segment": "car", "description_raw": None, "image_urls": [], "image_files": [],
+            "confidence": "high", "notes": "OSRAM eCat product page (EU catalogue). India availability UNCONFIRMED: check with the shop. Many LEDriving retrofit lamps are not ECE-approved for road use (per Osram's own page text)."})
+existing = {json.loads(l)["part_number"] for l in open(OUT)}
+n = 0
+with open(OUT, "a") as f:
+    for r in more:
+        if r["part_number"] in existing: continue
+        existing.add(r["part_number"]); f.write(json.dumps(r, ensure_ascii=False) + "\n"); n += 1
+print("round2 added", n)

@@ -15,3 +15,6 @@ To extend: find more CTNs from the "Related products"/"All series" links on prod
 
 ## Quality
 High confidence (structured official data). Packs are 1 or 2 pieces (`specs.pack`). Product `name_raw` is the site title + CTN.
+
+## Round 2 update
+Items Philips marks DELETED (discontinued) are now excluded: 45 records remain (was 76).

@@ -68,6 +68,8 @@ def main():
                  "colour_temperature_k": g("Color temperature"), "life_hours": g("Life time"), "ece_approved": g("Homologation ECE"),
                  "application": ", ".join(kv.get("Application", [])) or None, "pack": ", ".join(s.get("versions") or []) or None,
                  "highlight": g("Product highlight"), "philips_status": s.get("productStatus")}
+        if s.get("productStatus") == "DELETED":
+            continue  # discontinued by Philips: excluded per lead
         recs.append({"source": "web-philips-india-prx", "source_ref": "https://www.philips.co.in" + s["productURL"], "source_type": "web", "brand": "Philips",
             "product_type": ptype, "name_raw": f'{s["productTitle"].strip()} {ctn}', "part_number": ctn, "alt_part_numbers": alt,
             "specs": {k: v for k, v in specs.items() if v}, "fitment": [], "fitment_raw": [], "fits_all_cars": False, "vehicle_segment": seg,
