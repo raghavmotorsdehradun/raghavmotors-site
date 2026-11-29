@@ -1,8 +1,8 @@
 # Catalogue harness report
 
-- Files read: 34 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, uno-minda.jsonl)
-- Records valid: 10267, rejected: 0
-- Canonical products: 8939; in import.csv: 7279; kept out of import.csv: 1660
+- Files read: 35 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, uno-minda.jsonl, valeo.jsonl)
+- Records valid: 10596, rejected: 0
+- Canonical products: 9231; in import.csv: 7521; kept out of import.csv: 1710
 
 ## Records per source
 
@@ -17,7 +17,14 @@
 | liquimoly-special-tec-2026-10 | 11 | 11 | 0 |
 | motul-india-2026-07 | 249 | 249 | 0 |
 | sf-retailer-2026-10 | 70 | 70 | 0 |
-| web-amaron-finder | 45 | 45 | 0 |
+| valeo-india-brake_eu2026 | 27 | 27 | 0 |
+| valeo-india-flipbooks | 101 | 101 | 0 |
+| valeo-india-horn_relay2026 | 7 | 7 | 0 |
+| valeo-india-hyd2025 | 56 | 56 | 0 |
+| valeo-india-hyd2026 | 73 | 73 | 0 |
+| valeo-india-lighting_ttm2026 | 8 | 8 | 0 |
+| valeo-india-wiper_mc2025 | 10 | 10 | 0 |
+| web-amaron-finder | 53 | 53 | 0 |
 | web-autokoi-catalogue-2025 | 1367 | 1367 | 0 |
 | web-bardahl-com | 23 | 23 | 0 |
 | web-blaupunkt-india | 110 | 110 | 0 |
@@ -26,7 +33,7 @@
 | web-castrol-in | 19 | 19 | 0 |
 | web-champion-india-catalogue | 15 | 15 | 0 |
 | web-delphi-apac | 2 | 2 | 0 |
-| web-exide-finder | 25 | 25 | 0 |
+| web-exide-finder | 64 | 64 | 0 |
 | web-gabriel-gil-catalogue-2025 | 1453 | 1453 | 0 |
 | web-galioindia | 562 | 562 | 0 |
 | web-hella-disc-horns-2026 | 15 | 15 | 0 |
@@ -44,7 +51,7 @@
 | zip-catalogue-2026-03 | 969 | 969 | 0 |
 | zip-pricelist-2026-03 | 836 | 836 | 0 |
 
-Products backed by 2+ sources: 880
+Products backed by 2+ sources: 917
 
 ## Rejected records
 
@@ -66,11 +73,12 @@ Products backed by 2+ sources: 880
 | Galio | 343 |
 | Liqui Moly | 321 |
 | Motul | 248 |
+| Valeo | 245 |
 | Bosch | 185 |
 | Amaron Hi-Life | 184 |
+| Exide | 134 |
+| Amaron | 122 |
 | Osram | 117 |
-| Amaron | 114 |
-| Exide | 95 |
 | Blaupunkt | 82 |
 | NGK | 51 |
 | Philips | 45 |
@@ -87,15 +95,15 @@ Products backed by 2+ sources: 880
 
 | category | subcategory | products |
 |---|---|---|
-| (no category) |  | 888 |
-| Batteries | Car Batteries | 215 |
+| (no category) |  | 938 |
+| Batteries | Car Batteries | 262 |
 | Belts & Pulleys | Fan & Drive Belts | 821 |
 | Belts & Pulleys | Pulleys & Tensioners | 3 |
 | Belts & Pulleys | Timing Belts & Kits | 328 |
 | Brakes | Brake Cylinders & Calipers | 143 |
 | Brakes | Brake Discs | 39 |
 | Brakes | Brake Hoses & Cables | 58 |
-| Brakes | Brake Pads | 568 |
+| Brakes | Brake Pads | 696 |
 | Brakes | Brake Shoes | 51 |
 | Car Accessories | Car Covers | 35 |
 | Car Accessories | Floor Mats | 293 |
@@ -106,9 +114,9 @@ Products backed by 2+ sources: 880
 | Car Audio | Speakers | 6 |
 | Car Care | Air Fresheners | 3 |
 | Car Care | Cleaners & Polish | 23 |
-| Clutch | Clutch Cables & Cylinders | 3 |
-| Electricals | Horns | 73 |
-| Electricals | Relays, Switches & Fuses | 4 |
+| Clutch | Clutch Cables & Cylinders | 45 |
+| Electricals | Horns | 79 |
+| Electricals | Relays, Switches & Fuses | 5 |
 | Electricals | Sensors | 7 |
 | Engine Oil & Fluids | Additives & Other Fluids | 139 |
 | Engine Oil & Fluids | Brake Fluid | 8 |
@@ -123,7 +131,7 @@ Products backed by 2+ sources: 880
 | Ignition | Spark Plugs | 66 |
 | Lighting | Bulbs | 291 |
 | Lighting | Fog Lamps | 96 |
-| Lighting | Headlights | 271 |
+| Lighting | Headlights | 279 |
 | Lighting | Indicators & Other Lamps | 157 |
 | Lighting | LED Bulbs | 52 |
 | Lighting | Tail Lights | 293 |
@@ -138,7 +146,7 @@ Products backed by 2+ sources: 880
 | Suspension & Steering | Steering Parts | 32 |
 | Suspension & Steering | Struts | 710 |
 | Suspension & Steering | Tie Rod Ends | 319 |
-| Wipers | Wiper Blades | 53 |
+| Wipers | Wiper Blades | 63 |
 
 ## Kept out of import.csv
 
@@ -149,7 +157,7 @@ Products backed by 2+ sources: 880
 | cv | 157 |
 | tractor | 31 |
 
-Other products not in the CSV (756):
+Other products not in the CSV (806):
 
 - auto-koi-kfmf13900: no category (steering/suspension part)
 - auto-koi-kfof12019: no category (steering/suspension part)
@@ -211,7 +219,7 @@ Other products not in the CSV (756):
 - auto-koi-kmmf3052: no category (steering/suspension part)
 - auto-koi-kmmf3054: no category (steering/suspension part)
 - auto-koi-kmmf3055: no category (steering/suspension part)
-- ... and 696 more
+- ... and 746 more
 
 ## Unmatched brands (add to harness/dict/brands.yaml)
 
@@ -224,8 +232,10 @@ Other products not in the CSV (756):
 - `lighting` x140
 - `universal` x52
 - `car care` x50
+- `clutch concentric slave cylinder (CSC)` x41
 - `car accessory` x32
 - `in-car entertainment` x30
+- `clutch release cylinder` x27
 - `transmission filter` x26
 - `suspension part` x26
 - `warning light` x20
@@ -303,7 +313,7 @@ Other products not in the CSV (756):
 - `ASK LYD GURU / PARTNER NEW` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p13; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p38)
 - `SUPER CARRY CNG` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p48)
 - `CAV TYPE PUMP` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p12; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p34; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p44)
-- ... and 204 more
+- ... and 206 more
 
 Words left over in otherwise matched fitment text (variants, trims or unknown models):
 
@@ -311,63 +321,63 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `driver` x551
 - `passenger` x540
 - `gfx` x527
+- `f` x334
+- `l` x275
+- `1st` x275
 - `suitable` x271
 - `cover` x257
 - `mats` x255
 - `body` x254
+- `2nd` x217
 - `long` x141
 - `floor` x141
 - `life` x138
 - `motors` x125
 - `fit` x117
 - `universal` x103
+- `fluidic` x101
+- `engine` x87
 - `mat` x86
-- `engine` x82
+- `3rd` x82
 - `trunk` x72
 - `m` x70
-- `f` x60
+- `e` x64
+- `leyland` x59
 - `800cc` x59
-- `leyland` x58
 - `weather` x57
 - `waterproof` x56
 - `custom` x56
 - `anti` x55
+- `i` x54
 - `premium` x54
 - `slip` x54
 - `washable` x54
-- `fluidic` x53
-- `e` x51
-- `w` x44
-- `ashok` x42
+- `class` x50
+- `bsii` x50
+- `w` x48
+- `maxx` x45
+- `4th` x45
+- `elite` x44
+- `grande` x43
+- `ashok` x43
+- `grand` x42
 - `alt` x42
-- `grande` x37
-- `ev` x37
-- `dost` x37
-- `i` x36
+- `active` x40
+- `ev` x38
+- `dost` x38
+- `seater` x38
+- `ii` x37
 - `pu` x36
-- `maxx` x35
-- `seater` x34
-- `magic` x33
+- `magic` x36
+- `speed` x34
 - `camper` x33
 - `savari` x33
+- `c` x32
+- `x` x32
+- `door` x32
 - `paper` x31
 - `plastic` x31
-- `c` x30
-- `door` x30
-- `duo` x30
-- `invader` x28
-- `maxximo` x27
-- `traveller` x27
-- `guard` x27
-- `vlx` x27
-- `king` x26
-- `super` x26
-- `edge` x26
-- `storm` x26
-- `grand` x25
-- `x` x25
-- `carry` x25
-- ... and 887 more
+- ... and 1366 more
 
 Ambiguous model names (first make taken):
 
@@ -444,13 +454,15 @@ Ambiguous model names (first make taken):
 - Additives Brochure_250415_112506.pdf#p23: description dropped (sourcing / vendor wording)
 - https://galioindia.com/products/gfx-premium-car-trunk-mat-for-toyota-fortuner-2016-onwards: description dropped (sourcing / vendor wording)
 
-## Importable products without images (3321 of 7279)
+## Importable products without images (3518 of 7521)
 
 - amaron-aamblbl0040lmf (Amaron Black Car Battery, BL0040LMF)
 - amaron-aamblbl0040rmf (Amaron Black Car Battery, BL0040RMF)
+- amaron-aamblbl0070lmf (Amaron Black Car Battery, BL0070LMF)
 - amaron-aamblbl0070rmf (Amaron Black Car Battery, BL0070RMF)
 - amaron-aamblbl0080rmf (Amaron Black Car Battery, BL0080RMF)
 - amaron-aamgo00034b20l (Amaron Go 32Ah Car Battery, 34B20L)
+- amaron-aampr0bh80d31l (Amaron Pro 80Ah Car Battery)
 - amaron-apz09000pz3wmf (Amaron Car Battery, 9-month warranty)
 - amaron-apz120nt1200mf (Amaron Car Battery, 12-month warranty)
 - amaron-apz120nt1500mf (Amaron Car Battery, 12-month warranty)
@@ -504,11 +516,9 @@ Ambiguous model names (first make taken):
 - amaron-hi-life-ahlafzzboat0000c173000 (Amaron Hi-Life Automotive Fluid Coolant, 3 L)
 - amaron-hi-life-ahlafzzboat0000c175000 (Amaron Hi-Life Automotive Fluid Coolant, 5 L)
 - amaron-hi-life-ahlafzzc000adblue010l (Amaron Hi-Life Automotive Fluid Adblue, 10 L)
-- amaron-hi-life-ahlafzzc000adblue020l (Amaron Hi-Life Automotive Fluid Adblue, 20 L)
-- amaron-hi-life-ahlafzzd000adblue1000l (Amaron Hi-Life Automotive Fluid Adblue, 1000 L)
-- ... and 3261 more
+- ... and 3458 more
 
-## Names still shared by importable products (466 names)
+## Names still shared by importable products (480 names)
 
 Names are made distinct with series, specs, then fitment (never the part number). What remains:
 
@@ -572,7 +582,7 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - Uno Minda Tail Light for Tata Indica x4
 - ZIP Air Filter for Hyundai Santro x4
 - ZIP Air Filter for Honda CR-V x4
-- ... and 406 more
+- ... and 420 more
 
 ## Product type corrected from the part-number prefix (2)
 
