@@ -560,6 +560,7 @@ def run() -> dict:
                 "specs": specs,
                 "fits": [[f.make, f.model, f.year_from, f.year_to, f.note] for f in fits],
                 "any_car": bool(any_car or p.get("fits_all_cars")) and not fits,
+                "universal": bool(p.get("fits_all_cars")) and not fits,
                 "fit_note": FIT_NOTE.get(first["sub"]) if not fits else None,
                 "image_urls": (p.get("image_urls") or [])[:3],
                 "sources": sorted({s["source"] for s in p.get("sources") or []}),
