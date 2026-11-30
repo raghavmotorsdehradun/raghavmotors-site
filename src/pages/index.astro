@@ -276,23 +276,24 @@ const svcIcon = (name: string) =>
   .b-text strong { font-weight: 600; }
   .b-sub { color: var(--text-2); }
 
-  /* ---- categories: labelled bins on a hairline grid ---- */
-  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
+  /* ---- categories: showroom tiles. Each part sits centred under a soft top light, its name
+     bottom-left. Gaps instead of hairline boxes (option A, 30 Nov 2026). ---- */
+  .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .cats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cat {
-    position: relative; display: flex; flex-direction: column; justify-content: space-between;
-    height: 176px; padding: 14px; background: var(--surface-1);
-    border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+    height: 184px; padding: 14px;
+    background: radial-gradient(90% 70% at 50% 30%, var(--surface-3) 0%, var(--surface-1) 70%);
     color: var(--text); text-decoration: none;
     transition: background-color var(--dur) var(--ease-out);
   }
-  .cname { font-size: 16px; font-weight: 500; letter-spacing: -0.15px; line-height: 1.2; }
-  .cart { position: absolute; right: 12px; bottom: 12px; display: flex; transition: transform var(--dur) var(--ease-out); }
-  .cart :global(.art) { max-height: 96px; width: auto; }
-  .cat :global(.cgo) { position: absolute; top: 14px; right: 14px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .cname { position: relative; z-index: 1; font-size: 16px; font-weight: 500; line-height: 1.2; padding-right: 28px; }
+  .cart { position: absolute; left: 50%; top: 38%; translate: -50% -50%; display: flex; transition: transform var(--dur) var(--ease-out); }
+  .cart :global(.art) { max-height: 76px; width: auto; }
+  .cat :global(.cgo) { position: absolute; right: 14px; bottom: 14px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
   @media (hover: hover) {
-    .cat:hover { background: var(--surface-2); color: var(--text); }
-    .cat:hover .cart { transform: translateY(-4px); }
+    .cat:hover { color: var(--text); }
+    .cat:hover .cart { transform: translateY(-4px) scale(1.04); }
     .cat:hover :global(.cgo) { color: var(--accent); transform: translate(2px, -2px); }
   }
   .all-cats { font-weight: 500; }
@@ -391,11 +392,12 @@ const svcIcon = (name: string) =>
     .all-cats { display: none; }
     .cats { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
     .cats li:last-child:nth-child(odd) { grid-column: auto; }
-    .cat { height: 300px; padding: 24px; }
-    .cname { font-size: 24px; letter-spacing: -0.4px; }
-    .cart { right: 24px; bottom: 24px; }
-    .cart :global(.art) { max-height: 120px; }
-    .cat :global(.cgo) { top: 24px; right: 24px; }
+    .cats { gap: 12px; }
+    .cat { height: 300px; padding: 22px 24px; }
+    .cname { font-size: 22px; font-stretch: var(--wd-display); letter-spacing: -0.3px; }
+    .cart { top: 42%; }
+    .cart :global(.art) { max-height: 132px; }
+    .cat :global(.cgo) { right: 24px; bottom: 24px; }
     .feat-block { display: block; }
     .make { min-height: 72px; font-size: 30px; letter-spacing: -0.5px; }
     .hl[data-count='2'] { grid-template-columns: 1fr 1fr; }
