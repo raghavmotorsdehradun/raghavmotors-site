@@ -14,8 +14,7 @@ const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()
 <Base settings={settings} title="Shop by car"
   description="Pick your car's make and model to see the parts that fit it at Raghav Motors, Dehradun."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }])]}>
-  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]}
-    text="Choose your make, then your model. We show the parts that fit." />
+  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} />
   <section class="wrap" aria-label="Makes">
     {makes.length === 0 && <p class="none">No cars are listed yet. Send us your car model and the part you need.</p>}
     <div class="grid">
