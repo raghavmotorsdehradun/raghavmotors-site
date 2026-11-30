@@ -10,8 +10,8 @@
   - three-wheeler: 31
   - tractor: 31
 - Sellable items kept: 8841
-- Products after unifying options: 7937 (784 have options, 1632 options in all)
-- Products linked to at least one car model: 5267; marked 'any car' (oils, bulbs by type, horns...): 1891; no car link: 779
+- Products after unifying options: 7938 (783 have options, 1630 options in all)
+- Products linked to at least one car model: 5268; marked 'any car' (oils, bulbs by type, horns...): 1891; no car link: 779
 - Car makes: 46; models: 376; models with at least one product: 299
 
 ## Products per category
@@ -49,7 +49,7 @@
 | Suspension & Steering | Springs | 13 |
 | Lighting | Headlights | 234 |
 | Lighting | Tail Lights | 207 |
-| Lighting | Bulbs | 175 |
+| Lighting | Bulbs | 176 |
 | Lighting | Indicators & Other Lamps | 141 |
 | Lighting | Fog Lamps | 82 |
 | Lighting | LED Bulbs | 45 |
@@ -83,7 +83,7 @@
 | Gabriel | 1142 | 1056 |
 | ZIP | 751 | 678 |
 | Bosch | 660 | 571 |
-| Lumax | 545 | 441 |
+| Lumax | 546 | 442 |
 | Uno Minda | 504 | 361 |
 | TVS Girling | 454 | 428 |
 | Galio | 315 | 247 |

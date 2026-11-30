@@ -95,5 +95,38 @@ def run():
         specs={"viscosity": "5W-30", "api": "API SL", "acea": "ACEA A3/B4", "oil_type": "Synthetic blend", "fuel": "petrol, diesel", "range": "GTX"},
         images=gimgs, desc="Castrol GTX SUV is a synthetic blend engine oil available in 5W-30 grade. Its double-action formula has been proven to clean away the sludge that can block engine oilways and helps prevent new sludge. It is specially designed to tackle challenges of SUV engines which run under heavy loads and for long hours.",
         conf="medium", notes="Page prints no pack-size list or part numbers. Fuel taken from the page text (gasoline and diesel engines under heavy load)."))
+    # Castrol India product finder (same API the site's "What oil for my car?" page uses): products not on the three range pages
+    FB = "https://www.castrol.com/castrol-global-oil-selector-maps/api/oil-selector-experience-api/api/v1"
+    allp = jget(FB + "/products/all", ["countryCode: IND", "languageCode: ENG"]) or []
+    norm = lambda n: re.sub(r"[^a-z0-9]", "", n.lower().replace("castrol", ""))
+    have = {norm(r["name_raw"]) for r in out}
+    added = 0
+    for p in allp:
+        if p["productCategoryId"] not in (21, 1, 2, 3): continue
+        nm = p["name"].strip()
+        if not nm.lower().startswith("castrol"): nm = "Castrol " + nm.upper().replace("MAGNATEC", "MAGNATEC") if not nm.startswith("Magnatec") else "Castrol " + nm.replace("Magnatec", "MAGNATEC")
+        if norm(nm) in have: continue
+        d = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", p["description"].split("<tr>")[0])).strip()
+        sp = re.search(r"Specifications/Approvals:.*?</b></td></tr>(.*)", p["description"], re.S)
+        items = []
+        if sp:
+            txt = re.sub(r"<[^>]+>", " ", sp.group(1)); items = [x.strip() for x in re.split(r"[•\n]", txt) if x.strip()]
+        api = [x for x in items if x.upper().startswith("API")]; acea = [x for x in items if x.upper().startswith("ACEA")]; ilsac = [x for x in items if x.upper().startswith("ILSAC")]
+        oem = [x for x in items if x not in api + acea + ilsac]
+        if not api: api = list(dict.fromkeys(re.findall(r"API [A-Z]{2}(?:-\d)?(?:/[A-Z]{2}(?:-\d)?)?(?: Plus)?", d)))
+        if not acea: acea = list(dict.fromkeys(re.findall(r"ACEA [A-Z]\d(?:/[A-Z]\d(?:-\d+)?)?(?:, ?[A-Z]\d)?", d)))
+        gr = re.search(r"\b(\d{1,2}W-\d{2})\b", nm)
+        low = d.lower()
+        fuel = ", ".join(w for w in ("petrol", "diesel", "cng", "hybrid") if w in low) or None
+        ot = "full synthetic" if re.search(r"full synthetic", low) else ("synthetic blend" if "synthetic blend" in low else ("conventional / mineral" if "conventional" in low else None))
+        pm = re.search(r"[-_ ](\d(?:\.\d)?)\s?l\b|[-_](\d)l[-_.]", p["packartUrl"].lower())
+        pack = (pm.group(1) or pm.group(2)) + " L" if pm else None
+        out.append(rec(SRC, f"{BASE}/en_in/india/home/product-finder.html#product-{p['id']}", "Castrol", "engine oil", nm,
+            specs={"viscosity": gr.group(1) if gr else None, "api": ", ".join(api) or None, "acea": ", ".join(acea) or None, "ilsac": ", ".join(ilsac) or None,
+                   "oil_type": ot, "fuel": fuel, "oem_approvals": "; ".join(oem) or None, "pack_size": pack, "range": nm.split()[1]},
+            images=[p["packartUrl"]], desc=d[:500], conf="medium",
+            notes="From Castrol India product finder (/castrol-global-oil-selector-maps API, country IND); no pack list or part numbers; pack_size only from packshot file name where it shows one."))
+        added += 1
+    print("finder products added", added, "of", len(allp))
     write("r3-castrol", out)
 if __name__ == "__main__": run()

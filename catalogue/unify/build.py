@@ -404,7 +404,7 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
             n = f"Lumax {kind}"
             if motor and re.search(r"motor", motor, re.I):
                 n += ", " + ("with motor" if re.search(r"^with", motor, re.I) else "without motor")
-            if not fits:
+            if not fits or sub in ("Bulbs", "LED Bulbs"):
                 n += f" ({d[:60]})"
             return tidy(n), label
         return tidy(f"{brand} {d}"[:100]), label
@@ -420,6 +420,7 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
             d = d[len(pn):]
         d = re.split(r"\s+\|\s+|\s+for\s+", d, maxsplit=1, flags=re.I)[0]
         d = re.sub(r"\s*-\s*universal.*$|\.\.\.$", "", d, flags=re.I)
+        d = re.sub(r"\bwith optimal efficiency\b|\bhigh capacity\b|\bpremium quality\b", "", d, flags=re.I)
         label = side_of(p, d)
         d = SIDE_WORDS.sub(" ", d)
         d = re.sub(r"[-–]\s*$", "", tidy(d))
@@ -603,6 +604,21 @@ def run() -> dict:
                 "image_urls": (p.get("image_urls") or [])[:3],
                 "sources": sorted({s["source"] for s in p.get("sources") or []}),
             })
+
+    # ---------------------------------------------------------------- no two products with the same name
+    counts = Counter(pr["name"] for pr in products)
+    for pr in products:
+        if counts[pr["name"]] > 1:
+            pn = pr["part_number"] or next((v["part_number"] for v in pr["variants"] if v["part_number"]), None)
+            if pn:
+                pr["name"] = f"{pr['name'][:118 - len(pn)]}, {pn}"
+    counts = Counter(pr["name"] for pr in products)
+    seen_n: Counter = Counter()
+    for pr in products:
+        if counts[pr["name"]] > 1:
+            seen_n[pr["name"]] += 1
+            if seen_n[pr["name"]] > 1:
+                pr["name"] = f"{pr['name'][:112]} ({seen_n[pr['name']]})"
 
     # ---------------------------------------------------------------- write
     makes = []
