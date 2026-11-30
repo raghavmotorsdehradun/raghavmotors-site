@@ -12,7 +12,7 @@
  *   drive    from 70% of the release point the car accelerates forward (ease-in) and is out of
  *            frame before its roof could reach the header
  *   floor    three hairlines stream left at 0.9x / 1.6x / 2.6x the scroll
- *   grid     drifts at 0.3x and dims as the blueprint releases
+ *   (no grid: removed with the option A refresh)
  *   band     the category band (Marquee) fades out in the last 90px before the header
  *   words    lift at -0.18x and are faded out by the time the headline would reach the header
  * RANGE (DiscFeature.astro): the disc turns 0.12deg per px scrolled, the rig rises 28px against
