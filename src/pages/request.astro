@@ -120,8 +120,9 @@ const alt = altPhone(settings);
   .layout { display: grid; gap: 36px; padding-block: 18px 0; }
   .form { display: flex; flex-direction: column; gap: 22px; max-width: 560px; }
   .col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 10px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 10px; }
   .pair .year { grid-column: 1 / -1; }
+  @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .opt { color: var(--text-muted); }
   .sel {
