@@ -138,6 +138,21 @@ def run_assets(args) -> int:
     for p in products:
         for s in product_sources(p)[: cfg.max_images_per_product]:
             uses[s].append(p)
+    # products with no photo of their own: the brand's family image for that product type, if we have one
+    fam_file = Path(__file__).parent / "family.yaml"
+    family_urls = set()
+    if fam_file.exists():
+        import yaml
+        fam = {}
+        for f in (yaml.safe_load(fam_file.read_text()) or {}).get("families", []):
+            for sc in f["subcategories"]:
+                fam[(f["brand"], sc)] = f["url"]
+        have = {p["key"] for ps in uses.values() for p in ps}
+        for p in products:
+            u = fam.get((p["brand"], p.get("subcategory")))
+            if u and p["key"] not in have:
+                uses[("url", u)].append(p)
+                family_urls.add(u)
     refs = list(uses)
     if args.limit:
         # a spread across brands for trial runs
@@ -179,6 +194,8 @@ def run_assets(args) -> int:
         aid = hashlib.sha1(Path(path).read_bytes()).hexdigest()[:12]
         a = assets.setdefault(aid, {"asset": aid, "sources": [], "src_path": path, "keys": [], "brands": []})
         a["sources"].append(ref)
+        if ref in family_urls:
+            a["family"] = True
         for p in uses[(kind, ref)]:
             if p["key"] not in a["keys"]:
                 a["keys"].append(p["key"])
@@ -248,7 +265,7 @@ def publish(args) -> int:
             a = assets[aid]
             ok = review.get(aid, {}).get("verdict") == "pass" and links.get(f"{k}|{aid}", "pass") == "pass"
             imgs.append({"asset": aid, "full": a["full"], "thumb": a["thumb"], "width": a["width"], "height": a["height"],
-                         "bytes": a["bytes"], "verified": ok, "scope": "family" if len(a["keys"]) > 1 else "exact"})
+                         "bytes": a["bytes"], "verified": ok, "scope": "family" if a.get("family") or len(a["keys"]) > 1 else "exact"})
         good = [i for i in imgs if i["verified"]]
         result[k] = {"brand": products[k]["brand"], "verified": bool(good),
                      "scope": (good or imgs)[0]["scope"], "images": good or imgs}
