@@ -38,7 +38,13 @@ def run():
         kind = L[1].strip()
         txt = " ".join(L)
         ai = next((k for k, l in enumerate(L) if l == "Applications"), None)
-        app = " ".join(L[ai + 1: ai + 6]) if ai else ""
+        app = ""
+        if ai:
+            seg_ = []
+            for x in L[ai + 1: ai + 8]:
+                if x.startswith(("Specifications and Approvals", "Properties and")): break
+                seg_.append(x)
+            app = " ".join(seg_)
         if re.search(r"mobil-diesel-special|mobil-super-diesel|mobilube-hd|series$|mobilube-gx$|mobil-super-1000$|mobil-super-1000-x2$", u):
             skipped.append((u, "truck / series page")); continue
         si = next((k for k, l in enumerate(L) if l == "Specifications and Approvals"), None)
@@ -46,12 +52,19 @@ def run():
         block = L[si + 1: ei] if si and ei else []
         block = [b for b in block if not b.startswith(("This product has", "This product is recommended", "This product meets"))]
         items = pairs(block)
-        api = [x for x in items if x.upper().startswith("API")]
+        TOK = re.compile(r"API (?:SP|SN|SM|SL|SJ|SH|SG|SF|SQ|CK-4|CJ-4|CI-4|CH-4|CG-4|CF-4|CF-2|CF|CE|CD|GL-\d)(?: PLUS)?(?: RESOURCE CONSERVING)?(?: Engine Test Requirements?)?", re.I)
+        api, rem = [], []
+        for x in items:
+            if x.upper().startswith("API"):
+                api += TOK.findall(x)
+                r_ = TOK.sub("", x).strip(" ;")
+                if r_ and r_.upper() != "API": rem.append(r_)
+        api = list(dict.fromkeys(a.strip() for a in api))
+        items = [x for x in items if not x.upper().startswith("API")] + rem
         acea = [x for x in items if x.upper().startswith("ACEA")]
         ilsac = [x for x in items if x.upper().startswith("ILSAC")]
-        oem = [x for x in items if x not in api + acea + ilsac]
-        desc = L[2] if len(L) > 2 else None
-        if desc and len(desc) < 40: desc = None
+        oem = [x for x in items if x not in acea + ilsac]
+        desc = next((x for x in L[2:10] if len(x) > 60 and not x.startswith(("Safety", "Product Data", "Select", "Viewing", "Documents"))), None)
         low = (kind + " " + name).lower()
         if "atf" in low or "automatic transmission" in low or "dexron" in low: ptype = "atf"
         elif "gear" in low or "mobilube" in low: ptype = "gear oil"
@@ -69,6 +82,8 @@ def run():
         if not v and ptype == "gear oil":
             g = re.search(r"\b(\d{2}W(?:-\d{2,3})?)\b", name)
             v = g.group(1) if g else None
+        if (ptype == "engine oil" and not v) or name.lower().endswith("series"):
+            skipped.append((u, "family/series page without a single grade")); continue
         slug = u.rsplit("/", 1)[1]
         cands = re.findall(r"/-/media/project/wep/mobil/mobil-in/callouts-and-crosslinks/[^\"' ]*?\.(?:jpg|png)", fetch(u))
         cands = [c for c in dict.fromkeys(cands) if "/amazon" not in c and "/flipkart" not in c]
