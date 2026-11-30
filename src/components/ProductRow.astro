@@ -17,6 +17,8 @@ const more = p.isUniversal ? 0 : Math.max(0, new Set(p.fitments.map(fitmentShort
     <span class="name">{p.name}</span>
     <span class="meta mono">{[p.partNumber, p.brand].filter(Boolean).join(' · ') || p.code}</span>
     {fits && <span class="fits">{fits}{more > 0 && ` +${more}`}</span>}
+    {!fits && p.fitNote && <span class="fits">{p.fitNote}</span>}
+    {p.options && p.options.values.length > 1 && <span class="fits">{p.options.values.length} {p.options.name.toLowerCase()} options</span>}
     <StockLabel stock={p.stock} settings={settings} />
   </span>
 </a>
