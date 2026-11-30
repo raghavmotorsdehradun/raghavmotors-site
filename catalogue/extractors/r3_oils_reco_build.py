@@ -57,17 +57,23 @@ def shell_rows():
     return rows, prods
 
 def motul_rows():
+    """Compact: Normal usage, under 150 000 km only; one row per vehicle variant + viscosity (first-listed Motul product for it)."""
     p = CACHE / "motul-advisor.jsonl"
     if not p.exists(): return []
-    out = []
+    out, seen = [], set()
     for l in open(p):
         r = json.loads(l)
+        if r["usage"] != "Normal" or r["mileage"] != "-150 000km": continue
         vis = re.search(r"\b(\d{1,2}W[- ]?\d{2})\b", r["recommended_product"] or "")
+        v = vis.group(1).replace(" ", "-") if vis else None
+        key = (r["make"], r["model"], r["variant"], r["engine_code"], v)
+        if key in seen: continue
+        seen.add(key)
         out.append({"brand": "Motul", "make": r["make"], "model": r["model"], "variant": r["variant"], "fuel": None, "year_from": r["year_from"], "year_to": r["year_to"],
-                    "component": "Engine", "fill_capacity": r["capacity"], "usage": r["usage"], "mileage": r["mileage"],
-                    "recommended_product": r["recommended_product"], "viscosity": vis.group(1).replace(" ", "-") if vis else None,
+                    "component": "Engine", "engine_code": r["engine_code"], "fill_capacity": r["capacity"],
+                    "recommended_product": r["recommended_product"], "viscosity": v, "temperature_range": r["temperature"],
                     "source_ref": r["source_ref"],
-                    "note": "Motul selector returns no recommendations under the India locale; row read with UK locale parameters (UK product range, vehicle spec may differ from Indian market)."})
+                    "note": "Motul selector returns no recommendations under the India locale; row read with UK locale parameters (UK product range; vehicle spec may differ from Indian market). First-listed Motul product per viscosity shown; other Motul products are listed for the same viscosity. Normal usage, under 150 000 km."})
     return out
 
 def run():
