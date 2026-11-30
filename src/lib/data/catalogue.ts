@@ -349,23 +349,10 @@ export function createCatalogueSource(): DataSource {
       const me = bySlug.get(product.slug);
       if (!me) return [];
       const mine = me.models;
-      const out: P[] = [];
-      // Other kinds of part for the same car first, then the same kind.
-      if (mine.size) {
-        const seenSub = new Set([me.r[4]]);
-        for (const p of PRODUCTS) {
-          if (p === me || seenSub.has(p.r[4])) continue;
-          if ([...mine].some((m) => p.models.has(m))) {
-            out.push(p);
-            seenSub.add(p.r[4]);
-            if (out.length >= limit) break;
-          }
-        }
-      }
-      for (const p of PRODUCTS) {
-        if (out.length >= limit) break;
-        if (p !== me && p.r[4] === me.r[4] && !out.includes(p)) out.push(p);
-      }
+      // Same kind of part for the same car first, then the same kind of part. Nothing else.
+      const same = PRODUCTS.filter((p) => p !== me && p.r[4] === me.r[4]);
+      const sameCar = mine.size ? same.filter((p) => [...mine].some((m) => p.models.has(m))) : [];
+      const out = [...sameCar, ...same.filter((p) => !sameCar.includes(p) && p.r[3] === me.r[3]), ...same.filter((p) => !sameCar.includes(p) && p.r[3] !== me.r[3])];
       return out.slice(0, limit).map(summary);
     },
     async listProductSlugs() {

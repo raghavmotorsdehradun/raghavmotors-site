@@ -245,6 +245,8 @@ def refit(p: dict, raws: list[dict], cars: Cars) -> list[Fit]:
                 got, _ = cars.resolve(f"{mk} {f['model']}", make_hint=mk)
                 got = [g for g in got if g.model]
             note = (f.get("note") or "").strip() or None
+            if note and re.fullmatch(r"(?i)car|cars|muv ?/ ?suv|suv|muv|lcv|passenger car", note):
+                note = None
             if note and (len(note) > 60 or norm(note) in norm(" ".join(p.get("name_raw") or []))):
                 note = None
             for g in got[:1]:
@@ -466,7 +468,9 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
             d = re.sub(r"\bUbj\b", "Upper Ball Joint", d)
             d = re.sub(r"\bBrg\b", "Bearing", d)
             d = re.sub(r"\bB/joint\b", "Ball Joint", d, flags=re.I)
-            d = re.sub(r"\(o\.e Type\)", "(OE Type)", d, flags=re.I)
+            d = re.sub(r"\(o\.e Type\)|\bAs A O\.e\.? Type\b", "(OE Type)", d, flags=re.I)
+            d = re.sub(r"\bWagon\W*\s?R\b", "WagonR", d, flags=re.I)
+            d = re.sub(r"\s+-\s+(\d{4})\b", r", \1", d)
             d = re.sub(r"\s+-\s+(Set|Pair)\b", r", \1", d)
             if fits:                     # the catalogue prints the car first; the car list is added after the kind
                 m = AK_KIND.search(d)
@@ -542,6 +546,36 @@ def load_bulb_chart(cars: Cars) -> dict:
         if pos and pos not in lst:
             lst.append(pos)
     return out
+
+
+FACT_LABELS = [("oil_type", "Type"), ("viscosity", "Viscosity"), ("api", "API"), ("acea", "ACEA"), ("ilsac", "ILSAC"),
+               ("oem_approvals", "Maker approvals"), ("capacity_ah", "Capacity"), ("warranty_months", "Warranty"),
+               ("bulb_type", "Bulb type"), ("ece_category", "ECE category"), ("voltage", "Voltage"), ("power", "Power"),
+               ("frequency_hz", "Frequency"), ("size_inches", "Size"), ("position", "Position")]
+FACT_UNIT = {"capacity_ah": " Ah", "warranty_months": " months", "size_inches": " inch", "frequency_hz": " Hz"}
+
+
+def facts(p: dict, specs: dict) -> str | None:
+    """Plain facts from the maker's data fields. The maker's own sales text is never carried over."""
+    out = []
+    for k, label in FACT_LABELS:
+        v = specs.get(k)
+        if v in (None, "", [], {}):
+            continue
+        v = ", ".join(map(str, v)) if isinstance(v, list) else str(v).strip()
+        if len(v) > 90 or re.search(r"loading|test requirements", v, re.I):
+            v = "; ".join(x.strip() for x in re.split(r";|,", v) if x.strip() and not re.search(r"loading|requirements", x, re.I))[:90].rsplit(";", 1)[0]
+        if not v:
+            continue
+        unit = FACT_UNIT.get(k, "")
+        if unit and not re.search(r"\d\s*$", v):
+            unit = ""
+        v = v[0].upper() + v[1:] if k == "position" else v
+        out.append(f"{label}: {v}{unit}")
+    d = (p.get("description") or "").strip()
+    if re.match(r"consists of\b", d, re.I) and len(d) < 220:
+        out.append("Kit contents: " + re.sub(r"\s+", " ", d[len("consists of"):]).strip(" .").replace("(1n)", "(1)"))
+    return ". ".join(out) + "." if out else None
 
 
 def load_manual() -> dict:
@@ -686,7 +720,7 @@ def run() -> dict:
                 "option_name": ("Pack size" if k[0] == "pack" else "Side") if multi else None,
                 "variants": variants if multi else [],
                 "single_label": variants[0]["label"] if not multi and variants[0]["label"] and k[0] == "pack" else None,
-                "description": p.get("description"),
+                "description": facts(p, specs),
                 "specs": specs,
                 "fits": [[f.make, f.model, f.year_from, f.year_to, f.note] for f in fits],
                 "any_car": bool(any_car or p.get("fits_all_cars")) and not fits,
@@ -700,9 +734,7 @@ def run() -> dict:
     counts = Counter(pr["name"] for pr in products)
     for pr in products:
         if counts[pr["name"]] > 1:
-            pn = pr["part_number"] or next((v["part_number"] for v in pr["variants"] if v["part_number"]), None)
-            if pn:
-                pr["name"] = compose(pr["_base"], pr["_fits"], suffix=pn, with_cars=pr["_cars"])
+            pass
     counts = Counter(pr["name"] for pr in products)
     seen_n: Counter = Counter()
     for pr in products:
@@ -713,8 +745,6 @@ def run() -> dict:
                     first_id = next(q["id"] for q in products if q["name"] == pr["name"])
                     keymap[pr["id"]] = {"product_id": first_id, "variant_key": None, "note": "same product listed by two sources"}
                     pr["_gone"] = True
-                else:
-                    pr["name"] = f"{pr['name']} ({seen_n[pr['name']]})"
     products = [pr for pr in products if not pr.get("_gone")]
     for pr in products:
         del pr["_base"], pr["_fits"], pr["_cars"]
