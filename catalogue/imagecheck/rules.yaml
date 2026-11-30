@@ -29,6 +29,11 @@ brand_sources:
   ZIP: [cache/zip/]
   Lumax: [cache/groupa/lumax/]
   Liqui Moly: [cache/liquimoly/]
+  # family images (one official brand photo per product type)
+  Bosch: [www.boschaftermarket.com/]
+  Valeo: [assets-valeo.keepeek.com/]
+  Motul: [azupim01.motul.com/]
+  Champion: [www.championautoparts.com/]
 
 # Names that may appear on a brand's own pack without being "another brand".
 same_house:

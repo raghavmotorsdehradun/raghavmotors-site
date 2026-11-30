@@ -102,6 +102,9 @@ def _process(job: tuple[str, str, str]) -> dict:
         co = cut_out(im, cfg, cache)
         flags = list(co.flags)
         master, box, _scale, low_res = place_product(co, cfg, cfg.size_large)
+        # long side of the product in SOURCE pixels (before any upscale): the honest measure of detail
+        work = min(1.0, cfg.work_max_side / max(im.size))
+        rec["product_px"] = round(max(box[2] - box[0], box[3] - box[1]) / _scale / work)
         if low_res:
             flags.append("low resolution source (product would need more than 4x upscale)")
         if any("no product found" in f or "probably not removed" in f for f in flags):
@@ -241,15 +244,25 @@ def run_assets(args) -> int:
     return 0
 
 
+STATIC_DIR = CATALOGUE.parent / "public" / "catalogue-img"
+STATIC_URL = "/catalogue-img"
+STATIC_FULL = 800
+MIN_PRODUCT_PX = 400   # product must cover at least this many source pixels, otherwise the placeholder stays
+
+
 def publish(args) -> int:
-    """Write out/images.json (the contract with the catalogue thread) from the reviewer's verdicts.
-    Only assets the independent check passed are marked verified."""
+    """Write out/images.json (the contract with the catalogue thread) from the reviewers' verdicts and
+    export the verified photos as static files (interim hosting, see public/catalogue-img/README.md).
+    verified = script review passed AND visual review did not reject AND the source has enough detail."""
+    from PIL import Image
     cfg = load_config()
     out = CATALOGUE / cfg.out_dir
     assets = json.loads((out / "assets.json").read_text())["assets"]
     rpath = CATALOGUE / "out" / "image-review.json"
-    review = json.loads(rpath.read_text())["assets"] if rpath.exists() else {}
-    links = json.loads(rpath.read_text()).get("links", {}) if rpath.exists() else {}
+    rj = json.loads(rpath.read_text()) if rpath.exists() else {}
+    review, links = rj.get("assets", {}), rj.get("links", {})
+    vpath = CATALOGUE / "out" / "image-visual-review.json"
+    visual = json.loads(vpath.read_text()).get("rejected", {}) if vpath.exists() else {}
     products = {p["key"]: p for p in live_products(CATALOGUE / cfg.products)}
     per_key: dict[str, list] = defaultdict(list)
     for aid, a in assets.items():
@@ -258,18 +271,75 @@ def publish(args) -> int:
         for k in a["keys"]:
             if k in products:
                 per_key[k].append(aid)
-    result = {}
+    STATIC_DIR.mkdir(parents=True, exist_ok=True)
+    wanted, result = set(), {}
     for k, aids in sorted(per_key.items()):
         imgs = []
         for aid in aids:
             a = assets[aid]
-            ok = review.get(aid, {}).get("verdict") == "pass" and links.get(f"{k}|{aid}", "pass") == "pass"
-            imgs.append({"asset": aid, "full": a["full"], "thumb": a["thumb"], "width": a["width"], "height": a["height"],
-                         "bytes": a["bytes"], "verified": ok, "scope": "family" if a.get("family") or len(a["keys"]) > 1 else "exact"})
+            why = None
+            if review.get(aid, {}).get("verdict") != "pass":
+                why = "script review: " + "; ".join(review.get(aid, {}).get("reasons", ["not reviewed"]))[:140]
+            elif links.get(f"{k}|{aid}", "pass") != "pass":
+                why = "link review: " + rj.get("link_rejects", {}).get(f"{k}|{aid}", "brand or grade mismatch")
+            elif aid in visual:
+                why = "visual review: " + visual[aid]
+            elif a.get("product_px", 0) < MIN_PRODUCT_PX:
+                why = f"low resolution source (product is {a.get('product_px', 0)} px)"
+            img = {"asset": aid, "verified": why is None,
+                   "scope": "family" if a.get("family") or len(a["keys"]) > 1 else "exact"}
+            if why:
+                img["reason"] = why
+            else:
+                img.update(full=f"{STATIC_URL}/{aid}-{STATIC_FULL}.webp", thumb=f"{STATIC_URL}/{aid}-{cfg.size_small}.webp",
+                           width=STATIC_FULL, height=STATIC_FULL)
+                wanted.add(aid)
+            imgs.append(img)
         good = [i for i in imgs if i["verified"]]
         result[k] = {"brand": products[k]["brand"], "verified": bool(good),
                      "scope": (good or imgs)[0]["scope"], "images": good or imgs}
+    total = 0
+    for aid in sorted(wanted):
+        f8, f4 = STATIC_DIR / f"{aid}-{STATIC_FULL}.webp", STATIC_DIR / f"{aid}-{cfg.size_small}.webp"
+        src = out / assets[aid]["full"]
+        if not f8.exists() or f8.stat().st_mtime < src.stat().st_mtime:
+            im = Image.open(src).convert("RGB")
+            im.resize((STATIC_FULL, STATIC_FULL), Image.LANCZOS).save(f8, "WEBP", quality=76, method=6)
+            im.resize((cfg.size_small, cfg.size_small), Image.LANCZOS).save(f4, "WEBP", quality=76, method=6)
+        total += f8.stat().st_size + f4.stat().st_size
+    for f in STATIC_DIR.glob("*.webp"):       # photos that are no longer verified leave the site
+        if f.name.split("-")[0] not in wanted:
+            f.unlink()
+    for k in result:
+        for i in result[k]["images"]:
+            if i["verified"]:
+                i["bytes"] = (STATIC_DIR / f"{i['asset']}-{STATIC_FULL}.webp").stat().st_size
     (CATALOGUE / "out" / "images.json").write_text(json.dumps(result, indent=0, sort_keys=True))
+    from collections import Counter
+    tot, okc, famc, rejc = Counter(), Counter(), Counter(), Counter()
+    why_c = Counter()
+    for k, p in products.items():
+        tot[p["brand"]] += 1
+        r = result.get(k)
+        if r and r["verified"]:
+            okc[p["brand"]] += 1
+            famc[p["brand"]] += r["scope"] == "family"
+        elif r:
+            rejc[p["brand"]] += 1
+            why_c[(p["brand"], r["images"][0].get("reason", "").split(":")[0].split("(")[0].strip())] += 1
+    L = ["# Product photos: final status per brand", "",
+         "Verified = passed the script review, the separate visual review and the detail floor "
+         f"(product at least {MIN_PRODUCT_PX} px in the source). Family = one official brand photo shared by a product type.", "",
+         "| Brand | Live products | Verified photo | of which family photo | Photo rejected | No photo found |", "|---|---|---|---|---|---|"]
+    for b, n in tot.most_common():
+        L.append(f"| {b} | {n} | {okc[b]} | {famc[b]} | {rejc[b]} | {n - okc[b] - rejc[b]} |")
+    L += [f"| **Total** | {sum(tot.values())} | {sum(okc.values())} | {sum(famc.values())} | {sum(rejc.values())} | {sum(tot.values()) - sum(okc.values()) - sum(rejc.values())} |",
+          "", "## Why photos were rejected (products affected)", "", "| Brand | Reason | Products |", "|---|---|---|"]
+    L += [f"| {b} | {w} | {n} |" for (b, w), n in why_c.most_common()]
+    (CATALOGUE / "out" / "images-summary.md").write_text("\n".join(L) + "\n")
     v = sum(1 for r in result.values() if r["verified"])
-    print(f"images.json: {len(result)} products with an image, {v} verified, {len(products) - len(result)} live products without any image")
+    fam = sum(1 for r in result.values() if r["verified"] and r["scope"] == "family")
+    print(f"images.json: {len(products)} live products, {v} with a verified photo ({fam} of them family photos), "
+          f"{len(result) - v} with only rejected photos, {len(products) - len(result)} without any photo; "
+          f"{len(wanted)} static assets, {total / 1e6:.1f} MB")
     return 0
