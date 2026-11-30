@@ -214,6 +214,7 @@ def refit(p: dict, raws: list[dict], cars: Cars) -> list[Fit]:
         for r in raws:
             app = (r.get("specs") or {}).get("catalogue_application") or r["name_raw"]
             app = re.sub(r"^Gabriel \S+ ", "", app)
+            app = re.sub(r"\(.*$", "", app)
             pfx = app.split()[0] if app.split() else ""
             f, _ = cars.resolve(app.replace("/", " , "), make_hint=GABRIEL_MAKE.get(pfx), fuzzy=True)
             fits += f
@@ -285,32 +286,68 @@ def title_case(s: str) -> str:
     return " ".join(out)
 
 
-def cars_phrase(fits: list[Fit]) -> str:
-    seen = []
-    for f in fits:
-        n = f.model if f.make in ("Maruti Suzuki", "Hyundai", "Tata", "Mahindra", "Toyota", "Honda") or True else f.model
-        label = f"{f.make} {f.model}"
-        if label not in seen:
-            seen.append(label)
-    if not seen:
-        return ""
-    # group by make: "Maruti Suzuki Swift, Dzire"
+def car_label(make: str, model: str) -> str:
+    return model if model.split()[0] == make.split()[0] else f"{make} {model}"
+
+
+def cars_phrase(fits: list[Fit], take: int = 3) -> str:
     by = defaultdict(list)
     for f in fits:
         if f.model not in by[f.make]:
             by[f.make].append(f.model)
+    if not by:
+        return ""
     parts, count = [], 0
     for mk, models in by.items():
-        take = models[: max(0, 3 - count)]
-        if not take:
+        got = models[: max(0, take - count)]
+        if not got:
             break
-        parts.append(f"{mk} {', '.join(take)}")
-        count += len(take)
+        first = car_label(mk, got[0])
+        parts.append(", ".join([first, *got[1:]]))
+        count += len(got)
     total = sum(len(v) for v in by.values())
-    s = "; ".join(parts)
-    return f"for {s}" + (f" and {total - count} more" if total > count else "")
+    return f"for {', '.join(parts)}" + (f" and {total - count} more" if total > count else "")
 
 
+NAME_MAX = 70
+TRAIL = re.compile(r"[\s,;:(/&+-]+(?:with|and|for|of|in|the|a|w)?[\s,;:(/&+-]*$", re.I)
+
+
+def shorten(s: str, limit: int = NAME_MAX) -> str:
+    """Cut a name to the limit at a comma, bracket or word, never mid-word, never ending on a joining word."""
+    s = tidy(s)
+    while len(s) > limit:
+        cut = max(s.rfind(", "), s.rfind("; "), s.rfind(" ("))
+        if cut > 25:
+            s = s[:cut]
+        else:
+            s = s[:limit + 1].rsplit(" ", 1)[0]
+            break
+    prev = None
+    while prev != s:
+        prev = s
+        s = TRAIL.sub("", s)
+    if s.count("(") > s.count(")"):
+        s = s + ")" if len(s) < limit else s[: s.rfind("(")].rstrip(" ,")
+    return s
+
+
+def compose(base: str, fits: list[Fit], suffix: str = "", with_cars: bool = True) -> str:
+    """Name = base + as much of the car list as fits + optional part number, kept under NAME_MAX."""
+    tail = f", {suffix}" if suffix else ""
+    room = NAME_MAX - len(tail)
+    base = shorten(base, room)
+    if with_cars and fits:
+        for take in (3, 2, 1):
+            ph = cars_phrase(fits, take)
+            if len(base) + 1 + len(ph) <= room:
+                return f"{base} {ph}{tail}"
+    return f"{base}{tail}"
+
+
+AK_KIND = re.compile(r"\b(\d+ (?:Lower|Upper)|Front|Rear|Lower|Upper|Inner|Outer|Tie Rod|Rack End|Ball Joint|Stabili[sz]er|Track Control|"
+                     r"Suspension|Strut|Steering|Power Steering|Link|Control Arm|Drag|Idler|Pitman|Cent(?:re|er)|Axle|Wheel|Engine|"
+                     r"Shock|Bush|Kit|Arm|Assembly|Cross|Trailing|Sway|Knuckle|Hub|Bearing|Mounting|Rod)\b")
 SIDE_WORDS = re.compile(r"\b(LH|RH|L\.H\.?|R\.H\.?|left hand|right hand|left|right)\b", re.I)
 
 
@@ -349,6 +386,8 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
         n = re.sub(r",\s*[\d.]+ ?(?:L|ml|kg|g|pcs)\b.*$", "", p["name"], flags=re.I)
         n = re.sub(r"\bnon coupon\b", "", n, flags=re.I)
         n = re.sub(r"\b(\w+) \1\b", r"\1", n)
+        if fits:
+            n = re.sub(r"\s+for\s+[A-Z].*$", "", n)
         return tidy(n), pack
     if brand == "Gabriel":
         app = specs.get("catalogue_application") or raw
@@ -381,6 +420,18 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
         pos = "Front " if re.search(r"\bFR\b|FRONT", desc) else "Rear " if re.search(r"\bRR\b|REAR", desc) else ""
         if sub == "Struts":
             kind = "Strut Assembly" if re.search(r"ASSY", desc) else "Strut Damper"
+        elif re.search(r"STAB\w*\s+(JOINT|LINK)|\bSTAB\w* ?LNK", desc):
+            kind = "Stabilizer Link"
+        elif re.search(r"\bKIT\b", desc):
+            kind = "Suspension Kit"
+        elif re.search(r"TIE RO\w+ END|\bTRE\b", desc):
+            kind = "Tie Rod End"
+        elif re.search(r"RACK END", desc):
+            kind = "Rack End"
+        elif re.search(r"BALL (?:SUSP\.? )?JOINT|\bLBJ\b|\bUBJ\b", desc):
+            kind = ("Upper " if re.search(r"UPPER|UBJ", desc) else "Lower " if re.search(r"LOWER|LBJ", desc) else "") + "Ball Joint"
+        elif re.search(r"\bTCA\b|CONTROL ARM", desc):
+            kind = "Track Control Arm"
         elif re.search(r"UPPER", desc):
             kind = "Upper " + kind
         elif re.search(r"LOWER", desc):
@@ -388,7 +439,7 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
         label = side_of(p, desc)
         n = f"Gabriel {pos}{kind}" + (f", {', '.join(q)}" if q else "")
         if not fits:
-            n += f" ({title_case(expand(desc))[:60]})"
+            n += f" ({shorten(title_case(expand(desc)), 45)})"
         return tidy(n), label
     if brand in ("Lumax", "TVS Girling", "Auto Koi"):
         d = raw
@@ -405,9 +456,23 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
             if motor and re.search(r"motor", motor, re.I):
                 n += ", " + ("with motor" if re.search(r"^with", motor, re.I) else "without motor")
             if not fits or sub in ("Bulbs", "LED Bulbs"):
-                n += f" ({d[:60]})"
+                d2 = shorten(re.sub(r"\bWith$", "White", d), 50)
+                n += f" ({d2})"
             return tidy(n), label
-        return tidy(f"{brand} {d}"[:100]), label
+        if brand == "Auto Koi":
+            d = re.sub(r"\bSusp\.?(?=\s|$)", "Suspension", d)
+            d = re.sub(r"\b(Front|Rear|Kit|Assembly)\.", r"\1", d)
+            d = re.sub(r"\bLbj\b", "Lower Ball Joint", d)
+            d = re.sub(r"\bUbj\b", "Upper Ball Joint", d)
+            d = re.sub(r"\bBrg\b", "Bearing", d)
+            d = re.sub(r"\bB/joint\b", "Ball Joint", d, flags=re.I)
+            d = re.sub(r"\(o\.e Type\)", "(OE Type)", d, flags=re.I)
+            d = re.sub(r"\s+-\s+(Set|Pair)\b", r", \1", d)
+            if fits:                     # the catalogue prints the car first; the car list is added after the kind
+                m = AK_KIND.search(d)
+                if m and m.start() > 0 and len(re.sub(r"\b(Assembly|Set|Pair|Kit)\b|[^A-Za-z]", "", d[m.start():])) > 3:
+                    d = d[m.start():]
+        return tidy(f"{brand} {d}"), label
     if brand == "Optibelt":
         series = "Timing Belt" if sub.startswith("Timing") else "Ribbed Belt" if specs.get("profile") else "Belt"
         return f"Optibelt {series} {p.get('part_number') or ''}".strip(), None
@@ -479,7 +544,19 @@ def load_bulb_chart(cars: Cars) -> dict:
     return out
 
 
+def load_manual() -> dict:
+    """Links read by hand from the source text for items the decoder missed (unify/manual_links_*.jsonl)."""
+    out = {}
+    for f in sorted((CAT / "unify").glob("manual_links_*.jsonl")):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                out[r["key"]] = r
+    return out
+
+
 def run() -> dict:
+    manual = load_manual()
     cars = Cars()
     bulb_chart = load_bulb_chart(cars)
     raw_idx = load_raw_index()
@@ -495,6 +572,13 @@ def run() -> dict:
         text = words(p, raws)
         fits = refit(p, raws, cars)
         why = drop_reason(p, text, fits, cars)
+        ml = manual.get(p["key"])
+        if ml and ml["action"] == "drop" and not why:
+            why = "not a car part (" + (ml.get("reason") or "truck or other vehicle")[:60] + ")"
+        elif ml and ml["action"] == "link" and not fits:
+            for l in ml["links"]:
+                if not l.get("missing") and cars.get(l["make"], l["model"]):
+                    fits.append(Fit(l["make"], l["model"], l.get("year_from"), l.get("year_to"), None))
         pack = (p.get("specs") or {}).get("pack_size") or ""
         m = DRUM.match(pack)
         if not why and m and float(m.group(1)) > 20:
@@ -563,9 +647,16 @@ def run() -> dict:
             p = first["p"]
             fits = first["fits"]
             name = first["name"]
-            phrase = "" if first["sub"] in ("Bulbs", "LED Bulbs") else cars_phrase(fits)
-            full = f"{name} {phrase}".strip() if phrase and len(name) + len(phrase) <= 118 else name
-            full = full[:120]
+            name = re.sub(rf"^({re.escape(p['brand'])})\s+\1\b", r"\1", name, flags=re.I)
+            name = re.sub(r"\b(\w{4,}) \1\b", r"\1", name, flags=re.I)
+            rest = name[len(p["brand"]):].strip() if name.lower().startswith(p["brand"].lower()) else None
+            if rest:
+                w0 = rest.split()[0]
+                if w0.isupper() and len(w0) > 4 and w0.isalpha():
+                    rest = w0.capitalize() + rest[len(w0):]
+                name = f"{p['brand']} {rest[0].upper()}{rest[1:]}"
+            with_cars = first["sub"] not in ("Bulbs", "LED Bulbs")
+            full = compose(name, fits, with_cars=with_cars)
             slug = slugify(full if len(g) > 1 or not p.get("part_number") else f"{full} {p['part_number']}")
             base, n = slug, 2
             while slug in used_slugs:
@@ -588,7 +679,7 @@ def run() -> dict:
                                "ece_category", "size_inches", "voltage", "power", "frequency_hz", "oem_approvals", "position")}
             any_car = first["sub"] in ANY_CAR_SUBS and not fits
             products.append({
-                "id": p["key"], "slug": slug, "name": full, "brand": p["brand"], "genuine": bool(p.get("genuine")),
+                "id": p["key"], "slug": slug, "name": full, "_base": name, "_fits": fits, "_cars": with_cars, "brand": p["brand"], "genuine": bool(p.get("genuine")),
                 "category": first["cat"], "subcategory": first["sub"],
                 "part_number": None if multi else p.get("part_number"),
                 "alt_part_numbers": sorted(set(alt))[:10],
@@ -611,14 +702,22 @@ def run() -> dict:
         if counts[pr["name"]] > 1:
             pn = pr["part_number"] or next((v["part_number"] for v in pr["variants"] if v["part_number"]), None)
             if pn:
-                pr["name"] = f"{pr['name'][:118 - len(pn)]}, {pn}"
+                pr["name"] = compose(pr["_base"], pr["_fits"], suffix=pn, with_cars=pr["_cars"])
     counts = Counter(pr["name"] for pr in products)
     seen_n: Counter = Counter()
     for pr in products:
         if counts[pr["name"]] > 1:
             seen_n[pr["name"]] += 1
             if seen_n[pr["name"]] > 1:
-                pr["name"] = f"{pr['name'][:112]} ({seen_n[pr['name']]})"
+                if not pr["part_number"] and not pr["variants"]:
+                    first_id = next(q["id"] for q in products if q["name"] == pr["name"])
+                    keymap[pr["id"]] = {"product_id": first_id, "variant_key": None, "note": "same product listed by two sources"}
+                    pr["_gone"] = True
+                else:
+                    pr["name"] = f"{pr['name']} ({seen_n[pr['name']]})"
+    products = [pr for pr in products if not pr.get("_gone")]
+    for pr in products:
+        del pr["_base"], pr["_fits"], pr["_cars"]
 
     # ---------------------------------------------------------------- write
     makes = []
