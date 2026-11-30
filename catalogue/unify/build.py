@@ -140,7 +140,6 @@ def words(p: dict, raws: list[dict]) -> str:
     bits = list(p.get("name_raw") or []) + list(p.get("product_type_raw") or [])
     for r in raws:
         bits += [t for t in (r.get("fitment_raw") or []) if isinstance(t, str)]
-        bits.append(str(r.get("notes") or ""))
     bits += [str(v) for k, v in (p.get("specs") or {}).items() if k in ("listing_category", "liqui_moly_section", "section", "segment", "catalogue_application", "application")]
     return " | ".join(bits)
 
@@ -185,6 +184,8 @@ def pick_rules(rules, text, default):
 def categorise(p: dict) -> tuple[str, str]:
     cat, sub = p.get("category"), p.get("subcategory")
     raw = " ".join(p.get("name_raw") or [])
+    if p["brand"] == "Auto Koi" and cat != "Suspension & Steering":      # Auto Koi makes steering and suspension parts only
+        return "Suspension & Steering", pick_rules(SUSP, raw, "Suspension Parts")
     if not cat:
         for t in p.get("product_type_raw") or []:
             fb = FALLBACK.get(t.lower().strip())
@@ -447,8 +448,39 @@ def pack_sort(v: str) -> float:
     return x * (0.001 if u in ("ml", "g") else 1)
 
 
+BULB_TYPE = re.compile(r"\b(H1|H3|H4|H7|H8|H9|H11|H16|H27|HB3|HB4|HIR2|9005|9006|9012)\b", re.I)
+BULB_CANON = {"9005": "HB3", "9006": "HB4", "9012": "HIR2"}
+
+
+def load_bulb_chart(cars: Cars) -> dict:
+    """Bulb type -> {(make, model): [positions]} from the Lumax 4W bulb application chart (high-confidence rows only)."""
+    out: dict = defaultdict(lambda: defaultdict(list))
+    f = CAT / "research" / "r3-bulb-applications.jsonl"
+    if not f.exists():
+        return out
+    for line in f.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get("model_expansion_confidence") != "high" or not r.get("bulb_type"):
+            continue
+        mk = cars.canon_make(r.get("make"))
+        fits, _ = cars.resolve(f"{mk or ''} {r.get('model') or ''}", make_hint=mk)
+        fits = [x for x in fits if x.model]
+        if len(fits) != 1:
+            continue
+        t = BULB_CANON.get(str(r["bulb_type"]).upper(), str(r["bulb_type"]).upper())
+        pos = str(r.get("position") or "").strip().capitalize()
+        lst = out[t][(fits[0].make, fits[0].model)]
+        if pos and pos not in lst:
+            lst.append(pos)
+    return out
+
+
 def run() -> dict:
     cars = Cars()
+    bulb_chart = load_bulb_chart(cars)
     raw_idx = load_raw_index()
     prods = [json.loads(l) for l in (OUT / "products.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     keymap: dict[str, dict] = {}
@@ -473,6 +505,12 @@ def run() -> dict:
             removed[why.split(" (")[0]] += 1
             continue
         cat, sub = categorise(p)
+        if sub in ("Bulbs", "LED Bulbs") and not fits and sub == "Bulbs":
+            sp = p.get("specs") or {}
+            m2 = BULB_TYPE.search(" ".join([str(sp.get("bulb_type") or ""), str(sp.get("ece_category") or ""), *(p.get("name_raw") or [])]))
+            if m2 and not re.search(r"\bLED\b|\bHID\b", " ".join(p.get("name_raw") or []), re.I):
+                t = BULB_CANON.get(m2.group(1).upper(), m2.group(1).upper())
+                fits = [Fit(mk, mo, None, None, " and ".join(pos)[:60] or None) for (mk, mo), pos in sorted(bulb_chart.get(t, {}).items())]
         name, label = base_name(p, sub, fits, cars)
         items.append(dict(p=p, cat=cat, sub=sub, fits=fits, name=name, label=label))
 
@@ -524,7 +562,7 @@ def run() -> dict:
             p = first["p"]
             fits = first["fits"]
             name = first["name"]
-            phrase = cars_phrase(fits)
+            phrase = "" if first["sub"] in ("Bulbs", "LED Bulbs") else cars_phrase(fits)
             full = f"{name} {phrase}".strip() if phrase and len(name) + len(phrase) <= 118 else name
             full = full[:120]
             slug = slugify(full if len(g) > 1 or not p.get("part_number") else f"{full} {p['part_number']}")
