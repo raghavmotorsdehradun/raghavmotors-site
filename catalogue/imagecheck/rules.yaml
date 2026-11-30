@@ -1,0 +1,58 @@
+# Rules for the independent image review. Edited by hand; the builder (imagepipe) never reads this.
+canvas:
+  full: 1200
+  thumb: 400
+  background: [237, 237, 235]   # expected studio grey
+  background_tolerance: 14
+  border_clean_share: 0.97      # share of the outer ring that must be plain background
+  min_margin: 0.03              # product (with its shadow) must stay this far from every edge
+  min_long_side: 0.45           # product long side as a share of the canvas
+  max_long_side: 0.93
+  max_offcentre: 0.07
+  soft_sharpness: 35            # below this the photo is marked "soft" (still shown)
+
+# A photo may only come from its brand's own site or the brand's own catalogue file.
+brand_sources:
+  Amaron: [amaron-prod-images.s3.ap-south-1.amazonaws.com/]
+  Auto Koi: [www.autokoi.com/]
+  Bardahl: [bardahl.com/]
+  Blaupunkt: [www.blaupunkt.com/]
+  Castrol: [www.castrol.com/]
+  Exide: [www.exidecare.com/]
+  Galio: [cdn.shopify.com/s/files/1/0892/1972/7635/]
+  Mobil: [www.mobil.co.in/]
+  Optibelt: [mediaplus3.optibelt.com/]
+  Philips: [images.philips.com/]
+  Shell: [www.shell.in/]
+  TVS Girling: [partscatalogue.brakesindia.com/]
+  Uno Minda: [unomindakart.com/]
+  ZIP: [cache/zip/]
+  Lumax: [cache/groupa/lumax/]
+  Liqui Moly: [cache/liquimoly/]
+
+# Names that may appear on a brand's own pack without being "another brand".
+same_house:
+  Amaron: [Amaron Hi-Life, Amara Raja]
+  Amaron Hi-Life: [Amaron, Amara Raja]
+  Exide: [SF Sonic]
+  TVS Girling: [Brakes India, TVS, Girling]
+  Mobil: [ExxonMobil]
+  Uno Minda: [Minda]
+  Shell: [Shell Helix]
+
+# Brands not in the shop's dictionary that must still never show up on another brand's photo.
+other_brands: [Mobis, Hyundai Genuine, Maruti Genuine, MGP, Gulf, Valvoline, Total, Petronas, Veedol, HP Lubricants,
+  Purolator, Denso, Sachs, KYB, Brembo, 3M, Michelin, Sony, Pioneer, JBL, Kenwood, Luminous, Okaya, Livguard, Tata Green]
+
+# Text that must never be on a product photo (the site shows no prices and no offers).
+banned_text:
+  - '(₹|\brs\.?\s*\d|\bmrp\b|\binr\b)'
+  - '\bsale\s*[:\-]'
+  - '\d{3,}\s*/-'
+  - '\bspecial\s+deal\b'
+  - '\d+\s*%\s*off\b'
+  - '\bfree\s+gift\b'
+  - '\b(buy\s+now|add\s+to\s+cart|shop\s+now)\b'
+
+# Brand names too short to match inside other words: need a whole-word hit.
+whole_word_only: [ZIP, LuK, TRW, NGK, Fox, TVS, Sona, Rane, Total, Gulf, Sony, JBL, KYB, MGP, 3M, Shell, Servo, Mobil, Minda, Hella, Delphi, Bosch, Exide, Motul]
