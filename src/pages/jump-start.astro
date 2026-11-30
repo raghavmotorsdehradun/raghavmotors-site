@@ -42,14 +42,13 @@ const submitted = sp.has('make') || sp.has('area') || sp.has('model');
 const facts = [
   { label: 'Hours', value: jumpStart.availability },
   { label: 'Where', value: jumpStart.coverage },
-  { label: 'Jump start', value: jumpStart.price },
+  { label: 'Charges', value: jumpStart.price },
 ];
 ---
 <Base
   settings={settings}
   title="Jump-start help in Dehradun"
   description={`Jump-start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
-  back={{ href: routes.home, label: 'Home' }}
   barText="Hi Raghav Motors, I need jump-start help."
   headerTapSource="jump_start"
 >
@@ -118,7 +117,7 @@ const facts = [
             </div>
             <div class="field">
               <label class="field-label" for="ba">Battery age</label>
-              <input id="ba" name="ba" class="input" value={f.batteryAge} autocomplete="off" placeholder="e.g. 3 years" />
+              <input id="ba" name="ba" class="input" value={f.batteryAge} autocomplete="off" />
             </div>
           </div>
         </details>

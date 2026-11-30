@@ -41,10 +41,10 @@ export function bindDetails(root: HTMLElement): DetailsApi {
   };
   const read = (): Details => ({ name: name.value.trim(), phone: phone.value.trim(), email: email.value.trim() });
   for (const el of [name, phone, email]) el.addEventListener('input', () => set(el, ''));
-  // A neat number as you leave the field: 9719191710 -> 97191 91710.
+  // A plain 10-digit number as you leave the field: +91 97191 91710 -> 9719191710.
   phone.addEventListener('blur', () => {
     const n = normalisePhone(phone.value);
-    if (n) phone.value = `${n.slice(0, 5)} ${n.slice(5)}`;
+    if (n) phone.value = n;
   });
   return {
     read,
