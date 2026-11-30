@@ -13,7 +13,6 @@ import { breadcrumbSchema } from '../components/seo/schema';
 
 const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
-const pad2 = (n: number) => String(n).padStart(2, '0');
 ---
 <Base settings={settings} title="All categories"
   description="Brakes, filters, lighting, suspension, electrical and accessories: every category of car parts at Raghav Motors, Dehradun, with part numbers and car fit."
@@ -24,9 +23,8 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   <section class="wrap block" aria-label="Categories">
     {tree.length === 0 && <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>}
     <ul class="cats" role="list">
-      {tree.map((c, i) => (
+      {tree.map((c) => (
         <li class="bin" data-reveal>
-          <p class="num mono" aria-hidden="true">{pad2(i + 1)}</p>
           <a class="name" href={routes.category(c.slug)}>{c.name}</a>
           <Icon name="arrow-up-right" size={18} class="go" />
           <span class="art">
@@ -57,7 +55,6 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
     transition: background-color var(--dur) var(--ease-out);
   }
-  .num { font-size: 11px; color: var(--accent); }
   .name { font-size: var(--t-sub); font-weight: 500; letter-spacing: var(--tr-sub); line-height: 1.15; color: var(--text); text-decoration: none; max-width: calc(100% - 120px); overflow-wrap: anywhere; }
   .name::after { content: ''; position: absolute; inset: 0; }
   .bin :global(.go) { position: absolute; top: 16px; right: 16px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }

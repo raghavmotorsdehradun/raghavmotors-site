@@ -8,66 +8,34 @@
  * passes 4.5:1 on every surface step (--bg .. --surface-3); --line / --line-strong are decorative.
  */
 
+/* Archivo (Omnibus-Type, SIL OFL), one variable file: weight 400-700, width 100-125%.
+   Option A "Showroom" (30 Nov 2026): one family, the personality comes from its width.
+   Body and UI at width 100%, display headings at --wd-display. Part numbers and codes use the
+   same face with tabular figures (no monospace). Subset to Latin; the rupee sign is separate. */
 @font-face {
-  font-family: 'Schibsted Grotesk';
+  font-family: 'Archivo';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-display: swap;
-  src: url('/fonts/schibsted-grotesk-400.woff2') format('woff2');
+  src: url('/fonts/archivo-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Schibsted Grotesk';
+  font-family: 'Archivo';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-display: swap;
-  src: url('/fonts/schibsted-grotesk-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/schibsted-grotesk-600.woff2') format('woff2');
-}
-/* Rupee sign only (the one allowed price, on /jump-start). Downloaded only if a page uses it. */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/schibsted-grotesk-rupee-400.woff2') format('woff2');
+  src: url('/fonts/archivo-rupee.woff2') format('woff2');
   unicode-range: U+20B9;
-}
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/schibsted-grotesk-rupee-500.woff2') format('woff2');
-  unicode-range: U+20B9;
-}
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/schibsted-grotesk-rupee-600.woff2') format('woff2');
-  unicode-range: U+20B9;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
 }
 /* Metric-matched fallback so the swap does not shift the layout much. */
 @font-face {
-  font-family: 'Schibsted Fallback';
+  font-family: 'Archivo Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Roboto');
-  size-adjust: 101%;
-  ascent-override: 96%;
-  descent-override: 26%;
+  size-adjust: 104%;
+  ascent-override: 88%;
+  descent-override: 21%;
 }
 
 :root {
@@ -136,23 +104,30 @@
   --focus-on-dark: var(--accent);
 
   /* ---- type ---- */
-  --font-sans: 'Schibsted Grotesk', 'Schibsted Fallback', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-sans: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
+  /* No monospace any more: codes and part numbers use the brand face with tabular figures.
+     Kept as a name so existing rules keep working; pair it with --num where digits line up. */
+  --font-mono: var(--font-sans);
+  --num: tabular-nums;
+  /* width axis: display headings run a little wide (the Showroom look), text stays normal */
+  --wd-display: 112%;
+  --wd-label: 108%;
+  --w-display: 500;
 
   /* size / tracking pairs: display tight, body near zero, mono labels open */
-  --t-hero: 52px;    --tr-hero: -2.4px;
-  --t-d1: 40px;      --tr-d1: -1.6px;
-  --t-d2: 30px;      --tr-d2: -1.2px;
-  --t-page: 42px;    --tr-page: -1.8px;   /* h1 of inner pages */
-  --t-section: 30px; --tr-section: -1.2px; /* section titles */
-  --t-sub: 22px;     --tr-sub: -0.6px;
-  --t-h3: 20px;      --tr-h3: -0.5px;
+  --t-hero: 46px;    --tr-hero: -1.2px;
+  --t-d1: 36px;      --tr-d1: -0.9px;
+  --t-d2: 28px;      --tr-d2: -0.6px;
+  --t-page: 36px;    --tr-page: -0.9px;   /* h1 of inner pages */
+  --t-section: 28px; --tr-section: -0.6px; /* section titles */
+  --t-sub: 21px;     --tr-sub: -0.3px;
+  --t-h3: 19px;      --tr-h3: -0.2px;
   --t-lede: 18px;
-  --t-body: 16px;    --tr-body: -0.1px;
+  --t-body: 16px;    --tr-body: 0px;
   --t-small: 14px;
   --t-label: 13px;
   --t-mono: 13px;
-  --t-eyebrow: 11px; --tr-eyebrow: 0.12em; /* mono, uppercase: section index, small labels */
+  --t-eyebrow: 12px; --tr-eyebrow: 0.14em; /* uppercase, slightly wide: section index, small labels */
   --lh-tight: 0.96;
   --lh-head: 1.05;
   --lh-body: 1.55;
@@ -198,13 +173,13 @@
   :root {
     --gutter: 40px;
     --section-gap: 112px;
-    --t-hero: 88px;  --tr-hero: -4px;
-    --t-d1: 64px;    --tr-d1: -2.8px;
-    --t-d2: 40px;    --tr-d2: -1.6px;
-    --t-page: 60px;  --tr-page: -2.4px;
-    --t-section: 44px; --tr-section: -1.8px;
+    --t-hero: 76px;  --tr-hero: -2px;
+    --t-d1: 56px;    --tr-d1: -1.4px;
+    --t-d2: 36px;    --tr-d2: -0.8px;
+    --t-page: 52px;  --tr-page: -1.3px;
+    --t-section: 40px; --tr-section: -1px;
     --t-lede: 20px;
-    --t-eyebrow: 12px;
+    --t-eyebrow: 13px;
   }
 }
 @media (min-width: 1024px) {
@@ -213,11 +188,11 @@
 @media (min-width: 1200px) {
   :root {
     --gutter: 56px;
-    --t-hero: 120px; --tr-hero: -5.6px;
-    --t-d1: 96px;    --tr-d1: -4.2px;
-    --t-page: 72px;  --tr-page: -3px;
-    --t-section: 56px; --tr-section: -2.4px;
-    --t-sub: 24px;   --tr-sub: -0.7px;
+    --t-hero: 100px; --tr-hero: -2.6px;
+    --t-d1: 80px;    --tr-d1: -2px;
+    --t-page: 60px;  --tr-page: -1.5px;
+    --t-section: 48px; --tr-section: -1.2px;
+    --t-sub: 24px;   --tr-sub: -0.4px;
   }
 }
 
