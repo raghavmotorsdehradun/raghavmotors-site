@@ -79,6 +79,19 @@ const long = !!p && p.name.length > 48;
             </div>
           )}
 
+          {p.options && (
+            <div class="fitsrow opts">
+              <span class="t-label">{p.options.name}</span>
+              <ul class="optlist" role="list">
+                {p.options.values.map((v) => <li><span>{v.label}</span>{v.partNumber && <span class="mono optpn">{v.partNumber}</span>}</li>)}
+              </ul>
+            </div>
+          )}
+          {!p.options && p.packLabel && (
+            <div class="fitsrow"><span class="t-label">Pack size</span><span>{p.packLabel}</span></div>
+          )}
+          {p.fitNote && <p class="t-label note">{p.fitNote}</p>}
+
           <div class="stock">
             <StockLabel stock={p.stock} settings={settings} size="md" />
             <span class="ask-note">Ask on WhatsApp for price and availability</span>
@@ -145,6 +158,9 @@ const long = !!p && p.name.length > 48;
   .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -0.7px; overflow-wrap: anywhere; text-wrap: balance; }
   .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -0.55px; }
   .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .optlist { display: flex; flex-wrap: wrap; gap: 8px; }
+  .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); }
+  .optpn { font-size: 12px; color: var(--text-muted); }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
   .ask-note { font-size: 13px; color: var(--text-muted); }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }

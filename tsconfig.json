@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules", "workers", "supabase", "scripts/local-backend"],
+  "exclude": ["dist", "node_modules", "workers", "supabase", "scripts/local-backend", "catalogue", "src/lib/data/catalogue.gen.json"],
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
