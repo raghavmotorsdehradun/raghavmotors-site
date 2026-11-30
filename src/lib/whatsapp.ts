@@ -76,7 +76,8 @@ function lowerFirst(s: string) {
   // "Rear wiper motor" -> "a rear wiper motor"; acronyms stay ("ABS sensor" -> "an ABS sensor").
   const acronym = /^[A-Z0-9]{2,}\b/.test(s);
   let article = 'a ';
-  if (/^(a|an|the|my|some|\d)\b/i.test(s) || /^\d/.test(s)) article = '';
+  // no article before a plural ("front brake pads"), a number or a word that already has one
+  if (/^(a|an|the|my|some|\d)\b/i.test(s) || /^\d/.test(s) || /[^s]s$/i.test(s.trim())) article = '';
   else if (acronym ? /^[AEFHILMNORSX]/.test(s) : /^[aeiou]/i.test(s)) article = 'an ';
   const body = acronym ? s : s.charAt(0).toLowerCase() + s.slice(1);
   return article + body;
