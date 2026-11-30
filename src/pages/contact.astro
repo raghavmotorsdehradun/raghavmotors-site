@@ -21,7 +21,6 @@ const alt = altPhone(settings);
   settings={settings}
   title="About and contact"
   description={`${settings.shop_name}, ${settings.address}. ${settings.hours_text}. ${settings.supply_note}. Phone ${displayPhone(settings.phone)}.`}
-  back={{ href: routes.home, label: 'Home' }}
 >
   <div class="wrap layout">
     <div class="intro">
@@ -93,7 +92,7 @@ const alt = altPhone(settings);
   @media (min-width: 900px) {
     .layout { flex-direction: row; gap: 80px; padding-top: 28px; align-items: flex-start; }
     .intro { flex: 1 1 0; gap: 16px; }
-    .intro .t-page { font-size: 52px; letter-spacing: -2px; }
+    .intro .t-page { font-size: 52px; letter-spacing: -1px; }
     .detail { flex: 1 1 0; max-width: 520px; }
     .detail :global(.map) { min-height: 168px; }
     .facts > div { padding: 9px 0; }

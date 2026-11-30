@@ -23,9 +23,9 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 >
   <section class="wrap section lost">
     <div class="inner">
-      <p class="eyebrow">Error <span class="idx">404</span></p>
+      <p class="eyebrow">Page not found</p>
       <h1 class="t-page">That page isn't here.</h1>
-      <p class="t-lede">The link may be old, or the part may no longer be listed. Search by name or part number. Can't find your part? Ask us.</p>
+      <p class="t-lede">The link may be old, or the part is no longer listed.</p>
 
       <form class="search" action={routes.search()} method="get" role="search">
         <label class="sr-only" for="nf-q">Search parts</label>
@@ -44,8 +44,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
     <section class="wrap section cats">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="idx">01</span>&ensp;Categories</p>
-          <h2 class="t-section">Browse by category</h2>
+                    <h2 class="t-section">Browse by category</h2>
         </div>
         <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
       </div>

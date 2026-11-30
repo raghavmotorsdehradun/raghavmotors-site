@@ -41,7 +41,6 @@ const alt = altPhone(settings);
   settings={settings}
   title="Request a part"
   description={`Can't find your part? Tell ${settings.shop_name} the car and the part. We reply on WhatsApp.`}
-  back={{ href: routes.home, label: 'Home' }}
 >
   <div class="wrap head">
     <h1 class="t-sub">Request a part</h1>
@@ -89,9 +88,9 @@ const alt = altPhone(settings);
       <div class="col col-you">
       <EnquiryFields prefix="rq" nameValue={f.name} />
 
-      <div class="preview" aria-live="polite">
+      <div class="preview" aria-live="polite" hidden={!ready}>
         <span class="eyebrow">WhatsApp will open with</span>
-        <span class="msg" data-preview>{ready ? message : 'Type the part you need and your message appears here.'}</span>
+        <span class="msg" data-preview>{ready ? message : ''}</span>
       </div>
 
       <div class="actions">
@@ -130,10 +129,11 @@ const alt = altPhone(settings);
     background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat;
   }
   textarea.input { line-height: 1.45; resize: vertical; min-height: 96px; }
-  .mono-in { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }
+  .mono-in { font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; letter-spacing: 0; }
   .help { margin-top: 8px; font-size: var(--t-small); line-height: 1.4; color: var(--text-muted); }
   .err { margin: 8px 0 0; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--danger); }
   .err[hidden] { display: none; }
+  .preview[hidden] { display: none; }
   .preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: var(--rule); padding: 14px 16px; }
   .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
   .actions { display: flex; flex-direction: column; gap: 12px; }

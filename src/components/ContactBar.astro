@@ -32,6 +32,11 @@ const { settings, text = GENERAL_MESSAGE, productId = null } = Astro.props;
     background: rgba(19, 19, 21, 0.97);
     border-top: 1px solid var(--line-strong);
   }
+  /* small phones (320 to 359): both labels must fit, so the columns size to their text */
+  @media (max-width: 359px) {
+    .contact-bar { grid-template-columns: auto minmax(0, 1fr); gap: 6px; padding-inline: 8px; }
+    .contact-bar :global(.btn-wa), .contact-bar :global(.btn-call) { font-size: 14px; padding: 0 8px; }
+  }
   @media (min-width: 1024px) {
     .contact-bar { display: none; }
   }

@@ -1,47 +1,39 @@
-"""Subset the self-hosted fonts from the @fontsource packages into public/fonts.
-Run: python3 scripts/subset-fonts.py   (needs: pip install fonttools brotli)
-Glyphs: printable ASCII, Latin-1 letters used in names, typographic quotes,
-dashes, middle dot, ellipsis, multiplication sign, degree, and a separate tiny
-rupee-only face (U+20B9, from latin-ext) for the one allowed price, "Starts at ₹600" on /jump-start."""
+"""Build the self-hosted brand font into public/fonts (option A "Showroom", 30 Nov 2026).
+Run: python3 scripts/subset-fonts.py   (needs: pip install fonttools brotli; network for the download)
+Archivo (Omnibus-Type, SIL OFL) variable font from Google Fonts' static files, limited to
+weight 400-700 and width 100-125%, subset to Latin text glyphs, plus a separate tiny
+rupee-only face (U+20B9, from latin-ext) for the one allowed price on /jump-start."""
+import urllib.request
+from io import BytesIO
 from pathlib import Path
 from fontTools import subset
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 root = Path(__file__).resolve().parent.parent
-src = root / "node_modules/@fontsource"
 out = root / "public/fonts"
-out.mkdir(parents=True, exist_ok=True)
-text_ranges = "U+0020-007E,U+00A0,U+00B7,U+00D7,U+00E9,U+00B0,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,U+2022"
-jobs = [
-    ("schibsted-grotesk", 400), ("schibsted-grotesk", 500), ("schibsted-grotesk", 600),
-    ("jetbrains-mono", 500),
-]
-for fam, w in jobs:
-    f = src / fam / "files" / f"{fam}-latin-{w}-normal.woff2"
-    dst = out / f"{fam}-{w}.woff2"
+SRC = {
+    "latin": "https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLmvDIaI.woff2",
+    "ext": "https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdfoLmvDIaK18A.woff2",
+}
+LATIN = list(range(0x20, 0x7F)) + list(range(0xA0, 0x100)) + [
+    0x2009, 0x200B, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026,
+    0x2032, 0x2033, 0x20AC, 0x2122, 0x2191, 0x2193, 0x2212]
+
+def build(url: str, dst: str, unicodes: list[int]) -> None:
+    font = TTFont(BytesIO(urllib.request.urlopen(url).read()))
+    font = instantiateVariableFont(font, {"wght": (400, 700), "wdth": (100, 125)})
     opts = subset.Options()
     opts.flavor = "woff2"
-    opts.layout_features = ["kern", "liga", "calt", "tnum", "case"]
+    opts.layout_features = ["ccmp", "liga", "locl", "kern", "tnum", "pnum", "frac"]
     opts.name_IDs = ["*"]
     opts.notdef_outline = True
-    font = subset.load_font(str(f), opts)
-    s = subset.Subsetter(opts)
-    s.populate(unicodes=subset.parse_unicodes(text_ranges))
-    s.subset(font)
-    subset.save_font(font, str(dst), opts)
-    print(dst.name, dst.stat().st_size)
+    sub = subset.Subsetter(opts)
+    sub.populate(unicodes=unicodes)
+    sub.subset(font)
+    font.flavor = "woff2"
+    font.save(out / dst)
+    print(dst, (out / dst).stat().st_size, "bytes")
 
-# Rupee sign only (unicode-range U+20B9 in tokens.css), so the main files stay small.
-for w in (400, 500, 600):
-    f = src / "schibsted-grotesk" / "files" / f"schibsted-grotesk-latin-ext-{w}-normal.woff2"
-    dst = out / f"schibsted-grotesk-rupee-{w}.woff2"
-    opts = subset.Options()
-    opts.flavor = "woff2"
-    opts.layout_features = ["kern"]
-    opts.name_IDs = ["*"]
-    opts.notdef_outline = False
-    font = subset.load_font(str(f), opts)
-    s = subset.Subsetter(opts)
-    s.populate(unicodes=[0x20B9])
-    s.subset(font)
-    subset.save_font(font, str(dst), opts)
-    print(dst.name, dst.stat().st_size)
+build(SRC["latin"], "archivo-var.woff2", LATIN)
+build(SRC["ext"], "archivo-rupee.woff2", [0x20B9])

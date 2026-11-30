@@ -24,7 +24,7 @@ class Config:
     # encoding
     webp_quality: int = 82
     # fetch
-    min_short_side: int = 300
+    min_short_side: int = 200
     max_download_mb: int = 20
     request_delay_s: float = 1.1
     user_agent: str = "Mozilla/5.0 (compatible; catalogue-bot)"
@@ -39,7 +39,7 @@ class Config:
     min_fg_share: float = 0.03
     max_fg_share: float = 0.93
     cutoff_edge_share: float = 0.08  # product alpha touching an image edge over this share of the edge => cut off
-    max_upscale: float = 2.0
+    max_upscale: float = 4.0
     # paths (relative to catalogue/)
     products: str = "out/products.jsonl"
     out_dir: str = "out/images"

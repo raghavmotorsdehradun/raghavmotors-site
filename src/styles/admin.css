@@ -84,7 +84,7 @@ body.admin select { padding-right: 36px; text-overflow: ellipsis; }
 body.admin input::placeholder, body.admin textarea::placeholder { color: #6b6b6b; opacity: 1; }
 body.admin input:disabled, body.admin select:disabled, body.admin textarea:disabled { background: var(--tile); color: #6b6b6b; border-color: var(--hairline-strong); }
 body.admin input[type='file'] { display: none; }
-.mono-input { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0 !important; font-size: 15px !important; }
+.mono-input { font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; letter-spacing: 0 !important; font-size: 15px !important; }
 .a-field.has-error input, .a-field.has-error select, .a-field.has-error textarea { border-color: var(--danger); border-width: 2px; }
 .a-field { display: grid; gap: 4px; min-width: 0; align-content: start; }
 .a-field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 20px; }
@@ -256,7 +256,7 @@ body.admin .a-ltree { padding: 0 16px; }
 .a-table thead th { font-size: 12px; color: var(--muted); font-weight: 500; padding: 6px 0; border-bottom-color: var(--ink); }
 .a-table tbody th { font-weight: 400; display: table-cell; }
 .a-table tbody th > span { display: block; }
-.a-table .num { text-align: right; width: 76px; font-family: var(--font-mono); font-weight: 500; font-size: 15px; font-variant-numeric: tabular-nums; }
+.a-table .num { text-align: right; width: 76px; font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; font-size: 15px; font-variant-numeric: tabular-nums; }
 .a-table thead .num { font-family: var(--font-sans); font-size: 12px; }
 
 /* login */

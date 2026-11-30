@@ -25,9 +25,9 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
   .field:focus-within { border-color: var(--accent); }
   input {
     flex: 1; min-width: 0; height: 64px; border: 0; background: transparent; border-radius: 0; padding: 0; color: var(--text);
-    font-size: 22px; letter-spacing: -0.6px; font-weight: 500; outline: none; appearance: none; -webkit-appearance: none;
+    font-size: 22px; letter-spacing: -0.3px; font-weight: 500; outline: none; appearance: none; -webkit-appearance: none;
   }
-  input::placeholder { color: var(--text-muted); opacity: 1; font-weight: 400; font-size: 17px; letter-spacing: -0.2px; }
+  input::placeholder { color: var(--text-muted); opacity: 1; font-weight: 400; font-size: 17px; letter-spacing: -0.1px; }
   input::-webkit-search-cancel-button { display: none; }
   button { width: var(--target); height: 64px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--accent); margin-right: -10px; }
   .list {
@@ -39,9 +39,9 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
   .list :global(a) { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; min-height: var(--target); text-decoration: none; justify-content: center; color: var(--text); }
   .list :global(li[aria-selected='true']) { background: var(--surface-3); }
   .list :global(li[aria-selected='true'] a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .list :global(.sg-name) { font-size: 16px; font-weight: 500; letter-spacing: -0.3px; }
-  .list :global(.sg-meta) { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .list :global(.sg-name) { font-size: 16px; font-weight: 500; letter-spacing: -0.15px; }
+  .list :global(.sg-meta) { font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 12px; color: var(--text-muted); }
   .list :global(.sg-all) { font-size: 15px; font-weight: 500; }
   @media (hover: hover) { .list :global(li:hover) { background: var(--surface-3); } .list :global(a:hover) { color: var(--text); } }
-  @media (min-width: 768px) { input { font-size: 34px; letter-spacing: -1px; height: 84px; } input::placeholder { font-size: 22px; } button { height: 84px; } }
+  @media (min-width: 768px) { input { font-size: 34px; letter-spacing: -0.5px; height: 84px; } input::placeholder { font-size: 22px; } button { height: 84px; } }
 </style>

@@ -84,7 +84,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
         ))}
       </ul>
     </div>
-    <p class="wrap grv-note" hidden={variant === 'compact'}>Real customer reviews, quoted as written. Google rating as of {googleRating.asOf}.</p>
+    <p class="wrap grv-note" hidden={variant === 'compact'}>Google rating as of {googleRating.asOf}.</p>
   </section>
 )}
 
@@ -152,7 +152,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .is-compact .grv-head { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
   .is-compact .grv-brand { flex-basis: auto; }
   .is-compact .grv-brand svg { width: 22px; height: 22px; }
-  .is-compact .grv-num { font-size: 28px; letter-spacing: -0.8px; }
+  .is-compact .grv-num { font-size: 28px; letter-spacing: -0.4px; }
   .is-compact .grv-score { gap: 10px; }
   .is-compact .grv-meta { flex-direction: row; align-items: center; gap: 10px; }
   .is-compact .grv-stars svg { width: 16px; height: 16px; }

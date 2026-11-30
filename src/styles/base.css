@@ -61,10 +61,11 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 }
 .skip-link:focus { top: 8px; color: var(--accent-ink); }
 
-.mono { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; font-size: var(--t-mono); }
+.mono { font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; letter-spacing: 0.01em; font-size: var(--t-mono); font-variant-numeric: var(--num); }
 .accent { color: var(--accent); }
 
 /* Type roles */
+.t-hero, .t-d1, .t-d2, .t-page, .t-section { font-stretch: var(--wd-display); }
 .t-hero { font-weight: 500; font-size: var(--t-hero); line-height: var(--lh-tight); letter-spacing: var(--tr-hero); }
 .t-d1 { font-weight: 500; font-size: var(--t-d1); line-height: 1; letter-spacing: var(--tr-d1); }
 .t-d2 { font-weight: 500; font-size: var(--t-d2); line-height: var(--lh-head); letter-spacing: var(--tr-d2); }
@@ -74,9 +75,9 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 .t-h3 { font-weight: 500; font-size: var(--t-h3); line-height: 1.25; letter-spacing: var(--tr-h3); }
 .t-lede { font-size: var(--t-lede); line-height: 1.5; color: var(--text-2); max-width: 36em; }
 .t-label { font-size: var(--t-label); color: var(--text-muted); letter-spacing: 0; }
-/* Eyebrow: mono, uppercase, open tracking. "01  Shop by category", "Since 2000". */
+/* Eyebrow: uppercase, slightly wide, open tracking. "01  Shop by category", "Since 2000". */
 .eyebrow {
-  font-family: var(--font-mono); font-weight: 500;
+  font-family: var(--font-sans); font-weight: 500; font-stretch: var(--wd-label);
   font-size: var(--t-eyebrow); letter-spacing: var(--tr-eyebrow); text-transform: uppercase;
   color: var(--text-muted); line-height: 1.3;
 }

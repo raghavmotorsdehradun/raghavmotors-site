@@ -2,7 +2,7 @@
 /**
  * Home hero: the logo's car as a blueprint that drives off (hero options 1 + 2 + 4 combined).
  *
- * Layers, back to front: evening lighting (the option-4 gradient + scrim), drafting grid, floor
+ * Layers, back to front: evening lighting (the option-4 gradient + scrim), floor
  * (horizon, three streaming hairlines, the moving band of category names), the car plate
  * (blueprint aux lines + call-out leaders, the car with its reflection, the call-out labels and
  * the lime scan line), then the words.
@@ -71,12 +71,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
 ---
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="light" aria-hidden="true"></div>
-  <div class="grid" data-grid aria-hidden="true"></div>
 
   <div class="copy wrap" data-hero-copy>
     <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${s.address}, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
-    <h1 id="hero-title" class="t-hero">Car parts<br /><span class="nw">&amp; accessories<span class="accent">.</span></span></h1>
-    <p class="sub">Three generations of one family on Rajpur Road. Ask for the genuine part or a trusted alternative, and pick up batteries and accessories while you're here.</p>
+    <h1 id="hero-title" class="t-hero">Car parts, <span class="nw">batteries and</span> <span class="nw">accessories.</span></h1>
+    <p class="sub">A family shop on Rajpur Road, now in its third generation. Genuine parts and approved makes, with batteries and accessories too.</p>
     <div class="acts desk">
       <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
       <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
@@ -173,7 +172,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     /* phones: tall enough that the actions always sit below the car (ground at header + 392px) */
     height: clamp(calc(var(--header-h) + 610px), calc(100svh - var(--bar-h)), calc(var(--header-h) + 700px));
     background: var(--bg); color: var(--text);
-    --t-hero: 46px; --tr-hero: -2.2px;
+    --t-hero: 40px; --tr-hero: -1px;
     --pw: 94vw; --pl: 3vw;
     --g: max(calc(var(--header-h) + 392px), 62.5%);
   }
@@ -184,20 +183,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     position: absolute; inset: 0; pointer-events: none;
     background:
       linear-gradient(to bottom, rgba(11, 11, 12, 0.85) 0%, rgba(11, 11, 12, 0.2) 40%, rgba(11, 11, 12, 0.35) 62%, rgba(11, 11, 12, 0.92) 100%),
-      radial-gradient(60% 45% at 62% 58%, rgba(212, 245, 66, 0.07), transparent 70%),
       radial-gradient(80% 60% at 70% 64%, #26262a 0%, #151517 55%, #0d0d0e 100%);
-  }
-  /* drafting grid, strongest around the car, drifting slower than the page */
-  .grid {
-    position: absolute; left: 0; right: 0; top: -10%; height: 130%; pointer-events: none;
-    background:
-      repeating-linear-gradient(0deg, rgba(242, 240, 235, 0.05) 0 1px, transparent 1px 96px),
-      repeating-linear-gradient(90deg, rgba(242, 240, 235, 0.05) 0 1px, transparent 1px 96px),
-      repeating-linear-gradient(0deg, rgba(242, 240, 235, 0.022) 0 1px, transparent 1px 24px),
-      repeating-linear-gradient(90deg, rgba(242, 240, 235, 0.022) 0 1px, transparent 1px 24px);
-    -webkit-mask-image: radial-gradient(75% 38% at 55% 52%, #000 25%, transparent 100%);
-    mask-image: radial-gradient(75% 38% at 55% 52%, #000 25%, transparent 100%);
-    will-change: transform, opacity;
   }
 
   .copy { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 28px); z-index: 3; will-change: transform, opacity; }
@@ -288,7 +274,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* narrow phones (360): the two actions wrap to two lines, so the car, floor and band sit a
      little higher and smaller to stay clear of them */
   @media (max-width: 374px) {
-    .hero { --t-hero: 42px; --pw: 94vw; --pl: 3vw; --g: max(calc(var(--header-h) + 366px), 60%); }
+    .hero { --t-hero: 37px; --pw: 94vw; --pl: 3vw; --g: max(calc(var(--header-h) + 366px), 60%); }
     .hero :global(.hero-band) { top: calc(var(--g) + 46px); }
     .hero :global(.hero-band .mq-item) { font-size: 34px; letter-spacing: -1.2px; }
   }
@@ -297,30 +283,34 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
      only, so the scroll script's inline opacity takes over once the fade has ended. */
   .light { animation: lights-on 0.9s ease-out 0.25s backwards; }
   .stage { animation: lights-on 0.5s ease-out 0.3s backwards; }
-  .grid { animation: lights-on 1.2s ease-out 0.45s backwards; }
   .hero :global(.hero-band) { animation: lights-on 1s ease-out 0.6s backwards; }
   /* hidden (not painted at all) until the delay ends, then a plain fade */
   @keyframes lights-on { 0% { visibility: hidden; opacity: 0; } 1% { visibility: visible; opacity: 0; } }
 
+  /* short phones (visible height under ~740px, e.g. 360 x 640): the main actions move up under the
+     headline so "Shop by category" is on the first screen, and the car stands lower beneath them */
+  @media (max-width: 767px) and (max-height: 740px) {
+    .acts.desk { display: flex; margin-top: 20px; }
+    .foot { display: none; }
+    .hero { --g: calc(var(--header-h) + 470px); }
+  }
   /* very short phones: drop the band so the floor never runs under the buttons */
   @media (max-width: 767px) and (max-height: 700px) { .hero :global(.hero-band) { display: none; } }
 
   @media (min-width: 768px) {
     .hero {
       height: clamp(640px, calc(100svh - var(--bar-h)), 820px);
-      --t-hero: 72px; --tr-hero: -3.2px;
+      --t-hero: 64px; --tr-hero: -1.6px;
       --pw: 50vw; --pl: calc(100% - var(--pw) - 2vw);
       --g: 74%;
     }
     .light { background:
       linear-gradient(to right, rgba(11, 11, 12, 0.92) 0%, rgba(11, 11, 12, 0.55) 40%, rgba(11, 11, 12, 0.05) 70%),
       linear-gradient(to bottom, rgba(11, 11, 12, 0.6) 0%, transparent 25%, transparent 70%, rgba(11, 11, 12, 0.9) 100%),
-      radial-gradient(60% 45% at 62% 58%, rgba(212, 245, 66, 0.07), transparent 70%),
       radial-gradient(80% 60% at 70% 64%, #26262a 0%, #151517 55%, #0d0d0e 100%); }
-    .grid { -webkit-mask-image: radial-gradient(42% 50% at 72% 62%, #000 25%, transparent 100%); mask-image: radial-gradient(42% 50% at 72% 62%, #000 25%, transparent 100%); }
     .copy { top: calc(var(--header-h) + 72px); }
     .eyebrow { margin-bottom: 24px; }
-    .t-hero { line-height: 0.9; }
+    .t-hero { line-height: 0.94; max-width: 11ch; }
     .sub { display: block; margin-top: 24px; max-width: 24em; font-size: var(--t-lede); color: var(--text-2); line-height: 1.5; }
     .acts.desk { display: flex; margin-top: 32px; }
     .hours.desk { display: block; margin-top: 20px; }
@@ -334,7 +324,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* tablets: the copy column runs lower, so the car stands lower */
   @media (min-width: 768px) and (max-width: 1023px) { .hero { --g: 80%; --pw: 54vw; } }
   @media (min-width: 1200px) {
-    .hero { --t-hero: 92px; --tr-hero: -4.2px; --pw: 48vw; --pl: calc(100% - var(--pw) - 3vw); --g: 72%; }
+    .hero { --t-hero: 80px; --tr-hero: -2px; --pw: 48vw; --pl: calc(100% - var(--pw) - 3vw); --g: 72%; }
     .copy { top: calc(var(--header-h) + 96px); }
     .sub { max-width: 30em; }
     /* wide: all call-outs in one row */
@@ -345,7 +335,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .nm { max-width: 14ch; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .light, .grid, .stage, .hero :global(.hero-band) { animation: none; }
+    .light, .stage, .hero :global(.hero-band) { animation: none; }
     .ln { stroke-dashoffset: 0; animation: none; }
     .ld { stroke-dashoffset: 0; animation: none; stroke: rgba(212, 245, 66, 0.7); }
     .spanner, .aux, .dot, .lab { animation: none; opacity: 1; }

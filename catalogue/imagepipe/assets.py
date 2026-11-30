@@ -1,0 +1,275 @@
+"""Asset-level run: every distinct source photo is fetched and processed ONCE, then shared by all
+products (of one brand) that point at it.
+
+    python -m imagepipe assets [--limit N] [--brand B] [--jobs 4] [--force]
+
+Reads   out/products.jsonl (+ out/key-map.json when the catalogue thread has published it)
+Writes  out/images/shared/<asset_id>-1200.webp and -400.webp
+        out/images/assets.json   build record: one row per asset + which product keys use it
+
+This step only BUILDS. It does not decide what may be shown: `python -m imagecheck` reviews the
+output independently and `python -m imagepipe publish` writes out/images.json from its verdicts.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import threading
+import time
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+from .config import CATALOGUE, load_config
+
+SKIP_EXT = (".svg", ".gif", ".ico")
+
+
+def live_products(prod_path: Path) -> list[dict]:
+    """Products that can reach the site: importable and not removed by the catalogue thread."""
+    removed = set()
+    km = CATALOGUE / "out" / "key-map.json"
+    if km.exists():
+        for k, v in json.loads(km.read_text()).items():
+            if isinstance(v, dict) and v.get("removed"):
+                removed.add(k)
+    out = []
+    for line in prod_path.read_text().splitlines():
+        if not line.strip():
+            continue
+        p = json.loads(line)
+        if p["key"] in removed or not p.get("import", True):
+            continue
+        out.append(p)
+    return out
+
+
+def product_sources(p: dict) -> list[tuple[str, str]]:
+    src = []
+    for u in p.get("image_urls") or []:
+        pu = urlparse(u)
+        if pu.scheme in ("http", "https") and pu.netloc and not pu.path.lower().endswith(SKIP_EXT):
+            src.append(("url", u))
+    for f in p.get("image_files") or []:
+        src.append(("file", f))
+    return src
+
+
+def _resolve_local(ref: str) -> Path | None:
+    for cand in (CATALOGUE / ref, CATALOGUE.parent / ref):
+        if cand.exists():
+            return cand
+    return None
+
+
+def _fetch_host(host: str, urls: list[str], cfg, cache: Path, results: dict, lock: threading.Lock):
+    from .fetch import FetchError, Fetcher
+    f = Fetcher(cfg, cache)
+    for u in urls:
+        try:
+            path = f.get_url(u)
+            r = (str(path), None)
+        except FetchError as e:
+            r = (None, str(e))
+        except Exception as e:  # keep the host thread alive
+            r = (None, f"{type(e).__name__}: {e}")
+        with lock:
+            results[u] = r
+
+
+def _process(job: tuple[str, str, str]) -> dict:
+    """Worker process: one source file -> the two WebP files. Returns the build record."""
+    asset_id, src, out_dir = job
+    import os
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    from PIL import Image
+
+    from .compose import compose, place_product
+    from .cutout import cut_out
+    from .fetch import open_image
+    cfg = load_config()
+    cache = CATALOGUE / cfg.cache_dir
+    t0 = time.time()
+    rec: dict = {"asset": asset_id}
+    try:
+        im = open_image(Path(src))
+        rec["source_size"] = [im.width, im.height]
+        if min(im.size) < cfg.min_short_side:
+            raise ValueError(f"source too small ({im.width}x{im.height})")
+        co = cut_out(im, cfg, cache)
+        flags = list(co.flags)
+        master, box, _scale, low_res = place_product(co, cfg, cfg.size_large)
+        if low_res:
+            flags.append("low resolution source (product would need more than 4x upscale)")
+        if any("no product found" in f or "probably not removed" in f for f in flags):
+            raise ValueError(flags[0])
+        big = compose(master, box, cfg)
+        small = big.resize((cfg.size_small, cfg.size_small), Image.LANCZOS)
+        out = Path(out_dir)
+        f1, f4 = out / f"{asset_id}-{cfg.size_large}.webp", out / f"{asset_id}-{cfg.size_small}.webp"
+        big.save(f1, "WEBP", quality=cfg.webp_quality, method=6)
+        small.save(f4, "WEBP", quality=cfg.webp_quality, method=6)
+        rec.update(status="built", method=co.method, build_flags=flags,
+                   full=f"shared/{f1.name}", thumb=f"shared/{f4.name}",
+                   width=cfg.size_large, height=cfg.size_large,
+                   bytes=f1.stat().st_size, bytes_thumb=f4.stat().st_size)
+    except Exception as e:
+        rec.update(status="failed", reason=f"{type(e).__name__}: {e}")
+    rec["seconds"] = round(time.time() - t0, 2)
+    return rec
+
+
+def run_assets(args) -> int:
+    cfg = load_config()
+    out = CATALOGUE / cfg.out_dir
+    shared = out / "shared"
+    cache = CATALOGUE / cfg.cache_dir
+    shared.mkdir(parents=True, exist_ok=True)
+    (cache / "models").mkdir(parents=True, exist_ok=True)
+    products = live_products(CATALOGUE / cfg.products)
+    if args.brand:
+        products = [p for p in products if p["brand"].lower() == args.brand.lower()]
+
+    # 1. which source is used by which product keys / brands
+    uses: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for p in products:
+        for s in product_sources(p)[: cfg.max_images_per_product]:
+            uses[s].append(p)
+    # products with no photo of their own: the brand's family image for that product type, if we have one
+    fam_file = Path(__file__).parent / "family.yaml"
+    family_urls = set()
+    if fam_file.exists():
+        import yaml
+        fam = {}
+        for f in (yaml.safe_load(fam_file.read_text()) or {}).get("families", []):
+            for sc in f["subcategories"]:
+                fam[(f["brand"], sc)] = f["url"]
+        have = {p["key"] for ps in uses.values() for p in ps}
+        for p in products:
+            u = fam.get((p["brand"], p.get("subcategory")))
+            if u and p["key"] not in have:
+                uses[("url", u)].append(p)
+                family_urls.add(u)
+    refs = list(uses)
+    if args.limit:
+        # a spread across brands for trial runs
+        by_brand = defaultdict(list)
+        for r in refs:
+            by_brand[uses[r][0]["brand"]].append(r)
+        refs, i = [], 0
+        while len(refs) < args.limit and any(by_brand.values()):
+            for b in list(by_brand):
+                if by_brand[b] and len(refs) < args.limit:
+                    refs.append(by_brand[b].pop(0))
+    print(f"{len(products)} live products, {len(refs)} distinct sources", flush=True)
+
+    # 2. fetch (one polite thread per host)
+    by_host = defaultdict(list)
+    for kind, ref in refs:
+        if kind == "url":
+            by_host[urlparse(ref).netloc].append(ref)
+    fetched: dict[str, tuple] = {}
+    lock = threading.Lock()
+    with ThreadPoolExecutor(max_workers=max(1, len(by_host))) as ex:
+        futs = [ex.submit(_fetch_host, h, us, cfg, cache, fetched, lock) for h, us in by_host.items()]
+        while any(not f.done() for f in futs):
+            time.sleep(20)
+            print(f"  fetched {len(fetched)}/{sum(map(len, by_host.values()))}", flush=True)
+
+    # 3. group sources by content hash -> asset
+    assets: dict[str, dict] = {}
+    source_fail = []
+    for kind, ref in refs:
+        if kind == "url":
+            path, err = fetched.get(ref, (None, "not fetched"))
+        else:
+            lp = _resolve_local(ref)
+            path, err = (str(lp), None) if lp else (None, "local file not found")
+        if not path:
+            source_fail.append({"source": ref, "reason": err, "keys": [p["key"] for p in uses[(kind, ref)]]})
+            continue
+        aid = hashlib.sha1(Path(path).read_bytes()).hexdigest()[:12]
+        a = assets.setdefault(aid, {"asset": aid, "sources": [], "src_path": path, "keys": [], "brands": []})
+        a["sources"].append(ref)
+        if ref in family_urls:
+            a["family"] = True
+        for p in uses[(kind, ref)]:
+            if p["key"] not in a["keys"]:
+                a["keys"].append(p["key"])
+            if p["brand"] not in a["brands"]:
+                a["brands"].append(p["brand"])
+
+    # 4. process each asset once
+    mpath = out / "assets.json"
+    old = json.loads(mpath.read_text()).get("assets", {}) if mpath.exists() else {}
+    digest = cfg.digest()
+    jobs = []
+    for aid, a in assets.items():
+        o = old.get(aid)
+        if o and not args.force and o.get("config") == digest and o.get("status") == "built" \
+                and (out / o["full"]).exists() and (out / o["thumb"]).exists():
+            a.update({k: v for k, v in o.items() if k not in ("sources", "keys", "brands", "src_path")})
+        else:
+            jobs.append((aid, a["src_path"], str(shared)))
+    print(f"{len(assets)} assets, {len(jobs)} to process, {len(source_fail)} sources failed", flush=True)
+    done = 0
+    with ProcessPoolExecutor(max_workers=args.jobs) as ex:
+        for fut in as_completed([ex.submit(_process, j) for j in jobs]):
+            rec = fut.result()
+            assets[rec["asset"]].update(rec, config=digest)
+            done += 1
+            if done % 50 == 0:
+                print(f"  processed {done}/{len(jobs)}", flush=True)
+    for a in assets.values():
+        a["src_path"] = str(Path(a["src_path"]).relative_to(CATALOGUE)) if a["src_path"].startswith(str(CATALOGUE)) else a["src_path"]
+    if not args.limit and not args.brand:
+        merged = assets
+    else:  # partial runs update, never drop, earlier records
+        merged = {**old, **assets}
+    mpath.write_text(json.dumps({
+        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "settings": {"bg_color": cfg.bg_color, "sizes": [cfg.size_large, cfg.size_small], "config": digest},
+        "assets": merged, "source_failures": source_fail,
+    }, indent=1))
+    st = defaultdict(int)
+    for a in assets.values():
+        st[a.get("status")] += 1
+    print(f"done: {dict(st)}; source failures {len(source_fail)}")
+    return 0
+
+
+def publish(args) -> int:
+    """Write out/images.json (the contract with the catalogue thread) from the reviewer's verdicts.
+    Only assets the independent check passed are marked verified."""
+    cfg = load_config()
+    out = CATALOGUE / cfg.out_dir
+    assets = json.loads((out / "assets.json").read_text())["assets"]
+    rpath = CATALOGUE / "out" / "image-review.json"
+    review = json.loads(rpath.read_text())["assets"] if rpath.exists() else {}
+    links = json.loads(rpath.read_text()).get("links", {}) if rpath.exists() else {}
+    products = {p["key"]: p for p in live_products(CATALOGUE / cfg.products)}
+    per_key: dict[str, list] = defaultdict(list)
+    for aid, a in assets.items():
+        if a.get("status") != "built":
+            continue
+        for k in a["keys"]:
+            if k in products:
+                per_key[k].append(aid)
+    result = {}
+    for k, aids in sorted(per_key.items()):
+        imgs = []
+        for aid in aids:
+            a = assets[aid]
+            ok = review.get(aid, {}).get("verdict") == "pass" and links.get(f"{k}|{aid}", "pass") == "pass"
+            imgs.append({"asset": aid, "full": a["full"], "thumb": a["thumb"], "width": a["width"], "height": a["height"],
+                         "bytes": a["bytes"], "verified": ok, "scope": "family" if a.get("family") or len(a["keys"]) > 1 else "exact"})
+        good = [i for i in imgs if i["verified"]]
+        result[k] = {"brand": products[k]["brand"], "verified": bool(good),
+                     "scope": (good or imgs)[0]["scope"], "images": good or imgs}
+    (CATALOGUE / "out" / "images.json").write_text(json.dumps(result, indent=0, sort_keys=True))
+    v = sum(1 for r in result.values() if r["verified"])
+    print(f"images.json: {len(result)} products with an image, {v} verified, {len(products) - len(result)} live products without any image")
+    return 0
