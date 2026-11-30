@@ -48,9 +48,9 @@ def run():
         for k in [p["id"], *[v["key"] for v in p["variants"]]]:
             e = manifest.get(k)
             if isinstance(e, dict) and e.get("verified") and e.get("images"):
-                im = e["images"][0]
-                if im.get("full") and im.get("thumb"):
-                    return [url(im["full"]), url(im["thumb"]), 1 if e.get("scope") == "family" else 0]
+                for im in e["images"]:
+                    if im.get("verified", True) and im.get("full") and im.get("thumb"):
+                        return [url(im["full"]), url(im["thumb"]), 1 if (im.get("scope") or e.get("scope")) == "family" else 0]
         return None
     with_photo = 0
     prods = []
