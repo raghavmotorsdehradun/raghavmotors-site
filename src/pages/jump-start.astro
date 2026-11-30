@@ -166,7 +166,8 @@ const facts = [
 
   .form { display: grid; gap: 16px; padding-block: 18px 24px; }
   .col-car, .col-send { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .sel {
     appearance: none; padding-right: 36px;
@@ -214,6 +215,7 @@ const facts = [
 
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .call-list :global(.btn-call) { min-height: 48px; font-size: 15px; padding-inline: 8px; }
+  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (max-width: 480px) {
     .enq-compact :global(.opt) { display: none; }

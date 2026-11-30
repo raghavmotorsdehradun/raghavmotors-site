@@ -155,6 +155,8 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 .btn-wa { background: var(--wa); color: var(--wa-ink); }
 .btn-call { background: var(--call-bg); color: var(--call-ink); }
 @media (max-width: 374px) { .btn-wa, .btn-call { font-size: 15px; gap: 6px; letter-spacing: -0.3px; } }
+/* 320 to 359: "Call 9719191710" and "Ask on WhatsApp" must fit side by side */
+@media (max-width: 359px) { .btn-wa, .btn-call { font-size: 14px; padding: 0 6px; } }
 @media (hover: hover) {
   .btn-wa:hover { color: var(--wa-ink); background: var(--wa-hover); }
   .btn-call:hover { color: var(--call-ink); background: #ffffff; }
