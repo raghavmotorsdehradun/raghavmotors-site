@@ -79,7 +79,7 @@ def test_second_photo_naming_and_filesize(tmp_path):
 
 
 def test_tiny_source_rejected(tmp_path):
-    src = product_on_white(tmp_path / "t.png", size=(190, 160), box=(40, 30, 150, 130))
+    src = product_on_white(tmp_path / "t.png", size=(150, 120), box=(30, 20, 120, 100))
     with pytest.raises(ValueError, match="too small"):
         run_one(tmp_path, src)
 

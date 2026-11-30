@@ -24,7 +24,7 @@ class Config:
     # encoding
     webp_quality: int = 82
     # fetch
-    min_short_side: int = 200
+    min_short_side: int = 160
     max_download_mb: int = 20
     request_delay_s: float = 1.1
     user_agent: str = "Mozilla/5.0 (compatible; catalogue-bot)"

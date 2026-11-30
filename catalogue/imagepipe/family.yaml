@@ -1,0 +1,61 @@
+# Family images: one representative brand photo per brand + product type. Sources are the brand's own site only.
+# Never add a photo whose label shows a specific size, grade or part number.
+families:
+- brand: Bosch
+  subcategories:
+  - Brake Pads
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/brakes_4/brake-pad_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/brakes/
+  shows: Bosch brake pad set (four pads), product only, white background; 16:9 canvas,
+    crop to square
+  size:
+  - 1280
+  - 720
+- brand: Bosch
+  subcategories:
+  - Brake Shoes
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/brakes_4/brake-shoes_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/brakes/
+  shows: Bosch brake shoes set, product only, white background; 16:9 canvas, crop
+    to square
+  size:
+  - 1280
+  - 720
+- brand: Bosch
+  subcategories:
+  - Wiper Blades
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/aerotwin_flat.jpg
+  page: https://ap.boschaftermarket.com/in/en/parts/wiper-blades/
+  shows: Bosch Aerotwin flat wiper blade with its pack, white background; 16:9 canvas,
+    crop to square
+  size:
+  - 3200
+  - 1800
+- brand: Valeo
+  subcategories:
+  - Brake Pads
+  url: https://assets-valeo.keepeek.com/medias/domain8143/media1695/255547-uvsa28xdj1-preview1.png
+  page: https://www.valeoservice.com/en-com/passenger-car/car-brakes-and-braking-systems-cars/car-brake-pads-0
+  shows: Valeo Brake Pads box with pad set, transparent background (reflection under
+    pack)
+  size:
+  - 574
+  - 607
+- brand: Valeo
+  subcategories:
+  - Wiper Blades
+  url: https://assets-valeo.keepeek.com/medias/domain8143/media103053/916132-q659vs4h77-preview1.png
+  page: https://www.valeoservice.in/en-in/passenger-car/car-wiper-blades/car-wiper-blades-valeo-firsttm
+  shows: Valeo Silencio flat wiper blade in pack, transparent background
+  size:
+  - 607
+  - 607
+- brand: Champion
+  subcategories:
+  - Spark Plugs
+  url: https://www.championautoparts.com/content/dam/marketing/apac/champion-india/product/spark-plugs/Light%20Vehicle%20Spark%20Plug%20revised.png
+  page: https://www.championautoparts.com/en-in/Products/ignition/spark-plugs/light-vehicle.html
+  shows: Champion light-vehicle spark plug, product only, transparent background
+  size:
+  - 760
+  - 560
