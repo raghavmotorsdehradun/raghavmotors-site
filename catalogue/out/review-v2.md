@@ -10,15 +10,15 @@
   - three-wheeler: 31
   - tractor: 31
 - Sellable items kept: 8841
-- Products after unifying options: 7938 (783 have options, 1630 options in all)
-- Products linked to at least one car model: 5268; marked 'any car' (oils, bulbs by type, horns...): 1891; no car link: 779
+- Products after unifying options: 7915 (787 have options, 1638 options in all)
+- Products linked to at least one car model: 5266; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 777
 - Car makes: 46; models: 376; models with at least one product: 299
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| Engine Oil & Fluids | Engine Oil | 199 |
+| Engine Oil & Fluids | Engine Oil | 180 |
 | Engine Oil & Fluids | Additives & Other Fluids | 86 |
 | Engine Oil & Fluids | Gear Oil | 29 |
 | Engine Oil & Fluids | Coolant | 11 |
@@ -35,13 +35,13 @@
 | Brakes | Brake Shoes | 53 |
 | Brakes | Brake Discs | 44 |
 | Batteries | Car Batteries | 217 |
-| Suspension & Steering | Struts | 451 |
+| Suspension & Steering | Struts | 448 |
 | Suspension & Steering | Tie Rod Ends | 310 |
 | Suspension & Steering | Control Arms | 224 |
 | Suspension & Steering | Shock Absorbers | 213 |
 | Suspension & Steering | Bushes | 210 |
-| Suspension & Steering | Mounts | 166 |
 | Suspension & Steering | Suspension Parts | 165 |
+| Suspension & Steering | Mounts | 165 |
 | Suspension & Steering | Ball Joints | 133 |
 | Suspension & Steering | Stabiliser Links | 115 |
 | Suspension & Steering | Steering Parts | 77 |
@@ -78,9 +78,9 @@
 
 | brand | products | with car link |
 |---|---|---|
-| Auto Koi | 1254 | 1000 |
+| Auto Koi | 1253 | 999 |
 | Optibelt | 1147 | 0 |
-| Gabriel | 1142 | 1056 |
+| Gabriel | 1139 | 1055 |
 | ZIP | 751 | 678 |
 | Bosch | 660 | 571 |
 | Lumax | 546 | 442 |
@@ -94,14 +94,14 @@
 | Exide | 98 | 58 |
 | Blaupunkt | 81 | 0 |
 | NGK | 68 | 67 |
-| Mobil | 50 | 0 |
 | Motul | 43 | 0 |
 | Servo | 37 | 6 |
 | Philips | 37 | 21 |
+| Mobil | 35 | 0 |
 | Amaron Hi-Life | 27 | 0 |
 | Hella | 24 | 0 |
 | Bardahl | 23 | 0 |
-| Castrol | 23 | 1 |
+| Castrol | 20 | 1 |
 | Champion | 16 | 16 |
-| Shell | 15 | 0 |
+| Shell | 14 | 0 |
 | Delphi | 2 | 0 |

@@ -111,7 +111,7 @@
   --num: tabular-nums;
   /* width axis: display headings run a little wide (the Showroom look), text stays normal */
   --wd-display: 112%;
-  --wd-label: 108%;
+  --wd-label: 100%;
   --w-display: 500;
 
   /* size / tracking pairs: display tight, body near zero, mono labels open */
@@ -127,7 +127,7 @@
   --t-small: 14px;
   --t-label: 13px;
   --t-mono: 13px;
-  --t-eyebrow: 12px; --tr-eyebrow: 0.14em; /* uppercase, slightly wide: section index, small labels */
+  --t-eyebrow: 13px; --tr-eyebrow: 0; /* sentence case, normal width: small section labels (no tracked caps) */
   --lh-tight: 0.96;
   --lh-head: 1.05;
   --lh-body: 1.55;
@@ -179,7 +179,6 @@
     --t-page: 52px;  --tr-page: -1.3px;
     --t-section: 40px; --tr-section: -1px;
     --t-lede: 20px;
-    --t-eyebrow: 13px;
   }
 }
 @media (min-width: 1024px) {

@@ -39,13 +39,16 @@ const SPOTS = [
   { re: /filter|oil/, x: 222, y: 56 },
 ];
 const COMPACT_MAX = 4;
+// Call-out text: short enough to never truncate on a phone ("Suspension & Steering" -> "Suspension",
+// "Car Accessories" -> "Accessories"). The link keeps the full name as its accessible name.
+const shortName = (n: string) => n.replace(/^car\s+/i, '').split(/\s*(?:&|,|\/| and )\s*/i)[0]!.trim();
 const flat: CategoryRow[] = [...tree, ...tree.flatMap((c) => c.children)]; // top level first
 const used = new Set<string>();
 const found = SPOTS.flatMap((sp) => {
   const c = flat.find((c) => sp.re.test(c.slug) && !used.has(c.id));
   if (!c) return [];
   used.add(c.id);
-  return [{ ...sp, name: c.name, slug: c.slug }];
+  return [{ ...sp, name: c.name, slug: c.slug, short: shortName(c.name) }];
 });
 
 // Drawing box: x 0..320, y -60..106; ground at y 100. Labels hang above the car.
@@ -141,8 +144,8 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
           {rows.map((r) => (
             <li class:list={['lab', { 'no-c': r.xC === null }]} data-lab={r.n} data-x={(r.x / VB.w).toFixed(4)}
                 style={`--xd:${pctX(r.xD)}%;--yd:${pctY(ROW_D)}%;--xc:${pctX(r.xC ?? r.xD)}%;--yc:${pctY(r.rowC)}%;--k:${r.n}`}>
-              <a href={routes.category(r.slug)}>
-                <span class="nm">{r.name}</span>
+              <a href={routes.category(r.slug)} aria-label={r.name}>
+                <span class="nm">{r.short}</span>
               </a>
             </li>
           ))}

@@ -45,13 +45,13 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 </Base>
 <style>
   .block { padding-top: 32px; }
-  /* Labelled bins on a hairline grid, as on the home page. The whole bin opens the category
+  /* Showroom tiles with gaps, as on the home page (option A). The whole bin opens the category
      (stretched link); the subcategory links sit above it. */
-  .cats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
+  .cats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .bin {
     position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-    min-height: 188px; padding: 16px; background: var(--surface-1);
-    border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+    min-height: 188px; padding: 16px;
+    background: radial-gradient(80% 90% at 82% 70%, var(--surface-3) 0%, var(--surface-1) 65%);
     transition: background-color var(--dur) var(--ease-out);
   }
   .name { font-size: var(--t-sub); font-weight: 500; letter-spacing: var(--tr-sub); line-height: 1.15; color: var(--text); text-decoration: none; max-width: calc(100% - 120px); overflow-wrap: anywhere; }
