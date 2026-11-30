@@ -261,10 +261,18 @@ def refit(p: dict, raws: list[dict], cars: Cars) -> list[Fit]:
             yf = None
         if yt and (not 1980 <= yt <= 2030 or (yf and yt < yf)):
             yt = None
-        k = (f.make, f.model, yf, yt, f.note)
+        note = f.note
+        if note:
+            if note.count("(") != note.count(")") or note.count("[") != note.count("]"):
+                note = re.sub(r"[\[\]()]", " ", note)
+            note = re.sub(r"[\[\]]", " ", note)
+            note = re.sub(r"\s+", " ", note).strip(" ,;:-/")
+            if len(re.sub(r"[^A-Za-z0-9]", "", note)) < 2:
+                note = None
+        k = (f.make, f.model, yf, yt, note)
         if mo and k not in seen:
             seen.add(k)
-            out.append(Fit(f.make, f.model, yf, yt, f.note))
+            out.append(Fit(f.make, f.model, yf, yt, note))
     # collapse: if a model has an entry without years/note, the narrower duplicates add nothing
     plain = {(f.make, f.model) for f in out if not f.year_from and not f.year_to and not f.note}
     out = [f for f in out if (not f.year_from and not f.year_to and not f.note) or (f.make, f.model) not in plain]
@@ -611,7 +619,7 @@ def run() -> dict:
             why = "not a car part (" + (ml.get("reason") or "truck or other vehicle")[:60] + ")"
         elif ml and ml["action"] == "link" and not fits:
             for l in ml["links"]:
-                if not l.get("missing") and cars.get(l["make"], l["model"]):
+                if cars.get(l["make"], l["model"]):
                     fits.append(Fit(l["make"], l["model"], l.get("year_from"), l.get("year_to"), None))
         pack = (p.get("specs") or {}).get("pack_size") or ""
         m = DRUM.match(pack)

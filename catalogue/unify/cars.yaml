@@ -128,12 +128,15 @@ makes:
       - XUV300|XUV 300|XUV-300 ; 2019-2024
       - XUV3XO|XUV 3XO|3XO ; 2024-
       - XUV700|XUV 700|XUV-700|XV 700 ; 2021-
+      - XUV 7XO|XUV7XO|7XO ; 2026-
       - XUV400|XUV 400 ; 2023-
       - XEV 9e|XEV9e ; 2025-
+      - XEV 9S|XEV9S ; 2025-
       - BE 6|BE6|BE 6e ; 2025-
       - Rexton|Ssangyong Rexton ; 2012-2018
       - e2o|Reva|e2o Plus ; 2001-2019
       - Bolero Pik-Up|Bolero Pickup|Bolero Pick Up|Bolero Pick-Up|Bolero Camper|Camper|Bolero Maxi Truck|Maxi Truck|Bolero Maxitruck|Big Bolero|Pik-Up|Pik Up ; 2003- ; lcv
+      - Veero ; 2024- ; lcv
       - Supro|Supro Mini Truck|Supro Maxi Truck|Supro Profit Truck ; 2015- ; lcv
       - Jeeto|Jeet|Jeeto Plus|Jito ; 2015- ; lcv
       - Maxximo|Maximmo|Maxximo Plus ; 2010-2016 ; lcv
@@ -162,6 +165,7 @@ makes:
       - Urban Cruiser|Urbn Cruiser ; 2020-2022
       - Urban Cruiser Hyryder|Hyryder|Hyrder|Hyrider ; 2022-
       - Urban Cruiser Taisor|Taisor ; 2024-
+      - Urban Cruiser Ebella|Ebella ; 2026-
       - Rumion ; 2023-
       - Vellfire|Alphard ; 2020-
       - Hilux ; 2022- ; lcv
@@ -397,6 +401,8 @@ makes:
       - GLB ; 2022-
       - GLC ; 2016-
       - GLE|M-Class|ML|ML Class|M Class ; 2002-
+      - SLK|SLK-Class ; 
+      - R-Class|R Class ; 
       - GLS|GL-Class|GL Class ; 2010-
       - G-Class|G Wagon|G-Wagen ; 2011-
       - EQS|EQE|EQB|EQA ; 2022-
@@ -443,6 +449,7 @@ makes:
       - XC40|XC40 Recharge|EX40 ; 2018-
       - XC60 ; 2011-
       - XC90 ; 2007-
+      - S40 ; 
   Jaguar:
     aliases: [JG]
     models:
@@ -451,6 +458,7 @@ makes:
       - XJ|XJ L ; 2009-2019
       - F-Pace|F Pace ; 2016-
       - F-Type|F Type ; 2013-2024
+      - XK|XKR ; 
       - I-Pace ; 2021-2024
   Land Rover:
     aliases: [Landrover, Land-Rover, LR, Lnd Rover, Range Rover]

@@ -11,8 +11,8 @@
   - tractor: 31
 - Sellable items kept: 8816
 - Products after unifying options: 7908 (769 have options, 1602 options in all)
-- Products linked to at least one car model: 5600; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 436
-- Car makes: 46; models: 376; models with at least one product: 312
+- Products linked to at least one car model: 5609; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 427
+- Car makes: 46; models: 384; models with at least one product: 320
 
 ## Products per category
 
@@ -80,13 +80,13 @@
 |---|---|---|
 | Auto Koi | 1271 | 1180 |
 | Optibelt | 1147 | 0 |
-| Gabriel | 1139 | 1105 |
-| ZIP | 751 | 714 |
+| Gabriel | 1139 | 1107 |
+| ZIP | 751 | 716 |
 | Bosch | 660 | 585 |
 | Lumax | 542 | 479 |
 | Uno Minda | 483 | 371 |
 | TVS Girling | 454 | 428 |
-| Galio | 315 | 253 |
+| Galio | 315 | 258 |
 | Valeo | 243 | 232 |
 | Liqui Moly | 162 | 0 |
 | Amaron | 112 | 52 |
