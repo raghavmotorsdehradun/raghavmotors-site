@@ -1400,7 +1400,7 @@
 "variant_key": "auto-koi-kgmf8018"
 },
 "auto-koi-kgmf8019": {
-"product_id": "auto-koi-kgmf8018",
+"product_id": "auto-koi-kgmf8019",
 "variant_key": "auto-koi-kgmf8019"
 },
 "auto-koi-kgmf8020": {
@@ -1420,7 +1420,7 @@
 "variant_key": "auto-koi-kgmf8023"
 },
 "auto-koi-kgmf8024": {
-"product_id": "auto-koi-kgmf8023",
+"product_id": "auto-koi-kgmf8024",
 "variant_key": "auto-koi-kgmf8024"
 },
 "auto-koi-kgmf8025": {
@@ -1540,7 +1540,7 @@
 "variant_key": "auto-koi-khmf2022"
 },
 "auto-koi-khmf2023": {
-"product_id": "auto-koi-khmf2022",
+"product_id": "auto-koi-khmf2023",
 "variant_key": "auto-koi-khmf2023"
 },
 "auto-koi-khmf2024": {
@@ -1692,7 +1692,7 @@
 "variant_key": "auto-koi-khmf2064"
 },
 "auto-koi-khmf2065": {
-"product_id": "auto-koi-khmf2064",
+"product_id": "auto-koi-khmf2065",
 "variant_key": "auto-koi-khmf2065"
 },
 "auto-koi-khmf2067": {
@@ -1772,7 +1772,7 @@
 "variant_key": "auto-koi-khmf2087"
 },
 "auto-koi-khmf2088": {
-"product_id": "auto-koi-khmf2087",
+"product_id": "auto-koi-khmf2088",
 "variant_key": "auto-koi-khmf2088"
 },
 "auto-koi-khmf2089": {
@@ -1864,7 +1864,7 @@
 "variant_key": "auto-koi-khsf5010"
 },
 "auto-koi-khsf5011": {
-"product_id": "auto-koi-khsf5010",
+"product_id": "auto-koi-khsf5011",
 "variant_key": "auto-koi-khsf5011"
 },
 "auto-koi-khsf5012": {
@@ -1900,7 +1900,7 @@
 "variant_key": "auto-koi-khsf5019"
 },
 "auto-koi-khsf5020": {
-"product_id": "auto-koi-khsf5019",
+"product_id": "auto-koi-khsf5020",
 "variant_key": "auto-koi-khsf5020"
 },
 "auto-koi-khsf5021": {
@@ -1968,7 +1968,7 @@
 "variant_key": "auto-koi-khsf5036"
 },
 "auto-koi-khsf5037": {
-"product_id": "auto-koi-khsf5036",
+"product_id": "auto-koi-khsf5037",
 "variant_key": "auto-koi-khsf5037"
 },
 "auto-koi-khsf5038": {
@@ -1976,7 +1976,7 @@
 "variant_key": "auto-koi-khsf5038"
 },
 "auto-koi-khsf5039": {
-"product_id": "auto-koi-khsf5038",
+"product_id": "auto-koi-khsf5039",
 "variant_key": "auto-koi-khsf5039"
 },
 "auto-koi-khsf5040": {
@@ -1984,7 +1984,7 @@
 "variant_key": "auto-koi-khsf5040"
 },
 "auto-koi-khsf5041": {
-"product_id": "auto-koi-khsf5040",
+"product_id": "auto-koi-khsf5041",
 "variant_key": "auto-koi-khsf5041"
 },
 "auto-koi-khsf5042": {
@@ -2060,7 +2060,7 @@
 "variant_key": "auto-koi-khsf5061"
 },
 "auto-koi-khsf5062": {
-"product_id": "auto-koi-khsf5061",
+"product_id": "auto-koi-khsf5062",
 "variant_key": "auto-koi-khsf5062"
 },
 "auto-koi-khsf5063": {
@@ -2168,7 +2168,7 @@
 "variant_key": "auto-koi-kmgf13505"
 },
 "auto-koi-kmgf13506": {
-"product_id": "auto-koi-kmgf13505",
+"product_id": "auto-koi-kmgf13506",
 "variant_key": "auto-koi-kmgf13506"
 },
 "auto-koi-kmmf3000": {
@@ -2336,8 +2336,7 @@
 "variant_key": "auto-koi-kmmf3041"
 },
 "auto-koi-kmmf3042": {
-"product_id": "auto-koi-kmmf3042",
-"variant_key": "auto-koi-kmmf3042"
+"removed": "not a car part (Mahindra Loadking is a truck, not a car or light pick-up)"
 },
 "auto-koi-kmmf3043": {
 "product_id": "auto-koi-kmmf3043",
@@ -2508,7 +2507,7 @@
 "variant_key": "auto-koi-kmmf3086"
 },
 "auto-koi-kmmf3087": {
-"product_id": "auto-koi-kmmf3086",
+"product_id": "auto-koi-kmmf3087",
 "variant_key": "auto-koi-kmmf3087"
 },
 "auto-koi-kmmf3088": {
@@ -2516,7 +2515,7 @@
 "variant_key": "auto-koi-kmmf3088"
 },
 "auto-koi-kmmf3089": {
-"product_id": "auto-koi-kmmf3088",
+"product_id": "auto-koi-kmmf3089",
 "variant_key": "auto-koi-kmmf3089"
 },
 "auto-koi-kmmf3090": {
@@ -2556,8 +2555,7 @@
 "variant_key": "auto-koi-kmmf3099"
 },
 "auto-koi-kmmf3100": {
-"product_id": "auto-koi-kmmf3100",
-"variant_key": "auto-koi-kmmf3100"
+"removed": "not a car part (Mahindra Loadking is a truck, not a car or light pick-up)"
 },
 "auto-koi-kmmf3109": {
 "product_id": "auto-koi-kmmf3109",
@@ -5615,7 +5613,7 @@
 "variant_key": "auto-koi-krpf14583"
 },
 "auto-koi-krpf14584": {
-"product_id": "auto-koi-krpf14583",
+"product_id": "auto-koi-krpf14584",
 "variant_key": "auto-koi-krpf14584"
 },
 "auto-koi-krpf14585": {
@@ -5995,7 +5993,7 @@
 "variant_key": "auto-koi-ktaf10026"
 },
 "auto-koi-ktaf10027": {
-"product_id": "auto-koi-ktaf10026",
+"product_id": "auto-koi-ktaf10027",
 "variant_key": "auto-koi-ktaf10027"
 },
 "auto-koi-ktaf10032": {
@@ -6083,7 +6081,7 @@
 "variant_key": "auto-koi-ktaf10052"
 },
 "auto-koi-ktaf10053": {
-"product_id": "auto-koi-ktaf10052",
+"product_id": "auto-koi-ktaf10053",
 "variant_key": "auto-koi-ktaf10053"
 },
 "auto-koi-ktaf10054": {
@@ -6111,7 +6109,7 @@
 "variant_key": "auto-koi-ktaf10061"
 },
 "auto-koi-ktaf10062": {
-"product_id": "auto-koi-ktaf10061",
+"product_id": "auto-koi-ktaf10062",
 "variant_key": "auto-koi-ktaf10062"
 },
 "auto-koi-ktaf10063": {
@@ -6179,7 +6177,7 @@
 "variant_key": "auto-koi-ktaf10078"
 },
 "auto-koi-ktaf10079": {
-"product_id": "auto-koi-ktaf10078",
+"product_id": "auto-koi-ktaf10079",
 "variant_key": "auto-koi-ktaf10079"
 },
 "auto-koi-ktaf10080": {
@@ -6283,7 +6281,7 @@
 "variant_key": "auto-koi-ktaf10107"
 },
 "auto-koi-ktaf10108": {
-"product_id": "auto-koi-ktaf10107",
+"product_id": "auto-koi-ktaf10108",
 "variant_key": "auto-koi-ktaf10108"
 },
 "auto-koi-ktaf10109": {
@@ -16234,11 +16232,11 @@
 "variant_key": "gabriel-amw14603"
 },
 "gabriel-amw17145": {
-"product_id": "gabriel-amw17145",
+"product_id": "gabriel-amw17146",
 "variant_key": "gabriel-amw17145"
 },
 "gabriel-amw17146": {
-"product_id": "gabriel-amw17145",
+"product_id": "gabriel-amw17146",
 "variant_key": "gabriel-amw17146"
 },
 "gabriel-amw33017": {
@@ -19008,7 +19006,7 @@
 "variant_key": "lumax-007blatllh"
 },
 "lumax-007blatrrh": {
-"product_id": "lumax-007blatllh",
+"product_id": "lumax-007blatrrh",
 "variant_key": "lumax-007blatrrh"
 },
 "lumax-007blltl": {
@@ -19016,7 +19014,7 @@
 "variant_key": "lumax-007blltl"
 },
 "lumax-007blltr": {
-"product_id": "lumax-007blltr",
+"product_id": "lumax-007blltl",
 "variant_key": "lumax-007blltr"
 },
 "lumax-007hlal": {
@@ -19040,7 +19038,7 @@
 "variant_key": "lumax-007rcltl"
 },
 "lumax-007rcltr": {
-"product_id": "lumax-007rcltl",
+"product_id": "lumax-007rcltr",
 "variant_key": "lumax-007rcltr"
 },
 "lumax-008hlal": {
@@ -19120,7 +19118,7 @@
 "variant_key": "lumax-012hladml"
 },
 "lumax-012hladmr": {
-"product_id": "lumax-012hladmr",
+"product_id": "lumax-012hladml",
 "variant_key": "lumax-012hladmr"
 },
 "lumax-012hladwl": {
@@ -19628,7 +19626,7 @@
 "variant_key": "lumax-029hlunwmr"
 },
 "lumax-029hlur": {
-"product_id": "lumax-029hlul",
+"product_id": "lumax-029hlur",
 "variant_key": "lumax-029hlur"
 },
 "lumax-029lla": {
@@ -20076,7 +20074,7 @@
 "variant_key": "lumax-044hlutvrt3l"
 },
 "lumax-044hlutvrt3r": {
-"product_id": "lumax-044hlutvrt3r",
+"product_id": "lumax-044hlatl",
 "variant_key": "lumax-044hlutvrt3r"
 },
 "lumax-044platl": {
@@ -20084,7 +20082,7 @@
 "variant_key": "lumax-044platl"
 },
 "lumax-044platr": {
-"product_id": "lumax-044platr",
+"product_id": "lumax-044platl",
 "variant_key": "lumax-044platr"
 },
 "lumax-046clas": {
@@ -20986,7 +20984,7 @@
 "variant_key": "lumax-081hlui10t2l"
 },
 "lumax-081rcagndi10r": {
-"product_id": "lumax-081rcagndi10r",
+"product_id": "lumax-081rcagndiol",
 "variant_key": "lumax-081rcagndi10r"
 },
 "lumax-081rcagndiol": {
@@ -21006,7 +21004,7 @@
 "variant_key": "lumax-081rcugndi10l"
 },
 "lumax-081rcugndi10r": {
-"product_id": "lumax-081rcugndi10l",
+"product_id": "lumax-081rcugndi10r",
 "variant_key": "lumax-081rcugndi10r"
 },
 "lumax-081rcul": {
@@ -21469,7 +21467,7 @@
 "variant_key": "lumax-131hlabml"
 },
 "lumax-131hlabmr": {
-"product_id": "lumax-131hlabmr",
+"product_id": "lumax-131hlabml",
 "variant_key": "lumax-131hlabmr"
 },
 "lumax-131hlaml": {
@@ -21477,7 +21475,7 @@
 "variant_key": "lumax-131hlaml"
 },
 "lumax-131hlamr": {
-"product_id": "lumax-131hlaml",
+"product_id": "lumax-131hlamr",
 "variant_key": "lumax-131hlamr"
 },
 "lumax-131hlasw18prjl": {
@@ -21485,7 +21483,7 @@
 "variant_key": "lumax-131hlasw18prjl"
 },
 "lumax-131hlasw18prjr": {
-"product_id": "lumax-131hlasw18prjr",
+"product_id": "lumax-131hlaml",
 "variant_key": "lumax-131hlasw18prjr"
 },
 "lumax-131hlawml": {
@@ -21501,7 +21499,7 @@
 "variant_key": "lumax-131hlawmr"
 },
 "lumax-131hlawmrd": {
-"product_id": "lumax-131hlawmrd",
+"product_id": "lumax-131hlawml",
 "variant_key": "lumax-131hlawmrd"
 },
 "lumax-131hlusw18l": {
@@ -21509,7 +21507,7 @@
 "variant_key": "lumax-131hlusw18l"
 },
 "lumax-131hlusw18r": {
-"product_id": "lumax-131hlusw18l",
+"product_id": "lumax-131hlawmld",
 "variant_key": "lumax-131hlusw18r"
 },
 "lumax-131rcadzr17l": {
@@ -21569,11 +21567,11 @@
 "variant_key": "lumax-132rcaxl619upr"
 },
 "lumax-132rcaxl6nmbsl": {
-"product_id": "lumax-132rcaxl6nmbsl",
+"product_id": "lumax-132rcaxl619upr",
 "variant_key": "lumax-132rcaxl6nmbsl"
 },
 "lumax-132rcaxl6nmbsr": {
-"product_id": "lumax-132rcaxl6nmbsl",
+"product_id": "lumax-132rcaxl6nmbsr",
 "variant_key": "lumax-132rcaxl6nmbsr"
 },
 "lumax-132rcaxl6nmtsl": {
@@ -21725,7 +21723,7 @@
 "variant_key": "lumax-148hlajzl"
 },
 "lumax-148hlajzr": {
-"product_id": "lumax-148hlajzr",
+"product_id": "lumax-148hlajzl",
 "variant_key": "lumax-148hlajzr"
 },
 "lumax-148hlanml": {
@@ -21765,7 +21763,7 @@
 "variant_key": "lumax-148rcajazuprl"
 },
 "lumax-148rcajazuprr": {
-"product_id": "lumax-148rcajazuprl",
+"product_id": "lumax-148rcajazuprr",
 "variant_key": "lumax-148rcajazuprr"
 },
 "lumax-148rcajbl": {
@@ -21773,7 +21771,7 @@
 "variant_key": "lumax-148rcajbl"
 },
 "lumax-148rcajbr": {
-"product_id": "lumax-148rcajbl",
+"product_id": "lumax-148rcajbr",
 "variant_key": "lumax-148rcajbr"
 },
 "lumax-148rcajzl": {
@@ -21781,7 +21779,7 @@
 "variant_key": "lumax-148rcajzl"
 },
 "lumax-148rcajzr": {
-"product_id": "lumax-148rcajzr",
+"product_id": "lumax-148rcajazuprl",
 "variant_key": "lumax-148rcajzr"
 },
 "lumax-148rcal": {
@@ -21849,7 +21847,7 @@
 "variant_key": "lumax-148rcujzl"
 },
 "lumax-148rcujzr": {
-"product_id": "lumax-148rcujzr",
+"product_id": "lumax-148rcajzl",
 "variant_key": "lumax-148rcujzr"
 },
 "lumax-148rcul": {
@@ -31117,8 +31115,7 @@
 "removed": "two-wheeler"
 },
 "uno-minda-af2088pu": {
-"product_id": "uno-minda-af2088pu",
-"variant_key": "uno-minda-af2088pu"
+"removed": "not a car part (Mahindra Gusto is a scooter)"
 },
 "uno-minda-af2098pm": {
 "removed": "two-wheeler"
@@ -32425,8 +32422,7 @@
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
 },
 "uno-minda-hl5528am": {
-"product_id": "uno-minda-hl5528am",
-"variant_key": "uno-minda-hl5528am"
+"removed": "not a car part (Mahindra Yuvraj is a tractor)"
 },
 "uno-minda-hl5530cmd": {
 "removed": "not a car part (eicher)"
@@ -32438,37 +32434,32 @@
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
 },
 "uno-minda-hl5541bm": {
-"product_id": "uno-minda-hl5541bm",
-"variant_key": "uno-minda-hl5541bm"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5541fm": {
 "removed": "truck or bus"
 },
 "uno-minda-hl5541m": {
-"product_id": "uno-minda-hl5541m",
-"variant_key": "uno-minda-hl5541m"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5542am": {
 "removed": "truck or bus"
 },
 "uno-minda-hl5542bm": {
-"product_id": "uno-minda-hl5541bm",
+"product_id": "uno-minda-hl5542bm",
 "variant_key": "uno-minda-hl5542bm"
 },
 "uno-minda-hl5542m": {
-"product_id": "uno-minda-hl5542m",
-"variant_key": "uno-minda-hl5542m"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5543cd": {
 "removed": "truck or bus"
 },
 "uno-minda-hl5544bm": {
-"product_id": "uno-minda-hl5544bm",
-"variant_key": "uno-minda-hl5544bm"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5544dmd": {
-"product_id": "uno-minda-hl5544dmd",
-"variant_key": "uno-minda-hl5544dmd"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5551am": {
 "removed": "not a car part (commercial vehicles)"
@@ -32513,12 +32504,10 @@
 "removed": "not a car part (swaraj)"
 },
 "uno-minda-hl5606a": {
-"product_id": "uno-minda-hl5606a",
-"variant_key": "uno-minda-hl5606a"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5606m": {
-"product_id": "uno-minda-hl5606m",
-"variant_key": "uno-minda-hl5606m"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5629mb": {
 "product_id": "uno-minda-hl5629mb",
@@ -32563,20 +32552,17 @@
 "variant_key": "uno-minda-hl5658m"
 },
 "uno-minda-hl5659hm": {
-"product_id": "uno-minda-hl5659hm",
-"variant_key": "uno-minda-hl5659hm"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-hl5663m": {
 "product_id": "uno-minda-hl5663m",
 "variant_key": "uno-minda-hl5663m"
 },
 "uno-minda-hl5668am": {
-"product_id": "uno-minda-hl5668am",
-"variant_key": "uno-minda-hl5668am"
+"removed": "not a car part (JCB backhoe loader)"
 },
 "uno-minda-hl5668m": {
-"product_id": "uno-minda-hl5668m",
-"variant_key": "uno-minda-hl5668m"
+"removed": "not a car part (JCB backhoe loader)"
 },
 "uno-minda-hl5670am": {
 "removed": "not a car part (eicher)"
@@ -32719,12 +32705,10 @@
 "variant_key": "uno-minda-il70011"
 },
 "uno-minda-il70012": {
-"product_id": "uno-minda-il70012",
-"variant_key": "uno-minda-il70012"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-il70012a": {
-"product_id": "uno-minda-il70012a",
-"variant_key": "uno-minda-il70012a"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-il7012m": {
 "product_id": "uno-minda-il7012m",
@@ -32737,12 +32721,10 @@
 "removed": "not a car part (commercial vehicle)"
 },
 "uno-minda-il7015m": {
-"product_id": "uno-minda-il7015m",
-"variant_key": "uno-minda-il7015m"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-il7016m": {
-"product_id": "uno-minda-il7016m",
-"variant_key": "uno-minda-il7016m"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-il7047": {
 "product_id": "uno-minda-il7047",
@@ -32801,12 +32783,11 @@
 "variant_key": "uno-minda-il7088"
 },
 "uno-minda-il7089m": {
-"product_id": "uno-minda-il7090m",
+"product_id": "uno-minda-il7089m",
 "variant_key": "uno-minda-il7089m"
 },
 "uno-minda-il7090m": {
-"product_id": "uno-minda-il7090m",
-"variant_key": "uno-minda-il7090m"
+"removed": "not a car part (Tata truck/bus model)"
 },
 "uno-minda-il7091am": {
 "product_id": "uno-minda-il7091am",
@@ -32956,12 +32937,10 @@
 "removed": "not a car part (suzuki access)"
 },
 "uno-minda-rv1206l": {
-"product_id": "uno-minda-rv1206l",
-"variant_key": "uno-minda-rv1206l"
+"removed": "not a car part (Suzuki Gixxer is a two-wheeler)"
 },
 "uno-minda-rv1207r": {
-"product_id": "uno-minda-rv1207r",
-"variant_key": "uno-minda-rv1207r"
+"removed": "not a car part (Suzuki Intruder is a two-wheeler)"
 },
 "uno-minda-rv13002l": {
 "product_id": "uno-minda-rv13002l",
@@ -33172,8 +33151,7 @@
 "removed": "not a car part (2 wheelers)"
 },
 "uno-minda-td5016u": {
-"product_id": "uno-minda-td5016u",
-"variant_key": "uno-minda-td5016u"
+"removed": "not a car part (Suzuki Max 100 is a two-wheeler)"
 },
 "uno-minda-td5043c": {
 "removed": "two-wheeler"
@@ -33466,8 +33444,7 @@
 "variant_key": "uno-minda-tl6700m"
 },
 "uno-minda-tl67011m": {
-"product_id": "uno-minda-tl67011m",
-"variant_key": "uno-minda-tl67011m"
+"removed": "not a car part (Mahindra Alfa is a three-wheeler)"
 },
 "uno-minda-tl67019ml": {
 "product_id": "uno-minda-tl67019ml",
@@ -33482,8 +33459,7 @@
 "variant_key": "uno-minda-tl6704m"
 },
 "uno-minda-tl6709m": {
-"product_id": "uno-minda-tl6709m",
-"variant_key": "uno-minda-tl6709m"
+"removed": "not a car part (Mahindra Sarpanch is a tractor)"
 },
 "uno-minda-tl6716m": {
 "product_id": "uno-minda-tl6716m",
@@ -33518,8 +33494,7 @@
 "variant_key": "uno-minda-tp7106"
 },
 "uno-minda-tp7141m": {
-"product_id": "uno-minda-tp7141m",
-"variant_key": "uno-minda-tp7141m"
+"removed": "not a car part (Mahindra Sarpanch is a tractor)"
 },
 "uno-minda-unoccabf01": {
 "product_id": "uno-minda-unoccabf01",

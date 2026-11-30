@@ -60,7 +60,7 @@ const long = !!p && p.name.length > 48;
     barProductId={p.id}
   >
     <div class="wrap product">
-      <div class="media"><ProductGallery images={p.images} name={p.name} /></div>
+      <div class="media"><ProductGallery images={p.images} name={p.name} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}</div>
 
       <div class="info">
         <section class="head" aria-labelledby="pname">

@@ -3,7 +3,9 @@
     python -m unify.export_site
 Row layout (see src/lib/data/catalogue.ts, which reads it):
   product = [id, slug, name, brandIdx, subIdx, partNumber, altPartNumbers, optionName, [[label, partNumber]...],
-             description, flags(1 any car, 2 fits all cars, 4 genuine), fitNote, [[modelIdx, yearFrom, yearTo, note]...], singleLabel]
+             description, flags(1 any car, 2 fits all cars, 4 genuine), fitNote, [[modelIdx, yearFrom, yearTo, note]...], singleLabel,
+             photo]   photo = null or [fullUrl, thumbUrl, 1 if the photo is shared by a product family else 0]
+Photos come from out/images.json (written by the image thread); only verified entries are used.
 """
 import json
 from pathlib import Path
@@ -33,6 +35,24 @@ def run():
         cats.append([c["name"], c["slug"], kids])
     brands = d["brands"]
     notes, nidx = [], {}
+    man_file = CAT / "out" / "images.json"
+    manifest = json.loads(man_file.read_text(encoding="utf-8")) if man_file.exists() else {}
+    manifest = manifest.get("products", manifest) if isinstance(manifest, dict) else {}
+
+    def url(u):
+        u = str(u)
+        u = u[len("public"):] if u.startswith("public/") else u
+        return u if u.startswith(("/", "http")) else "/" + u
+
+    def photo(p):
+        for k in [p["id"], *[v["key"] for v in p["variants"]]]:
+            e = manifest.get(k)
+            if isinstance(e, dict) and e.get("verified") and e.get("images"):
+                im = e["images"][0]
+                if im.get("full") and im.get("thumb"):
+                    return [url(im["full"]), url(im["thumb"]), 1 if e.get("scope") == "family" else 0]
+        return None
+    with_photo = 0
     prods = []
     for p in d["products"]:
         fn = p.get("fit_note")
@@ -44,10 +64,11 @@ def run():
                       p["part_number"], p["alt_part_numbers"], p["option_name"],
                       [[v["label"], v["part_number"]] for v in p["variants"]], p["description"], flags,
                       nidx[fn] if fn else None,
-                      [[midx[(f[0], f[1])], f[2], f[3], f[4]] for f in p["fits"]], p.get("single_label")])
+                      [[midx[(f[0], f[1])], f[2], f[3], f[4]] for f in p["fits"]], p.get("single_label"), photo(p)])
+        with_photo += 1 if prods[-1][14] else 0
     out = {"makes": makes, "cats": cats, "brands": brands, "notes": notes, "products": prods}
     SITE.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{SITE.name}: {len(prods)} products, {SITE.stat().st_size / 1e6:.2f} MB")
+    print(f"{SITE.name}: {len(prods)} products, {SITE.stat().st_size / 1e6:.2f} MB, {with_photo} with a verified photo")
 
 
 if __name__ == "__main__":
