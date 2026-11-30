@@ -142,8 +142,8 @@ const long = !!p && p.name.length > 48;
   .crumb { font-size: 14px; color: var(--text-muted); }
   .crumb a { color: var(--text-2); }
   .crumb a { display: inline-block; padding-block: 12px; margin-block: -12px; }
-  .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -1.4px; overflow-wrap: anywhere; text-wrap: balance; }
-  .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -1.1px; }
+  .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -0.7px; overflow-wrap: anywhere; text-wrap: balance; }
+  .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -0.55px; }
   .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
   .ask-note { font-size: 13px; color: var(--text-muted); }
@@ -169,7 +169,7 @@ const long = !!p && p.name.length > 48;
     .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: start; padding-top: 32px; }
     .media { margin-inline: 0; position: sticky; top: calc(var(--header-h) + 16px); }
     .info { padding-top: 0; }
-    .name { font-size: 44px; letter-spacing: -1.8px; }
+    .name { font-size: 44px; letter-spacing: -0.9px; }
     .name.long { font-size: 32px; }
     .scroller { max-width: calc(var(--max-w) + 2 * var(--gutter)); margin-inline: auto; }
     /* Desktop: the related cards share the content width instead of running past the gutter. */

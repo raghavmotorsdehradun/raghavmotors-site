@@ -286,7 +286,7 @@ const svcIcon = (name: string) =>
     color: var(--text); text-decoration: none;
     transition: background-color var(--dur) var(--ease-out);
   }
-  .cname { font-size: 16px; font-weight: 500; letter-spacing: -0.3px; line-height: 1.2; }
+  .cname { font-size: 16px; font-weight: 500; letter-spacing: -0.15px; line-height: 1.2; }
   .cart { position: absolute; right: 12px; bottom: 12px; display: flex; transition: transform var(--dur) var(--ease-out); }
   .cart :global(.art) { max-height: 96px; width: auto; }
   .cat :global(.cgo) { position: absolute; top: 14px; right: 14px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
@@ -299,7 +299,7 @@ const svcIcon = (name: string) =>
 
   /* ---- shop by car + featured ---- */
   .makes { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
-  .make { font-size: 22px; letter-spacing: -0.6px; font-weight: 500; min-height: 60px; }
+  .make { font-size: 22px; letter-spacing: -0.3px; font-weight: 500; min-height: 60px; }
   .make.all { font-size: 17px; color: var(--text-2); }
   /* featured: wide screens only (owner: not needed on phones) */
   .feat-block { display: none; }
@@ -346,14 +346,14 @@ const svcIcon = (name: string) =>
     background: rgba(11, 11, 12, 0.55); border: 1px solid var(--line-strong); }
   .svc-ico { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--accent-line); color: var(--accent); flex-shrink: 0; }
-  .svc-name { font-size: 17px; font-weight: 500; letter-spacing: -0.3px; line-height: 1.25; margin-top: 12px; }
+  .svc-name { font-size: 17px; font-weight: 500; letter-spacing: -0.15px; line-height: 1.25; margin-top: 12px; }
   .svc-text { font-size: var(--t-small); color: var(--text-2); line-height: 1.4; }
   .svc-js { grid-column: 1 / -1; }
   .svc-js a { min-height: 0; background: var(--accent); border-color: var(--accent); color: #0b0b0c; text-decoration: none;
     display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: center;
     transition: background-color var(--dur-fast) var(--ease-out); }
   .svc-js .svc-ico { grid-row: 1 / span 3; align-self: start; margin: 0; border-color: rgba(11, 11, 12, 0.35); color: #0b0b0c; }
-  .svc-js .svc-name { margin: 0; font-size: 22px; letter-spacing: -0.6px; }
+  .svc-js .svc-name { margin: 0; font-size: 22px; letter-spacing: -0.3px; }
   .svc-js .svc-text { color: rgba(11, 11, 12, 0.78); }
   .svc-go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; min-height: var(--target); }
   @media (hover: hover) { .svc-js a:hover { background: #e2ff5c; color: #0b0b0c; } .svc-js a:hover .svc-go :global(svg) { transform: translateX(3px); } }
@@ -392,12 +392,12 @@ const svcIcon = (name: string) =>
     .cats { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
     .cats li:last-child:nth-child(odd) { grid-column: auto; }
     .cat { height: 300px; padding: 24px; }
-    .cname { font-size: 24px; letter-spacing: -0.8px; }
+    .cname { font-size: 24px; letter-spacing: -0.4px; }
     .cart { right: 24px; bottom: 24px; }
     .cart :global(.art) { max-height: 120px; }
     .cat :global(.cgo) { top: 24px; right: 24px; }
     .feat-block { display: block; }
-    .make { min-height: 72px; font-size: 30px; letter-spacing: -1px; }
+    .make { min-height: 72px; font-size: 30px; letter-spacing: -0.5px; }
     .hl[data-count='2'] { grid-template-columns: 1fr 1fr; }
     .hl-tile { min-height: 240px; padding: 28px; }
     .hl-art :global(.art) { max-height: 150px; }
@@ -411,9 +411,9 @@ const svcIcon = (name: string) =>
     .svcs-lede { font-size: var(--t-lede); }
     .svc-grid { gap: 12px; }
     .svc { min-height: 196px; padding: 24px; }
-    .svc-name { font-size: 20px; letter-spacing: -0.5px; }
+    .svc-name { font-size: 20px; letter-spacing: -0.25px; }
     .svc-js a { padding: 28px 24px; }
-    .svc-js .svc-name { font-size: 30px; letter-spacing: -1px; }
+    .svc-js .svc-name { font-size: 30px; letter-spacing: -0.5px; }
     .lede { font-size: var(--t-lede); }
     .map { height: 220px; }
     .facts-dl { grid-template-columns: 120px 1fr; font-size: 16px; }
