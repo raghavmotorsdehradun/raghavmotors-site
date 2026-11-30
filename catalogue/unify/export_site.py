@@ -14,6 +14,13 @@ CAT = Path(__file__).resolve().parent.parent
 SITE = CAT.parent / "src" / "lib" / "data" / "catalogue.gen.json"
 
 
+# Photos held back after a spot check, treated as unverified until fixed. Edit freely.
+HOLD_BRANDS = {"TVS Girling", "Blaupunkt"}          # line drawings; edges cut off by the frame
+HOLD_ASSETS = {"70380fb55644",                      # Bosch wiper with a leftover white backing patch
+               "eff5763e43d8",                      # Galio photo with banner text on it
+               "7cac8bc7d774"}                      # Liqui Moly ghosted double image
+
+
 def run():
     d = json.loads((CAT / "out" / "catalogue.json").read_text(encoding="utf-8"))
     models, midx = [], {}
@@ -45,11 +52,13 @@ def run():
         return u if u.startswith(("/", "http")) else "/" + u
 
     def photo(p):
+        if p["brand"] in HOLD_BRANDS:
+            return None
         for k in [p["id"], *[v["key"] for v in p["variants"]]]:
             e = manifest.get(k)
             if isinstance(e, dict) and e.get("verified") and e.get("images"):
                 for im in e["images"]:
-                    if im.get("verified", True) and im.get("full") and im.get("thumb"):
+                    if im.get("verified", True) and im.get("full") and im.get("thumb") and im.get("asset") not in HOLD_ASSETS:
                         return [url(im["full"]), url(im["thumb"]), 1 if (im.get("scope") or e.get("scope")) == "family" else 0]
         return None
     with_photo = 0
