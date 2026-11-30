@@ -262,7 +262,8 @@ def publish(args) -> int:
     rj = json.loads(rpath.read_text()) if rpath.exists() else {}
     review, links = rj.get("assets", {}), rj.get("links", {})
     vpath = CATALOGUE / "out" / "image-visual-review.json"
-    visual = json.loads(vpath.read_text()).get("rejected", {}) if vpath.exists() else {}
+    vj = json.loads(vpath.read_text()) if vpath.exists() else {}
+    visual, seen = vj.get("rejected", {}), set(vj.get("seen", []))
     products = {p["key"]: p for p in live_products(CATALOGUE / cfg.products)}
     per_key: dict[str, list] = defaultdict(list)
     for aid, a in assets.items():
@@ -284,6 +285,8 @@ def publish(args) -> int:
                 why = "link review: " + rj.get("link_rejects", {}).get(f"{k}|{aid}", "brand or grade mismatch")
             elif aid in visual:
                 why = "visual review: " + visual[aid]
+            elif aid not in seen:
+                why = "waiting for the visual review"
             elif a.get("product_px", 0) < MIN_PRODUCT_PX:
                 why = f"low resolution source (product is {a.get('product_px', 0)} px)"
             img = {"asset": aid, "verified": why is None,
