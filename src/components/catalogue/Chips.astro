@@ -26,7 +26,7 @@ const { chips, label, removable = false } = Astro.props;
     transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   /* 1.5px outline without shifting layout: the extra half pixel is drawn inside via box-shadow */
-  .chip.on { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 0.5px var(--accent); }
+  .chip.on { border-color: var(--text); color: var(--text); box-shadow: inset 0 0 0 0.5px var(--text); }
   @media (hover: hover) { .chip:not(.on):hover { border-color: var(--text-muted); color: var(--text); } .chip.on:hover { color: var(--accent); } }
   @media (min-width: 768px) { .chips { flex-wrap: wrap; overflow: visible; } }
 </style>
