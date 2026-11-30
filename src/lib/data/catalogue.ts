@@ -1,0 +1,371 @@
+/**
+ * The shop's catalogue as a bundled dataset (src/lib/data/catalogue.gen.json, written by
+ * catalogue/unify/export_site.py). Used when Supabase is not configured, so the preview shows the
+ * real catalogue instead of placeholders. Read-only: the admin still runs on its own demo data.
+ *
+ * Search understands cars and part kinds inside the typed words: "swift dzire engine oil" becomes
+ * car = Dzire, kind = Engine Oil, and lists parts linked to that car first, then the ones that
+ * suit any car (oils, bulbs by type...). Nothing is linked to a car unless the catalogue says so.
+ */
+import raw from './catalogue.gen.json?raw';
+import { SAMPLE_SETTINGS } from './sample-data';
+import type {
+  BrandRow,
+  CarMakeRow,
+  CarModelRow,
+  CategoryNode,
+  CategoryRow,
+  DataSource,
+  Fitment,
+  ImageRef,
+  MakeWithModels,
+  ProductDetail,
+  ProductQuery,
+  ProductSummary,
+} from './types';
+
+type RawModel = [string, string, number | null, number | null, string[], number];
+type RawMake = [string, string, number, RawModel[]];
+type RawCat = [string, string, [string, string, number][]];
+type RawFit = [number, number | null, number | null, string | null];
+type RawProduct = [
+  string, string, string, number, number, string | null, string[], string | null,
+  [string | null, string | null][], string | null, number, number | null, RawFit[], string | null,
+];
+const data = JSON.parse(raw) as { makes: RawMake[]; cats: RawCat[]; brands: string[]; notes: string[]; products: RawProduct[] };
+
+const T0 = '2026-11-30T00:00:00+00:00';
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const norm = (s: string) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+const normPart = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/* ---------- rows ---------- */
+const MAKES: CarMakeRow[] = [];
+const MODELS: (CarModelRow & { makeName: string; makeSlug: string; aliases: string[]; count: number })[] = [];
+data.makes.forEach(([name, s, home, models], i) => {
+  const id = `mk-${s}`;
+  MAKES.push({ id, name, slug: s, logo_path: null, show_on_home: !!home, sort_order: i, created_at: T0, updated_at: T0 });
+  models.forEach(([mn, ms, yf, yt, aliases, count], j) => {
+    MODELS.push({ id: `md-${s}-${ms}`, make_id: id, name: mn, slug: ms, year_from: yf, year_to: yt, sort_order: j, created_at: T0, updated_at: T0, makeName: name, makeSlug: s, aliases, count });
+  });
+});
+
+const CATS: CategoryRow[] = [];
+const SUBS: CategoryRow[] = []; // index = product's subIdx
+data.cats.forEach(([name, s, kids], i) => {
+  const id = `c-${s}`;
+  CATS.push({ id, parent_id: null, name, slug: s, description: null, image_path: null, sort_order: i, is_visible: true, created_at: T0, updated_at: T0 });
+  kids.forEach(([kn, ks], j) => {
+    const kslug = ks === s ? `${ks}-all` : ks;
+    SUBS.push({ id: `c-${kslug}`, parent_id: id, name: kn, slug: kslug, description: null, image_path: null, sort_order: j, is_visible: true, created_at: T0, updated_at: T0 });
+  });
+});
+const ALL_CATS = [...CATS, ...SUBS];
+const catById = new Map(ALL_CATS.map((c) => [c.id, c]));
+
+const BRANDS: BrandRow[] = data.brands.map((name, i) => ({ id: `b-${slug(name)}`, name, slug: slug(name), is_oem: false, logo_path: null, sort_order: i, created_at: T0, updated_at: T0 }));
+
+/* ---------- placeholder drawing until the product has a photo ---------- */
+const DRAWING: [RegExp, string][] = [
+  [/brake pad|brake shoe/i, 'brake-pads'], [/brake/i, 'brake-disc'], [/oil filter|fuel filter|other filter/i, 'oil-filter'],
+  [/air filter/i, 'air-filter'], [/cabin filter/i, 'cabin-filter'], [/headlight|tail light|lamp/i, 'headlamp'], [/fog/i, 'fog-lamp'],
+  [/bulb/i, 'bulb'], [/shock|strut|spring/i, 'shock'], [/link|bush|joint|arm|rod|mount|steering|suspension/i, 'link'],
+  [/batter/i, 'battery'], [/spark/i, 'spark-plug'], [/mat/i, 'floor-mat'], [/cover/i, 'body-cover'],
+];
+function drawing(sub: string): ImageRef {
+  const hit = DRAWING.find(([re]) => re.test(sub));
+  return { src: `/sample/${hit ? hit[1] : 'part'}.svg`, width: 400, height: 400, alt: '' };
+}
+
+/* ---------- products ---------- */
+interface P {
+  i: number;
+  r: RawProduct;
+  text: string;
+  parts: string;
+  models: Set<number>;
+  anyCar: boolean;
+}
+const PRODUCTS: P[] = data.products.map((r, i) => {
+  const sub = SUBS[r[4]]!;
+  const cat = catById.get(sub.parent_id!)!;
+  const cars = r[12].map((f) => `${MODELS[f[0]]!.makeName} ${MODELS[f[0]]!.name}`).join(' ');
+  const pns = [r[5] ?? '', ...r[6], ...r[8].map((v) => v[1] ?? '')];
+  return {
+    i,
+    r,
+    text: norm([r[2], data.brands[r[3]], sub.name, cat.name, cars, r[8].map((v) => v[0] ?? '').join(' '), pns.join(' '), `rm${1001 + i}`].join(' ')),
+    parts: normPart(pns.join(' ')),
+    models: new Set(r[12].map((f) => f[0])),
+    anyCar: (r[10] & 1) === 1,
+  };
+});
+const bySlug = new Map(PRODUCTS.map((p) => [p.r[1], p]));
+const modelIndexById = new Map(MODELS.map((m, i) => [m.id, i]));
+
+function fitment(f: RawFit): Fitment {
+  const m = MODELS[f[0]]!;
+  return { make: m.makeName, makeSlug: m.makeSlug, model: m.name, modelSlug: m.slug, yearFrom: f[1], yearTo: f[2], note: f[3] };
+}
+
+function summary(p: P): ProductSummary {
+  const r = p.r;
+  const img = drawing(SUBS[r[4]]!.name);
+  return {
+    id: r[0],
+    code: `RM${1001 + p.i}`,
+    name: r[2],
+    slug: r[1],
+    partNumber: r[5],
+    stock: 'on_order',
+    brand: data.brands[r[3]] ?? null,
+    isUniversal: (r[10] & 2) === 2,
+    thumb: { ...img, alt: r[2] },
+    cover: { ...img, alt: r[2] },
+    fitments: r[12].map(fitment),
+    options: r[8].length ? { name: r[7] ?? 'Option', values: r[8].map(([label, partNumber]) => ({ label: label ?? '', partNumber })) } : null,
+    fitNote: r[11] === null ? null : (data.notes[r[11]] ?? null),
+    packLabel: r[13],
+  };
+}
+
+/* ---------- understanding the typed words ---------- */
+const WEAK_ALONE = new Set(['city', 'go', 'beat', 'spark', 'max', 'magic', 'ace', 'classic', 'rapid', 'venue', 'aura', 'bolt', 'punch', 'seal', 'compass', 'gt', 'es', 'ls', 'lx', 'nx', 'rx', 'lm', 'ix', 'tt', 'ml', 'carry', 'pulse', 'enjoy', 'sail', 'fusion', 'uno', 'rio', 'estate', 'cooper', 'ghost', 'active', 'eco', 'vista', 'cruiser', 'major', '500', '911', '718']);
+const MODEL_WORDS = new Map<string, number[]>();
+const MAKE_WORDS = new Map<string, string>();
+MAKES.forEach((m) => {
+  MAKE_WORDS.set(norm(m.name), m.id);
+  const first = norm(m.name).split(' ')[0]!;
+  if (first.length > 2 && !MAKE_WORDS.has(first)) MAKE_WORDS.set(first, m.id);
+});
+[['maruti', 'mk-maruti-suzuki'], ['suzuki', 'mk-maruti-suzuki'], ['vw', 'mk-volkswagen'], ['mercedes', 'mk-mercedes-benz'], ['benz', 'mk-mercedes-benz'], ['chevy', 'mk-chevrolet'], ['mahendra', 'mk-mahindra'], ['hundai', 'mk-hyundai'], ['toyata', 'mk-toyota']].forEach(([k, v]) => MAKE_WORDS.set(k!, v!));
+MODELS.forEach((m, i) => {
+  for (const a of [m.name, ...m.aliases]) {
+    const k = norm(a);
+    if (k.length < 3 && !/\d/.test(k)) continue;
+    for (const key of new Set([k, k.replace(/ /g, '')])) {
+      const list = MODEL_WORDS.get(key) ?? [];
+      if (!list.includes(i)) list.push(i);
+      MODEL_WORDS.set(key, list);
+    }
+  }
+});
+
+/** Words people type for a kind of part -> category or subcategory name (as in the catalogue). */
+const KIND_WORDS: [string, string][] = [
+  ['engine oil', 'Engine Oil'], ['motor oil', 'Engine Oil'], ['gear oil', 'Gear Oil'], ['atf', 'Gear Oil'], ['coolant', 'Coolant'],
+  ['brake fluid', 'Brake Fluid'], ['brake oil', 'Brake Fluid'], ['additive', 'Additives & Other Fluids'], ['additives', 'Additives & Other Fluids'],
+  ['oil filter', 'Oil Filters'], ['air filter', 'Air Filters'], ['ac filter', 'Cabin Filters'], ['cabin filter', 'Cabin Filters'],
+  ['fuel filter', 'Fuel Filters'], ['diesel filter', 'Fuel Filters'], ['filter', 'Filters'], ['filters', 'Filters'],
+  ['brake pad', 'Brake Pads'], ['brake pads', 'Brake Pads'], ['disc pad', 'Brake Pads'], ['brake shoe', 'Brake Shoes'], ['brake shoes', 'Brake Shoes'],
+  ['brake disc', 'Brake Discs'], ['disc', 'Brake Discs'], ['rotor', 'Brake Discs'], ['caliper', 'Brake Cylinders & Calipers'], ['brake', 'Brakes'], ['brakes', 'Brakes'],
+  ['battery', 'Batteries'], ['batteries', 'Batteries'], ['shocker', 'Shock Absorbers'], ['shockers', 'Shock Absorbers'],
+  ['shock absorber', 'Shock Absorbers'], ['shock absorbers', 'Shock Absorbers'], ['strut', 'Struts'], ['struts', 'Struts'],
+  ['suspension', 'Suspension & Steering'], ['ball joint', 'Ball Joints'], ['tie rod', 'Tie Rod Ends'], ['rack end', 'Tie Rod Ends'],
+  ['control arm', 'Control Arms'], ['lower arm', 'Control Arms'], ['link rod', 'Stabiliser Links'], ['stabilizer link', 'Stabiliser Links'],
+  ['stabiliser link', 'Stabiliser Links'], ['bush', 'Bushes'], ['mounting', 'Mounts'], ['engine mount', 'Mounts'],
+  ['headlight', 'Headlights'], ['headlamp', 'Headlights'], ['head light', 'Headlights'], ['head lamp', 'Headlights'],
+  ['tail light', 'Tail Lights'], ['tail lamp', 'Tail Lights'], ['back light', 'Tail Lights'], ['fog lamp', 'Fog Lamps'], ['fog light', 'Fog Lamps'],
+  ['led', 'LED Bulbs'], ['bulb', 'Bulbs'], ['bulbs', 'Bulbs'], ['light', 'Lighting'], ['lights', 'Lighting'], ['indicator', 'Indicators & Other Lamps'],
+  ['spark plug', 'Spark Plugs'], ['spark plugs', 'Spark Plugs'], ['plug', 'Spark Plugs'], ['wiper', 'Wiper Blades'], ['wipers', 'Wiper Blades'],
+  ['wiper blade', 'Wiper Blades'], ['horn', 'Horns'], ['horns', 'Horns'], ['mirror', 'Side Mirrors'], ['side mirror', 'Side Mirrors'],
+  ['mat', 'Floor Mats'], ['mats', 'Floor Mats'], ['floor mat', 'Floor Mats'], ['floor mats', 'Floor Mats'], ['matting', 'Floor Mats'],
+  ['car cover', 'Car Covers'], ['body cover', 'Car Covers'], ['visor', 'Rain Visors'], ['rain visor', 'Rain Visors'],
+  ['fan belt', 'Fan & Drive Belts'], ['belt', 'Belts & Pulleys'], ['timing belt', 'Timing Belts & Kits'], ['clutch', 'Clutch'],
+  ['silencer', 'Silencers'], ['speaker', 'Speakers'], ['stereo', 'Music Systems'], ['music system', 'Music Systems'], ['polish', 'Cleaners & Polish'],
+  ['shampoo', 'Cleaners & Polish'], ['accessories', 'Car Accessories'], ['accessory', 'Car Accessories'],
+];
+const KIND = new Map<string, CategoryRow>();
+for (const c of ALL_CATS) KIND.set(norm(c.name), c);
+for (const [w, name] of KIND_WORDS) {
+  const c = ALL_CATS.find((x) => x.name === name);
+  if (c) KIND.set(w, c);
+}
+
+interface Parsed {
+  models: number[];
+  makeId: string | null;
+  kind: CategoryRow | null;
+  rest: string[];
+}
+const STOP = new Set(['for', 'of', 'the', 'and', 'in', 'car', 'my', 'a', 'with', 'new', 'ka', 'ki', 'ke', 'liye', 'part', 'parts']);
+
+function parse(q: string): Parsed {
+  const toks = norm(q).split(' ').filter(Boolean);
+  const used = toks.map(() => false);
+  let makeId: string | null = null;
+  toks.forEach((t, i) => {
+    const two = i + 1 < toks.length ? `${t} ${toks[i + 1]}` : '';
+    if (two && MAKE_WORDS.has(two)) { makeId = MAKE_WORDS.get(two)!; used[i] = used[i + 1] = true; }
+    else if (!used[i] && MAKE_WORDS.has(t)) { makeId = MAKE_WORDS.get(t)!; used[i] = true; }
+  });
+  const models: number[] = [];
+  for (let i = 0; i < toks.length; i++) {
+    if (used[i]) continue;
+    for (let n = Math.min(3, toks.length - i); n >= 1; n--) {
+      if (used.slice(i, i + n).some(Boolean)) continue;
+      const w = toks.slice(i, i + n);
+      const hit = MODEL_WORDS.get(w.join(' ')) ?? MODEL_WORDS.get(w.join(''));
+      if (!hit) continue;
+      const inMake = makeId ? hit.filter((m) => MODELS[m]!.make_id === makeId) : hit;
+      if (n === 1 && WEAK_ALONE.has(w[0]!) && inMake.length === hit.length && !makeId) continue;
+      if (n === 1 && KIND.has(w[0]!)) continue;
+      const pick = inMake.length ? inMake : hit;
+      for (const m of pick) if (!models.includes(m)) models.push(m);
+      for (let k = i; k < i + n; k++) used[k] = true;
+      break;
+    }
+  }
+  let kind: CategoryRow | null = null;
+  for (let n = 3; n >= 1 && !kind; n--) {
+    for (let i = 0; i + n <= toks.length && !kind; i++) {
+      if (used.slice(i, i + n).some(Boolean)) continue;
+      const c = KIND.get(toks.slice(i, i + n).join(' '));
+      if (c) {
+        kind = c;
+        for (let k = i; k < i + n; k++) used[k] = true;
+      }
+    }
+  }
+  const rest = toks.filter((t, i) => !used[i] && !STOP.has(t));
+  return { models, makeId, kind, rest };
+}
+
+const inCat = (p: P, c: CategoryRow) => {
+  const sub = SUBS[p.r[4]]!;
+  return sub.id === c.id || sub.parent_id === c.id;
+};
+
+function search(query: ProductQuery): P[] {
+  const q = (query.q ?? '').trim();
+  const pz = q ? parse(q) : { models: [], makeId: null, kind: null, rest: [] as string[] };
+  const whole = normPart(q);
+  const cat = query.categoryId ? catById.get(query.categoryId) : undefined;
+  const brandIdx = query.brandId ? BRANDS.findIndex((b) => b.id === query.brandId) : -1;
+  const modelParam = query.modelId ? modelIndexById.get(query.modelId) : undefined;
+  if (query.categoryId && !cat) return [];
+  if (query.modelId && modelParam === undefined) return [];
+  const wantModels = modelParam !== undefined ? [modelParam] : pz.models;
+  const makeModels = !wantModels.length && pz.makeId ? MODELS.map((m, i) => (m.make_id === pz.makeId ? i : -1)).filter((i) => i >= 0) : [];
+  const scored: { p: P; s: number }[] = [];
+  for (const p of PRODUCTS) {
+    if (cat && !inCat(p, cat)) continue;
+    if (brandIdx >= 0 && p.r[3] !== brandIdx) continue;
+    let s = 0;
+    const exactPart = whole.length >= 4 && p.parts.includes(whole);
+    if (exactPart) s += 100;
+    else {
+      if (pz.kind && !inCat(p, pz.kind)) continue;
+      if (!pz.rest.every((w) => p.text.includes(w))) continue;
+    }
+    if (wantModels.length) {
+      const direct = wantModels.some((m) => p.models.has(m));
+      if (direct) s += 10;
+      else if (!(p.anyCar || (p.r[10] & 2))) { if (!exactPart) continue; }
+    } else if (makeModels.length) {
+      if (makeModels.some((m) => p.models.has(m))) s += 5;
+      else if (!exactPart) continue;
+    }
+    scored.push({ p, s });
+  }
+  scored.sort((a, b) => b.s - a.s || a.p.i - b.p.i);
+  return scored.map((x) => x.p);
+}
+
+function makesWithModels(): MakeWithModels[] {
+  return MAKES.map((m) => ({ ...m, models: MODELS.filter((x) => x.make_id === m.id).map(({ makeName: _a, makeSlug: _b, aliases: _c, count: _d, ...row }) => row) }));
+}
+
+export const CATALOGUE_SIZE = PRODUCTS.length;
+
+export function createCatalogueSource(): DataSource {
+  return {
+    mode: 'sample',
+    async getSettings() {
+      const { id: _id, updated_at: _u, ...pub } = SAMPLE_SETTINGS as typeof SAMPLE_SETTINGS & { id?: number; updated_at?: string };
+      return pub;
+    },
+    async getCategoryTree(): Promise<CategoryNode[]> {
+      return CATS.map((c) => ({ ...c, children: SUBS.filter((s) => s.parent_id === c.id) }));
+    },
+    async getCategoryBySlug(s) {
+      const c = ALL_CATS.find((x) => x.slug === s);
+      if (!c) return null;
+      const parent = c.parent_id ? (catById.get(c.parent_id) ?? null) : null;
+      const top = parent ?? c;
+      return { category: c, parent, children: SUBS.filter((x) => x.parent_id === top.id) };
+    },
+    async getBrands() {
+      return BRANDS;
+    },
+    async getMakes() {
+      return makesWithModels();
+    },
+    async getHomeMakes() {
+      return MAKES.filter((m) => m.show_on_home);
+    },
+    async getMakeBySlug(s) {
+      return makesWithModels().find((m) => m.slug === s) ?? null;
+    },
+    async getFeatured(limit = 8) {
+      // One well-known item from each of the first categories, linked to common cars.
+      const out: P[] = [];
+      for (const c of CATS) {
+        const hit = PRODUCTS.find((p) => inCat(p, c) && (p.r[12].length > 2 || p.r[8].length > 1));
+        if (hit) out.push(hit);
+        if (out.length >= limit) break;
+      }
+      return out.map(summary);
+    },
+    async listProducts(query: ProductQuery) {
+      const lim = Math.min(Math.max(query.limit ?? 24, 1), 60);
+      const off = query.offset ?? 0;
+      const rows = search(query);
+      return { items: rows.slice(off, off + lim).map(summary), hasMore: rows.length > off + lim };
+    },
+    async getProductBySlug(s): Promise<ProductDetail | null> {
+      const p = bySlug.get(s);
+      if (!p) return null;
+      const sub = SUBS[p.r[4]]!;
+      const parent = catById.get(sub.parent_id!)!;
+      const sm = summary(p);
+      return {
+        ...sm,
+        description: p.r[9],
+        altPartNumbers: p.r[6],
+        brandIsOem: (p.r[10] & 4) === 4,
+        category: { id: sub.id, name: sub.name, slug: sub.slug },
+        parentCategory: { id: parent.id, name: parent.name, slug: parent.slug },
+        images: sm.cover ? [sm.cover] : [],
+        modelIds: p.r[12].map((f) => MODELS[f[0]]!.id),
+        updatedAt: T0,
+      };
+    },
+    async getRelated(product, limit = 6) {
+      const me = bySlug.get(product.slug);
+      if (!me) return [];
+      const mine = me.models;
+      const out: P[] = [];
+      // Other kinds of part for the same car first, then the same kind.
+      if (mine.size) {
+        const seenSub = new Set([me.r[4]]);
+        for (const p of PRODUCTS) {
+          if (p === me || seenSub.has(p.r[4])) continue;
+          if ([...mine].some((m) => p.models.has(m))) {
+            out.push(p);
+            seenSub.add(p.r[4]);
+            if (out.length >= limit) break;
+          }
+        }
+      }
+      for (const p of PRODUCTS) {
+        if (out.length >= limit) break;
+        if (p !== me && p.r[4] === me.r[4] && !out.includes(p)) out.push(p);
+      }
+      return out.slice(0, limit).map(summary);
+    },
+    async listProductSlugs() {
+      return PRODUCTS.map((p) => ({ slug: p.r[1], updatedAt: T0 }));
+    },
+  };
+}
