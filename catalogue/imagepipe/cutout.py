@@ -139,4 +139,7 @@ def cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
         sizes = np.sort(ndi.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1)))[::-1]
         if sizes[1] >= 0.15 * sizes[0]:
             flags.append("several separate objects in the cut-out, check it shows the right product")
+    fg = rgb[a > 0.5]
+    if fg.size and fg.std() < 4:
+        flags.append("cut-out is a flat blank area, no product found")
     return Cutout(rgb, a, "rembg", flags)

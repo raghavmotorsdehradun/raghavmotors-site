@@ -104,7 +104,6 @@ const noResults = hasQuery && items.length === 0;
 
     {!hasQuery && (
       <div class="start">
-        <p class="hint">Type a part name, a part number (dashes optional), an RM code, or a car, for example <span class="mono">brake pad swift</span>.</p>
         <ul class="cats" role="list" aria-label="Browse categories">
           {tree.map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
           <li><a class="row-link" href={routes.cars}><span>Shop by car</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>
@@ -126,8 +125,6 @@ const noResults = hasQuery && items.length === 0;
   .lead { padding-bottom: 24px; }
   .tools { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; }
   .head { margin: 6px 0 16px; }
-  .hint { font-size: 17px; line-height: 1.45; color: var(--text-2); max-width: 52ch; margin-bottom: 24px; }
-  .hint .mono { color: var(--text); }
   .tips { margin: 0 0 24px; padding: 0; list-style: none; color: var(--text-2); font-size: 15px; line-height: 1.5; display: grid; gap: 4px; }
   .tips a { color: var(--text); }
   .cats { margin: 0; padding: 0; list-style: none; border-top: var(--rule); max-width: 720px; }

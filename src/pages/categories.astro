@@ -17,8 +17,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 <Base settings={settings} title="All categories"
   description="Brakes, filters, lighting, suspension, electrical and accessories: every category of car parts at Raghav Motors, Dehradun, with part numbers and car fit."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'All categories', path: routes.categories }])]}>
-  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'All categories' }]}
-    text="Pick a category, then narrow by car." />
+  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'All categories' }]} />
   <Marquee items={tree.map((c) => c.name)} size="md" speed={80} rate={0.25} class="cat-band" />
   <section class="wrap block" aria-label="Categories">
     {tree.length === 0 && <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>}

@@ -241,5 +241,12 @@ def main(argv=None) -> int:
     a = sub.add_parser("approve")
     a.add_argument("key")
     sub.add_parser("sheet")
+    b = sub.add_parser("assets", help="process every distinct source photo once (shared assets)")
+    b.add_argument("--limit", type=int)
+    b.add_argument("--brand")
+    b.add_argument("--jobs", type=int, default=4)
+    b.add_argument("--force", action="store_true")
+    sub.add_parser("publish", help="write out/images.json from the independent review")
     args = ap.parse_args(argv)
-    return {"run": run, "approve": approve, "sheet": sheet}[args.cmd](args)
+    from .assets import publish, run_assets
+    return {"run": run, "approve": approve, "sheet": sheet, "assets": run_assets, "publish": publish}[args.cmd](args)

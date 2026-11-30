@@ -4,7 +4,7 @@
  * The message text is built by the caller (src/lib/whatsapp.ts).
  */
 import Icon from './Icon.astro';
-import { telHref } from '../lib/format';
+import { displayPhone, telHref } from '../lib/format';
 import { waHref } from '../lib/whatsapp';
 import type { EnquirySource } from '../lib/data/types';
 
@@ -20,7 +20,7 @@ interface Props {
 }
 const { channel, source, whatsapp = '', phone = '', text, productId, label, class: cls } = Astro.props;
 const href = channel === 'whatsapp' ? waHref(whatsapp, text) : telHref(phone);
-const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : 'Call the shop';
+const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : `Call ${displayPhone(phone)}`;
 ---
 <a
   href={href}

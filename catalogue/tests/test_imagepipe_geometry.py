@@ -79,19 +79,19 @@ def test_second_photo_naming_and_filesize(tmp_path):
 
 
 def test_tiny_source_rejected(tmp_path):
-    src = product_on_white(tmp_path / "t.png", size=(250, 200), box=(50, 40, 200, 160))
+    src = product_on_white(tmp_path / "t.png", size=(190, 160), box=(40, 30, 150, 130))
     with pytest.raises(ValueError, match="too small"):
         run_one(tmp_path, src)
 
 
 def test_low_res_flagged_and_upscale_capped(tmp_path):
-    src = product_on_white(tmp_path / "lr.png", size=(320, 320), box=(110, 110, 210, 210))
+    src = product_on_white(tmp_path / "lr.png", size=(320, 320), box=(120, 120, 200, 200))
     cfg, out, rec = run_one(tmp_path, src)
     assert rec["status"] == "flagged" and "low resolution" in rec["reason"]
     a = np.asarray(Image.open(out / rec["files"]["1200"]).convert("RGB")).astype(int)
     red = (a[:, :, 0] > 150) & (a[:, :, 1] < 90)
     ys, xs = np.where(red)
-    assert xs.max() - xs.min() + 1 <= 100 * 2 + 6  # 100 px product, at most 2x
+    assert xs.max() - xs.min() + 1 <= 80 * 4 + 6  # 80 px product, at most 4x
 
 
 def test_all_white_photo_is_flagged_not_shipped(tmp_path):

@@ -173,7 +173,7 @@ const svcIcon = (name: string) =>
       <div class="svcs-head">
         <h2 id="h-svc" class="t-section">We fix cars too<span class="accent">.</span></h2>
         <p class="svcs-lede">Service and repairs at the shop, and help on the road when your car won't move.</p>
-        <a class="btn-primary svcs-call" href={telHref(s.phone)} data-tap="call" data-source="home-services"><Icon name="phone" size={18} /> Call {displayPhone(s.phone)}</a>
+        <a class="btn-primary svcs-call" href={telHref(s.phone)} data-tap="call" data-source="home"><Icon name="phone" size={18} /> Call {displayPhone(s.phone)}</a>
         <p class="svcs-note">Help is available 24x7 on call.</p>
       </div>
       <ul class="svc-grid" role="list">
@@ -207,9 +207,9 @@ const svcIcon = (name: string) =>
   <section class="band cv" data-band aria-labelledby="h-band">
     <div class="wrap band-in">
       <p class="eyebrow">For workshops and garages</p>
-      <h2 id="h-band" class="b-head" data-band-text>Send the list. We'll have it packed<span class="accent">.</span></h2>
+      <h2 id="h-band" class="b-head" data-band-text>Send the list. We'll have it delivered<span class="accent">.</span></h2>
       <div class="b-row">
-        <p class="b-copy">One WhatsApp message with your parts list. We check it, pack it and tell you when it is ready to collect.</p>
+        <p class="b-copy">WhatsApp your parts list. We check it and pack it. Collect from the shop, or we send it to you.</p>
         <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
