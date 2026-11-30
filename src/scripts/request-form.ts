@@ -39,7 +39,8 @@ if (form) {
     const part_ = part.value.trim();
     if (part_) err.hidden = true;
     if (!part_) {
-      preview.textContent = 'Type the part you need and your message appears here.';
+      preview.textContent = '';
+      if (preview.parentElement) preview.parentElement.hidden = true;
       send.setAttribute('aria-disabled', 'true');
       send.setAttribute('href', '#part');
       send.removeAttribute('target');
@@ -47,6 +48,7 @@ if (form) {
     }
     const msg = withEnquiry(baseMessage(), { name: nameField.value });
     preview.textContent = msg;
+    if (preview.parentElement) preview.parentElement.hidden = false;
     send.setAttribute('href', waHref(wa, msg));
     send.removeAttribute('aria-disabled');
   };

@@ -88,9 +88,9 @@ const alt = altPhone(settings);
       <div class="col col-you">
       <EnquiryFields prefix="rq" nameValue={f.name} />
 
-      <div class="preview" aria-live="polite">
+      <div class="preview" aria-live="polite" hidden={!ready}>
         <span class="eyebrow">WhatsApp will open with</span>
-        <span class="msg" data-preview>{ready ? message : 'Type the part you need and your message appears here.'}</span>
+        <span class="msg" data-preview>{ready ? message : ''}</span>
       </div>
 
       <div class="actions">
@@ -133,6 +133,7 @@ const alt = altPhone(settings);
   .help { margin-top: 8px; font-size: var(--t-small); line-height: 1.4; color: var(--text-muted); }
   .err { margin: 8px 0 0; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--danger); }
   .err[hidden] { display: none; }
+  .preview[hidden] { display: none; }
   .preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: var(--rule); padding: 14px 16px; }
   .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
   .actions { display: flex; flex-direction: column; gap: 12px; }

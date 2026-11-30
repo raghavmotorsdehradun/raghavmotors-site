@@ -31,7 +31,7 @@ const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValu
   </div>
   <div class="enq-field js-only">
     <label class="field-label" for={`${prefix}-phone`}>Mobile number{required ? '' : <span class="opt"> (optional)</span>}</label>
-    <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="9876543210" aria-describedby={`${prefix}-phone-err`} />
+    <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby={`${prefix}-phone-err`} />
     <p class="enq-err" id={`${prefix}-phone-err`} role="alert" hidden></p>
   </div>
   <div class="enq-field js-only">
