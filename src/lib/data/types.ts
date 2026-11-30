@@ -54,6 +54,12 @@ export interface ProductSummary {
   /** The cover photo at full size (1200), for large single-product slots. */
   cover: ImageRef | null;
   fitments: Fitment[];
+  /** Pack sizes or sides of the same product, when it comes in more than one. */
+  options?: { name: string; values: { label: string; partNumber: string | null }[] } | null;
+  /** One plain line on choosing the right one, for parts that are not tied to a car model. */
+  fitNote?: string | null;
+  /** The one pack size, when there is only one (e.g. "1 L"). */
+  packLabel?: string | null;
 }
 
 export interface ProductDetail extends ProductSummary {

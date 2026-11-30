@@ -1,0 +1,534 @@
+# Master list of car makes and models sold in India (current and discontinued).
+# This is the single list used for: decoding fitment text, the site's car makes and
+# models (shop by car), and car-aware search.
+#
+# Model line:  Name|alias|alias ; years ; segment
+#   years    "2005-" (still on sale), "2005-2011", or empty when not sure
+#   segment  car (default) | lcv (pick-ups, small vans and light carriers)
+#   a leading "!" on a name or alias: too generic to match on its own in free text;
+#   it only matches right after the make (e.g. "Datsun Go", "Honda City" is fine).
+# Aliases include the short codes parts catalogues print (SWFT, BALNO, SCRP...).
+# home: true puts the make in the "shop by car brand" row on the home page.
+makes:
+  Maruti Suzuki:
+    home: true
+    aliases: [Maruti, MSIL, Maruti Udyog, Suzuki, Marutisuzuki, Maruthi, MS, MUL]
+    models:
+      - Maruti 800|M800|M 800|800cc Car|MS 800|Maruti800|Car 800cc|800cc ; 1983-2014
+      - Omni|Maruti Van|MS Van|Omni Van ; 1984-2019
+      - Gypsy|Gpsy|Gypsy King ; 1985-2019
+      - Zen|Zen Classic|Zen LX|Zen D|Zn ; 1993-2006
+      - Zen Estilo|Estilo|Estlo ; 2006-2014
+      - Esteem|Estm|Maruti 1000 ; 1994-2008
+      - Alto|Alto LX|Alto LXi|Alt ; 2000-2012
+      - Alto 800|Alto800|Alt 800 ; 2012-2023
+      - Alto K10|Altok10|Alto K-10|K10|K-10 ; 2010-
+      - WagonR|Wagon R|Wagonr|Wagon-R|Wgnr|Wagn-R|Wagnr|WGN-R|Wagon R Stingray|Stingray ; 1999-
+      - Baleno|Balno|Baleno RS|Balleno ; 1999-
+      - Versa ; 2001-2010
+      - Grand Vitara|Grnd Vtra|Grand Vitara XL7|Vitara ; 2003-
+      - Swift|Swft ; 2005-
+      - Dzire|Swift Dzire|Swft Dezr|Desire|Dezire|Dezr|Dzr|Dzire Tour|Tour S|Swift Desire ; 2008-
+      - SX4|SX-4|SX 4 ; 2007-2014
+      - A-Star|Astar|A Star|A-Str ; 2008-2014
+      - Ritz|Rtz ; 2009-2017
+      - Eeco|Eco ; 2010-
+      - Kizashi ; 2011-2014
+      - Ertiga|Ertga|Ertiga Tour M ; 2012-
+      - Celerio|Celro|Clro|Celerio X ; 2014-
+      - Ciaz|Caz|Ciazz ; 2014-
+      - S-Cross|S Cross|SCross|Scros|S-Crss|S-Cros ; 2015-2022
+      - Brezza|Vitara Brezza|Vitara Breeza|Brzza|Brza|Breeza ; 2016-
+      - Ignis|Igns ; 2017-
+      - XL6|XL 6|XL-6 ; 2019-
+      - S-Presso|S Presso|SPresso|Spreso|Espreso|Espresso ; 2019-
+      - Fronx|Fronks ; 2023-
+      - Jimny ; 2023-
+      - Invicto ; 2023-
+      - Victoris ; 2025-
+      - e Vitara|eVitara|e-Vitara ; 2025-
+      - Super Carry|Supercarry|Carry ; 2016- ; lcv
+  Hyundai:
+    home: true
+    aliases: [Hyundai Motor, Hyundai Motors, Hyundia, Hundai, Hyundi, HY, HMIL, HYN]
+    models:
+      - Santro|Santro Xing|Xing|Santro Zip|Sntro|Santro 2018|Atoz|Atos ; 1998-2022
+      - Accent|Acent|Accent Viva|Accent CRDi ; 1999-2013
+      - Sonata|Sonata Embera|Sonata Transform|Sonata Gold ; 2001-2015
+      - Terracan ; 2003-2007
+      - Getz|Getz Prime|Get ; 2004-2010
+      - Elantra|Neo Fluidic Elantra|Elntra ; 2004-2022
+      - Tucson|Tuscon ; 2005-
+      - Verna|Fluidic Verna|Vrna|Verna Transform|Verna 4S|Verna Next Gen ; 2006-
+      - i10|i-10|i 10 ; 2007-2017
+      - i20|i-20|i 20|Elite i20|Elite i-20|Active i20|i20 Active|i20 N Line|i-20 Elite|i20 Elite ; 2008-
+      - Santa Fe|Santafe ; 2010-2017
+      - Eon|Eonn ; 2011-2019
+      - Grand i10|Grand i-10|Grnd i10|i10 Grand|i-10 Grand|Grand i10 Nios|Nios|i10 Nios ; 2013-
+      - Xcent|Xcnt|Xcent Prime ; 2014-2020
+      - Creta|Crta ; 2015-
+      - Venue|Venue N Line ; 2019-
+      - Kona|Kona Electric ; 2019-2024
+      - Aura ; 2020-
+      - Alcazar|Alcazr ; 2021-
+      - Ioniq 5|Ioniq5|Ioniq ; 2023-
+      - Exter ; 2023-
+  Tata:
+    home: true
+    aliases: [Tata Motors, Tata Motor, TM, Telco, TML]
+    models:
+      - Sierra ; 1991-2003
+      - Estate ; 1992-2000
+      - Sumo|Sumo Victa|Sumo Gold|Sumo Spacio|Spacio|Sumo Grande|Victa|Movus|Sumo Grande MK II|Smo ; 1994-2019
+      - Safari|Safari Dicor|Safari Storme|Storme|Safri|Safari DiCOR ; 1998-
+      - Indica|Indica V2|Indica Vista|Vista|Indi|Indca|Indica eV2|Indica Xeta|Vsta ; 1998-2018
+      - Indigo|Indigo CS|Indigo eCS|Indigo Marina|Marina|Indgo|Indigo XL|Indigo Manza ; 2002-2018
+      - Manza|Indigo Manza ; 2009-2016
+      - Nano|Nano GenX ; 2008-2018
+      - Aria ; 2010-2017
+      - Venture ; 2011-2017 ; lcv
+      - Zest|Zst ; 2014-2019
+      - Bolt ; 2015-2019
+      - Tiago|Tigo|Tiago NRG|Tiago EV|Tiago JTP|Tiag ; 2016-
+      - Hexa|Hxa ; 2017-2020
+      - Tigor|Tigr|Tigor EV|Xpres-T|Xpres ; 2017-
+      - Nexon|Nxon|Nexon EV ; 2017-
+      - Harrier|Hrier|Harier ; 2019-
+      - Altroz|Altrz|Altroz Racer ; 2020-
+      - Punch|Punch EV ; 2021-
+      - Curvv|Curv|Curvv EV ; 2024-
+      - Xenon|Xenon XT|Xenon Yodha ; 2007-2018 ; lcv
+      - Yodha ; 2017- ; lcv
+      - Ace|Tata Ace|Ace Gold|Super Ace|Ace Mega|Ace Zip|Ace HT|Ace EX|Zip|ZP|Sup Ace ; 2005- ; lcv
+      - Intra|Intra V10|Intra V30 ; 2019- ; lcv
+      - Magic|Magic Iris|Ace Magic|Iris ; 2007- ; lcv
+      - Winger|Wngr ; 2007- ; lcv
+      - 207 DI|Tata 207|TL 4x4|Tata Mobile|Tatamobile ; 1988-2020 ; lcv
+  Mahindra:
+    home: true
+    aliases: [Mhnd, Mahindra and Mahindra, M and M, M&M, Mahindra Mahindra, Mahendra, MM, Mahindra & Mahindra, Mahindra Renault]
+    models:
+      - Armada|Armada Grand ; 1993-2001
+      - Commander|Commandar|MM 540|MM540|MM 550|Marshal|Marshall|Major|Jip ; 1991-2010
+      - Bolero|Blro|Bolero Power Plus|Bolero Plus|Bolero SLX|Bolero ZLX|Bolero Di|Bolero Power+|Invader|Invdr ; 2000-
+      - Bolero Neo|Bolero Neo Plus ; 2021-
+      - Scorpio|Scrpio|Scrp|Scorpio Classic|Scorpio Getaway|Scorpio S10|Scorpio M-Hawk|Scorpio CRDe ; 2002-
+      - Scorpio-N|Scorpio N|ScorpioN ; 2022-
+      - Logan|Mahindra Logan|LG|Lgan|Logn ; 2007-2011
+      - Verito|Verto|Vrto|Verito Vibe ; 2011-2019
+      - Xylo|Xlo|Xyl ; 2009-2019
+      - Quanto|Qunto|Quant ; 2012-2016
+      - XUV500|XUV 500|XUV-500|XV 500|XUVV-500|XUV5OO|Xuv 5OO ; 2011-2021
+      - Thar|Thar CRDe|Thar Roxx|Thar DI ; 2010-
+      - TUV300|TUV 300|TUV-300|TUV300 Plus|TV300 ; 2015-2020
+      - KUV100|KUV 100|KUV-100|KV 100|KUV100 NXT|KUV ; 2016-2023
+      - NuvoSport|Nuvo Sport ; 2016-2020
+      - Marazzo|Marazo ; 2018-
+      - Alturas G4|Alturas ; 2018-2022
+      - XUV300|XUV 300|XUV-300 ; 2019-2024
+      - XUV3XO|XUV 3XO|3XO ; 2024-
+      - XUV700|XUV 700|XUV-700|XV 700 ; 2021-
+      - XUV400|XUV 400 ; 2023-
+      - XEV 9e|XEV9e ; 2025-
+      - BE 6|BE6|BE 6e ; 2025-
+      - Rexton|Ssangyong Rexton ; 2012-2018
+      - e2o|Reva|e2o Plus ; 2001-2019
+      - Bolero Pik-Up|Bolero Pickup|Bolero Pick Up|Bolero Pick-Up|Bolero Camper|Camper|Bolero Maxi Truck|Maxi Truck|Bolero Maxitruck|Big Bolero|Pik-Up|Pik Up ; 2003- ; lcv
+      - Supro|Supro Mini Truck|Supro Maxi Truck|Supro Profit Truck ; 2015- ; lcv
+      - Jeeto|Jeet|Jeeto Plus|Jito ; 2015- ; lcv
+      - Maxximo|Maximmo|Maxximo Plus ; 2010-2016 ; lcv
+      - Gio ; 2009-2015 ; lcv
+      - Imperio ; 2016-2020 ; lcv
+      - Genio ; 2011-2016 ; lcv
+      - Max|Maxx|Maxx Pick Up|Max Pick Up|Savari|Maxx Festara ; 2002-2015 ; lcv
+  Toyota:
+    home: true
+    aliases: [Toyota Kirloskar, Toyota Motors, TKM, TK]
+    models:
+      - Qualis|Quals ; 2000-2005
+      - Corolla|Crolla ; 2003-2008
+      - Corolla Altis|Altis|Corolla Alts|CR AL ; 2008-2020
+      - Camry|Camry Hybrid ; 2002-
+      - Innova|Innva|Inva|Inova ; 2005-2016
+      - Innova Crysta|Crysta|Crsta|Innova Crista|Crista ; 2016-
+      - Innova Hycross|Hycross|Innova Hy Cross ; 2022-
+      - Fortuner|Fortunr|Frtuner|Fortuner Legender|Legender ; 2009-
+      - Etios|Etos|Platinum Etios ; 2010-2020
+      - Etios Liva|Liva|Etios Cross ; 2011-2020
+      - Land Cruiser|Landcruiser|Land Cruiser Prado|Prado|LC200|LC 200|LC300 ; 1999-
+      - Prius ; 2010-2020
+      - Yaris ; 2018-2021
+      - Glanza|Glnza ; 2019-
+      - Urban Cruiser|Urbn Cruiser ; 2020-2022
+      - Urban Cruiser Hyryder|Hyryder|Hyrder|Hyrider ; 2022-
+      - Urban Cruiser Taisor|Taisor ; 2024-
+      - Rumion ; 2023-
+      - Vellfire|Alphard ; 2020-
+      - Hilux ; 2022- ; lcv
+  Honda:
+    home: true
+    aliases: [Honda Cars, Honda Siel, Honda Motors, HS, HCIL, HSCI, HND]
+    models:
+      - "!City|Cty|City ZX|City Type 2|City i-VTEC|City iDTEC|Honda City|All New City ; 1998-"
+      - "!Accord|Acord ; 2001-2020"
+      - CR-V|CRV|CR V ; 2003-2020
+      - "!Civic|Cvic ; 2006-2020"
+      - "!Jazz|Jaz ; 2009-2023"
+      - Brio|Bro ; 2011-2018
+      - Amaze|Amze ; 2013-
+      - Mobilio|Moblio ; 2014-2017
+      - BR-V|BRV|BR V ; 2016-2020
+      - WR-V|WRV|WR V ; 2017-2023
+      - Elevate ; 2023-
+  Kia:
+    home: true
+    aliases: [Kia Motors, Kia India, KA, KI]
+    models:
+      - Seltos|Seltos X-Line ; 2019-
+      - Carnival ; 2020-
+      - Sonet ; 2020-
+      - Carens|Carens Clavis|Clavis ; 2022-
+      - EV6 ; 2022-
+      - EV9 ; 2024-
+      - Syros ; 2025-
+  Renault:
+    home: true
+    aliases: [Renault India, RN, Renault Nissan]
+    models:
+      - Fluence ; 2011-2017
+      - Koleos ; 2011-2017
+      - Pulse ; 2012-2017
+      - Duster|Dustr ; 2012-
+      - Scala ; 2012-2017
+      - Lodgy ; 2015-2020
+      - Kwid|Kiwid|Kwd|Kwid Climber ; 2015-
+      - Captur ; 2017-2020
+      - Triber ; 2019-
+      - Kiger ; 2021-
+  Nissan:
+    aliases: [Nissan Motor, Nissan India, NS]
+    models:
+      - Teana ; 2007-2014
+      - X-Trail|Xtrail|X Trail|X-Tral ; 2004-
+      - Micra|Mcra|Micra Active ; 2010-2020
+      - Sunny|Suny ; 2011-2020
+      - Evalia ; 2012-2015
+      - Terrano ; 2013-2020
+      - Kicks ; 2019-2023
+      - Magnite ; 2020-
+      - 370Z ; 2010-2014
+      - GT-R|GTR ; 2016-2022
+  Datsun:
+    aliases: [Datsun India, DT]
+    models:
+      - "!Go|Datsun Go|Go T ; 2014-2022"
+      - Go Plus|Go+|Datsun Go Plus|GO + ; 2015-2022
+      - Redi-Go|Redigo|Redi Go|RediGo ; 2016-2022
+  Volkswagen:
+    aliases: [VW, Volks Wagen, Volkswagon, Volkswagen India]
+    models:
+      - Polo|Polo GT|Cross Polo|Polo GTI|Pol|Plo ; 2010-2022
+      - Vento|Vnto|Vent ; 2010-2022
+      - Jetta ; 2008-2017
+      - Passat ; 2007-2020
+      - Beetle ; 2009-2018
+      - Ameo|Amo ; 2016-2020
+      - Tiguan|Tiguan Allspace|Tiguan R-Line ; 2017-
+      - T-Roc|T Roc|TRoc ; 2020-2022
+      - Taigun|Tagn ; 2021-
+      - Virtus ; 2022-
+      - Touareg ; 2009-2014
+      - Phaeton ; 2010-2013
+      - Golf GTI|Golf ; 2025-
+  Skoda:
+    aliases: [Skoda Auto, Škoda, SK]
+    models:
+      - Octavia|Octvia|Octavia vRS ; 2002-2023
+      - Laura ; 2005-2013
+      - Superb|Suprb ; 2004-
+      - Fabia|Faba ; 2008-2013
+      - Yeti|Yetti ; 2010-2017
+      - Rapid|Rpid|Rapd|Rpd ; 2011-2021
+      - Kodiaq ; 2017-
+      - Karoq ; 2020-2021
+      - Kushaq|Kshq ; 2021-
+      - Slavia|Slva ; 2022-
+      - Kylaq ; 2025-
+  MG:
+    aliases: [MG Motor, Morris Garages, MG Motor India, JSW MG]
+    models:
+      - Hector|Hector Plus ; 2019-
+      - ZS EV|ZS ; 2020-
+      - Gloster ; 2020-
+      - Astor ; 2021-
+      - Comet EV|Comet ; 2023-
+      - Windsor EV|Windsor ; 2024-
+  Ford:
+    aliases: [Ford India, Ford Motor, FD]
+    models:
+      - Escort ; 1996-2001
+      - Ikon|Ikn|IK ; 1999-2011
+      - Mondeo ; 2002-2007
+      - Endeavour|Endevour|Endeavor ; 2003-2021
+      - Fusion|FU ; 2004-2010
+      - Fiesta|Fiesta Classic|Fsta|Classic ; 2005-2015
+      - Figo|Fgo ; 2010-2021
+      - EcoSport|Eco Sport|Ecosprt ; 2013-2021
+      - Figo Aspire|Aspire|Aspre ; 2015-2021
+      - Freestyle ; 2018-2021
+      - Mustang ; 2016-2021
+  Chevrolet:
+    aliases: [Chevy, General Motors, GM, Chevrolet India, General Motors (Chevrolet), Chev]
+    models:
+      - Optra|Optra Magnum|Optra SRV ; 2003-2012
+      - Tavera|Tavera Neo|Tvra ; 2004-2017
+      - Aveo|Avo ; 2006-2012
+      - Aveo U-VA|U-VA|UVA|UV A|Aveo UVA ; 2006-2012
+      - Spark|Sprk ; 2007-2017
+      - Captiva ; 2008-2016
+      - Cruze|Cruz ; 2009-2017
+      - Beat|Beet ; 2010-2017
+      - Sail|Sail Sedan ; 2013-2017
+      - Sail U-VA|Sail UVA|Sail Hatchback ; 2012-2017
+      - Enjoy ; 2013-2017
+      - Trailblazer ; 2015-2017
+      - Forester ; 2004-2007
+  Opel:
+    aliases: [OP, Opel India]
+    models:
+      - Astra ; 1996-2003
+      - Corsa|Corsa Sail|Corsa Swing ; 2000-2006
+      - Vectra ; 2003-2005
+  Daewoo:
+    aliases: [DW, Daewoo Motors]
+    models:
+      - Cielo ; 1995-2002
+      - Matiz ; 1998-2002
+      - Nexia ; 1997-2002
+  Fiat:
+    aliases: [Fiat India, Fiat Chrysler, FT]
+    models:
+      - Uno|Unoo ; 1996-2004
+      - Siena|Sienna ; 1999-2004
+      - Palio|Palio Stile|Palio Adventure|Palio D ; 2001-2010
+      - Petra ; 2004-2008
+      - Linea|Lina|Linea Classic ; 2009-2018
+      - Punto|Grande Punto|Punto Evo|Abarth Punto ; 2009-2018
+      - Avventura|Urban Cross ; 2014-2018
+      - 500|Fiat 500|Abarth 595 ; 2008-2018
+  Premier:
+    aliases: [Premier Automobiles, PAL, PP]
+    models:
+      - Padmini|Premier Padmini|Fiat 1100 ; 1973-2000
+      - 118NE|118 NE|NE-118|NE 118 ; 1985-2001
+      - Rio ; 2009-2018
+  Hindustan Motors:
+    aliases: [HM, Hindustan]
+    models:
+      - Ambassador|Amby|Ambasador|Ambassador Grand|Ambassador Nova|Avigo|Amb ; 1958-2014
+      - Contessa ; 1984-2002
+  Mitsubishi:
+    aliases: [Mitsubishi Motors, MT, HM Mitsubishi]
+    models:
+      - Lancer|Lancer Cedia|Cedia ; 1998-2012
+      - Pajero|Pajero SFX|Pajero Sport|Pajro ; 2002-2020
+      - Montero ; 2007-2019
+      - Outlander ; 2008-2020
+  Jeep:
+    aliases: [Jeep India, JP]
+    models:
+      - Compass|Cmpass|Compass Trailhawk ; 2017-
+      - Wrangler ; 2016-
+      - Grand Cherokee ; 2016-
+      - Meridian ; 2022-
+  Citroen:
+    aliases: [Citroën, Citreon]
+    models:
+      - C5 Aircross ; 2021-
+      - C3|eC3|e-C3 ; 2022-
+      - C3 Aircross|Aircross ; 2023-
+      - Basalt ; 2024-
+  Isuzu:
+    aliases: [Isuzu Motors]
+    models:
+      - MU-7|MU7 ; 2013-2017
+      - MU-X|MUX ; 2017-
+      - D-Max V-Cross|V-Cross|VCross|D-Max|Dmax|Hi-Lander ; 2014- ; lcv
+  Force:
+    aliases: [Force Motors, Bajaj Tempo, Tempo]
+    models:
+      - Gurkha ; 2008-
+      - Force One ; 2011-2016
+      - Trax|Trax Cruiser|Trax Toofan|Toofan|Cruiser|Judo ; 1995- ; lcv
+      - Traveller|Tempo Traveller|Urbania ; 1987- ; lcv
+  BYD:
+    aliases: [BYD India]
+    models:
+      - e6 ; 2021-
+      - Atto 3 ; 2022-
+      - "!Seal ; 2024-"
+      - eMAX 7 ; 2024-
+      - Sealion 7 ; 2025-
+  VinFast:
+    aliases: [Vin Fast]
+    models:
+      - VF 6|VF6 ; 2025-
+      - VF 7|VF7 ; 2025-
+  Tesla:
+    aliases: []
+    models:
+      - Model Y ; 2025-
+  Ashok Leyland:
+    aliases: [Leyland, Ask Lynd, Ask Lyd, AL]
+    models:
+      - Dost|Dost Plus|Dost Strong|Dost Lite|Bada Dost ; 2011- ; lcv
+      - Stile ; 2013-2015
+  Mercedes-Benz:
+    aliases: [Mercedes, Benz, Merc, Mercedes Benz, MB]
+    models:
+      - A-Class|A Class|A-Class Limousine ; 2013-
+      - B-Class|B Class ; 2012-2019
+      - C-Class|C Class ; 2001-
+      - E-Class|E Class ; 1995-
+      - S-Class|S Class ; 2000-
+      - CLA ; 2015-
+      - CLS ; 2006-2022
+      - GLA ; 2014-
+      - GLB ; 2022-
+      - GLC ; 2016-
+      - GLE|M-Class|ML|ML Class|M Class ; 2002-
+      - GLS|GL-Class|GL Class ; 2010-
+      - G-Class|G Wagon|G-Wagen ; 2011-
+      - EQS|EQE|EQB|EQA ; 2022-
+      - V-Class|Viano ; 2019-
+  BMW:
+    aliases: [Bayerische Motoren Werke, BM]
+    models:
+      - 1 Series|1-Series ; 2013-2017
+      - 2 Series|2 Series Gran Coupe ; 2020-
+      - 3 Series|3-Series|3 Series GT|3 Series Gran Limousine ; 2007-
+      - 5 Series|5-Series ; 2007-
+      - 6 Series|6 Series GT ; 2011-
+      - 7 Series|7-Series ; 2007-
+      - X1 ; 2010-
+      - X3 ; 2011-
+      - X4 ; 2019-
+      - X5 ; 2008-
+      - X6 ; 2009-
+      - X7 ; 2019-
+      - Z4 ; 2009-
+      - iX|i4|i7|iX1 ; 2021-
+  Audi:
+    aliases: [Audi India, AU]
+    models:
+      - A3 ; 2014-2020
+      - A4 ; 2004-
+      - A5 ; 2017-
+      - A6 ; 2004-
+      - A8|A8 L ; 2004-
+      - Q2 ; 2020-2021
+      - Q3 ; 2012-
+      - Q5 ; 2009-
+      - Q7 ; 2006-
+      - Q8 ; 2020-
+      - TT ; 2007-2021
+      - e-tron|Q8 e-tron ; 2021-
+  Volvo:
+    aliases: [Volvo Cars, VV]
+    models:
+      - S60 ; 2011-2023
+      - S80 ; 2007-2016
+      - S90 ; 2016-
+      - V40|V40 Cross Country ; 2013-2019
+      - XC40|XC40 Recharge|EX40 ; 2018-
+      - XC60 ; 2011-
+      - XC90 ; 2007-
+  Jaguar:
+    aliases: [JG]
+    models:
+      - XE ; 2016-2021
+      - XF ; 2009-2024
+      - XJ|XJ L ; 2009-2019
+      - F-Pace|F Pace ; 2016-
+      - F-Type|F Type ; 2013-2024
+      - I-Pace ; 2021-2024
+  Land Rover:
+    aliases: [Landrover, Land-Rover, LR, Lnd Rover, Range Rover]
+    models:
+      - Freelander|Freelander 2 ; 2009-2015
+      - Discovery ; 2009-
+      - Discovery Sport ; 2015-
+      - Range Rover Evoque|Evoque ; 2011-
+      - Range Rover Velar|Velar ; 2018-
+      - Range Rover Sport ; 2009-
+      - Range Rover|Range Rover Vogue|Rnge Rover ; 2009-
+      - Defender ; 2020-
+  Lexus:
+    aliases: []
+    models:
+      - ES|ES 300h ; 2017-
+      - NX|NX 350h ; 2018-
+      - RX|RX 450h ; 2017-
+      - LX ; 2017-
+      - LS ; 2018-
+      - LM ; 2024-
+  Mini:
+    aliases: [Mini Cooper]
+    models:
+      - Cooper|Cooper S|3 Door|5 Door|Copr ; 2012-
+      - Countryman ; 2012-
+      - Clubman ; 2016-2020
+  Porsche:
+    aliases: []
+    models:
+      - Cayenne ; 2004-
+      - Macan ; 2014-
+      - Panamera ; 2009-
+      - 911 ; 2004-
+      - Taycan ; 2021-
+      - 718|Cayman|Boxster ; 2005-
+  Lamborghini:
+    aliases: []
+    models:
+      - Urus ; 2018-
+      - Huracan ; 2014-2024
+      - Revuelto ; 2023-
+  Ferrari:
+    aliases: []
+    models:
+      - Roma ; 2021-
+      - 296 GTB ; 2022-
+      - Purosangue ; 2023-
+  Bentley:
+    aliases: []
+    models:
+      - Bentayga ; 2016-
+      - Continental GT ; 2004-
+      - Flying Spur ; 2005-
+  Rolls-Royce:
+    aliases: [Rolls Royce]
+    models:
+      - Ghost ; 2010-
+      - Phantom ; 2005-
+      - Cullinan ; 2018-
+  Maserati:
+    aliases: []
+    models:
+      - Ghibli ; 2015-2024
+      - Levante ; 2018-
+      - Grecale ; 2023-
+  Aston Martin:
+    aliases: []
+    models:
+      - DBX ; 2021-
+      - Vantage ; 2018-
+  McLaren:
+    aliases: []
+    models:
+      - GT ; 2021-
+      - 750S|720S ; 2022-
+  Lotus:
+    aliases: []
+    models:
+      - Eletre ; 2023-
+      - Emira ; 2024-
