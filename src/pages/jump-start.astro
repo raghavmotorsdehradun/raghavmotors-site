@@ -214,6 +214,7 @@ const facts = [
 
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .call-list :global(.btn-call) { min-height: 48px; font-size: 15px; padding-inline: 8px; }
+  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (max-width: 480px) {
     .enq-compact :global(.opt) { display: none; }
