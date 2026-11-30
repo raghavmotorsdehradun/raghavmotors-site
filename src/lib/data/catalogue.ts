@@ -31,6 +31,7 @@ type RawFit = [number, number | null, number | null, string | null];
 type RawProduct = [
   string, string, string, number, number, string | null, string[], string | null,
   [string | null, string | null][], string | null, number, number | null, RawFit[], string | null,
+  [string, string, number] | null,
 ];
 const data = JSON.parse(raw) as { makes: RawMake[]; cats: RawCat[]; brands: string[]; notes: string[]; products: RawProduct[] };
 
@@ -111,6 +112,8 @@ function fitment(f: RawFit): Fitment {
 function summary(p: P): ProductSummary {
   const r = p.r;
   const img = drawing(SUBS[r[4]]!.name);
+  const ph = r[14] ?? null;
+  const alt = r[2].startsWith(data.brands[r[3]] ?? '\u0000') ? r[2] : `${data.brands[r[3]] ?? ''} ${r[2]}`.trim();
   return {
     id: r[0],
     code: `RM${1001 + p.i}`,
@@ -120,8 +123,9 @@ function summary(p: P): ProductSummary {
     stock: 'on_order',
     brand: data.brands[r[3]] ?? null,
     isUniversal: (r[10] & 2) === 2,
-    thumb: { ...img, alt: r[2] },
-    cover: { ...img, alt: r[2] },
+    thumb: ph ? { src: ph[1], width: 400, height: 400, alt } : { ...img, alt },
+    cover: ph ? { src: ph[0], width: 800, height: 800, alt } : { ...img, alt },
+    photoNote: ph && ph[2] === 1 ? 'Representative photo' : null,
     fitments: r[12].map(fitment),
     options: r[8].length ? { name: r[7] ?? 'Option', values: r[8].map(([label, partNumber]) => ({ label: label ?? '', partNumber })) } : null,
     fitNote: r[11] === null ? null : (data.notes[r[11]] ?? null),
@@ -345,23 +349,10 @@ export function createCatalogueSource(): DataSource {
       const me = bySlug.get(product.slug);
       if (!me) return [];
       const mine = me.models;
-      const out: P[] = [];
-      // Other kinds of part for the same car first, then the same kind.
-      if (mine.size) {
-        const seenSub = new Set([me.r[4]]);
-        for (const p of PRODUCTS) {
-          if (p === me || seenSub.has(p.r[4])) continue;
-          if ([...mine].some((m) => p.models.has(m))) {
-            out.push(p);
-            seenSub.add(p.r[4]);
-            if (out.length >= limit) break;
-          }
-        }
-      }
-      for (const p of PRODUCTS) {
-        if (out.length >= limit) break;
-        if (p !== me && p.r[4] === me.r[4] && !out.includes(p)) out.push(p);
-      }
+      // Same kind of part for the same car first, then the same kind of part. Nothing else.
+      const same = PRODUCTS.filter((p) => p !== me && p.r[4] === me.r[4]);
+      const sameCar = mine.size ? same.filter((p) => [...mine].some((m) => p.models.has(m))) : [];
+      const out = [...sameCar, ...same.filter((p) => !sameCar.includes(p) && p.r[3] === me.r[3]), ...same.filter((p) => !sameCar.includes(p) && p.r[3] !== me.r[3])];
       return out.slice(0, limit).map(summary);
     },
     async listProductSlugs() {

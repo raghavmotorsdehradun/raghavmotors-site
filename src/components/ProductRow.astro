@@ -8,8 +8,12 @@ import type { ProductSummary, ShopSettings } from '../lib/data/types';
 
 interface Props { product: ProductSummary; settings: ShopSettings; eager?: boolean }
 const { product: p, settings, eager = false } = Astro.props;
-const fits = p.isUniversal ? 'Fits all cars' : [...new Set(p.fitments.map(fitmentShort))].slice(0, 3).join(', ');
-const more = p.isUniversal ? 0 : Math.max(0, new Set(p.fitments.map(fitmentShort)).size - 3);
+// one entry per car model (a model listed for several year ranges shows once, without years)
+const perModel = new Map<string, string[]>();
+for (const f of p.fitments) { const k = f.model ?? `All ${f.make}`; perModel.set(k, [...(perModel.get(k) ?? []), fitmentShort(f)]); }
+const names = [...perModel].map(([k, v]) => (v.length > 1 ? k : v[0]!));
+const fits = p.isUniversal ? 'Fits all cars' : names.slice(0, 3).join(', ');
+const more = p.isUniversal ? 0 : Math.max(0, names.length - 3);
 ---
 <a class="row" href={routes.product(p.slug)}>
   <PartImage image={p.thumb} eager={eager} class="thumb" />
@@ -17,6 +21,8 @@ const more = p.isUniversal ? 0 : Math.max(0, new Set(p.fitments.map(fitmentShort
     <span class="name">{p.name}</span>
     <span class="meta mono">{[p.partNumber, p.brand].filter(Boolean).join(' · ') || p.code}</span>
     {fits && <span class="fits">{fits}{more > 0 && ` +${more}`}</span>}
+    {!fits && p.fitNote && <span class="fits">{p.fitNote}</span>}
+    {p.options && p.options.values.length > 1 && <span class="fits">{p.options.values.length} {p.options.name.toLowerCase()} options</span>}
     <StockLabel stock={p.stock} settings={settings} />
   </span>
 </a>

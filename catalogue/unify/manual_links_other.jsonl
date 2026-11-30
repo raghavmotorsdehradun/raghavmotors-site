@@ -1,0 +1,415 @@
+{"key": "bosch-0241145525", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-0242135553", "brand": "Bosch", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "S-Class", "year_from": null, "year_to": null}], "evidence": "Mercedes-Benz [204], [221] (204 = C-Class, 221 = S-Class); [216] CL not in cars.yaml", "reason": ""}
+{"key": "bosch-0242140507", "brand": "Bosch", "action": "link", "links": [{"make": "BMW", "model": "Z4", "year_from": null, "year_to": null}, {"make": "BMW", "model": "7 Series", "year_from": null, "year_to": null}], "evidence": "BMW [E 89] (Z4), [F 02] (7 Series)", "reason": ""}
+{"key": "bosch-0242140512", "brand": "Bosch", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "CLS", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "SLK", "year_from": null, "year_to": null, "missing": true}], "evidence": "Mercedes-Benz [204] [203] (C-Class), [219] (CLS), [171] (SLK); [216] CL not in cars.yaml", "reason": ""}
+{"key": "bosch-0242140515", "brand": "Bosch", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "GLE", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "CLS", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "S-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "R-Class", "year_from": null, "year_to": null, "missing": true}, {"make": "Mercedes-Benz", "model": "SLK", "year_from": null, "year_to": null, "missing": true}], "evidence": "Mercedes-Benz [207],[211] E-Class, [164] ML/GLE, [219] CLS, [251] R-Class, [221] S-Class, [171] SLK", "reason": ""}
+{"key": "bosch-0242140535", "brand": "Bosch", "action": "link", "links": [{"make": "Mini", "model": "Cooper", "year_from": null, "year_to": null}, {"make": "Mini", "model": "Countryman", "year_from": null, "year_to": null}], "evidence": "Mini [R 56], [R 57] Cabrio (Cooper), [R 60] Countryman", "reason": ""}
+{"key": "bosch-0242140560", "brand": "Bosch", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}, {"make": "BMW", "model": "5 Series", "year_from": null, "year_to": null}], "evidence": "BMW [E 90] (3 Series), [F 10] (5 Series)", "reason": ""}
+{"key": "bosch-0242145552", "brand": "Bosch", "action": "link", "links": [{"make": "Porsche", "model": "911", "year_from": null, "year_to": null}, {"make": "Porsche", "model": "718", "year_from": null, "year_to": null}], "evidence": "Porsche [991] (911), [982] (718)", "reason": ""}
+{"key": "bosch-0242145607", "brand": "Bosch", "action": "link", "links": [{"make": "BMW", "model": "1 Series", "year_from": null, "year_to": null}, {"make": "Mini", "model": "Cooper", "year_from": null, "year_to": null}, {"make": "Mini", "model": "Countryman", "year_from": null, "year_to": null}], "evidence": "BMW [F 20] (1 Series); Mini [R 56] Cooper, [R 60] Countryman", "reason": ""}
+{"key": "bosch-0242229652", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "Ford [B4Y]: engine code, no model"}
+{"key": "bosch-0242229799", "brand": "Bosch", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "Mercedes-Benz [210] (E-Class)", "reason": ""}
+{"key": "bosch-0242230601", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-0242230611", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "no car named"}
+{"key": "bosch-0242232514", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-0242236562", "brand": "Bosch", "action": "link", "links": [{"make": "BMW", "model": "7 Series", "year_from": null, "year_to": null}], "evidence": "BMW [E 65] (7 Series)", "reason": ""}
+{"key": "bosch-0242236653", "brand": "Bosch", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}, {"make": "BMW", "model": "5 Series", "year_from": null, "year_to": null}], "evidence": "BMW [E 90] (3 Series), [E 60] (5 Series)", "reason": ""}
+{"key": "bosch-0242236683", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "Volvo [526] Cross Country: code not decodable with certainty"}
+{"key": "bosch-0242240619", "brand": "Bosch", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "G-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "SLK", "year_from": null, "year_to": null, "missing": true}], "evidence": "Mercedes-Benz [203] (C-Class), [463] (G-Class), [171] (SLK)", "reason": ""}
+{"key": "bosch-0242245590", "brand": "Bosch", "action": "link", "links": [{"make": "Porsche", "model": "911", "year_from": null, "year_to": null}, {"make": "Porsche", "model": "718", "year_from": null, "year_to": null}], "evidence": "Porsche [997] (911), [987]/[987C] (Boxster/Cayman = 718)", "reason": ""}
+{"key": "bosch-0242250518", "brand": "Bosch", "action": "link", "links": [{"make": "Porsche", "model": "911", "year_from": null, "year_to": null}], "evidence": "Porsche [997] (911)", "reason": ""}
+{"key": "bosch-0450904058", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-0450905275", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-0986ab44028f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1457429261", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1457429274", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1457433043", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1457433065", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1457434437", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1987432051", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1987432070", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1987432081", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1987435001", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1987435578", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-1987435585", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-9451037446", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h20244", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h236708f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h236758f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h236768f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h236838f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h238228f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f002h241978f8", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f026400365", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f026400374", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f026400501", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "bosch-f026402103", "brand": "Bosch", "action": "none", "links": [], "evidence": "", "reason": "only a make (or engine code) given, no car model named"}
+{"key": "gabriel-ama17101", "brand": "Gabriel", "action": "none", "links": [], "evidence": "FD FT STRUT DAMPER GAS W/O BK FR LH", "reason": "FD FT: Ford model code FT not decodable (Figo? Fiesta?) - ambiguous"}
+{"key": "gabriel-ama17102", "brand": "Gabriel", "action": "none", "links": [], "evidence": "FD FT STRUT DAMPER GAS W/O BK FR RH", "reason": "FD FT: Ford model code FT not decodable - ambiguous"}
+{"key": "gabriel-ama17103", "brand": "Gabriel", "action": "none", "links": [], "evidence": "FD FT STRUT DAMPER GAS W/O BK RR UNI", "reason": "FD FT: Ford model code FT not decodable - ambiguous"}
+{"key": "gabriel-ama17104", "brand": "Gabriel", "action": "none", "links": [], "evidence": "FD FTSPT STRUT DAMPER GAS W/O BK FR LH", "reason": "FD FTSPT: Ford model code not decodable - ambiguous"}
+{"key": "gabriel-ama17105", "brand": "Gabriel", "action": "none", "links": [], "evidence": "FD FTSPT STRUT DAMPER GAS W/O BK FR RH", "reason": "FD FTSPT: Ford model code not decodable - ambiguous"}
+{"key": "gabriel-ama17106", "brand": "Gabriel", "action": "none", "links": [], "evidence": "FD FTSPT STRUT DAMPER GAS W/O BK RR UNI", "reason": "FD FTSPT: Ford model code not decodable - ambiguous"}
+{"key": "gabriel-ama17110", "brand": "Gabriel", "action": "link", "links": [{"make": "Ford", "model": "EcoSport", "year_from": null, "year_to": null}], "evidence": "FD ESPET STRUT DAMPER GAS W/O BK FR LH", "reason": ""}
+{"key": "gabriel-ama17111", "brand": "Gabriel", "action": "link", "links": [{"make": "Ford", "model": "EcoSport", "year_from": null, "year_to": null}], "evidence": "FD ESPET STRUT DAMPER GAS W/O BK FR RH", "reason": ""}
+{"key": "gabriel-ama17112", "brand": "Gabriel", "action": "link", "links": [{"make": "Ford", "model": "EcoSport", "year_from": null, "year_to": null}], "evidence": "FD ESDES STRUT DAMPER GAS W/O BK RR UNI", "reason": ""}
+{"key": "gabriel-ama33015", "brand": "Gabriel", "action": "link", "links": [{"make": "Skoda", "model": "Fabia", "year_from": null, "year_to": null}], "evidence": "SK FBIA STALLION GAS SA RR", "reason": ""}
+{"key": "gabriel-ambp363010f", "brand": "Gabriel", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Gypsy", "year_from": null, "year_to": null}], "evidence": "MS GYPS-K GIRLING TYPE BRAKE PAD FR", "reason": ""}
+{"key": "gabriel-ambp363048f", "brand": "Gabriel", "action": "link", "links": [{"make": "Skoda", "model": "Laura", "year_from": null, "year_to": null}], "evidence": "SK LAUR OLD FR/AU A4 RR BRAKE PAD - WT SHIM", "reason": ""}
+{"key": "gabriel-ambp363049r", "brand": "Gabriel", "action": "link", "links": [{"make": "Skoda", "model": "Laura", "year_from": null, "year_to": null}], "evidence": "SK LAUR OLD BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363050r", "brand": "Gabriel", "action": "link", "links": [{"make": "Skoda", "model": "Laura", "year_from": null, "year_to": null}], "evidence": "SK LAUR NM BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363051r", "brand": "Gabriel", "action": "link", "links": [{"make": "Skoda", "model": "Laura", "year_from": null, "year_to": null}], "evidence": "SK LAUR BIG BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363062r", "brand": "Gabriel", "action": "none", "links": [], "evidence": "RN SCENIC 2.0 TD BRAKE PAD RR", "reason": "Renault Scenic: not known to be sold in India"}
+{"key": "gabriel-ambp363071f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "M&M M-HCK BRAKE PAD FR", "reason": "M&M M-HCK: code not decodable (Mahindra make only)"}
+{"key": "gabriel-ambp363102f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "TK HI-ACE BRAKE PAD FR", "reason": "Toyota Hiace: not sold in India"}
+{"key": "gabriel-ambp363121r", "brand": "Gabriel", "action": "none", "links": [], "evidence": "VV SC 90 BRAKE PAD - WT SHIM RR", "reason": "reading of the source text is not certain"}
+{"key": "gabriel-ambp363123f", "brand": "Gabriel", "action": "link", "links": [{"make": "Volvo", "model": "S40", "year_from": null, "year_to": null, "missing": true}], "evidence": "VV S40, V50 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363131f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "VV 740, 760 BRAKE PAD - WT SHIM FR", "reason": "Volvo 740/760: old model, not sold in India"}
+{"key": "gabriel-ambp363133r", "brand": "Gabriel", "action": "none", "links": [], "evidence": "VV SV 70/80 BRAKE PAD - WT SHIM RR", "reason": "reading of the source text is not certain"}
+{"key": "gabriel-ambp363134f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "VV 1 142/144/260 BRAKE PAD FR", "reason": "Volvo 142/144/260: old models, not sold in India"}
+{"key": "gabriel-ambp363138f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "VW MULTVAN BRAKE PAD FR", "reason": "VW Multivan: not sold in India"}
+{"key": "gabriel-ambp363150f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mitsubishi", "model": "Lancer", "year_from": null, "year_to": null}], "evidence": "MT CEDI BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363151r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mitsubishi", "model": "Lancer", "year_from": null, "year_to": null}], "evidence": "MT CEDI BRAKE PAD RR", "reason": ""}
+{"key": "gabriel-ambp363158f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB 123 BRAKE PAD - WT SHIM FR", "reason": "MB 123 is a W123 chassis code, not a model name in cars.yaml (pre-E-Class); ambiguous"}
+{"key": "gabriel-ambp363159f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "GLS", "year_from": null, "year_to": null}], "evidence": "MB GL320-3.0 TD BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363160r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "MB 204 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363161r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB E-350 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363162f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB VTO BRAKE PAD - WT SHIM FR", "reason": "MB VTO (Vito): not sold in India"}
+{"key": "gabriel-ambp363163r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "MB 203 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363164f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB E280 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363165f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "A-Class", "year_from": null, "year_to": null}], "evidence": "MB A60 1.5D 6/13 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363166r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB 124 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363167f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB 280 BRAKE PAD - WT SHIM FR", "reason": "MB 280: ambiguous chassis/model number"}
+{"key": "gabriel-ambp363168f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB AMG-07/15, 145 BRAKE PAD - WT SHIM FR", "reason": "MB AMG-07/15, 145: ambiguous"}
+{"key": "gabriel-ambp363169r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB 211 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363171f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB 211 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363172r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "A-Class", "year_from": null, "year_to": null}], "evidence": "MB A220/ 06/12 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363174f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "MB 180/ C280 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363177f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "GLE", "year_from": null, "year_to": null}], "evidence": "MB 350E, ML350 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363178r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB E350,4MATIC, E550 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363179f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "E-Class", "year_from": null, "year_to": null}], "evidence": "MB 124 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363180f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "MB C350 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363181f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "MB 203 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363182r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "GLE", "year_from": null, "year_to": null}], "evidence": "MB ML230 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363185f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "S-Class", "year_from": null, "year_to": null}], "evidence": "MB S350 TURBO BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363186f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB 190 BRAKE PAD - WT SHIM FR", "reason": "MB 190 (W201): not in cars.yaml, not clearly sold in India"}
+{"key": "gabriel-ambp363188r", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB 190 BRAKE PAD RR", "reason": "MB 190 (W201): not in cars.yaml, not clearly sold in India"}
+{"key": "gabriel-ambp363191f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MB 1.70 CDI VANEO BRAKE PAD - WT SHIM FR", "reason": "MB Vaneo: not sold in India"}
+{"key": "gabriel-ambp363192f", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "MB 204 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363193r", "brand": "Gabriel", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "GLS", "year_from": null, "year_to": null}], "evidence": "MB GL63AMG 7/12 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363199r", "brand": "Gabriel", "action": "none", "links": [], "evidence": "LR LND ROVER BRAKE PAD - WT SHIM RR", "reason": "LR LND ROVER: no model named"}
+{"key": "gabriel-ambp363219f", "brand": "Gabriel", "action": "link", "links": [{"make": "Jaguar", "model": "XK", "year_from": null, "year_to": null, "missing": true}], "evidence": "JG XKR03/06 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363222f", "brand": "Gabriel", "action": "none", "links": [], "evidence": "HM ISUZ MAX BRAKE PAD FR", "reason": "HM ISUZ MAX: Hindustan Motors Isuzu variant, model not decodable"}
+{"key": "gabriel-ambp363236r", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "5 Series", "year_from": null, "year_to": null}], "evidence": "BM 530I/D BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363237f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "2 Series", "year_from": null, "year_to": null}], "evidence": "BM 220D-F23 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363238f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "5 Series", "year_from": null, "year_to": null}], "evidence": "BM 550 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363243r", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}], "evidence": "BM E90 BRAKE PAD RR", "reason": ""}
+{"key": "gabriel-ambp363244f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}], "evidence": "BM F320 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363247r", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "1 Series", "year_from": null, "year_to": null}], "evidence": "BM F20 BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-ambp363249r", "brand": "Gabriel", "action": "none", "links": [], "evidence": "BM FN10 BRAKE PAD - WT SHIM RR", "reason": "BM FN10: code not decodable"}
+{"key": "gabriel-ambp363252f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "5 Series", "year_from": null, "year_to": null}, {"make": "BMW", "model": "7 Series", "year_from": null, "year_to": null}], "evidence": "BM 520I, 530I, 7E65, 730D, 745I BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363253f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "1 Series", "year_from": null, "year_to": null}], "evidence": "BM 130E BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363257f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "5 Series", "year_from": null, "year_to": null}], "evidence": "BM 535 D08/04 M5 BRAKE PAD - WT SHIM FR", "reason": ""}
+{"key": "gabriel-ambp363258f", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}], "evidence": "BM E90 BRAKE PAD FR", "reason": ""}
+{"key": "gabriel-ambp363259r", "brand": "Gabriel", "action": "link", "links": [{"make": "BMW", "model": "1 Series", "year_from": null, "year_to": null}], "evidence": "BM 120 I BRAKE PAD - WT SHIM RR", "reason": ""}
+{"key": "gabriel-amg58218", "brand": "Gabriel", "action": "link", "links": [{"make": "Volkswagen", "model": "Polo", "year_from": null, "year_to": null}], "evidence": "STALLION -VW PLO STRUT DAMPER GAS FR UNI", "reason": ""}
+{"key": "gabriel-amk07096", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MS CAR 98 GAS SA RR", "reason": "MS CAR 98: Maruti model not named (Car = generic)"}
+{"key": "gabriel-ams600795", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MS CAR 89 SA RR", "reason": "MS CAR 89: Maruti model not named (Car = generic)"}
+{"key": "gabriel-ams600821", "brand": "Gabriel", "action": "link", "links": [{"make": "Premier", "model": "Padmini", "year_from": null, "year_to": null}], "evidence": "PP FIAT TAXI SA FR", "reason": ""}
+{"key": "gabriel-ams700093", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MM STEERING DAMPER SA", "reason": "MM STEERING DAMPER: no model named"}
+{"key": "gabriel-ams700164", "brand": "Gabriel", "action": "none", "links": [], "evidence": "HM ISZ 1800 N SA RR", "reason": "HM ISZ 1800 N: Hindustan Motors Isuzu 1800 engine variant, model not named"}
+{"key": "gabriel-ams700190", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MM PSSGR TOURISTR SA FR", "reason": "MM PSSGR TOURISTR: Mahindra passenger Tourister (bus/van), not a listed car"}
+{"key": "gabriel-ams700367", "brand": "Gabriel", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": null, "year_to": null}], "evidence": "TM SIERA (V) SA FR", "reason": ""}
+{"key": "gabriel-ams700667", "brand": "Gabriel", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": null, "year_to": null}], "evidence": "TM SIERA SA FR", "reason": ""}
+{"key": "gabriel-ams700700", "brand": "Gabriel", "action": "link", "links": [{"make": "Premier", "model": "Padmini", "year_from": null, "year_to": null}], "evidence": "PP FIAT/PREMIER SA RR", "reason": ""}
+{"key": "gabriel-ams700704", "brand": "Gabriel", "action": "link", "links": [{"make": "Premier", "model": "Padmini", "year_from": null, "year_to": null}], "evidence": "PP FIAT (SD) SA RR", "reason": ""}
+{"key": "gabriel-ams700863", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MM UTILITY SA FR", "reason": "MM UTILITY: no model named"}
+{"key": "gabriel-ams700868", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MM UTILITY SA RR", "reason": "MM UTILITY: no model named"}
+{"key": "gabriel-ams800392", "brand": "Gabriel", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": null, "year_to": null}], "evidence": "TM SIERA (V) SA RR", "reason": ""}
+{"key": "gabriel-amsg14290", "brand": "Gabriel", "action": "none", "links": [], "evidence": "MM STEERING DAMPER NM SA", "reason": "MM STEERING DAMPER: no model named"}
+{"key": "gabriel-amsg700700", "brand": "Gabriel", "action": "link", "links": [{"make": "Premier", "model": "Padmini", "year_from": null, "year_to": null}], "evidence": "PP FIAT GAS SA RR", "reason": ""}
+{"key": "gabriel-amtr358041s", "brand": "Gabriel", "action": "none", "links": [], "evidence": "HY EN TIE ROD END LH & RH", "reason": "reading of the source text is not certain"}
+{"key": "gabriel-amw33017", "brand": "Gabriel", "action": "link", "links": [{"make": "Skoda", "model": "Fabia", "year_from": null, "year_to": null}], "evidence": "SK STALLION FBIA STRUT DAMPER W/O BK FR UNI", "reason": ""}
+{"key": "galio-gfeb023", "brand": "Galio", "action": "link", "links": [{"make": "MG", "model": "Comet EV", "year_from": null, "year_to": null}], "evidence": "GFX Car Body Cover for Tata Comet EV (printed make Tata is wrong; Comet EV is an MG)", "reason": ""}
+{"key": "galio-gftm068", "brand": "Galio", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Victoris", "year_from": 2025, "year_to": null}], "evidence": "Trunk Mat for Maruti Suzuki Victoris (2025 Onwards)", "reason": ""}
+{"key": "galio-glcm007", "brand": "Galio", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "e Vitara", "year_from": 2026, "year_to": null}, {"make": "Toyota", "model": "Urban Cruiser Ebella", "year_from": 2026, "year_to": null, "missing": true}], "evidence": "Maruti Suzuki E-Vitara (2026 Onwards) / Ebella (2026 Onwards)", "reason": ""}
+{"key": "galio-gllm062v", "brand": "Galio", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Victoris", "year_from": 2025, "year_to": null}], "evidence": "Floor Mats for Maruti Suzuki Victoris (2025 ONWARDS)", "reason": ""}
+{"key": "galio-gllm112", "brand": "Galio", "action": "link", "links": [{"make": "VinFast", "model": "VF 7", "year_from": 2025, "year_to": null}], "evidence": "Floor Mats for Vinfast VF7 (EV) (2025 Onwards)", "reason": ""}
+{"key": "galio-gllm113", "brand": "Galio", "action": "link", "links": [{"make": "VinFast", "model": "VF 6", "year_from": 2025, "year_to": null}], "evidence": "Floor Mats for Vinfast VF6 (EV) (2025 Onwards)", "reason": ""}
+{"key": "galio-gllm121a", "brand": "Galio", "action": "link", "links": [{"make": "Mahindra", "model": "XUV 7XO", "year_from": 2026, "year_to": null, "missing": true}], "evidence": "Floor Mats for Mahindra XUV 7XO (2026 Onwards)", "reason": ""}
+{"key": "galio-gllm121m", "brand": "Galio", "action": "link", "links": [{"make": "Mahindra", "model": "XUV 7XO", "year_from": 2026, "year_to": null, "missing": true}], "evidence": "Floor Mats for Mahindra XUV 7XO (2026 Onwards)", "reason": ""}
+{"key": "galio-gllm122a", "brand": "Galio", "action": "link", "links": [{"make": "Mahindra", "model": "XUV 7XO", "year_from": 2026, "year_to": null, "missing": true}], "evidence": "Floor Mats for Mahindra XUV 7XO (2026 Onwards)", "reason": ""}
+{"key": "galio-gllm122m", "brand": "Galio", "action": "link", "links": [{"make": "Mahindra", "model": "XUV 7XO", "year_from": 2026, "year_to": null, "missing": true}], "evidence": "Floor Mats for Mahindra XUV 7XO (2026 Onwards)", "reason": ""}
+{"key": "galio-gllm123", "brand": "Galio", "action": "link", "links": [{"make": "Mahindra", "model": "XEV 9S", "year_from": 2026, "year_to": null, "missing": true}], "evidence": "Floor Mats for Mahindra XEV 9S (2026 Onwards)", "reason": ""}
+{"key": "galio-ip008d", "brand": "Galio", "action": "none", "links": [], "evidence": "", "reason": "Itter aromatic car air freshener 100 gm: universal"}
+{"key": "lumax-007blatllh", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": 1997, "year_to": 2002}], "evidence": "B/L SERA TURBO LH", "reason": ""}
+{"key": "lumax-007blltl", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": 1997, "year_to": 2002}], "evidence": "BAL LENS TURBO SIERRA-LH", "reason": ""}
+{"key": "lumax-007blltr", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": 1997, "year_to": 2002}], "evidence": "B/L LENS TURBO SIERRA-RH", "reason": ""}
+{"key": "lumax-007rcatl", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": 1997, "year_to": 2002}], "evidence": "REAR COMB. LAMP ASSY SIERRA", "reason": ""}
+{"key": "lumax-007rcatr", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "REAR COMB. LAMP ASSY: no model printed (Sierra only on the sibling left-hand item)"}
+{"key": "lumax-007rcltl", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Sierra", "year_from": 1997, "year_to": 2002}], "evidence": "LENS REVERSE LAMP TURBO SIERRA LH", "reason": ""}
+{"key": "lumax-012hladml", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "H/L ASSY T/SAFARI DICOR", "reason": ""}
+{"key": "lumax-012hladmr", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "mn ey T/SAFARI DICOR", "reason": ""}
+{"key": "lumax-012hladwl", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "code only (012-HLA-DW*), no car printed"}
+{"key": "lumax-012hladwr", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "code only (012-HLA-DW*), no car printed"}
+{"key": "lumax-012rcadl", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "R/C ASSY T/SAFARI DICOR", "reason": ""}
+{"key": "lumax-012rcadr", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "R/C ASSY T/SAFARI DICOR", "reason": ""}
+{"key": "lumax-012rcudl", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": null, "year_to": null}], "evidence": "T/L UNIT SFRI DCOR W/O WIRE LH", "reason": ""}
+{"key": "lumax-012rcudr", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "T/L UNIT SFRI DCOR W/O", "reason": ""}
+{"key": "lumax-012rfld", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "REAR FOG LAMP SR DCORRH", "reason": ""}
+{"key": "lumax-012rfldl", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Safari", "year_from": 2005, "year_to": 2017}], "evidence": "REAR FOG LAMP SFRI DCOR LH", "reason": ""}
+{"key": "lumax-029hlul", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "H/L UNIT CAR 800CC Y5A LH", "reason": ""}
+{"key": "lumax-029lla", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "no car printed (M/FACELIFT only)"}
+{"key": "lumax-030fcl", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "LENS FRONT COMB MARUTI: make only"}
+{"key": "lumax-044hlutvrt3l", "brand": "Lumax", "action": "link", "links": [{"make": "Chevrolet", "model": "Tavera", "year_from": null, "year_to": null}], "evidence": "HA UNIT TAVERA T-3-LH"}
+{"key": "lumax-044hlutvrt3r", "brand": "Lumax", "action": "link", "links": [{"make": "Chevrolet", "model": "Tavera", "year_from": null, "year_to": null}], "evidence": "H/L UNIT TAVERA T-3-RH", "reason": ""}
+{"key": "lumax-044platr", "brand": "Lumax", "action": "link", "links": [{"make": "Chevrolet", "model": "Tavera", "year_from": null, "year_to": null}], "evidence": "PARKING LAMP ASSY TVRA RH", "reason": ""}
+{"key": "lumax-046fflsrr", "brand": "Lumax", "action": "link", "links": [{"make": "Mahindra", "model": "Scorpio", "year_from": null, "year_to": null}], "evidence": "FOG LAMP SCRP REF WT BLB RH", "reason": ""}
+{"key": "lumax-073barledrb", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073barlwoprb", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073barlwoprb24", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073pas", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073pas24v", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revga", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revgb", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revgp", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revled2f", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revma", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revma24v", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revmb", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revmr", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revmua", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revmub", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-073revmur", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-074relmua", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-074relmub", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-075dlar", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "truck/bus/utility auxiliary lamp (reverse light, danger lamp, bar light, PA system): no car named"}
+{"key": "lumax-081hlu10t2r", "brand": "Lumax", "action": "none", "links": [], "evidence": "HA UNIT 1107-2 RH", "reason": "reading of the source text is not certain"}
+{"key": "lumax-081rcagndi10r", "brand": "Lumax", "action": "link", "links": [{"make": "Hyundai", "model": "Grand i10", "year_from": null, "year_to": null}], "evidence": "R/C LAMP ASSY GRND [10-RH", "reason": ""}
+{"key": "lumax-081rcagndiol", "brand": "Lumax", "action": "link", "links": [{"make": "Hyundai", "model": "Grand i10", "year_from": null, "year_to": null}], "evidence": "R/C LAMP ASSY GRND 110-LH", "reason": ""}
+{"key": "lumax-081rcugndi10l", "brand": "Lumax", "action": "link", "links": [{"make": "Hyundai", "model": "Grand i10", "year_from": null, "year_to": null}], "evidence": "R/C LAMP UNIT GRND 10-LH", "reason": ""}
+{"key": "lumax-081rcur", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "T/L ASSY STR: shorthand STR not decodable"}
+{"key": "lumax-082hlut2l", "brand": "Lumax", "action": "link", "links": [{"make": "Hyundai", "model": "Accent", "year_from": null, "year_to": null}], "evidence": "HA UNIT ACNT T-2 W/O MTR LH"}
+{"key": "lumax-082hlut2r", "brand": "Lumax", "action": "link", "links": [{"make": "Hyundai", "model": "Accent", "year_from": 1999, "year_to": 2012}], "evidence": "H/L UNIT ACNT T-2 W/O MTR RH", "reason": ""}
+{"key": "lumax-129hlaspsoblbl", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "S-Presso", "year_from": null, "year_to": null}], "evidence": "H/L ASSY S-PRSO WITH BULB LH", "reason": ""}
+{"key": "lumax-131hlabll", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "code only (131-HLA-BL-L), no car printed"}
+{"key": "lumax-131hlablr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "H/L ASSY SWFT BEZEL BLK W/O MOT RH", "reason": ""}
+{"key": "lumax-131hlabml", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "H/L SWFT BEZEL BLKMTRLH", "reason": ""}
+{"key": "lumax-131hlabmr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "H/L SWET BEZEL BLK MTR RH", "reason": ""}
+{"key": "lumax-131hlaml", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "H/L SWFT T-2 WT MTR LH", "reason": ""}
+{"key": "lumax-131hlawml", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "H/L SWFT T-2 W/O MTR LH", "reason": ""}
+{"key": "lumax-131hlawmld", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "HL SZ SWFT TY2 W/O MOTOR LH", "reason": ""}
+{"key": "lumax-131hlawmr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "H/L SWFT T-2 W/O MTR RH", "reason": ""}
+{"key": "lumax-131hlawmrd", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Swift", "year_from": null, "year_to": null}], "evidence": "HL SZ SWFT TY2 W/O MOTOR RH IDES", "reason": ""}
+{"key": "lumax-132rcaxl619bsl", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "REAR COMB. ASSY XL6-19", "reason": ""}
+{"key": "lumax-132rcaxl619bsr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "132-RCA-XL6-19-BSR", "reason": ""}
+{"key": "lumax-132rcaxl619upl", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "132-RCA-XL6-19-UPL", "reason": ""}
+{"key": "lumax-132rcaxl619upr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "REAR COMB. ASSY XL6-19 UPPER SIDE RH", "reason": ""}
+{"key": "lumax-132rcaxl6nmbsl", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "REAR COMB.ASSY XL6 N/M BODY SIDE LH", "reason": ""}
+{"key": "lumax-132rcaxl6nmtsl", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "REAR COMBASSY: no car printed"}
+{"key": "lumax-132rcaxl6nmtsr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "REAR COMB.ASSY XL6 N/M", "reason": ""}
+{"key": "lumax-132rcaxl6nmupl", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "REAR COMB.ASSY XL6 N/M", "reason": ""}
+{"key": "lumax-132rcaxl6nmupr", "brand": "Lumax", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "XL6", "year_from": null, "year_to": null}], "evidence": "REAR COMB.ASSY XL6 N/M", "reason": ""}
+{"key": "lumax-148hlajzl", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "H/L ASSY JAZZ L 2015", "reason": ""}
+{"key": "lumax-148hlajzr", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "H/L ASSY JAZZ R 2015", "reason": ""}
+{"key": "lumax-148rcajazuprl", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "R/C ASSY JAZZ UPER SIDE LH", "reason": ""}
+{"key": "lumax-148rcajbl", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2009, "year_to": 2013}], "evidence": "RC ASSY WT BULB HND JZ LH", "reason": ""}
+{"key": "lumax-148rcajzl", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "T/L ASSY JAZZ L 2015", "reason": ""}
+{"key": "lumax-148rcajzr", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "T/L ASSY JAZZ R 2015", "reason": ""}
+{"key": "lumax-148rcujzl", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "T/L UNIT JAZZ L 2015", "reason": ""}
+{"key": "lumax-148rcujzr", "brand": "Lumax", "action": "link", "links": [{"make": "Honda", "model": "Jazz", "year_from": 2015, "year_to": 2015}], "evidence": "T/L UNIT JAZZ R 2015", "reason": ""}
+{"key": "lumax-149blarrpjrh", "brand": "Lumax", "action": "none", "links": [], "evidence": "", "reason": "149-BLA-RR-PJ: PJ not decodable with certainty (Pajero?)"}
+{"key": "lumax-o11tlal", "brand": "Lumax", "action": "link", "links": [{"make": "Tata", "model": "Sumo", "year_from": 2005, "year_to": 2017}], "evidence": "TAIL LAMP ASSY LH TATA SUMO", "reason": ""}
+{"key": "ngk-izfr6h11", "brand": "NGK", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29019120", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29019138", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29019255", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29019715", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29022160", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29022162", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29032653", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29046146", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29046147", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29046217", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049103", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049123", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049126", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049197", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049214", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049226", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049228", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29049233", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29050032", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29066260", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29066278", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29066702", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29067859", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29932500", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29932982", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "tvs-girling-29937392", "brand": "TVS Girling", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "uno-minda-af2002el", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2009fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2010fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2017pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2018pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2020fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2024fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2025fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2032pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2034pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2038pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2040pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2041pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2046pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2048pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2049pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2050pm", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2058fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2059fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2061fo", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2071pu", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2074pu", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2076pu", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "air filter by code only, no car named"}
+{"key": "uno-minda-af2088pu", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Engine Air Filter for Mahindra Gusto", "reason": "Mahindra Gusto is a scooter"}
+{"key": "uno-minda-br1003", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "Car Brake Pad for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-br1803", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "Car Brake Pad for Mahindra Polo (printed make Mahindra is wrong; Polo is a Volkswagen)", "reason": "reading of the source text is not certain"}
+{"key": "uno-minda-er3800l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-er3800r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-er4000lbh", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-er5500ls", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-er8500l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-er8500r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-er9000lbh", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erb3800l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erb3800r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erb8000l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erb8000r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erb9500l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erd4500l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erd4500r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erd5000", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erd5500", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erd6500l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk3800l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk3800r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk5500l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk5500lbh", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk8000l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk8000r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-erk9500l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-ery3800l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-ery8000l", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-ery8000r", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "battery for \"Car\" (generic), no car named"}
+{"key": "uno-minda-ff5049m", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "Fog Lamp for MARUTI MARUTI: make only"}
+{"key": "uno-minda-hl0071md", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "Head Light for Mahindra DI Series: engine/tractor series, no car"}
+{"key": "uno-minda-hl5194", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "Head Light-MFR for SUZUKI SAMURAI (Samurai = Gypsy export name)", "reason": "reading of the source text is not certain"}
+{"key": "uno-minda-hl55015a", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "Head Light ASSEMBLY for MARUTI 800 TYPE-IV", "reason": ""}
+{"key": "uno-minda-hl5528am", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Head Light for Mahindra Yuvraj/ Agni", "reason": "Mahindra Yuvraj is a tractor"}
+{"key": "uno-minda-hl5541bm", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1312/1516", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5541m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1312/1516", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5542m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1312/1516", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5544bm", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1312", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5544dmd", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for Tata 609", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5606a", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA HYVA", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5606m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA HYVA", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5659hm", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA MARCOPOLO", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-hl5668am", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Head Light ... for JCB 4DX", "reason": "JCB backhoe loader"}
+{"key": "uno-minda-hl5668m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Head Light ... for JCB 4DX", "reason": "JCB backhoe loader"}
+{"key": "uno-minda-il70005", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-il70006", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-il70012", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA MARCOPOLO", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-il70012a", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA MARCOPOLO", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-il7015m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1210", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-il7016m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1210", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-il7047", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-il7055", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-il7056", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-il7078m", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "for HONDA HONDA: make only"}
+{"key": "uno-minda-il7080m", "brand": "Uno Minda", "action": "none", "links": [], "evidence": "", "reason": "for TOYOTA TOYOTA: make only"}
+{"key": "uno-minda-il7090m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "for TATA 1516", "reason": "Tata truck/bus model"}
+{"key": "uno-minda-rv1206l", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Rear View Mirror for Suzuki Gixxer", "reason": "Suzuki Gixxer is a two-wheeler"}
+{"key": "uno-minda-rv1207r", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Rear View Mirror Assembly for Suzuki Intruder", "reason": "Suzuki Intruder is a two-wheeler"}
+{"key": "uno-minda-td5016u", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Indicator for Suzuki Max 100", "reason": "Suzuki Max 100 is a two-wheeler"}
+{"key": "uno-minda-tl6511", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-tl67011m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Tail Light for Mahindra Alfa", "reason": "Mahindra Alfa is a three-wheeler"}
+{"key": "uno-minda-tl6709m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Indicator for Mahindra Sarpanch", "reason": "Mahindra Sarpanch is a tractor"}
+{"key": "uno-minda-tp7103", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-tp7104", "brand": "Uno Minda", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Maruti 800", "year_from": null, "year_to": null}], "evidence": "for Maruti Suzuki 800", "reason": ""}
+{"key": "uno-minda-tp7141m", "brand": "Uno Minda", "action": "drop", "links": [], "evidence": "Indicator for Mahindra Sarpanch", "reason": "Mahindra Sarpanch is a tractor"}
+{"key": "valeo-207460", "brand": "Valeo", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "valeo-207466", "brand": "Valeo", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "valeo-207510", "brand": "Valeo", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "valeo-207548", "brand": "Valeo", "action": "none", "links": [], "evidence": "", "reason": "make/segment (CAR, MUV / SUV) or engine only, no car model named"}
+{"key": "zip-za0805", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-za4002", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-za4034", "brand": "ZIP", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Super Carry", "year_from": null, "year_to": null}], "evidence": "AIR FILTER SUPER CARRY DIESEL", "reason": ""}
+{"key": "zip-za4036", "brand": "ZIP", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Super Carry", "year_from": null, "year_to": null}], "evidence": "AIR FILTER SUPER CARRY CNG / PETROL", "reason": ""}
+{"key": "zip-za4047", "brand": "ZIP", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Super Carry", "year_from": null, "year_to": null}], "evidence": "AIR FILTER SUPER CARRY T-2", "reason": ""}
+{"key": "zip-za4114", "brand": "ZIP", "action": "link", "links": [{"make": "Hyundai", "model": "Terracan", "year_from": null, "year_to": null}], "evidence": "... TERRACAN", "reason": ""}
+{"key": "zip-za4161", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-za4208", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Maxximo", "year_from": null, "year_to": null}], "evidence": "AIR FILTER MAXXIMO", "reason": ""}
+{"key": "zip-za4209", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Gio", "year_from": null, "year_to": null}], "evidence": "AIR FILTER GIO", "reason": ""}
+{"key": "zip-za4216", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Jeeto", "year_from": null, "year_to": null}], "evidence": "AIR FILTER JEETO", "reason": ""}
+{"key": "zip-za4218", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Supro", "year_from": null, "year_to": null}], "evidence": "AIR FILTER SUPRO", "reason": ""}
+{"key": "zip-za4265", "brand": "ZIP", "action": "link", "links": [{"make": "Chevrolet", "model": "Trailblazer", "year_from": null, "year_to": null}], "evidence": "... TRAILBLAZER", "reason": ""}
+{"key": "zip-za4452", "brand": "ZIP", "action": "link", "links": [{"make": "Force", "model": "Traveller", "year_from": null, "year_to": null}], "evidence": "AIR FILTER TRAVELLER CRDI PU CLOSED BOTTOM", "reason": ""}
+{"key": "zip-za4501", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-za4553", "brand": "ZIP", "action": "link", "links": [{"make": "Hindustan Motors", "model": "Contessa", "year_from": null, "year_to": null}, {"make": "Hindustan Motors", "model": "Ambassador", "year_from": null, "year_to": null}], "evidence": "AIR FILTER CONTESSA / ISUZU / NOVA / RTV (Nova = Ambassador Nova)", "reason": ""}
+{"key": "zip-za8402", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Veero", "year_from": null, "year_to": null, "missing": true}], "evidence": "AIR FILTER VEERO", "reason": ""}
+{"key": "zip-za9069", "brand": "ZIP", "action": "link", "links": [{"make": "Ashok Leyland", "model": "Dost", "year_from": null, "year_to": null}], "evidence": "AIR FILTER DOST", "reason": ""}
+{"key": "zip-za9072", "brand": "ZIP", "action": "link", "links": [{"make": "Ashok Leyland", "model": "Dost", "year_from": null, "year_to": null}], "evidence": "AIR FILTER BADA DOST BS-6", "reason": ""}
+{"key": "zip-za9073", "brand": "ZIP", "action": "link", "links": [{"make": "Ashok Leyland", "model": "Dost", "year_from": null, "year_to": null}], "evidence": "AIR FILTER DOST BS-6", "reason": ""}
+{"key": "zip-zc6028", "brand": "ZIP", "action": "link", "links": [{"make": "Tata", "model": "Xenon", "year_from": null, "year_to": null}], "evidence": "CABIN FILTER XENON", "reason": ""}
+{"key": "zip-zc6029", "brand": "ZIP", "action": "link", "links": [{"make": "Tata", "model": "Xenon", "year_from": null, "year_to": null}], "evidence": "CABIN FILTER XENON 3LTR.", "reason": ""}
+{"key": "zip-zc6060", "brand": "ZIP", "action": "link", "links": [{"make": "Hyundai", "model": "Terracan", "year_from": null, "year_to": null}], "evidence": "... TERRACAN", "reason": ""}
+{"key": "zip-zc6118", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Alturas G4", "year_from": null, "year_to": null}], "evidence": "CABIN FILTER ALTURAS", "reason": ""}
+{"key": "zip-zc6136", "brand": "ZIP", "action": "link", "links": [{"make": "Chevrolet", "model": "Trailblazer", "year_from": null, "year_to": null}], "evidence": "... TRAILBLAZER", "reason": ""}
+{"key": "zip-zc6601", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "CABIN FILTER LAND ROVER: make only"}
+{"key": "zip-zc6916", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "F40 = BMW 1 Series (2019) chassis code, model not sold in India"}
+{"key": "zip-zc6917", "brand": "ZIP", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}], "evidence": "ACTIVATED CARBON CABIN FILTER G-20 (G20 = 3 Series)", "reason": ""}
+{"key": "zip-zc6943", "brand": "ZIP", "action": "link", "links": [{"make": "Mercedes-Benz", "model": "GLE", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "GLS", "year_from": null, "year_to": null}, {"make": "Mercedes-Benz", "model": "C-Class", "year_from": null, "year_to": null}], "evidence": "CABIN FILTER W-166/ X-166 / W-205/ W-164 (W166/W164 = ML/GLE, X166 = GL/GLS, W205 = C-Class)", "reason": ""}
+{"key": "zip-zd0751", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "DIESEL FILTER MINI DOOR: no specific Mini model"}
+{"key": "zip-zd3031", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zd3037", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zd3038", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zd3039", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zd3044", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zd3045", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zd3137", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Jeeto", "year_from": null, "year_to": null}, {"make": "Mahindra", "model": "Supro", "year_from": null, "year_to": null}], "evidence": "DIESEL FILTER JEETO / SUPRO", "reason": ""}
+{"key": "zip-zd3141", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Supro", "year_from": null, "year_to": null}], "evidence": "DIESEL FILTER SUPRO BS-6", "reason": ""}
+{"key": "zip-zd3952", "brand": "ZIP", "action": "link", "links": [{"make": "BMW", "model": "3 Series", "year_from": null, "year_to": null}, {"make": "BMW", "model": "X1", "year_from": null, "year_to": null}, {"make": "BMW", "model": "X3", "year_from": null, "year_to": null}, {"make": "BMW", "model": "X4", "year_from": null, "year_to": null}], "evidence": "DIESEL FILTER E-90/E-91/ E-92/ E-93/ E-84/ F-25/ F-26 (E9x = 3 Series, E84 = X1, F25 = X3, F26 = X4)", "reason": ""}
+{"key": "zip-zk8001", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zk8002", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zk8003", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo0701", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "OIL FILTER GC 1000 / FIAT: model not decodable"}
+{"key": "zip-zo1002", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo1004", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo1104", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo1132", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Maxximo", "year_from": null, "year_to": null}], "evidence": "OIL FILTER MAXXIMO O/M", "reason": ""}
+{"key": "zip-zo1134", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Gio", "year_from": null, "year_to": null}], "evidence": "OIL FILTER GIO", "reason": ""}
+{"key": "zip-zo1135", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo1136", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Jeeto", "year_from": null, "year_to": null}], "evidence": "OIL FILTER JEETO", "reason": ""}
+{"key": "zip-zo1169", "brand": "ZIP", "action": "link", "links": [{"make": "Chevrolet", "model": "Trailblazer", "year_from": null, "year_to": null}], "evidence": "... TRAILBLAZER", "reason": ""}
+{"key": "zip-zo1234", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "OIL FILTER PREMIER: make only"}
+{"key": "zip-zo1301", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo1303", "brand": "ZIP", "action": "link", "links": [{"make": "Force", "model": "Traveller", "year_from": null, "year_to": null}], "evidence": "OIL FILTER TEMPO TRAVELLER (PAPER TYPE)", "reason": ""}
+{"key": "zip-zo1304", "brand": "ZIP", "action": "link", "links": [{"make": "Force", "model": "Traveller", "year_from": null, "year_to": null}], "evidence": "OIL FILTER FORCE TRAVELLER", "reason": ""}
+{"key": "zip-zo1333", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zo1362", "brand": "ZIP", "action": "link", "links": [{"make": "Hindustan Motors", "model": "Contessa", "year_from": null, "year_to": null}], "evidence": "OIL FILTER ISUZU / CONTESSA", "reason": ""}
+{"key": "zip-zo9005", "brand": "ZIP", "action": "link", "links": [{"make": "Ashok Leyland", "model": "Dost", "year_from": null, "year_to": null}], "evidence": "OIL FILTER DOST", "reason": ""}
+{"key": "zip-zo9006", "brand": "ZIP", "action": "link", "links": [{"make": "Ashok Leyland", "model": "Dost", "year_from": null, "year_to": null}], "evidence": "OIL FILTER DOST N/M", "reason": ""}
+{"key": "zip-zo9120", "brand": "ZIP", "action": "link", "links": [{"make": "Mahindra", "model": "Veero", "year_from": null, "year_to": null, "missing": true}], "evidence": "OIL FILTER VEERO", "reason": ""}
+{"key": "zip-zp2001", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zp2002", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zp2003", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "PETROL FILTER VAN TYPE-2: generic \"Van\", ambiguous (Omni/Eeco)"}
+{"key": "zip-zp2016", "brand": "ZIP", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Super Carry", "year_from": null, "year_to": null}], "evidence": "PETROL FILTER SUPER CARRY", "reason": ""}
+{"key": "zip-zp2023", "brand": "ZIP", "action": "link", "links": [{"make": "Maruti Suzuki", "model": "Super Carry", "year_from": null, "year_to": null}], "evidence": "PETROL FILTER SUPER CARRY T-2", "reason": ""}
+{"key": "zip-zp2361", "brand": "ZIP", "action": "link", "links": [{"make": "Hindustan Motors", "model": "Contessa", "year_from": null, "year_to": null}], "evidence": "PETROL FILTER CONTESSA", "reason": ""}
+{"key": "zip-zr9997", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "universal AC desiccant pouch, no car named"}
+{"key": "zip-zr9998", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "universal AC desiccant pouch, no car named"}
+{"key": "zip-zr9999", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "universal AC desiccant pouch, no car named"}
+{"key": "zip-zs1042", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zs1043", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zs1047", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zs1048", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}
+{"key": "zip-zt8122", "brand": "ZIP", "action": "none", "links": [], "evidence": "", "reason": "filter by code/engine/type only (no car model named)"}

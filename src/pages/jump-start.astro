@@ -161,12 +161,13 @@ const facts = [
 
   .facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
   .fact dd { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--text); }
-  .mark { width: 6px; height: 6px; background: var(--accent); flex-shrink: 0; }
+  .mark { width: 6px; height: 6px; background: var(--text-muted); flex-shrink: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .form { display: grid; gap: 16px; padding-block: 18px 24px; }
   .col-car, .col-send { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .sel {
     appearance: none; padding-right: 36px;
@@ -214,6 +215,7 @@ const facts = [
 
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .call-list :global(.btn-call) { min-height: 48px; font-size: 15px; padding-inline: 8px; }
+  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (max-width: 480px) {
     .enq-compact :global(.opt) { display: none; }

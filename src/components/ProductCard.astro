@@ -29,7 +29,7 @@ const { product: p, settings, eager = false, chips = 2 } = Astro.props;
   .facts { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; }
   .top { display: flex; flex-direction: column; gap: 2px; }
   .name { font-size: 18px; font-weight: 500; letter-spacing: -0.4px; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .brand { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); order: -1; }
+  .brand { font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 13px; letter-spacing: 0; color: var(--text-muted); order: -1; }
   @media (hover: hover) {
     .card:hover .name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
   }

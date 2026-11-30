@@ -1,29 +1,29 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 9871
-- Removed: 1030
+- Removed: 1055
   - two-wheeler: 463
   - truck or bus: 204
-  - not a car part: 140
+  - not a car part: 165
   - segment not stated by the source: 85
   - drum or bulk pack: 76
   - three-wheeler: 31
   - tractor: 31
-- Sellable items kept: 8841
-- Products after unifying options: 7937 (784 have options, 1632 options in all)
-- Products linked to at least one car model: 5267; marked 'any car' (oils, bulbs by type, horns...): 1891; no car link: 779
-- Car makes: 46; models: 376; models with at least one product: 299
+- Sellable items kept: 8816
+- Products after unifying options: 7908 (769 have options, 1602 options in all)
+- Products linked to at least one car model: 5600; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 436
+- Car makes: 46; models: 376; models with at least one product: 312
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| Engine Oil & Fluids | Engine Oil | 199 |
+| Engine Oil & Fluids | Engine Oil | 180 |
 | Engine Oil & Fluids | Additives & Other Fluids | 86 |
 | Engine Oil & Fluids | Gear Oil | 29 |
 | Engine Oil & Fluids | Coolant | 11 |
 | Engine Oil & Fluids | Brake Fluid | 9 |
-| Filters | Air Filters | 413 |
+| Filters | Air Filters | 412 |
 | Filters | Cabin Filters | 285 |
 | Filters | Oil Filters | 190 |
 | Filters | Fuel Filters | 181 |
@@ -35,25 +35,25 @@
 | Brakes | Brake Shoes | 53 |
 | Brakes | Brake Discs | 44 |
 | Batteries | Car Batteries | 217 |
-| Suspension & Steering | Struts | 451 |
-| Suspension & Steering | Tie Rod Ends | 310 |
-| Suspension & Steering | Control Arms | 224 |
+| Suspension & Steering | Struts | 448 |
+| Suspension & Steering | Tie Rod Ends | 312 |
+| Suspension & Steering | Control Arms | 237 |
 | Suspension & Steering | Shock Absorbers | 213 |
-| Suspension & Steering | Bushes | 210 |
+| Suspension & Steering | Bushes | 211 |
+| Suspension & Steering | Suspension Parts | 166 |
 | Suspension & Steering | Mounts | 166 |
-| Suspension & Steering | Suspension Parts | 165 |
-| Suspension & Steering | Ball Joints | 133 |
+| Suspension & Steering | Ball Joints | 135 |
 | Suspension & Steering | Stabiliser Links | 115 |
-| Suspension & Steering | Steering Parts | 77 |
+| Suspension & Steering | Steering Parts | 75 |
 | Suspension & Steering | Suspension Kits | 18 |
 | Suspension & Steering | Springs | 13 |
-| Lighting | Headlights | 234 |
-| Lighting | Tail Lights | 207 |
-| Lighting | Bulbs | 175 |
-| Lighting | Indicators & Other Lamps | 141 |
+| Lighting | Headlights | 220 |
+| Lighting | Tail Lights | 206 |
+| Lighting | Bulbs | 176 |
+| Lighting | Indicators & Other Lamps | 135 |
 | Lighting | Fog Lamps | 82 |
 | Lighting | LED Bulbs | 45 |
-| Lighting | Lamp Lenses & Reflectors | 6 |
+| Lighting | Lamp Lenses & Reflectors | 5 |
 | Ignition | Spark Plugs | 223 |
 | Clutch | Clutch Cables & Cylinders | 95 |
 | Belts & Pulleys | Fan & Drive Belts | 820 |
@@ -62,7 +62,7 @@
 | Electricals | Horns | 58 |
 | Electricals | Sensors | 7 |
 | Electricals | Relays, Switches & Fuses | 2 |
-| Mirrors | Side Mirrors | 16 |
+| Mirrors | Side Mirrors | 14 |
 | Car Accessories | Floor Mats | 279 |
 | Car Accessories | Other Accessories | 84 |
 | Car Accessories | Car Covers | 35 |
@@ -78,15 +78,15 @@
 
 | brand | products | with car link |
 |---|---|---|
-| Auto Koi | 1254 | 1000 |
+| Auto Koi | 1271 | 1180 |
 | Optibelt | 1147 | 0 |
-| Gabriel | 1142 | 1056 |
-| ZIP | 751 | 678 |
-| Bosch | 660 | 571 |
-| Lumax | 545 | 441 |
-| Uno Minda | 504 | 361 |
+| Gabriel | 1139 | 1105 |
+| ZIP | 751 | 714 |
+| Bosch | 660 | 585 |
+| Lumax | 542 | 479 |
+| Uno Minda | 483 | 371 |
 | TVS Girling | 454 | 428 |
-| Galio | 315 | 247 |
+| Galio | 315 | 253 |
 | Valeo | 243 | 232 |
 | Liqui Moly | 162 | 0 |
 | Amaron | 112 | 52 |
@@ -94,14 +94,14 @@
 | Exide | 98 | 58 |
 | Blaupunkt | 81 | 0 |
 | NGK | 68 | 67 |
-| Mobil | 50 | 0 |
 | Motul | 43 | 0 |
 | Servo | 37 | 6 |
 | Philips | 37 | 21 |
+| Mobil | 35 | 0 |
 | Amaron Hi-Life | 27 | 0 |
 | Hella | 24 | 0 |
 | Bardahl | 23 | 0 |
-| Castrol | 23 | 1 |
+| Castrol | 20 | 1 |
 | Champion | 16 | 16 |
-| Shell | 15 | 0 |
+| Shell | 14 | 0 |
 | Delphi | 2 | 0 |

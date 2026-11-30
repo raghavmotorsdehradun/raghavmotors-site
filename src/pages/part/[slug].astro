@@ -33,7 +33,7 @@ let description: string | undefined;
 if (p) {
   const fits = p.isUniversal ? 'Fits all cars' : [...new Set(p.fitments.map(fitmentShort))].slice(0, 3).join(', ');
   description = [
-    p.name + (p.partNumber ? `, part no. ${p.partNumber}` : ''),
+    p.name + (p.partNumber && !p.name.includes(p.partNumber) ? `, part no. ${p.partNumber}` : ''),
     fits ? `Fits ${fits.replace(/^Fits /, '')}` : null,
     `Ask on WhatsApp or call ${settings.shop_name}, Dehradun`,
   ].filter(Boolean).join('. ') + '.';
@@ -48,7 +48,7 @@ const long = !!p && p.name.length > 48;
 ) : (
   <Base
     settings={settings}
-    title={p.name + (p.partNumber ? ` ${p.partNumber}` : '')}
+    title={p.name + (p.partNumber && !p.name.includes(p.partNumber) ? ` ${p.partNumber}` : '')}
     description={description}
     ogImage={p.images[0]?.src}
     ogType="product"
@@ -60,7 +60,7 @@ const long = !!p && p.name.length > 48;
     barProductId={p.id}
   >
     <div class="wrap product">
-      <div class="media"><ProductGallery images={p.images} name={p.name} /></div>
+      <div class="media"><ProductGallery images={p.images} name={p.name} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}</div>
 
       <div class="info">
         <section class="head" aria-labelledby="pname">
@@ -94,14 +94,12 @@ const long = !!p && p.name.length > 48;
 
           <div class="stock">
             <StockLabel stock={p.stock} settings={settings} size="md" />
-            <span class="ask-note">Ask on WhatsApp for price and availability</span>
           </div>
 
           <div class="actions">
             <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} />
             <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
           </div>
-          <p class="t-label note">WhatsApp opens with the part name, number and this link already typed.</p>
         </section>
 
         {p.description && (
@@ -129,7 +127,7 @@ const long = !!p && p.name.length > 48;
 
     {related.length > 0 && (
       <section class="related" aria-labelledby="rel-h">
-        <h2 id="rel-h" class="h2 wrap">Goes with</h2>
+        <h2 id="rel-h" class="h2 wrap">Related parts</h2>
         <ul class="scroller" role="list">
           {related.map((r) => <li><ProductCard product={r} settings={settings} chips={1} /></li>)}
         </ul>
@@ -155,15 +153,15 @@ const long = !!p && p.name.length > 48;
   .crumb { font-size: 14px; color: var(--text-muted); }
   .crumb a { color: var(--text-2); }
   .crumb a { display: inline-block; padding-block: 12px; margin-block: -12px; }
-  .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -1.4px; overflow-wrap: anywhere; text-wrap: balance; }
-  .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -1.1px; }
+  .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -0.7px; overflow-wrap: anywhere; text-wrap: balance; }
+  .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -0.55px; }
   .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
   .optlist { display: flex; flex-wrap: wrap; gap: 8px; }
   .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); }
   .optpn { font-size: 12px; color: var(--text-muted); }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
-  .ask-note { font-size: 13px; color: var(--text-muted); }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+  @media (max-width: 359px) { .actions { grid-template-columns: auto minmax(0, 1fr); gap: 6px; } }
   .actions :global(a) { min-height: 54px; }
   .note { line-height: 1.45; }
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
@@ -185,7 +183,7 @@ const long = !!p && p.name.length > 48;
     .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: start; padding-top: 32px; }
     .media { margin-inline: 0; position: sticky; top: calc(var(--header-h) + 16px); }
     .info { padding-top: 0; }
-    .name { font-size: 44px; letter-spacing: -1.8px; }
+    .name { font-size: 44px; letter-spacing: -0.9px; }
     .name.long { font-size: 32px; }
     .scroller { max-width: calc(var(--max-w) + 2 * var(--gutter)); margin-inline: auto; }
     /* Desktop: the related cards share the content width instead of running past the gutter. */

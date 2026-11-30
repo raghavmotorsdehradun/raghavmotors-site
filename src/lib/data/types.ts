@@ -60,6 +60,8 @@ export interface ProductSummary {
   fitNote?: string | null;
   /** The one pack size, when there is only one (e.g. "1 L"). */
   packLabel?: string | null;
+  /** Caption under the photo when it is shared by a product family (e.g. "Representative photo"). */
+  photoNote?: string | null;
 }
 
 export interface ProductDetail extends ProductSummary {

@@ -40,3 +40,9 @@ def write(slug, records):
     with out.open("w") as f:
         for r in records: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(slug, len(records), "->", out)
+
+def jget(url, headers=None):
+    import json as _j
+    t = fetch(url, headers=headers or [])
+    try: return _j.loads(t)
+    except Exception: return None

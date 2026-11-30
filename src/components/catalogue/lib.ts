@@ -106,12 +106,12 @@ export function topModels(items: ProductSummary[], n = 2): string[] {
   return [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n).map(([k]) => k);
 }
 
-/** "Brake pads for Swift and Dzire and more": specific, no superlatives. */
+/** "Brake pads for Swift, Dzire and more": specific, no superlatives. */
 export function listingTitle(name: string, items: ProductSummary[], car: string | null): string {
   if (car) return `${name} for ${car}`;
   const models = topModels(items);
   if (models.length === 0) return name;
-  return `${name} for ${models.join(' and ')} and more`;
+  return `${name} for ${models.join(', ')} and more`;
 }
 
 export function carName(c: CarPick): string {
