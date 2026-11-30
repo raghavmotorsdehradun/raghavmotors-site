@@ -1400,7 +1400,7 @@
 "variant_key": "auto-koi-kgmf8018"
 },
 "auto-koi-kgmf8019": {
-"product_id": "auto-koi-kgmf8019",
+"product_id": "auto-koi-kgmf8018",
 "variant_key": "auto-koi-kgmf8019"
 },
 "auto-koi-kgmf8020": {
@@ -1420,7 +1420,7 @@
 "variant_key": "auto-koi-kgmf8023"
 },
 "auto-koi-kgmf8024": {
-"product_id": "auto-koi-kgmf8024",
+"product_id": "auto-koi-kgmf8023",
 "variant_key": "auto-koi-kgmf8024"
 },
 "auto-koi-kgmf8025": {
@@ -1540,7 +1540,7 @@
 "variant_key": "auto-koi-khmf2022"
 },
 "auto-koi-khmf2023": {
-"product_id": "auto-koi-khmf2023",
+"product_id": "auto-koi-khmf2022",
 "variant_key": "auto-koi-khmf2023"
 },
 "auto-koi-khmf2024": {
@@ -1692,7 +1692,7 @@
 "variant_key": "auto-koi-khmf2064"
 },
 "auto-koi-khmf2065": {
-"product_id": "auto-koi-khmf2065",
+"product_id": "auto-koi-khmf2064",
 "variant_key": "auto-koi-khmf2065"
 },
 "auto-koi-khmf2067": {
@@ -1772,7 +1772,7 @@
 "variant_key": "auto-koi-khmf2087"
 },
 "auto-koi-khmf2088": {
-"product_id": "auto-koi-khmf2088",
+"product_id": "auto-koi-khmf2087",
 "variant_key": "auto-koi-khmf2088"
 },
 "auto-koi-khmf2089": {
@@ -1864,7 +1864,7 @@
 "variant_key": "auto-koi-khsf5010"
 },
 "auto-koi-khsf5011": {
-"product_id": "auto-koi-khsf5011",
+"product_id": "auto-koi-khsf5010",
 "variant_key": "auto-koi-khsf5011"
 },
 "auto-koi-khsf5012": {
@@ -1900,7 +1900,7 @@
 "variant_key": "auto-koi-khsf5019"
 },
 "auto-koi-khsf5020": {
-"product_id": "auto-koi-khsf5020",
+"product_id": "auto-koi-khsf5019",
 "variant_key": "auto-koi-khsf5020"
 },
 "auto-koi-khsf5021": {
@@ -1968,7 +1968,7 @@
 "variant_key": "auto-koi-khsf5036"
 },
 "auto-koi-khsf5037": {
-"product_id": "auto-koi-khsf5037",
+"product_id": "auto-koi-khsf5036",
 "variant_key": "auto-koi-khsf5037"
 },
 "auto-koi-khsf5038": {
@@ -1976,7 +1976,7 @@
 "variant_key": "auto-koi-khsf5038"
 },
 "auto-koi-khsf5039": {
-"product_id": "auto-koi-khsf5039",
+"product_id": "auto-koi-khsf5038",
 "variant_key": "auto-koi-khsf5039"
 },
 "auto-koi-khsf5040": {
@@ -1984,7 +1984,7 @@
 "variant_key": "auto-koi-khsf5040"
 },
 "auto-koi-khsf5041": {
-"product_id": "auto-koi-khsf5041",
+"product_id": "auto-koi-khsf5040",
 "variant_key": "auto-koi-khsf5041"
 },
 "auto-koi-khsf5042": {
@@ -2060,7 +2060,7 @@
 "variant_key": "auto-koi-khsf5061"
 },
 "auto-koi-khsf5062": {
-"product_id": "auto-koi-khsf5062",
+"product_id": "auto-koi-khsf5061",
 "variant_key": "auto-koi-khsf5062"
 },
 "auto-koi-khsf5063": {
@@ -2168,7 +2168,7 @@
 "variant_key": "auto-koi-kmgf13505"
 },
 "auto-koi-kmgf13506": {
-"product_id": "auto-koi-kmgf13506",
+"product_id": "auto-koi-kmgf13505",
 "variant_key": "auto-koi-kmgf13506"
 },
 "auto-koi-kmmf3000": {
@@ -2336,7 +2336,8 @@
 "variant_key": "auto-koi-kmmf3041"
 },
 "auto-koi-kmmf3042": {
-"removed": "not a car part (Mahindra Loadking is a truck, not a car or light pick-up)"
+"product_id": "auto-koi-kmmf3042",
+"variant_key": "auto-koi-kmmf3042"
 },
 "auto-koi-kmmf3043": {
 "product_id": "auto-koi-kmmf3043",
@@ -2507,7 +2508,7 @@
 "variant_key": "auto-koi-kmmf3086"
 },
 "auto-koi-kmmf3087": {
-"product_id": "auto-koi-kmmf3087",
+"product_id": "auto-koi-kmmf3086",
 "variant_key": "auto-koi-kmmf3087"
 },
 "auto-koi-kmmf3088": {
@@ -2515,7 +2516,7 @@
 "variant_key": "auto-koi-kmmf3088"
 },
 "auto-koi-kmmf3089": {
-"product_id": "auto-koi-kmmf3089",
+"product_id": "auto-koi-kmmf3088",
 "variant_key": "auto-koi-kmmf3089"
 },
 "auto-koi-kmmf3090": {
@@ -2555,7 +2556,8 @@
 "variant_key": "auto-koi-kmmf3099"
 },
 "auto-koi-kmmf3100": {
-"removed": "not a car part (Mahindra Loadking is a truck, not a car or light pick-up)"
+"product_id": "auto-koi-kmmf3100",
+"variant_key": "auto-koi-kmmf3100"
 },
 "auto-koi-kmmf3109": {
 "product_id": "auto-koi-kmmf3109",
@@ -5613,7 +5615,7 @@
 "variant_key": "auto-koi-krpf14583"
 },
 "auto-koi-krpf14584": {
-"product_id": "auto-koi-krpf14584",
+"product_id": "auto-koi-krpf14583",
 "variant_key": "auto-koi-krpf14584"
 },
 "auto-koi-krpf14585": {
@@ -5993,7 +5995,7 @@
 "variant_key": "auto-koi-ktaf10026"
 },
 "auto-koi-ktaf10027": {
-"product_id": "auto-koi-ktaf10027",
+"product_id": "auto-koi-ktaf10026",
 "variant_key": "auto-koi-ktaf10027"
 },
 "auto-koi-ktaf10032": {
@@ -6081,7 +6083,7 @@
 "variant_key": "auto-koi-ktaf10052"
 },
 "auto-koi-ktaf10053": {
-"product_id": "auto-koi-ktaf10053",
+"product_id": "auto-koi-ktaf10052",
 "variant_key": "auto-koi-ktaf10053"
 },
 "auto-koi-ktaf10054": {
@@ -6109,7 +6111,7 @@
 "variant_key": "auto-koi-ktaf10061"
 },
 "auto-koi-ktaf10062": {
-"product_id": "auto-koi-ktaf10062",
+"product_id": "auto-koi-ktaf10061",
 "variant_key": "auto-koi-ktaf10062"
 },
 "auto-koi-ktaf10063": {
@@ -6177,7 +6179,7 @@
 "variant_key": "auto-koi-ktaf10078"
 },
 "auto-koi-ktaf10079": {
-"product_id": "auto-koi-ktaf10079",
+"product_id": "auto-koi-ktaf10078",
 "variant_key": "auto-koi-ktaf10079"
 },
 "auto-koi-ktaf10080": {
@@ -6281,7 +6283,7 @@
 "variant_key": "auto-koi-ktaf10107"
 },
 "auto-koi-ktaf10108": {
-"product_id": "auto-koi-ktaf10108",
+"product_id": "auto-koi-ktaf10107",
 "variant_key": "auto-koi-ktaf10108"
 },
 "auto-koi-ktaf10109": {

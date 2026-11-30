@@ -1,17 +1,17 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 9871
-- Removed: 1032
+- Removed: 1030
   - two-wheeler: 463
   - truck or bus: 204
-  - not a car part: 142
+  - not a car part: 140
   - segment not stated by the source: 85
   - drum or bulk pack: 76
   - three-wheeler: 31
   - tractor: 31
-- Sellable items kept: 8839
-- Products after unifying options: 7933 (767 have options, 1598 options in all)
-- Products linked to at least one car model: 5447; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 614
+- Sellable items kept: 8841
+- Products after unifying options: 7915 (787 have options, 1638 options in all)
+- Products linked to at least one car model: 5266; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 777
 - Car makes: 46; models: 376; models with at least one product: 299
 
 ## Products per category
@@ -36,15 +36,15 @@
 | Brakes | Brake Discs | 44 |
 | Batteries | Car Batteries | 217 |
 | Suspension & Steering | Struts | 448 |
-| Suspension & Steering | Tie Rod Ends | 312 |
-| Suspension & Steering | Control Arms | 237 |
+| Suspension & Steering | Tie Rod Ends | 310 |
+| Suspension & Steering | Control Arms | 224 |
 | Suspension & Steering | Shock Absorbers | 213 |
-| Suspension & Steering | Bushes | 211 |
-| Suspension & Steering | Suspension Parts | 166 |
-| Suspension & Steering | Mounts | 166 |
-| Suspension & Steering | Ball Joints | 135 |
+| Suspension & Steering | Bushes | 210 |
+| Suspension & Steering | Suspension Parts | 165 |
+| Suspension & Steering | Mounts | 165 |
+| Suspension & Steering | Ball Joints | 133 |
 | Suspension & Steering | Stabiliser Links | 115 |
-| Suspension & Steering | Steering Parts | 75 |
+| Suspension & Steering | Steering Parts | 77 |
 | Suspension & Steering | Suspension Kits | 18 |
 | Suspension & Steering | Springs | 13 |
 | Lighting | Headlights | 234 |
@@ -78,7 +78,7 @@
 
 | brand | products | with car link |
 |---|---|---|
-| Auto Koi | 1271 | 1180 |
+| Auto Koi | 1253 | 999 |
 | Optibelt | 1147 | 0 |
 | Gabriel | 1139 | 1055 |
 | ZIP | 751 | 678 |
