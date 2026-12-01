@@ -22,16 +22,20 @@ function fillStrips() {
     if (none) none.hidden = !!car;
     const name = el.querySelector<HTMLElement>('[data-mc-name]');
     if (name && car) name.textContent = carLabel(car);
-    const fit = el.querySelector<HTMLElement>('[data-mc-fit]');
+    // product page: the label says whether the part is listed for the car ("Fits" / "Not listed for")
+    const k = el.querySelector<HTMLElement>('[data-mc-k]');
     const box = document.querySelector<HTMLElement>('[data-wa-car]');
-    if (fit && car && box && box.dataset.universal !== '1') {
+    if (k && car && el.dataset.fit === '1' && box && box.dataset.universal !== '1') {
       let rows: FitRow[] = [];
       try { rows = JSON.parse(box.dataset.fits || '[]'); } catch { /* ignore */ }
       const ok = fitsCar(car, rows);
-      fit.textContent = ok ? 'Fits your car' : 'Not listed for your car. Ask us to check.';
-      fit.classList.toggle('yes', ok);
-      fit.hidden = false;
-    } else if (fit) fit.hidden = true;
+      k.textContent = ok ? 'Fits' : 'Not listed for';
+      k.classList.toggle('no', !ok);
+      k.classList.add('fitk');
+      // the fit word takes room on the line, so the name is the model only ("Fits Swift")
+      if (name) name.textContent = carLabel(car, true);
+      el.querySelector('[data-mc-has]')?.setAttribute('aria-label', ok ? `Fits my car, ${carLabel(car)}. Change` : `Not listed for my car, ${carLabel(car)}. Ask us to check. Change`);
+    }
     el.hidden = false;
   });
 }
