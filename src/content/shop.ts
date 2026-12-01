@@ -15,10 +15,15 @@ export const story = {
     { mark: '2000', text: 'Raghav Motors, started by our father' },
     { mark: 'Today', text: 'Run by his son, the third generation' },
   ],
-  /** Home "range" block: owner's own facts, no price talk (QA COPY-03). */
-  rangeTitle: 'Genuine parts and approved makers',
-  range:
-    "Genuine parts, or parts from company-approved makers, budget to premium. Tell us your car and we'll help you pick.",
+  /** Home "range" block: owner's own facts (genuine + company-approved makers, budget to premium),
+   *  no price talk (QA COPY-03), never where parts come from. */
+  rangeEyebrow: 'Two kinds of part',
+  rangeTitle: 'Genuine, or from an approved maker',
+  rangeKinds: [
+    { name: 'Genuine', text: "The carmaker's own part, the same kind your car was built with." },
+    { name: 'Approved maker', text: 'Made by companies the carmakers approve, from budget to premium.' },
+  ],
+  range: "Not sure which one you need? Tell us your car and where you drive it, in town, on the highway or up in the hills, and we'll help you choose.",
 } as const;
 
 /** Where parts go. Dehradun first: delivered. The rest: sent. */

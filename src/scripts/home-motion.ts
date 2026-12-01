@@ -15,12 +15,14 @@
  *   (no grid: removed with the option A refresh)
  *   band     the category band (Marquee) fades out in the last 90px before the header
  *   words    lift at -0.18x and are faded out by the time the headline would reach the header
- * RANGE (DiscFeature.astro): the disc turns 0.12deg per px scrolled, the rig rises 28px against
- *   the scroll across the screen and grows 4%; the glow follows.
+ * RANGE (DiscFeature.astro): a 3D brake assembly. Exploded parts close up along the axle as the
+ *   block reaches the middle of the screen (disc spinning), then the pads clamp, the friction ring
+ *   glows and the spin slows; part tags follow their parts while apart.
  * WORKSHOP BAND: the headline slides in from the right and settles on the left edge (64px / 180px).
  * FEATURED: the photo drifts +-20px against the scroll.
  */
 import { docTop, f1, f3, onScroll, prog } from './scroll-engine';
+import { TAGS, layerZ, project, tilt, type LayerName } from '../components/home/brake-geometry';
 
 const q = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s) as T | null;
 
@@ -99,26 +101,71 @@ if (hero) {
   });
 }
 
-/* ---------- range: the brake disc, calmer ---------- */
+/* ---------- range: the brake assembly ---------- */
+// Exploded parts slide together along the axle as the block rises to the middle of the screen,
+// the disc spinning; then the pads clamp, the friction ring glows and the spin slows. Geometry is
+// shared with the static frame (brake-geometry.ts); here lengths are px (fractions x d).
 const df = q('[data-df]');
 if (df) {
-  const rig = q('[data-df-rig]', df);
-  const disc = q('[data-df-disc]', df);
+  const persp = q('[data-df-persp]', df);
+  const stage = q('[data-df-stage]', df);
   const glow = q('[data-df-glow]', df);
+  const heat = q('[data-df-heat]', df);
+  const layers = [...df.querySelectorAll<HTMLElement>('[data-ly]')].map((el) => ({
+    el, n: el.dataset.ly as LayerName, spin: el.hasAttribute('data-spin'),
+  }));
+  const tags = [...df.querySelectorAll<HTMLElement>('[data-tag]')].map((el) => ({
+    el, t: TAGS.find((t) => t.id === el.dataset.tag)!,
+  }));
   let mid = 0;
   let half = 1;
+  let d = 236;
+  let A = 0.08;   // clamp starts (rel); a little earlier on wide screens, where the art sits beside the text
+  let B = 0.4;    // clamp complete
+  const SLOW = 0.12; // spin speed left once clamped
+  // spin angle = integral of speed over scroll: 1 until A, easing linearly to SLOW at B
+  const travel = (rel: number) => {
+    if (rel <= A) return rel - A;
+    const t = Math.min(rel, B) - A;
+    let v = t - ((1 - SLOW) * t * t) / (2 * (B - A));
+    if (rel > B) v += (rel - B) * SLOW;
+    return v;
+  };
   onScroll(df, (y, vh) => {
-    // -1 (block below the screen) .. 0 (centred) .. 1 (above)
-    const rel = Math.max(-1, Math.min(1, (y + vh / 2 - mid) / (vh / 2 + half)));
-    const near = 1 - Math.abs(rel);
-    if (rig) rig.style.transform = `translate3d(0,${f1(rel * -28)}px,0) scale(${f3(0.96 + near * 0.08)})`;
-    if (disc) disc.style.transform = `rotate(${f1((y + vh - mid) * 0.12)}deg)`;
-    if (glow) glow.style.opacity = f3(0.5 + near * 0.5);
+    const span = vh / 2 + half;
+    // -1 (art below the screen) .. 0 (centred) .. 1 (above)
+    const rel = Math.max(-1, Math.min(1, (y + vh / 2 - mid) / span));
+    const a = prog(rel, -0.5, A);
+    const e = 1 - a * a * (3 - 2 * a);
+    const cl = prog(rel, A, B);
+    const c = 1 - (1 - cl) * (1 - cl);
+    const hot = 0.85 * c * (1 - prog(rel, 0.6, 0.95));
+    const ang = travel(rel) * span * 0.5;
+    const tl = tilt(e);
+    const ry = tl.ry + rel * 6;
+    if (persp) persp.style.transform = `translate3d(0,${f1(rel * -22)}px,0)`;
+    if (stage) stage.style.transform = `rotateX(${f3(tl.rx)}deg) rotateY(${f3(ry)}deg)`;
+    for (const l of layers) {
+      const zz = layerZ(l.n, e, c) * d;
+      l.el.style.transform = l.spin ? `translateZ(${f1(zz)}px) rotate(${f1(ang)}deg)` : `translateZ(${f1(zz)}px)`;
+    }
+    if (heat) heat.style.opacity = f3(hot);
+    const tagOp = f3(prog(e, 0.12, 0.55));
+    for (const g of tags) {
+      const p = project(g.t.x, g.t.y, layerZ(g.t.layer, e, c), tl.rx, ry);
+      g.el.style.translate = `${f1(p.x * d)}px ${f1(p.y * d)}px`;
+      g.el.style.opacity = tagOp;
+    }
+    if (glow) glow.style.opacity = f3(0.45 + (1 - Math.abs(rel)) * 0.35 + hot * 0.2);
   }, () => {
     const art = df.querySelector('.art') ?? df;
     const r = art.getBoundingClientRect();
     mid = r.top + window.scrollY + r.height / 2;
     half = r.height / 2;
+    d = persp?.offsetWidth || d;
+    const wide = window.innerWidth >= 768;
+    A = wide ? -0.04 : 0.08;
+    B = wide ? 0.3 : 0.4;
   });
 }
 

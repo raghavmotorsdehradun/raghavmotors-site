@@ -1,70 +1,189 @@
 ---
 /**
- * The brake disc from the first dark hero, moved lower on the home page as the visual of the
- * "range" block (owner: "the earlier one was also nice, so we can use it somewhere").
- * Calmer than it was in the hero: as the block crosses the screen the disc turns slowly, rises a
- * little against the scroll and grows slightly; the lime caliper rides with it and does not spin.
- * Motion: src/scripts/home-motion.ts ([data-df], [data-df-rig], [data-df-disc]).
- * No JS / reduced motion: a still disc at rest.
+ * Home "range" block: genuine parts and approved makers, with a working brake assembly.
+ *
+ * The art is a CSS 3D scene built from flat SVG layers (hub, disc rear plate, vanes, cross-drilled
+ * front face, pads, caliper). As the block comes up the screen the exploded parts slide together
+ * along the axle while the disc spins; near the middle of the screen the pads clamp, the disc's
+ * friction ring glows hot and the spin slows. Name tags ride next to each part while it is apart.
+ * Geometry: ./brake-geometry.ts (shared with the motion). Motion: src/scripts/home-motion.ts.
+ * No JS / reduced motion: a still, half-exploded parts diagram with its tags.
  */
 import DiscArt from './DiscArt.astro';
 import Icon from '../Icon.astro';
 import { routes } from '../../lib/routes';
 import { story } from '../../content/shop';
+import { LAYERS, PERSP, STATIC_E, TAGS, layerZ, project, tilt, type LayerName } from './brake-geometry';
 
-interface Props { names: string[] }
-const { names } = Astro.props;
-const list = names.slice(0, 3);
-const kinds = list.length ? `${list.join(', ')} and more` : '';
+/** Category names (kept for the page's call; the block no longer lists them). */
+interface Props { names?: string[] }
+
+const r = (n: number) => +n.toFixed(4);
+const t0 = tilt(STATIC_E);
+const z = (n: LayerName) => `translateZ(calc(var(--d) * ${r(layerZ(n, STATIC_E, 0))}))`;
+const stageT = `rotateX(${t0.rx}deg) rotateY(${t0.ry}deg)`;
+const tags = TAGS.map((t) => {
+  const p = project(t.x, t.y, layerZ(t.layer, STATIC_E, 0), t0.rx, t0.ry);
+  return { ...t, tr: `calc(var(--d) * ${r(p.x)}) calc(var(--d) * ${r(p.y)})` };
+});
+
+/** Annular sector path in the 400 x 400 drawing (angles in degrees, 0 = 3 o'clock, clockwise). */
+const sector = (r1: number, r2: number, a1: number, a2: number) => {
+  const p = (rad: number, a: number) => {
+    const t = (a * Math.PI) / 180;
+    return `${(200 + rad * Math.cos(t)).toFixed(1)} ${(200 + rad * Math.sin(t)).toFixed(1)}`;
+  };
+  return `M${p(r1, a1)} A${r1} ${r1} 0 0 1 ${p(r1, a2)} L${p(r2, a2)} A${r2} ${r2} 0 0 0 ${p(r2, a1)} Z`;
+};
+const vanes = Array.from({ length: 36 }, (_, i) => {
+  const a = (i * 10 * Math.PI) / 180;
+  const b = ((i * 10 + 9) * Math.PI) / 180;
+  return `M${(200 + 116 * Math.cos(a)).toFixed(1)} ${(200 + 116 * Math.sin(a)).toFixed(1)} L${(200 + 186 * Math.cos(b)).toFixed(1)} ${(200 + 186 * Math.sin(b)).toFixed(1)}`;
+}).join(' ');
+const studs = Array.from({ length: 5 }, (_, j) => {
+  const b = ((j * 72 - 90) * Math.PI) / 180;
+  return { x: (200 + 62 * Math.cos(b)).toFixed(1), y: (200 + 62 * Math.sin(b)).toFixed(1) };
+});
+const padBack = sector(146, 200, -67, -23);
+const padFace = sector(152, 194, -64, -26);
+const calBody = sector(142, 214, -70, -20);
+const polar = (rad: number, a: number) => ({ x: (200 + rad * Math.cos((a * Math.PI) / 180)).toFixed(1), y: (200 + rad * Math.sin((a * Math.PI) / 180)).toFixed(1) });
+const l1 = polar(164, -64);
+const l2 = polar(164, -26);
+const calLine = `M${l1.x} ${l1.y} A164 164 0 0 1 ${l2.x} ${l2.y}`;
+const calBolts = [polar(194, -60), polar(194, -30)];
 ---
 <section class="wrap df" data-df aria-labelledby="h-range">
   <div class="art" aria-hidden="true">
     <div class="glow" data-df-glow></div>
-    <div class="rig" data-df-rig>
-      <div class="disc" data-df-disc><DiscArt uid="df" /></div>
-      <svg class="caliper" viewBox="0 0 400 400" focusable="false">
-        <defs>
-          <linearGradient id="df-cal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#E4FF6A" />
-            <stop offset="0.55" stop-color="#D4F542" />
-            <stop offset="1" stop-color="#8FA824" />
-          </linearGradient>
-        </defs>
-        <!-- annular sector, r 150..212, -68deg..-22deg (upper right) -->
-        <path d="M256.2 61.0 A150 150 0 0 1 339.1 143.8 L396.6 120.6 A212 212 0 0 0 279.4 3.4 Z" fill="url(#df-cal)" />
-        <path d="M272.8 50.8 A166 166 0 0 1 349.2 127.2" fill="none" stroke="#0B0B0C" stroke-opacity="0.35" stroke-width="2" />
-        <circle cx="309.5" cy="43.6" r="7" fill="#0B0B0C" opacity="0.55" />
-        <circle cx="356.4" cy="90.5" r="7" fill="#0B0B0C" opacity="0.55" />
-      </svg>
+    <div class="persp" data-df-persp style={`perspective: calc(var(--d) * ${PERSP})`}>
+      <div class="stage" data-df-stage style={`transform: ${stageT}`}>
+        <div class="ly" data-ly="calBack" style={`transform: ${z('calBack')}`}>
+          <svg viewBox="0 0 400 400" focusable="false"><path d={calBody} fill="#5E6E1B" /></svg>
+        </div>
+        <div class="ly" data-ly="hub" data-spin style={`transform: ${z('hub')}`}>
+          <svg viewBox="0 0 400 400" focusable="false">
+            <defs><radialGradient id="bk-hub" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#6A6D70" /><stop offset="1" stop-color="#1E1F21" /></radialGradient></defs>
+            <circle cx="200" cy="200" r="104" fill="url(#bk-hub)" />
+            <circle cx="200" cy="200" r="104" fill="none" stroke="#8C8F92" stroke-width="1" opacity="0.5" />
+            <circle cx="200" cy="200" r="40" fill="#141516" />
+            <circle cx="200" cy="200" r="22" fill="#45484B" />
+            {studs.map((s) => <g><circle cx={s.x} cy={s.y} r="11" fill="#141516" /><circle cx={s.x} cy={s.y} r="7" fill="#B9BCBF" /></g>)}
+          </svg>
+        </div>
+        <div class="ly" data-ly="padIn" style={`transform: ${z('padIn')}`}>
+          <svg viewBox="0 0 400 400" focusable="false"><path d={padBack} fill="#7E8184" /><path d={padFace} fill="#2B2724" /></svg>
+        </div>
+        <div class="ly" data-ly="back" data-spin style={`transform: ${z('back')}`}>
+          <svg viewBox="0 0 400 400" focusable="false">
+            <circle cx="200" cy="200" r="191" fill="#3C3E41" />
+            <circle cx="200" cy="200" r="191" fill="none" stroke="#6C6F72" stroke-width="2" />
+            <circle cx="200" cy="200" r="112" fill="#1C1D1F" />
+          </svg>
+        </div>
+        <div class="ly" data-ly="vanes" data-spin style={`transform: ${z('vanes')}`}>
+          <svg viewBox="0 0 400 400" focusable="false">
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#18191B" stroke-width="72" />
+            <path d={vanes} stroke="#7A7D80" stroke-width="5" stroke-linecap="round" fill="none" />
+            <circle cx="200" cy="200" r="188" fill="none" stroke="#55585B" stroke-width="3" />
+          </svg>
+        </div>
+        <div class="ly" data-ly="front" data-spin style={`transform: ${z('front')}`}><DiscArt uid="df" /></div>
+        <div class="ly heat" data-ly="heat" data-df-heat style={`transform: ${z('heat')}`}>
+          <svg viewBox="0 0 400 400" focusable="false">
+            <defs>
+              <radialGradient id="bk-heat" cx="200" cy="200" r="196" gradientUnits="userSpaceOnUse">
+                <stop offset="0.6" stop-color="#FF5A1F" stop-opacity="0" />
+                <stop offset="0.74" stop-color="#FF6A2B" stop-opacity="0.55" />
+                <stop offset="0.86" stop-color="#FFB347" stop-opacity="0.75" />
+                <stop offset="0.97" stop-color="#FF5A1F" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="196" fill="url(#bk-heat)" />
+          </svg>
+        </div>
+        <div class="ly" data-ly="padOut" style={`transform: ${z('padOut')}`}>
+          <svg viewBox="0 0 400 400" focusable="false"><path d={padFace} fill="#2B2724" /><path d={padBack} fill="#7E8184" opacity="0.9" /></svg>
+        </div>
+        <div class="ly cal" data-ly="calFront" style={`transform: ${z('calFront')}`}>
+          <svg viewBox="0 0 400 400" focusable="false">
+            <defs>
+              <linearGradient id="df-cal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E4FF6A" />
+                <stop offset="0.55" stop-color="#D4F542" />
+                <stop offset="1" stop-color="#8FA824" />
+              </linearGradient>
+            </defs>
+            <path d={calBody} fill="url(#df-cal)" />
+            <path d={calLine} fill="none" stroke="#0B0B0C" stroke-opacity="0.35" stroke-width="2" />
+            {calBolts.map((b) => <circle cx={b.x} cy={b.y} r="7" fill="#0B0B0C" opacity="0.55" />)}
+          </svg>
+        </div>
+      </div>
+      <ul class="tags" role="list">
+        {tags.map((t) => (
+          <li class="tag" data-tag={t.id} style={`translate: ${t.tr}`}><span class="dot"></span>{t.label}</li>
+        ))}
+      </ul>
     </div>
   </div>
   <div class="txt">
+    <p class="eyebrow mono">{story.rangeEyebrow}</p>
     <h2 id="h-range" class="t-section">{story.rangeTitle}<span class="accent">.</span></h2>
-    <p class="lede">{story.range}{kinds && <>{' '}{kinds}.</>}</p>
+    <dl class="kinds">
+      {story.rangeKinds.map((k) => (
+        <div class="kind">
+          <dt>{k.name}</dt>
+          <dd>{k.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="lede">{story.range}</p>
     <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
   </div>
 </section>
 
 <style>
-  .df { padding-top: var(--section-gap); display: grid; gap: 8px; overflow-x: clip; content-visibility: auto; contain-intrinsic-size: auto 720px; }
-  .art { position: relative; height: 320px; margin-inline: calc(var(--gutter) * -1); overflow: hidden; --d: 280px; }
+  .df { padding-top: var(--section-gap); display: grid; gap: 8px; overflow-x: clip; content-visibility: auto; contain-intrinsic-size: auto 820px; }
+  .art { position: relative; height: 340px; margin-inline: calc(var(--gutter) * -1); overflow: hidden; --d: 236px; }
   .glow {
     position: absolute; inset: 0;
     background: radial-gradient(closest-side, rgba(255, 238, 210, 0.16), rgba(255, 238, 210, 0.04) 60%, rgba(11, 11, 12, 0) 100%);
     pointer-events: none; will-change: opacity;
   }
-  .rig { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform; }
-  .disc { position: absolute; inset: 0; will-change: transform; }
-  .disc :global(svg) { width: 100%; height: 100%; }
-  .caliper { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55)); }
+  .persp { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); perspective-origin: 50% 50%; }
+  .stage { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+  .ly { position: absolute; inset: 0; will-change: transform; backface-visibility: visible; }
+  .ly :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+  .cal { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55)); }
+  .heat { opacity: 0; will-change: transform, opacity; }
+  .tags { list-style: none; margin: 0; padding: 0; position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .tag {
+    position: absolute; left: 0; top: 0; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-2); will-change: translate, opacity;
+  }
+  .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(212, 245, 66, 0.18); flex: none; }
+  /* tags sit on their side of the part, text pointing away from the centre */
+  .tag[data-tag='hub'] { transform: translate(-50%, 10px); flex-direction: column; gap: 4px; }
+  .tag[data-tag='disc'] { transform: translate(calc(-100% + 3px), -50%); flex-direction: row-reverse; }
+  .tag[data-tag='pads'] { transform: translate(-3px, -50%); }
+  .tag[data-tag='caliper'] { transform: translate(-3px, -50%); }
+
   .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; margin: 0; }
+  .kinds { margin: 4px 0 0; width: 100%; max-width: 46ch; border-top: 1px solid var(--line); }
+  .kind { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .kind dt { font-weight: 600; color: var(--text); font-size: 17px; letter-spacing: 0.01em; }
+  .kind dd { margin: 0; color: var(--text-2); }
   .lede { color: var(--text-2); max-width: 42ch; }
-  @media (max-width: 374px) { .art { height: 290px; --d: 250px; } }
+  @media (max-width: 374px) { .art { height: 310px; --d: 212px; } .tag { font-size: 11px; } }
   @media (min-width: 768px) {
     .df { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .art { order: 2; height: 460px; margin-inline: 0; --d: min(380px, 40vw); overflow: visible; }
+    .art { order: 2; height: 480px; margin-inline: 0; --d: min(320px, 32vw); overflow: visible; }
     .txt { gap: 18px; }
+    .kind { grid-template-columns: 15ch 1fr; gap: 16px; padding: 16px 0; }
     .lede { font-size: var(--t-lede); }
   }
-  @media (min-width: 1200px) { .art { height: 540px; --d: 460px; } }
+  @media (min-width: 1200px) { .art { height: 560px; --d: 380px; } .tag { font-size: 13px; } }
 </style>
