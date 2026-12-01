@@ -15,12 +15,11 @@ export const story = {
     { mark: '2000', text: 'Raghav Motors, started by our father' },
     { mark: 'Today', text: 'Run by his son, the third generation' },
   ],
-  /** Home "range" block: wide range per category, basic to premium, carmaker genuine too.
-   *  Plain words only: no "approved maker", no price talk (QA COPY-03), never where parts come from. */
-  rangeEyebrow: 'Every budget',
-  rangeTitle: 'A wide range in every category',
-  range: 'Brands from basic to premium for every part, including genuine parts from the carmaker.',
-  rangeTiers: ['Basic', 'Premium', 'Genuine'],
+  /** Home "range" block (owner, 1 Dec 2026: many brands per part, from everyday to premium, and
+   *  company-genuine parts too; plain words, no "approved maker", no price talk, never where parts
+   *  come from). The brand names line is built from src/content/brands.ts. */
+  rangeTitle: 'Pick the brand that suits you',
+  rangeGenuine: 'plus genuine company parts.',
 } as const;
 
 /** Where parts go. Dehradun first: delivered. The rest: sent. */

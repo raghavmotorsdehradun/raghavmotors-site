@@ -1,6 +1,6 @@
 ---
 /**
- * Home "range" block: wide range, basic to premium and genuine, with a working brake assembly.
+ * Home "range" block: many brands per part plus genuine company parts, with a working brake assembly.
  *
  * The art is a CSS 3D scene built from flat SVG layers (hub, disc rear plate, vanes, cross-drilled
  * front face, pads, caliper). As the block comes up the screen the exploded parts slide together
@@ -13,11 +13,15 @@ import DiscArt from './DiscArt.astro';
 import Icon from '../Icon.astro';
 import { routes } from '../../lib/routes';
 import { story } from '../../content/shop';
+import { brandLogos } from '../../content/brands';
 import { LAYERS, PERSP, STATIC_E, TAGS, layerZ, project, tilt, type LayerName } from './brake-geometry';
 
 /** Category names (kept for the page's call; the block no longer lists them). */
 interface Props { names?: string[] }
 
+const named = ['Bosch', 'Lumax', 'Uno Minda', 'Amaron', 'Castrol'].filter((n) => brandLogos.some((b) => b.name === n));
+const more = brandLogos.length - named.length;
+const brandLine = `${named.join(', ')}${more > 0 ? ` and ${more} more` : ''}, ${story.rangeGenuine}`;
 const r = (n: number) => +n.toFixed(4);
 const t0 = tilt(STATIC_E);
 const z = (n: LayerName) => `translateZ(calc(var(--d) * ${r(layerZ(n, STATIC_E, 0))}))`;
@@ -128,19 +132,15 @@ const calBolts = [polar(194, -60), polar(194, -30)];
     </div>
   </div>
   <div class="txt">
-    <p class="eyebrow mono">{story.rangeEyebrow}</p>
     <h2 id="h-range" class="t-section">{story.rangeTitle}<span class="accent">.</span></h2>
-    <p class="lede">{story.range}</p>
-    <ul class="tiers mono" aria-label="Brands we keep">
-      {story.rangeTiers.map((t) => <li>{t}</li>)}
-    </ul>
+    <p class="lede">{brandLine}</p>
     <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
   </div>
 </section>
 
 <style>
-  .df { padding-top: var(--section-gap); display: grid; gap: 8px; overflow-x: clip; content-visibility: auto; contain-intrinsic-size: auto 820px; }
-  .art { position: relative; height: 340px; margin-inline: calc(var(--gutter) * -1); overflow: hidden; --d: 236px; }
+  .df { padding-top: var(--section-gap); display: grid; gap: 4px; overflow-x: clip; content-visibility: auto; contain-intrinsic-size: auto 560px; }
+  .art { position: relative; height: 272px; margin-inline: calc(var(--gutter) * -1); overflow: hidden; --d: 190px; }
   .glow {
     position: absolute; inset: 0;
     background: radial-gradient(closest-side, rgba(255, 238, 210, 0.16), rgba(255, 238, 210, 0.04) 60%, rgba(11, 11, 12, 0) 100%);
@@ -166,20 +166,13 @@ const calBolts = [polar(194, -60), polar(194, -30)];
   .tag[data-tag='caliper'] { transform: translate(-3px, -50%); }
 
   .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-  .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; margin: 0; }
-  .tiers { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tiers li {
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
-    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2);
-  }
-  .tiers li:last-child { border-color: var(--accent); color: var(--accent); }
   .lede { color: var(--text-2); max-width: 42ch; }
-  @media (max-width: 374px) { .art { height: 310px; --d: 212px; } .tag { font-size: 11px; } }
+  @media (max-width: 374px) { .art { height: 250px; --d: 176px; } .tag { font-size: 11px; } }
   @media (min-width: 768px) {
     .df { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .art { order: 2; height: 480px; margin-inline: 0; --d: min(320px, 32vw); overflow: visible; }
+    .art { order: 2; height: 340px; margin-inline: 0; --d: min(250px, 26vw); overflow: visible; }
     .txt { gap: 18px; }
     .lede { font-size: var(--t-lede); }
   }
-  @media (min-width: 1200px) { .art { height: 560px; --d: 380px; } .tag { font-size: 13px; } }
+  @media (min-width: 1200px) { .art { height: 380px; --d: 280px; } .tag { font-size: 13px; } }
 </style>

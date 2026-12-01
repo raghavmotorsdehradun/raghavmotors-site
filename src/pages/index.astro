@@ -187,7 +187,7 @@ for (const x of services) {
             </>
           );
           return (
-            <li class:list={['svc', { 'svc-js': t.js }]}>
+            <li class:list={['svc', { 'svc-js': t.js, 'svc-plain': !t.href }]}>
               {t.href ? <a class="svc-box" href={t.href}>{inner}</a> : <div class="svc-box">{inner}</div>}
             </li>
           );
@@ -416,6 +416,8 @@ for (const x of services) {
     .svcs-lede { font-size: var(--t-lede); }
     .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .svc:last-child:nth-child(odd) { grid-column: auto; }
+    /* desktop: the three links (jump start, accessories, batteries) on top, the plain services below */
+    .svc-plain { order: 1; }
     .svc-box { padding: 18px; min-height: 148px; }
     .svc-name { font-size: 18px; }
 
