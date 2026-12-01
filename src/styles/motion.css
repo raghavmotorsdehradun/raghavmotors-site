@@ -45,6 +45,26 @@
 }
 .js .rv.is-in { opacity: 1; transform: none; }
 
+/* 3b. Inside a revealed block (all set up by reveal.ts, so nothing is hidden without JS):
+   items cascade in (individual `translate`, so hover / press transforms still work),
+   the section title rises out of a mask, and a lime full stop lands last. */
+.js .rv .rv-kid {
+  opacity: 0; translate: 0 14px;
+  transition: opacity 500ms var(--ease-out), translate 650ms var(--ease-out);
+  transition-delay: calc(120ms + var(--si, 0) * 55ms);
+}
+.js .rv.is-in .rv-kid { opacity: 1; translate: 0 0; }
+.js .rv :is(.t-section, .h2) {
+  clip-path: inset(-0.4em -2em 100% -2em); translate: 0 0.45em;
+  transition: clip-path 800ms var(--ease-out) 90ms, translate 800ms var(--ease-out) 90ms;
+}
+.js .rv.is-in :is(.t-section, .h2) { clip-path: inset(-0.4em -2em -0.4em -2em); translate: 0 0; }
+.js .rv :is(.t-section, .h2) .accent {
+  display: inline-block; scale: 0; transform-origin: 50% 85%;
+  transition: scale 450ms cubic-bezier(0.3, 1.6, 0.5, 1) 650ms;
+}
+.js .rv.is-in :is(.t-section, .h2) .accent { scale: 1; }
+
 /* ---- 4. Images fade in once loaded (only lazy images that were still loading when the script ran) ---- */
 img { transition: opacity 400ms ease-out; }
 img.img-wait { opacity: 0; }
@@ -77,6 +97,7 @@ img.img-wait { opacity: 0; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   ::view-transition-old(root) { display: none; }
   .js .rv { opacity: 1; transform: none; }
+  .js .rv .rv-kid, .js .rv :is(.t-section, .h2), .js .rv :is(.t-section, .h2) .accent { opacity: 1; translate: none; scale: none; clip-path: none; transition: none; }
   img.img-wait { opacity: 1; }
   .pg-in main { animation: none; }
   .stage img, a:hover > .stage img { transform: none !important; }

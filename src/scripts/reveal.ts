@@ -4,6 +4,9 @@
  *    (hidden, 16px down) and then .is-in as they scroll into view, with a stagger of at most 3 steps.
  *    Anything already on screen is never hidden, so first paint and LCP are untouched.
  *  - lazy images that are still loading fade in when they arrive.
+ *  - inside each revealed block, its items (category bins, product cards and rows, children of
+ *    [data-stagger]) cascade in one after another (.rv-kid, --si = index, capped), its section
+ *    title rises out of a mask and a lime full stop (.accent) lands last. CSS: motion.css.
  * Content is fully visible without JS (the hidden state only exists once this runs). CSS: motion.css.
  */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,7 +59,14 @@ if (pick.length) {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
     );
+    const KIDS = 'li.bin, a.card, a.row, [data-stagger] > *';
     for (const el of pick) {
+      let i = 0;
+      el.querySelectorAll<HTMLElement>(KIDS).forEach((k) => {
+        if (k.parentElement?.closest(KIDS)) return; // only the outermost item moves
+        k.classList.add('rv-kid');
+        k.style.setProperty('--si', String(Math.min(i++, 8)));
+      });
       el.classList.add('rv');
       io.observe(el);
     }
