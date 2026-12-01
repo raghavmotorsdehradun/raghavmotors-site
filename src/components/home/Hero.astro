@@ -82,9 +82,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   <div class="grain" aria-hidden="true"></div>
 
   <div class="copy wrap" data-hero-copy>
-    <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${s.address}, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
+    <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${street}, Dehradun, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
     <h1 id="hero-title" class="t-hero">Car parts, <span class="nw">batteries and</span> <span class="nw">accessories.</span></h1>
-    <p class="sub">A family shop on Rajpur Road, now in its third generation. Genuine parts and approved makes, with batteries and accessories too.</p>
+    <p class="sub">A family shop on Rajpur Road, now in its third generation. Genuine parts and parts from company-approved makers, with batteries and accessories too.</p>
     <div class="acts desk">
       <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
       <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
@@ -382,7 +382,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .copy { top: calc(var(--header-h) + 72px); }
     .eyebrow { margin-bottom: 24px; }
     .t-hero { line-height: 0.94; max-width: 11ch; }
-    .sub { display: block; margin-top: 24px; max-width: 24em; font-size: var(--t-lede); color: var(--text-2); line-height: 1.5; }
+    .sub { display: block; margin-top: 24px; max-width: 24em; font-size: var(--t-lede); color: var(--text-2); line-height: 1.5; text-wrap: pretty; }
     .acts.desk { display: flex; margin-top: 32px; }
     .hours.desk { display: block; margin-top: 20px; }
     .foot { display: none; }
@@ -392,8 +392,28 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .fl-1 { top: 16px; } .fl-2 { top: 40px; } .fl-3 { top: 84px; }
     .hero :global(.hero-band) { top: calc(var(--g) + 60px); }
   }
-  /* tablets: the copy column runs lower, so the car stands lower */
-  @media (min-width: 768px) and (max-width: 1023px) { .hero { --g: 80%; --pw: 54vw; } }
+  /* Tablets (768 to 1023): the copy and the car do not fit side by side, so the car stands BELOW the
+     words, centred, like on phones (it used to overlap the paragraph and the buttons). The ground sits
+     under the copy block (--copy-h is its measured height with a margin) plus half the plate. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero {
+      --copy-h: 520px;
+      --pw: min(66vw, 560px); --pl: calc((100% - var(--pw)) / 2);
+      --cx: 50%;
+      --g: calc(var(--header-h) + 72px + var(--copy-h) + 16px + var(--pw) / 2);
+      height: calc(var(--g) + 150px);
+    }
+    .light { background:
+      linear-gradient(to bottom, rgba(11, 11, 12, 0.55) 0%, transparent 22%, transparent 72%, rgba(11, 11, 12, 0.9) 100%),
+      radial-gradient(40% 6% at var(--cx) var(--g), rgba(var(--warm), 0.18), rgba(var(--warm), 0.05) 55%, transparent 100%),
+      conic-gradient(from 158deg at var(--cx) -6%, transparent 0deg, rgba(var(--warm), 0.07) 12deg, rgba(var(--warm), 0.11) 22deg, rgba(var(--warm), 0.07) 32deg, transparent 44deg),
+      radial-gradient(80% 45% at var(--cx) 62%, #242427 0%, #141416 55%, #0b0b0c 100%); }
+  }
+  /* small laptops and landscape tablets: keep the copy clear of the car */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .hero { --pw: 46vw; --pl: calc(100% - var(--pw) - 2vw); }
+    .sub { max-width: min(24em, 42vw); }
+  }
   @media (min-width: 1200px) {
     .hero { --cx: calc(100% - var(--pw) / 2 - 3vw); }
     .hero { --t-hero: 80px; --tr-hero: -2px; --pw: 48vw; --pl: calc(100% - var(--pw) - 3vw); --g: 72%; }
@@ -405,6 +425,16 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .dot.no-c, .halo.no-c { display: inline; }
     .lab, .lab.no-c { display: block; left: var(--xd); top: var(--yd); }
     .nm { max-width: 14ch; }
+  }
+  /* short desktop windows (e.g. 1440 x 600): the words scale with the window height so the buttons
+     stay on the first screen */
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .hero { --t-hero: clamp(40px, 9vh, 80px); --tr-hero: -1.4px; height: clamp(520px, calc(100svh - var(--bar-h)), 820px); }
+    .copy { top: calc(var(--header-h) + 5vh); }
+    .eyebrow { margin-bottom: 12px; }
+    .sub { margin-top: 14px; font-size: 17px; line-height: 1.45; }
+    .acts.desk { margin-top: 20px; }
+    .hours.desk { margin-top: 12px; }
   }
   /* the supporting words settle in one after another under the headline (the headline itself never
      animates: it is the LCP element). Fill mode backwards only, so the scroll script takes over. */
