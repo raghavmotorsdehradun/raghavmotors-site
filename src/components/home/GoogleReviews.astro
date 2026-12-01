@@ -8,7 +8,9 @@
  *
  * Motion: a ticker. The cards glide sideways in a seamless loop (transform only). It keeps moving
  * on hover; a deliberate tap on a card stops it (tap again to restart), as do an open card and
- * keyboard focus; a finger or mouse drag moves it by hand and it carries on. With prefers-reduced-motion (or no JS) it is a plain swipeable row.
+ * keyboard focus; a finger or mouse drag moves it by hand and it carries on. A small visible Pause / Play
+ * button (WCAG 2.2.2) stops and restarts it for good. With prefers-reduced-motion (or no JS) it is a plain
+ * swipeable row and the button is not shown.
  * Script: src/scripts/reviews-row.ts.
  */
 import Icon from '../Icon.astro';
@@ -38,19 +40,23 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
         <span class="grv-src">Google reviews</span>
       </div>
       <h2 id="h-grv" class="grv-score">
-        <span class="grv-num">{googleRating.rating}</span>
+        <span class="grv-num" aria-hidden="true">{googleRating.rating}</span>
         <span class="grv-meta">
           <span class="grv-stars" style={`--fill:${pct}%`} aria-hidden="true">
             <span class="st-base">{stars.map(() => <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z"/></svg>)}</span>
             <span class="st-fill">{stars.map(() => <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z"/></svg>)}</span>
           </span>
-          <span class="grv-count">{googleRating.count} reviews on Google</span>
+          <span class="grv-count" aria-hidden="true">{googleRating.count} reviews on Google</span>
           <span class="sr-only">{ratingLine}</span>
         </span>
       </h2>
       <a class="grv-link" href={googleRating.url} target="_blank" rel="noopener">
         {googleRating.linkText} <Icon name="arrow-up-right" size={18} />
       </a>
+      <button type="button" class="pause-btn grv-pause" data-grv-pause aria-label="Pause reviews" hidden>
+        <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" /></svg>
+      </button>
     </div>
 
     <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google reviews. Tap a review to stop the row; arrow keys move between reviews.">
@@ -79,7 +85,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
               {r.when && <span class="c-when">{r.when}</span>}
             </div>
             <blockquote class="c-text" data-clamp><p>{r.quote}</p></blockquote>
-            <button type="button" class="c-more" data-more hidden aria-expanded="false">Read more</button>
+            <button type="button" class="c-more" data-more data-name={r.name} hidden aria-expanded="false" aria-label={`Read more of ${r.name}'s review`}>Read more</button>
           </li>
         ))}
       </ul>
@@ -114,6 +120,11 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); color: var(--text);
     text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 5px; font-size: var(--t-body); }
   .grv-link:hover { text-decoration-color: var(--accent); }
+  /* Pause / Play (shown by the script only while the row is moving). Band: top right of the head; compact: in the row. */
+  .grv-head { position: relative; }
+  .grv-pause { position: absolute; top: 4px; right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+  .grv-pause[hidden] { display: none; }
+  .is-compact .grv-pause { position: relative; top: auto; right: auto; margin-left: auto; }
 
   /* the row: native scroller, edge-to-edge, first card lines up with the page gutter */
   .grv-row { --grv-fade: 28px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
@@ -162,18 +173,19 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .is-compact .grv-score { gap: 10px; }
   .is-compact .grv-meta { flex-direction: row; align-items: center; gap: 10px; }
   .is-compact .grv-stars svg { width: 16px; height: 16px; }
-  .is-compact .grv-link { margin-left: 0; font-size: var(--t-small); min-height: 36px; }
+  .is-compact .grv-link { margin-left: 0; font-size: var(--t-small); min-height: var(--target); }
   .is-compact .grv-row { margin-top: 16px; }
   .is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: 12px; }
   .is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
   .is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
-  .is-compact .c-more { margin-top: -10px; min-height: 32px; }
+  .is-compact .c-more { margin-top: -14px; min-height: var(--target); }
 
   @media (min-width: 768px) {
     .grv { padding-block: 80px 64px; }
     .is-compact { padding-block: 0; }
     .is-compact .grv-head { flex-wrap: nowrap; }
     .is-compact .grv-link { margin-left: auto; }
+    .is-compact .grv-pause { margin-left: 0; }
     .is-compact .grv-row { margin-top: 18px; }
     .is-compact .grv-card { width: 340px; padding: 18px 20px; }
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
