@@ -2,7 +2,8 @@
 /**
  * Step trail for the pickers (Shop by car: maker, model, parts; Categories: category, type, parts).
  * Like a car maker's "build your car" bar: one segment per step with a rule on top. A finished step
- * shows the choice and links back to change it; the current step is lime; later steps are dim.
+ * shows the choice and links back to change it; the current step is lime, tinted, and says plainly
+ * what to do ("Pick a type", with an arrow to the choices below); later steps read "Next" and are dim.
  * Server-rendered, no JS.
  */
 export interface Step {
@@ -12,10 +13,16 @@ export interface Step {
   /** Where "change" goes (finished steps only). */
   href?: string;
   current?: boolean;
+  /** What to do at this step while it is current, e.g. "Pick a type". */
+  prompt?: string;
 }
 interface Props { steps: Step[]; label: string }
+import Icon from '../Icon.astro';
 const { steps, label } = Astro.props;
 const at = steps.findIndex((s) => s.current);
+/** Keeps the last word and the arrow together when the prompt wraps on a small phone. */
+const splitLast = (t: string) => { const i = t.lastIndexOf(' '); return [[t.slice(0, i + 1), t.slice(i + 1)]]; };
+const defaultPrompt = (l: string) => `Pick a ${l.toLowerCase()}`;
 ---
 <nav class="steps wrap" aria-label={label}>
   <ol role="list" style={`--n:${steps.length}`}>
@@ -32,7 +39,11 @@ const at = steps.findIndex((s) => s.current);
           ) : (
             <div>
               <span class="k"><span class="num">{i + 1}</span> {s.label}</span>
-              <span class="v">{state === 'current' ? (s.value ?? 'Choose') : s.value ?? ' '}</span>
+              {state === 'current' && !s.value ? (
+                <span class="v ask">{splitLast(s.prompt ?? defaultPrompt(s.label)).map(([head, last]) => <>{head}<span class="nw">{last}<Icon name="arrow-down" size={14} stroke={2} class="down" /></span></>)}</span>
+              ) : (
+                <span class="v">{s.value ?? (state === 'todo' ? 'Next' : ' ')}</span>
+              )}
             </div>
           )}
         </li>
@@ -45,7 +56,8 @@ const at = steps.findIndex((s) => s.current);
   ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
   li { min-width: 0; border-top: 2px solid var(--line-strong); }
   li.done { border-top-color: var(--accent-line); }
-  li.current { border-top-color: var(--accent); }
+  li.current { border-top: 3px solid var(--accent); margin-top: -1px; background: linear-gradient(to bottom, rgba(212, 245, 66, 0.10), rgba(212, 245, 66, 0) 85%); }
+  li.current > div, li.current > a { padding-inline: 6px; }
   a, li > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 4px; min-height: 56px; color: var(--text); text-decoration: none; }
   .k { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.2; color: var(--text-muted); white-space: nowrap; }
   .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-input); border-radius: var(--radius-pill); font-size: 11px; font-variant-numeric: var(--num); }
@@ -53,7 +65,12 @@ const at = steps.findIndex((s) => s.current);
   .done .num { border-color: var(--accent-line); color: var(--accent); }
   .v { font-size: 15px; font-weight: 500; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .current .v { color: var(--accent); }
-  .todo .v { color: var(--text-muted); font-weight: 400; }
+  .todo .v { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+  .todo .k { opacity: 0.75; }
+  /* The current step's instruction may run to two lines on small phones rather than be cut off. */
+  .v.ask { white-space: normal; text-overflow: clip; font-weight: 600; }
+  .nw { white-space: nowrap; }
+  .v.ask :global(.down) { display: inline-block; vertical-align: -2px; margin-left: 3px; }
   .chg { font-size: 12px; color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; }
   @media (hover: hover) {
     a:hover .chg { color: var(--accent); text-decoration-color: var(--accent); }

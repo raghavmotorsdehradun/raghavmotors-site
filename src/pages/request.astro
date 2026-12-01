@@ -60,7 +60,7 @@ const alt = altPhone(settings);
             <div class="field">
               <label class="field-label" for="make">Car make</label>
               <select id="make" name="make" class="input sel">
-                <option value="">Choose</option>
+                <option value="">Choose make</option>
                 {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
                 <option value="Other" selected={f.make === 'Other'}>Other</option>
               </select>
