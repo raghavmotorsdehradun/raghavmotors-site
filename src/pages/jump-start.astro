@@ -10,6 +10,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
+import ModelField from '../components/enquiry/ModelField.astro';
 import { withEnquiry } from '../components/enquiry/message';
 import { jumpMessage, MAPS_LINK } from '../components/jump/message';
 import { jumpStart } from '../content/shop';
@@ -19,13 +20,13 @@ import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 
 const data = getData();
-const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()]);
+const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
 const sp = Astro.url.searchParams;
 const get = (k: string, max = 120) => (sp.get(k) ?? '').trim().slice(0, max);
 const loc = get('loc', 80);
 const f = {
   make: get('make'),
-  model: get('model'),
+  model: get('model', 60).replace(/^__other$/, ''),
   area: get('area', 160),
   loc: MAPS_LINK.test(loc) ? loc : '',
   batteryBrand: get('bb', 60),
@@ -34,8 +35,6 @@ const f = {
 const name = get('name', 60);
 const message = withEnquiry(jumpMessage(f), { name });
 const sendHref = waHref(settings.whatsapp, message);
-const modelsByMake = Object.fromEntries(makes.map((m) => [m.name, m.models.map((x) => x.name)]));
-const listModels = modelsByMake[f.make] ?? [];
 const alt = altPhone(settings);
 const batteryOpen = Boolean(f.batteryBrand || f.batteryAge);
 const submitted = sp.has('make') || sp.has('area') || sp.has('model');
@@ -73,7 +72,6 @@ const facts = [
       class="form"
       data-jump-form
       data-wa={settings.whatsapp}
-      data-models={JSON.stringify(modelsByMake)}
     >
       <div class="col-car">
         <div class="pair">
@@ -81,21 +79,17 @@ const facts = [
             <label class="field-label" for="make">Car make</label>
             <select id="make" name="make" class="input sel">
               <option value="">Choose make</option>
-              {makes.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+              {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
               <option value="Other" selected={f.make === 'Other'}>Other</option>
             </select>
           </div>
-          <div class="field">
-            <label class="field-label" for="model">Model</label>
-            <input id="model" name="model" class="input" value={f.model} list="models" autocomplete="off" autocapitalize="words" />
-            <datalist id="models">{listModels.map((n) => <option value={n} />)}</datalist>
-          </div>
+          <ModelField cars={cars} make={f.make} model={f.model} />
         </div>
 
         <div class="field">
           <label class="field-label" for="area">Area or landmark</label>
           <div class="area-row">
-            <input id="area" name="area" class="input" value={f.area} autocomplete="street-address" autocapitalize="words" aria-describedby="loc-status" />
+            <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="street-address" autocapitalize="words" aria-describedby="loc-status" />
             <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)} aria-label="Use my location">
               <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
             </button>
@@ -113,11 +107,11 @@ const facts = [
           <div class="pair">
             <div class="field">
               <label class="field-label" for="bb">Battery brand</label>
-              <input id="bb" name="bb" class="input" value={f.batteryBrand} autocomplete="off" autocapitalize="words" />
+              <input id="bb" name="bb" class="input" value={f.batteryBrand} placeholder="e.g. Amaron" autocomplete="off" autocapitalize="words" />
             </div>
             <div class="field">
               <label class="field-label" for="ba">Battery age</label>
-              <input id="ba" name="ba" class="input" value={f.batteryAge} autocomplete="off" />
+              <input id="ba" name="ba" class="input" value={f.batteryAge} placeholder="e.g. 3 years" autocomplete="off" />
             </div>
           </div>
         </details>
@@ -169,10 +163,6 @@ const facts = [
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
   .field { display: flex; flex-direction: column; min-width: 0; }
-  .sel {
-    appearance: none; padding-right: 36px;
-    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat;
-  }
 
   .area-row { display: flex; gap: 8px; }
   .area-row .input { flex: 1 1 auto; min-width: 0; }

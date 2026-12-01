@@ -9,6 +9,7 @@
  */
 import raw from './catalogue.gen.json?raw';
 import { SAMPLE_SETTINGS } from './sample-data';
+import { carChoices } from './types';
 import type {
   BrandRow,
   CarMakeRow,
@@ -327,6 +328,12 @@ function makesWithModels(): MakeWithModels[] {
   return MAKES.map((m) => ({ ...m, models: MODELS.filter((x) => x.make_id === m.id).map(({ makeName: _a, makeSlug: _b, aliases: _c, count: _d, ...row }) => row) }));
 }
 
+const CAR_CHOICES = (() => {
+  const n = new Map<string, number>();
+  for (const p of PRODUCTS) for (const mi of p.models) { const id = MODELS[mi]!.id; n.set(id, (n.get(id) ?? 0) + 1); }
+  return carChoices(makesWithModels(), n);
+})();
+
 export const CATALOGUE_SIZE = PRODUCTS.length;
 
 export function createCatalogueSource(): DataSource {
@@ -351,6 +358,9 @@ export function createCatalogueSource(): DataSource {
     },
     async getMakes() {
       return makesWithModels();
+    },
+    async getCarsWithParts() {
+      return CAR_CHOICES;
     },
     async getHomeMakes() {
       return MAKES.filter((m) => m.show_on_home);

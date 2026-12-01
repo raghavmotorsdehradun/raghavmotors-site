@@ -91,6 +91,26 @@ export interface MakeWithModels extends CarMakeRow {
   models: CarModelRow[];
 }
 
+/** One make on the enquiry forms, with its model names, most-stocked first. */
+export interface CarChoice {
+  name: string;
+  models: string[];
+}
+
+/** Shared by every source: keep models with parts, most products first (ties keep sort order). */
+export function carChoices(makes: MakeWithModels[], countByModelId: Map<string, number>): CarChoice[] {
+  return makes
+    .map((m) => ({
+      name: m.name,
+      models: m.models
+        .map((x, i) => ({ name: x.name, n: countByModelId.get(x.id) ?? 0, i }))
+        .filter((x) => x.n > 0)
+        .sort((a, b) => b.n - a.n || a.i - b.i)
+        .map((x) => x.name),
+    }))
+    .filter((m) => m.models.length > 0);
+}
+
 export interface ProductQuery {
   q?: string;
   categoryId?: string | null;
@@ -140,6 +160,12 @@ export interface DataSource {
   getMakes(): Promise<MakeWithModels[]>;
   getHomeMakes(): Promise<CarMakeRow[]>;
   getMakeBySlug(slug: string): Promise<MakeWithModels | null>;
+  /**
+   * Car choices for the enquiry forms (request a part, jump start): only makes and models that
+   * have at least one live product linked, models ordered by how many products fit them (most
+   * first). Computed from the data, so a car added in the admin appears once a part is linked.
+   */
+  getCarsWithParts(): Promise<CarChoice[]>;
   getFeatured(limit?: number): Promise<ProductSummary[]>;
   /** search_products semantics: q '' lists everything matching the filters. */
   listProducts(query: ProductQuery): Promise<ProductPage>;

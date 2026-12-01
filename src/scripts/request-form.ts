@@ -8,23 +8,21 @@ import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { waHref } from '../lib/whatsapp';
 import { bindDetails, sendEnquiry, takeOverTap } from './enquiry';
 import { initPhotoPicker } from './enquiry-photos';
+import { bindModelField } from './model-field';
 
 const form = document.querySelector<HTMLFormElement>('[data-request-form]');
 if (form) {
   form.noValidate = true; // our own messages, in the page's voice
   const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
   const make = $<HTMLSelectElement>('#make');
-  const model = $<HTMLInputElement>('#model');
   const year = $<HTMLInputElement>('#year');
   const part = $<HTMLTextAreaElement>('#part');
   const pn = $<HTMLInputElement>('#pn');
-  const list = $<HTMLDataListElement>('#models');
   const preview = $<HTMLElement>('[data-preview]');
   const send = $<HTMLAnchorElement>('[data-send]');
   const label = $<HTMLElement>('[data-send-label]');
   const status = $<HTMLElement>('[data-send-status]');
   const err = $<HTMLElement>('#part-err');
-  const models: Record<string, string[]> = JSON.parse(form.dataset.models || '{}');
   const wa = form.dataset.wa || '';
   const details = bindDetails($<HTMLElement>('[data-enq-fields]'));
   const picker = initPhotoPicker($<HTMLElement>('[data-photo-picker]'));
@@ -32,7 +30,8 @@ if (form) {
   const idleLabel = label.textContent || 'Send on WhatsApp';
   const nameField = $<HTMLInputElement>('[data-enq-name]');
 
-  const fields = () => ({ make: make.value, model: model.value, year: year.value, part: part.value.trim(), pn: pn.value });
+  const modelValue = bindModelField(form, () => update());
+  const fields = () => ({ make: make.value, model: modelValue(), year: year.value, part: part.value.trim(), pn: pn.value });
   const baseMessage = () => requestMessage(fields());
 
   const update = () => {
@@ -98,10 +97,6 @@ if (form) {
     }
   }
 
-  make.addEventListener('change', () => {
-    list.replaceChildren(...(models[make.value] ?? []).map((n) => Object.assign(document.createElement('option'), { value: n })));
-    update();
-  });
   year.addEventListener('input', () => { year.value = year.value.replace(/\D/g, '').slice(0, 4); });
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => { e.preventDefault(); void go(); }); // Enter / Go key sends too
