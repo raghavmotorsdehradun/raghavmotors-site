@@ -42,5 +42,5 @@ export const brandLogos: readonly BrandLogo[] = [
   { name: 'TRW', slug: 'trw', aspect: 3.431, scale: 1.04 },
   { name: 'Champion', slug: 'champion', aspect: 1.919, scale: 1.15 },
   { name: 'Blaupunkt', slug: 'blaupunkt', aspect: 8.988, scale: 0.51 },
-  { name: 'Bardahl', slug: 'bardahl', aspect: 1.387, scale: 1.4 },
+  { name: 'Bardahl', slug: 'bardahl', aspect: 1.387, scale: 1.7 },
 ];

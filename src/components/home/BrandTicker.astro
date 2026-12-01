@@ -42,12 +42,17 @@ const logos = brandLogos;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .bt-track { display: flex; width: max-content; animation: bt-loop var(--loop) linear infinite; will-change: transform; }
-  .bt-list { list-style: none; margin: 0; padding: 0 var(--gap) 0 0; display: flex; align-items: center; gap: var(--gap); flex-shrink: 0; }
-  .bt-list li { flex: none; display: flex; align-items: center; justify-content: center; height: calc(var(--logo-h) * 1.5); }
-  /* 3D lift: a hairline of light on top edges, a tight contact shadow and a soft deep shadow */
+  .bt-list { isolation: isolate; list-style: none; margin: 0; padding: 0 var(--gap) 0 0; display: flex; align-items: center; gap: var(--gap); flex-shrink: 0; }
+  .bt-list li { flex: none; display: flex; align-items: center; justify-content: center; height: calc(var(--logo-h) * 1.5);; position: relative; }
+  /* 3D stage: a soft spotlight behind each logo and an oval floor shadow under it */
+  .bt-list li::before { content: ''; position: absolute; inset: -40% -22%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(242, 240, 235, 0.11), rgba(242, 240, 235, 0.04) 55%, transparent); }
+  .bt-list li::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 2%; height: 14%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); }
+  /* 3D lift: light catching the top edges, a dark bevel under the bottom edges, a contact shadow and a deep soft shadow */
   .bt-list img { display: block; width: auto; height: calc(var(--logo-h) * var(--s)); color: transparent;
     transform: translateY(calc(var(--logo-h) * var(--s) * var(--dy)));
-    filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.22)) drop-shadow(0 2px 1px rgba(0, 0, 0, 0.7)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55)); }
+    filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.38)) drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 3px 2px rgba(0, 0, 0, 0.65)) drop-shadow(0 14px 14px rgba(0, 0, 0, 0.6)); }
   @keyframes bt-loop { to { transform: translate3d(-50%, 0, 0); } }
 
   @media (min-width: 768px) {
