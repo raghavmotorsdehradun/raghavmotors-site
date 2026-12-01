@@ -84,7 +84,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   <div class="copy wrap" data-hero-copy>
     <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${street}, Dehradun, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
     <h1 id="hero-title" class="t-hero">Car parts, <span class="nw">accessories</span> <span class="nw">and batteries.</span></h1>
-    <p class="sub">Three generations on Rajpur Road. Genuine and company-approved parts, budget to premium.</p>
     <div class="acts desk">
       <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
       <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
@@ -230,7 +229,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   @media (hover: hover) { .addr:hover { color: var(--text); } .addr:hover :global(.addr-go) { opacity: 1; color: var(--accent); transform: translate(2px, -2px); } }
   .nw { white-space: nowrap; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-  .sub, .acts.desk, .hours.desk { display: none; }
+  .acts.desk, .hours.desk { display: none; }
   .foot { position: absolute; left: 0; right: 0; bottom: calc(var(--bar-h) + 24px); z-index: 3; display: flex; flex-direction: column; gap: 14px; }
   .foot .btn-primary { background: rgba(11, 11, 12, 0.72); }
   /* hours and the 24x7 line on one line, split by a lime dot; they wrap at the dot only if a phone is too narrow */
@@ -385,7 +384,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .copy { top: calc(var(--header-h) + 72px); }
     .eyebrow { margin-bottom: 24px; }
     .t-hero { line-height: 0.94; max-width: 11ch; }
-    .sub { display: block; margin-top: 24px; max-width: 24em; font-size: var(--t-lede); color: var(--text-2); line-height: 1.5; text-wrap: pretty; }
     .acts.desk { display: flex; margin-top: 32px; }
     .hours.desk { display: flex; margin-top: 20px; }
     .foot { display: none; }
@@ -400,7 +398,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
      under the copy block (--copy-h is its measured height with a margin) plus half the plate. */
   @media (min-width: 768px) and (max-width: 1023px) {
     .hero {
-      --copy-h: 520px;
+      --copy-h: 440px;
       --pw: min(66vw, 560px); --pl: calc((100% - var(--pw)) / 2);
       --cx: 50%;
       --g: calc(var(--header-h) + 72px + var(--copy-h) + 16px + var(--pw) / 2);
@@ -415,13 +413,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* small laptops and landscape tablets: keep the copy clear of the car */
   @media (min-width: 1024px) and (max-width: 1199px) {
     .hero { --pw: 46vw; --pl: calc(100% - var(--pw) - 2vw); }
-    .sub { max-width: min(24em, 42vw); }
   }
   @media (min-width: 1200px) {
     .hero { --cx: calc(100% - var(--pw) / 2 - 3vw); }
     .hero { --t-hero: 80px; --tr-hero: -2px; --pw: 48vw; --pl: calc(100% - var(--pw) - 3vw); --g: 72%; }
-    .copy { top: calc(var(--header-h) + 96px); }
-    .sub { max-width: 30em; }
+    .copy { top: calc(var(--header-h) + 64px); }
     /* wide: all call-outs in one row */
     .ld.c { display: none; }
     .ld.d { display: inline; }
@@ -435,17 +431,15 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .hero { --t-hero: clamp(40px, 9vh, 80px); --tr-hero: -1.4px; height: clamp(520px, calc(100svh - var(--bar-h)), 820px); }
     .copy { top: calc(var(--header-h) + 5vh); }
     .eyebrow { margin-bottom: 12px; }
-    .sub { margin-top: 14px; font-size: 17px; line-height: 1.45; }
     .acts.desk { margin-top: 20px; }
     .hours.desk { margin-top: 12px; }
   }
   /* Intro order (owner, 1 Dec 2026): the page starts dark and empty, the car drives in first, and
      only once it has braked do the words, the header and the Call / WhatsApp bar appear. The
      headline rises in with them. Fill mode backwards only, so the scroll script takes over. */
-  .t-hero, .eyebrow, .sub, .acts, .hours { animation: rise-in 0.7s var(--ease-out) backwards; }
+  .t-hero, .eyebrow, .acts, .hours { animation: rise-in 0.7s var(--ease-out) backwards; }
   .eyebrow { animation-delay: 1.3s; }
   .t-hero { animation-delay: 1.38s; }
-  .sub { animation-delay: 1.5s; }
   .acts { animation-delay: 1.62s; }
   .hours { animation-delay: 1.74s; }
   .foot .acts { animation-delay: 1.62s; }
@@ -456,7 +450,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .t-hero, .eyebrow, .sub, .acts, .hours { animation: none; }
+    .t-hero, .eyebrow, .acts, .hours { animation: none; }
     :global(.site-header[data-mode='hero']), :global(body:has([data-hero]) .contact-bar) { animation: none; }
     .light, .grain, .stage, .hero :global(.hero-band) { animation: none; }
     .ln { stroke-dashoffset: 0; animation: none; }
