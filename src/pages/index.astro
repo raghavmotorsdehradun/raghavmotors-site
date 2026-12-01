@@ -119,8 +119,6 @@ for (const x of services) {
     </section>
   )}
 
-  <BrandTicker />
-
   {(makes.length > 0 || featured.length > 0) && (
     <div class="wrap pair hs cv" data-pair={makes.length > 0 && featured.length > 0 ? 'two' : 'one'}>
       {makes.length > 0 && (
@@ -158,6 +156,8 @@ for (const x of services) {
   )}
 
   <DiscFeature names={tree.map((c) => c.name)} />
+
+  <BrandTicker />
 
   <section class="svcs cv" data-reveal aria-labelledby="h-svc">
     <div class="wrap svcs-in">

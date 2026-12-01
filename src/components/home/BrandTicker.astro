@@ -16,46 +16,48 @@ const logos = brandLogos;
 {logos.length > 0 && (
   <section class="bt" aria-labelledby="h-brands">
     <h2 id="h-brands" class="wrap eyebrow bt-head">Brands we stock</h2>
-    <div class="bt-view">
+    <div class="wrap"><div class="bt-view">
       <div class="bt-track">
         {[0, 1].map((copy) => (
           <ul class="bt-list" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
             {logos.map((l) => (
-              <li style={`--a:${l.aspect};--s:${l.scale}`}>
+              <li style={`--s:${l.scale};--dy:${l.shift ?? 0}`}>
                 <img src={`/brands/${l.slug}.webp`} alt={copy === 0 ? l.name : ''} width={Math.round(96 * l.aspect)} height="96" loading="eager" fetchpriority="low" decoding="async" />
               </li>
             ))}
           </ul>
         ))}
       </div>
-    </div>
+    </div></div>
   </section>
 )}
 
 <style>
-  .bt { --logo-h: 30px; --gap: 44px; --loop: 80s;
-    margin-top: var(--home-gap, 48px); padding-block: 26px 30px;
+  .bt { --logo-h: 36px; --gap: 48px; --loop: 40s;
+    margin-top: var(--home-gap, 48px); padding-block: 14px 18px;
     border-top: var(--rule); border-bottom: var(--rule);
     background: linear-gradient(180deg, var(--surface-1), var(--bg)); }
-  .bt-head { margin: 0 0 20px; color: var(--text-muted); }
-  .bt-view { overflow: hidden; padding-block: 10px 16px; /* room for the shadows */
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .bt-head { margin: 0; color: var(--text-muted); }
+  .bt-view { overflow: hidden; padding-block: 34px 16px; /* room for raised emblems (Lumax, Uno Minda) and the shadows */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .bt-track { display: flex; width: max-content; animation: bt-loop var(--loop) linear infinite; will-change: transform; }
   .bt-list { list-style: none; margin: 0; padding: 0 var(--gap) 0 0; display: flex; align-items: center; gap: var(--gap); flex-shrink: 0; }
-  .bt-list li { flex: none; display: flex; align-items: center; justify-content: center; height: calc(var(--logo-h) * 1.6); }
+  .bt-list li { flex: none; display: flex; align-items: center; justify-content: center; height: calc(var(--logo-h) * 1.5); }
   /* 3D lift: a hairline of light on top edges, a tight contact shadow and a soft deep shadow */
   .bt-list img { display: block; width: auto; height: calc(var(--logo-h) * var(--s)); color: transparent;
+    transform: translateY(calc(var(--logo-h) * var(--s) * var(--dy)));
     filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.22)) drop-shadow(0 2px 1px rgba(0, 0, 0, 0.7)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55)); }
   @keyframes bt-loop { to { transform: translate3d(-50%, 0, 0); } }
 
   @media (min-width: 768px) {
-    .bt { --logo-h: 40px; --gap: 72px; --loop: 90s; padding-block: 34px 40px; }
-    .bt-head { margin-bottom: 26px; }
+    .bt { --logo-h: 50px; --gap: 80px; --loop: 52s; padding-block: 24px 28px; }
+    .bt-head { margin-bottom: 0; }
+    .bt-view { padding-top: 42px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .bt-view { -webkit-mask-image: none; mask-image: none; }
-    .bt-track { display: block; animation: none; width: auto; padding-inline: var(--gutter); }
+    .bt-track { display: block; animation: none; width: auto; }
     .bt-list { flex-wrap: wrap; flex-shrink: 1; justify-content: center; padding: 0; row-gap: 12px; }
     .bt-list[aria-hidden] { display: none; }
   }

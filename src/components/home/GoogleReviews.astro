@@ -69,7 +69,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       </div>
     </div>
 
-    <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google and Justdial reviews. Tap a review to stop the row; arrow keys move between reviews.">
+    <div class="wrap grv-wrap"><div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google and Justdial reviews. Tap a review to stop the row; arrow keys move between reviews.">
       <ul class="grv-list" role="list">
         {reviews.map((r) => (
           <li class="grv-card">
@@ -99,7 +99,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
           </li>
         ))}
       </ul>
-    </div>
+    </div></div>
     <p class="wrap grv-note" hidden={variant === 'compact'}>Ratings as of {googleRating.asOf} (Google) and {justdial.asOf} (Justdial).</p>
   </section>
 )}
@@ -142,9 +142,9 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .grv-link :global(svg) { display: inline; vertical-align: -3px; }
   }
 
-  /* the row: native scroller, edge-to-edge, first card lines up with the page gutter */
-  .grv-row { --grv-fade: 28px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; outline-offset: -2px; }
+  /* the row: native scroller held inside the page container (owner: no running past the gutters) */
+  .grv-row { --grv-fade: 20px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    scroll-padding-inline: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline-offset: -2px; }
   .grv-row::-webkit-scrollbar { display: none; }
   /* ticker mode (set by the script; not with reduced motion): transform-driven, edges fade out */
   .grv-row.is-ticker { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab;
@@ -154,7 +154,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv-row.is-ticker .grv-card { scroll-snap-align: none; }
   .grv-row.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   .grv-list { list-style: none; margin: 0; display: flex; align-items: stretch; gap: 14px; width: max-content;
-    padding: 2px max(var(--gutter), calc((100vw - var(--max-w)) / 2 + var(--gutter))); }
+    padding: 2px 0; }
   .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
     padding: 20px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 14px; }
   .c-top { display: flex; align-items: center; gap: 12px; }
@@ -205,7 +205,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-compact .grv-row { margin-top: 22px; }
     .is-compact .grv-card { width: 340px; padding: 18px 20px; }
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
-    .grv-row { margin-top: 40px; --grv-fade: 96px; }
+    .grv-row { margin-top: 40px; --grv-fade: 56px; }
     .grv-list { gap: 20px; }
     .grv-card { width: 380px; padding: 26px; }
     .c-text p { font-size: 17px; }
