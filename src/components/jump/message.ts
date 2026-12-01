@@ -3,6 +3,7 @@
  * Pure. Empty parts are left out; nothing here ever blocks sending.
  *   Hi Raghav Motors, I need a jump start.
  *   Car: Maruti Suzuki Swift.
+ *   Fuel: Diesel.
  *   Location: https://maps.google.com/?q=30.316500,78.032200
  *   Battery: Exide, 3 years.
  * The location line has no closing full stop so a link is never followed by punctuation.
@@ -10,6 +11,8 @@
 export interface JumpFields {
   make: string;
   model: string;
+  /** One of FUEL_TYPES, or ''. */
+  fuel: string;
   /** Typed area or landmark. */
   area: string;
   /** Maps link from "Use my location", or ''. */
@@ -17,6 +20,10 @@ export interface JumpFields {
   batteryBrand: string;
   batteryAge: string;
 }
+
+/** Fuel choices on the jump start form (owner, 1 Dec 2026; CNG added as common in India). */
+export const FUEL_TYPES = ['Petrol', 'Diesel', 'CNG', 'Hybrid', 'EV'] as const;
+export const fuelOf = (s: string) => FUEL_TYPES.find((x) => x.toLowerCase() === s.trim().toLowerCase()) ?? '';
 
 export const MAPS_LINK = /^https:\/\/maps\.google\.com\/\?q=-?\d{1,3}\.\d{6},-?\d{1,3}\.\d{6}$/;
 
@@ -35,6 +42,8 @@ export function jumpMessage(v: JumpFields): string {
 
   const lines = ['Hi Raghav Motors, I need a jump start.'];
   if (car) lines.push(`Car: ${car}.`);
+  const fuel = fuelOf(v.fuel);
+  if (fuel) lines.push(`Fuel: ${fuel}.`);
   if (where) lines.push(`Location: ${where}`);
   if (battery) lines.push(`Battery: ${battery}.`);
   return lines.join('\n');

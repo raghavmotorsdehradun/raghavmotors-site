@@ -17,7 +17,8 @@ const val = (form: HTMLFormElement, n: string) => (form.elements.namedItem(n) as
 const modelOf = (form: HTMLFormElement) =>
   form.querySelector<HTMLInputElement | HTMLSelectElement>('[name="model"]:not(:disabled)')?.value.trim() ?? '';
 const fieldsOf = (form: HTMLFormElement): JumpFields => ({
-  make: val(form, 'make'), model: modelOf(form), area: val(form, 'area'), loc: val(form, 'loc'),
+  make: val(form, 'make'), model: modelOf(form),
+  fuel: form.querySelector<HTMLInputElement>('input[name="fuel"]:checked')?.value ?? '', area: val(form, 'area'), loc: val(form, 'loc'),
   batteryBrand: val(form, 'bb'), batteryAge: val(form, 'ba'),
 });
 
