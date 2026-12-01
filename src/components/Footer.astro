@@ -2,7 +2,7 @@
 /**
  * Footer: real shop facts only (shop_settings + src/content). Social links show only when set.
  * Layout (compact, owner 29 Nov 2026): brand, Shop, Help, Visit, Call in one row from 1024px;
- * on phones Shop | Help, one-line address, numbers in one row, socials, then logo + year + Privacy.
+ * on phones Shop | Help, one-line address, numbers in one row, socials, then logo + year.
  */
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -84,7 +84,6 @@ const help = [
   <div class="wrap base">
     <a href={routes.home} class="base-logo" aria-hidden="true" tabindex="-1"><Logo variant="horizontal" name={s.shop_name} /></a>
     <span>© {year}<span class="nm"> {s.shop_name}, Dehradun</span></span>
-    <a class="privacy" href="/privacy">Privacy</a>
   </div>
 </footer>
 
@@ -135,8 +134,6 @@ const help = [
     margin-top: 4px; padding-bottom: 8px;
     font-size: var(--t-label); color: var(--text-muted);
   }
-  .privacy { color: var(--text-2); display: inline-flex; min-height: 40px; align-items: center; }
-  .privacy:hover { color: var(--accent); }
 
   @media (min-width: 768px) {
     .site-footer { margin-top: 64px; padding-top: 36px; }

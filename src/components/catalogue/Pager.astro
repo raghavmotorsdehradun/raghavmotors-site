@@ -1,22 +1,33 @@
 ---
-/** "Show more" paging with ?page=N (no infinite scroll). Works without JS and is cacheable. */
+/**
+ * Paging with ?page=N (no infinite scroll): works without JS and is cacheable. Drawn like the
+ * Platinum Wheels "Load more": a centred outline button under the grid, with where you are above it.
+ */
 import Icon from '../Icon.astro';
-interface Props { page: number; hasMore: boolean; count: number; size: number; prevHref: string | null; nextHref: string | null }
-const { page, hasMore, count, size, prevHref, nextHref } = Astro.props;
+interface Props { page: number; hasMore: boolean; count: number; size: number; prevHref: string | null; nextHref: string | null; total?: number | null }
+const { page, hasMore, count, size, prevHref, nextHref, total = null } = Astro.props;
 const from = (page - 1) * size + 1;
 const to = (page - 1) * size + count;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+const nextN = typeof total === 'number' ? Math.min(size, total - to) : size;
 ---
 {(prevHref || nextHref) && (
   <nav class="pager" aria-label="More parts">
-    <p class="range">{count > 0 ? <>Parts {from} to {to}</> : <>No more parts</>}</p>
-    <div class="links">
-      {prevHref && <a class="link-arrow back" href={prevHref} rel="prev"><Icon name="arrow-left" size={18} /> Previous {size}</a>}
-      {nextHref && hasMore && <a class="link-arrow" href={nextHref} rel="next">Show more <Icon name="arrow-right" size={18} /></a>}
-    </div>
+    <p class="range">{count > 0 ? <>Showing {fmt(from)} to {fmt(to)}{typeof total === 'number' && <> of {fmt(total)}</>}</> : <>No more parts</>}</p>
+    {nextHref && hasMore && <a class="next" href={nextHref} rel="next">Show {nextN > 1 ? `next ${fmt(nextN)}` : 'more'}<Icon name="arrow-right" size={18} /></a>}
+    {prevHref && <a class="link-arrow back" href={prevHref} rel="prev"><Icon name="arrow-left" size={18} /> Previous {size}</a>}
   </nav>
 )}
 <style>
-  .pager { padding-top: 24px; display: flex; flex-direction: column; gap: 6px; }
-  .range { font-family: var(--font-mono); font-variant-numeric: var(--num); letter-spacing: 0; font-size: 12px; color: var(--text-muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .pager { padding-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .range { font-variant-numeric: var(--num); font-size: 13px; color: var(--text-muted); }
+  .next {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: var(--btn-h); padding: 0 28px; min-width: 220px;
+    border: 1.5px solid var(--accent); color: var(--text); text-decoration: none; font-weight: 600; font-size: 16px;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .next :global(svg) { color: var(--accent); transition: color var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) { .next:hover { background: var(--accent); color: var(--accent-ink); } .next:hover :global(svg) { color: var(--accent-ink); } }
+  .next:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (max-width: 639.98px) { .next { width: 100%; } }
 </style>

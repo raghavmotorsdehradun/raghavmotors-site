@@ -1,0 +1,90 @@
+---
+/**
+ * Listing frame shared by category, search and shop-by-car pages, after Platinum Wheels' results page:
+ *  - phones (under 1000px): a sticky bar under the header with the type tabs, "Add your car" and
+ *    "Filters" (opens the sheet);
+ *  - desktop: a sticky filter rail on the left, the results on the right;
+ *  - above the results: the heading, the count and the active filters as removable chips.
+ * The page passes the filter spec once; it is drawn in the rail and in the sheet.
+ */
+import CarFilterBar from '../catalogue/CarFilterBar.astro';
+import Chips, { type Chip } from '../catalogue/Chips.astro';
+import FilterSheet from '../catalogue/FilterSheet.astro';
+import FilterRail from './FilterRail.astro';
+import type { FilterSpec } from './FilterGroups.astro';
+
+interface Props {
+  spec: FilterSpec;
+  action: string;
+  hidden?: Record<string, string | null | undefined>;
+  clearHref: string;
+  /** Live sheet count: the search words and the category the form is scoped to. */
+  countQ?: string;
+  countCategory?: string;
+  countModel?: string;
+  total?: number | null;
+  /** The car pill in the phone bar. */
+  car: { short: string; data: { makeSlug: string; makeName: string; modelSlug: string; modelName: string; modelKey: string } } | null;
+  carClearHref: string;
+  /** Type tabs in the phone bar (links). */
+  tabs?: Chip[];
+  heading: string;
+  count?: string | null;
+  active: Chip[];
+}
+const { spec, action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, car, carClearHref, tabs = [], heading, count, active } = Astro.props;
+const activeCount = active.length;
+---
+{tabs.length > 0 && <div class="wrap tabs"><Chips chips={tabs} label="Type" /></div>}
+<div class="lbar" data-listing-bar>
+  <div class="wrap lbar-in">
+    <CarFilterBar carShort={car?.short ?? null} car={car?.data ?? null} clearHref={carClearHref} activeCount={activeCount} />
+  </div>
+</div>
+
+<div class="wrap listing">
+  <FilterRail action={action} hidden={hidden} clearHref={clearHref} activeCount={activeCount} {...spec} />
+  <div class="main">
+    <div class="mhead">
+      <h2 class="t-sub">{heading}</h2>
+      {count && <p class="count">{count}</p>}
+      {active.length > 0 && (
+        <div class="active">
+          <Chips chips={active} label="Active filters" removable />
+          {active.length > 1 && <a class="clear" href={clearHref} data-keep>Clear all</a>}
+        </div>
+      )}
+    </div>
+    <slot />
+  </div>
+</div>
+
+<FilterSheet action={action} hidden={hidden} clearHref={clearHref} countQ={countQ} countCategory={countCategory} countModel={countModel} total={total} {...spec} />
+<script>import '../../scripts/filter-sheet';</script>
+<style>
+  /* phone bar: sticks under the header, like the Platinum Wheels tabs + Add vehicle / Filters bar */
+  .lbar {
+    position: sticky; top: var(--header-h); z-index: 20;
+    background: var(--bg); border-bottom: var(--rule);
+  }
+  .lbar-in { padding-top: 8px; padding-bottom: 8px; }
+  .lbar-in :global(.pill), .lbar-in :global(.filter) { height: 44px; }
+  .tabs { padding-top: 14px; padding-bottom: 6px; }
+  @media (max-height: 499.98px) { .lbar { position: static; } }
+
+  .listing { padding-top: 20px; padding-bottom: 8px; }
+  .main { min-width: 0; }
+  .mhead { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+  .mhead h2 { font-weight: 600; }
+  .count { font-size: var(--t-small); color: var(--text-muted); font-variant-numeric: var(--num); }
+  .active { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+  .active :global(.chips) { flex: 0 1 auto; min-width: 0; }
+  .clear { font-size: 14px; color: var(--text-2); text-underline-offset: 4px; min-height: var(--target); display: inline-flex; align-items: center; }
+  .clear:hover { color: var(--accent); }
+
+  @media (min-width: 1000px) {
+    .lbar, .tabs { display: none; }
+    .listing { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 40px; }
+    .mhead { margin-bottom: 20px; }
+  }
+</style>

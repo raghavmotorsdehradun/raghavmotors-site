@@ -1,0 +1,194 @@
+---
+/**
+ * The listing filter groups, drawn twice from one source like Platinum Wheels' FilterPanel:
+ * in the desktop rail (FilterRail, groups fold) and in the phone sheet (FilterSheet, groups open).
+ * Plain form fields named as the URL params, so a GET submit without JS gives the same URL:
+ *   model (car), <types.name> (one type), brand (several), size (several).
+ * `idp` keeps ids unique when both copies are on the page.
+ */
+import { modelKey } from '../catalogue/lib';
+import type { MakeWithModels } from '../../lib/data/types';
+
+export interface FilterOption { value: string; label: string; count?: number | null; note?: string | null }
+export interface FilterSpec {
+  makes: MakeWithModels[] | null;
+  model: string | null;
+  types?: { name: string; label: string; allLabel: string; options: FilterOption[]; value: string } | null;
+  brands?: { options: FilterOption[]; selected: string[] } | null;
+  sizes?: { label: string; options: FilterOption[]; selected: string[] } | null;
+}
+interface Props extends FilterSpec { idp: string; fold?: boolean; withYear?: boolean }
+const { idp, fold = false, withYear = false, makes, model, types, brands, sizes } = Astro.props;
+const selectedMakeSlug = makes?.find((m) => m.models.some((x) => modelKey(makes, m, x) === model))?.slug ?? '';
+const BRANDS_SHOWN = 8;
+const brandOpts = (brands?.options ?? []).filter((o) => o.count !== 0 || brands!.selected.includes(o.value));
+const brandHead = brandOpts.filter((o, i) => i < BRANDS_SHOWN || brands!.selected.includes(o.value));
+const brandTail = brandOpts.filter((o) => !brandHead.includes(o));
+const sizeOpts = (sizes?.options ?? []).filter((o) => o.count !== 0 || sizes!.selected.includes(o.value));
+const typeOpts = (types?.options ?? []).filter((o) => o.count !== 0 || types!.value === o.value);
+const Group = fold ? 'details' : 'div';
+const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleString('en-IN') : null);
+---
+{makes && (
+  <Group class="grp car" open={fold ? true : undefined} data-grp="car">
+    {fold ? <summary class="gh">Your car</summary> : <p class="gh" id={`${idp}-car`}>Your car</p>}
+    <div class="gb" role="group" aria-label="Your car">
+      <label class="field">
+        <span>Make</span>
+        <select data-make id={`${idp}-make`}>
+          <option value="">Any make</option>
+          {makes.map((m) => <option value={m.slug} selected={m.slug === selectedMakeSlug}>{m.name}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <select name="model" data-model id={`${idp}-model`}>
+          <option value="">Any model</option>
+          {makes.map((m) => (
+            <optgroup label={m.name} data-make={m.slug}>
+              {m.models.map((x) => {
+                const key = modelKey(makes, m, x);
+                return <option value={key} selected={key === model} data-make={m.slug} data-name={x.name} data-make-name={m.name}>{x.name}</option>;
+              })}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      {withYear && (
+        <label class="field">
+          <span>Year <i>(optional)</i></span>
+          <input type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" data-year placeholder="2019" />
+        </label>
+      )}
+    </div>
+  </Group>
+)}
+
+{types && typeOpts.length > 0 && (
+  <Group class="grp" open={fold ? true : undefined}>
+    {fold ? <summary class="gh">{types.label}</summary> : <p class="gh">{types.label}</p>}
+    <fieldset class="gb">
+      <legend class="sr-only">{types.label}</legend>
+      <ul role="list" class="chips">
+        <li><label class="chip"><input type="radio" name={types.name} value="" checked={!types.value} /><span>{types.allLabel}</span></label></li>
+        {typeOpts.map((o) => (
+          <li><label class="chip"><input type="radio" name={types.name} value={o.value} checked={types.value === o.value} /><span>{o.label}{n(o.count) && <i>{n(o.count)}</i>}</span></label></li>
+        ))}
+      </ul>
+    </fieldset>
+  </Group>
+)}
+
+{brands && brandOpts.length > 0 && (
+  <Group class="grp" open={fold ? true : undefined}>
+    {fold ? <summary class="gh">Brand</summary> : <p class="gh">Brand</p>}
+    <fieldset class="gb">
+      <legend class="sr-only">Brand</legend>
+      <ul role="list" class="checks">
+        {brandHead.map((o) => (
+          <li><label class="check"><input type="checkbox" name="brand" value={o.value} checked={brands.selected.includes(o.value)} /><span class="lbl">{o.label}{o.note && <i> {o.note}</i>}</span>{n(o.count) && <span class="ct">{n(o.count)}</span>}</label></li>
+        ))}
+      </ul>
+      {brandTail.length > 0 && (
+        <details class="more">
+          <summary>Show all {brandOpts.length} brands</summary>
+          <ul role="list" class="checks">
+            {brandTail.map((o) => (
+              <li><label class="check"><input type="checkbox" name="brand" value={o.value} /><span class="lbl">{o.label}{o.note && <i> {o.note}</i>}</span>{n(o.count) && <span class="ct">{n(o.count)}</span>}</label></li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </fieldset>
+  </Group>
+)}
+
+{sizes && sizeOpts.length > 1 && (
+  <Group class="grp" open={fold ? true : undefined}>
+    {fold ? <summary class="gh">{sizes.label}</summary> : <p class="gh">{sizes.label}</p>}
+    <fieldset class="gb">
+      <legend class="sr-only">{sizes.label}</legend>
+      <ul role="list" class="chips">
+        {sizeOpts.map((o) => (
+          <li><label class="chip"><input type="checkbox" name="size" value={o.value} checked={sizes.selected.includes(o.value)} /><span>{o.label}{n(o.count) && <i>{n(o.count)}</i>}</span></label></li>
+        ))}
+      </ul>
+    </fieldset>
+  </Group>
+)}
+
+<style>
+  .grp { border-top: var(--rule); padding: 18px 0 20px; }
+  .grp:first-child { border-top: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .gh {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 14px;
+    font-size: var(--t-label); font-weight: 600; letter-spacing: 0; color: var(--text-muted); list-style: none;
+  }
+  summary.gh { cursor: pointer; min-height: var(--target); margin: -12px 0 2px; }
+  summary.gh::-webkit-details-marker { display: none; }
+  summary.gh::after {
+    content: ''; width: 9px; height: 9px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(-135deg); transition: transform var(--dur-fast) var(--ease-out);
+  }
+  details:not([open]) > summary.gh { margin-bottom: -12px; }
+  details:not([open]) > summary.gh::after { transform: translateY(-4px) rotate(45deg); }
+  summary.gh:hover { color: var(--text); }
+  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* car */
+  .field { display: block; margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  .field > span { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text-2); }
+  .field i { font-style: normal; color: var(--text-muted); }
+  select, input[type='text'] {
+    width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-input); border-radius: 0; background: var(--surface-2); color: var(--text);
+    font: inherit; font-size: 16px; appearance: none; -webkit-appearance: none;
+  }
+  select:focus-visible, input[type='text']:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px;
+  }
+  option, optgroup { background: var(--surface-2); color: var(--text); }
+
+  /* chips: a radio or checkbox drawn as a square chip; checked = lime outline + lime text, never a fill */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chip { position: relative; display: block; cursor: pointer; }
+  .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-strong); color: var(--text); font-size: 14px; line-height: 1.2;
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .chip i { font-style: normal; font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .chip input:checked + span { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 0.5px var(--accent); }
+  .chip input:checked + span i { color: var(--accent); opacity: 0.8; }
+  .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) { .chip:hover input:not(:checked) + span { border-color: var(--text-muted); } }
+
+  /* brand checks */
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 0 16px; }
+  .check { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px; }
+  .check input {
+    appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 20px; height: 20px; margin: 0;
+    border: 1px solid var(--line-input); background: transparent; display: grid; place-content: center; cursor: pointer;
+  }
+  .check input::before {
+    content: ''; width: 11px; height: 6px; border-left: 2px solid var(--accent-ink); border-bottom: 2px solid var(--accent-ink);
+    transform: translateY(-1px) rotate(-45deg); opacity: 0;
+  }
+  .check input:checked { background: var(--accent); border-color: var(--accent); }
+  .check input:checked::before { opacity: 1; }
+  .check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .lbl { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+  .lbl i { font-style: normal; font-size: 13px; color: var(--text-muted); }
+  .ct { margin-left: auto; font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .more > summary {
+    display: inline-flex; align-items: center; min-height: var(--target); cursor: pointer; list-style: none;
+    font-size: 14px; color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px;
+  }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more[open] > summary { display: none; }
+  @media (hover: hover) { .more > summary:hover { color: var(--text); text-decoration-color: var(--accent); } }
+</style>

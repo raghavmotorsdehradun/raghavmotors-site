@@ -16,6 +16,8 @@ import type {
   CategoryNode,
   CategoryRow,
   DataSource,
+  FacetQuery,
+  Facets,
   Fitment,
   ImageRef,
   MakeWithModels,
@@ -245,7 +247,9 @@ function search(query: ProductQuery): P[] {
   const pz = q ? parse(q) : { models: [], makeId: null, kind: null, rest: [] as string[] };
   const whole = normPart(q);
   const cat = query.categoryId ? catById.get(query.categoryId) : undefined;
-  const brandIdx = query.brandId ? BRANDS.findIndex((b) => b.id === query.brandId) : -1;
+  const brandIds = query.brandIds?.length ? query.brandIds : query.brandId ? [query.brandId] : [];
+  const brandSet = brandIds.length ? new Set(brandIds.map((id) => BRANDS.findIndex((b) => b.id === id))) : null;
+  const sizeSet = query.sizes?.length ? new Set(query.sizes) : null;
   const modelParam = query.modelId ? modelIndexById.get(query.modelId) : undefined;
   if (query.categoryId && !cat) return [];
   if (query.modelId && modelParam === undefined) return [];
@@ -254,7 +258,8 @@ function search(query: ProductQuery): P[] {
   const scored: { p: P; s: number }[] = [];
   for (const p of PRODUCTS) {
     if (cat && !inCat(p, cat)) continue;
-    if (brandIdx >= 0 && p.r[3] !== brandIdx) continue;
+    if (brandSet && !brandSet.has(p.r[3])) continue;
+    if (sizeSet && !sizesOf(p).some((v) => sizeSet.has(v))) continue;
     let s = 0;
     const exactPart = whole.length >= 4 && p.parts.includes(whole);
     if (exactPart) s += 100;
@@ -274,6 +279,48 @@ function search(query: ProductQuery): P[] {
   }
   scored.sort((a, b) => b.s - a.s || a.p.i - b.p.i);
   return scored.map((x) => x.p);
+}
+
+/** Pack sizes a product comes in ("1 L", "4 L"): its pack-size options, or its one pack label. Sides are not sizes. */
+function sizesOf(p: P): string[] {
+  const r = p.r;
+  const out: string[] = [];
+  if (r[8].length && !/^side$/i.test(r[7] ?? '')) for (const [label] of r[8]) if (label) out.push(label.trim());
+  if (r[13]) out.push(r[13].trim());
+  return [...new Set(out)];
+}
+
+/** "250 ml" < "1 L" < "4 L": by amount in a common unit, then by text. */
+const UNIT: Record<string, number> = { ml: 1, l: 1000, ltr: 1000, litre: 1000, g: 1, gm: 1, kg: 1000, pcs: 1, pc: 1 };
+function sizeRank(v: string): number {
+  const m = /^([\d.]+)\s*([a-z]+)/i.exec(v);
+  if (!m) return Number.MAX_SAFE_INTEGER;
+  return Number.parseFloat(m[1]!) * (UNIT[m[2]!.toLowerCase()] ?? 1);
+}
+
+function facets(query: FacetQuery): Facets {
+  const brandCount = new Map<number, number>();
+  for (const p of search({ ...query, brandId: null, brandIds: [] })) brandCount.set(p.r[3], (brandCount.get(p.r[3]) ?? 0) + 1);
+  const sizeCount = new Map<string, number>();
+  for (const p of search({ ...query, sizes: [] })) for (const v of sizesOf(p)) sizeCount.set(v, (sizeCount.get(v) ?? 0) + 1);
+  const types: Record<string, number> = {};
+  if (query.typeParentId) {
+    for (const p of search({ ...query, categoryId: query.typeParentId })) {
+      const id = SUBS[p.r[4]]!.id;
+      types[id] = (types[id] ?? 0) + 1;
+    }
+  }
+  const tops: Record<string, number> = {};
+  for (const p of search({ ...query, categoryId: null })) {
+    const id = SUBS[p.r[4]]!.parent_id!;
+    tops[id] = (tops[id] ?? 0) + 1;
+  }
+  return {
+    tops,
+    brands: [...brandCount].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([i, count]) => ({ id: BRANDS[i]!.id, count })),
+    sizes: [...sizeCount].sort((a, b) => sizeRank(a[0]) - sizeRank(b[0]) || a[0].localeCompare(b[0])).map(([value, count]) => ({ value, count })),
+    types,
+  };
 }
 
 function makesWithModels(): MakeWithModels[] {
@@ -331,7 +378,10 @@ export function createCatalogueSource(): DataSource {
       const lim = Math.min(Math.max(query.limit ?? 24, 1), 60);
       const off = query.offset ?? 0;
       const rows = search(query);
-      return { items: rows.slice(off, off + lim).map(summary), hasMore: rows.length > off + lim };
+      return { items: rows.slice(off, off + lim).map(summary), hasMore: rows.length > off + lim, total: rows.length };
+    },
+    async getFacets(query) {
+      return facets(query);
     },
     async getProductBySlug(s): Promise<ProductDetail | null> {
       const p = bySlug.get(s);

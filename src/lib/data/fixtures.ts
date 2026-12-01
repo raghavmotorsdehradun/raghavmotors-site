@@ -185,7 +185,8 @@ export function createFixtureSource(): DataSource {
         .slice(0, limit)
         .map(summary);
     },
-    async listProducts({ q = '', categoryId, brandId, modelId, limit = 24, offset = 0 }: ProductQuery) {
+    async listProducts({ q = '', categoryId, brandId, brandIds, modelId, limit = 24, offset = 0 }: ProductQuery) {
+      const brandSet = brandIds?.length ? new Set(brandIds) : brandId ? new Set([brandId]) : null;
       const lim = Math.min(Math.max(limit, 1), 60);
       const rows = live()
         .map((p) => ({ p, m: matches(p, q) }))
@@ -195,13 +196,17 @@ export function createFixtureSource(): DataSource {
             const c = cat(p.category_id);
             if (p.category_id !== categoryId && c?.parent_id !== categoryId) return false;
           }
-          if (brandId && p.brand_id !== brandId) return false;
+          if (brandSet && !brandSet.has(p.brand_id ?? '')) return false;
           if (modelId && !modelFilter(p, modelId)) return false;
           return true;
         })
         .sort((a, b) => Number(b.m.exactPart) - Number(a.m.exactPart) || Number(b.p.is_featured) - Number(a.p.is_featured) || b.p.updated_at.localeCompare(a.p.updated_at));
       const page = rows.slice(offset, offset + lim + 1);
-      return { items: page.slice(0, lim).map(({ p }) => summary(p)), hasMore: page.length > lim };
+      return { items: page.slice(0, lim).map(({ p }) => summary(p)), hasMore: page.length > lim, total: rows.length };
+    },
+    async getFacets() {
+      // Fixtures are for tests: brands without counts, no sizes, no type counts.
+      return { brands: SAMPLE_BRANDS.map((b) => ({ id: b.id, count: null })), sizes: [], types: {}, tops: {} };
     },
     async getProductBySlug(slug): Promise<ProductDetail | null> {
       const p = live().find((x) => x.slug === slug);

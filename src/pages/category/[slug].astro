@@ -1,14 +1,15 @@
 ---
 /**
- * Category and subcategory page (MockCategory). Server-rendered, cacheable, works without JS.
- * URL filters: ?model=<model-slug> ?brand=<brand-slug> ?sub=<sub-slug> ?page=N
+ * Category and subcategory page. Server-rendered, cacheable, works without JS.
+ * Layout after Platinum Wheels' results page: filter rail (desktop) / sticky bar + sheet (phones),
+ * tile grid, counts on every filter.
+ * URL filters: ?model=<model-slug> ?brand=<slug> (repeatable) ?size=<pack size> (repeatable)
+ *              ?sub=<sub-slug> (from the filter form: moves to that subcategory's URL) ?page=N
  */
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/catalogue/PageBand.astro';
-import Chips from '../../components/catalogue/Chips.astro';
-import CarFilterBar from '../../components/catalogue/CarFilterBar.astro';
-import FilterSheet from '../../components/catalogue/FilterSheet.astro';
-import ResultList from '../../components/catalogue/ResultList.astro';
+import Listing from '../../components/listing/Listing.astro';
+import ResultGrid from '../../components/listing/ResultGrid.astro';
 import Pager from '../../components/catalogue/Pager.astro';
 import RequestBox from '../../components/catalogue/RequestBox.astro';
 import Icon from '../../components/Icon.astro';
@@ -16,7 +17,7 @@ import { getData } from '../../lib/data';
 import { imageUrl } from '../../lib/config';
 import { routes } from '../../lib/routes';
 import { breadcrumbSchema } from '../../components/seo/schema';
-import { PAGE_SIZE, carName, findModel, listingTitle, modelKey, pageNumber, sampleDrawing, withQuery } from '../../components/catalogue/lib';
+import { PAGE_SIZE, carName, findModel, listingTitle, modelKey, pageNumber, pickBrands, pickSizes, sampleDrawing, withQuery } from '../../components/catalogue/lib';
 
 const slug = Astro.params.slug ?? '';
 const sp = Astro.url.searchParams;
@@ -33,32 +34,57 @@ if (!cat) return Astro.rewrite('/404');
 const { category, parent, children } = cat;
 const top = parent ?? category;
 
-// ?sub=<slug> (from the filter sheet): move to that subcategory's own URL, keeping the other filters.
+const car = findModel(makes, sp.get('model'));
+const carKey = car ? modelKey(makes, car.make, car.model) : null;
+const picked = pickBrands(brands, sp);
+const sizes = pickSizes(sp);
+const keep = { model: carKey, brand: picked.map((b) => b.slug), size: sizes };
+
+// ?sub=<slug> (from the filter forms): move to that subcategory's own URL, keeping the other filters.
 const subParam = sp.get('sub');
 if (subParam !== null) {
   const dest = (subParam && children.find((c) => c.slug === subParam)) || top;
-  return Astro.redirect(withQuery(routes.category(dest.slug), { model: sp.get('model'), brand: sp.get('brand') }), 302);
+  return Astro.redirect(withQuery(routes.category(dest.slug), keep), 302);
 }
 
-const car = findModel(makes, sp.get('model'));
-const brand = brands.find((b) => b.slug === sp.get('brand')) ?? null;
 const page = pageNumber(sp.get('page'));
-const res = await data.listProducts({
-  q: '', categoryId: category.id, brandId: brand?.id ?? null, modelId: car?.model.id ?? null,
-  limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE,
-});
+const base = { q: '', categoryId: category.id, brandIds: picked.map((b) => b.id), modelId: car?.model.id ?? null, sizes };
+const [res, facets] = await Promise.all([
+  data.listProducts({ ...base, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }),
+  data.getFacets({ ...base, typeParentId: children.length ? top.id : null }),
+]);
 const items = res.items;
 const here = routes.category(category.slug);
-const carKey = car ? modelKey(makes, car.make, car.model) : null;
-const keep = { model: carKey, brand: brand?.slug };
-const filtered = !!(car || brand);
-const activeCount = (car ? 1 : 0) + (brand ? 1 : 0);
+const filtered = !!(car || picked.length || sizes.length);
 
-const pills = [{ label: 'All', href: withQuery(routes.category(top.slug), keep), active: category.id === top.id }, ...children.map((c) => ({
+const tabs = children.length ? [{ label: 'All', href: withQuery(routes.category(top.slug), keep), active: category.id === top.id }, ...children.map((c) => ({
   label: c.name, href: withQuery(routes.category(c.slug), keep), active: c.id === category.id,
-}))];
+}))] : [];
 
-const title = listingTitle(category.name, items, car ? carName(car) : null) + (brand ? `, ${brand.name}` : '');
+const brandById = new Map(brands.map((b) => [b.id, b]));
+const spec = {
+  makes,
+  model: carKey,
+  types: children.length ? {
+    name: 'sub', label: 'Type', allLabel: `All ${top.name.toLowerCase()}`, value: category.id === top.id ? '' : category.slug,
+    options: children.map((c) => ({ value: c.slug, label: c.name, count: facets.types[c.id] ?? (Object.keys(facets.types).length ? 0 : null) })),
+  } : null,
+  brands: {
+    selected: picked.map((b) => b.slug),
+    options: facets.brands.flatMap((f) => { const b = brandById.get(f.id); return b ? [{ value: b.slug, label: b.name, count: f.count, note: b.is_oem ? 'Genuine' : null }] : []; }),
+  },
+  sizes: { label: 'Pack size', selected: sizes, options: facets.sizes.map((f) => ({ value: f.value, label: f.value, count: f.count })) },
+};
+
+const active = [
+  ...(car ? [{ label: `Fits ${carName(car)}`, href: withQuery(here, { ...keep, model: null }), active: true }] : []),
+  ...picked.map((b) => ({ label: b.name, href: withQuery(here, { ...keep, brand: keep.brand.filter((x) => x !== b.slug) }), active: true })),
+  ...sizes.map((v) => ({ label: v, href: withQuery(here, { ...keep, size: sizes.filter((x) => x !== v) }), active: true })),
+];
+const total = typeof res.total === 'number' ? res.total : null;
+const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
+
+const title = listingTitle(category.name, items, car ? carName(car) : null) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
 const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. Check the part number and which cars it fits, then ask on WhatsApp.`;
 const crumbs = [
   { label: 'Home', href: routes.home },
@@ -77,26 +103,21 @@ const ld = [breadcrumbSchema([
 <Base settings={settings} title={title} description={desc} jsonLd={ld} noindex={filtered || page > 1}>
   <PageBand title={category.name} crumbs={crumbs} text={category.description} art={art} />
 
-  {children.length > 0 && (
-    <section class="wrap pills" aria-label="Subcategories"><Chips chips={pills} label="Subcategories" /></section>
-  )}
-
-  <section class="wrap bar-sec" aria-label="Your car and filters">
-    <CarFilterBar
-      carShort={car?.model.name ?? null}
-      car={car ? { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } : null}
-      clearHref={withQuery(here, { brand: brand?.slug })}
-      activeCount={activeCount}
-    />
-    {car && <p class="note">Showing parts that fit a {carName(car)}</p>}
-    {brand && (
-      <p class="note">Brand: {brand.name} <a href={withQuery(here, { model: carKey })} data-keep>Remove</a></p>
-    )}
-  </section>
-
-  <section class="wrap results" aria-label={`${category.name} parts`}>
-    {!empty && <ResultList items={items} settings={settings} label={`${category.name} parts`} />}
-    {!empty && <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE}
+  <Listing
+    spec={spec}
+    action={routes.category(top.slug)}
+    clearHref={here}
+    countCategory={top.slug}
+    total={total}
+    car={car ? { short: car.model.name, data: { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } } : null}
+    carClearHref={withQuery(here, { ...keep, model: null })}
+    tabs={tabs}
+    heading={parent ? category.name : `All ${category.name.toLowerCase()}`}
+    count={countText}
+    active={active}
+  >
+    {!empty && <ResultGrid items={items} settings={settings} car={car ? { slug: car.model.slug, name: car.model.name } : null} label={`${category.name} parts`} />}
+    {!empty && <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
       prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
       nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />}
 
@@ -113,29 +134,17 @@ const ld = [breadcrumbSchema([
         </ul>
       </div>
     )}
-  </section>
 
-  {!empty && <section class="wrap end"><RequestBox category={category.name} /></section>}
-
-  <FilterSheet action={routes.category(top.slug)} makes={makes} brands={brands} model={carKey} brand={brand?.slug ?? null}
-    type={category.id === top.id ? '' : category.slug} types={children.map((c) => ({ value: c.slug, label: c.name }))}
-    typeName="sub" typeLabel="Type" clearHref={here} countCategory={category.slug} />
-  <script>import '../../scripts/filter-sheet';</script>
+    {!empty && <div class="end"><RequestBox category={category.name} /></div>}
+  </Listing>
 </Base>
 <style>
-  .pills { padding-top: 16px; padding-bottom: 2px; }
-  .bar-sec { padding-top: 14px; padding-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
-  .note { font-size: var(--t-label); color: var(--text-muted); }
-  .note a { color: var(--text); margin-left: 6px; }
-  .results { padding-bottom: 8px; }
-  .end { padding-top: 32px; padding-bottom: 8px; }
+  .end { padding-top: 40px; padding-bottom: 8px; }
   .empty { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
   .next { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
   .next .row-link { font-size: 17px; letter-spacing: -0.3px; }
   @media (min-width: 768px) {
-    .pills { padding-top: 28px; }
-    .bar-sec { padding-top: 20px; padding-bottom: 28px; }
-    .end { padding-top: 48px; }
+    .end { padding-top: 56px; }
     .empty { max-width: 760px; }
   }
 </style>

@@ -18,12 +18,16 @@ export const PAGE_SIZE = 24;
 
 /* ---------- URLs ---------- */
 
-/** Build "/path?a=1&b=2", dropping empty values. */
-export function withQuery(path: string, params: Record<string, string | number | null | undefined | false>): string {
+type QueryValue = string | number | null | undefined | false;
+
+/** Build "/path?a=1&b=2", dropping empty values. An array repeats the key (?brand=a&brand=b). */
+export function withQuery(path: string, params: Record<string, QueryValue | readonly QueryValue[]>): string {
   const sp = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v === null || v === undefined || v === false || v === '') continue;
-    sp.set(k, String(v));
+  for (const [k, raw] of Object.entries(params)) {
+    for (const v of Array.isArray(raw) ? raw : [raw]) {
+      if (v === null || v === undefined || v === false || v === '') continue;
+      sp.append(k, String(v));
+    }
   }
   const s = sp.toString();
   return s ? `${path}?${s}` : path;
@@ -82,6 +86,17 @@ export async function resolveFilters(
     brand: p.brand ? (brands.find((b) => b.slug === p.brand) ?? null) : null,
     car: findModel(makes, p.model),
   };
+}
+
+/** ?brand=a&brand=b (also "a,b") resolved to known brands, in the order of the brand list. */
+export function pickBrands(brands: BrandRow[], sp: URLSearchParams): BrandRow[] {
+  const want = new Set(sp.getAll('brand').flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean));
+  return brands.filter((b) => want.has(b.slug));
+}
+
+/** ?size=1 L&size=4 L, trimmed, at most 12. */
+export function pickSizes(sp: URLSearchParams): string[] {
+  return [...new Set(sp.getAll('size').map((v) => v.replace(/\s+/g, ' ').trim().slice(0, 24)).filter(Boolean))].slice(0, 12);
 }
 
 export function cleanQuery(q: string | null | undefined): string {
