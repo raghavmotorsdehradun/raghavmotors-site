@@ -1,0 +1,147 @@
+---
+/**
+ * The product page's lower half, in clearly separated tabs: Details (about + specs), Fits cars (grouped
+ * by maker) and Part numbers (this part's number, car makers' numbers, other numbers). Tabs only for
+ * sections that have something in them. Server-rendered: the first tab is open, the others are
+ * hidden="until-found" so find-in-page and search engines still reach them; scripts/part-tabs.ts switches.
+ */
+import FitTable from './FitTable.astro';
+import type { ProductDetail } from '../../lib/data/types';
+import type { specRows } from '../../lib/specs';
+interface Props { p: ProductDetail; specs: ReturnType<typeof specRows> }
+const { p, specs } = Astro.props;
+
+// Car makers' own numbers arrive as "TOYOTA 90919-01164": grouped by maker; the rest are plain numbers.
+const MAKER_NAMES: Record<string, string> = {
+  TOYOTA: 'Toyota', VW: 'Volkswagen', SUZUKI: 'Suzuki', MARUTI: 'Maruti Suzuki', HYUNDAI: 'Hyundai', NISSAN: 'Nissan',
+  KIA: 'Kia', HONDA: 'Honda', RENAULT: 'Renault', SKODA: 'Skoda', CHEVROLET: 'Chevrolet', DATSUN: 'Datsun',
+  TATA: 'Tata', MAHINDRA: 'Mahindra', FORD: 'Ford', FIAT: 'Fiat', MG: 'MG', JEEP: 'Jeep',
+};
+const byMaker = new Map<string, string[]>();
+const plain: string[] = [];
+for (const n of p.altPartNumbers) {
+  const m = /^([A-Z]+) (\S.*)$/.exec(n.trim());
+  const name = m?.[1] ? MAKER_NAMES[m[1]] : undefined;
+  const num = m?.[2];
+  if (name && num) byMaker.set(name, [...(byMaker.get(name) ?? []), num]);
+  else plain.push(n);
+}
+const makerRows = [...byMaker.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+
+const models = new Set(p.fitments.map((f) => `${f.makeSlug}/${f.model ?? '*'}`)).size;
+const tabs = [
+  (p.description || specs.length > 0) && { id: 'details', label: 'Details', count: null },
+  // A general-fit item with no linked cars already says so under its name: no tab for it.
+  p.fitments.length > 0 && { id: 'fits', label: 'Fits cars', count: models || null },
+  p.altPartNumbers.length > 0 && { id: 'numbers', label: 'Part numbers', count: p.altPartNumbers.length + (p.partNumber ? 1 : 0) },
+].filter(Boolean) as { id: string; label: string; count: number | null }[];
+const first = tabs[0]?.id;
+---
+{tabs.length > 0 && (
+  <section class="pd" aria-label="About this part" data-part-tabs>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="About this part">
+        {tabs.map((t) => (
+          <button
+            type="button" role="tab" class="tab" id={`tab-${t.id}`} aria-controls={t.id === 'fits' ? 'fits' : `pd-${t.id}`}
+            aria-selected={t.id === first ? 'true' : 'false'} tabindex={t.id === first ? 0 : -1} data-tab={t.id}
+          >
+            <span>{t.label}</span>{t.count && <span class="n">{t.count}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {tabs.some((t) => t.id === 'details') && (
+      <div class="panel details" role="tabpanel" id="pd-details" aria-labelledby="tab-details" tabindex="0" hidden={first !== 'details' ? 'until-found' : undefined} data-panel="details">
+        {p.description && <p class="desc">{p.description}</p>}
+        {specs.length > 0 && (
+          <div class="specbox">
+            <h3 class="t-label sub">Specifications</h3>
+            <dl class="specs">
+              {specs.map((r) => <div data-spec={r.key}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+            </dl>
+          </div>
+        )}
+      </div>
+    )}
+
+    {tabs.some((t) => t.id === 'fits') && (
+      <div class="panel" role="tabpanel" id="fits" aria-labelledby="tab-fits" tabindex="0" hidden={first !== 'fits' ? 'until-found' : undefined} data-panel="fits">
+        <FitTable fitments={p.fitments} universal={p.isUniversal} bare />
+      </div>
+    )}
+
+    {tabs.some((t) => t.id === 'numbers') && (
+      <div class="panel numbers" role="tabpanel" id="pd-numbers" aria-labelledby="tab-numbers" tabindex="0" hidden={first !== 'numbers' ? 'until-found' : undefined} data-panel="numbers">
+        <dl class="specs nums">
+          {p.partNumber && <div class="own"><dt>This part</dt><dd><span class="mono">{p.partNumber}</span></dd></div>}
+          {makerRows.map(([maker, nums]) => (
+            <div><dt>{maker}</dt><dd><ul role="list" class="pnl">{nums.map((n) => <li class="mono">{n}</li>)}</ul></dd></div>
+          ))}
+          {plain.length > 0 && (
+            <div><dt>{makerRows.length ? 'Other numbers' : 'Also sold as'}</dt><dd><ul role="list" class="pnl">{plain.map((n) => <li class="mono">{n}</li>)}</ul></dd></div>
+          )}
+        </dl>
+        <p class="hint">All of these numbers are the same part.</p>
+      </div>
+    )}
+  </section>
+)}
+<script>import '../../scripts/part-tabs';</script>
+<style>
+  /* The tab bar: full width on a phone, sticks under the header while its panel scrolls by. */
+  .bar {
+    position: sticky; top: var(--header-h); z-index: 3; background: var(--bg);
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-bottom: 1px solid var(--line-strong);
+  }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    position: relative; flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 52px; padding: 0 12px; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 16px; font-weight: 500; color: var(--text-muted); white-space: nowrap;
+  }
+  .tab::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
+    transform: scaleX(0); transition: transform var(--dur, 200ms) var(--ease-out, ease);
+  }
+  .tab[aria-selected='true'] { color: var(--text); }
+  .tab[aria-selected='true']::after { transform: scaleX(1); }
+  .tab:hover { color: var(--text); }
+  .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+  .n {
+    min-width: 22px; padding: 1px 6px; font-size: 12px; line-height: 18px; text-align: center; font-variant-numeric: var(--num);
+    border: 1px solid var(--line-strong); color: var(--text-2);
+  }
+  .tab[aria-selected='true'] .n { border-color: var(--accent-line); color: var(--text); }
+
+  .panel { padding-top: 20px; }
+  .panel[hidden] { padding: 0; min-height: 0; }
+  .panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .desc { line-height: var(--lh-body); color: var(--text-2); max-width: 62ch; overflow-wrap: anywhere; margin: 0 0 24px; }
+  .sub { margin: 0 0 8px; color: var(--text-muted); font-size: var(--t-label); font-weight: 400; }
+  .specs { margin: 0; border-top: var(--rule); }
+  .specs > div { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: var(--rule); font-size: 15px; line-height: 1.35; }
+  .specs dt { color: var(--text-muted); }
+  .specs dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+  .hint { font-size: 14px; color: var(--text-muted); margin: 14px 0 0; }
+  .own dd .mono { font-size: 16px; font-weight: 500; }
+  .pnl { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+  .pnl li { font-variant-numeric: var(--num); overflow-wrap: anywhere; }
+  @media (max-width: 380px) { .tab { padding: 0 8px; font-size: 15px; } .specs > div { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .tab::after { transition: none; } }
+
+  /* Wide screens: the bar sits in the page, the panels get room (text beside the spec table). */
+  @media (min-width: 900px) {
+    .bar { position: static; margin-inline: 0; padding-inline: 0; }
+    .tabs { gap: 36px; }
+    .tab { flex: 0 0 auto; padding: 0 2px; font-size: 17px; min-height: 56px; }
+    .panel { padding-top: 28px; min-height: 220px; }
+    .details .desc { font-size: 17px; margin-bottom: 28px; }
+    .details .specs { columns: 2; column-gap: 56px; }
+    .details .specs > div { break-inside: avoid; }
+    .numbers .specs { max-width: 820px; }
+    .specs > div { grid-template-columns: minmax(0, 12em) minmax(0, 1fr); }
+  }
+</style>

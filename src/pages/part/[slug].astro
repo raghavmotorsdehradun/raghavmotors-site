@@ -1,8 +1,9 @@
 ---
 /**
- * Product page (MockProduct.dc.html). Order: photos, brand and category, name, part number, the car makers
- * it fits, stock, Get price on WhatsApp + Call the shop right under the facts, about + specs, fits grouped by
- * maker, alternatives, "Not sure it fits?", related. No prices. The RM shop code is never shown.
+ * Product page. Top: photos beside the buy box (brand and category, name, part number chip, the car makers it
+ * fits, stock, Get price on WhatsApp + Call the shop). Below, one tabbed block: Details (about + specs),
+ * Fits cars (grouped by maker), Part numbers. Then "Not sure it fits?" and related parts. No prices.
+ * The RM shop code is never shown.
  */
 import Base from '../../layouts/Base.astro';
 import ContactLink from '../../components/ContactLink.astro';
@@ -11,7 +12,7 @@ import StockLabel from '../../components/StockLabel.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
 import ProductGallery from '../../components/product/ProductGallery.astro';
-import FitTable from '../../components/product/FitTable.astro';
+import PartDetails from '../../components/product/PartDetails.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
 import { productLinks, fitQuestion, PRICE_LABEL } from '../../components/product/wa';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
@@ -89,7 +90,7 @@ const photo = realPhotos[0];
             <a href={routes.category(p.category.slug)}>{p.category.name}</a>
           </p>
           <h1 id="pname" class:list={['name', { long }]}>{p.name}</h1>
-          {p.partNumber && <PartNumber variant="box" value={p.partNumber} />}
+          {p.partNumber && <PartNumber variant="chip" value={p.partNumber} />}
 
           {(p.isUniversal || makers.length > 0) && (
             <div class="fitsrow">
@@ -123,34 +124,17 @@ const photo = realPhotos[0];
             <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} label={PRICE_LABEL} />
             <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
           </div>
+          <a class="row-link ask" href={fitQuestion(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}>
+            <span>Not sure it fits? Tell us your car and we'll check</span>
+            <Icon name="arrow-right" size={18} class="arrow" />
+          </a>
         </section>
 
-        {(p.description || specs.length > 0) && (
-          <section class="about" aria-labelledby="about-h">
-            <h2 id="about-h" class="h2">About this part</h2>
-            {p.description && <p>{p.description}</p>}
-            {specs.length > 0 && (
-              <dl class="specs">
-                {specs.map((r) => <div data-spec={r.key}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
-              </dl>
-            )}
-          </section>
-        )}
-
-        <FitTable fitments={p.fitments} universal={p.isUniversal} />
-
-        {p.altPartNumbers.length > 0 && (
-          <section class="alts" aria-labelledby="alts-h">
-            <h2 id="alts-h" class="h2">Other part numbers</h2>
-            <ul role="list">{p.altPartNumbers.map((n) => <li class="mono">{n}</li>)}</ul>
-          </section>
-        )}
-
-        <a class="row-link ask" href={fitQuestion(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}>
-          <span>Not sure it fits? Tell us your car and we'll check</span>
-          <Icon name="arrow-right" size={18} class="arrow" />
-        </a>
       </div>
+    </div>
+
+    <div class="wrap lower">
+      <PartDetails p={p} specs={specs} />
     </div>
 
     {related.length > 0 && (
@@ -170,15 +154,6 @@ const photo = realPhotos[0];
       data-universal={p.isUniversal ? '1' : '0'}
       data-fits={fitsData}
     ></div>
-    <script>
-      // A maker chip opens that maker's models in "Fits these cars".
-      document.addEventListener('click', (e) => {
-        const a = (e.target as Element | null)?.closest?.('[data-open-make]');
-        if (!a) return;
-        const d = document.querySelector<HTMLDetailsElement>(`details[data-make="${a.getAttribute('data-open-make')}"]`);
-        if (d) d.open = true;
-      });
-    </script>
     {links!.hrefWithCar && <script>import '../../scripts/product-car';</script>}
   </Base>
 )}
@@ -210,14 +185,8 @@ const photo = realPhotos[0];
   .actions :global(a) { min-height: 54px; }
   .note { line-height: 1.45; }
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
-  .specs { margin: 18px 0 0; border-top: var(--rule); }
-  .specs div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 16px; padding: 11px 0; border-bottom: var(--rule); font-size: 15px; line-height: 1.35; }
-  .specs dt { color: var(--text-muted); }
-  .specs dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
-  .about p { line-height: var(--lh-body); color: var(--text-2); max-width: 62ch; overflow-wrap: anywhere; }
-  .alts ul { display: flex; flex-wrap: wrap; gap: 8px; }
-  .alts li { font-size: 13px; border: 1px solid var(--line-strong); color: var(--text-2); padding: 6px 9px; overflow-wrap: anywhere; }
-  .ask { font-size: 15px; margin-top: -12px; }
+  .lower { padding-top: 40px; display: flex; flex-direction: column; gap: 28px; }
+  .ask { font-size: 15px; margin-top: 4px; }
   .related { padding-top: var(--section-gap); }
   .related .h2 { margin-bottom: 14px; }
   .scroller {
@@ -229,8 +198,9 @@ const photo = realPhotos[0];
   .scroller li { flex: 0 0 172px; scroll-snap-align: start; min-width: 0; }
 
   @media (min-width: 900px) {
-    .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: start; padding-top: 32px; }
-    .media { margin-inline: 0; position: sticky; top: calc(var(--header-h) + 16px); }
+    .product { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 32px; }
+    .media { margin-inline: 0; }
+    .lower { padding-top: 72px; gap: 36px; }
     .info { padding-top: 0; }
     .name { font-size: 44px; letter-spacing: -0.9px; }
     .name.long { font-size: 32px; }

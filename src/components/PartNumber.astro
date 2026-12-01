@@ -1,19 +1,61 @@
 ---
-/** Part number, set in the brand face with tabular figures. variant "box": the product page (label above
- *  value); "inline": plain. The RM shop code is never shown to customers (kept in the database only). */
-interface Props { value: string | null; variant?: 'box' | 'inline'; label?: boolean }
+/** Part number, set in the brand face with tabular figures. variant "chip": the product page, a small
+ *  spec chip under the name that copies the number on tap (workshops paste it into WhatsApp);
+ *  "box": label above value; "inline": plain. The RM shop code is never shown to customers. */
+import Icon from './Icon.astro';
+interface Props { value: string | null; variant?: 'chip' | 'box' | 'inline'; label?: boolean }
 const { value, variant = 'inline', label = true } = Astro.props;
 ---
-{value && (variant === 'box' ? (
+{value && (variant === 'chip' ? (
+  <button type="button" class="pn-chip" data-copy={value} aria-label={`Part number ${value}. Copy`}>
+    <span class="k">Part no.</span>
+    <span class="v mono">{value}</span>
+    <span class="ico" aria-hidden="true"><Icon name="copy" size={15} /></span>
+    <span class="done" aria-live="polite"></span>
+  </button>
+) : variant === 'box' ? (
   <span class="pn-box">
     <span class="mono">{label && <span class="lbl">Part no.</span>}{value}</span>
   </span>
 ) : (
   <span class="pn mono">{label && 'Part no. '}{value}</span>
 ))}
+{variant === 'chip' && value && (
+  <script>
+    document.addEventListener('click', async (e) => {
+      const b = (e.target as Element | null)?.closest?.<HTMLButtonElement>('.pn-chip');
+      if (!b) return;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        const d = b.querySelector('.done');
+        b.classList.add('is-done');
+        if (d) d.textContent = 'Copied';
+        setTimeout(() => { b.classList.remove('is-done'); if (d) d.textContent = ''; }, 1600);
+      } catch { /* clipboard blocked: the number is still on screen to read */ }
+    });
+  </script>
+)}
 <style>
   .pn { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
   .pn-box { display: inline-flex; flex-wrap: wrap; gap: 8px 28px; align-self: flex-start; }
   .pn-box .mono { display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
   .lbl { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+
+  .pn-chip {
+    position: relative; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; max-width: 100%;
+    min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--line-strong); background: var(--surface-1);
+    color: var(--text); font: inherit; cursor: pointer; text-align: left;
+    transition: border-color var(--dur, 200ms) var(--ease-out, ease);
+  }
+  .pn-chip:hover { border-color: var(--accent-line); }
+  .pn-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .k { font-size: 12px; color: var(--text-muted); white-space: nowrap; padding-right: 10px; border-right: 1px solid var(--line-strong); line-height: 20px; }
+  .v { font-size: 15px; font-weight: 500; font-variant-numeric: var(--num); overflow-wrap: anywhere; }
+  .ico { display: inline-flex; color: var(--text-muted); }
+  .pn-chip:hover .ico { color: var(--accent); }
+  .done:empty { display: none; }
+  .done { font-size: 12px; color: var(--accent); white-space: nowrap; }
+  .pn-chip.is-done { border-color: var(--accent); }
+  .pn-chip.is-done .ico { display: none; }
+  @media (prefers-reduced-motion: reduce) { .pn-chip { transition: none; } }
 </style>
