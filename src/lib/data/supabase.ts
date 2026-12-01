@@ -171,10 +171,24 @@ export function createSupabaseSource(): DataSource {
       const res = await db.from('products').select(LIST_SELECT).eq('is_featured', true).order('featured_order').limit(limit);
       return (must(res, 'featured') as unknown as ListRow[]).map(toSummary);
     },
-    async listProducts({ q = '', categoryId, brandId, modelId, limit = 24, offset = 0 }) {
+    async listProducts({ q = '', categoryId, brandId, brandIds, modelId, limit = 24, offset = 0 }) {
       const lim = Math.min(Math.max(limit, 1), 59);
-      const rows = await search(q, { categoryId, brandId, modelId }, lim + 1, offset);
-      return { items: rows.slice(0, lim).map(toSummary), hasMore: rows.length > lim };
+      const ids = brandIds?.length ? brandIds : [brandId ?? null];
+      if (ids.length === 1) {
+        const rows = await search(q, { categoryId, brandId: ids[0], modelId }, lim + 1, offset);
+        return { items: rows.slice(0, lim).map(toSummary), hasMore: rows.length > lim };
+      }
+      // Several brands: search_products takes one, so read each up to this page and merge in name order.
+      // (Pack-size filtering needs product options in the database: not there yet, so `sizes` is ignored.)
+      const per = await Promise.all(ids.map((b) => search(q, { categoryId, brandId: b, modelId }, offset + lim + 1, 0)));
+      const all = per.flat().sort((a, b) => a.name.localeCompare(b.name));
+      return { items: all.slice(offset, offset + lim).map(toSummary), hasMore: all.length > offset + lim };
+    },
+    async getFacets() {
+      // No counting RPC yet: every brand, no counts; sizes need product options in the database.
+      const res = await db.from('brands').select('id').order('sort_order');
+      const rows = (must(res, 'brands') as { id: string }[]) ?? [];
+      return { brands: rows.map((b) => ({ id: b.id, count: null })), sizes: [], types: {}, tops: {} };
     },
     async getProductBySlug(slug): Promise<ProductDetail | null> {
       const res = await db

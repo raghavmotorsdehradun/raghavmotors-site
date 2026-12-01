@@ -95,7 +95,11 @@ export interface ProductQuery {
   q?: string;
   categoryId?: string | null;
   brandId?: string | null;
+  /** Any of these brands (listing filter, several can be ticked). Wins over brandId when non-empty. */
+  brandIds?: string[];
   modelId?: string | null;
+  /** Pack sizes, e.g. ["1 L", "4 L"]: products offered in any of them. */
+  sizes?: string[];
   limit?: number;
   offset?: number;
 }
@@ -104,6 +108,25 @@ export interface ProductPage {
   items: ProductSummary[];
   /** true when another page may exist (search_products has no count) */
   hasMore: boolean;
+  /** Total matches, when the source can count them cheaply. */
+  total?: number;
+}
+
+/** Counts for the listing filters. A null count means the source cannot count (show the option without a number). */
+export interface Facets {
+  /** Brands with parts under the other filters (brand filter left out), most parts first. */
+  brands: { id: string; count: number | null }[];
+  /** Pack sizes under the other filters (size filter left out), smallest first. */
+  sizes: { value: string; count: number }[];
+  /** Subcategory id -> parts under the other filters, for `typeParentId`'s children. */
+  types: Record<string, number>;
+  /** Top-level category id -> parts under the other filters (category filter left out). Empty when not counted. */
+  tops: Record<string, number>;
+}
+
+export interface FacetQuery extends ProductQuery {
+  /** Count `types` for the children of this top-level category (category filter replaced by it). */
+  typeParentId?: string | null;
 }
 
 /** The one interface every public page talks to. */
@@ -120,6 +143,8 @@ export interface DataSource {
   getFeatured(limit?: number): Promise<ProductSummary[]>;
   /** search_products semantics: q '' lists everything matching the filters. */
   listProducts(query: ProductQuery): Promise<ProductPage>;
+  /** Filter counts for a listing (see Facets). */
+  getFacets(query: FacetQuery): Promise<Facets>;
   getProductBySlug(slug: string): Promise<ProductDetail | null>;
   getRelated(product: ProductDetail, limit?: number): Promise<ProductSummary[]>;
   /** Live product slugs and update times, for the sitemap. */

@@ -1,99 +1,44 @@
 ---
 /**
- * Filter bottom sheet (WirePublic "Filter sheet"). A <dialog> that slides up from the bottom
- * (side panel on desktop). Without JS it is a plain GET form: the Filter link points at #filters
- * and CSS shows the dialog through :target. With JS (filter-sheet.ts) it opens with showModal():
- * focus trap, Escape closes, focus returns to the button that opened it.
+ * Filter sheet for phones (and below 1000px): a <dialog> that slides up from the bottom, with the
+ * same groups as the desktop rail (FilterGroups). Without JS it is a plain GET form: the Filters
+ * link points at #filters and CSS shows the dialog through :target. With JS (filter-sheet.ts) it
+ * opens with showModal(): focus trap, Escape closes, focus returns, "Show N parts" stays live.
  *
  * Year is collected here only to remember the visitor's car ("Swift 2019" in the pill and the
  * WhatsApp message). The database has no per-year filter, so the year is never sent in the URL.
  */
 import Icon from '../Icon.astro';
-import { modelKey } from './lib';
-import type { BrandRow, MakeWithModels } from '../../lib/data/types';
+import FilterGroups, { type FilterSpec } from '../listing/FilterGroups.astro';
 
-export interface TypeOption { value: string; label: string }
-interface Props {
+interface Props extends FilterSpec {
   action: string;
   hidden?: Record<string, string | null | undefined>;
-  makes: MakeWithModels[];
-  brands: BrandRow[];
-  /** Selected model key (see modelKey), brand slug, type value. */
-  model: string | null;
-  brand: string | null;
-  type?: string | null;
-  types?: TypeOption[];
-  typeName?: string;
-  typeLabel?: string;
   clearHref: string;
   /** For the live "Show N parts" count (api/search). */
   countQ?: string;
   countCategory?: string;
+  /** Car fixed by the page (shop-by-car), for the count only. */
+  countModel?: string;
+  /** Parts matching right now, for the first label. */
+  total?: number | null;
 }
-const { action, hidden = {}, makes, brands, model, brand, type = '', types = [], typeName = 'sub', typeLabel = 'Type', clearHref, countQ = '', countCategory = '' } = Astro.props;
-const selectedMakeSlug = makes.find((m) => m.models.some((x) => modelKey(makes, m, x) === model))?.slug ?? '';
+const { action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, ...spec } = Astro.props;
+const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : 'Show parts';
 ---
-<dialog id="filters" class="sheet" aria-labelledby="sheet-h" data-filter-sheet data-count-q={countQ} data-count-category={countCategory}>
+<dialog id="filters" class="sheet" aria-labelledby="sheet-h" data-filter-sheet data-count-q={countQ} data-count-category={countCategory} data-count-model={countModel || undefined}>
   <form method="get" action={action} class="form">
     {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
     <header class="head">
-      <h2 id="sheet-h">Filter</h2>
-      <a class="clear" href={clearHref}>Clear all</a>
+      <h2 id="sheet-h">Filters</h2>
+      <a class="clear" href={clearHref} data-keep>Clear all</a>
       <a class="x" href="#" data-sheet-close aria-label="Close filters"><Icon name="close" size={20} /></a>
     </header>
     <div class="body">
-      <fieldset class="grp" id="sheet-car">
-        <legend>Your car</legend>
-        <label class="field">
-          <span>Make</span>
-          <select data-make aria-label="Make">
-            <option value="">Any make</option>
-            {makes.map((m) => <option value={m.slug} selected={m.slug === selectedMakeSlug}>{m.name}</option>)}
-          </select>
-        </label>
-        <label class="field">
-          <span>Model</span>
-          <select name="model" data-model>
-            <option value="">Any model</option>
-            {makes.map((m) => (
-              <optgroup label={m.name} data-make={m.slug}>
-                {m.models.map((x) => {
-                  const key = modelKey(makes, m, x);
-                  return <option value={key} selected={key === model} data-make={m.slug} data-name={x.name} data-make-name={m.name}>{x.name}</option>;
-                })}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <label class="field">
-          <span>Year <i>(optional)</i></span>
-          <input type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" data-year placeholder="2019" />
-        </label>
-        <p class="hint">Parts are matched to the car model. The year only goes into your WhatsApp message.</p>
-      </fieldset>
-
-      {types.length > 0 && (
-        <fieldset class="grp">
-          <legend>{typeLabel}</legend>
-          <ul role="list" class="opts">
-            <li><label class="opt"><input type="radio" name={typeName} value="" checked={!type} /><span>All</span></label></li>
-            {types.map((t) => <li><label class="opt"><input type="radio" name={typeName} value={t.value} checked={type === t.value} /><span>{t.label}</span></label></li>)}
-          </ul>
-        </fieldset>
-      )}
-
-      {brands.length > 0 && (
-        <fieldset class="grp">
-          <legend>Brand</legend>
-          <ul role="list" class="opts">
-            <li><label class="opt"><input type="radio" name="brand" value="" checked={!brand} /><span>Any brand</span></label></li>
-            {brands.map((b) => <li><label class="opt"><input type="radio" name="brand" value={b.slug} checked={brand === b.slug} /><span>{b.name}{b.is_oem && <i> Genuine</i>}</span></label></li>)}
-          </ul>
-        </fieldset>
-      )}
+      <FilterGroups idp="sheet" withYear {...spec} />
     </div>
     <footer class="foot">
-      <button type="submit" class="btn-primary show" data-show>Show parts</button>
+      <button type="submit" class="show" data-show>{label}</button>
       <span class="sr-only" role="status" aria-live="polite" data-count-status></span>
     </footer>
   </form>
@@ -121,34 +66,16 @@ const selectedMakeSlug = makes.find((m) => m.models.some((x) => modelKey(makes, 
   .clear { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 8px; font-size: 15px; color: var(--text-2); }
   .x { width: var(--target); height: var(--target); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--text); }
   .body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 16px; flex: 1 1 auto; }
-  .grp { border: 0; margin: 0; padding: 20px 0 8px; min-width: 0; border-bottom: var(--rule); }
-  .grp:last-child { border-bottom: 0; }
-  legend {
-    float: left; width: 100%; padding: 0; margin-bottom: 10px; line-height: 1.2;
-    font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; font-size: var(--t-eyebrow); letter-spacing: var(--tr-eyebrow); color: var(--text-muted);
-  }
-  legend + * { clear: both; }
-  .field { display: block; margin-bottom: 12px; }
-  .field > span { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text-2); }
-  .field i { font-style: normal; color: var(--text-muted); }
-  select, input[type='text'] {
-    width: 100%; height: 52px; padding: 0 12px; border: 1px solid var(--line-input); border-radius: 0; background: var(--surface-2); color: var(--text);
-    font-size: 16px; appearance: none; -webkit-appearance: none;
-  }
-  select:focus-visible, input[type='text']:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
-  select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px;
-  }
-  option, optgroup { background: var(--surface-2); color: var(--text); }
-  .hint { font-size: 13px; color: var(--text-muted); margin: -2px 0 10px; line-height: 1.4; }
-  .opts { margin: 0; padding: 0; list-style: none; }
-  .opt { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; cursor: pointer; border-bottom: 1px solid var(--line); }
-  .opts li:last-child .opt { border-bottom: 0; }
-  .opt input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
-  .opt i { font-style: normal; font-size: 13px; color: var(--text-muted); }
+  .body :global(.checks) { grid-template-columns: 1fr 1fr; }
+  .body :global(.grp) { padding: 20px 0; }
   .foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: var(--rule); background: var(--surface-2); flex-shrink: 0; }
-  .show { width: 100%; justify-content: center; cursor: pointer; }
+  /* the sheet's one primary action: solid lime, like the Platinum Wheels Apply */
+  .show {
+    width: 100%; min-height: var(--btn-h); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; font-size: 16px;
+  }
+  .show:active { transform: scale(0.99); }
+  .show:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   :global(html.sheet-open) { overflow: hidden; }
 
   @media (min-width: 768px) {
