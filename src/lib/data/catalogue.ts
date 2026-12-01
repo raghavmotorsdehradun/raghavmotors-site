@@ -369,10 +369,16 @@ export function createCatalogueSource(): DataSource {
       return makesWithModels().find((m) => m.slug === s) ?? null;
     },
     async getFeatured(limit = 8) {
-      // One well-known item from each of the first categories, linked to common cars.
+      // One item from each category, and only items with their own verified photo (never a
+      // drawing or a shared family photo), so the home page shows real products. Categories that
+      // read well as a photo come first; within one, the item linked to the most cars wins.
+      const FIRST = [/batter/, /light/, /electric/, /brake/, /oil/, /wiper/, /ignition/];
+      const rank = (c: CategoryRow) => { const i = FIRST.findIndex((re) => re.test(c.slug)); return i < 0 ? FIRST.length : i; };
+      const ownPhoto = (p: P) => !!p.r[14] && p.r[14][2] === 0;
       const out: P[] = [];
-      for (const c of CATS) {
-        const hit = PRODUCTS.find((p) => inCat(p, c) && (p.r[12].length > 2 || p.r[8].length > 1));
+      for (const c of [...CATS].sort((a, b) => rank(a) - rank(b) || a.sort_order - b.sort_order)) {
+        let hit: P | null = null;
+        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || p.r[12].length > hit.r[12].length)) hit = p;
         if (hit) out.push(hit);
         if (out.length >= limit) break;
       }

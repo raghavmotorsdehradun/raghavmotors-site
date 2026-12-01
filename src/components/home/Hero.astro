@@ -74,6 +74,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
 ---
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="light" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <div class="copy wrap" data-hero-copy>
     <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${s.address}, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
@@ -172,8 +173,12 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
    */
   .hero {
     position: relative; overflow: hidden;
-    /* phones: tall enough that the actions always sit below the car (ground at header + 392px) */
-    height: clamp(calc(var(--header-h) + 610px), calc(100svh - var(--bar-h)), calc(var(--header-h) + 700px));
+    /* phones: at least the whole first screen, so the next section never peeks out above or
+       behind the fixed Call / WhatsApp bar on any phone; the bar sits over the hero's last
+       --bar-h px, which only hold the floor (the actions stand clear of it, see .foot). Tall
+       enough that the actions always sit below the car (ground at header + 392px). */
+    height: max(calc(var(--header-h) + 610px + var(--bar-h)), 100vh);
+    height: max(calc(var(--header-h) + 610px + var(--bar-h)), 100svh);
     background: var(--bg); color: var(--text);
     --t-hero: 40px; --tr-hero: -1px;
     --pw: 94vw; --pl: 3vw;
@@ -182,11 +187,25 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
 
 
   /* evening light (hero option 4's photo-slot gradient, without the slot) + its scrim */
+  /* The room (owner, 1 Dec 2026: the black background felt empty). A showroom, lit for the car:
+     a warm overhead spot falls in a cone onto the car (--cx: the car's centre), a pool of light
+     on the floor under it, a polished floor below the ground line, and fine film grain over all
+     of it so the dark reads as a surface, not a flat fill. All static paint: no motion cost. */
+  .hero { --cx: 50%; --warm: 255, 244, 222; }
   .light {
     position: absolute; inset: 0; pointer-events: none;
     background:
-      linear-gradient(to bottom, rgba(11, 11, 12, 0.85) 0%, rgba(11, 11, 12, 0.2) 40%, rgba(11, 11, 12, 0.35) 62%, rgba(11, 11, 12, 0.92) 100%),
-      radial-gradient(80% 60% at 70% 64%, #26262a 0%, #151517 55%, #0d0d0e 100%);
+      linear-gradient(to bottom, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 30%, rgba(11, 11, 12, 0) 62%, rgba(11, 11, 12, 0.92) 100%),
+      radial-gradient(34% 7% at var(--cx) var(--g), rgba(var(--warm), 0.16), rgba(var(--warm), 0.05) 55%, transparent 100%),
+      conic-gradient(from 158deg at var(--cx) -6%, transparent 0deg, rgba(var(--warm), 0.07) 12deg, rgba(var(--warm), 0.11) 22deg, rgba(var(--warm), 0.07) 32deg, transparent 44deg),
+      radial-gradient(60% 45% at var(--cx) 0%, rgba(var(--warm), 0.08), transparent 70%),
+      linear-gradient(to bottom, transparent var(--g), rgba(242, 240, 235, 0.035) var(--g), transparent calc(var(--g) + 30%)),
+      radial-gradient(90% 70% at var(--cx) 64%, #242427 0%, #141416 55%, #0b0b0c 100%);
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
   }
 
   .copy { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 28px); z-index: 3; will-change: transform, opacity; }
@@ -197,7 +216,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .nw { white-space: nowrap; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   .sub, .acts.desk, .hours.desk { display: none; }
-  .foot { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; display: flex; flex-direction: column; gap: 14px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: calc(var(--bar-h) + 24px); z-index: 3; display: flex; flex-direction: column; gap: 14px; }
   .foot .btn-primary { background: rgba(11, 11, 12, 0.72); }
   .hours { font-size: var(--t-small); color: var(--text-2); max-width: 34ch; }
 
@@ -284,7 +303,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* Lights on: the decorative layers fade in just after the first paint, so the headline (the LCP
      element) is painted on its own first and never waits for the drawing. Fill mode is backwards
      only, so the scroll script's inline opacity takes over once the fade has ended. */
-  .light { animation: lights-on 0.9s ease-out 0.25s backwards; }
+  .light, .grain { animation: lights-on 0.9s ease-out 0.25s backwards; }
   .stage { animation: lights-on 0.5s ease-out 0.3s backwards; }
   .hero :global(.hero-band) { animation: lights-on 1s ease-out 0.6s backwards; }
   /* hidden (not painted at all) until the delay ends, then a plain fade */
@@ -295,10 +314,16 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   @media (max-width: 767px) and (max-height: 740px) {
     .acts.desk { display: flex; margin-top: 20px; }
     .foot { display: none; }
-    .hero { --g: calc(var(--header-h) + 470px); }
+    /* the ground stays just above the fixed call bar, so the wheels are never under it */
+    .hero { --g: max(calc(var(--header-h) + 440px), calc(100svh - var(--bar-h) - 20px)); }
   }
   /* very short phones: drop the band so the floor never runs under the buttons */
-  @media (max-width: 767px) and (max-height: 700px) { .hero :global(.hero-band) { display: none; } }
+  @media (max-width: 767px) and (max-height: 700px) {
+    .hero :global(.hero-band) { display: none; }
+    /* the car a little smaller and lower, so its call-outs clear "Shop by car" above it while
+       the wheels stay above the call bar (360 x 640) */
+    .hero { --pw: 80vw; --pl: 10vw; --g: max(calc(var(--header-h) + 440px), calc(100svh - var(--bar-h) - 12px)); }
+  }
 
   @media (min-width: 768px) {
     .hero {
@@ -307,10 +332,16 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
       --pw: 50vw; --pl: calc(100% - var(--pw) - 2vw);
       --g: 74%;
     }
+    .hero { --cx: calc(100% - var(--pw) / 2 - 2vw); }
     .light { background:
-      linear-gradient(to right, rgba(11, 11, 12, 0.92) 0%, rgba(11, 11, 12, 0.55) 40%, rgba(11, 11, 12, 0.05) 70%),
-      linear-gradient(to bottom, rgba(11, 11, 12, 0.6) 0%, transparent 25%, transparent 70%, rgba(11, 11, 12, 0.9) 100%),
-      radial-gradient(80% 60% at 70% 64%, #26262a 0%, #151517 55%, #0d0d0e 100%); }
+      linear-gradient(to right, rgba(11, 11, 12, 0.88) 0%, rgba(11, 11, 12, 0.5) 38%, rgba(11, 11, 12, 0) 62%),
+      linear-gradient(to bottom, rgba(11, 11, 12, 0.55) 0%, transparent 22%, transparent 72%, rgba(11, 11, 12, 0.9) 100%),
+      radial-gradient(26% 6% at var(--cx) var(--g), rgba(var(--warm), 0.18), rgba(var(--warm), 0.05) 55%, transparent 100%),
+      conic-gradient(from 160deg at var(--cx) -12%, transparent 0deg, rgba(var(--warm), 0.06) 10deg, rgba(var(--warm), 0.10) 20deg, rgba(var(--warm), 0.06) 30deg, transparent 40deg),
+      radial-gradient(42% 50% at var(--cx) 0%, rgba(var(--warm), 0.09), transparent 70%),
+      linear-gradient(to bottom, transparent var(--g), rgba(242, 240, 235, 0.04) var(--g), transparent calc(var(--g) + 22%)),
+      radial-gradient(70% 70% at 50% 40%, rgba(242, 240, 235, 0.035), transparent 70%),
+      radial-gradient(80% 60% at var(--cx) 64%, #26262a 0%, #151517 55%, #0b0b0c 100%); }
     .copy { top: calc(var(--header-h) + 72px); }
     .eyebrow { margin-bottom: 24px; }
     .t-hero { line-height: 0.94; max-width: 11ch; }
@@ -327,6 +358,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* tablets: the copy column runs lower, so the car stands lower */
   @media (min-width: 768px) and (max-width: 1023px) { .hero { --g: 80%; --pw: 54vw; } }
   @media (min-width: 1200px) {
+    .hero { --cx: calc(100% - var(--pw) / 2 - 3vw); }
     .hero { --t-hero: 80px; --tr-hero: -2px; --pw: 48vw; --pl: calc(100% - var(--pw) - 3vw); --g: 72%; }
     .copy { top: calc(var(--header-h) + 96px); }
     .sub { max-width: 30em; }
@@ -338,7 +370,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .nm { max-width: 14ch; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .light, .stage, .hero :global(.hero-band) { animation: none; }
+    .light, .grain, .stage, .hero :global(.hero-band) { animation: none; }
     .ln { stroke-dashoffset: 0; animation: none; }
     .ld { stroke-dashoffset: 0; animation: none; stroke: rgba(212, 245, 66, 0.7); }
     .spanner, .aux, .dot, .lab { animation: none; opacity: 1; }
