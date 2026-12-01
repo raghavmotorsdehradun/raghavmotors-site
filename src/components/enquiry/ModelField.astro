@@ -21,7 +21,7 @@ const typed = make === 'Other' || (model !== '' && !models.includes(model));
 <div class="field" data-model-field data-models={JSON.stringify(Object.fromEntries(cars.map((c) => [c.name, c.models])))}>
   <label class="field-label" for="model">Model</label>
   <select id="model" name="model" class="input sel" data-model-select hidden={typed} disabled={typed}>
-    <option value="">Choose</option>
+    <option value="">Choose model</option>
     {models.map((n) => <option value={n} selected={n === model}>{n}</option>)}
     {make && make !== 'Other' && <option value="__other">Other model</option>}
   </select>

@@ -3,7 +3,7 @@
  * One stroke icon set (24px grid, 1.6 stroke, square caps) so every icon matches.
  * Arrows are drawn here because the brand face has no arrow glyphs we like.
  */
-type IconName = 'search' | 'menu' | 'close' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'check' | 'clock' | 'filter' | 'chevron-down' | 'pin' | 'share' | 'bolt' | 'locate' | 'copy' | 'car';
+type IconName = 'search' | 'menu' | 'close' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'check' | 'clock' | 'filter' | 'chevron-down' | 'pin' | 'share' | 'bolt' | 'locate' | 'copy' | 'car' | 'pump' | 'drop' | 'cylinder' | 'leaf' | 'plug';
 interface Props {
   name: IconName;
   size?: number;
@@ -31,6 +31,11 @@ const paths: Record<IconName, string> = {
   copy: '<path d="M9 9h11v11H9z"/><path d="M15 5V4H4v11h1"/>',
   bolt: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
   car: '<path d="M4.3 16.5H2.8a.8.8 0 0 1-.8-.8v-2.3c0-.8.5-1.4 1.2-1.6l2.9-.9 2.6-2.5c.5-.5 1.2-.8 1.9-.8h4.1c.8 0 1.5.3 2 .9l2.2 2.4 2.6.6c.9.2 1.5 1 1.5 1.9v2.3a.8.8 0 0 1-.8.8h-1.5M9.2 16.5h5.6"/><path d="M6.1 11.4h13"/><circle cx="6.8" cy="16.5" r="2.3"/><circle cx="17.3" cy="16.5" r="2.3"/>',
+  pump: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2.5 21h13M6.5 7.5h5"/><path d="M14 10h1.5a2 2 0 0 1 2 2v4.5a1.75 1.75 0 0 0 3.5 0V8.5L18 5.5"/>',
+  drop: '<path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  cylinder: '<path d="M7 9.5a5 5 0 0 1 10 0V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M9.5 2.5h5M12 2.5v2"/><path d="M7 13h10"/>',
+  leaf: '<path d="M5 19C5 10 10 4.5 20 4.5 20 14.5 14 20 6 20"/><path d="M4 21l9-9"/>',
+  plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
   locate: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
 };
 ---

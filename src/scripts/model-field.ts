@@ -25,7 +25,7 @@ export function bindModelField(form: HTMLFormElement, onChange: () => void): () 
       typing(true);
       text.value = '';
     } else {
-      select.replaceChildren(opt('', 'Choose'), ...(models[m] ?? []).map((n) => opt(n)), ...(m ? [opt('__other', 'Other model')] : []));
+      select.replaceChildren(opt('', 'Choose model'), ...(models[m] ?? []).map((n) => opt(n)), ...(m ? [opt('__other', 'Other model')] : []));
       typing(false);
     }
     onChange();
