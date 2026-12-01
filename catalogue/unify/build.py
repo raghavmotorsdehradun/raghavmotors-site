@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .cars import Cars, Fit, norm
-from . import present
+from . import present, clean
 
 CAT = Path(__file__).resolve().parent.parent
 OUT = CAT / "out"
@@ -639,6 +639,11 @@ def run() -> dict:
             if m2 and not re.search(r"\bLED\b|\bHID\b", " ".join(p.get("name_raw") or []), re.I):
                 t = BULB_CANON.get(m2.group(1).upper(), m2.group(1).upper())
                 fits = [Fit(mk, mo, None, None, " and ".join(pos)[:60] or None) for (mk, mo), pos in sorted(bulb_chart.get(t, {}).items())]
+        why = clean.two_wheeler(p, fits)
+        if why:
+            keymap[p["key"]] = {"removed": why}
+            removed[why.split(" (")[0]] += 1
+            continue
         if fits and all(cars.dropped(f.make) for f in fits):
             why = "fits only luxury imports the shop does not serve"
             keymap[p["key"]] = {"removed": why}
@@ -706,8 +711,15 @@ def run() -> dict:
                 name = f"{p['brand']} {rest[0].upper()}{rest[1:]}"
             with_cars = first["sub"] not in ("Bulbs", "LED Bulbs")
             full = compose(name, fits, with_cars=with_cars)       # old long name: used only to tell products apart
-            sspecs = present.site_specs(p, first["sub"], None)
+            sspecs = clean.clean_specs(present.site_specs(p, first["sub"], None), first["sub"])
             shown = present.title(name, p, first["sub"], sspecs)
+            shown = clean.clean_title(shown, p, first["sub"], fits, cars, [i["p"].get("part_number") for i in g if i["p"].get("part_number")],
+                                      sspecs)
+            if not shown:                       # no usable product name (a row that is only a car make)
+                for i in g:
+                    keymap[i["p"]["key"]] = {"removed": "no product name in the source"}
+                removed["no product name in the source"] += len(g)
+                continue
             slug = slugify(shown if len(g) > 1 or not p.get("part_number") else f"{shown} {p['part_number']}")
             base, n = slug, 2
             while slug in used_slugs:
@@ -728,7 +740,8 @@ def run() -> dict:
             specs = {kk: vv for kk, vv in (p.get("specs") or {}).items()
                      if kk in ("viscosity", "api", "acea", "ilsac", "oil_type", "capacity_ah", "warranty_months", "bulb_type",
                                "ece_category", "size_inches", "voltage", "power", "frequency_hz", "oem_approvals", "position")}
-            any_car = first["sub"] in ANY_CAR_SUBS and not fits
+            any_car, universal = clean.general_flags(first["sub"], fits, (first["sub"] in ANY_CAR_SUBS or bool(p.get("fits_all_cars"))) and not fits,
+                                                     bool(p.get("fits_all_cars")) and not fits)
             products.append({
                 "id": p["key"], "slug": slug, "name": shown, "_full": full, "_base": name, "_fits": fits, "_cars": with_cars, "brand": p["brand"], "genuine": bool(p.get("genuine")),
                 "category": first["cat"], "subcategory": first["sub"],
@@ -740,8 +753,8 @@ def run() -> dict:
                 "description": present.description(shown, p, first["sub"], sspecs, len(fits)),
                 "specs": sspecs,
                 "fits": [[f.make, f.model, f.year_from, f.year_to, f.note] for f in fits],
-                "any_car": bool(any_car or p.get("fits_all_cars")) and not fits,
-                "universal": bool(p.get("fits_all_cars")) and not fits,
+                "any_car": any_car,
+                "universal": universal,
                 "fit_note": FIT_NOTE.get(first["sub"]) if not fits else None,
                 "image_urls": (p.get("image_urls") or [])[:3],
                 "sources": sorted({s["source"] for s in p.get("sources") or []}),
