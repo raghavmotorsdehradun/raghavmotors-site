@@ -32,30 +32,63 @@ function years(from: number | null, to: number | null, style: 'short' | 'long'):
   return '';
 }
 
-/** Shorter make name for chips: "Maruti Suzuki" -> "Maruti". */
+/**
+ * Make name for chips, lists and titles. One name everywhere ("Maruti Suzuki"): the chip, the list
+ * and the page title must agree. Kept as a function so every caller goes through one place.
+ */
 export function shortMake(make: string): string {
-  return make.replace(/\s+Suzuki$/i, '').replace(/\s+Motors$/i, '');
+  return make;
+}
+
+/** The neutral wording for parts that are not tied to one car (never "fits all cars"). */
+export const GENERAL_FIT = 'General fit, ask us';
+
+/**
+ * A car as one name: "Maruti Suzuki Swift". A model whose own name already starts with the make's
+ * first word ("Maruti 800") is not prefixed again, so it never reads "Maruti Suzuki Maruti 800".
+ */
+export function carFullName(make: string, model: string | null | undefined): string {
+  if (!model) return make;
+  const first = make.trim().split(/\s+/)[0]!.toLowerCase();
+  return model.trim().toLowerCase().startsWith(first) ? model.trim() : `${make} ${model}`.trim();
 }
 
 /**
  * Long form, per admin-contract.md section 3:
- * "Maruti Swift 2018–2023 (Petrol)", "Maruti Dzire 2017 onwards", "All Hyundai cars".
+ * "Maruti Suzuki Swift 2018–2023 (Petrol)", "Maruti Suzuki Dzire 2017 onwards", "All Hyundai cars".
  */
 export function fitmentLong(f: Fitment): string {
-  if (!f.model) return `All ${shortMake(f.make)} cars${f.note ? ` (${f.note})` : ''}`;
+  if (!f.model) return `All ${f.make} cars${f.note ? ` (${f.note})` : ''}`;
   const y = years(f.yearFrom, f.yearTo, 'long');
-  return [shortMake(f.make), f.model, y].filter(Boolean).join(' ') + (f.note ? ` (${f.note})` : '');
+  return [carFullName(f.make, f.model), y].filter(Boolean).join(' ') + (f.note ? ` (${f.note})` : '');
 }
 
 /** Chip form: "Swift 2018–23", "Dzire 2017+", "All Hyundai". Notes stay on the long form. */
 export function fitmentShort(f: Fitment): string {
-  if (!f.model) return `All ${shortMake(f.make)}`;
+  if (!f.model) return `All ${f.make}`;
   return [f.model, years(f.yearFrom, f.yearTo, 'short')].filter(Boolean).join(' ');
 }
 
-/** A car name for the WhatsApp message: "Maruti Swift". */
+/** A car name for the WhatsApp message: "Maruti Suzuki Swift". */
 export function fitmentCar(f: Fitment): string {
-  return f.model ? `${shortMake(f.make)} ${f.model}` : shortMake(f.make);
+  return carFullName(f.make, f.model);
+}
+
+/**
+ * The models a part fits as a short phrase: "Swift, Dzire +3". One entry per model (year ranges
+ * folded), `prefer` model names first, at most `show` named, the rest as "+N". Empty when none.
+ */
+export function fitSummary(fitments: Fitment[], opts: { prefer?: string[]; show?: number } = {}): string {
+  const names: string[] = [];
+  for (const f of fitments) {
+    const n = f.model ?? `All ${f.make}`;
+    if (!names.includes(n)) names.push(n);
+  }
+  const pref = (opts.prefer ?? []).map((x) => x.toLowerCase());
+  names.sort((a, b) => Number(pref.includes(b.toLowerCase())) - Number(pref.includes(a.toLowerCase())));
+  const show = opts.show ?? 2;
+  const head = names.slice(0, show).join(', ');
+  return names.length > show ? `${head} +${names.length - show}` : head;
 }
 
 export function stockLabel(stock: StockStatus, s: Pick<ShopSettings, 'stock_label_in' | 'stock_label_order'>): string {

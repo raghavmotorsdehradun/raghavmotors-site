@@ -30,6 +30,11 @@ export const GET: APIRoute = async () => {
   }
   for (const p of products) urls.push({ path: routes.product(p.slug), lastmod: p.updatedAt });
 
+  // A lastmod that is the same for every part says nothing (and search engines then ignore the lot):
+  // keep it only when the dates differ, i.e. when the source knows when each part really changed.
+  const stamps = new Set(products.map((p) => p.updatedAt));
+  if (stamps.size < 2) for (const u of urls) delete u.lastmod;
+
   const seen = new Set<string>();
   const rows = urls
     .filter((u) => (seen.has(u.path) ? false : (seen.add(u.path), true)))

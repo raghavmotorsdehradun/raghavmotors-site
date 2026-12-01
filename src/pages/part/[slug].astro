@@ -16,10 +16,13 @@ import PartNotFound from '../../components/product/PartNotFound.astro';
 import { productLinks, fitQuestion } from '../../components/product/wa';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
 import { getData } from '../../lib/data';
-import { fitmentShort, shortMake } from '../../lib/format';
+import { GENERAL_FIT, fitSummary, shortMake } from '../../lib/format';
+import { withoutTrailingSlash } from '../../components/catalogue/lib';
 import { specRows } from '../../lib/specs';
 import { routes } from '../../lib/routes';
 
+const slashTo = withoutTrailingSlash(Astro.url);
+if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
 const settings = await data.getSettings();
 const slug = Astro.params.slug ?? '';
@@ -31,10 +34,10 @@ const links = p ? productLinks(settings, p) : null;
 
 let description: string | undefined;
 if (p) {
-  const fits = p.isUniversal ? 'Fits all cars' : [...new Set(p.fitments.map(fitmentShort))].slice(0, 3).join(', ');
+  const fits = p.isUniversal ? GENERAL_FIT : fitSummary(p.fitments, { show: 3 });
   description = [
     p.name + (p.partNumber && !p.name.includes(p.partNumber) ? `, part no. ${p.partNumber}` : ''),
-    fits ? `Fits ${fits.replace(/^Fits /, '')}` : null,
+    fits ? (p.isUniversal ? fits : `Fits ${fits}`) : null,
     `Ask on WhatsApp or call ${settings.shop_name}, Dehradun`,
   ].filter(Boolean).join('. ') + '.';
 }
@@ -44,6 +47,11 @@ const specs = p ? specRows(p.specs) : [];
 // The makers it fits, in A-Z order, for the line under the name (the models are in the list below).
 const makers = p ? [...new Map(p.fitments.map((f) => [f.makeSlug, shortMake(f.make)])).entries()].sort((a, b) => a[1].localeCompare(b[1])) : [];
 const MAKERS_SHOWN = 6;
+// The part number may sit in the <title> (this is the product page); it tells apart parts with one name.
+const pageTitle = p ? (p.partNumber && !p.name.toLowerCase().includes(p.partNumber.toLowerCase()) ? `${p.name} ${p.partNumber}` : p.name) : '';
+// A drawing stands in until the part has a photo: link previews and structured data use real photos only.
+const realPhotos = p ? p.images.filter((i) => !i.src.startsWith('/sample/')) : [];
+const photo = realPhotos[0];
 ---
 {!p ? (
   <Base settings={settings} title="Part not found" noindex back={{ href: routes.categories, label: 'All categories' }}>
@@ -52,13 +60,13 @@ const MAKERS_SHOWN = 6;
 ) : (
   <Base
     settings={settings}
-    title={p.name}
+    title={pageTitle}
     description={description}
-    ogImage={p.images[0]?.src}
+    ogImage={photo?.src}
     ogType="product"
-    ogImageSize={p.images[0] ? { width: p.images[0].width, height: p.images[0].height } : undefined}
-    ogImageAlt={p.images[0]?.alt}
-    jsonLd={[productSchema(p, routes.product(p.slug)), breadcrumbSchema(productCrumbs(p, routes.product(p.slug)))]}
+    ogImageSize={photo ? { width: photo.width, height: photo.height } : undefined}
+    ogImageAlt={photo?.alt}
+    jsonLd={[productSchema({ ...p, images: realPhotos }, routes.product(p.slug)), breadcrumbSchema(productCrumbs(p, routes.product(p.slug)))]}
     back={{ href: routes.category(p.category.slug), label: p.category.name }}
     barText={links!.text}
     barProductId={p.id}
@@ -80,7 +88,7 @@ const MAKERS_SHOWN = 6;
             <div class="fitsrow">
               <span class="t-label">Fits</span>
               <ul class="makers" role="list">
-                {p.isUniversal && <li class="maker">All cars</li>}
+                {p.isUniversal && <li class="maker">{GENERAL_FIT}</li>}
                 {makers.slice(0, MAKERS_SHOWN).map(([slug, m]) => <li><a class="maker" href="#fits" data-open-make={slug}>{m}</a></li>)}
                 {makers.length > MAKERS_SHOWN && <li><a class="more" href="#fits">+{makers.length - MAKERS_SHOWN} more</a></li>}
               </ul>
@@ -175,6 +183,10 @@ const MAKERS_SHOWN = 6;
   .crumb { font-size: 14px; color: var(--text-muted); }
   .crumb a { color: var(--text-2); }
   .crumb a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  /* the display-heading rule in type.css uppercases #pname: part names keep their own case ("68Ah", "BX8.5d") */
+  :global(html:root h1#pname.name) { text-transform: none; font-weight: 600; letter-spacing: -0.01em; line-height: 1.05; }
+  .photonote { padding: 10px var(--gutter) 0; margin: 0; }
+  @media (min-width: 900px) { .photonote { padding-inline: 0; } }
   .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -0.7px; overflow-wrap: anywhere; text-wrap: balance; }
   .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -0.55px; }
   .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }

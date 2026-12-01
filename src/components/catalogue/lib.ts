@@ -13,6 +13,7 @@ import type {
   CarMakeRow,
 } from '../../lib/data/types';
 import { routes } from '../../lib/routes';
+import { carFullName } from '../../lib/format';
 
 export const PAGE_SIZE = 24;
 
@@ -100,7 +101,26 @@ export function pickSizes(sp: URLSearchParams): string[] {
 }
 
 export function cleanQuery(q: string | null | undefined): string {
-  return (q ?? '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  return (q ?? '').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+}
+
+/** True when the query has a letter or digit. "%", emoji, "\\" and punctuation search for nothing. */
+export const isSearchable = (q: string) => /[a-z0-9]/i.test(q);
+
+/** "/categories/" -> "/categories" (with the query kept), so one URL has one address; null when already clean. */
+export function withoutTrailingSlash(url: URL): string | null {
+  return url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.replace(/\/+$/, '') + url.search : null;
+}
+
+/**
+ * Where to send a request for a page past the end of a listing: the last page (or the first when
+ * nothing matches), keeping the other filters. null when the page exists.
+ */
+export function pageOverflow(page: number, itemCount: number, total: number | null, size: number): number | null {
+  if (page <= 1 || itemCount > 0) return null;
+  if (total === null || total <= 0) return 1;
+  const last = Math.max(1, Math.ceil(total / size));
+  return page > last ? last : null;
 }
 
 export function pageNumber(raw: string | null): number {
@@ -121,16 +141,14 @@ export function topModels(items: ProductSummary[], n = 2): string[] {
   return [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n).map(([k]) => k);
 }
 
-/** "Brake pads for Swift, Dzire and more": specific, no superlatives. */
-export function listingTitle(name: string, items: ProductSummary[], car: string | null): string {
-  if (car) return `${name} for ${car}`;
-  const models = topModels(items);
-  if (models.length === 0) return name;
-  return `${name} for ${models.join(', ')} and more`;
+/** "Brake Pads" or "Brake Pads for Maruti Suzuki Swift": stable for a category (never a car list that changes per page). */
+export function listingTitle(name: string, car: string | null): string {
+  return car ? `${name} for ${car}` : name;
 }
 
+/** "Maruti Suzuki Swift", "Maruti 800": the same name in chips, lists and titles. */
 export function carName(c: CarPick): string {
-  return `${c.make.name.replace(/\s+Suzuki$/i, '')} ${c.model.name}`;
+  return carFullName(c.make.name, c.model.name);
 }
 
 /* ---------- Category art (SAMPLE drawings) ---------- */

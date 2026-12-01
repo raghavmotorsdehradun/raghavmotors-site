@@ -7,9 +7,14 @@ import Icon from '../../components/Icon.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { breadcrumbSchema } from '../../components/seo/schema';
+import { withoutTrailingSlash } from '../../components/catalogue/lib';
 
+const slashTo = withoutTrailingSlash(Astro.url);
+if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
-const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()]);
+const [settings, allMakes] = await Promise.all([data.getSettings(), data.getMakes()]);
+// a make with no listed model has nothing to choose from
+const makes = allMakes.filter((m) => m.models.length > 0);
 ---
 <Base settings={settings} title="Shop by car"
   description="Pick your car's make and model to see the parts that fit it at Raghav Motors, Dehradun."
