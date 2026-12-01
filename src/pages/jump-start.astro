@@ -42,10 +42,10 @@ const batteryOpen = Boolean(f.batteryBrand || f.batteryAge);
 const submitted = sp.has('make') || sp.has('area') || sp.has('model');
 const FUEL_ICON = { Petrol: 'pump', Diesel: 'drop', CNG: 'cylinder', Hybrid: 'leaf', EV: 'plug' } as const;
 const facts = [
-  { label: 'Hours', value: jumpStart.availability },
-  { label: 'Where', value: jumpStart.coverage },
-  { label: 'Charges', value: jumpStart.price },
-];
+  { label: 'Hours', value: jumpStart.availability, icon: 'clock' },
+  { label: 'Where', value: jumpStart.coverage, icon: 'pin' },
+  { label: 'Charges', value: jumpStart.price, icon: 'bolt' },
+] as const;
 ---
 <Base
   showBar={false}
@@ -54,19 +54,14 @@ const facts = [
   description={`Jump start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
   headerTapSource="jump_start"
 >
-  <section class="band">
-    <div class="wrap band-in">
-      <div class="head">
-        <p class="eyebrow"><span>Jump start help</span><Icon name="bolt" size={14} stroke={1.8} class="bolt" /></p>
-        <h1 class="t-page">Jump start, anywhere in Dehradun.</h1>
-      </div>
-      <dl class="facts" aria-label="Jump start details">
-        {facts.map((x) => (
-          <div class="fact"><dt class="sr-only">{x.label}</dt><dd><span class="mark" aria-hidden="true"></span>{x.value}</dd></div>
-        ))}
-      </dl>
-    </div>
-  </section>
+  <div class="wrap head">
+    <h1 class="t-page">Jump start</h1>
+    <dl class="facts" aria-label="Jump start details">
+      {facts.map((x) => (
+        <div class="fact"><dt class="sr-only">{x.label}</dt><dd><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</dd></div>
+      ))}
+    </dl>
+  </div>
 
   <div class="wrap">
     <form
@@ -155,28 +150,23 @@ const facts = [
 <style>
   /* Owner, 29 Nov 2026: the top takes about a quarter of the screen and the whole form fits one
      screen on desktop. Car and place on the left, details, send and call on the right. */
-  .band {
-    position: relative; overflow: hidden; background: var(--stage); border-bottom: var(--rule);
-    padding-block: 18px 16px;
+  /* Owner, 1 Dec 2026: the same plain heading as Request a part, then the three facts as small
+     lit chips (panel gradient, soft shadow, lime icon). */
+  .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 14px; }
+  .head h1 { margin: 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+  .fact dd {
+    margin: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
+    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap;
+    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px;
+    box-shadow: var(--shadow-1);
   }
-  .band::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 70% 90% at 50% -10%, var(--stage-glow), transparent 70%);
-  }
-  .band-in { position: relative; display: flex; flex-direction: column; gap: 12px; }
-  .head { display: flex; flex-direction: column; gap: 8px; }
-  .band .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
-  .band :global(.bolt) { color: var(--accent); }
-  .band h1 { font-size: clamp(28px, 7.4vw, 52px); letter-spacing: -0.04em; margin: 0; }
-
-  .facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
-  .fact dd { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--text); }
-  .mark { width: 6px; height: 6px; background: var(--text-muted); flex-shrink: 0; }
+  .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* Owner, 1 Dec 2026: two numbered panels, 01 car + place + battery, 02 details + send + call.
      Phones: one stack. Desktop: 01 left, 02 right, side by side. */
-  .form { display: grid; gap: 12px; padding-block: 12px 28px; }
+  .form { display: grid; gap: 12px; padding-block: 14px 28px; }
   .steps, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
@@ -264,13 +254,11 @@ const facts = [
     .locate { width: 52px; padding: 0; }
   }
   @media (min-width: 900px) {
-    .band { padding-block: 32px 28px; }
-    .band-in { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; }
-    .facts { flex-direction: column; gap: 8px; padding-bottom: 6px; }
-    .fact dd { font-size: 17px; }
+    .head { padding-block: 36px 0; }
+    .fact dd { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
     .form {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 20px; align-items: start; padding-block: 28px 64px;
+      gap: 20px; align-items: start; padding-block: 24px 64px;
     }
   }
 </style>
