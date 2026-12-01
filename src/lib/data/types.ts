@@ -207,6 +207,12 @@ export interface DataSource {
    * part once, even when it fits several of that make's models.
    */
   getCarPartCounts(): Promise<CarPartCounts>;
+  /**
+   * The one car model a search names ("swift brake pads" -> Swift's model id), so the site can
+   * remember it as the visitor's car. Null when no model or several are named. Optional: a source
+   * without a query parser leaves it out and search simply does not remember the car.
+   */
+  carInQuery?(q: string): string | null;
   getFeatured(limit?: number): Promise<ProductSummary[]>;
   /** search_products semantics: q '' lists everything matching the filters. */
   listProducts(query: ProductQuery): Promise<ProductPage>;

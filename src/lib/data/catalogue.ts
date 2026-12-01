@@ -458,6 +458,10 @@ export function createCatalogueSource(): DataSource {
     async getCarsWithParts() {
       return CAR_CHOICES;
     },
+    carInQuery(q) {
+      const { models } = parse(q);
+      return models.length === 1 ? MODELS[models[0]!]!.id : null;
+    },
     async getCarPartCounts() {
       return CAR_COUNTS;
     },

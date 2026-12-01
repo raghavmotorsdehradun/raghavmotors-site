@@ -11,6 +11,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
 import NavLoader from '../components/NavLoader.astro';
+import CarDialog from '../components/car/CarDialog.astro';
 import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
 import { shortAddress } from '../lib/format';
 import JsonLd from '../components/seo/JsonLd.astro';
@@ -179,11 +180,13 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <Footer settings={settings} facts={footerFacts} />
     {showBar && <ContactBar settings={settings} text={barText} productId={barProductId} waLabel={barWaLabel} />}
     <NavLoader />
+    <CarDialog />
     <script>
       import '../scripts/taps';
       import '../scripts/reveal';
       import '../scripts/parallax';
       import '../scripts/car-pill';
+      import '../scripts/my-car';
     </script>
   </body>
 </html>

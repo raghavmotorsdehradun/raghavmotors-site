@@ -11,6 +11,7 @@ import CarFilterBar from '../catalogue/CarFilterBar.astro';
 import Chips, { type Chip } from '../catalogue/Chips.astro';
 import FilterSheet from '../catalogue/FilterSheet.astro';
 import FilterRail from './FilterRail.astro';
+import MyCar from '../car/MyCar.astro';
 import type { FilterSpec } from './FilterGroups.astro';
 
 interface Props {
@@ -42,6 +43,7 @@ const activeCount = active.length;
   </div>
 </div>
 
+<div class="wrap mc"><MyCar wideOnly /></div>
 <div class="wrap listing">
   <FilterRail action={action} hidden={hidden} clearHref={clearHref} activeCount={activeCount} {...spec} />
   <div class="main">
@@ -84,6 +86,8 @@ const activeCount = active.length;
 
   @media (min-width: 1000px) {
     .lbar, .tabs { display: none; }
+    .mc { padding-top: 32px; }
+    .mc + .listing { padding-top: 24px; }
     .listing { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 40px; }
     .mhead { margin-bottom: 20px; }
   }

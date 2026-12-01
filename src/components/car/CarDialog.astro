@@ -1,0 +1,70 @@
+---
+/**
+ * "My car" picker: maker and model, then Save (or Remove). One per page (Base.astro); opened by
+ * any [data-car-change] button. The model lists load from /api/cars when it first opens
+ * (scripts/my-car.ts), so pages carry no car list. A bottom sheet on phones, a side panel from 768px.
+ */
+import Icon from '../Icon.astro';
+---
+<dialog class="cardlg" aria-labelledby="cardlg-h" data-car-dialog>
+  <form method="dialog" class="form" data-car-form>
+    <header class="head">
+      <h2 id="cardlg-h">My car</h2>
+      <button type="button" class="x" data-car-close aria-label="Close"><Icon name="close" size={20} /></button>
+    </header>
+    <div class="body">
+      <div class="field">
+        <label class="field-label" for="cardlg-make">Car make</label>
+        <select id="cardlg-make" class="input sel" data-car-make required>
+          <option value="">Choose make</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="cardlg-model">Model</label>
+        <select id="cardlg-model" class="input sel" data-car-model required disabled>
+          <option value="">Choose model</option>
+        </select>
+      </div>
+      <p class="err" data-car-err role="alert" hidden>Could not load the car list. Check your connection and try again.</p>
+    </div>
+    <footer class="foot">
+      <button type="submit" class="save" data-car-save>Save my car</button>
+      <button type="button" class="remove" data-car-remove hidden>Remove my car</button>
+    </footer>
+  </form>
+</dialog>
+<style>
+  .cardlg {
+    margin: auto 0 0; padding: 0; border: 0; border-top: 1px solid var(--line-strong);
+    width: 100%; max-width: none; background: var(--surface-2); color: var(--text);
+  }
+  .cardlg::backdrop { background: rgba(0, 0, 0, 0.72); }
+  .cardlg[open] { animation: cd-up var(--dur) var(--ease-out) both; }
+  @keyframes cd-up { from { transform: translateY(100%); } to { transform: none; } }
+  .form { display: flex; flex-direction: column; }
+  .head { display: flex; align-items: center; padding: 0 4px 0 20px; min-height: 60px; border-bottom: var(--rule); }
+  .head h2 { font-size: var(--t-h3); font-weight: 500; letter-spacing: var(--tr-h3); margin-right: auto; }
+  .x { width: var(--target); height: var(--target); display: flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--text); cursor: pointer; }
+  .body { padding: 20px; display: grid; gap: 16px; }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .err { margin: 0; color: var(--text-2); font-size: var(--t-small); }
+  .err[hidden], .remove[hidden] { display: none; }
+  .foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: var(--rule); display: grid; gap: 4px; }
+  .save {
+    width: 100%; min-height: var(--btn-h); border: 0; background: var(--accent); color: var(--accent-ink);
+    font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;
+  }
+  .save:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .remove { min-height: var(--target); background: none; border: 0; color: var(--text-2); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  @media (hover: hover) { .remove:hover, .x:hover { color: var(--accent); } }
+  @media (min-width: 768px) {
+    .cardlg { margin: 0 0 0 auto; width: 420px; height: 100dvh; max-height: none; border-top: 0; border-left: 1px solid var(--line-strong); }
+    .cardlg[open] { animation-name: cd-in; }
+    @keyframes cd-in { from { transform: translateX(100%); } to { transform: none; } }
+    .form { height: 100%; }
+    .body { padding: 28px; align-content: start; flex: 1; }
+    .head { padding-left: 28px; }
+    .foot { padding-inline: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cardlg[open] { animation: none; } }
+</style>

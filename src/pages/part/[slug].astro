@@ -13,6 +13,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
 import ProductGallery from '../../components/product/ProductGallery.astro';
 import PartDetails from '../../components/product/PartDetails.astro';
+import MyCar from '../../components/car/MyCar.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
 import { productLinks, fitQuestion, PRICE_LABEL } from '../../components/product/wa';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
@@ -120,6 +121,8 @@ const photo = realPhotos[0];
             <StockLabel stock={p.stock} settings={settings} size="md" />
           </div>
 
+          {!p.isUniversal && <MyCar class="mycar-p" fit prompt="to check it fits" />}
+
           <div class="actions" data-own-contact>
             <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} label={PRICE_LABEL} />
             <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
@@ -180,6 +183,7 @@ const photo = realPhotos[0];
   .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); }
   .optpn { font-size: 12px; color: var(--text-muted); }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
+  .info :global(.mycar-p) { margin: 4px 0 6px; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
   @media (max-width: 359px) { .actions { grid-template-columns: auto minmax(0, 1fr); gap: 6px; } }
   .actions :global(a) { min-height: 54px; }

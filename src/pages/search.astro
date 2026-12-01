@@ -29,6 +29,9 @@ const page = pageNumber(sp.get('page'));
 // A filter that names something unknown matches nothing (never everything).
 const badFilter = (sp.get('category') && !cat) || (sp.get('brand') && !picked.length) || (sp.get('model') && !car);
 const carKey = car ? modelKey(makes, car.make, car.model) : null;
+// "swift brake pads": the search already favours Swift parts; remember Swift as the visitor's car too.
+const namedId = !car && q && data.carInQuery ? data.carInQuery(q) : null;
+const named = namedId ? makes.flatMap((make) => make.models.filter((m) => m.id === namedId).map((model) => ({ make, model })))[0] ?? null : null;
 const hasQuery = q.length > 0 || !!(cat || picked.length || car || sizes.length);
 
 const base = { q, categoryId: cat?.id ?? null, brandIds: picked.map((b) => b.id), modelId: car?.model.id ?? null, sizes };
@@ -124,6 +127,8 @@ const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total ===
       )}
     </Listing>
   )}
+
+  {named && <div hidden data-soft data-set-car={JSON.stringify({ makeSlug: named.make.slug, makeName: named.make.name, modelSlug: named.model.slug, modelName: named.model.name, modelKey: modelKey(makes, named.make, named.model) })}></div>}
 
   {!hasQuery && (
     <section class="wrap start">

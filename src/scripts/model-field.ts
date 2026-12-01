@@ -1,7 +1,10 @@
 /**
  * Model field on the enquiry forms (see ModelField.astro): refill the models when the make
  * changes, and swap to a text box for "Other model" or make "Other". Returns the current model.
+ * An empty form starts with the visitor's remembered car ("My car", car-context.ts).
  */
+import { getCar } from './car-context';
+
 export function bindModelField(form: HTMLFormElement, onChange: () => void): () => string {
   const box = form.querySelector<HTMLElement>('[data-model-field]');
   const make = form.querySelector<HTMLSelectElement>('#make');
@@ -32,6 +35,21 @@ export function bindModelField(form: HTMLFormElement, onChange: () => void): () 
     typing(true);
     text.value = '';
     text.focus();
+    onChange();
+  });
+  // Start an empty form with the remembered car. After the caller's setup (its onChange may not exist yet).
+  queueMicrotask(() => {
+    const car = getCar();
+    if (!car || make.value || select.value || text.value) return;
+    if (![...make.options].some((o) => o.value === car.makeName)) return;
+    make.value = car.makeName;
+    make.dispatchEvent(new Event('change'));
+    if (car.modelName) {
+      if ((models[car.makeName] ?? []).includes(car.modelName)) select.value = car.modelName;
+      else { typing(true); text.value = car.modelName; }
+    }
+    const year = form.querySelector<HTMLInputElement>('input[name="year"]');
+    if (year && !year.value && car.year) year.value = String(car.year);
     onChange();
   });
   return () => (text.disabled ? select.value : text.value.trim());

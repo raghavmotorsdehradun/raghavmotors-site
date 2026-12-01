@@ -8,6 +8,7 @@ import PageBand from '../components/catalogue/PageBand.astro';
 import Steps from '../components/catalogue/Steps.astro';
 import PickGrid from '../components/catalogue/PickGrid.astro';
 import RequestBox from '../components/catalogue/RequestBox.astro';
+import MyCar from '../components/car/MyCar.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
@@ -35,6 +36,7 @@ const cats = tree
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Categories', path: routes.categories }])]}>
   <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Categories' }]} text="What are you looking for? Start with the category." />
   <Steps label="Category steps" steps={[{ label: 'Category', current: true }, { label: 'Type' }, { label: 'Parts' }]} />
+  <div class="wrap mc"><MyCar /></div>
   <section class="wrap block" aria-labelledby="h-cats">
     <h2 id="h-cats" class="t-eyebrow head">Choose a category</h2>
     {cats.length === 0
@@ -42,9 +44,9 @@ const cats = tree
       : <PickGrid items={cats} label="Categories" />}
   </section>
   <section class="wrap end"><RequestBox /></section>
-  <script>import '../scripts/car-pill';</script>
 </Base>
 <style>
+  .mc { padding-top: 20px; }
   .block { padding-top: 24px; }
   .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
   .none { padding: 16px 0; color: var(--text-muted); }

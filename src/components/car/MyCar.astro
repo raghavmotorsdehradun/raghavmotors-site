@@ -1,0 +1,61 @@
+---
+/**
+ * "My car" strip: shows the visitor's remembered car with Change and Remove, or "Add your car".
+ * Pages are edge-cached and never vary on the visitor, so the server renders an empty strip and
+ * scripts/my-car.ts fills it from the remembered car (localStorage). Hidden without JS.
+ * On a product page (fit) it also says whether the part is listed for that car.
+ */
+import Icon from '../Icon.astro';
+interface Props {
+  /** Show "Fits your car" / "Not listed for your car" (product page; reads [data-wa-car]). */
+  fit?: boolean;
+  /** Text after "Add your car" when no car is remembered. */
+  prompt?: string;
+  /** Only from 1000px up (listings: phones have the car pill in the sticky bar). */
+  wideOnly?: boolean;
+  class?: string;
+}
+const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, class: cls } = Astro.props;
+---
+<div class:list={['mycar', cls, { 'wide-only': wideOnly }]} data-my-car data-fit={fit ? '1' : undefined} hidden>
+  <Icon name="car" size={22} class="ico" />
+  <p class="txt" data-mc-has hidden>
+    <span class="k">My car</span>
+    <b data-mc-name></b>
+    {fit && <span class="fit" data-mc-fit hidden></span>}
+  </p>
+  <p class="txt" data-mc-none hidden>
+    <button type="button" class="add" data-car-change>Add your car</button>
+    <span class="muted">{prompt}</span>
+  </p>
+  <span class="acts" data-mc-acts hidden>
+    <button type="button" class="chg" data-car-change>Change</button>
+    <button type="button" class="rm" data-car-remove aria-label="Remove my car"><Icon name="close" size={18} /></button>
+  </span>
+</div>
+<style>
+  .mycar {
+    display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0 6px 14px;
+    border: 1px solid var(--line-strong); background: var(--surface-1, transparent);
+  }
+  .mycar[hidden], [hidden] { display: none !important; }
+  .mycar :global(.ico) { flex-shrink: 0; color: var(--accent); }
+  .txt { flex: 1 1 auto; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 15px; line-height: 1.35; }
+  .k { color: var(--text-muted); font-size: var(--t-small); }
+  .txt b { font-weight: 600; color: var(--text); }
+  .fit { font-size: var(--t-small); color: var(--text-2); }
+  .fit.yes { color: var(--accent); }
+  .muted { color: var(--text-muted); font-size: var(--t-small); }
+  .acts { display: flex; align-items: center; flex-shrink: 0; }
+  button { font: inherit; background: none; border: 0; color: var(--text); cursor: pointer; }
+  .chg, .add {
+    min-height: var(--target); padding: 0 10px; font-size: 15px; text-decoration: underline;
+    text-underline-offset: 4px; text-decoration-color: var(--line-strong);
+  }
+  .add { padding-left: 0; color: var(--accent); font-weight: 600; text-decoration-color: var(--accent-line); }
+  .rm { width: var(--target); height: var(--target); display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+  .chg:focus-visible, .add:focus-visible, .rm:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  @media (hover: hover) { .chg:hover, .add:hover, .rm:hover { color: var(--accent); } }
+  .wide-only { display: none !important; }
+  @media (min-width: 1000px) { .wide-only:not([hidden]) { display: flex !important; } }
+</style>

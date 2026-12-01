@@ -7,7 +7,7 @@
  *  - Rail: applies each change straight away (a GET submit, so the URL stays the source of truth).
  * Without this script both are plain GET forms (see FilterSheet.astro and FilterRail.astro).
  */
-import { setCar, type CarContext } from './car-context';
+import { getCar, setCar, type CarContext } from './car-context';
 import { carFullName } from '../lib/format';
 
 function wireCar(form: HTMLFormElement, onChange: () => void) {
@@ -51,7 +51,7 @@ function wireCar(form: HTMLFormElement, onChange: () => void) {
 
   // remembered year, for the label only
   if (yearIn) {
-    try { const raw = sessionStorage.getItem('rm-car'); if (raw) { const c = JSON.parse(raw) as CarContext; if (c.year && modelSel.selectedOptions[0]?.dataset.name === c.modelName) yearIn.value = String(c.year); } } catch { /* ignore */ }
+    const c = getCar(); if (c?.year && modelSel.selectedOptions[0]?.dataset.name === c.modelName) yearIn.value = String(c.year);
   }
 
   form.addEventListener('submit', () => {

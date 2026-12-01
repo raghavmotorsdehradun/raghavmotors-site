@@ -2,8 +2,9 @@
 /**
  * "Your car" pill + Filter button (MockCategory). Server-rendered from the URL only (pages are
  * edge-cached and never vary on the visitor):
- *   - ?model= present: "Your car: Swift" and a close icon that clears it
- *   - otherwise "Add your car" (opens the sheet); car-pill.ts upgrades it from the remembered car.
+ *   - ?model= present: "My car: Swift" (tap to change, my-car.ts) and a close icon that removes it
+ *   - otherwise "Add your car" (opens the car picker); car-pill.ts turns it into "Show parts for my
+ *     Swift" when a car is remembered. Without JS both open the filter sheet (#filters).
  */
 import Icon from '../Icon.astro';
 interface Props {
@@ -16,15 +17,18 @@ interface Props {
 }
 const { carShort, car, clearHref, activeCount } = Astro.props;
 ---
-<div class="bar">
+<div class="bar" data-car-listing>
   {carShort ? (
-    <a class="pill on" href={clearHref} data-clear-car data-car-pill aria-current="true" aria-label={`Your car: ${carShort}. Clear car filter`}
-      data-car={car ? JSON.stringify(car) : undefined}>
-      <span class="txt">Your car: <b data-car-label>{carShort}</b></span>
-      <Icon name="close" size={18} />
-    </a>
+    <span class="carwrap">
+      <a class="pill on" href="#filters" data-car-change data-car-pill aria-label={`My car: ${carShort}. Change`}
+        data-car={car ? JSON.stringify(car) : undefined}>
+        <span class="txt">My car: <b data-car-label>{carShort}</b></span>
+        <Icon name="chevron-down" size={18} />
+      </a>
+      <a class="pill-x" href={clearHref} data-car-remove aria-label="Remove my car"><Icon name="close" size={18} /></a>
+    </span>
   ) : (
-    <a class="pill" href="#filters" data-filter-open data-focus="car" data-car-pill>
+    <a class="pill" href="#filters" data-car-change data-focus="car" data-car-pill>
       <span class="txt" data-car-empty>Add your car</span>
       <Icon name="chevron-down" size={18} />
     </a>
@@ -44,6 +48,13 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
     transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   .pill { flex: 1; min-width: 0; }
+  .carwrap { flex: 1; min-width: 0; display: flex; }
+  .carwrap .pill { border-right: 0; }
+  .pill-x {
+    flex-shrink: 0; width: 44px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--text); box-shadow: inset 0 0 0 0.5px var(--text); color: var(--text-2);
+  }
+  @media (hover: hover) { .pill-x:hover { color: var(--accent); } }
   .pill .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pill b { font-weight: 600; }
   /* the car pill, when a car is chosen: same active rule as the chips */
@@ -53,5 +64,5 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
   .filter { width: 116px; justify-content: center; flex-shrink: 0; position: relative; }
   .n { font-size: 12px; font-weight: 600; font-family: var(--font-mono); font-variant-numeric: var(--num); color: var(--accent); border: 1px solid var(--accent-line); min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
   @media (hover: hover) { .pill:not(.on):hover { color: var(--accent); } .filter:hover { border-color: var(--text-muted); color: var(--text); } .pill.on:hover { color: var(--accent); } }
-  @media (min-width: 768px) { .pill { flex: 0 1 360px; } .filter { width: 136px; } }
+  @media (min-width: 768px) { .pill, .carwrap { flex: 0 1 360px; } .carwrap .pill { flex: 1; } .filter { width: 136px; } }
 </style>
