@@ -1,0 +1,116 @@
+/**
+ * Header search overlay type-ahead: an ARIA combobox over /api/search (same endpoint and the same
+ * 150 ms debounce / 2-letter minimum / 6 results as the /search page, src/scripts/search.ts).
+ * Suggestions show the part name and the makes it fits only: never part numbers or shop codes.
+ * No results: "No parts found" with an "Ask us" link. The plain form still works without any of this
+ * (Enter with no suggestion highlighted submits GET /search).
+ * Keyboard: Arrow Down / Up move through the suggestions, Enter opens the highlighted one.
+ * Escape is handled by the dialog owner (Header.astro): one press closes the overlay.
+ */
+import { routes } from '../lib/routes';
+
+interface Item { name: string; slug: string; meta: string }
+
+export function initSearchOverlay(dlg: HTMLDialogElement) {
+  const input = dlg.querySelector<HTMLInputElement>('[data-sd-input]')!;
+  const list = dlg.querySelector<HTMLUListElement>('[data-sd-list]')!;
+  const none = dlg.querySelector<HTMLElement>('[data-sd-none]')!;
+  const noneQ = dlg.querySelector<HTMLElement>('[data-sd-q]')!;
+  const status = dlg.querySelector<HTMLElement>('[data-sd-status]')!;
+  const hint = dlg.querySelector<HTMLElement>('[data-sd-hint]');
+  let active = -1;
+  let timer = 0;
+  let ctl: AbortController | null = null;
+
+  const setOpen = (o: boolean) => {
+    list.hidden = !o;
+    input.setAttribute('aria-expanded', String(o));
+    if (!o) { active = -1; input.removeAttribute('aria-activedescendant'); }
+    if (hint) hint.hidden = o || !none.hidden;
+  };
+  const showNone = (q: string | null) => {
+    none.hidden = q === null;
+    if (q !== null) noneQ.textContent = `“${q}”`;
+    if (hint) hint.hidden = q !== null || !list.hidden;
+  };
+  const mark = (i: number) => {
+    active = i;
+    [...list.children].forEach((li, n) => li.setAttribute('aria-selected', String(n === i)));
+    if (i >= 0) {
+      input.setAttribute('aria-activedescendant', list.children[i]!.id);
+      list.children[i]!.scrollIntoView({ block: 'nearest' });
+    } else input.removeAttribute('aria-activedescendant');
+  };
+
+  const render = (q: string, items: Item[], more: boolean) => {
+    list.replaceChildren();
+    if (!items.length) {
+      setOpen(false);
+      showNone(q);
+      status.textContent = `No parts found for ${q}.`;
+      return;
+    }
+    items.forEach((it, i) => {
+      const li = document.createElement('li');
+      li.id = `sd-${i}`; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      const a = document.createElement('a');
+      a.href = routes.product(it.slug); a.tabIndex = -1;
+      const n = document.createElement('span'); n.className = 'sg-name'; n.textContent = it.name;
+      a.append(n);
+      if (it.meta) { const m = document.createElement('span'); m.className = 'sg-meta'; m.textContent = it.meta; a.append(m); }
+      li.append(a); list.append(li);
+    });
+    const all = document.createElement('li');
+    all.id = 'sd-all'; all.setAttribute('role', 'option'); all.setAttribute('aria-selected', 'false');
+    const a = document.createElement('a'); a.href = routes.search(q); a.tabIndex = -1; a.className = 'sg-all';
+    a.textContent = more ? `See all results for “${q}”` : `Search for “${q}”`;
+    all.append(a); list.append(all);
+    showNone(null);
+    setOpen(true);
+    status.textContent = `${items.length} suggestion${items.length === 1 ? '' : 's'}. Use the up and down arrow keys.`;
+  };
+
+  const run = async () => {
+    const q = input.value.trim();
+    if (q.length < 2) { ctl?.abort(); setOpen(false); showNone(null); status.textContent = ''; return; }
+    ctl?.abort(); ctl = new AbortController();
+    try {
+      const r = await fetch('/api/search?' + new URLSearchParams({ q }), { signal: ctl.signal });
+      if (!r.ok) return; // server trouble is not "no parts": the plain form still works
+      const j = (await r.json()) as { items: Item[]; more: boolean; error?: boolean };
+      if (j.error || input.value.trim() !== q) return;
+      render(q, j.items, j.more);
+    } catch { /* aborted or offline */ }
+  };
+
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 150); });
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    const n = list.children.length;
+    if (e.key === 'ArrowDown' && n) {
+      e.preventDefault();
+      if (list.hidden) setOpen(true);
+      mark(list.hidden || active < 0 ? 0 : (active + 1) % n);
+    } else if (e.key === 'ArrowUp' && n && !list.hidden) {
+      e.preventDefault();
+      mark(active <= 0 ? n - 1 : active - 1);
+    } else if (e.key === 'Enter' && active >= 0 && !list.hidden) {
+      e.preventDefault();
+      (list.children[active]!.querySelector('a') as HTMLAnchorElement).click();
+    }
+  });
+  input.addEventListener('focus', () => { if (list.children.length && input.value.trim().length >= 2) setOpen(true); });
+  // a tap on a suggestion must not first blur and rebuild anything: let the link navigate
+  list.addEventListener('pointerdown', (e) => e.preventDefault());
+
+  return {
+    /** Back to the empty state (called when the overlay closes). */
+    reset() {
+      clearTimeout(timer); ctl?.abort();
+      input.value = '';
+      list.replaceChildren();
+      setOpen(false); showNone(null);
+      status.textContent = '';
+    },
+  };
+}

@@ -159,7 +159,8 @@
      --header-h is the full height, so sticky offsets and the hero clear both rows. */
   --header-row-h: 60px;
   --subnav-h: 44px;
-  --header-h: calc(var(--header-row-h) + var(--subnav-h));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --header-h: calc(var(--header-row-h) + var(--subnav-h) + var(--safe-top));
   --bar-h: 76px;
 
   /* ---- motion ---- */
@@ -183,7 +184,15 @@
   }
 }
 @media (min-width: 1024px) {
-  :root { --bar-h: 0px; --header-row-h: 68px; --subnav-h: 0px; }
+  :root { --bar-h: 0px; --header-row-h: 68px; }
+}
+/* the inline section links need 1180px; from 1024 to 1179 the section row stays under the logo row */
+@media (min-width: 1180px) {
+  :root { --subnav-h: 0px; }
+}
+/* very short screens (landscape phone, 400% zoom): header and contact bar scroll with the page */
+@media (max-height: 480px) and (max-width: 1023px) {
+  :root { --bar-h: 0px; }
 }
 @media (min-width: 1200px) {
   :root {

@@ -46,7 +46,8 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
   width: 100%;
   max-width: calc(var(--max-w) + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* landscape iPhone: keep content clear of the notch (viewport-fit=cover) */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 .sr-only {
   position: absolute !important;
@@ -162,6 +163,21 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
   .btn-call:hover { color: var(--call-ink); background: #ffffff; }
 }
 .btn-wa:active, .btn-call:active { transform: scale(0.98); }
+
+/* Pause / Play for moving content (reviews row, moving-text bands): small, square, lime glyph.
+   The tap area is 44px through the ::after; the script shows it only while something moves. */
+.pause-btn {
+  position: relative; flex: none; width: 32px; height: 32px; padding: 0;
+  display: inline-grid; place-items: center;
+  background: var(--bg); color: var(--accent);
+  border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.pause-btn::after { content: ''; position: absolute; inset: -6px; }
+.pause-btn .i-play, .pause-btn[data-paused] .i-pause { display: none; }
+.pause-btn[data-paused] .i-play { display: block; }
+@media (hover: hover) { .pause-btn:hover { border-color: var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .pause-btn { display: none; } }
 
 /* Form fields on dark (shared by search, request, jump-start, filters) */
 .field-label { display: block; font-size: var(--t-small); color: var(--text-2); margin-bottom: 6px; }
