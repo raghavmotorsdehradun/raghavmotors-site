@@ -1,7 +1,7 @@
 ---
 /**
  * Product page (MockProduct.dc.html). Order: photos, brand and category, name, part number, the car makers
- * it fits, stock, Ask on WhatsApp + Call the shop right under the facts, about + specs, fits grouped by
+ * it fits, stock, Get price on WhatsApp + Call the shop right under the facts, about + specs, fits grouped by
  * maker, alternatives, "Not sure it fits?", related. No prices. The RM shop code is never shown.
  */
 import Base from '../../layouts/Base.astro';
@@ -13,7 +13,7 @@ import Icon from '../../components/Icon.astro';
 import ProductGallery from '../../components/product/ProductGallery.astro';
 import FitTable from '../../components/product/FitTable.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
-import { productLinks, fitQuestion } from '../../components/product/wa';
+import { productLinks, fitQuestion, PRICE_LABEL } from '../../components/product/wa';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
 import { getData } from '../../lib/data';
 import { GENERAL_FIT, fitSummary, shortMake } from '../../lib/format';
@@ -44,7 +44,7 @@ if (p) {
   description = [
     p.name + (p.partNumber && !p.name.includes(p.partNumber) ? `, part no. ${p.partNumber}` : ''),
     fits ? (p.isUniversal ? fits : `Fits ${fits}`) : null,
-    `Ask on WhatsApp or call ${settings.shop_name}, Dehradun`,
+    `Get the price on WhatsApp or call ${settings.shop_name}, Dehradun`,
   ].filter(Boolean).join('. ') + '.';
 }
 const fitsData = p ? JSON.stringify(p.fitments.map((f) => [f.makeSlug, f.modelSlug, f.yearFrom, f.yearTo])) : '[]';
@@ -76,6 +76,7 @@ const photo = realPhotos[0];
     back={{ href: routes.category(p.category.slug), label: p.category.name }}
     barText={links!.text}
     barProductId={p.id}
+    barWaLabel={PRICE_LABEL}
   >
     <div class="wrap product">
       <div class="media"><ProductGallery images={p.images} name={p.name} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}</div>
@@ -119,7 +120,7 @@ const photo = realPhotos[0];
           </div>
 
           <div class="actions" data-own-contact>
-            <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} />
+            <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} label={PRICE_LABEL} />
             <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
           </div>
         </section>

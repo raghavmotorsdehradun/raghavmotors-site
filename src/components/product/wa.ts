@@ -5,6 +5,9 @@ import { routes } from '../../lib/routes';
 import { buildMessage, waHref } from '../../lib/whatsapp';
 import type { ProductDetail, ShopSettings } from '../../lib/data/types';
 
+/** Product page WhatsApp button (page and sticky bar): the site shows no prices, so the button says what the tap gets. */
+export const PRICE_LABEL = 'Get price on WhatsApp';
+
 /** Stand-in for the car in the "with a car" variant; the browser swaps it for the visitor's car. */
 export const CAR_TOKEN = '@@CAR@@';
 export const CAR_TOKEN_ENCODED = encodeURIComponent(CAR_TOKEN);

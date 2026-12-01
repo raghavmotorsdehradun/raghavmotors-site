@@ -2,7 +2,7 @@
  * WhatsApp message builder.
  * Template placeholders (shop_settings.whatsapp_template): {name} {code} {part_number} {car} {link}
  * Default template:
- *   Hi Raghav Motors, I'm interested in {name} (Part no. {part_number}) for my {car}. {link}
+ *   Hi Raghav Motors, please share the price of {name} (Part no. {part_number}) for my {car}. {link}
  * Rules:
  *  - no part number: the "Part no. {part_number}" part (with its label and separator) is removed
  *  - no car: "for my {car}" (or just "{car}") is removed
@@ -19,7 +19,7 @@ export interface MessageVars {
 }
 
 export const DEFAULT_TEMPLATE =
-  "Hi Raghav Motors, I'm interested in {name} (Part no. {part_number}) for my {car}. {link}";
+  "Hi Raghav Motors, please share the price of {name} (Part no. {part_number}) for my {car}. {link}";
 
 export function buildMessage(template: string, vars: MessageVars): string {
   let t = template || DEFAULT_TEMPLATE;

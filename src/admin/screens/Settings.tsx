@@ -147,7 +147,7 @@ export function SettingsScreen() {
       {text('stock_label_order', 'When a part is on order')}
 
       <h2 class="a-h">WhatsApp message</h2>
-      <Field label="What customers send when they tap Ask on WhatsApp" id="s-whatsapp_template" error={errs.whatsapp_template} hint="Tap a word below to put it in. The site fills it in for each part.">
+      <Field label="What customers send when they tap the WhatsApp button on a part" id="s-whatsapp_template" error={errs.whatsapp_template} hint="Tap a word below to put it in. The site fills it in for each part.">
         <textarea id="s-whatsapp_template" ref={tpl} rows={4} value={s.whatsapp_template} aria-invalid={!!errs.whatsapp_template} aria-describedby={errs.whatsapp_template ? 's-whatsapp_template-err' : undefined} onInput={(e) => set('whatsapp_template', (e.target as HTMLTextAreaElement).value)} />
       </Field>
       <div class="a-ph" role="group" aria-label="Placeholders">

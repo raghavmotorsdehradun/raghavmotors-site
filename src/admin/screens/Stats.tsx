@@ -44,7 +44,7 @@ export function StatsScreen() {
 
       <section aria-labelledby="tp-h">
         <div class="a-stats-head">
-          <h2 class="a-h" id="tp-h">Taps on Ask on WhatsApp and Call</h2>
+          <h2 class="a-h" id="tp-h">Taps on WhatsApp and Call</h2>
           <div class="a-pills" role="group" aria-label="Period">
             {DAYS.map((d) => <button type="button" aria-pressed={days === d} class={days === d ? 'is-on' : ''} onClick={() => setDays(d)}>{d} days</button>)}
           </div>

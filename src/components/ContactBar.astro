@@ -14,11 +14,13 @@ interface Props {
   /** Product pages pass the product message so the bar asks about that part. */
   text?: string;
   productId?: string | null;
+  /** Product pages pass "Get price on WhatsApp". */
+  waLabel?: string;
 }
-const { settings, text = GENERAL_MESSAGE, productId = null } = Astro.props;
+const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.props;
 ---
 <nav class="contact-bar" aria-label="Contact the shop">
-  <ContactLink channel="whatsapp" source="sticky_bar" whatsapp={settings.whatsapp} text={text} productId={productId} />
+  <ContactLink channel="whatsapp" source="sticky_bar" whatsapp={settings.whatsapp} text={text} productId={productId} label={waLabel} />
   <ContactLink channel="call" source="sticky_bar" phone={settings.phone} productId={productId} />
 </nav>
 

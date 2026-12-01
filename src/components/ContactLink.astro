@@ -20,6 +20,11 @@ interface Props {
 }
 const { channel, source, whatsapp = '', phone = '', text, productId, label, class: cls } = Astro.props;
 const href = channel === 'whatsapp' ? waHref(whatsapp, text) : telHref(phone);
+// A custom WhatsApp label ending "on WhatsApp" ("Get price on WhatsApp") is too wide next to the call
+// button on phones: below 420px the tail is hidden visually (screen readers still read it), the green
+// button and its icon already say WhatsApp.
+const TAIL = ' on WhatsApp';
+const split = channel === 'whatsapp' && label && label.endsWith(TAIL) ? label.slice(0, -TAIL.length) : null;
 const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : `Call ${displayPhone(phone)}`;
 ---
 <a
@@ -32,5 +37,5 @@ const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : `Call ${displa
   rel={channel === 'whatsapp' ? 'noopener' : undefined}
 >
   <Icon name={channel === 'whatsapp' ? 'whatsapp' : 'phone'} size={18} stroke={1.8} />
-  <span>{label ?? defaultLabel}</span>
+  {split ? <span>{split}<span class="lbl-tail">{TAIL}</span></span> : <span>{label ?? defaultLabel}</span>}
 </a>

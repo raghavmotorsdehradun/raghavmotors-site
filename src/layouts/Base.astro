@@ -35,6 +35,8 @@ interface Props {
   /** Tap source for the header and menu WhatsApp / Call buttons (default "header"). */
   headerTapSource?: EnquirySource;
   barProductId?: string | null;
+  /** Product pages: the bar's WhatsApp label (default "Ask on WhatsApp"). */
+  barWaLabel?: string;
   noindex?: boolean;
   /** Pixel size of ogImage when it is not the default 1200x630 (product photos are 1200x1200). */
   ogImageSize?: { width: number; height: number };
@@ -58,6 +60,7 @@ const {
   barText,
   headerTapSource,
   barProductId,
+  barWaLabel,
   noindex = false,
   ogImageSize,
   ogImageAlt,
@@ -174,7 +177,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer settings={settings} facts={footerFacts} />
-    {showBar && <ContactBar settings={settings} text={barText} productId={barProductId} />}
+    {showBar && <ContactBar settings={settings} text={barText} productId={barProductId} waLabel={barWaLabel} />}
     <NavLoader />
     <script>
       import '../scripts/taps';
