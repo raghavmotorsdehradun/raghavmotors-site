@@ -8,14 +8,15 @@
  * loop never jumps.
  *
  * The person is always in charge:
- * - mouse hover, keyboard focus or an open "Read more" card pauses it;
- * - a finger or mouse drag moves it by hand (with a short glide), then it carries on
- *   by itself after a moment;
+ * - it keeps moving under a hovering mouse and while the page is scrolled past it (owner);
+ * - a deliberate tap or click on a card stops it; another tap starts it again;
+ *   an open "Read more" card and keyboard focus also hold it;
+ * - a finger or mouse drag moves it by hand (with a short glide), then it carries on;
  * - arrow keys step one card when the row has focus.
  * prefers-reduced-motion: no ticker, no clones; it stays a plain swipeable row.
  */
-const SPEED = 30; // px per second
-const RESUME_MS = 1800; // after a drag or key step
+const SPEED = 55; // px per second
+const RESUME_MS = 600; // after a drag or key step
 const DRAG_SLOP = 6; // px before a press counts as a drag (so taps on "Read more" still work)
 
 function init(row: HTMLElement) {
@@ -57,7 +58,7 @@ function init(row: HTMLElement) {
   const paint = () => { list.style.transform = `translate3d(${-pos}px,0,0)`; };
 
   let visible = false;
-  let hover = false;
+  let held = false; // stopped by a deliberate tap
   let focus = false;
   let dragging = false;
   let holdUntil = 0;
@@ -66,7 +67,7 @@ function init(row: HTMLElement) {
   let last = 0;
 
   const openCard = () => !!list.querySelector('.grv-card.is-open');
-  const paused = () => hover || focus || dragging || openCard();
+  const paused = () => held || focus || dragging || openCard();
 
   const frame = (t: number) => {
     raf = 0;
@@ -95,9 +96,6 @@ function init(row: HTMLElement) {
     raf = 0;
   };
 
-  // hover (mouse only: a finger tap fires pointerenter too)
-  row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
-  row.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
 
   // drag by finger or mouse; vertical page scrolling stays native (touch-action: pan-y)
   let startX = 0;
@@ -118,14 +116,14 @@ function init(row: HTMLElement) {
     startPos = pos;
     lastT = e.timeStamp;
     velocity = 0;
-    holdUntil = Number.POSITIVE_INFINITY; // hold still while a finger is down
+    holdUntil = Number.POSITIVE_INFINITY; // hold still only while pressed, so a tap lands where aimed
   });
   row.addEventListener('pointermove', (e) => {
     if (!pressed || e.pointerId !== pid) return;
     const dx = e.clientX - startX;
     if (!moved) {
       if (Math.abs(dx) < DRAG_SLOP) return;
-      if (Math.abs(e.clientY - startY) > Math.abs(dx)) { pressed = false; holdUntil = performance.now() + RESUME_MS; return; }
+      if (Math.abs(e.clientY - startY) > Math.abs(dx)) { pressed = false; holdUntil = 0; return; }
       moved = true;
       dragging = true;
       row.classList.add('is-dragging');
@@ -148,20 +146,26 @@ function init(row: HTMLElement) {
       velocity = Math.max(-3, Math.min(3, velocity));
       if (e.type === 'pointercancel' || e.timeStamp - lastT > 80) velocity = 0;
     }
-    holdUntil = performance.now() + RESUME_MS;
+    holdUntil = moved ? performance.now() + RESUME_MS : 0;
   };
   row.addEventListener('pointerup', release);
   row.addEventListener('pointercancel', release);
   // a drag must not also count as a tap on "Read more"
   row.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  // a deliberate tap on a card (not on its buttons or links) stops it; tap again to restart
+  row.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('button, a') || !t.closest('.grv-card')) return;
+    held = !held;
+    row.classList.toggle('is-held', held);
+  });
 
   // keyboard: focus pauses; a focused "Read more" is brought into view; arrows step a card
   row.addEventListener('focusin', (e) => {
-    focus = true;
-    // keyboard focus only (a tap also focuses the button; moving then would make the tap miss),
-    // and only when the card is not already fully in view
+    // keyboard focus only (a tap or click also focuses; that must not stop it or move it)
     const el = e.target as HTMLElement;
     if (!el.matches(':focus-visible')) return;
+    focus = true;
     const card = el.closest<HTMLElement>('.grv-card');
     const r = card?.getBoundingClientRect();
     const box = row.getBoundingClientRect();
