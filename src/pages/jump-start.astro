@@ -76,7 +76,7 @@ const facts = [
       data-wa={settings.whatsapp}
     >
       <div class="steps">
-        <FormStep n={1} title="Your car" id="st-car">
+        <FormStep n={1} title="Your car and location" id="st-car">
           <div class="pair">
             <div class="field">
               <label class="field-label" for="make">Car make</label>
@@ -97,9 +97,6 @@ const facts = [
               ))}
             </div>
           </fieldset>
-        </FormStep>
-
-        <FormStep n={2} title="Where you are" id="st-where">
           <div class="field">
             <label class="field-label" for="area">Area or landmark</label>
             <div class="area-row">
@@ -115,16 +112,9 @@ const facts = [
             </p>
             <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
           </div>
-        </FormStep>
 
-        <details class="fstep battery" open={batteryOpen}>
-          <summary class="fstep-head">
-            <span class="fstep-n" aria-hidden="true">03</span>
-            <span class="fstep-t">Battery details</span>
-            <span class="fstep-tag">Optional</span>
-            <Icon name="chevron-down" size={18} class="chev" />
-          </summary>
-          <div class="fstep-body">
+          <details class="battery" open={batteryOpen}>
+            <summary><span>Battery details <span class="opt">(optional)</span></span><Icon name="chevron-down" size={18} class="chev" /></summary>
             <div class="pair">
               <div class="field">
                 <label class="field-label" for="bb">Battery brand</label>
@@ -135,18 +125,15 @@ const facts = [
                 <input id="ba" name="ba" class="input" value={f.batteryAge} placeholder="e.g. 3 years" autocomplete="off" />
               </div>
             </div>
-          </div>
-        </details>
-        {/* Desktop (two-column layout, 900px+) shows the battery fields open; phones keep them folded. Inline so it runs before paint, with no jump. */}
-        <script is:inline>if(matchMedia('(min-width: 900px)').matches){var b=document.querySelector('details.battery');if(b)b.open=true;}</script>
-
-        <FormStep n={4} title="Your details" id="st-you" class="you">
-          <EnquiryFields prefix="js" required={false} nameValue={name} showLegend={false} />
+          </details>
+          {/* Desktop (900px+) shows the battery fields open; phones keep them folded. Inline so it runs before paint, with no jump. */}
+          <script is:inline>if(matchMedia('(min-width: 900px)').matches){var b=document.querySelector('details.battery');if(b)b.open=true;}</script>
         </FormStep>
       </div>
 
       <div class="side">
-        <FormStep n={5} title="Send" id="st-send" class="send-step">
+        <FormStep n={2} title="Your details" id="st-you" class="you send-step">
+          <EnquiryFields prefix="js" required={false} nameValue={name} showLegend={false} />
           <div class="preview" hidden aria-hidden="true"><span class="msg" data-preview>{message}</span></div>
           <p class="status send-status" data-send-status role="status" aria-live="polite"></p>
           <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="jump_start" target="_blank" rel="noopener">
@@ -186,9 +173,9 @@ const facts = [
   .mark { width: 6px; height: 6px; background: var(--text-muted); flex-shrink: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Owner, 1 Dec 2026: numbered panels (car, place, battery, details, send) with clear breaks.
-     Phones: one stack. Desktop: the panels on the left, Send and Call in a sticky column. */
-  .form { display: grid; gap: 14px; padding-block: 18px 32px; }
+  /* Owner, 1 Dec 2026: two numbered panels, 01 car + place + battery, 02 details + send + call.
+     Phones: one stack. Desktop: 01 left, 02 right, side by side. */
+  .form { display: grid; gap: 12px; padding-block: 12px 28px; }
   .steps, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
@@ -197,16 +184,32 @@ const facts = [
   .fuel { border: 0; margin: 0; padding: 0; min-width: 0; }
   .fuel legend { padding: 0; }
   .chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  /* Fuel: look like buttons you can press (raised fill, firm border, a radio ring); the chosen one
+     turns lime with a filled ring. Phones put the ring in the corner so five fit on one row. */
   .chip { position: relative; }
   .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .chip span {
-    display: flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 4px;
-    border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--text-2);
-    transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding-inline: 4px; background: var(--surface-2); border: 1px solid var(--line-input);
+    font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
-  .chip:hover span { color: var(--text); }
-  .chip input:checked + span { border-color: var(--accent); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+  .chip span::before {
+    content: ''; width: 13px; height: 13px; flex-shrink: 0; border-radius: 50%;
+    border: 1.5px solid var(--text-muted); box-sizing: border-box;
+  }
+  /* Phones: ring above the word so five fit on one row. */
+  @media (max-width: 479px) { .chip span { flex-direction: column; gap: 5px; min-height: 58px; } }
+  .chip:hover span { background: var(--surface-3); border-color: var(--text-muted); }
+  .chip:active span { transform: scale(0.97); }
+  .chip input:checked + span { border-color: var(--accent); color: var(--accent); background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--accent); }
+  .chip input:checked + span::before { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
   .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (min-width: 480px) {
+    .chip span::before { width: 14px; height: 14px; }
+    .chip span { padding-inline: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chip:active span { transform: none; } }
 
   .area-row { display: flex; gap: 8px; }
   .area-row .input { flex: 1 1 auto; min-width: 0; }
@@ -223,15 +226,19 @@ const facts = [
   .status { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
   .status:empty { display: none; }
 
-  /* Battery: the panel head is the summary; folded on phones, open on desktop. */
-  .battery summary { list-style: none; cursor: pointer; align-items: center; min-height: 28px; }
+  /* Battery folds inside panel 01: folded on phones, open on desktop. */
+  .battery { border-top: var(--rule); margin-top: 2px; }
+  .battery summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-top: 4px;
+    cursor: pointer; list-style: none; font-size: var(--t-small); font-weight: 500; color: var(--text-2);
+  }
   .battery summary::-webkit-details-marker { display: none; }
-  .battery:not([open]) { padding-bottom: 4px; }
-  .battery:not([open]) summary { border-bottom-color: transparent; margin-bottom: 0; }
+  .battery summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .battery .opt { color: var(--text-muted); }
   .battery :global(.chev) { color: var(--text-muted); flex-shrink: 0; transition: transform var(--dur) var(--ease-out); }
   .battery[open] :global(.chev) { transform: rotate(180deg); }
-  .battery summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  @media (hover: hover) { .battery summary:hover .fstep-t { color: var(--accent); } }
+  .battery .pair { padding-top: 6px; }
+  @media (hover: hover) { .battery summary:hover { color: var(--text); } }
 
   /* Details: name and mobile side by side, email under them. */
   :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
@@ -267,15 +274,8 @@ const facts = [
     .facts { flex-direction: column; gap: 8px; padding-bottom: 6px; }
     .fact dd { font-size: 17px; }
     .form {
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
-      gap: 20px clamp(24px, 3vw, 40px); align-items: start; padding-block: 32px 80px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 20px; align-items: start; padding-block: 28px 64px;
     }
-    .steps { gap: 20px; }
-    .side { position: sticky; top: calc(var(--header-h) + 20px); }
-    .call-list { grid-template-columns: 1fr; }
-    .call-list :global(.btn-call) { min-height: 56px; font-size: 16px; }
-  }
-  @media (min-width: 1200px) {
-    .form { grid-template-columns: minmax(0, 760px) minmax(340px, 400px); justify-content: space-between; }
   }
 </style>
