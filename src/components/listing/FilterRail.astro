@@ -1,0 +1,44 @@
+---
+/**
+ * Desktop filter rail (1000px and up), after Platinum Wheels: sticky beside the grid, "Filters"
+ * with Clear all, then folding groups. A GET form; filter-sheet.ts submits it on every change, and
+ * without JS the Apply button does.
+ */
+import FilterGroups, { type FilterSpec } from './FilterGroups.astro';
+interface Props extends FilterSpec {
+  action: string;
+  hidden?: Record<string, string | null | undefined>;
+  clearHref: string;
+  activeCount: number;
+}
+const { action, hidden = {}, clearHref, activeCount, ...spec } = Astro.props;
+---
+<aside class="rail" aria-labelledby="rail-h">
+  <form method="get" action={action} data-filter-rail>
+    {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
+    <div class="head">
+      <h2 id="rail-h">Filters</h2>
+      {activeCount > 0 && <a class="clear" href={clearHref} data-keep>Clear all</a>}
+    </div>
+    <FilterGroups idp="rail" fold {...spec} />
+    <button type="submit" class="apply btn-primary">Apply</button>
+  </form>
+</aside>
+<style>
+  .rail {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .rail {
+      display: block; position: sticky; top: calc(var(--header-h) + 24px);
+      max-height: calc(100dvh - var(--header-h) - 48px); overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; padding-right: 8px;
+    }
+  }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 6px; }
+  .head h2 { font-size: var(--t-sub); letter-spacing: var(--tr-sub); font-weight: 600; }
+  .clear { font-size: 14px; color: var(--text-2); text-underline-offset: 4px; }
+  .clear:hover { color: var(--accent); }
+  .apply { width: 100%; justify-content: center; margin-top: 8px; cursor: pointer; }
+  :global(html.js) .apply { display: none; }
+</style>
