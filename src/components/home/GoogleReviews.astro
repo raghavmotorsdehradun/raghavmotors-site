@@ -6,10 +6,10 @@
  *
  * Data: src/content/reviews.ts only. REAL reviews only: never invent, reword or "fix" one.
  *
- * Motion: the row is a native horizontal scroller (swipe on phones, drag/trackpad/arrows on
- * desktop) that also drifts slowly on its own while in view. The drift stops for good the
- * moment someone touches, hovers, focuses or scrolls it, and never runs with
- * prefers-reduced-motion. Script: src/scripts/reviews-row.ts.
+ * Motion: a ticker. The cards glide sideways in a seamless loop (transform only). Hover, focus
+ * or an open card pauses it; a finger or mouse drag moves it by hand and it carries on after a
+ * moment. With prefers-reduced-motion (or no JS) it is a plain swipeable row.
+ * Script: src/scripts/reviews-row.ts.
  */
 import Icon from '../Icon.astro';
 import { googleRating, ratingLine, reviewExcerpts } from '../../content/reviews';
@@ -53,7 +53,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       </a>
     </div>
 
-    <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google reviews, scroll sideways for more">
+    <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google reviews. Hover, focus or touch to pause; arrow keys move between reviews.">
       <ul class="grv-list" role="list">
         {reviews.map((r) => (
           <li class="grv-card">
@@ -116,10 +116,16 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv-link:hover { text-decoration-color: var(--accent); }
 
   /* the row: native scroller, edge-to-edge, first card lines up with the page gutter */
-  .grv-row { margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  .grv-row { --grv-fade: 28px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; outline-offset: -2px; }
   .grv-row::-webkit-scrollbar { display: none; }
-  .grv-row.is-drifting { scroll-snap-type: none; }
+  /* ticker mode (set by the script; not with reduced motion): transform-driven, edges fade out */
+  .grv-row.is-ticker { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--grv-fade), #000 calc(100% - var(--grv-fade)), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 var(--grv-fade), #000 calc(100% - var(--grv-fade)), transparent 100%); }
+  .grv-row.is-ticker .grv-list { will-change: transform; }
+  .grv-row.is-ticker .grv-card { scroll-snap-align: none; }
+  .grv-row.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   .grv-list { list-style: none; margin: 0; display: flex; align-items: flex-start; gap: 14px; width: max-content;
     padding: 2px max(var(--gutter), calc((100vw - var(--max-w)) / 2 + var(--gutter))); }
   .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
@@ -174,7 +180,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .grv-head { flex-direction: row; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; }
     .grv-brand { flex-basis: 100%; }
     .grv-link { margin-left: auto; }
-    .grv-row { margin-top: 40px; }
+    .grv-row { margin-top: 40px; --grv-fade: 96px; }
     .grv-list { gap: 20px; }
     .grv-card { width: 380px; padding: 26px; }
     .c-text p { font-size: 17px; }

@@ -1,10 +1,22 @@
 /**
- * Google reviews row: a native horizontal scroller that drifts slowly while it is on screen.
- * The list is cloned (aria-hidden copies) so the drift loops without a jump.
- * Any touch, hover, wheel, key or focus stops the drift for good, so the person is in charge.
- * prefers-reduced-motion: no drift, no clone; it is just a swipeable row.
+ * Google reviews ticker: the review cards glide sideways in a seamless loop, all the time,
+ * on every page that shows them (home band and contact page).
+ *
+ * How it moves: the list is translated with transform only (GPU, subpixel smooth on iPhone
+ * Safari and low-end Android), driven by one requestAnimationFrame loop that runs only while
+ * the row is on screen and the tab is visible. The cards are cloned (aria-hidden copies) so the
+ * loop never jumps.
+ *
+ * The person is always in charge:
+ * - mouse hover, keyboard focus or an open "Read more" card pauses it;
+ * - a finger or mouse drag moves it by hand (with a short glide), then it carries on
+ *   by itself after a moment;
+ * - arrow keys step one card when the row has focus.
+ * prefers-reduced-motion: no ticker, no clones; it stays a plain swipeable row.
  */
-const SPEED = 28; // px per second
+const SPEED = 30; // px per second
+const RESUME_MS = 1800; // after a drag or key step
+const DRAG_SLOP = 6; // px before a press counts as a drag (so taps on "Read more" still work)
 
 function init(row: HTMLElement) {
   if (row.dataset.grvReady) return;
@@ -23,57 +35,169 @@ function init(row: HTMLElement) {
       list.appendChild(c);
     }
   };
+  row.classList.add('is-ticker');
+  row.scrollLeft = 0;
   addSet();
-  // distance from the first original card to its clone = one full loop
-  const first = originals[0] as HTMLElement;
-  const loop = () => (list.children[originals.length] as HTMLElement).offsetLeft - first.offsetLeft;
 
-  // with few reviews on a wide screen, add sets until a full loop fits past the visible width
-  for (let i = 0; i < 6 && list.scrollWidth < loop() + row.clientWidth + 40; i++) addSet();
+  // one loop = distance from the first card to its first clone
+  let L = 0;
+  const measure = () => {
+    L = (list.children[originals.length] as HTMLElement).offsetLeft - originals[0]!.offsetLeft;
+  };
+  measure();
+  // few reviews on a wide screen: add sets until a full loop plus the visible width is covered
+  for (let i = 0; i < 6 && list.scrollWidth < L + row.clientWidth + 40; i++) addSet();
+
+  let pos = 0; // px travelled, kept in [0, L)
+  const wrap = () => {
+    if (L <= 0) return;
+    pos %= L;
+    if (pos < 0) pos += L;
+  };
+  const paint = () => { list.style.transform = `translate3d(${-pos}px,0,0)`; };
 
   let visible = false;
-  let stopped = false;
+  let hover = false;
+  let focus = false;
+  let dragging = false;
+  let holdUntil = 0;
+  let velocity = 0; // px/ms, the glide after a drag
   let raf = 0;
   let last = 0;
-  let pos = row.scrollLeft;
+
+  const openCard = () => !!list.querySelector('.grv-card.is-open');
+  const paused = () => hover || focus || dragging || openCard();
 
   const frame = (t: number) => {
     raf = 0;
-    if (stopped || !visible) return;
+    if (!visible || document.hidden) return;
     const dt = last ? Math.min(64, t - last) : 16;
     last = t;
-    pos += (SPEED * dt) / 1000;
-    const L = loop();
-    if (L > 0 && pos >= L) pos -= L;
-    row.scrollLeft = pos;
+    if (!dragging) {
+      if (Math.abs(velocity) > 0.01) {
+        pos -= velocity * dt;
+        velocity *= Math.pow(0.94, dt / 16);
+      } else if (!paused() && t >= holdUntil) {
+        pos += (SPEED * dt) / 1000;
+      }
+      wrap();
+      paint();
+    }
     raf = requestAnimationFrame(frame);
   };
-  const start = () => {
-    if (stopped || raf) return;
-    row.classList.add('is-drifting');
+  const run = () => {
+    if (raf || !visible) return;
     last = 0;
-    pos = row.scrollLeft;
     raf = requestAnimationFrame(frame);
   };
-  const stop = () => {
-    if (stopped) return;
-    stopped = true;
+  const halt = () => {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    row.classList.remove('is-drifting');
   };
 
-  for (const ev of ['pointerdown', 'pointerenter', 'wheel', 'keydown', 'focusin', 'touchstart']) {
-    row.addEventListener(ev, stop, { passive: true, once: true });
-  }
+  // hover (mouse only: a finger tap fires pointerenter too)
+  row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+  row.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+
+  // drag by finger or mouse; vertical page scrolling stays native (touch-action: pan-y)
+  let startX = 0;
+  let startY = 0;
+  let startPos = 0;
+  let lastX = 0;
+  let lastT = 0;
+  let pressed = false;
+  let moved = false;
+  let pid = -1;
+  row.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    pressed = true;
+    moved = false;
+    pid = e.pointerId;
+    startX = lastX = e.clientX;
+    startY = e.clientY;
+    startPos = pos;
+    lastT = e.timeStamp;
+    velocity = 0;
+    holdUntil = Number.POSITIVE_INFINITY; // hold still while a finger is down
+  });
+  row.addEventListener('pointermove', (e) => {
+    if (!pressed || e.pointerId !== pid) return;
+    const dx = e.clientX - startX;
+    if (!moved) {
+      if (Math.abs(dx) < DRAG_SLOP) return;
+      if (Math.abs(e.clientY - startY) > Math.abs(dx)) { pressed = false; holdUntil = performance.now() + RESUME_MS; return; }
+      moved = true;
+      dragging = true;
+      row.classList.add('is-dragging');
+      try { row.setPointerCapture(pid); } catch { /* ignore */ }
+    }
+    const dt = Math.max(1, e.timeStamp - lastT);
+    velocity = velocity * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+    pos = startPos - dx;
+    wrap();
+    paint();
+  });
+  const release = (e: PointerEvent) => {
+    if (e.pointerId !== pid) return;
+    pressed = false;
+    if (dragging) {
+      dragging = false;
+      row.classList.remove('is-dragging');
+      velocity = Math.max(-3, Math.min(3, velocity));
+      if (e.type === 'pointercancel' || e.timeStamp - lastT > 80) velocity = 0;
+    }
+    holdUntil = performance.now() + RESUME_MS;
+  };
+  row.addEventListener('pointerup', release);
+  row.addEventListener('pointercancel', release);
+  // a drag must not also count as a tap on "Read more"
+  row.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+  // keyboard: focus pauses; a focused "Read more" is brought into view; arrows step a card
+  row.addEventListener('focusin', (e) => {
+    focus = true;
+    // keyboard focus only (a tap also focuses the button; moving then would make the tap miss),
+    // and only when the card is not already fully in view
+    const el = e.target as HTMLElement;
+    if (!el.matches(':focus-visible')) return;
+    const card = el.closest<HTMLElement>('.grv-card');
+    const r = card?.getBoundingClientRect();
+    const box = row.getBoundingClientRect();
+    if (card && r && !card.dataset.clone && (r.left < box.left || r.right > box.right)) {
+      pos = card.offsetLeft - originals[0]!.offsetLeft;
+      wrap();
+      paint();
+    }
+  });
+  row.addEventListener('focusout', (e) => { if (!row.contains(e.relatedTarget as Node)) focus = false; });
+  row.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const step = (originals[1]?.offsetLeft ?? 0) - originals[0]!.offsetLeft || 300;
+    pos += e.key === 'ArrowRight' ? step : -step;
+    wrap();
+    paint();
+    holdUntil = performance.now() + RESUME_MS;
+  });
+
+  // re-measure when the layout changes (rotation, font swap, an opened card)
+  let rz = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(() => { measure(); wrap(); paint(); });
+  }).observe(list);
+
   new IntersectionObserver((entries) => {
     visible = entries[0]?.isIntersecting ?? false;
-    if (visible) start();
-    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  }, { threshold: 0.2 }).observe(row);
+    if (visible) run();
+    else halt();
+  }, { rootMargin: '100px 0px' }).observe(row);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else run(); });
 }
 
-/** Long reviews are clamped to six lines; show "Read more" only on cards that are cut. */
+/** Long reviews are clamped; show "Read more" only on cards that are cut. */
 function initMore(row: HTMLElement) {
   if (row.dataset.grvMore) return;
   row.dataset.grvMore = '1';
