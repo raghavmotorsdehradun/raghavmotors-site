@@ -179,13 +179,12 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     <p class="hours"><span>{s.hours_text}.</span><span>{s.supply_note}.</span></p>
   </div>
 
-  <!-- Desktop only (1024+): four shop facts along the foot of the hero, over the reflection,
+  <!-- Desktop only (1024+): three shop facts along the foot of the hero, over the reflection,
        so the space under the words is not empty. Replaces the hours line in the copy there. -->
   <ul class="facts wrap" aria-label="At the shop">
     <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text}</span></li>
     <li><span class="fk">Parts 24x7</span><span class="fv">{s.supply_note}</span></li>
     <li><span class="fk">Delivery</span><span class="fv">{delivery.short.replace(/\.$/, '')}</span></li>
-    <li><a class="fx" href={routes.jumpStart}><span class="fk">Jump start <Icon name="bolt" size={13} /></span><span class="fv">Car won't start? Get help <Icon name="arrow-right" size={15} class="fgo" /></span></a></li>
   </ul>
 </section>
 
@@ -429,17 +428,13 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .hours.desk { display: none; }
     .facts {
       position: absolute; left: 0; right: 0; bottom: 40px; z-index: 3;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px;
       margin: 0 auto; list-style: none;
     }
     .facts li { min-width: 0; padding-top: 18px; border-top: 1px solid var(--line-strong); }
     .facts .fk, .facts .fv { display: flex; align-items: center; gap: 6px; }
     .fk { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-    .fk :global(svg) { color: var(--accent); }
     .fv { font-size: 15px; color: var(--text); line-height: 1.35; }
-    .fx { color: inherit; text-decoration: none; display: block; }
-    .fx :global(.fgo) { color: var(--accent); transition: transform var(--dur) var(--ease-out); }
-    @media (hover: hover) { .fx:hover .fv { color: var(--accent); } .fx:hover :global(.fgo) { transform: translateX(3px); } }
     .facts { animation: rise-in 0.7s var(--ease-out) 1.86s backwards; }
   }
   @media (min-width: 1024px) and (max-width: 1199px) { .facts { gap: 0 24px; } .fv { font-size: 14px; } }
