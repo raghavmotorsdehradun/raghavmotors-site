@@ -9,6 +9,9 @@
 #   it only matches right after the make (e.g. "Datsun Go", "Honda City" is fine).
 # Aliases include the short codes parts catalogues print (SWFT, BALNO, SCRP...).
 # home: true puts the make in the "shop by car brand" row on the home page.
+# dropped: true keeps the make here only so fitment text is still recognised; it is NOT shown on the
+#   site (shop by car, search, jump-start list), its links are removed, and a product that fits only
+#   dropped makes is removed. Used for luxury and exotic imports the shop does not serve (2026-12-01).
 makes:
   Maruti Suzuki:
     home: true
@@ -374,11 +377,13 @@ makes:
       - eMAX 7 ; 2024-
       - Sealion 7 ; 2025-
   VinFast:
+    dropped: true
     aliases: [Vin Fast]
     models:
       - VF 6|VF6 ; 2025-
       - VF 7|VF7 ; 2025-
   Tesla:
+    dropped: true
     aliases: []
     models:
       - Model Y ; 2025-
@@ -440,6 +445,7 @@ makes:
       - TT ; 2007-2021
       - e-tron|Q8 e-tron ; 2021-
   Volvo:
+    dropped: true
     aliases: [Volvo Cars, VV]
     models:
       - S60 ; 2011-2023
@@ -451,6 +457,7 @@ makes:
       - XC90 ; 2007-
       - S40 ; 
   Jaguar:
+    dropped: true
     aliases: [JG]
     models:
       - XE ; 2016-2021
@@ -461,6 +468,7 @@ makes:
       - XK|XKR ; 
       - I-Pace ; 2021-2024
   Land Rover:
+    dropped: true
     aliases: [Landrover, Land-Rover, LR, Lnd Rover, Range Rover]
     models:
       - Freelander|Freelander 2 ; 2009-2015
@@ -472,6 +480,7 @@ makes:
       - Range Rover|Range Rover Vogue|Rnge Rover ; 2009-
       - Defender ; 2020-
   Lexus:
+    dropped: true
     aliases: []
     models:
       - ES|ES 300h ; 2017-
@@ -481,12 +490,14 @@ makes:
       - LS ; 2018-
       - LM ; 2024-
   Mini:
+    dropped: true
     aliases: [Mini Cooper]
     models:
       - Cooper|Cooper S|3 Door|5 Door|Copr ; 2012-
       - Countryman ; 2012-
       - Clubman ; 2016-2020
   Porsche:
+    dropped: true
     aliases: []
     models:
       - Cayenne ; 2004-
@@ -496,46 +507,54 @@ makes:
       - Taycan ; 2021-
       - 718|Cayman|Boxster ; 2005-
   Lamborghini:
+    dropped: true
     aliases: []
     models:
       - Urus ; 2018-
       - Huracan ; 2014-2024
       - Revuelto ; 2023-
   Ferrari:
+    dropped: true
     aliases: []
     models:
       - Roma ; 2021-
       - 296 GTB ; 2022-
       - Purosangue ; 2023-
   Bentley:
+    dropped: true
     aliases: []
     models:
       - Bentayga ; 2016-
       - Continental GT ; 2004-
       - Flying Spur ; 2005-
   Rolls-Royce:
+    dropped: true
     aliases: [Rolls Royce]
     models:
       - Ghost ; 2010-
       - Phantom ; 2005-
       - Cullinan ; 2018-
   Maserati:
+    dropped: true
     aliases: []
     models:
       - Ghibli ; 2015-2024
       - Levante ; 2018-
       - Grecale ; 2023-
   Aston Martin:
+    dropped: true
     aliases: []
     models:
       - DBX ; 2021-
       - Vantage ; 2018-
   McLaren:
+    dropped: true
     aliases: []
     models:
       - GT ; 2021-
       - 750S|720S ; 2022-
   Lotus:
+    dropped: true
     aliases: []
     models:
       - Eletre ; 2023-

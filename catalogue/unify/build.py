@@ -638,6 +638,12 @@ def run() -> dict:
             if m2 and not re.search(r"\bLED\b|\bHID\b", " ".join(p.get("name_raw") or []), re.I):
                 t = BULB_CANON.get(m2.group(1).upper(), m2.group(1).upper())
                 fits = [Fit(mk, mo, None, None, " and ".join(pos)[:60] or None) for (mk, mo), pos in sorted(bulb_chart.get(t, {}).items())]
+        if fits and all(cars.dropped(f.make) for f in fits):
+            why = "fits only luxury imports the shop does not serve"
+            keymap[p["key"]] = {"removed": why}
+            removed[why] += 1
+            continue
+        fits = [f for f in fits if not cars.dropped(f.make)]
         name, label = base_name(p, sub, fits, cars)
         items.append(dict(p=p, cat=cat, sub=sub, fits=fits, name=name, label=label))
 
@@ -764,6 +770,8 @@ def run() -> dict:
         for f in pr["fits"]:
             linked[(f[0], f[1])] += 1
     for mk, d in cars.makes.items():
+        if d["dropped"]:
+            continue
         makes.append({"name": mk, "slug": slugify(mk), "home": d["home"],
                       "models": [{"name": m.name, "slug": slugify(m.name), "year_from": m.year_from, "year_to": m.year_to,
                                   "segment": m.segment, "aliases": [a for a in m.aliases[1:] if len(a) > 2][:8],

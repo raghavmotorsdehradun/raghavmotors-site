@@ -96,7 +96,7 @@ class Cars:
         self.make_alias: dict[str, str] = {}
         self.model_alias: dict[str, list[Model]] = {}
         for make, d in data.items():
-            self.makes[make] = {"home": bool(d.get("home")), "aliases": d.get("aliases") or []}
+            self.makes[make] = {"home": bool(d.get("home")), "dropped": bool(d.get("dropped")), "aliases": d.get("aliases") or []}
             for a in [make, *(d.get("aliases") or [])]:
                 self.make_alias[norm(a)] = make
             for line in d["models"]:
@@ -122,6 +122,9 @@ class Cars:
         for mo in self.models:
             self.by_make.setdefault(mo.make, []).append(mo)
         self.max_words = 4
+
+    def dropped(self, make: str) -> bool:
+        return bool(self.makes.get(make, {}).get("dropped"))
 
     def get(self, make: str, model: str) -> Model | None:
         for mo in self.by_make.get(make, []):
