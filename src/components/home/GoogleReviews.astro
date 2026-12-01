@@ -154,9 +154,11 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv-row.is-ticker .grv-card { scroll-snap-align: none; }
   .grv-row.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   .grv-list { list-style: none; margin: 0; display: flex; align-items: stretch; gap: 14px; width: max-content;
-    padding: 2px 0; }
+    padding: 2px 0 20px; }
+  /* room under the cards for their shadow, without moving what follows */
+  .grv-row { margin-bottom: -18px; }
   .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
-    padding: 20px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 14px; }
+    padding: 20px; background: var(--surface-2) var(--grad-raised); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow-1); }
   .c-top { display: flex; align-items: center; gap: 12px; }
   .c-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
     background: var(--surface-3); color: var(--accent); font-weight: 600; font-size: 17px; }

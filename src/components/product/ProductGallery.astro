@@ -51,7 +51,7 @@ const many = images.length > 1;
 </div>
 <style>
   /* Graphite stage with a soft top spotlight; real photos fill the square as a lit plate. */
-  .gallery { position: relative; background: radial-gradient(120% 60% at 50% 0%, var(--stage-glow), transparent 70%), var(--stage); }
+  .gallery { position: relative; box-shadow: var(--shadow-photo); background: radial-gradient(120% 60% at 50% 0%, var(--stage-glow), transparent 70%), var(--stage); }
   .track {
     display: flex; margin: 0; padding: 0; list-style: none;
     overflow-x: auto; scroll-snap-type: x mandatory;

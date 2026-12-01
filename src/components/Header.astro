@@ -267,7 +267,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     border-bottom-color: transparent;
   }
   /* once the header carries the full logo, it carries a solid backdrop too */
-  .site-header[data-mark='on'] { background: #0b0b0c; border-bottom-color: var(--line); }
+  .site-header[data-mark='on'] { background: #0b0b0c; border-bottom-color: var(--line); box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.9); }
   .site-header.is-menu { background: var(--surface-2); border-bottom-color: var(--line); }
   .bar { height: var(--header-row-h); flex-shrink: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .wordmark {
@@ -407,7 +407,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     left: 0; right: 0;
     top: calc(var(--header-h) - var(--subnav-h)); /* covers the section row: it is inert while the menu is open */
     bottom: 0;
-    background: var(--surface-2);
+    background: var(--surface-2) var(--grad-raised);
+    box-shadow: var(--shadow-pop);
     color: var(--text);
     overflow-y: auto;
     padding: 8px 0 calc(var(--bar-h) + 24px + env(safe-area-inset-bottom, 0px));
@@ -431,7 +432,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     width: 100%; max-width: none; max-height: 100dvh; margin: 0;
     padding: var(--safe-top) 0 32px; border: 0; border-bottom: 1px solid var(--line-strong);
     overflow-y: auto; overscroll-behavior: contain;
-    background: var(--surface-2); color: var(--text);
+    background: var(--surface-2) var(--grad-raised); color: var(--text); box-shadow: var(--shadow-pop);
   }
   .search-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
   .search-dialog[open] { animation: sd-in var(--dur) var(--ease-out); }

@@ -43,7 +43,7 @@ const { value, variant = 'inline', label = true } = Astro.props;
 
   .pn-chip {
     position: relative; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; max-width: 100%;
-    min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--line-strong); background: var(--surface-1);
+    min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--line-strong); background: var(--surface-1) var(--grad-raised); box-shadow: var(--sheen);
     color: var(--text); font: inherit; cursor: pointer; text-align: left;
     transition: border-color var(--dur, 200ms) var(--ease-out, ease);
   }

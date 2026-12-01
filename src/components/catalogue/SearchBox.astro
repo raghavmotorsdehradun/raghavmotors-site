@@ -32,7 +32,7 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
   button { width: var(--target); height: 64px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text); margin-right: -10px; }
   .list {
     position: absolute; z-index: 30; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none;
-    background: var(--surface-2); border: 1px solid var(--line-strong); border-top: 0; max-height: 60vh; overflow-y: auto;
+    background: var(--surface-2); border: 1px solid var(--line-strong); border-top: 0; max-height: 60vh; overflow-y: auto; box-shadow: var(--shadow-pop);
   }
   .list :global(li) { border-bottom: var(--rule); }
   .list :global(li:last-child) { border-bottom: 0; }

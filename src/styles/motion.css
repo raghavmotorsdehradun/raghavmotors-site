@@ -85,7 +85,7 @@ img.img-wait { opacity: 0; }
 @media (hover: hover) {
   .btn-primary:hover svg, .btn-ghost:hover svg, .bar-outline:hover svg { transform: translateX(4px); }
 }
-.btn-primary, .btn-ghost, .bar-outline, .btn-wa, .btn-call { transition-property: transform, background-color, color, border-color; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
+.btn-primary, .btn-ghost, .bar-outline, .btn-wa, .btn-call { transition-property: transform, background-color, color, border-color, box-shadow; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
 .btn-primary:active, .btn-ghost:active, .bar-outline:active { transform: scale(0.985); }
 .row-link:active { background: rgba(242, 240, 235, 0.04); }
 .icon-btn:active { transform: scale(0.92); }

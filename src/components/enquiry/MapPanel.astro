@@ -28,10 +28,10 @@ const { settings: s } = Astro.props;
   </span>
 </a>
 <style>
-  .map { position: relative; display: block; min-height: 240px; background: var(--surface-1); border: 1px solid var(--line); color: var(--text); text-decoration: none; overflow: hidden; }
+  .map { position: relative; display: block; min-height: 240px; background: var(--surface-1); border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; overflow: hidden; }
   .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .road { position: absolute; left: 14px; top: 12px; font-size: 12px; letter-spacing: 0; color: var(--text-muted); }
-  .addr { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--s-5); min-height: 52px; background: var(--surface-1); border-top: var(--rule); }
+  .addr { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--s-5); min-height: 52px; background: var(--surface-1) var(--grad-raised); border-top: var(--rule); box-shadow: 0 -10px 24px -10px rgba(0, 0, 0, 0.7); }
   .name { font-weight: 500; letter-spacing: -0.2px; }
   .a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--text-2); transition: color var(--dur-fast); }
   @media (hover: hover) { .map:hover .a { color: var(--accent); } }

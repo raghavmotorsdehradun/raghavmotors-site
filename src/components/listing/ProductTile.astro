@@ -55,9 +55,9 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   .tile {
     container-type: inline-size;
     display: flex; flex-direction: column; height: 100%;
-    background: var(--surface-1); border: 1px solid var(--line);
+    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-1);
     color: var(--text); text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-out);
+    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
   .tile:hover { color: var(--text); }
   .media { position: relative; display: block; }
@@ -87,7 +87,7 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   .go {
     width: 32px; height: 32px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
     border: 1px solid var(--line-strong); color: var(--text);
-    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    transition: box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   /* narrow tiles (2-up phones, 3-up beside the rail at 1000-1200px): the stock words keep one line */
   @container (max-width: 239.98px) {
@@ -97,9 +97,9 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   }
   .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   @media (hover: hover) {
-    .tile:hover { border-color: var(--line-strong); }
+    .tile:hover { border-color: var(--line-strong); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
     .tile:hover .media :global(.stage img) { transform: scale(1.03); }
-    .tile:hover .go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .tile:hover .go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: var(--glow-lime); }
   }
   @media (min-width: 768px) {
     .body { padding: 16px 16px 0; gap: 8px; }

@@ -25,7 +25,8 @@ const showBrand = !!p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerC
 </a>
 <style>
   .card { display: block; text-decoration: none; color: var(--text); }
-  .card :global(.stage) { transition: transform var(--dur) var(--ease-out); }
+  .card :global(.stage) { box-shadow: var(--shadow-photo); transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) { .card:hover :global(.stage) { transform: translateY(var(--lift)); } }
   .card:hover { color: var(--text); }
   .facts { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; }
   .top { display: flex; flex-direction: column; gap: 2px; }

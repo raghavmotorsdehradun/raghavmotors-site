@@ -39,7 +39,8 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
 <style>
   .mycar {
     display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 0 4px 12px;
-    border: 1px solid var(--accent); background: rgba(212, 245, 66, 0.06);
+    border: 1px solid var(--accent); background: var(--tint-lime), rgba(212, 245, 66, 0.03);
+    box-shadow: var(--sheen), 0 10px 26px -16px rgba(212, 245, 66, 0.4);
   }
   .mycar[hidden], [hidden] { display: none !important; }
   .ico { flex-shrink: 0; display: block; }

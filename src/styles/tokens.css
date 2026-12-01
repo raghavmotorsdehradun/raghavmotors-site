@@ -42,7 +42,7 @@
 :root {
   color-scheme: dark;
 
-  /* ---- surfaces: depth comes from stepping these, never from shadows ---- */
+  /* ---- surfaces: step these first; the depth tokens below add light and shadow on top ---- */
   --bg: #0b0b0c;             /* page canvas, hero */
   --surface-1: #131315;      /* bands, tiles, the bottom bar */
   --surface-2: #1b1b1e;      /* raised: menu, sheets, inputs, search overlay */
@@ -80,6 +80,31 @@
   --stage-glow: rgba(242, 240, 235, 0.07); /* soft top spotlight on the stage */
   --photo-plate: #e9e8e4;    /* behind a light-background product photo while it loads */
   --photo-dim: 0.94;         /* light photos are taken down 6% so a white plate never glares at night */
+
+  /* ---- depth (1 Dec 2026, owner: "add shadows and gradients"). Rules:
+     - panels get a quiet top-to-bottom gradient (--grad-*) and a 1px top sheen; never a coloured gradient
+       except the faint lime light (--lit) on the one panel that carries the primary action;
+     - shadows are black and soft; the only coloured glows are lime on the primary action and green on
+       WhatsApp; a surface lifts (--lift + --shadow-2) only on hover, on devices that hover;
+     - box-shadow and gradients only: no blur filters, no backdrop-filter (cheap on low-end Android). ---- */
+  --sheen: inset 0 1px 0 rgba(242, 240, 235, 0.06);
+  --sheen-strong: inset 0 1px 0 rgba(242, 240, 235, 0.1);
+  --shadow-1: var(--sheen), 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 24px -14px rgba(0, 0, 0, 0.75);
+  --shadow-2: var(--sheen-strong), 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 44px -18px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 28px 64px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(242, 240, 235, 0.05);
+  --shadow-photo: 0 22px 44px -22px rgba(0, 0, 0, 0.95);
+  --shadow-inset: inset 0 2px 5px rgba(0, 0, 0, 0.4);   /* form fields sit into the panel */
+  --grad-panel: linear-gradient(180deg, #19191c 0%, #121214 100%);   /* tiles, panels (surface-1 family) */
+  --grad-raised: linear-gradient(180deg, #222226 0%, #19191c 100%);  /* cards on a band (surface-2 family) */
+  --grad-band: linear-gradient(180deg, #151517 0%, #0d0d0f 100%);    /* full-width bands, footer */
+  --lit: radial-gradient(90% 80% at 100% 0%, rgba(212, 245, 66, 0.08), transparent 70%);
+  --glow-lime: 0 0 0 1px rgba(212, 245, 66, 0.1), 0 10px 28px -12px rgba(212, 245, 66, 0.55);
+  --glow-lime-hover: 0 0 0 1px rgba(212, 245, 66, 0.25), 0 14px 36px -10px rgba(212, 245, 66, 0.7);
+  --tint-lime: linear-gradient(180deg, rgba(212, 245, 66, 0.1), rgba(212, 245, 66, 0.02));
+  --glow-wa: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px -12px rgba(37, 211, 102, 0.7);
+  --grad-wa: linear-gradient(180deg, #3ade78 0%, #25d366 55%, #1fc25c 100%);
+  --grad-call: linear-gradient(180deg, #ffffff 0%, #f2f0eb 55%, #e4e1da 100%);
+  --lift: -3px;
 
   --focus: var(--accent);
   --sample: #ffe680;         /* SAMPLE tag only (review mode) */
@@ -231,6 +256,22 @@ body.admin {
   --stage-glow: transparent;
   --photo-dim: 1;
   --focus: #0a0a0a;
+  /* depth: light, plain versions for the admin tool */
+  --sheen: inset 0 0 0 transparent;
+  --sheen-strong: inset 0 0 0 transparent;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.1);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --shadow-photo: none;
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  --grad-panel: linear-gradient(var(--surface-1), var(--surface-1));
+  --grad-raised: linear-gradient(#ffffff, #ffffff);
+  --grad-band: linear-gradient(var(--surface-1), var(--surface-1));
+  --lit: linear-gradient(transparent, transparent);
+  --glow-lime: none;
+  --glow-lime-hover: none;
+  --tint-lime: linear-gradient(transparent, transparent);
+  --lift: 0px;
   --brand-lime: #d4f542;      /* for the dark admin top bar only */
   --brand-dark: #0b0b0c;
 

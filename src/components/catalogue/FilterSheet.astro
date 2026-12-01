@@ -48,7 +48,7 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   .sheet {
     margin: auto 0 0; padding: 0; border: 0; border-top: 1px solid var(--line-strong);
     width: 100%; max-width: none; max-height: 90dvh;
-    background: var(--surface-2); color: var(--text); overflow: hidden;
+    background: var(--surface-2) var(--grad-raised); color: var(--text); overflow: hidden; box-shadow: var(--shadow-pop);
   }
   :global(html:not(.js)) .sheet:target { display: block; position: fixed; inset: auto 0 0 0; z-index: 90; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.72); }
   .sheet::backdrop { background: rgba(0, 0, 0, 0.72); }

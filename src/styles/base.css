@@ -126,17 +126,19 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
   min-height: var(--btn-h); padding: 0 18px;
-  border: 1.5px solid var(--accent); color: var(--accent); background: transparent;
+  border: 1.5px solid var(--accent); color: var(--accent); background: var(--tint-lime);
+  box-shadow: var(--glow-lime);
   text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: -0.1px;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-@media (hover: hover) { .btn-primary:hover { background: var(--accent); color: var(--accent-ink); } }
+@media (hover: hover) { .btn-primary:hover { background: var(--accent); color: var(--accent-ink); box-shadow: var(--glow-lime-hover); } }
 .btn-primary:active { transform: scale(0.99); }
 /* Quiet outline (secondary) */
 .btn-ghost, .bar-outline {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
   min-height: var(--btn-h); padding: 0 18px;
-  border: 1px solid var(--line-input); color: var(--text); background: transparent;
+  border: 1px solid var(--line-input); color: var(--text);
+  background: linear-gradient(180deg, rgba(242, 240, 235, 0.05), rgba(242, 240, 235, 0)); box-shadow: var(--sheen);
   text-decoration: none; font-weight: 500;
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
@@ -153,8 +155,8 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
   transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 .btn-wa svg, .btn-call svg { flex-shrink: 0; }
-.btn-wa { background: var(--wa); color: var(--wa-ink); }
-.btn-call { background: var(--call-bg); color: var(--call-ink); }
+.btn-wa { background: var(--wa) var(--grad-wa); color: var(--wa-ink); box-shadow: var(--glow-wa); }
+.btn-call { background: var(--call-bg) var(--grad-call); color: var(--call-ink); box-shadow: var(--shadow-1); }
 @media (max-width: 374px) { .btn-wa, .btn-call { font-size: 15px; gap: 6px; letter-spacing: -0.3px; } }
 /* 320 to 359: "Call 9719191710" and "Ask on WhatsApp" must fit side by side */
 @media (max-width: 359px) { .btn-wa, .btn-call { font-size: 14px; padding: 0 6px; } }
@@ -164,7 +166,7 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 }
 @media (hover: hover) {
   .btn-wa:hover { color: var(--wa-ink); background: var(--wa-hover); }
-  .btn-call:hover { color: var(--call-ink); background: #ffffff; }
+  .btn-call:hover { color: var(--call-ink); background: #ffffff; box-shadow: var(--shadow-2); }
 }
 .btn-wa:active, .btn-call:active { transform: scale(0.98); }
 
@@ -189,6 +191,7 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
   width: 100%; min-height: 52px; padding: 12px 14px;
   background: var(--surface-2); color: var(--text);
   border: 1px solid var(--line-input); border-radius: var(--radius);
+  box-shadow: var(--shadow-inset);
   font-size: 16px; /* 16px: no iOS zoom */
 }
 .input::placeholder { color: var(--text-muted); opacity: 1; }
@@ -216,3 +219,11 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
 .sample-notice + .site-footer { margin-top: 0 !important; }
 body.no-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
 html:has(body.admin) { background: #ffffff; color-scheme: light; }
+
+/* ---- depth utilities (tokens in tokens.css). Add to any panel instead of writing one-off shadows. ---- */
+.panel { background: var(--surface-1) var(--grad-panel); box-shadow: var(--shadow-1); }
+.panel-raised { background: var(--surface-2) var(--grad-raised); box-shadow: var(--shadow-1); }
+@media (hover: hover) {
+  .lift { transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  .lift:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+}
