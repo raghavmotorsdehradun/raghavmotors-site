@@ -5,6 +5,22 @@
  */
 import { docTop, f1, onScroll } from './scroll-engine';
 
+/* Pause / Play (WCAG 2.2.2): one switch for every band on the page, only when motion is allowed. */
+const pauseBtns = document.querySelectorAll<HTMLButtonElement>('[data-mq-pause]');
+if (pauseBtns.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sync = () => {
+    const on = document.documentElement.classList.contains('mq-paused');
+    pauseBtns.forEach((b) => {
+      b.toggleAttribute('data-paused', on);
+      b.setAttribute('aria-label', on ? 'Play moving text' : 'Pause moving text');
+    });
+  };
+  pauseBtns.forEach((b) => {
+    b.hidden = false;
+    b.addEventListener('click', () => { document.documentElement.classList.toggle('mq-paused'); sync(); });
+  });
+}
+
 for (const el of document.querySelectorAll<HTMLElement>('[data-mq]')) {
   const rate = Number(el.dataset.mqRate) || 0;
   const shift = el.querySelector<HTMLElement>('[data-mq-shift]');

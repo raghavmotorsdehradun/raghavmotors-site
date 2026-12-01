@@ -14,8 +14,8 @@ import { story } from '../../content/shop';
 
 interface Props { names: string[] }
 const { names } = Astro.props;
-const list = names.slice(0, 3).map((n) => n.toLowerCase());
-const kinds = list.length ? `${list.join(', ')} and more`.replace(/^./, (c) => c.toUpperCase()) : '';
+const list = names.slice(0, 3);
+const kinds = list.length ? `${list.join(', ')} and more` : '';
 ---
 <section class="wrap df" data-df aria-labelledby="h-range">
   <div class="art" aria-hidden="true">
@@ -39,7 +39,7 @@ const kinds = list.length ? `${list.join(', ')} and more`.replace(/^./, (c) => c
     </div>
   </div>
   <div class="txt">
-    <h2 id="h-range" class="t-section">Genuine parts, or approved makes<span class="accent">.</span></h2>
+    <h2 id="h-range" class="t-section">{story.rangeTitle}<span class="accent">.</span></h2>
     <p class="lede">{story.range}{kinds && <>{' '}{kinds}.</>}</p>
     <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
   </div>

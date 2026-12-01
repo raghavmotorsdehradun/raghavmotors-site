@@ -59,6 +59,7 @@ function init(row: HTMLElement) {
 
   let visible = false;
   let held = false; // stopped by a deliberate tap
+  let manual = false; // stopped with the Pause button
   let focus = false;
   let dragging = false;
   let holdUntil = 0;
@@ -67,7 +68,7 @@ function init(row: HTMLElement) {
   let last = 0;
 
   const openCard = () => !!list.querySelector('.grv-card.is-open');
-  const paused = () => held || focus || dragging || openCard();
+  const paused = () => manual || held || focus || dragging || openCard();
 
   const frame = (t: number) => {
     raf = 0;
@@ -186,6 +187,18 @@ function init(row: HTMLElement) {
     holdUntil = performance.now() + RESUME_MS;
   });
 
+  // visible Pause / Play button (WCAG 2.2.2): only exists while the row is moving
+  const pauseBtn = row.closest('.grv')?.querySelector<HTMLButtonElement>('[data-grv-pause]');
+  if (pauseBtn) {
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener('click', () => {
+      manual = !manual;
+      velocity = 0;
+      pauseBtn.toggleAttribute('data-paused', manual);
+      pauseBtn.setAttribute('aria-label', manual ? 'Play reviews' : 'Pause reviews');
+    });
+  }
+
   // re-measure when the layout changes (rotation, font swap, an opened card)
   let rz = 0;
   new ResizeObserver(() => {
@@ -219,6 +232,7 @@ function initMore(row: HTMLElement) {
     card?.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.textContent = open ? 'Show less' : 'Read more';
+    btn.setAttribute('aria-label', `${open ? 'Show less of' : 'Read more of'} ${btn.dataset.name ?? 'this'}'s review`);
   });
 }
 

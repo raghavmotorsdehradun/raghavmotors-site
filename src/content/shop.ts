@@ -15,9 +15,10 @@ export const story = {
     { mark: '2000', text: 'Raghav Motors, started by our father' },
     { mark: 'Today', text: 'Run by his son, the third generation' },
   ],
-  /** Home "range" block (owner, review 3: say it like the shop would, not like an ad). */
+  /** Home "range" block: owner's own facts, no price talk (QA COPY-03). */
+  rangeTitle: 'Genuine parts and approved makers',
   range:
-    "Ask for the carmaker's own part, or one from an approved maker that's easier on the pocket. We'll tell you straight which suits your car.",
+    "Genuine parts, or parts from company-approved makers, budget to premium. Tell us your car and we'll help you pick.",
 } as const;
 
 /** Where parts go. Dehradun first: delivered. The rest: sent. */
@@ -45,7 +46,7 @@ export const services = [
 
 /** Jump start (owner, 28 Nov 2026). "Starts at ₹600" is the ONLY price allowed on the site, and only on /jump-start. */
 export const jumpStart = {
-  pointer: 'Jump-start help, 24x7, anywhere in Dehradun.',
+  pointer: 'Jump start help, 24x7, anywhere in Dehradun.',
   availability: 'Available 24x7',
   coverage: 'All of Dehradun',
   price: 'Starts at ₹600',

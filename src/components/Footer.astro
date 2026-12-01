@@ -14,16 +14,18 @@ import type { ShopSettings } from '../lib/data/types';
 
 interface Props {
   settings: ShopSettings;
-  /** Kept for older callers; the footer now always shows the shop details (one compact column). */
+  /** false on pages that already show the address, hours and phones (home, contact): the footer then leaves them out. */
   facts?: boolean;
 }
-const { settings: s } = Astro.props;
+const { settings: s, facts = true } = Astro.props;
 const socials = [
   s.instagram_url && { href: s.instagram_url, label: 'Instagram' },
   s.facebook_url && { href: s.facebook_url, label: 'Facebook' },
   s.google_profile_url && { href: s.google_profile_url, label: 'Google reviews' },
 ].filter(Boolean) as { href: string; label: string }[];
 const year = new Date().getFullYear();
+// "Third-generation family business." means nothing under an emergency form
+const hideLine = Astro.url.pathname === routes.jumpStart;
 const alt = altPhone(s);
 const shop = [
   { href: routes.categories, label: 'All categories' },
@@ -32,16 +34,16 @@ const shop = [
   { href: routes.jumpStart, label: 'Jump start', bolt: true },
 ];
 const help = [
-  { href: routes.workshops, label: 'Workshops and bulk' },
+  { href: routes.workshops, label: 'Workshops and garages' },
   { href: routes.contact, label: 'About and contact' },
   { href: routes.search(), label: 'Search parts' },
 ];
 ---
 <footer class="site-footer">
-  <div class="wrap grid">
+  <div class:list={['wrap grid', { 'no-facts': !facts }]}>
     <div class="brand">
       <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
-      <p class="line">{story.short}</p>
+      {!hideLine && <p class="line">{story.short}</p>}
       {socials.length > 0 && (
         <ul role="list" class="socials">
           {socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
@@ -65,25 +67,25 @@ const help = [
       </ul>
     </nav>
 
-    <div class="col visit">
+    {facts && <div class="col visit">
       <h2 class="eyebrow">Visit the shop</h2>
       <a class="addr" href={mapsHref(s)} target="_blank" rel="noopener">{shortAddress(s)}<Icon name="arrow-up-right" size={15} class="ext" /></a>
       <p class="plain">{s.hours_text}</p>
-    </div>
+    </div>}
 
-    <div class="col reach">
+    {facts && <div class="col reach">
       <h2 class="eyebrow">Call or WhatsApp</h2>
       <ul role="list" class="nums">
         <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
         {alt && <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>}
         <li><a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp</a></li>
       </ul>
-    </div>
+    </div>}
   </div>
 
   <div class="wrap base">
     <a href={routes.home} class="base-logo" aria-hidden="true" tabindex="-1"><Logo variant="horizontal" name={s.shop_name} /></a>
-    <span>© {year}<span class="nm"> {s.shop_name}, Dehradun</span></span>
+    <span>© {year} {s.shop_name}, Dehradun</span>
   </div>
 </footer>
 
@@ -105,7 +107,6 @@ const help = [
   .wordmark { display: none; text-decoration: none; }
   .base-logo { display: inline-flex; margin-right: auto; }
   .base-logo :global(.logo) { height: 26px; }
-  .nm { display: none; }
   .wordmark :global(.logo) { height: 32px; }
   .line { display: none; margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; white-space: nowrap; }
   .col { min-width: 0; }
@@ -113,20 +114,21 @@ const help = [
   ul { padding: 0; margin: 0; list-style: none; }
   .col a, .socials a {
     display: inline-flex; align-items: center; gap: 6px;
-    min-height: 36px;
+    min-height: var(--target);
     color: var(--text); text-decoration: none;
     transition: color var(--dur-fast) var(--ease-out);
   }
   .col a:hover, .socials a:hover { color: var(--accent); }
-  .col a.mono { font-size: 15px; letter-spacing: 0; }
+  .col a.mono { font-size: 15px; letter-spacing: 0; white-space: nowrap; }
+  .socials a { white-space: nowrap; }
   .col :global(.bolt) { color: var(--accent); }
   .visit, .reach { grid-column: 1 / -1; }
-  .visit .addr { display: inline; min-height: 0; line-height: 1.5; }
+  .visit .addr { display: inline; min-height: 0; line-height: 1.5; white-space: normal; padding-block: 11px; }
   .visit :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--text-muted); }
-  .plain { margin: 2px 0 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; }
+  .plain { margin: 2px 0 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; text-wrap: balance; }
   .nums { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .socials { display: flex; flex-wrap: wrap; gap: 0 16px; }
-  .socials a { color: var(--text-2); font-size: var(--t-small); min-height: 40px; }
+  .socials a { color: var(--text-2); font-size: var(--t-small); min-height: var(--target); }
 
   .base {
     position: relative;
@@ -140,17 +142,19 @@ const help = [
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; }
     .wordmark { display: inline-flex; }
     .base-logo { display: none; }
-    .nm { display: inline; }
     .brand { order: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; flex-wrap: nowrap; padding-top: 0; border-top: 0; gap: 10px; }
     .wordmark :global(.logo) { height: 40px; }
     .line { display: block; }
     .visit, .reach { grid-column: span 2; }
-    .col a { min-height: 32px; }
+    .grid.no-facts { grid-template-columns: 2fr 1fr 1fr; }
+    .col a, .socials a { min-height: 32px; }
     .base { margin-top: 20px; padding-top: 4px; padding-bottom: 12px; }
     .base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
   }
   @media (min-width: 1024px) {
-    .grid { grid-template-columns: 1.35fr 0.8fr 0.95fr 1.5fr 1.1fr; gap: 36px; }
+    .grid { grid-template-columns: minmax(290px, 1.35fr) 0.8fr 0.95fr minmax(190px, 1.5fr) 1.1fr; gap: 36px; }
+    .grid.no-facts { grid-template-columns: minmax(290px, 2fr) 1fr 1fr; }
     .brand, .visit, .reach { grid-column: auto; }
+    .nums { flex-direction: column; }
   }
 </style>
