@@ -72,7 +72,10 @@ if (form) {
   let sending = false;
   send.addEventListener('click', (e) => {
     if (sending) { e.preventDefault(); return; }
-    if (!details.usable()) return; // the link opens WhatsApp itself
+    // Nothing is required, but a number or email that was typed must be right: same inline error
+    // as the other forms, focus on it. Empty fields never block the green button.
+    if (!details.validate(false).ok) { e.preventDefault(); return; }
+    if (!details.usable()) return; // the link opens WhatsApp itself, nothing is saved
     e.preventDefault();
     sending = true;
     const v = details.read();
@@ -119,7 +122,10 @@ if (form) {
       (pos) => {
         idle();
         showLoc(mapsLink(pos.coords.latitude, pos.coords.longitude));
-        say('Location added.');
+        // The box already says "Location added": clear the status line and move focus into the box,
+        // since the button that had focus is now hidden (a screen reader reads the box).
+        say('');
+        locBox.focus();
       },
       (err) => {
         idle();

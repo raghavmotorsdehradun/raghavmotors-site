@@ -42,7 +42,7 @@ const alt = altPhone(settings);
   description={`Can't find your part? Tell ${settings.shop_name} the car and the part. We reply on WhatsApp.`}
 >
   <div class="wrap head">
-    <h1 class="t-sub">Request a part</h1>
+    <h1 class="t-page">Request a part</h1>
   </div>
 
   <div class="wrap layout">
@@ -66,7 +66,7 @@ const alt = altPhone(settings);
         <ModelField cars={cars} make={f.make} model={f.model} />
         <div class="field year">
           <label class="field-label" for="year">Year</label>
-          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="2018" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="YYYY" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
         </div>
       </div>
       <div class="field">

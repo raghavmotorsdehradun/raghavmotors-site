@@ -9,6 +9,25 @@ import type { ProductDetail, ShopSettings } from '../../lib/data/types';
 export const CAR_TOKEN = '@@CAR@@';
 export const CAR_TOKEN_ENCODED = encodeURIComponent(CAR_TOKEN);
 
+/**
+ * Products with pack-size options (4 L / 5 L ...) have no single part number. The page does not let
+ * the visitor pick one, so the message lists the options, each with its part number when it has
+ * one, and the shop confirms the size. No options: nothing is added. Never the RM code.
+ */
+export function optionsLine(p: ProductDetail): string {
+  const o = p.options;
+  if (!o || o.values.length === 0) return '';
+  const list = o.values
+    .map((v) => (v.partNumber ? `${v.label} (Part no. ${v.partNumber})` : v.label))
+    .join(', ');
+  return `${o.name}: ${list}`;
+}
+
+const withOptions = (text: string, p: ProductDetail) => {
+  const line = optionsLine(p);
+  return line ? `${text}\n${line}` : text;
+};
+
 export function productLinks(settings: ShopSettings, p: ProductDetail) {
   const link = absoluteUrl(routes.product(p.slug));
   // Exactly one fitment row: say that car. Otherwise no car until the visitor picks one.
@@ -16,21 +35,21 @@ export function productLinks(settings: ShopSettings, p: ProductDetail) {
   const car = only ? fitmentCar(only) : null;
   // The RM shop code stays out of the message: the customer sees it, and the link already names the part.
   const vars = { name: p.name, code: null, part_number: p.partNumber, link };
-  const text = buildMessage(settings.whatsapp_template, { ...vars, car });
+  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p);
   return {
     text,
     href: waHref(settings.whatsapp, text),
     /** Same message with the car token in it (only when the server did not already name a car). */
-    hrefWithCar: car ? null : waHref(settings.whatsapp, buildMessage(settings.whatsapp_template, { ...vars, car: CAR_TOKEN })),
+    hrefWithCar: car ? null : waHref(settings.whatsapp, withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: CAR_TOKEN }), p)),
   };
 }
 
-/** "Not sure it fits? Ask us with your car number": names the part and asks for the registration number. */
+/** "Not sure it fits?": names the part (and its pack-size options) and asks for the car's make, model and year. */
 export function fitQuestion(settings: ShopSettings, p: ProductDetail): string {
   const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
   const link = absoluteUrl(routes.product(p.slug));
   return waHref(
     settings.whatsapp,
-    `Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}\nMy car number:`,
+    withOptions(`Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}`, p) + '\nMy car (make, model, year):',
   );
 }

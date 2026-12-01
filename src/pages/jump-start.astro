@@ -47,17 +47,17 @@ const facts = [
 <Base
   showBar={false}
   settings={settings}
-  title="Jump-start help in Dehradun"
-  description={`Jump-start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  title="Jump start help in Dehradun"
+  description={`Jump start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
   headerTapSource="jump_start"
 >
   <section class="band">
     <div class="wrap band-in">
       <div class="head">
-        <p class="eyebrow"><span>Jump-start help</span><Icon name="bolt" size={14} stroke={1.8} class="bolt" /></p>
+        <p class="eyebrow"><span>Jump start help</span><Icon name="bolt" size={14} stroke={1.8} class="bolt" /></p>
         <h1 class="t-page">Jump start, anywhere in Dehradun.</h1>
       </div>
-      <dl class="facts" aria-label="Jump-start details">
+      <dl class="facts" aria-label="Jump start details">
         {facts.map((x) => (
           <div class="fact"><dt class="sr-only">{x.label}</dt><dd><span class="mark" aria-hidden="true"></span>{x.value}</dd></div>
         ))}
@@ -89,13 +89,13 @@ const facts = [
         <div class="field">
           <label class="field-label" for="area">Area or landmark</label>
           <div class="area-row">
-            <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="street-address" autocapitalize="words" aria-describedby="loc-status" />
+            <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="off" autocapitalize="words" aria-describedby="loc-status" />
             <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)} aria-label="Use my location">
               <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
             </button>
           </div>
           <input type="hidden" name="loc" value={f.loc} />
-          <p class="loc-added js-only" data-loc-added hidden={!f.loc}>
+          <p class="loc-added js-only" data-loc-added tabindex="-1" hidden={!f.loc}>
             <span class="loc-main"><Icon name="check" size={16} stroke={2} class="ok" /><strong>Location added</strong><button type="button" class="remove" data-loc-remove>Remove</button></span>
             <span class="loc-line mono" data-loc-line>{f.loc}</span>
           </p>
@@ -118,7 +118,7 @@ const facts = [
       </div>
 
       <div class="col-send">
-        <div class="enq-compact"><EnquiryFields prefix="js" required={false} nameValue={name} /></div>
+        <div class="enq-compact"><EnquiryFields prefix="js" required={false} email={false} nameValue={name} /></div>
 
         <div class="preview" hidden aria-hidden="true"><span class="msg" data-preview>{message}</span></div>
 
@@ -170,6 +170,8 @@ const facts = [
   .locate[hidden], .loc-added[hidden] { display: none; }
   .locate[aria-busy='true'] { color: var(--text-2); }
   .loc-added { margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--accent-line); }
+  .loc-added:focus { outline: none; }
+  .loc-added:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .loc-main { display: flex; align-items: center; gap: 8px; min-height: 28px; }
   .loc-main :global(.ok) { color: var(--accent); flex-shrink: 0; }
   .remove { margin-left: auto; min-height: 40px; padding: 0 4px; background: none; border: 0; color: var(--text); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
@@ -191,7 +193,10 @@ const facts = [
   .enq-compact :global(.enq) { border-top: 0; padding-top: 0; }
   .enq-compact :global(.enq legend) { margin-bottom: 8px; }
   .enq-compact :global(.enq-body) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
-  .enq-compact :global(.enq-field:last-child) { grid-column: 1 / -1; }
+
+  /* A wrapped "(optional)" label must not push its box lower than its neighbour's. */
+  .enq-compact :global(.enq-field) { justify-content: flex-end; }
+  :global(html:not(.js)) .enq-compact :global(.enq-field:first-child) { grid-column: 1 / -1; }
 
   .preview[hidden] { display: none; }
   .send { min-height: 58px; font-size: 18px; gap: 10px; }
@@ -208,7 +213,6 @@ const facts = [
   @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (max-width: 480px) {
-    .enq-compact :global(.opt) { display: none; }
     .locate span { display: none; }
     .locate { width: 52px; padding: 0; }
   }

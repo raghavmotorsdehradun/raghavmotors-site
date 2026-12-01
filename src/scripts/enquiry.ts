@@ -21,7 +21,7 @@ export interface Details { name: string; phone: string; email: string }
 export interface DetailsApi {
   /** Current values, trimmed. */
   read(): Details;
-  /** Show errors and focus the first bad field. strict: name and mobile must be valid. */
+  /** Show errors and focus the first bad field. strict: name and mobile must be valid. Not strict: nothing is required, but anything typed must be valid. */
   validate(strict: boolean): { ok: boolean; values: Details };
   /** Quiet check, no messages: are name and mobile both usable? */
   usable(): boolean;
@@ -31,8 +31,9 @@ export function bindDetails(root: HTMLElement): DetailsApi {
   const q = <T extends HTMLInputElement>(s: string) => root.querySelector<T>(s)!;
   const name = q('[data-enq-name]');
   const phone = q('[data-enq-phone]');
-  const email = q('[data-enq-email]');
-  const errOf = (el: HTMLInputElement) => document.getElementById(el.getAttribute('aria-describedby') || '') as HTMLElement;
+  // The email box is left out on some forms (jump start): a stand-in input keeps the code simple.
+  const email = root.querySelector<HTMLInputElement>('[data-enq-email]') ?? document.createElement('input');
+  const errOf = (el: HTMLInputElement) => (document.getElementById(el.getAttribute('aria-describedby') || '') ?? document.createElement('p')) as HTMLElement;
   const set = (el: HTMLInputElement, msg: string) => {
     const e = errOf(el);
     e.textContent = msg;
@@ -57,7 +58,7 @@ export function bindDetails(root: HTMLElement): DetailsApi {
       const bad: HTMLInputElement[] = [];
       const check = (el: HTMLInputElement, ok: boolean, msg: string) => { set(el, ok ? '' : msg); if (!ok) bad.push(el); };
       check(name, !strict || !!v.name, NAME_ERROR);
-      check(phone, !strict ? true : !!normalisePhone(v.phone), PHONE_ERROR);
+      check(phone, !strict && !v.phone ? true : !!normalisePhone(v.phone), PHONE_ERROR);
       check(email, !v.email || isEmail(v.email), EMAIL_ERROR);
       bad[0]?.focus();
       return { ok: bad.length === 0, values: v };
@@ -109,7 +110,6 @@ export async function sendEnquiry(o: SendOptions): Promise<void> {
       message = withEnquiry(o.baseMessage, {
         name: o.enquiry.name,
         ref: r.saved ? r.ref : undefined,
-        adminLink: r.saved ? `${location.origin}/admin/enquiries/?id=${r.id}` : undefined,
         photos: r.photosTried ? { tried: r.photosTried, stored: r.photosStored } : undefined,
       });
     }

@@ -18,6 +18,7 @@ const steps = [
 ];
 ---
 <Base
+  showBar={false}
   settings={settings}
   title="Workshops and bulk orders"
   description={`Garages and workshops: send your parts list to ${settings.shop_name} on WhatsApp. We check the list and pack your parts. ${settings.supply_note}.`}
@@ -25,7 +26,7 @@ const steps = [
   <div class="wrap layout">
     <div class="intro">
       <p class="eyebrow">For workshops and garages</p>
-      <h1 class="t-page">Send the list. We'll have it delivered.</h1>
+      <h1 class="t-page">Send us your list. We'll pack it and deliver.</h1>
       <ol class="steps" role="list">
         {steps.map((s, i) => (
           <li>
