@@ -4,7 +4,7 @@
  * to its models, so a part that fits 60 cars stays a short list. One maker only: open from the start.
  */
 import Icon from '../Icon.astro';
-import { fitmentShort, shortMake } from '../../lib/format';
+import { fitmentShort } from '../../lib/format';
 import type { Fitment } from '../../lib/data/types';
 interface Props { fitments: Fitment[]; universal: boolean }
 const { fitments, universal } = Astro.props;
@@ -12,7 +12,7 @@ const { fitments, universal } = Astro.props;
 const groups = new Map<string, { make: string; rows: { model: string; detail: string }[] }>();
 for (const f of fitments) {
   const g = groups.get(f.makeSlug) ?? { make: f.make, rows: [] };
-  const model = f.model ?? `All ${shortMake(f.make)} cars`;
+  const model = f.model ?? `All ${f.make} cars`;
   const years = f.model ? fitmentShort(f).slice(f.model.length).trim() : '';
   const detail = [years, f.note].filter(Boolean).join(', ');
   if (!g.rows.some((r) => r.model === model && r.detail === detail)) g.rows.push({ model, detail });
@@ -23,9 +23,9 @@ const models = (n: number) => `${n} ${n === 1 ? 'model' : 'models'}`;
 ---
 {(universal || fitments.length > 0) && (
   <section class="fits" id="fits" aria-labelledby="fits-h">
-    <h2 id="fits-h" class="h2">{universal && fitments.length === 0 ? 'Fits' : 'Fits these cars'}</h2>
+    <h2 id="fits-h" class="h2">{universal && fitments.length === 0 ? 'Fit' : 'Fits these cars'}</h2>
     <ul role="list" class="makes">
-      {universal && <li class="all">Fits all cars</li>}
+      {universal && <li class="all">General fit. Ask us which one suits your car.</li>}
       {list.map(([slug, g]) => (
         <li>
           <details open={list.length === 1} data-make={slug}>

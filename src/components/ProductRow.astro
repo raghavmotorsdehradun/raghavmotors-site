@@ -2,25 +2,23 @@
 /** List row for category, search and shop-by-car lists (MockCategory: 96px thumb, hairline rows). */
 import PartImage from './PartImage.astro';
 import StockLabel from './StockLabel.astro';
-import { fitmentShort } from '../lib/format';
+import { GENERAL_FIT, fitSummary } from '../lib/format';
 import { routes } from '../lib/routes';
 import type { ProductSummary, ShopSettings } from '../lib/data/types';
 
 interface Props { product: ProductSummary; settings: ShopSettings; eager?: boolean }
 const { product: p, settings, eager = false } = Astro.props;
-// one entry per car model (a model listed for several year ranges shows once, without years)
-const perModel = new Map<string, string[]>();
-for (const f of p.fitments) { const k = f.model ?? `All ${f.make}`; perModel.set(k, [...(perModel.get(k) ?? []), fitmentShort(f)]); }
-const names = [...perModel].map(([k, v]) => (v.length > 1 ? k : v[0]!));
-const fits = p.isUniversal ? 'Fits all cars' : names.slice(0, 3).join(', ');
-const more = p.isUniversal ? 0 : Math.max(0, names.length - 3);
+// one entry per car model ("Swift, Dzire +3"); the brand line is skipped when the name already starts with it
+const fits = p.isUniversal ? GENERAL_FIT : fitSummary(p.fitments, { show: 3 });
+const showBrand = !!p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase());
 ---
 <a class="row" href={routes.product(p.slug)}>
   <PartImage image={p.thumb} eager={eager} class="thumb" />
   <span class="body">
     <span class="name">{p.name}</span>
-    {p.brand && <span class="meta mono">{p.brand}</span>}
-    {fits && <span class="fits">{fits}{more > 0 && ` +${more}`}</span>}
+    {showBrand && <span class="meta mono">{p.brand}</span>}
+    {p.keySpec && <span class="fits">{p.keySpec}</span>}
+    {fits && <span class="fits">{fits}</span>}
     {!fits && p.fitNote && <span class="fits">{p.fitNote}</span>}
     {p.options && p.options.values.length > 1 && <span class="fits">{p.options.values.length} {p.options.name.toLowerCase()} options</span>}
     <StockLabel stock={p.stock} settings={settings} />

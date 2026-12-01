@@ -77,9 +77,9 @@ export function productSchema(p: ProductDetail, path: string): Json {
   return out;
 }
 
-/** Breadcrumb trail for a product: Categories > parent > category > product. */
+/** Breadcrumb trail for a product: Home > Categories > parent > category > product (same root as category pages). */
 export function productCrumbs(p: ProductDetail, path: string): Crumb[] {
-  const trail: Crumb[] = [{ name: 'Categories', path: '/categories' }];
+  const trail: Crumb[] = [{ name: 'Home', path: '/' }, { name: 'Categories', path: '/categories' }];
   if (p.parentCategory) trail.push({ name: p.parentCategory.name, path: `/category/${p.parentCategory.slug}` });
   trail.push({ name: p.category.name, path: `/category/${p.category.slug}` });
   trail.push({ name: p.name, path });

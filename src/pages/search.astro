@@ -13,8 +13,10 @@ import RequestBox from '../components/catalogue/RequestBox.astro';
 import Icon from '../components/Icon.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { PAGE_SIZE, carName, modelKey, pageNumber, pickBrands, pickSizes, resolveFilters, withQuery } from '../components/catalogue/lib';
+import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, resolveFilters, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
 
+const slashTo = withoutTrailingSlash(Astro.url);
+if (slashTo) return Astro.redirect(slashTo, 301);
 const sp = Astro.url.searchParams;
 const data = getData();
 const [settings, makes, brands, tree] = await Promise.all([data.getSettings(), data.getMakes(), data.getBrands(), data.getCategoryTree()]);
@@ -67,6 +69,9 @@ const active = [
   ...sizes.map((v) => ({ label: v, href: href({ size: sizes.filter((x) => x !== v) }), active: true })),
 ];
 const total = typeof res.total === 'number' ? res.total : null;
+
+const overflow = pageOverflow(page, items.length, total, PAGE_SIZE);
+if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: overflow > 1 ? overflow : null }), 302);
 
 const filtered = active.length > 0;
 const title = q ? `Results for ${q}` : 'Search parts';

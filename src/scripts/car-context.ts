@@ -5,6 +5,8 @@
  * show the "Your car: Swift 2019" pill and put the car into WhatsApp messages.
  * sessionStorage, wrapped in try/catch (private mode can throw).
  */
+import { carFullName } from '../lib/format';
+
 export interface CarContext {
   makeSlug: string;
   makeName: string;
@@ -36,6 +38,6 @@ export function setCar(car: CarContext | null): void {
 
 /** "Maruti Swift 2019" for messages; "Swift 2019" for the pill (short = true). */
 export function carLabel(car: CarContext, short = false): string {
-  const make = car.makeName.replace(/\s+Suzuki$/i, '');
-  return [short && car.modelName ? null : make, car.modelName, car.year].filter(Boolean).join(' ');
+  const name = car.modelName ? carFullName(car.makeName, car.modelName) : car.makeName;
+  return [short && car.modelName ? car.modelName : name, car.year].filter(Boolean).join(' ');
 }

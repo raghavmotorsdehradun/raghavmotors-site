@@ -4,12 +4,15 @@
  * real catalogue instead of placeholders. Read-only: the admin still runs on its own demo data.
  *
  * Search understands cars and part kinds inside the typed words: "swift dzire engine oil" becomes
- * car = Dzire, kind = Engine Oil, and lists parts linked to that car first, then the ones that
- * suit any car (oils, bulbs by type...). Nothing is linked to a car unless the catalogue says so.
+ * car = Dzire, kind = Engine Oil, and lists parts linked to that car first, then (only when a kind
+ * of part was asked for) general ones such as oils. A car filter (model page) lists linked parts only.
+ * Nothing is linked to a car unless the catalogue says so. A typo that finds nothing is retried once
+ * with each unknown word replaced by the closest known word (swfit -> swift, pds -> pads).
  */
 import raw from './catalogue.gen.json?raw';
 import { SAMPLE_SETTINGS } from './sample-data';
 import { carChoices } from './types';
+import { keySpecOf } from '../specs';
 import type {
   BrandRow,
   CarMakeRow,
@@ -89,6 +92,9 @@ interface P {
   parts: string;
   models: Set<number>;
   anyCar: boolean;
+  /** brand and name words, to rank a name hit above a hit in the fitment text */
+  name: string;
+  photo: boolean;
 }
 const PRODUCTS: P[] = data.products.map((r, i) => {
   const sub = SUBS[r[4]]!;
@@ -102,6 +108,8 @@ const PRODUCTS: P[] = data.products.map((r, i) => {
     parts: normPart(pns.join(' ')),
     models: new Set(r[12].map((f) => f[0])),
     anyCar: (r[10] & 1) === 1,
+    name: norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
+    photo: !!r[14] && r[14][2] === 0,
   };
 });
 const bySlug = new Map(PRODUCTS.map((p) => [p.r[1], p]));
@@ -133,6 +141,7 @@ function summary(p: P): ProductSummary {
     options: r[8].length ? { name: r[7] ?? 'Option', values: r[8].map(([label, partNumber]) => ({ label: label ?? '', partNumber })) } : null,
     fitNote: r[11] === null ? null : (data.notes[r[11]] ?? null),
     packLabel: r[13],
+    keySpec: keySpecOf(r[15]),
   };
 }
 
@@ -243,8 +252,77 @@ const inCat = (p: P, c: CategoryRow) => {
   return sub.id === c.id || sub.parent_id === c.id;
 };
 
+/* ---------- typo tolerance ---------- */
+
+/** Words the catalogue knows: brand, category, make, model and product-name words, with how common they are. */
+let VOCAB: Map<string, number> | null = null;
+function vocab(): Map<string, number> {
+  if (VOCAB) return VOCAB;
+  const v = new Map<string, number>();
+  const add = (text: string) => { for (const w of norm(text).split(' ')) if (w.length >= 3 && !/\d/.test(w)) v.set(w, (v.get(w) ?? 0) + 1); };
+  for (const p of PRODUCTS) add(p.name);
+  for (const c of ALL_CATS) add(c.name);
+  for (const m of MAKES) add(m.name);
+  for (const m of MODELS) { add(m.name); m.aliases.forEach(add); }
+  for (const [w] of KIND_WORDS) add(w);
+  return (VOCAB = v);
+}
+
+/** Edit distance with swapped neighbours counting as one edit (swfit -> swift = 1). Gives up above `max`. */
+function editDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      let d = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2]! + 1);
+      cur[j] = d;
+      if (d < rowMin) rowMin = d;
+    }
+    if (rowMin > max) return max + 1;
+    prev2.length = 0; prev2.push(...prev);
+    prev = cur;
+  }
+  return prev[b.length]!;
+}
+
+/** The query with each unknown word of 3+ letters swapped for the closest known word, or null when nothing changed. */
+function correctQuery(q: string): string | null {
+  const v = vocab();
+  let changed = false;
+  const out = norm(q).split(' ').map((t) => {
+    if (t.length < 3 || /\d/.test(t) || v.has(t) || STOP.has(t) || MAKE_WORDS.has(t) || KIND.has(t) || MODEL_WORDS.has(t)) return t;
+    const max = t.length <= 5 ? 1 : 2;
+    let best: string | null = null, bestD = max + 1, bestN = 0;
+    for (const [w, n] of v) {
+      if (t.length <= 4 && w[0] !== t[0]) continue;
+      const d = editDistance(t, w, max);
+      if (d < bestD || (d === bestD && d <= max && n > bestN)) { best = w; bestD = d; bestN = n; }
+    }
+    if (best && bestD <= max) { changed = true; return best; }
+    return t;
+  });
+  return changed ? out.join(' ') : null;
+}
+
+/** True when the text has a letter or digit; "%", emoji, "\\" and the like search for nothing. */
+const searchable = (q: string) => norm(q) !== '';
+
 function search(query: ProductQuery): P[] {
   const q = (query.q ?? '').trim();
+  if (q && !searchable(q)) return [];
+  const rows = runSearch(query, q);
+  if (rows.length === 0 && q) {
+    const fixed = correctQuery(q);
+    if (fixed) return runSearch(query, fixed);
+  }
+  return rows;
+}
+
+function runSearch(query: ProductQuery, q: string): P[] {
   const pz = q ? parse(q) : { models: [], makeId: null, kind: null, rest: [] as string[] };
   const whole = normPart(q);
   const cat = query.categoryId ? catById.get(query.categoryId) : undefined;
@@ -256,6 +334,8 @@ function search(query: ProductQuery): P[] {
   if (query.modelId && modelParam === undefined) return [];
   const wantModels = modelParam !== undefined ? [modelParam] : pz.models;
   const makeModels = !wantModels.length && pz.makeId ? MODELS.map((m, i) => (m.make_id === pz.makeId ? i : -1)).filter((i) => i >= 0) : [];
+  // General parts (oils, bulbs by type...) follow the linked ones only when a kind of part was asked for.
+  const askedKind = !!pz.kind || pz.rest.length > 0;
   const scored: { p: P; s: number }[] = [];
   for (const p of PRODUCTS) {
     if (cat && !inCat(p, cat)) continue;
@@ -267,15 +347,20 @@ function search(query: ProductQuery): P[] {
     else {
       if (pz.kind && !inCat(p, pz.kind)) continue;
       if (!pz.rest.every((w) => p.text.includes(w))) continue;
+      if (pz.rest.length && pz.rest.every((w) => p.name.includes(w))) s += 3;
     }
-    if (wantModels.length) {
-      const direct = wantModels.some((m) => p.models.has(m));
-      if (direct) s += 10;
-      else if (!(p.anyCar || (p.r[10] & 2))) { if (!exactPart) continue; }
+    if (modelParam !== undefined) {
+      // a car page: only parts linked to that car
+      if (!p.models.has(modelParam)) continue;
+      s += 10;
+    } else if (wantModels.length) {
+      if (wantModels.some((m) => p.models.has(m))) s += 10;
+      else if (!exactPart && !(askedKind && (p.anyCar || (p.r[10] & 2)))) continue;
     } else if (makeModels.length) {
       if (makeModels.some((m) => p.models.has(m))) s += 5;
       else if (!exactPart) continue;
     }
+    if (p.photo) s += 1;
     scored.push({ p, s });
   }
   scored.sort((a, b) => b.s - a.s || a.p.i - b.p.i);
@@ -324,15 +409,22 @@ function facets(query: FacetQuery): Facets {
   };
 }
 
-function makesWithModels(): MakeWithModels[] {
-  return MAKES.map((m) => ({ ...m, models: MODELS.filter((x) => x.make_id === m.id).map(({ makeName: _a, makeSlug: _b, aliases: _c, count: _d, ...row }) => row) }));
-}
-
-const CAR_CHOICES = (() => {
+/** Linked-part count per model id. */
+const MODEL_PARTS = (() => {
   const n = new Map<string, number>();
   for (const p of PRODUCTS) for (const mi of p.models) { const id = MODELS[mi]!.id; n.set(id, (n.get(id) ?? 0) + 1); }
-  return carChoices(makesWithModels(), n);
+  return n;
 })();
+
+/** Models with no linked part are left out unless `includeEmpty`. */
+function makesWithModels(includeEmpty = false): MakeWithModels[] {
+  return MAKES.map((m) => ({
+    ...m,
+    models: MODELS.filter((x) => x.make_id === m.id && (includeEmpty || (MODEL_PARTS.get(x.id) ?? 0) > 0)).map(({ makeName: _a, makeSlug: _b, aliases: _c, count: _d, ...row }) => row),
+  }));
+}
+
+const CAR_CHOICES = carChoices(makesWithModels(), MODEL_PARTS);
 
 export const CATALOGUE_SIZE = PRODUCTS.length;
 
@@ -356,8 +448,8 @@ export function createCatalogueSource(): DataSource {
     async getBrands() {
       return BRANDS;
     },
-    async getMakes() {
-      return makesWithModels();
+    async getMakes(opts) {
+      return makesWithModels(opts?.includeEmpty);
     },
     async getCarsWithParts() {
       return CAR_CHOICES;
@@ -365,8 +457,8 @@ export function createCatalogueSource(): DataSource {
     async getHomeMakes() {
       return MAKES.filter((m) => m.show_on_home);
     },
-    async getMakeBySlug(s) {
-      return makesWithModels().find((m) => m.slug === s) ?? null;
+    async getMakeBySlug(s, opts) {
+      return makesWithModels(opts?.includeEmpty).find((m) => m.slug === s) ?? null;
     },
     async getFeatured(limit = 8) {
       // One item from each category, and only items with their own verified photo (never a

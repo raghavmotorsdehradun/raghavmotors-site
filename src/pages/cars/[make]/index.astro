@@ -7,7 +7,10 @@ import Icon from '../../../components/Icon.astro';
 import { getData } from '../../../lib/data';
 import { routes } from '../../../lib/routes';
 import { breadcrumbSchema } from '../../../components/seo/schema';
+import { withoutTrailingSlash } from '../../../components/catalogue/lib';
 
+const slashTo = withoutTrailingSlash(Astro.url);
+if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
 const [settings, make] = await Promise.all([data.getSettings(), data.getMakeBySlug(Astro.params.make ?? '')]);
 if (!make) return Astro.rewrite('/404');

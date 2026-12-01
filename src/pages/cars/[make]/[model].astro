@@ -13,18 +13,21 @@ import RequestBox from '../../../components/catalogue/RequestBox.astro';
 import Icon from '../../../components/Icon.astro';
 import { getData } from '../../../lib/data';
 import { routes } from '../../../lib/routes';
+import { carFullName } from '../../../lib/format';
 import { breadcrumbSchema } from '../../../components/seo/schema';
-import { PAGE_SIZE, categoriesWithParts, modelKey, pageNumber, pickBrands, pickSizes, withQuery } from '../../../components/catalogue/lib';
+import { PAGE_SIZE, categoriesWithParts, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, withQuery, withoutTrailingSlash } from '../../../components/catalogue/lib';
 
+const slashTo = withoutTrailingSlash(Astro.url);
+if (slashTo) return Astro.redirect(slashTo, 301);
 const sp = Astro.url.searchParams;
 const data = getData();
-const [settings, makes, tree, brands] = await Promise.all([data.getSettings(), data.getMakes(), data.getCategoryTree(), data.getBrands()]);
+const [settings, makes, tree, brands] = await Promise.all([data.getSettings(), data.getMakes({ includeEmpty: true }), data.getCategoryTree(), data.getBrands()]);
 const make = makes.find((m) => m.slug === Astro.params.make);
 const model = make?.models.find((m) => m.slug === Astro.params.model);
 if (!make || !model) return Astro.rewrite('/404');
 
 const here = routes.model(make.slug, model.slug);
-const car = `${make.name.replace(/\s+Suzuki$/i, '')} ${model.name}`;
+const car = carFullName(make.name, model.name);
 const key = modelKey(makes, make, model);
 const catSlug = sp.get('category');
 const chosen = catSlug ? tree.flatMap((c) => [c, ...c.children]).find((c) => c.slug === catSlug) ?? null : null;
@@ -69,15 +72,21 @@ const active = [
   ...sizes.map((v) => ({ label: v, href: withQuery(here, { ...keep, size: sizes.filter((x) => x !== v) }), active: true })),
 ];
 const total = typeof res.total === 'number' ? res.total : null;
+// A page past the end goes to the last page (or the first), never an empty page.
+const overflow = pageOverflow(page, items.length, total, PAGE_SIZE);
+if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: overflow > 1 ? overflow : null }), 302);
+// A car with no linked part yet: an "Ask us" page, not a list, and not for search engines.
+const noParts = items.length === 0 && active.length === 0;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : null;
 const setCar = JSON.stringify({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key });
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
 ---
-<Base settings={settings} title={`Parts for ${car}`} noindex={page > 1 || active.length > 0}
-  description={`Car parts that fit the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`}
+<Base settings={settings} title={`Parts for ${car}${page > 1 ? `, page ${page}` : ''}`} noindex={active.length > 0 || noParts}
+  path={page > 1 && active.length === 0 ? withQuery(here, { page }) : here}
+  description={noParts ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we will reply on WhatsApp.` : `Car parts that fit the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }])]}>
   <div data-set-car={setCar} hidden></div>
-  <PageBand title={model.name} eyebrow={make.name} crumbs={crumbs} text={`Parts that fit the ${car}.`} />
+  <PageBand title={car} eyebrow="Shop by car" crumbs={crumbs} text={noParts ? `Tell us the part you need for your ${car}.` : `Parts that fit the ${car}.`} />
 
   <Listing
     spec={spec}
@@ -89,7 +98,7 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
     carClearHref={routes.cars}
     tabs={tabs}
     heading={chosen ? `${chosen.name} for the ${car}` : `Parts for the ${car}`}
-    count={countText}
+    count={noParts ? null : countText}
     active={active}
   >
     {items.length > 0 ? (

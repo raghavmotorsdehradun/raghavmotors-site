@@ -60,6 +60,8 @@ export interface ProductSummary {
   fitNote?: string | null;
   /** The one pack size, when there is only one (e.g. "1 L"). */
   packLabel?: string | null;
+  /** A short key spec ("Front", "68 Ah", "5W-30") that tells otherwise similar parts apart. Never a part number. */
+  keySpec?: string | null;
   /** Caption under the photo when it is shared by a product family (e.g. "Representative photo"). */
   photoNote?: string | null;
 }
@@ -162,9 +164,13 @@ export interface DataSource {
   getCategoryTree(): Promise<CategoryNode[]>;
   getCategoryBySlug(slug: string): Promise<CategoryPage | null>;
   getBrands(): Promise<BrandRow[]>;
-  getMakes(): Promise<MakeWithModels[]>;
+  /**
+   * Makes with their models. By default models with no linked part are left out (lists, filters,
+   * make pages); `includeEmpty` keeps them, for resolving a model URL that shows an "Ask us" page.
+   */
+  getMakes(opts?: { includeEmpty?: boolean }): Promise<MakeWithModels[]>;
   getHomeMakes(): Promise<CarMakeRow[]>;
-  getMakeBySlug(slug: string): Promise<MakeWithModels | null>;
+  getMakeBySlug(slug: string, opts?: { includeEmpty?: boolean }): Promise<MakeWithModels | null>;
   /**
    * Car choices for the enquiry forms (request a part, jump start): only makes and models that
    * have at least one live product linked, models ordered by how many products fit them (most

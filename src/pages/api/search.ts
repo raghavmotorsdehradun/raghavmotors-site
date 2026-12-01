@@ -2,12 +2,12 @@
  * Type-ahead and count endpoint for search.
  *   GET /api/search?q=brake pad            -> { items: [{ name, slug, meta, thumb }], more }  (max 6)
  *   GET /api/search?q=..&model=..&count=1  -> { count, more }  (filter sheet "Show N parts"; exact when the source counts)
- * Optional filters: category, model (slugs); brand (slug, repeatable); size (pack size, repeatable). Same rules as /search (RLS shows live parts only).
+ * Meta line: key spec and fit, never a part number. Optional filters: category, model (slugs); brand (slug, repeatable); size (pack size, repeatable). Same rules as /search (RLS shows live parts only).
  */
-import { shortMake } from '../../lib/format';
+import { GENERAL_FIT, fitSummary } from '../../lib/format';
 import type { APIRoute } from 'astro';
 import { getData } from '../../lib/data';
-import { cleanQuery, pickBrands, pickSizes, resolveFilters } from '../../components/catalogue/lib';
+import { cleanQuery, isSearchable, pickBrands, pickSizes, resolveFilters } from '../../components/catalogue/lib';
 
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -21,6 +21,8 @@ export const GET: APIRoute = async ({ url }) => {
   const count = sp.get('count') === '1';
   const hasFilter = !!(sp.get('category') || sp.get('brand') || sp.get('model') || sp.get('size'));
   if (!q && !hasFilter) return new Response(JSON.stringify({ items: [], more: false }), { headers: HEADERS });
+  // "%", emoji, punctuation: no letters or digits means nothing to look for, never the whole catalogue.
+  if (q && !isSearchable(q)) return new Response(JSON.stringify(count ? { count: 0, more: false } : { items: [], more: false }), { headers: HEADERS });
   try {
     const data = getData();
     const [f, allBrands] = await Promise.all([
@@ -45,10 +47,14 @@ export const GET: APIRoute = async ({ url }) => {
       const body = typeof res.total === 'number' ? { count: res.total, more: false } : { count: res.items.length, more: res.hasMore };
       return new Response(JSON.stringify(body), { headers: HEADERS });
     }
-    // meta: the car makers it fits ("Fits Honda, Maruti +3"). Part numbers stay on the product page.
+    // meta: a key spec and the cars it fits ("Front · Fits Swift, Dzire +3"); a car named in the query comes first,
+    // so the reason a part is listed shows. Part numbers stay on the product page.
+    const named = ` ${q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+    const prefer = [f.car?.model.name, ...res.items.flatMap((p) => p.fitments.map((x) => x.model))]
+      .filter((m): m is string => !!m && named.includes(` ${m.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `));
     const items = res.items.map((p) => {
-      const makers = [...new Set(p.fitments.map((f) => shortMake(f.make)))];
-      const meta = p.isUniversal ? 'Fits all cars' : makers.length ? `Fits ${makers.slice(0, 2).join(', ')}${makers.length > 2 ? ` +${makers.length - 2}` : ''}` : '';
+      const fits = p.isUniversal ? GENERAL_FIT : fitSummary(p.fitments, { prefer, show: 2 });
+      const meta = [p.keySpec, fits && !p.isUniversal ? `Fits ${fits}` : fits].filter(Boolean).join(' · ');
       return { name: p.name, slug: p.slug, meta, thumb: p.thumb?.src ?? null };
     });
     return new Response(JSON.stringify({ items, more: res.hasMore }), { headers: HEADERS });

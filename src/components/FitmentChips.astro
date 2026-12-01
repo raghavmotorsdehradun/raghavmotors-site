@@ -1,9 +1,9 @@
 ---
 /**
- * Fitment chips: "Swift 2018–23", "Dzire 2017+", "All Hyundai", or "Fits all cars".
+ * Fitment chips: "Swift 2018–23", "Dzire 2017+", "All Hyundai", or the neutral "General fit, ask us" for parts not tied to a car.
  * Shows up to `max` chips, then "+N more" (or a "See all" link when seeAllHref is given).
  */
-import { fitmentLong, fitmentShort } from '../lib/format';
+import { GENERAL_FIT, fitmentLong, fitmentShort } from '../lib/format';
 import type { Fitment } from '../lib/data/types';
 
 interface Props { fitments: Fitment[]; universal?: boolean; max?: number; size?: 'sm' | 'md'; seeAllHref?: string }
@@ -19,7 +19,7 @@ const rest = chips.length - shown.length;
 ---
 {(universal || chips.length > 0) && (
   <ul class:list={['chips', size]} role="list" aria-label="Fits">
-    {universal && <li class="chip">Fits all cars</li>}
+    {universal && <li class="chip">{GENERAL_FIT}</li>}
     {shown.map((f) => <li class="chip" title={(count.get(`${f.make}|${f.model ?? ''}`) ?? 1) > 1 ? undefined : fitmentLong(f)}>{label(f)}</li>)}
     {rest > 0 && (seeAllHref
       ? <li><a class="more" href={seeAllHref}>See all {chips.length}</a></li>
