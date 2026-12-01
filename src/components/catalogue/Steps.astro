@@ -1,0 +1,69 @@
+---
+/**
+ * Step trail for the pickers (Shop by car: maker, model, parts; Categories: category, type, parts).
+ * Like a car maker's "build your car" bar: one segment per step with a rule on top. A finished step
+ * shows the choice and links back to change it; the current step is lime; later steps are dim.
+ * Server-rendered, no JS.
+ */
+export interface Step {
+  label: string;
+  /** The choice made at this step (finished steps only). */
+  value?: string;
+  /** Where "change" goes (finished steps only). */
+  href?: string;
+  current?: boolean;
+}
+interface Props { steps: Step[]; label: string }
+const { steps, label } = Astro.props;
+const at = steps.findIndex((s) => s.current);
+---
+<nav class="steps wrap" aria-label={label}>
+  <ol role="list" style={`--n:${steps.length}`}>
+    {steps.map((s, i) => {
+      const state = s.current ? 'current' : i < at || (at < 0 && s.value) ? 'done' : 'todo';
+      return (
+        <li class={state} aria-current={s.current ? 'step' : undefined}>
+          {state === 'done' && s.href ? (
+            <a href={s.href} aria-label={`${s.label}: ${s.value ?? ''}. Change`}>
+              <span class="k"><span class="num">{i + 1}</span> {s.label}</span>
+              <span class="v">{s.value}</span>
+              <span class="chg">Change</span>
+            </a>
+          ) : (
+            <div>
+              <span class="k"><span class="num">{i + 1}</span> {s.label}</span>
+              <span class="v">{state === 'current' ? (s.value ?? 'Choose') : s.value ?? ' '}</span>
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+<style>
+  .steps { padding-top: 20px; }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
+  li { min-width: 0; border-top: 2px solid var(--line-strong); }
+  li.done { border-top-color: var(--accent-line); }
+  li.current { border-top-color: var(--accent); }
+  a, li > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 4px; min-height: 56px; color: var(--text); text-decoration: none; }
+  .k { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.2; color: var(--text-muted); white-space: nowrap; }
+  .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-input); border-radius: var(--radius-pill); font-size: 11px; font-variant-numeric: var(--num); }
+  .current .num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .done .num { border-color: var(--accent-line); color: var(--accent); }
+  .v { font-size: 15px; font-weight: 500; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .current .v { color: var(--accent); }
+  .todo .v { color: var(--text-muted); font-weight: 400; }
+  .chg { font-size: 12px; color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; }
+  @media (hover: hover) {
+    a:hover .chg { color: var(--accent); text-decoration-color: var(--accent); }
+  }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (min-width: 768px) {
+    .steps { padding-top: 28px; }
+    ol { gap: 12px; }
+    a, li > div { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding-top: 14px; min-height: 0; }
+    .k { font-size: 13px; }
+    .v { font-size: 17px; }
+  }
+</style>

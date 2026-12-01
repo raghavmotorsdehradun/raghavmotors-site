@@ -9,7 +9,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../database.types';
 import { SUPABASE_ANON_KEY, SUPABASE_URL, imageUrl } from '../config';
-import { carChoices } from './types';
+import { carChoices, countCarParts, type CarPartCounts } from './types';
 import type {
   BrandRow,
   CarMakeRow,
@@ -114,6 +114,21 @@ export function createSupabaseSource(): DataSource {
     return mk.sort(bySort).map((m) => ({ ...m, models: md.filter((x) => x.make_id === m.id).sort(bySort) }));
   }
 
+  async function carPartCounts(): Promise<CarPartCounts> {
+    // RLS only returns fitments of live products, so hidden or deleted products never count.
+    // PostgREST caps a response at 1000 rows: read in pages.
+    const pairs: [string, string][] = [];
+    const modelsRes = db.from('car_models').select('id, make_id');
+    for (let from = 0; ; from += 1000) {
+      const res = await db.from('product_fitments').select('product_id, model_id').not('model_id', 'is', null).order('id').range(from, from + 999);
+      const rows = must(res, 'product_fitments') as { product_id: string; model_id: string | null }[];
+      for (const r of rows) if (r.model_id) pairs.push([r.product_id, r.model_id]);
+      if (rows.length < 1000) break;
+    }
+    const md = must(await modelsRes, 'car_models') as { id: string; make_id: string }[];
+    return countCarParts(pairs, new Map(md.map((m) => [m.id, m.make_id])));
+  }
+
   async function search(q: string, f: { categoryId?: string | null; brandId?: string | null; modelId?: string | null }, limit: number, offset: number) {
     const res = await db
       .rpc('search_products', {
@@ -162,23 +177,10 @@ export function createSupabaseSource(): DataSource {
     },
     getMakes: makesWithModels,
     async getCarsWithParts() {
-      // RLS only returns fitments of live products, so hidden or deleted products never count.
-      // PostgREST caps a response at 1000 rows: read in pages.
-      const seen = new Set<string>();
-      const n = new Map<string, number>();
-      for (let from = 0; ; from += 1000) {
-        const res = await db.from('product_fitments').select('product_id, model_id').not('model_id', 'is', null).order('id').range(from, from + 999);
-        const rows = must(res, 'product_fitments') as { product_id: string; model_id: string | null }[];
-        for (const r of rows) {
-          const key = `${r.product_id}|${r.model_id}`;
-          if (!r.model_id || seen.has(key)) continue;
-          seen.add(key);
-          n.set(r.model_id, (n.get(r.model_id) ?? 0) + 1);
-        }
-        if (rows.length < 1000) break;
-      }
-      return carChoices(await makesWithModels(), n);
+      const [makes, counts] = await Promise.all([makesWithModels(), carPartCounts()]);
+      return carChoices(makes, counts.models);
     },
+    getCarPartCounts: carPartCounts,
     async getHomeMakes() {
       const res = await db.from('car_makes').select('id, name, slug, logo_path, show_on_home, sort_order').eq('show_on_home', true).order('sort_order');
       return (must(res, 'car_makes') as CarMakeRow[]).sort(bySort);

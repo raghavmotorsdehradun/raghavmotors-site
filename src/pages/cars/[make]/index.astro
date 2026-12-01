@@ -1,9 +1,13 @@
 ---
-/** /cars/<make>: the make's models as row links. */
+/**
+ * /cars/<make>, step 2 of Shop by car: pick the model. Only models with listed parts, most parts
+ * first (same order as the request form's model list). Step 3 is /cars/<make>/<model>.
+ */
 import Base from '../../../layouts/Base.astro';
 import PageBand from '../../../components/catalogue/PageBand.astro';
+import Steps from '../../../components/catalogue/Steps.astro';
+import PickGrid from '../../../components/catalogue/PickGrid.astro';
 import RequestBox from '../../../components/catalogue/RequestBox.astro';
-import Icon from '../../../components/Icon.astro';
 import { getData } from '../../../lib/data';
 import { routes } from '../../../lib/routes';
 import { breadcrumbSchema } from '../../../components/seo/schema';
@@ -12,39 +16,37 @@ import { withoutTrailingSlash } from '../../../components/catalogue/lib';
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
-const [settings, make] = await Promise.all([data.getSettings(), data.getMakeBySlug(Astro.params.make ?? '')]);
+const [settings, make, counts] = await Promise.all([data.getSettings(), data.getMakeBySlug(Astro.params.make ?? ''), data.getCarPartCounts()]);
 if (!make) return Astro.rewrite('/404');
 const years = (a: number | null, b: number | null) => (a && b ? (a === b ? `${a}` : `${a} to ${b}`) : a ? `${a} onwards` : b ? `up to ${b}` : '');
+const models = make.models
+  .map((m, i) => ({ m, n: counts.models.get(m.id) ?? 0, i }))
+  .filter((x) => x.n > 0)
+  .sort((a, b) => b.n - a.n || a.i - b.i)
+  .map(({ m, n }) => ({ name: m.name, href: routes.model(make.slug, m.slug), count: n, meta: years(m.year_from, m.year_to) || null }));
 ---
 <Base settings={settings} title={`${make.name} parts`}
   description={`Choose your ${make.name} model to see the parts that fit it at Raghav Motors, Dehradun.`}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
-  <PageBand title={make.name} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
-    text="Choose your model." />
-  <section class="wrap" aria-label={`${make.name} models`}>
-    {make.models.length === 0 && <p class="none">No {make.name} models are listed yet. Send us your model and the part you need.</p>}
-    <ul class="list" role="list">
-      {make.models.map((m) => (
-        <li><a class="row-link" href={routes.model(make.slug, m.slug)}>
-          <span class="n">{m.name}{years(m.year_from, m.year_to) && <span class="y mono">{years(m.year_from, m.year_to)}</span>}</span>
-          <Icon name="arrow-right" size={18} class="arrow" />
-        </a></li>
-      ))}
-    </ul>
+  <PageBand title={make.name} eyebrow="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
+    text={`Which ${make.name} do you drive?`} />
+  <Steps label="Shop by car steps" steps={[{ label: 'Maker', value: make.name, href: routes.cars }, { label: 'Model', current: true }, { label: 'Parts' }]} />
+  <section class="wrap block" aria-labelledby="h-models">
+    <h2 id="h-models" class="t-eyebrow head">Choose your {make.name} model</h2>
+    {models.length === 0
+      ? <p class="none">No {make.name} models are listed yet. Send us your model and the part you need.</p>
+      : <PickGrid items={models} label={`${make.name} models`} />}
   </section>
   <section class="wrap end"><RequestBox heading="Model not listed? Send us your car model." text="Tell us the model and the part you need, and we will reply on WhatsApp." /></section>
 </Base>
 <style>
-  .list { margin: 24px 0 0; padding: 0; list-style: none; border-top: var(--rule); }
-  .row-link { min-height: 64px; font-size: 22px; letter-spacing: -0.3px; font-weight: 500; }
-  .n { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .y { font-size: 12px; color: var(--text-muted); }
-  .none { padding: 24px 0; color: var(--text-muted); }
+  .block { padding-top: 24px; }
+  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .none { padding: 16px 0; color: var(--text-muted); }
   .end { padding-top: 40px; }
   @media (min-width: 768px) {
-    .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; margin-top: 40px; }
-    .row-link { min-height: 76px; font-size: 30px; letter-spacing: -0.5px; }
-    .end { padding-top: 72px; }
+    .block { padding-top: 32px; }
+    .head { margin-bottom: 16px; }
+    .end { padding-top: 56px; }
   }
-  @media (min-width: 1200px) { .list { grid-template-columns: 1fr 1fr 1fr; } }
 </style>

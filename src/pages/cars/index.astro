@@ -1,63 +1,62 @@
 ---
-/** /cars: every make with its models, as plain links (works without JS). */
+/**
+ * /cars, step 1 of Shop by car: pick the car maker. Only makers with listed parts, most parts first.
+ * The main makers are large tiles; the rest sit in a compact list below. Models come on step 2
+ * (/cars/<make>), parts on step 3 (/cars/<make>/<model>). Works without JS.
+ */
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/catalogue/PageBand.astro';
+import Steps from '../../components/catalogue/Steps.astro';
+import PickGrid from '../../components/catalogue/PickGrid.astro';
 import RequestBox from '../../components/catalogue/RequestBox.astro';
-import Icon from '../../components/Icon.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
+import { imageUrl } from '../../lib/config';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
-const [settings, allMakes] = await Promise.all([data.getSettings(), data.getMakes()]);
-// a make with no listed model has nothing to choose from
-const makes = allMakes.filter((m) => m.models.length > 0);
+const [settings, allMakes, counts] = await Promise.all([data.getSettings(), data.getMakes(), data.getCarPartCounts()]);
+const MAIN = 12;
+const makes = allMakes
+  .map((m, i) => ({ m, n: counts.makes.get(m.id) ?? 0, i }))
+  .filter((x) => x.m.models.length > 0 && x.n > 0)
+  .sort((a, b) => b.n - a.n || a.i - b.i)
+  .map(({ m, n }) => ({ name: m.name, href: routes.make(m.slug), count: n, img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null }));
+const main = makes.slice(0, MAIN);
+const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 ---
 <Base settings={settings} title="Shop by car"
-  description="Pick your car's make and model to see the parts that fit it at Raghav Motors, Dehradun."
+  description="Pick your car maker, then your model, to see the parts that fit it at Raghav Motors, Dehradun."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }])]}>
-  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} />
-  <section class="wrap" aria-label="Makes">
+  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} text="Which car do you drive? Start with the maker." />
+  <Steps label="Shop by car steps" steps={[{ label: 'Maker', current: true }, { label: 'Model' }, { label: 'Parts' }]} />
+  <section class="wrap block" aria-labelledby="h-makers">
+    <h2 id="h-makers" class="t-eyebrow head">Choose your car maker</h2>
     {makes.length === 0 && <p class="none">No cars are listed yet. Send us your car model and the part you need.</p>}
-    <div class="grid">
-      {makes.map((m) => (
-        <section class="make" data-reveal aria-labelledby={`mk-${m.slug}`}>
-          <a class="mhead" href={routes.make(m.slug)}>
-            <h2 id={`mk-${m.slug}`}>{m.name}</h2>
-            <Icon name="arrow-right" size={20} class="arrow" />
-          </a>
-          {m.models.length > 0 ? (
-            <ul class="models" role="list">
-              {m.models.map((x) => <li><a href={routes.model(m.slug, x.slug)}>{x.name}</a></li>)}
-            </ul>
-          ) : <p class="empty">No models listed yet.</p>}
-        </section>
-      ))}
-    </div>
+    {main.length > 0 && <PickGrid items={main} label="Car makers" />}
+    {more.length > 0 && (
+      <>
+        <h3 class="t-eyebrow head more">More makers</h3>
+        <PickGrid items={more} label="More car makers" size="sm" />
+      </>
+    )}
   </section>
   <section class="wrap end"><RequestBox heading="Not your car? Send us your car model." text="Tell us the make, model and the part you need, and we will reply on WhatsApp." /></section>
   <script>import '../../scripts/car-pill';</script>
 </Base>
 <style>
-  .grid { display: grid; grid-template-columns: 1fr; padding-top: 24px; border-top: 0; }
-  .make { border-top: 1px solid var(--line); padding: 6px 0 22px; }
-  .mhead { display: flex; align-items: center; justify-content: space-between; text-decoration: none; min-height: 64px; color: var(--text); }
-  .mhead h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.3px; line-height: 1.1; }
-  .mhead :global(.arrow) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast); }
-  @media (hover: hover) { .mhead:hover { color: var(--text); } .mhead:hover :global(.arrow) { transform: translateX(4px); color: var(--accent); } }
-  .models { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .models a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--text-2); text-underline-offset: 3px; }
-  .empty, .none { font-size: 15px; color: var(--text-muted); padding: 8px 0 16px; }
+  .block { padding-top: 24px; }
+  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .head.more { margin-top: 32px; }
+  .none { font-size: 15px; color: var(--text-muted); padding: 8px 0 16px; }
   .end { padding-top: 40px; }
   @media (min-width: 768px) {
-    .grid { grid-template-columns: 1fr 1fr; column-gap: 56px; padding-top: 40px; }
-    .make { padding: 10px 0 30px; }
-    .mhead { min-height: 80px; }
-    .mhead h2 { font-size: 30px; letter-spacing: -0.5px; }
-    .end { padding-top: 48px; }
+    .block { padding-top: 32px; }
+    .head { margin-bottom: 16px; }
+    .head.more { margin-top: 40px; }
+    .end { padding-top: 56px; }
   }
-  @media (min-width: 1200px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
 </style>

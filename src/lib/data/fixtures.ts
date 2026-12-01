@@ -4,7 +4,7 @@
  * visible, not deleted, has at least one photo and its category (and parent) is visible.
  */
 import { imageUrl } from '../config';
-import { carChoices } from './types';
+import { carChoices, countCarParts } from './types';
 import type {
   CategoryNode,
   CategoryRow,
@@ -147,6 +147,12 @@ function makesWithModels(): MakeWithModels[] {
   }));
 }
 
+function fixtureCarCounts() {
+  const pairs: [string, string][] = [];
+  for (const p of live()) for (const f of fitmentsOf(p.id)) if (f.model_id) pairs.push([p.id, f.model_id]);
+  return countCarParts(pairs, new Map(SAMPLE_MODELS.map((m) => [m.id, m.make_id])));
+}
+
 export function createFixtureSource(): DataSource {
   return {
     mode: 'sample',
@@ -174,11 +180,10 @@ export function createFixtureSource(): DataSource {
       return makesWithModels();
     },
     async getCarsWithParts() {
-      const n = new Map<string, number>();
-      for (const p of live()) {
-        for (const id of new Set(fitmentsOf(p.id).map((f) => f.model_id).filter((x): x is string => !!x))) n.set(id, (n.get(id) ?? 0) + 1);
-      }
-      return carChoices(makesWithModels(), n);
+      return carChoices(makesWithModels(), fixtureCarCounts().models);
+    },
+    async getCarPartCounts() {
+      return fixtureCarCounts();
     },
     async getHomeMakes() {
       return SAMPLE_MAKES.filter((m) => m.show_on_home).sort(bySort);

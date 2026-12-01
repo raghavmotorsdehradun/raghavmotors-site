@@ -3,11 +3,15 @@
  * Category and subcategory page. Server-rendered, cacheable, works without JS.
  * Layout after Platinum Wheels' results page: filter rail (desktop) / sticky bar + sheet (phones),
  * tile grid, counts on every filter.
+ * Step picker: a main category with several types first shows its types (step 2) when the URL has
+ * no query; ?all=1 (or any filter) shows the listing of the whole category.
  * URL filters: ?model=<model-slug> ?brand=<slug> (repeatable) ?size=<pack size> (repeatable)
  *              ?sub=<sub-slug> (from the filter form: moves to that subcategory's URL) ?page=N
  */
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/catalogue/PageBand.astro';
+import Steps, { type Step } from '../../components/catalogue/Steps.astro';
+import PickGrid from '../../components/catalogue/PickGrid.astro';
 import Listing from '../../components/listing/Listing.astro';
 import ResultGrid from '../../components/listing/ResultGrid.astro';
 import Pager from '../../components/catalogue/Pager.astro';
@@ -41,12 +45,18 @@ const carKey = car ? modelKey(makes, car.make, car.model) : null;
 const picked = pickBrands(brands, sp);
 const sizes = pickSizes(sp);
 const keep = { model: carKey, brand: picked.map((b) => b.slug), size: sizes };
+// A main category with several types: its bare URL is the type picker, ?all=1 its full listing.
+const multi = children.length >= 2;
+const isTop = category.id === top.id;
+const allFlag = multi ? '1' : null;
+// A remembered car (?model=) keeps the picker, with counts for that car.
+const picker = isTop && multi && [...sp.keys()].every((k) => k === 'model');
 
 // ?sub=<slug> (from the filter forms): move to that subcategory's own URL, keeping the other filters.
 const subParam = sp.get('sub');
 if (subParam !== null) {
   const dest = (subParam && children.find((c) => c.slug === subParam)) || top;
-  return Astro.redirect(withQuery(routes.category(dest.slug), keep), 302);
+  return Astro.redirect(withQuery(routes.category(dest.slug), { ...keep, all: dest.id === top.id ? allFlag : null }), 302);
 }
 
 const page = pageNumber(sp.get('page'));
@@ -57,12 +67,14 @@ const [res, facets] = await Promise.all([
 ]);
 const items = res.items;
 const here = routes.category(category.slug);
+// Links that stay on this listing keep ?all=1 on a main category, so they never fall back to the picker.
+const stay = { ...keep, all: isTop ? allFlag : null };
 const filtered = !!(car || picked.length || sizes.length);
 // A page past the end goes to the last page (or the first when nothing matches), never an empty "page 29".
 const overflow = pageOverflow(page, items.length, typeof res.total === 'number' ? res.total : null, PAGE_SIZE);
-if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: overflow > 1 ? overflow : null }), 302);
+if (overflow !== null && !picker) return Astro.redirect(withQuery(here, { ...stay, page: overflow > 1 ? overflow : null }), 302);
 
-const tabs = children.length ? [{ label: 'All', href: withQuery(routes.category(top.slug), keep), active: category.id === top.id }, ...children.map((c) => ({
+const tabs = children.length ? [{ label: 'All', href: withQuery(routes.category(top.slug), { ...keep, all: allFlag }), active: category.id === top.id }, ...children.map((c) => ({
   label: c.name, href: withQuery(routes.category(c.slug), keep), active: c.id === category.id,
 }))] : [];
 
@@ -82,9 +94,9 @@ const spec = {
 };
 
 const active = [
-  ...(car ? [{ label: `Fits ${carName(car)}`, href: withQuery(here, { ...keep, model: null }), active: true }] : []),
-  ...picked.map((b) => ({ label: b.name, href: withQuery(here, { ...keep, brand: keep.brand.filter((x) => x !== b.slug) }), active: true })),
-  ...sizes.map((v) => ({ label: v, href: withQuery(here, { ...keep, size: sizes.filter((x) => x !== v) }), active: true })),
+  ...(car ? [{ label: `Fits ${carName(car)}`, href: withQuery(here, { ...stay, model: null }), active: true }] : []),
+  ...picked.map((b) => ({ label: b.name, href: withQuery(here, { ...stay, brand: keep.brand.filter((x) => x !== b.slug) }), active: true })),
+  ...sizes.map((v) => ({ label: v, href: withQuery(here, { ...stay, size: sizes.filter((x) => x !== v) }), active: true })),
 ];
 const total = typeof res.total === 'number' ? res.total : null;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
@@ -100,6 +112,22 @@ const crumbs = [
 const art = category.image_path ? imageUrl(category.image_path, 'site-images') : sampleDrawing(category.slug, parent?.slug);
 const empty = items.length === 0;
 const siblings = children.filter((c) => c.id !== category.id);
+// Type picker (step 2): every type with parts, most-curated order, after an "All" tile.
+const typeCounted = Object.keys(facets.types).length > 0;
+const allCount = typeCounted ? children.reduce((n, c) => n + (facets.types[c.id] ?? 0), 0) : (total ?? null);
+const typePicks = [
+  { name: `All ${top.name.toLowerCase()}`, href: withQuery(here, { model: carKey, all: '1' }), count: allCount, all: true },
+  ...children
+    .filter((c) => !typeCounted || (facets.types[c.id] ?? 0) > 0)
+    .map((c) => ({ name: c.name, href: withQuery(routes.category(c.slug), { model: carKey }), count: typeCounted ? (facets.types[c.id] ?? 0) : null })),
+];
+const steps: Step[] = picker
+  ? [{ label: 'Category', value: top.name, href: routes.categories }, { label: 'Type', current: true }, { label: 'Parts' }]
+  : [
+      { label: 'Category', value: top.name, href: routes.categories },
+      ...(multi ? [{ label: 'Type', value: isTop ? 'All' : category.name, href: routes.category(top.slug) }] : []),
+      { label: 'Parts', current: true, value: empty ? 'Ask us' : (total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : 'All parts') },
+    ];
 const ld = [breadcrumbSchema([
   { name: 'Home', path: routes.home },
   { name: 'Categories', path: routes.categories },
@@ -108,13 +136,21 @@ const ld = [breadcrumbSchema([
 ])];
 ---
 <Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered}
-  path={page > 1 && !filtered ? withQuery(here, { page }) : here}>
-  <PageBand title={category.name} crumbs={crumbs} text={category.description} art={art} />
+  path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
+  <PageBand title={category.name} crumbs={crumbs} text={picker ? `Which type of ${top.name.toLowerCase()}?` : category.description} art={art} />
+  <Steps label="Category steps" steps={steps} />
+  {picker ? (
+    <section class="wrap block" aria-labelledby="h-types">
+      <h2 id="h-types" class="t-eyebrow head">Choose a type{car && <> · counts for your {carName(car)}</>}</h2>
+      <PickGrid items={typePicks} label={`${top.name} types`} />
+      <div class="end"><RequestBox category={category.name} /></div>
+    </section>
+  ) : (
 
   <Listing
     spec={spec}
     action={routes.category(top.slug)}
-    clearHref={here}
+    clearHref={withQuery(here, { all: isTop ? allFlag : null })}
     countCategory={top.slug}
     total={total}
     car={car ? { short: car.model.name, data: { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } } : null}
@@ -126,8 +162,8 @@ const ld = [breadcrumbSchema([
   >
     {!empty && <ResultGrid items={items} settings={settings} car={car ? { slug: car.model.slug, name: car.model.name } : null} label={`${category.name} parts`} />}
     {!empty && <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
-      prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
-      nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />}
+      prevHref={page > 1 ? withQuery(here, { ...stay, page: page > 2 ? page - 1 : null }) : null}
+      nextHref={res.hasMore ? withQuery(here, { ...stay, page: page + 1 }) : null} />}
 
     {empty && (
       <div class="empty">
@@ -135,7 +171,7 @@ const ld = [breadcrumbSchema([
           heading={filtered ? "Nothing here fits that. Can't find your part? Ask us." : `No ${category.name.toLowerCase()} listed yet. Can't find your part? Ask us.`}
           text="Send us your car model and the part, and we will reply on WhatsApp." />
         <ul class="next" role="list">
-          {filtered && <li><a class="row-link" href={here} data-keep><span>Show all {category.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
+          {filtered && <li><a class="row-link" href={withQuery(here, { all: isTop ? allFlag : null })} data-keep><span>Show all {category.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
           {siblings.slice(0, 6).map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
           {parent && <li><a class="row-link" href={routes.category(parent.slug)}><span>All {parent.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
           <li><a class="row-link" href={routes.categories}><span>All categories</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>
@@ -145,8 +181,13 @@ const ld = [breadcrumbSchema([
 
     {!empty && <div class="end"><RequestBox category={category.name} /></div>}
   </Listing>
+  )}
 </Base>
 <style>
+  .block { padding-top: 24px; }
+  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .block .end { padding-top: 40px; }
+  @media (min-width: 768px) { .block { padding-top: 32px; } .head { margin-bottom: 16px; } }
   .end { padding-top: 40px; padding-bottom: 8px; }
   .empty { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
   .next { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }

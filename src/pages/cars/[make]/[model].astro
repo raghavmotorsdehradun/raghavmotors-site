@@ -6,6 +6,7 @@
  */
 import Base from '../../../layouts/Base.astro';
 import PageBand from '../../../components/catalogue/PageBand.astro';
+import Steps from '../../../components/catalogue/Steps.astro';
 import Listing from '../../../components/listing/Listing.astro';
 import ResultGrid from '../../../components/listing/ResultGrid.astro';
 import Pager from '../../../components/catalogue/Pager.astro';
@@ -87,6 +88,11 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }])]}>
   <div data-set-car={setCar} hidden></div>
   <PageBand title={car} eyebrow="Shop by car" crumbs={crumbs} text={noParts ? `Tell us the part you need for your ${car}.` : `Parts that fit the ${car}.`} />
+  <Steps label="Shop by car steps" steps={[
+    { label: 'Maker', value: make.name, href: routes.cars },
+    { label: 'Model', value: model.name, href: routes.make(make.slug) },
+    { label: 'Parts', current: true, value: noParts ? 'Ask us' : countText ?? 'All parts' },
+  ]} />
 
   <Listing
     spec={spec}

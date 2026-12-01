@@ -118,6 +118,31 @@ export function carChoices(makes: MakeWithModels[], countByModelId: Map<string, 
     .filter((m) => m.models.length > 0);
 }
 
+export interface CarPartCounts {
+  models: Map<string, number>;
+  makes: Map<string, number>;
+}
+
+/** Shared by every source: count parts per model and per make from (product, model) pairs. */
+export function countCarParts(pairs: Iterable<[productId: string, modelId: string]>, makeOfModel: Map<string, string>): CarPartCounts {
+  const models = new Map<string, number>();
+  const seenModel = new Set<string>();
+  const perMake = new Map<string, Set<string>>();
+  for (const [pid, mid] of pairs) {
+    const k = `${pid}|${mid}`;
+    if (seenModel.has(k)) continue;
+    seenModel.add(k);
+    models.set(mid, (models.get(mid) ?? 0) + 1);
+    const mk = makeOfModel.get(mid);
+    if (!mk) continue;
+    let set = perMake.get(mk);
+    if (!set) perMake.set(mk, (set = new Set()));
+    set.add(pid);
+  }
+  const makes = new Map([...perMake].map(([k, v]) => [k, v.size] as [string, number]));
+  return { models, makes };
+}
+
 export interface ProductQuery {
   q?: string;
   categoryId?: string | null;
@@ -177,6 +202,11 @@ export interface DataSource {
    * first). Computed from the data, so a car added in the admin appears once a part is linked.
    */
   getCarsWithParts(): Promise<CarChoice[]>;
+  /**
+   * Live-part counts for the shop-by-car steps: per model id, and per make id. A make counts each
+   * part once, even when it fits several of that make's models.
+   */
+  getCarPartCounts(): Promise<CarPartCounts>;
   getFeatured(limit?: number): Promise<ProductSummary[]>;
   /** search_products semantics: q '' lists everything matching the filters. */
   listProducts(query: ProductQuery): Promise<ProductPage>;

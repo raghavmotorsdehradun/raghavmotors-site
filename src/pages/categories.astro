@@ -1,11 +1,13 @@
 ---
-/** /categories: every visible top-level category with its visible subcategories. */
+/**
+ * /categories, step 1 of the category picker: the main categories only. A category with several
+ * types opens its types next (/category/<slug>, step 2); one with a single type opens its parts.
+ */
 import Base from '../layouts/Base.astro';
 import PageBand from '../components/catalogue/PageBand.astro';
+import Steps from '../components/catalogue/Steps.astro';
+import PickGrid from '../components/catalogue/PickGrid.astro';
 import RequestBox from '../components/catalogue/RequestBox.astro';
-import Icon from '../components/Icon.astro';
-import CategoryArt from '../components/home/CategoryArt.astro';
-import Marquee from '../components/Marquee.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
@@ -15,74 +17,41 @@ import { withoutTrailingSlash } from '../components/catalogue/lib';
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
-const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
+const [settings, tree, facets] = await Promise.all([data.getSettings(), data.getCategoryTree(), data.getFacets({ q: '' })]);
+// Counts when the source can count them; then a category with nothing listed is left out.
+const counted = Object.keys(facets.tops).length > 0;
+const cats = tree
+  .filter((c) => !counted || (facets.tops[c.id] ?? 0) > 0)
+  .map((c) => ({
+    name: c.name,
+    href: routes.category(c.slug),
+    count: counted ? (facets.tops[c.id] ?? 0) : null,
+    img: c.image_path ? imageUrl(c.image_path, 'site-images') : null,
+    artSlug: c.slug,
+  }));
 ---
 <Base settings={settings} title="All categories"
   description="Brakes, filters, lighting, suspension, electrical and accessories: every category of car parts at Raghav Motors, Dehradun, with part numbers and car fit."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Categories', path: routes.categories }])]}>
-  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Categories' }]} />
-  <Marquee items={tree.map((c) => c.name)} size="md" speed={80} rate={0.25} class="cat-band" />
-  <section class="wrap block" aria-label="Categories">
-    {tree.length === 0 && <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>}
-    <ul class="cats" role="list">
-      {tree.map((c) => (
-        <li class="bin" data-reveal>
-          <a class="name" href={routes.category(c.slug)}>{c.name}</a>
-          <Icon name="arrow-up-right" size={18} class="go" />
-          <span class="art">
-            {c.image_path
-              ? <img src={imageUrl(c.image_path, 'site-images')} alt="" width="96" height="96" loading="lazy" decoding="async" />
-              : <CategoryArt slug={c.slug} />}
-          </span>
-          {c.children.length > 0 && (
-            <ul class="subs" role="list" aria-label={`${c.name} types`}>
-              {c.children.map((s) => <li><a href={routes.category(s.slug)}>{s.name}</a></li>)}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ul>
+  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Categories' }]} text="What are you looking for? Start with the category." />
+  <Steps label="Category steps" steps={[{ label: 'Category', current: true }, { label: 'Type' }, { label: 'Parts' }]} />
+  <section class="wrap block" aria-labelledby="h-cats">
+    <h2 id="h-cats" class="t-eyebrow head">Choose a category</h2>
+    {cats.length === 0
+      ? <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>
+      : <PickGrid items={cats} label="Categories" />}
   </section>
   <section class="wrap end"><RequestBox /></section>
   <script>import '../scripts/car-pill';</script>
 </Base>
 <style>
-  .block { padding-top: 32px; }
-  /* Showroom tiles with gaps, as on the home page (option A). The whole bin opens the category
-     (stretched link); the subcategory links sit above it. */
-  .cats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .bin {
-    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-    min-height: 188px; padding: 16px;
-    background: radial-gradient(80% 90% at 82% 70%, var(--surface-3) 0%, var(--surface-1) 65%);
-    transition: background-color var(--dur) var(--ease-out);
-  }
-  .name { font-size: var(--t-sub); font-weight: 500; letter-spacing: var(--tr-sub); line-height: 1.15; color: var(--text); text-decoration: none; max-width: calc(100% - 120px); overflow-wrap: anywhere; }
-  .name::after { content: ''; position: absolute; inset: 0; }
-  .bin :global(.go) { position: absolute; top: 16px; right: 16px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
-  .art { position: absolute; right: 14px; bottom: 14px; display: flex; transition: transform var(--dur) var(--ease-out); pointer-events: none; }
-  .art :global(.art), .art img { max-height: 88px; width: auto; max-width: 110px; }
-  .art img { aspect-ratio: 1; object-fit: cover; background: var(--stage); }
-  .subs { position: relative; z-index: 1; margin: auto 0 0; padding: 12px 120px 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; }
-  .subs a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; color: var(--text-2); text-decoration: none; border-bottom: 1px solid transparent; }
-  .subs a:hover { color: var(--accent); }
-  @media (hover: hover) {
-    .bin:hover { background: var(--surface-2); }
-    .bin:hover .art { transform: translateY(-4px); }
-    .bin:hover :global(.go) { color: var(--accent); transform: translate(2px, -2px); }
-  }
-  :global(.cat-band) { padding-block: 14px; border-bottom: var(--rule); }
-  .none { padding: 32px 0; color: var(--text-muted); }
+  .block { padding-top: 24px; }
+  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .none { padding: 16px 0; color: var(--text-muted); }
   .end { padding-top: 40px; }
   @media (min-width: 768px) {
-    .block { padding-top: 48px; }
-    .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .bin { min-height: 232px; padding: 22px; }
-    .name { font-size: 28px; letter-spacing: -0.5px; max-width: calc(100% - 150px); }
-    .art { right: 18px; bottom: 18px; }
-    .art :global(.art), .art img { max-height: 112px; max-width: 140px; }
-    .subs { padding-right: 150px; }
-    .end { padding-top: 48px; }
+    .block { padding-top: 32px; }
+    .head { margin-bottom: 16px; }
+    .end { padding-top: 56px; }
   }
-  @media (min-width: 1100px) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

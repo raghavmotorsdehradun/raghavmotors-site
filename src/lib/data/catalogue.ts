@@ -11,7 +11,7 @@
  */
 import raw from './catalogue.gen.json?raw';
 import { SAMPLE_SETTINGS } from './sample-data';
-import { carChoices } from './types';
+import { carChoices, countCarParts } from './types';
 import { keySpecOf } from '../specs';
 import type {
   BrandRow,
@@ -425,6 +425,10 @@ function makesWithModels(includeEmpty = false): MakeWithModels[] {
 }
 
 const CAR_CHOICES = carChoices(makesWithModels(), MODEL_PARTS);
+const CAR_COUNTS = countCarParts(
+  (function* () { for (const p of PRODUCTS) for (const mi of p.models) yield [p.r[0] as string, MODELS[mi]!.id] as [string, string]; })(),
+  new Map(MODELS.map((m) => [m.id, m.make_id])),
+);
 
 export const CATALOGUE_SIZE = PRODUCTS.length;
 
@@ -453,6 +457,9 @@ export function createCatalogueSource(): DataSource {
     },
     async getCarsWithParts() {
       return CAR_CHOICES;
+    },
+    async getCarPartCounts() {
+      return CAR_COUNTS;
     },
     async getHomeMakes() {
       return MAKES.filter((m) => m.show_on_home);
