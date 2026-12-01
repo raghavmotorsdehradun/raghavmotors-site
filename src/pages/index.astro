@@ -164,8 +164,6 @@ for (const x of services) {
       <div class="svcs-head">
         <h2 id="h-svc" class="t-section">Also at the shop<span class="accent">.</span></h2>
         <p class="svcs-lede">Accessories and batteries, service and repairs, and help on the road when your car won't move.</p>
-        <a class="btn-primary svcs-call" href={telHref(s.phone)} data-tap="call" data-source="home"><Icon name="phone" size={18} /> Call {displayPhone(s.phone)}</a>
-        <p class="svcs-note">Help is available 24x7 on call.</p>
       </div>
       <ul class="svc-grid" role="list">
         {tiles.map((t) => {
@@ -338,8 +336,6 @@ for (const x of services) {
   .svcs-in { padding-top: 40px; padding-bottom: 40px; display: grid; gap: 24px; }
   .svcs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .svcs-lede { color: var(--text-2); max-width: 36ch; }
-  .svcs-call { margin-top: 4px; gap: 10px; }
-  .svcs-note { font-size: var(--t-small); color: var(--text-muted); }
   .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .svc-box { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; min-height: 112px;
     background: rgba(11, 11, 12, 0.55); border: 1px solid var(--line-strong); color: var(--text); text-decoration: none;
