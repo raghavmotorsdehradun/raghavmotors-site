@@ -1,18 +1,19 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 9871
-- Removed: 1138
-  - two-wheeler: 463
+- Removed: 1199
+  - two-wheeler: 487
   - truck or bus: 204
   - not a car part: 165
   - segment not stated by the source: 85
   - fits only luxury imports the shop does not serve: 83
   - drum or bulk pack: 76
+  - no product name in the source: 37
   - three-wheeler: 31
   - tractor: 31
-- Sellable items kept: 8733
-- Products after unifying options: 7825 (769 have options, 1602 options in all)
-- Products linked to at least one car model: 5526; marked 'any car' (oils, bulbs by type, horns...): 1872; no car link: 427
+- Sellable items kept: 8709
+- Products after unifying options: 7764 (769 have options, 1602 options in all)
+- Products linked to at least one car model: 5525; marked 'any car' (oils, bulbs by type, horns...): 545; no car link: 1694
 - Car makes: 30; models: 322; models with at least one product: 291
 
 ## Products per category
@@ -24,7 +25,7 @@
 | Engine Oil & Fluids | Gear Oil | 29 |
 | Engine Oil & Fluids | Coolant | 11 |
 | Engine Oil & Fluids | Brake Fluid | 9 |
-| Filters | Air Filters | 405 |
+| Filters | Air Filters | 382 |
 | Filters | Cabin Filters | 275 |
 | Filters | Oil Filters | 186 |
 | Filters | Fuel Filters | 177 |
@@ -41,14 +42,14 @@
 | Suspension & Steering | Control Arms | 237 |
 | Suspension & Steering | Shock Absorbers | 213 |
 | Suspension & Steering | Bushes | 211 |
-| Suspension & Steering | Suspension Parts | 166 |
 | Suspension & Steering | Mounts | 166 |
 | Suspension & Steering | Ball Joints | 135 |
+| Suspension & Steering | Suspension Parts | 129 |
 | Suspension & Steering | Stabiliser Links | 115 |
 | Suspension & Steering | Steering Parts | 75 |
 | Suspension & Steering | Suspension Kits | 18 |
 | Suspension & Steering | Springs | 13 |
-| Lighting | Headlights | 220 |
+| Lighting | Headlights | 219 |
 | Lighting | Tail Lights | 206 |
 | Lighting | Bulbs | 176 |
 | Lighting | Indicators & Other Lamps | 135 |
@@ -79,13 +80,13 @@
 
 | brand | products | with car link |
 |---|---|---|
-| Auto Koi | 1271 | 1180 |
+| Auto Koi | 1234 | 1179 |
 | Optibelt | 1147 | 0 |
 | Gabriel | 1109 | 1077 |
 | ZIP | 740 | 705 |
 | Bosch | 623 | 548 |
 | Lumax | 542 | 479 |
-| Uno Minda | 483 | 371 |
+| Uno Minda | 459 | 371 |
 | TVS Girling | 454 | 428 |
 | Galio | 313 | 256 |
 | Valeo | 240 | 229 |
