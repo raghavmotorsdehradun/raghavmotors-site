@@ -5,8 +5,8 @@ import Icon from '../Icon.astro';
 ---
 <section class="wrap nf">
   <p class="eyebrow">Part not found</p>
-  <h1 class="t-page">This part is not on the site right now.</h1>
-  <p class="t-lede">It may have been removed, or the link is old. Search by name or part number. Can't find your part? Ask us.</p>
+  <h1 class="t-page">We can't find that part.</h1>
+  <p class="t-lede">The link may be old. Search by name or part number, or ask us and we'll help.</p>
   <form action={routes.search()} method="get" role="search" class="find">
     <label for="nf-q" class="field-label">Search parts</label>
     <div class="field">
@@ -17,7 +17,7 @@ import Icon from '../Icon.astro';
   <div class="go">
     <a class="btn-primary" href={routes.request}>Can't find it? Ask us <Icon name="arrow-right" size={18} /></a>
     <a class="link-arrow" href={routes.categories}>Browse all categories <Icon name="arrow-right" size={18} /></a>
-    <a class="link-arrow" href={routes.jumpStart}>Jump-start help, 24x7 <Icon name="bolt" size={16} stroke={1.8} /> <Icon name="arrow-right" size={18} /></a>
+    <a class="link-arrow" href={routes.jumpStart}>Jump start help, 24x7 <Icon name="bolt" size={16} stroke={1.8} /> <Icon name="arrow-right" size={18} /></a>
   </div>
 </section>
 <style>
