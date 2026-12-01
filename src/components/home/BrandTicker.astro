@@ -1,0 +1,59 @@
+---
+/**
+ * Home brand ticker (owner, 1 Dec 2026; modelled on the brand strip of platinumwheels.ca):
+ * the official logos of brands the shop stocks, in one soft white ink, gliding right to left
+ * forever. The track holds the list twice and slides exactly one list, so the loop has no seam;
+ * the second copy is aria-hidden. Pure CSS (transform only), no pause button (owner).
+ * prefers-reduced-motion: a still, centred, wrapping set of logos.
+ * Data: src/content/brands.ts. Logos are not links.
+ */
+import { brandLogos } from '../../content/brands';
+const logos = brandLogos;
+---
+{logos.length > 0 && (
+  <section class="bt" aria-labelledby="h-brands">
+    <h2 id="h-brands" class="wrap eyebrow bt-head">Brands we stock</h2>
+    <div class="bt-view">
+      <div class="bt-track">
+        {[0, 1].map((copy) => (
+          <ul class="bt-list" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {logos.map((l) => (
+              <li style={`--a:${l.aspect};--s:${l.scale}`}>
+                <img src={`/brands/${l.slug}.png`} alt={copy === 0 ? l.name : ''} width={Math.round(96 * l.aspect)} height="96" loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .bt { --h: 26px; --gap: 44px; --loop: 70s;
+    margin-top: var(--home-gap, 48px); padding-block: 22px 26px;
+    border-top: var(--rule); border-bottom: var(--rule);
+    background: linear-gradient(180deg, var(--surface-1), var(--bg)); }
+  .bt-head { margin: 0 0 18px; color: var(--text-muted); }
+  .bt-view { overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .bt-track { display: flex; width: max-content; animation: bt-loop var(--loop) linear infinite; will-change: transform; }
+  .bt-list { list-style: none; margin: 0; padding: 0 var(--gap) 0 0; display: flex; align-items: center; gap: var(--gap); flex-shrink: 0; }
+  .bt-list li { flex: none; display: flex; align-items: center; height: calc(var(--h) * 1.5); }
+  .bt-list img { display: block; height: calc(var(--h) * var(--s)); width: auto; opacity: 0.62;
+    transition: opacity var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) { .bt-list li:hover img { opacity: 1; } }
+  @keyframes bt-loop { to { transform: translate3d(-50%, 0, 0); } }
+
+  @media (min-width: 768px) {
+    .bt { --h: 34px; --gap: 72px; padding-block: 32px 38px; }
+    .bt-head { margin-bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bt-view { -webkit-mask-image: none; mask-image: none; }
+    .bt-track { animation: none; width: auto; justify-content: center; padding-inline: var(--gutter); }
+    .bt-list { flex-wrap: wrap; justify-content: center; padding: 0; row-gap: 20px; }
+    .bt-list[aria-hidden] { display: none; }
+  }
+</style>

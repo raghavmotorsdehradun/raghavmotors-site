@@ -8,11 +8,13 @@ import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/
 import { services } from '../content/shop';
 import GoogleReviews from '../components/home/GoogleReviews.astro';
 import { routes } from '../lib/routes';
+import { justdial } from '../content/reviews';
 
 const settings = await getData().getSettings();
 const socials = [
   settings.instagram_url && { href: settings.instagram_url, label: 'Instagram' },
   settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
+  { href: justdial.url, label: justdial.label },
 ].filter(Boolean) as { href: string; label: string }[];
 const alt = altPhone(settings);
 ---

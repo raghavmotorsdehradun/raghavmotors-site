@@ -10,8 +10,7 @@
  * loop on the compositor; src/scripts/marquee.ts adds a scroll-linked offset through the
  * shared scroll engine.
  * prefers-reduced-motion: both are off and the band is a still line of words.
- * A small Pause / Play button sits at the band's right end (WCAG 2.2.2). It pauses every band on
- * the page (html.mq-paused) and is shown by the script only when motion is allowed.
+ * No pause button (owner, 1 Dec 2026: removed).
  *
  * Props: size xl (hero, 40/88px) | lg (section divider, 34/72px) | md (page header, 26/48px);
  * tone faint (ghost grey, decoration) | soft (readable grey); `speed` = seconds per loop;
@@ -51,10 +50,6 @@ const set = Array.from({ length: reps }, () => words).flat();
       </div>
     </div>
   </div>
-  <button type="button" class="pause-btn mq-pause" data-mq-pause aria-label="Pause moving text" hidden>
-    <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
-    <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" /></svg>
-  </button>
   </div>
 )}
 
@@ -64,8 +59,6 @@ const set = Array.from({ length: reps }, () => words).flat();
 
 <style>
   .mq-box { position: relative; }
-  .mq-pause { position: absolute; z-index: 2; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: 50%; margin-top: -16px; }
-  .mq-pause[hidden] { display: none; }
   :global(html.mq-paused) .mq-track { animation-play-state: paused; }
   .mq { position: relative; overflow: hidden; pointer-events: none; user-select: none; contain: paint; }
   .mq-shift { will-change: transform; }

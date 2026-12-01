@@ -15,6 +15,13 @@ export const googleRating = {
   linkText: 'Read all reviews on Google',
 } as const;
 
+/** The shop's Justdial profile (owner, 1 Dec 2026). Link only: no Justdial rating is shown. */
+export const justdial = {
+  url: 'https://www.justdial.com/Dehradun/Raghav-Motors-Near-Madhuban-Hotel-And-Vishal-Mega-Mart-Dilaram-Bazar/9999PX135-X135-141121133343-L6R4_BZDET',
+  label: 'Justdial',
+  linkText: 'Read reviews on Justdial',
+} as const;
+
 export interface ReviewExcerpt {
   /** Reviewer's name exactly as shown on Google. */
   name: string;

@@ -8,27 +8,28 @@
  *
  * Motion: a ticker. The cards glide sideways in a seamless loop (transform only). It keeps moving
  * on hover; a deliberate tap on a card stops it (tap again to restart), as do an open card and
- * keyboard focus; a finger or mouse drag moves it by hand and it carries on. A small visible Pause / Play
- * button (WCAG 2.2.2) stops and restarts it for good. With prefers-reduced-motion (or no JS) it is a plain
- * swipeable row and the button is not shown.
+ * keyboard focus; a finger or mouse drag moves it by hand and it carries on. No pause button (owner,
+ * 1 Dec 2026). With prefers-reduced-motion (or no JS) it is a plain swipeable row.
  * Script: src/scripts/reviews-row.ts.
  */
 import Icon from '../Icon.astro';
-import { googleRating, ratingLine, reviewExcerpts } from '../../content/reviews';
+import { googleRating, justdial, ratingLine, reviewExcerpts } from '../../content/reviews';
 
 interface Props {
   /** 'compact': the contact page version. No band background, the rating, count and link on one
    *  line, smaller cards clamped to four lines, so the whole page fits one desktop screen. */
   variant?: 'band' | 'compact';
+  /** Home page: the compact layout with a larger "Google reviews" heading (owner, 1 Dec 2026). */
+  large?: boolean;
 }
-const { variant = 'band' } = Astro.props;
+const { variant = 'band', large = false } = Astro.props;
 const reviews = reviewExcerpts;
 const stars = [0, 1, 2, 3, 4];
 const pct = Math.max(0, Math.min(100, (Number(googleRating.rating) / 5) * 100));
 const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 ---
 {reviews.length > 0 && (
-  <section class:list={['grv', variant === 'compact' && 'is-compact']} data-reveal={variant === 'band' ? '' : undefined} aria-labelledby="h-grv">
+  <section class:list={['grv', variant === 'compact' && 'is-compact', large && 'is-large']} data-reveal={variant === 'band' ? '' : undefined} aria-labelledby="h-grv">
     <div class="wrap grv-head">
       <div class="grv-brand">
         <svg class="g-logo" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
@@ -37,7 +38,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
           <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
           <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
         </svg>
-        <span class="grv-src">Google reviews</span>
+        <span class:list={['grv-src', large && 't-section']}>Google reviews</span>
       </div>
       <h2 id="h-grv" class="grv-score">
         <span class="grv-num" aria-hidden="true">{googleRating.rating}</span>
@@ -50,13 +51,14 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
           <span class="sr-only">{ratingLine}</span>
         </span>
       </h2>
-      <a class="grv-link" href={googleRating.url} target="_blank" rel="noopener">
-        {googleRating.linkText} <Icon name="arrow-up-right" size={18} />
-      </a>
-      <button type="button" class="pause-btn grv-pause" data-grv-pause aria-label="Pause reviews" hidden>
-        <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
-        <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" /></svg>
-      </button>
+      <span class="grv-links">
+        <a class="grv-link" href={googleRating.url} target="_blank" rel="noopener">
+          {googleRating.linkText} <Icon name="arrow-up-right" size={18} />
+        </a>
+        <a class="grv-link" href={justdial.url} target="_blank" rel="noopener">
+          {justdial.linkText} <Icon name="arrow-up-right" size={18} />
+        </a>
+      </span>
     </div>
 
     <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google reviews. Tap a review to stop the row; arrow keys move between reviews.">
@@ -120,11 +122,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); color: var(--text);
     text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 5px; font-size: var(--t-body); }
   .grv-link:hover { text-decoration-color: var(--accent); }
-  /* Pause / Play (shown by the script only while the row is moving). Band: top right of the head; compact: in the row. */
-  .grv-head { position: relative; }
-  .grv-pause { position: absolute; top: 4px; right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
-  .grv-pause[hidden] { display: none; }
-  .is-compact .grv-pause { position: relative; top: auto; right: auto; margin-left: auto; }
+  .grv-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
 
   /* the row: native scroller, edge-to-edge, first card lines up with the page gutter */
   .grv-row { --grv-fade: 28px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
@@ -137,7 +135,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv-row.is-ticker .grv-list { will-change: transform; }
   .grv-row.is-ticker .grv-card { scroll-snap-align: none; }
   .grv-row.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-  .grv-list { list-style: none; margin: 0; display: flex; align-items: flex-start; gap: 14px; width: max-content;
+  .grv-list { list-style: none; margin: 0; display: flex; align-items: stretch; gap: 14px; width: max-content;
     padding: 2px max(var(--gutter), calc((100vw - var(--max-w)) / 2 + var(--gutter))); }
   .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
     padding: 20px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 14px; }
@@ -158,7 +156,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .c-text p { font-size: 16px; line-height: 1.5; color: var(--text-2); white-space: pre-line;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
   .grv-card.is-open .c-text p { display: block; -webkit-line-clamp: unset; line-clamp: none; }
-  .c-more { align-self: flex-start; margin-top: -8px; min-height: var(--target); padding: 0; background: none; border: 0;
+  .c-more { align-self: flex-start; margin-top: auto; min-height: var(--target); padding: 0; background: none; border: 0;
     color: var(--text); font: inherit; font-size: 14px; text-decoration: underline; text-decoration-color: var(--accent-line);
     text-underline-offset: 4px; cursor: pointer; }
   .c-more:hover { text-decoration-color: var(--accent); }
@@ -178,20 +176,39 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: 12px; }
   .is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
   .is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
-  .is-compact .c-more { margin-top: -14px; min-height: var(--target); }
+  .is-compact .c-more { min-height: var(--target); margin-block: auto -10px; }
+
+  /* home: a real heading, not a line of small print. Row 1 the heading; row 2 the score, then the links. */
+  .is-compact.is-large .grv-head { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 12px; }
+  .is-large .grv-brand { gap: 12px; }
+  .is-large .grv-brand svg { width: 30px; height: 30px; }
+  .is-large .grv-src { font-weight: inherit; line-height: 1; }
+  .is-compact.is-large .grv-num { font-size: 34px; }
+  .is-compact.is-large .grv-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .is-compact.is-large .grv-stars svg { width: 18px; height: 18px; }
+  .is-large .grv-count { font-size: 14px; white-space: nowrap; }
+  .is-large .grv-links { column-gap: 24px; margin-top: -6px; }
+  .is-compact.is-large .grv-link { font-size: 15px; }
 
   @media (min-width: 768px) {
+    .is-compact.is-large .grv-head { flex-direction: row; flex-wrap: wrap; align-items: center; row-gap: 16px; column-gap: 40px; }
+    .is-compact.is-large .grv-brand { flex-basis: 100%; }
+    .is-large .grv-brand svg { width: 40px; height: 40px; }
+    .is-compact.is-large .grv-num { font-size: 44px; }
+    .is-compact.is-large .grv-meta { flex-direction: row; align-items: center; gap: 12px; }
+    .is-compact.is-large .grv-stars svg { width: 22px; height: 22px; }
+    .is-large .grv-count { font-size: 15px; }
+    .is-large .grv-links { margin-top: 0; }
     .grv { padding-block: 80px 64px; }
     .is-compact { padding-block: 0; }
     .is-compact .grv-head { flex-wrap: nowrap; }
-    .is-compact .grv-link { margin-left: auto; }
-    .is-compact .grv-pause { margin-left: 0; }
+    .is-compact .grv-links { margin-left: auto; }
     .is-compact .grv-row { margin-top: 18px; }
     .is-compact .grv-card { width: 340px; padding: 18px 20px; }
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
     .grv-head { flex-direction: row; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; }
     .grv-brand { flex-basis: 100%; }
-    .grv-link { margin-left: auto; }
+    .grv-links { margin-left: auto; }
     .grv-row { margin-top: 40px; --grv-fade: 96px; }
     .grv-list { gap: 20px; }
     .grv-card { width: 380px; padding: 26px; }

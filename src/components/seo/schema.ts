@@ -3,6 +3,7 @@
  * coordinates. Products carry no `offers` because the site shows no prices.
  */
 import { absoluteUrl } from '../../lib/config';
+import { justdial } from '../../content/reviews';
 import { altPhone, e164India } from '../../lib/format';
 import type { ProductDetail, ShopSettings } from '../../lib/data/types';
 
@@ -20,7 +21,7 @@ const OPENING_HOURS = [
 
 /** The shop. Address is parsed only for the postcode; the street line stays as typed by the owner. */
 export function businessSchema(s: ShopSettings): Json {
-  const sameAs = [s.instagram_url, s.facebook_url, s.google_profile_url].filter(Boolean) as string[];
+  const sameAs = [s.instagram_url, s.facebook_url, s.google_profile_url, justdial.url].filter(Boolean) as string[];
   const out: Json = {
     '@context': 'https://schema.org',
     '@type': 'AutoPartsStore',

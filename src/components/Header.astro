@@ -384,17 +384,19 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   }
   /* 1180 and up: the section links sit inline in the logo row (they do not fit beside the buttons below that) */
   @media (min-width: 1180px) {
-    .desk-nav { display: flex; gap: 22px; margin-left: 28px; margin-right: auto; }
+    /* each link its own item: a hairline divider between them (owner, 1 Dec 2026: they ran together) */
+    .desk-nav { display: flex; gap: 0; margin-left: 20px; margin-right: auto; }
     .desk-nav a {
       position: relative; white-space: nowrap;
       color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500;
-      min-height: var(--target); display: inline-flex; align-items: center; gap: 6px;
+      min-height: var(--target); display: inline-flex; align-items: center; gap: 6px; padding-inline: 18px;
       transition: color var(--dur-fast) var(--ease-out);
     }
+    .desk-nav a + a::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--line-strong); }
     .desk-nav a:hover { color: var(--text); }
     .desk-nav a[aria-current='page'] { color: var(--text); }
     .desk-nav a[aria-current='page']::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--accent);
+      content: ''; position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; background: var(--accent);
     }
     .desk-nav .is-js :global(svg) { color: var(--accent); }
     .sub-nav { display: none; }
