@@ -15,15 +15,12 @@ export const story = {
     { mark: '2000', text: 'Raghav Motors, started by our father' },
     { mark: 'Today', text: 'Run by his son, the third generation' },
   ],
-  /** Home "range" block: owner's own facts (genuine + company-approved makers, budget to premium),
-   *  no price talk (QA COPY-03), never where parts come from. */
-  rangeEyebrow: 'Two kinds of part',
-  rangeTitle: 'Genuine, or from an approved maker',
-  rangeKinds: [
-    { name: 'Genuine', text: "The carmaker's own part, the same kind your car was built with." },
-    { name: 'Approved maker', text: 'Made by companies the carmakers approve, from budget to premium.' },
-  ],
-  range: "Not sure which one you need? Tell us your car and where you drive it, in town, on the highway or up in the hills, and we'll help you choose.",
+  /** Home "range" block: wide range per category, basic to premium, carmaker genuine too.
+   *  Plain words only: no "approved maker", no price talk (QA COPY-03), never where parts come from. */
+  rangeEyebrow: 'Every budget',
+  rangeTitle: 'A wide range in every category',
+  range: 'Brands from basic to premium for every part, including genuine parts from the carmaker.',
+  rangeTiers: ['Basic', 'Premium', 'Genuine'],
 } as const;
 
 /** Where parts go. Dehradun first: delivered. The rest: sent. */
@@ -40,13 +37,14 @@ export const delivery = {
  * What the shop does besides selling parts. Parts stay the core of the site:
  * show these as a short, quiet list, never as a product section. `text` only where the owner
  * confirmed the detail; do not add descriptions that are not confirmed.
+ * `short` is the home tile line: keep it to two lines on a 360 px phone (about 34 characters).
  */
 export const services = [
-  { name: 'Accessories and car care products', text: 'Mats, rain visors, horns and car care.' },
-  { name: 'Battery change and replacement', text: 'Amaron and Exide batteries, changed for you.' },
-  { name: 'Service and maintenance', text: 'Oil and filter changes, brakes and regular servicing.' },
-  { name: 'Denting and painting', text: 'Dent repair and paintwork after a scrape or knock.' },
-  { name: 'Roadside help', text: 'A mechanic and the parts needed when your car is stuck.' },
+  { name: 'Accessories and car care products', text: 'Mats, rain visors, horns and car care.', short: 'Mats, visors, horns, car care.' },
+  { name: 'Battery change and replacement', text: 'Amaron and Exide batteries, changed for you.', short: 'Amaron and Exide, fitted for you.' },
+  { name: 'Service and maintenance', text: 'Oil and filter changes, brakes and regular servicing.', short: 'Oil, filters, brakes, servicing.' },
+  { name: 'Denting and painting', text: 'Dent repair and paintwork after a scrape or knock.', short: 'Dents and paint after a knock.' },
+  { name: 'Roadside help', text: 'A mechanic and the parts needed when your car is stuck.', short: 'Mechanic and parts on the spot.' },
 ] as const;
 
 /** Jump start (owner, 28 Nov 2026). "Starts at ₹600" is the ONLY price allowed on the site, and only on /jump-start. */

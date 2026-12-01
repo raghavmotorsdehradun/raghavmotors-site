@@ -1,6 +1,6 @@
 ---
 /**
- * Home "range" block: genuine parts and approved makers, with a working brake assembly.
+ * Home "range" block: wide range, basic to premium and genuine, with a working brake assembly.
  *
  * The art is a CSS 3D scene built from flat SVG layers (hub, disc rear plate, vanes, cross-drilled
  * front face, pads, caliper). As the block comes up the screen the exploded parts slide together
@@ -130,15 +130,10 @@ const calBolts = [polar(194, -60), polar(194, -30)];
   <div class="txt">
     <p class="eyebrow mono">{story.rangeEyebrow}</p>
     <h2 id="h-range" class="t-section">{story.rangeTitle}<span class="accent">.</span></h2>
-    <dl class="kinds">
-      {story.rangeKinds.map((k) => (
-        <div class="kind">
-          <dt>{k.name}</dt>
-          <dd>{k.text}</dd>
-        </div>
-      ))}
-    </dl>
     <p class="lede">{story.range}</p>
+    <ul class="tiers mono" aria-label="Brands we keep">
+      {story.rangeTiers.map((t) => <li>{t}</li>)}
+    </ul>
     <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
   </div>
 </section>
@@ -172,17 +167,18 @@ const calBolts = [polar(194, -60), polar(194, -30)];
 
   .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; margin: 0; }
-  .kinds { margin: 4px 0 0; width: 100%; max-width: 46ch; border-top: 1px solid var(--line); }
-  .kind { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .kind dt { font-weight: 600; color: var(--text); font-size: 17px; letter-spacing: 0.01em; }
-  .kind dd { margin: 0; color: var(--text-2); }
+  .tiers { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tiers li {
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2);
+  }
+  .tiers li:last-child { border-color: var(--accent); color: var(--accent); }
   .lede { color: var(--text-2); max-width: 42ch; }
   @media (max-width: 374px) { .art { height: 310px; --d: 212px; } .tag { font-size: 11px; } }
   @media (min-width: 768px) {
     .df { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     .art { order: 2; height: 480px; margin-inline: 0; --d: min(320px, 32vw); overflow: visible; }
     .txt { gap: 18px; }
-    .kind { grid-template-columns: 15ch 1fr; gap: 16px; padding: 16px 0; }
     .lede { font-size: var(--t-lede); }
   }
   @media (min-width: 1200px) { .art { height: 560px; --d: 380px; } .tag { font-size: 13px; } }

@@ -56,13 +56,17 @@ const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 ==
 // one grid of tiles. Jump start first and lit; the shop's accessory and battery categories are
 // links and stand in for the matching service lines, so nothing is said twice.
 type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean };
-const tiles: Tile[] = [{ name: 'Jump start', text: "Car won't start? We come to you, day or night, anywhere in Dehradun.", href: routes.jumpStart, icon: 'bolt', js: true }];
-if (accessories) tiles.push({ name: accessories.name, text: accessories.description || 'Mats, rain visors, horns and car care.', href: routes.category(accessories.slug), icon: 'care' });
-if (batteries) tiles.push({ name: batteries.name, text: batteries.description || 'Amaron and Exide batteries, changed for you.', href: routes.category(batteries.slug), icon: 'battery' });
+const tiles: Tile[] = [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', js: true }];
+// Roadside help sits next to Jump start (owner, 1 Dec 2026: the two road-help tiles side by side on phones).
+const road = services.find((x) => /roadside/i.test(x.name));
+if (road) tiles.push({ name: road.name, text: road.short, href: null, icon: 'road' });
+if (accessories) tiles.push({ name: accessories.name, text: 'Mats, visors, horns, car care.', href: routes.category(accessories.slug), icon: 'care' });
+if (batteries) tiles.push({ name: batteries.name, text: 'Amaron and Exide, fitted for you.', href: routes.category(batteries.slug), icon: 'battery' });
 for (const x of services) {
+  if (x === road) continue;
   if (accessories && /accessor/i.test(x.name)) continue;
   if (batteries && /batter/i.test(x.name)) continue;
-  tiles.push({ name: x.name, text: x.text, href: null, icon: svcIcon(x.name) });
+  tiles.push({ name: x.name, text: x.short, href: null, icon: svcIcon(x.name) });
 }
 ---
 <Base
@@ -308,9 +312,13 @@ for (const x of services) {
     .make:hover :global(.arrow) { color: var(--accent); transform: translateX(2px); }
   }
 
-  /* featured: four real products with their own photos; wide screens only (owner: not on phones) */
-  .feat-block { display: none; }
-  .feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  /* featured: four real products with their own photos. Phones: a swipe row (owner, 1 Dec 2026: show it on phones too). */
+  .feat-block { margin-top: 32px; }
+  .feats { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); display: grid;
+    grid-auto-flow: column; grid-auto-columns: 42%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .feats::-webkit-scrollbar { display: none; }
+  .feats > li { scroll-snap-align: start; }
   .feat { display: flex; flex-direction: column; gap: 4px; color: var(--text); text-decoration: none; }
   .feat :global(.stage) { margin-bottom: 8px; transition: transform var(--dur) var(--ease-out); }
   .brand { font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 12px; letter-spacing: 0; color: var(--text-muted); }
@@ -341,13 +349,11 @@ for (const x of services) {
   .svc-name { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 500; letter-spacing: -0.1px; line-height: 1.2; }
   .svc-name :global(.svc-arrow) { flex-shrink: 0; transition: transform var(--dur) var(--ease-out); }
   .svc-text { font-size: 14px; color: var(--text-2); line-height: 1.4; }
-  .svc-js { grid-column: 1 / -1; }
   /* phones: a lone last tile takes the full row */
-  .svc:last-child:nth-child(even) { grid-column: 1 / -1; }
-  .svc-js .svc-box { background: var(--accent); border-color: var(--accent); color: #0b0b0c;
-    display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; align-items: center; min-height: 0; }
-  .svc-js .svc-ico { grid-row: 1 / span 2; margin: 0; border-color: rgba(11, 11, 12, 0.35); color: #0b0b0c; }
-  .svc-js .svc-name { font-size: 20px; letter-spacing: -0.3px; }
+  .svc:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .svc-js .svc-box { background: var(--accent); border-color: var(--accent); color: #0b0b0c; }
+  .svc-js .svc-ico { border-color: rgba(11, 11, 12, 0.35); color: #0b0b0c; }
+  .svc-js .svc-name { font-weight: 600; }
   .svc-js .svc-text { color: rgba(11, 11, 12, 0.78); }
   @media (hover: hover) {
     a.svc-box:hover { border-color: var(--accent); color: var(--text); }
@@ -403,17 +409,15 @@ for (const x of services) {
 
     .makes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .make { min-height: 64px; font-size: 18px; padding-inline: 16px 14px; }
-    .feat-block { display: block; margin-top: 40px; }
+    .feat-block { margin-top: 40px; }
+    .feats { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
 
     .svcs-in { padding-top: 64px; padding-bottom: 64px; gap: 32px; }
     .svcs-lede { font-size: var(--t-lede); }
     .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .svc-js, .svc:last-child:nth-child(even) { grid-column: auto; }
-    .svc-js .svc-box { display: flex; align-items: stretch; }
-    .svc-js .svc-ico { margin-bottom: 4px; }
+    .svc:last-child:nth-child(odd) { grid-column: auto; }
     .svc-box { padding: 18px; min-height: 148px; }
     .svc-name { font-size: 18px; }
-    .svc-js .svc-name { font-size: 22px; }
 
     .band-in { padding-top: 72px; padding-bottom: 72px; }
     .b-head { font-size: var(--t-d1); max-width: none; }
