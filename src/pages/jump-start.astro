@@ -118,7 +118,7 @@ const facts = [
       </div>
 
       <div class="col-send">
-        <div class="enq-compact"><EnquiryFields prefix="js" required={false} email={false} nameValue={name} /></div>
+        <div class="enq-compact"><EnquiryFields prefix="js" required={false} nameValue={name} /></div>
 
         <div class="preview" hidden aria-hidden="true"><span class="msg" data-preview>{message}</span></div>
 
@@ -196,7 +196,7 @@ const facts = [
 
   /* A wrapped "(optional)" label must not push its box lower than its neighbour's. */
   .enq-compact :global(.enq-field) { justify-content: flex-end; }
-  :global(html:not(.js)) .enq-compact :global(.enq-field:first-child) { grid-column: 1 / -1; }
+  .enq-compact :global(.enq-field:last-child) { grid-column: 1 / -1; }
 
   .preview[hidden] { display: none; }
   .send { min-height: 58px; font-size: 18px; gap: 10px; }
