@@ -60,7 +60,7 @@ const alt = altPhone(settings);
         <div class="field">
           <label class="field-label" for="make">Car make</label>
           <select id="make" name="make" class="input sel">
-            <option value="">Choose make</option>
+            <option value="">Choose</option>
             {makes.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
             <option value="Other" selected={f.make === 'Other'}>Other</option>
           </select>
@@ -86,7 +86,7 @@ const alt = altPhone(settings);
       </div>
 
       <div class="col col-you">
-      <EnquiryFields prefix="rq" nameValue={f.name} />
+      <div class="enq-compact"><EnquiryFields prefix="rq" nameValue={f.name} /></div>
 
       <div class="preview" aria-live="polite" hidden={!ready}>
         <span class="eyebrow">WhatsApp will open with</span>
@@ -120,14 +120,24 @@ const alt = altPhone(settings);
   .layout { display: grid; gap: 36px; padding-block: 18px 0; }
   .form { display: flex; flex-direction: column; gap: 22px; max-width: 560px; }
   .col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 10px; }
-  .pair .year { grid-column: 1 / -1; }
-  @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  /* Make, model and a narrow year on one row; very small phones put the year under them. */
+  .pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 72px; gap: 14px 10px; }
+  .pair .year .input { padding-inline: 10px; text-align: center; }
+  @media (max-width: 339px) {
+    .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pair .year { grid-column: 1 / -1; }
+    .pair .year .input { text-align: left; padding-inline: 14px; }
+  }
+  /* Your details in two rows: name and mobile, then email. */
+  .enq-compact :global(.enq) { padding-top: 0; }
+  .enq-compact :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 10px; }
+  .enq-compact :global(.enq-field:last-child) { grid-column: 1 / -1; }
+  :global(html:not(.js)) .enq-compact :global(.enq-field:first-child) { grid-column: 1 / -1; }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .opt { color: var(--text-muted); }
   .sel {
-    appearance: none; padding-right: 36px;
-    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat;
+    appearance: none; padding-right: 30px; text-overflow: ellipsis;
+    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 8px center / 16px no-repeat;
   }
   textarea.input { line-height: 1.45; resize: vertical; min-height: 96px; }
   .mono-in { font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; letter-spacing: 0; }
@@ -161,7 +171,6 @@ const alt = altPhone(settings);
     .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 56px; }
     .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; max-width: none; align-items: start; }
     .pair { grid-template-columns: 1fr 1fr 0.6fr; }
-    .pair .year { grid-column: auto; }
     .col-you :global(.enq) { border-top: 0; padding-top: 0; }
     .col-you :global(.enq legend) { margin-bottom: 0; padding-bottom: 14px; }
   }

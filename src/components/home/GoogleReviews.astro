@@ -6,9 +6,9 @@
  *
  * Data: src/content/reviews.ts only. REAL reviews only: never invent, reword or "fix" one.
  *
- * Motion: a ticker. The cards glide sideways in a seamless loop (transform only). Hover, focus
- * or an open card pauses it; a finger or mouse drag moves it by hand and it carries on after a
- * moment. With prefers-reduced-motion (or no JS) it is a plain swipeable row.
+ * Motion: a ticker. The cards glide sideways in a seamless loop (transform only). It keeps moving
+ * on hover; a deliberate tap on a card stops it (tap again to restart), as do an open card and
+ * keyboard focus; a finger or mouse drag moves it by hand and it carries on. With prefers-reduced-motion (or no JS) it is a plain swipeable row.
  * Script: src/scripts/reviews-row.ts.
  */
 import Icon from '../Icon.astro';
@@ -53,7 +53,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       </a>
     </div>
 
-    <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google reviews. Hover, focus or touch to pause; arrow keys move between reviews.">
+    <div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google reviews. Tap a review to stop the row; arrow keys move between reviews.">
       <ul class="grv-list" role="list">
         {reviews.map((r) => (
           <li class="grv-card">
