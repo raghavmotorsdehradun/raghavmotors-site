@@ -20,6 +20,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .cars import Cars, Fit, norm
+from . import present
 
 CAT = Path(__file__).resolve().parent.parent
 OUT = CAT / "out"
@@ -704,8 +705,10 @@ def run() -> dict:
                     rest = w0.capitalize() + rest[len(w0):]
                 name = f"{p['brand']} {rest[0].upper()}{rest[1:]}"
             with_cars = first["sub"] not in ("Bulbs", "LED Bulbs")
-            full = compose(name, fits, with_cars=with_cars)
-            slug = slugify(full if len(g) > 1 or not p.get("part_number") else f"{full} {p['part_number']}")
+            full = compose(name, fits, with_cars=with_cars)       # old long name: used only to tell products apart
+            sspecs = present.site_specs(p, first["sub"], None)
+            shown = present.title(name, p, first["sub"], sspecs)
+            slug = slugify(shown if len(g) > 1 or not p.get("part_number") else f"{shown} {p['part_number']}")
             base, n = slug, 2
             while slug in used_slugs:
                 slug = f"{base}-{n}"
@@ -727,15 +730,15 @@ def run() -> dict:
                                "ece_category", "size_inches", "voltage", "power", "frequency_hz", "oem_approvals", "position")}
             any_car = first["sub"] in ANY_CAR_SUBS and not fits
             products.append({
-                "id": p["key"], "slug": slug, "name": full, "_base": name, "_fits": fits, "_cars": with_cars, "brand": p["brand"], "genuine": bool(p.get("genuine")),
+                "id": p["key"], "slug": slug, "name": shown, "_full": full, "_base": name, "_fits": fits, "_cars": with_cars, "brand": p["brand"], "genuine": bool(p.get("genuine")),
                 "category": first["cat"], "subcategory": first["sub"],
                 "part_number": None if multi else p.get("part_number"),
                 "alt_part_numbers": sorted(set(alt))[:10],
                 "option_name": ("Pack size" if k[0] == "pack" else "Side") if multi else None,
                 "variants": variants if multi else [],
                 "single_label": variants[0]["label"] if not multi and variants[0]["label"] and k[0] == "pack" else None,
-                "description": facts(p, specs),
-                "specs": specs,
+                "description": present.description(shown, p, first["sub"], sspecs, len(fits)),
+                "specs": sspecs,
                 "fits": [[f.make, f.model, f.year_from, f.year_to, f.note] for f in fits],
                 "any_car": bool(any_car or p.get("fits_all_cars")) and not fits,
                 "universal": bool(p.get("fits_all_cars")) and not fits,
@@ -745,23 +748,19 @@ def run() -> dict:
             })
 
     # ---------------------------------------------------------------- no two products with the same name
-    counts = Counter(pr["name"] for pr in products)
-    for pr in products:
-        if counts[pr["name"]] > 1:
-            pass
-    counts = Counter(pr["name"] for pr in products)
+    counts = Counter(pr["_full"] for pr in products)
     seen_n: Counter = Counter()
     for pr in products:
-        if counts[pr["name"]] > 1:
-            seen_n[pr["name"]] += 1
-            if seen_n[pr["name"]] > 1:
+        if counts[pr["_full"]] > 1:
+            seen_n[pr["_full"]] += 1
+            if seen_n[pr["_full"]] > 1:
                 if not pr["part_number"] and not pr["variants"]:
-                    first_id = next(q["id"] for q in products if q["name"] == pr["name"])
+                    first_id = next(q["id"] for q in products if q["_full"] == pr["_full"])
                     keymap[pr["id"]] = {"product_id": first_id, "variant_key": None, "note": "same product listed by two sources"}
                     pr["_gone"] = True
     products = [pr for pr in products if not pr.get("_gone")]
     for pr in products:
-        del pr["_base"], pr["_fits"], pr["_cars"]
+        del pr["_base"], pr["_fits"], pr["_cars"], pr["_full"]
 
     # ---------------------------------------------------------------- write
     makes = []

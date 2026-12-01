@@ -180,12 +180,13 @@ export function createSupabaseSource(): DataSource {
       const res = await db
         .from('products')
         .select(
-          'id, code, name, slug, category_id, brand_id, part_number, alt_part_numbers, description, stock, is_universal, is_featured, featured_order, updated_at, brands(name, is_oem), categories(id, name, slug, parent:parent_id(id, name, slug)), product_images(path_full, path_thumb, width, height, alt, sort_order), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))',
+          'id, code, name, slug, category_id, brand_id, part_number, alt_part_numbers, description, specs, stock, is_universal, is_featured, featured_order, updated_at, brands(name, is_oem), categories(id, name, slug, parent:parent_id(id, name, slug)), product_images(path_full, path_thumb, width, height, alt, sort_order), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))',
         )
         .eq('slug', slug)
         .maybeSingle();
       type Row = ListRow & {
         description: string | null;
+        specs: Record<string, string | number | null> | null;
         alt_part_numbers: string[];
         brands: { name: string; is_oem: boolean } | null;
         categories: { id: string; name: string; slug: string; parent: { id: string; name: string; slug: string } | null };
@@ -197,6 +198,7 @@ export function createSupabaseSource(): DataSource {
       return {
         ...toSummary(r),
         description: r.description,
+        specs: r.specs ?? {},
         altPartNumbers: r.alt_part_numbers ?? [],
         brandIsOem: r.brands?.is_oem ?? false,
         category: { id: r.categories.id, name: r.categories.name, slug: r.categories.slug },

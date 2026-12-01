@@ -1,23 +1,19 @@
 ---
-/** Part number and shop code, set in the brand face with tabular figures. variant "box": the product
- *  page's spec pair (label above value, hairline between); "inline": plain (lists). */
-interface Props { value: string | null; code?: string; variant?: 'box' | 'inline'; label?: boolean }
-const { value, code, variant = 'inline', label = true } = Astro.props;
+/** Part number, set in the brand face with tabular figures. variant "box": the product page (label above
+ *  value); "inline": plain. The RM shop code is never shown to customers (kept in the database only). */
+interface Props { value: string | null; variant?: 'box' | 'inline'; label?: boolean }
+const { value, variant = 'inline', label = true } = Astro.props;
 ---
-{variant === 'box' ? (
+{value && (variant === 'box' ? (
   <span class="pn-box">
-    {value ? <span class="mono">{label && <span class="lbl">Part no.</span>}{value}</span> : null}
-    {code && <span class="mono code">{label && <span class="lbl">Shop code</span>}{code}</span>}
+    <span class="mono">{label && <span class="lbl">Part no.</span>}{value}</span>
   </span>
 ) : (
-  <span class="pn mono">{value ? <>{label && 'Part no. '}{value}</> : null}{value && code ? ' · ' : ''}{code}</span>
-)}
+  <span class="pn mono">{label && 'Part no. '}{value}</span>
+))}
 <style>
   .pn { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
   .pn-box { display: inline-flex; flex-wrap: wrap; gap: 8px 28px; align-self: flex-start; }
   .pn-box .mono { display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
-  .pn-box .mono + .mono { padding-left: 28px; border-left: 1px solid var(--line-strong); }
   .lbl { font-size: 13px; font-weight: 400; color: var(--text-muted); }
-  /* RM code: the shop's own code, the one lime touch on the product page */
-  .pn-box .code { color: var(--accent); }
 </style>

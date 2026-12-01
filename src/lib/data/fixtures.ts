@@ -212,6 +212,7 @@ export function createFixtureSource(): DataSource {
       return {
         ...summary(p),
         description: p.description,
+        specs: (p as { specs?: Record<string, string | number | null> }).specs ?? {},
         altPartNumbers: p.alt_part_numbers,
         brandIsOem: brand?.is_oem ?? false,
         category: { id: c.id, name: c.name, slug: c.slug },

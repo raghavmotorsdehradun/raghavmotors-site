@@ -31,7 +31,7 @@ type RawFit = [number, number | null, number | null, string | null];
 type RawProduct = [
   string, string, string, number, number, string | null, string[], string | null,
   [string | null, string | null][], string | null, number, number | null, RawFit[], string | null,
-  [string, string, number] | null,
+  [string, string, number] | null, Record<string, string> | undefined,
 ];
 const data = JSON.parse(raw) as { makes: RawMake[]; cats: RawCat[]; brands: string[]; notes: string[]; products: RawProduct[] };
 
@@ -336,6 +336,7 @@ export function createCatalogueSource(): DataSource {
       return {
         ...sm,
         description: p.r[9],
+        specs: p.r[15] ?? {},
         altPartNumbers: p.r[6],
         brandIsOem: (p.r[10] & 4) === 4,
         category: { id: sub.id, name: sub.name, slug: sub.slug },

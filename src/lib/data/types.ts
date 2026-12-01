@@ -64,8 +64,13 @@ export interface ProductSummary {
   photoNote?: string | null;
 }
 
+/** Maker's facts as a flat object: { warranty: "36 months", voltage: "12 V", ... }. Empty or null fields are
+ *  not shown. Labels and display order live in src/lib/specs.ts; unknown keys still show, labelled from the key. */
+export type ProductSpecs = Record<string, string | number | null>;
+
 export interface ProductDetail extends ProductSummary {
   description: string | null;
+  specs: ProductSpecs;
   altPartNumbers: string[];
   brandIsOem: boolean;
   category: { id: string; name: string; slug: string };

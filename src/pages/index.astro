@@ -15,7 +15,6 @@ import CategoryBand from '../components/home/CategoryBand.astro';
 import CategoryArt from '../components/home/CategoryArt.astro';
 import Icon from '../components/Icon.astro';
 import PartImage from '../components/PartImage.astro';
-import PartNumber from '../components/PartNumber.astro';
 import FitmentChips from '../components/FitmentChips.astro';
 import StockLabel from '../components/StockLabel.astro';
 import { getData } from '../lib/data';
@@ -134,7 +133,6 @@ const svcIcon = (name: string) =>
                 {featured.brand && <span class="brand">{featured.brand}</span>}
                 <span class="fname">{featured.name}</span>
               </div>
-              <PartNumber value={featured.partNumber} code={featured.partNumber ? undefined : featured.code} label />
               <FitmentChips fitments={featured.fitments} universal={featured.isUniversal} max={2} />
               <StockLabel stock={featured.stock} settings={settings} size="sm" />
             </div>

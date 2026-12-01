@@ -27,7 +27,7 @@ insert into public.shop_settings (
   'Parts supplied 24x7 on call or WhatsApp',
   'In stock',
   'Available on order',
-  'Hi Raghav Motors, I''m interested in {name} (Part no. {part_number}, code {code}) for my {car}. {link}',
+  'Hi Raghav Motors, I''m interested in {name} (Part no. {part_number}) for my {car}. {link}',
   -- Links given by the owner on 28 Nov 2026 (map link updated in review round 2).
   'https://maps.app.goo.gl/DxaD2XCvkRdXesK8A',
   'https://share.google/Of6qn0ZFUJcKalFS8',

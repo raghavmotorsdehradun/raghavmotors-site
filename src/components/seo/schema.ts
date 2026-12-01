@@ -61,13 +61,12 @@ export function breadcrumbSchema(crumbs: Crumb[]): Json {
   };
 }
 
-/** Product without offers. sku = RM code, mpn = part number. */
+/** Product without offers. mpn = part number (the RM shop code is not published). */
 export function productSchema(p: ProductDetail, path: string): Json {
   const out: Json = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    sku: p.code,
     url: absoluteUrl(path),
   };
   if (p.partNumber) out.mpn = p.partNumber;

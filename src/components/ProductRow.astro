@@ -19,7 +19,7 @@ const more = p.isUniversal ? 0 : Math.max(0, names.length - 3);
   <PartImage image={p.thumb} eager={eager} class="thumb" />
   <span class="body">
     <span class="name">{p.name}</span>
-    <span class="meta mono">{[p.partNumber, p.brand].filter(Boolean).join(' · ') || p.code}</span>
+    {p.brand && <span class="meta mono">{p.brand}</span>}
     {fits && <span class="fits">{fits}{more > 0 && ` +${more}`}</span>}
     {!fits && p.fitNote && <span class="fits">{p.fitNote}</span>}
     {p.options && p.options.values.length > 1 && <span class="fits">{p.options.values.length} {p.options.name.toLowerCase()} options</span>}

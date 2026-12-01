@@ -130,7 +130,7 @@ export function createDemoData(): AdminData {
         let slug = slugify(input.name) || 'product';
         for (let n = 2; products.some((p) => p.slug === slug); n++) slug = `${slugify(input.name)}-${n}`;
         const p: Product = {
-          ...input, id: uid(), code, slug, part_numbers_norm: '', search_text: '',
+          specs: {}, ...input, id: uid(), code, slug, part_numbers_norm: '', search_text: '',
           created_at: nowIso(), updated_at: nowIso(), deleted_at: null,
         };
         products.push(p);

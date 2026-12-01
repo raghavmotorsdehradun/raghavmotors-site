@@ -1,9 +1,10 @@
 /**
  * Type-ahead and count endpoint for search.
- *   GET /api/search?q=brake pad            -> { items: [{ code, name, slug, partNumber, thumb }], more }  (max 6)
+ *   GET /api/search?q=brake pad            -> { items: [{ name, slug, meta, thumb }], more }  (max 6)
  *   GET /api/search?q=..&model=..&count=1  -> { count, more }  (filter sheet "Show N parts", counted up to 60)
  * Optional filters, all slugs: category, brand, model. Same rules as /search (RLS shows live parts only).
  */
+import { shortMake } from '../../lib/format';
 import type { APIRoute } from 'astro';
 import { getData } from '../../lib/data';
 import { cleanQuery, resolveFilters } from '../../components/catalogue/lib';
@@ -35,13 +36,12 @@ export const GET: APIRoute = async ({ url }) => {
       offset: 0,
     });
     if (count) return new Response(JSON.stringify({ count: res.items.length, more: res.hasMore }), { headers: HEADERS });
-    const items = res.items.map((p) => ({
-      code: p.code,
-      name: p.name,
-      slug: p.slug,
-      partNumber: p.partNumber,
-      thumb: p.thumb?.src ?? null,
-    }));
+    // meta: the car makers it fits ("Fits Honda, Maruti +3"). Part numbers stay on the product page.
+    const items = res.items.map((p) => {
+      const makers = [...new Set(p.fitments.map((f) => shortMake(f.make)))];
+      const meta = p.isUniversal ? 'Fits all cars' : makers.length ? `Fits ${makers.slice(0, 2).join(', ')}${makers.length > 2 ? ` +${makers.length - 2}` : ''}` : '';
+      return { name: p.name, slug: p.slug, meta, thumb: p.thumb?.src ?? null };
+    });
     return new Response(JSON.stringify({ items, more: res.hasMore }), { headers: HEADERS });
   } catch {
     return new Response(JSON.stringify({ items: [], more: false, error: true }), { status: 500, headers: { ...HEADERS, 'Cache-Control': 'no-store' } });
