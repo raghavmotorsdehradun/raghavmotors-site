@@ -64,7 +64,7 @@ export function stockLabel(stock: StockStatus, s: Pick<ShopSettings, 'stock_labe
 
 /**
  * Address as shown on the page (owner, 29 Nov 2026): street, bazaar and landmark only.
- * People know it is Dehradun; the full address stays in meta, the privacy page and the map link.
+ * People know it is Dehradun; the full address stays in meta and the map link.
  */
 export function shortAddress(s: Pick<ShopSettings, 'address'>): string {
   return s.address.replace(/,\s*Dehradun\b.*$/i, '').trim();
