@@ -96,7 +96,7 @@ const long = !!p && p.name.length > 48;
             <StockLabel stock={p.stock} settings={settings} size="md" />
           </div>
 
-          <div class="actions">
+          <div class="actions" data-own-contact>
             <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} />
             <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
           </div>

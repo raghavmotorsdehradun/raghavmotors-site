@@ -2,6 +2,8 @@
 /**
  * Fixed bottom bar on every public page (phone and tablet): Ask on WhatsApp (solid green) +
  * Call the shop (solid warm white). Desktop: the header carries both, so the bar goes.
+ * Pages with their own WhatsApp/Call buttons mark them data-own-contact: the bar slides away
+ * while those are on screen, so the same two buttons never show twice.
  */
 import ContactLink from './ContactLink.astro';
 import { GENERAL_MESSAGE } from '../lib/whatsapp';
@@ -37,7 +39,25 @@ const { settings, text = GENERAL_MESSAGE, productId = null } = Astro.props;
     .contact-bar { grid-template-columns: auto minmax(0, 1fr); gap: 6px; padding-inline: 8px; }
     .contact-bar :global(.btn-wa), .contact-bar :global(.btn-call) { font-size: 14px; padding: 0 8px; }
   }
+  .contact-bar { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 0s; }
+  .contact-bar.is-tucked { transform: translateY(110%); visibility: hidden; transition: transform 220ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 220ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-bar, .contact-bar.is-tucked { transition: none; }
+  }
   @media (min-width: 1024px) {
     .contact-bar { display: none; }
   }
 </style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.contact-bar');
+  const own = document.querySelectorAll<HTMLElement>('[data-own-contact]');
+  if (bar && own.length && 'IntersectionObserver' in window) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      bar.classList.toggle('is-tucked', seen.size > 0);
+    }, { rootMargin: '0px 0px -40px 0px' });
+    own.forEach((el) => io.observe(el));
+  }
+</script>

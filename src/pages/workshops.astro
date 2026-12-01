@@ -50,7 +50,7 @@ const steps = [
     <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
       <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
       <p class="status" data-send-status role="status" aria-live="polite"></p>
-      <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
+      <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} stroke={1.8} /><span data-send-label>Send your list on WhatsApp</span>
       </a>
       <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
