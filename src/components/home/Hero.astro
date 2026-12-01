@@ -352,9 +352,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* Lights on: the decorative layers fade in just after the first paint, so the headline (the LCP
      element) is painted on its own first and never waits for the drawing. Fill mode is backwards
      only, so the scroll script's inline opacity takes over once the fade has ended. */
-  /* Blank screen first (owner, 1 Dec 2026): only the car shows while it drives in. The room light,
-     grain and floor lines come up as it brakes, with the words and the header. */
-  .light, .grain { animation: lights-on 1s ease-out 1.3s backwards; }
+  /* (owner, 1 Dec 2026) The room light and grain are there from the start; only the lines (floor
+     lines, ground line, leaders) wait until the car has braked, with the words and the header. */
+  .light, .grain { animation: lights-on 0.9s ease-out 0.05s backwards; }
   .floor { animation: lights-on 0.9s ease-out 1.35s backwards; }
   .stage { animation: lights-on 0.4s ease-out 0.1s backwards; }
   .hero :global(.hero-band) { animation: lights-on 1s ease-out 1.6s backwards; }
