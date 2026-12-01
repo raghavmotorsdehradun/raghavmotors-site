@@ -12,6 +12,7 @@ import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
 import NavLoader from '../components/NavLoader.astro';
 import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
+import { shortAddress } from '../lib/format';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { businessSchema } from '../components/seo/schema';
 import type { EnquirySource, ShopSettings } from '../lib/data/types';
@@ -48,7 +49,7 @@ interface Props {
 const {
   settings,
   title,
-  description = `${settings.shop_name}, ${settings.address}. Car parts, accessories and batteries. ${settings.hours_text}. ${settings.supply_note}.`,
+  description = `${settings.shop_name}, ${shortAddress(settings)}, Dehradun. Car parts, accessories and batteries. ${settings.hours_text}.`,
   path = Astro.url.pathname,
   ogImage = '/og-default.png',
   ogType = 'website',
