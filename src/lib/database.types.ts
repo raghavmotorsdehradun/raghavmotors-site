@@ -232,7 +232,7 @@ export type Database = {
       products: {
         Row: {
           id: string;
-          /** Shop code shown to customers: RM1001, RM1002 ... */
+          /** Shop code for the shop's own use (admin, WhatsApp lookups). Not shown on the public site. */
           code: string;
           name: string;
           slug: string;
@@ -241,6 +241,8 @@ export type Database = {
           part_number: string | null;
           alt_part_numbers: string[];
           description: string | null;
+          /** Maker's facts, flat { key: "display value" }; null/empty fields are not shown. */
+          specs: Record<string, string | number | null>;
           stock: Database['public']['Enums']['stock_status'];
           is_universal: boolean;
           is_featured: boolean;
@@ -265,6 +267,7 @@ export type Database = {
           part_number?: string | null;
           alt_part_numbers?: string[];
           description?: string | null;
+          specs?: Record<string, string | number | null>;
           stock?: Database['public']['Enums']['stock_status'];
           is_universal?: boolean;
           is_featured?: boolean;
@@ -286,6 +289,7 @@ export type Database = {
           part_number?: string | null;
           alt_part_numbers?: string[];
           description?: string | null;
+          specs?: Record<string, string | number | null>;
           stock?: Database['public']['Enums']['stock_status'];
           is_universal?: boolean;
           is_featured?: boolean;

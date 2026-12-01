@@ -172,6 +172,11 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
   font-size: 16px; /* 16px: no iOS zoom */
 }
 .input::placeholder { color: var(--text-muted); opacity: 1; }
+.input.sel {
+  appearance: none; padding-right: 32px; text-overflow: ellipsis; cursor: pointer;
+  background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center / 16px no-repeat;
+}
+.input.sel:disabled { cursor: default; }
 .input:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
 
 /* Section rhythm */

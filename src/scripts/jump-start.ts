@@ -8,12 +8,16 @@ import { jumpMessage, mapsLink, type JumpFields } from '../components/jump/messa
 import { withEnquiry } from '../components/enquiry/message';
 import { waHref } from '../lib/whatsapp';
 import { bindDetails, openWhatsApp, sendEnquiry } from './enquiry';
+import { bindModelField } from './model-field';
 
 export { openWhatsApp };
 
 const val = (form: HTMLFormElement, n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '';
+/** Two controls share the name "model" (list and text box); the enabled one counts. */
+const modelOf = (form: HTMLFormElement) =>
+  form.querySelector<HTMLInputElement | HTMLSelectElement>('[name="model"]:not(:disabled)')?.value.trim() ?? '';
 const fieldsOf = (form: HTMLFormElement): JumpFields => ({
-  make: val(form, 'make'), model: val(form, 'model'), area: val(form, 'area'), loc: val(form, 'loc'),
+  make: val(form, 'make'), model: modelOf(form), area: val(form, 'area'), loc: val(form, 'loc'),
   batteryBrand: val(form, 'bb'), batteryAge: val(form, 'ba'),
 });
 
@@ -25,8 +29,6 @@ export function buildJumpMessage(form: HTMLFormElement): string {
 const form = document.querySelector<HTMLFormElement>('[data-jump-form]');
 if (form) {
   const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
-  const make = $<HTMLSelectElement>('#make');
-  const list = $<HTMLDataListElement>('#models');
   const area = $<HTMLInputElement>('#area');
   const loc = $<HTMLInputElement>('input[name="loc"]');
   const locate = $<HTMLButtonElement>('[data-locate]');
@@ -37,7 +39,6 @@ if (form) {
   const sendStatus = $<HTMLElement>('[data-send-status]');
   const preview = $<HTMLElement>('[data-preview]');
   const send = $<HTMLAnchorElement>('[data-send]');
-  const models: Record<string, string[]> = JSON.parse(form.dataset.models || '{}');
   const wa = form.dataset.wa || '';
   const details = bindDetails($<HTMLElement>('[data-enq-fields]'));
 
@@ -59,10 +60,7 @@ if (form) {
   };
   const idle = () => { locate.disabled = false; locate.removeAttribute('aria-busy'); locate.querySelector('span')!.textContent = 'Use my location'; };
 
-  make.addEventListener('change', () => {
-    list.replaceChildren(...(models[make.value] ?? []).map((n) => Object.assign(document.createElement('option'), { value: n })));
-    update();
-  });
+  bindModelField(form, () => update());
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => { e.preventDefault(); send.click(); }); // Enter sends, like the green button
 

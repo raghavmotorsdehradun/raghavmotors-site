@@ -1,22 +1,67 @@
 ---
-/** "Fits these cars": every fitment row, hairline list (MockProduct). */
-import { fitmentLong } from '../../lib/format';
+/**
+ * "Fits these cars", grouped by car maker. Each maker is a closed row ("Honda · 7 models") that opens
+ * to its models, so a part that fits 60 cars stays a short list. One maker only: open from the start.
+ */
+import Icon from '../Icon.astro';
+import { fitmentShort, shortMake } from '../../lib/format';
 import type { Fitment } from '../../lib/data/types';
 interface Props { fitments: Fitment[]; universal: boolean }
 const { fitments, universal } = Astro.props;
+
+const groups = new Map<string, { make: string; rows: { model: string; detail: string }[] }>();
+for (const f of fitments) {
+  const g = groups.get(f.makeSlug) ?? { make: f.make, rows: [] };
+  const model = f.model ?? `All ${shortMake(f.make)} cars`;
+  const years = f.model ? fitmentShort(f).slice(f.model.length).trim() : '';
+  const detail = [years, f.note].filter(Boolean).join(', ');
+  if (!g.rows.some((r) => r.model === model && r.detail === detail)) g.rows.push({ model, detail });
+  groups.set(f.makeSlug, g);
+}
+const list = [...groups.entries()].sort((a, b) => a[1].make.localeCompare(b[1].make));
+const models = (n: number) => `${n} ${n === 1 ? 'model' : 'models'}`;
 ---
 {(universal || fitments.length > 0) && (
   <section class="fits" id="fits" aria-labelledby="fits-h">
     <h2 id="fits-h" class="h2">{universal && fitments.length === 0 ? 'Fits' : 'Fits these cars'}</h2>
-    <ul role="list">
-      {universal && <li>Fits all cars</li>}
-      {fitments.map((f) => <li>{fitmentLong(f)}</li>)}
+    <ul role="list" class="makes">
+      {universal && <li class="all">Fits all cars</li>}
+      {list.map(([slug, g]) => (
+        <li>
+          <details open={list.length === 1} data-make={slug}>
+            <summary>
+              <span class="make">{g.make}</span>
+              <span class="count">{models(new Set(g.rows.map((r) => r.model)).size)}</span>
+              <Icon name="chevron-down" size={18} class="chev" />
+            </summary>
+            <ul role="list" class="models">
+              {g.rows.map((r) => <li><span>{r.model}</span>{r.detail && <span class="detail">{r.detail}</span>}</li>)}
+            </ul>
+          </details>
+        </li>
+      ))}
     </ul>
   </section>
 )}
 <style>
   .fits { scroll-margin-top: calc(var(--header-h) + 8px); }
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 6px; }
-  ul { border-top: var(--rule); }
-  li { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: var(--rule); font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+  .makes { border-top: var(--rule); }
+  .makes > li { border-bottom: var(--rule); }
+  .all { display: flex; align-items: center; min-height: 52px; font-size: 16px; }
+  summary {
+    display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0;
+    cursor: pointer; list-style: none; font-size: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .make { font-weight: 500; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .count { font-size: 14px; color: var(--text-muted); white-space: nowrap; }
+  summary :global(.chev) { flex-shrink: 0; color: var(--text-2); transition: transform var(--dur, 200ms) var(--ease-out, ease); }
+  details[open] summary :global(.chev) { transform: rotate(180deg); }
+  summary:hover .make { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .models { padding: 0 0 12px 14px; border-left: 1px solid var(--line-strong); margin: 0 0 12px 2px; }
+  .models li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 0; font-size: 15px; line-height: 1.3; color: var(--text); }
+  .detail { font-size: 13px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { summary :global(.chev) { transition: none; } }
 </style>

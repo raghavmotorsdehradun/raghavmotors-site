@@ -74,7 +74,7 @@ const noResults = hasQuery && items.length === 0;
 const heading = q ? `Results for “${q}”` : 'Parts';
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 ---
-<Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number, RM code or car." noindex>
+<Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number or car." noindex>
   <section class="wrap top">
     <h1 class="sr-only">{q ? `Results for ${q}` : 'Search parts'}</h1>
     <SearchBox q={q} model={carKey} autofocus={!q && !filtered} />

@@ -4,6 +4,7 @@
  * visible, not deleted, has at least one photo and its category (and parent) is visible.
  */
 import { imageUrl } from '../config';
+import { carChoices } from './types';
 import type {
   CategoryNode,
   CategoryRow,
@@ -172,6 +173,13 @@ export function createFixtureSource(): DataSource {
     async getMakes() {
       return makesWithModels();
     },
+    async getCarsWithParts() {
+      const n = new Map<string, number>();
+      for (const p of live()) {
+        for (const id of new Set(fitmentsOf(p.id).map((f) => f.model_id).filter((x): x is string => !!x))) n.set(id, (n.get(id) ?? 0) + 1);
+      }
+      return carChoices(makesWithModels(), n);
+    },
     async getHomeMakes() {
       return SAMPLE_MAKES.filter((m) => m.show_on_home).sort(bySort);
     },
@@ -217,6 +225,7 @@ export function createFixtureSource(): DataSource {
       return {
         ...summary(p),
         description: p.description,
+        specs: (p as { specs?: Record<string, string | number | null> }).specs ?? {},
         altPartNumbers: p.alt_part_numbers,
         brandIsOem: brand?.is_oem ?? false,
         category: { id: c.id, name: c.name, slug: c.slug },

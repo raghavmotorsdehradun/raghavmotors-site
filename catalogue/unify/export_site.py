@@ -2,9 +2,10 @@
 
     python -m unify.export_site
 Row layout (see src/lib/data/catalogue.ts, which reads it):
+  specs = {key: display value} from unify/present.py (null fields left out); labels live in src/lib/specs.ts
   product = [id, slug, name, brandIdx, subIdx, partNumber, altPartNumbers, optionName, [[label, partNumber]...],
              description, flags(1 any car, 2 fits all cars, 4 genuine), fitNote, [[modelIdx, yearFrom, yearTo, note]...], singleLabel,
-             photo]   photo = null or [fullUrl, thumbUrl, 1 if the photo is shared by a product family else 0]
+             photo, specs]   photo = null or [fullUrl, thumbUrl, 1 if the photo is shared by a product family else 0]
 Photos come from out/images.json (written by the image thread); only verified entries are used.
 """
 import json
@@ -73,7 +74,8 @@ def run():
                       p["part_number"], p["alt_part_numbers"], p["option_name"],
                       [[v["label"], v["part_number"]] for v in p["variants"]], p["description"], flags,
                       nidx[fn] if fn else None,
-                      [[midx[(f[0], f[1])], f[2], f[3], f[4]] for f in p["fits"]], p.get("single_label"), photo(p)])
+                      [[midx[(f[0], f[1])], f[2], f[3], f[4]] for f in p["fits"]], p.get("single_label"), photo(p),
+                      p.get("specs") or {}])
         with_photo += 1 if prods[-1][14] else 0
     out = {"makes": makes, "cats": cats, "brands": brands, "notes": notes, "products": prods}
     SITE.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

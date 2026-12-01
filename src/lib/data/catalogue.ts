@@ -9,6 +9,7 @@
  */
 import raw from './catalogue.gen.json?raw';
 import { SAMPLE_SETTINGS } from './sample-data';
+import { carChoices } from './types';
 import type {
   BrandRow,
   CarMakeRow,
@@ -33,7 +34,7 @@ type RawFit = [number, number | null, number | null, string | null];
 type RawProduct = [
   string, string, string, number, number, string | null, string[], string | null,
   [string | null, string | null][], string | null, number, number | null, RawFit[], string | null,
-  [string, string, number] | null,
+  [string, string, number] | null, Record<string, string> | undefined,
 ];
 const data = JSON.parse(raw) as { makes: RawMake[]; cats: RawCat[]; brands: string[]; notes: string[]; products: RawProduct[] };
 
@@ -327,6 +328,12 @@ function makesWithModels(): MakeWithModels[] {
   return MAKES.map((m) => ({ ...m, models: MODELS.filter((x) => x.make_id === m.id).map(({ makeName: _a, makeSlug: _b, aliases: _c, count: _d, ...row }) => row) }));
 }
 
+const CAR_CHOICES = (() => {
+  const n = new Map<string, number>();
+  for (const p of PRODUCTS) for (const mi of p.models) { const id = MODELS[mi]!.id; n.set(id, (n.get(id) ?? 0) + 1); }
+  return carChoices(makesWithModels(), n);
+})();
+
 export const CATALOGUE_SIZE = PRODUCTS.length;
 
 export function createCatalogueSource(): DataSource {
@@ -352,6 +359,9 @@ export function createCatalogueSource(): DataSource {
     async getMakes() {
       return makesWithModels();
     },
+    async getCarsWithParts() {
+      return CAR_CHOICES;
+    },
     async getHomeMakes() {
       return MAKES.filter((m) => m.show_on_home);
     },
@@ -359,10 +369,16 @@ export function createCatalogueSource(): DataSource {
       return makesWithModels().find((m) => m.slug === s) ?? null;
     },
     async getFeatured(limit = 8) {
-      // One well-known item from each of the first categories, linked to common cars.
+      // One item from each category, and only items with their own verified photo (never a
+      // drawing or a shared family photo), so the home page shows real products. Categories that
+      // read well as a photo come first; within one, the item linked to the most cars wins.
+      const FIRST = [/batter/, /light/, /electric/, /brake/, /oil/, /wiper/, /ignition/];
+      const rank = (c: CategoryRow) => { const i = FIRST.findIndex((re) => re.test(c.slug)); return i < 0 ? FIRST.length : i; };
+      const ownPhoto = (p: P) => !!p.r[14] && p.r[14][2] === 0;
       const out: P[] = [];
-      for (const c of CATS) {
-        const hit = PRODUCTS.find((p) => inCat(p, c) && (p.r[12].length > 2 || p.r[8].length > 1));
+      for (const c of [...CATS].sort((a, b) => rank(a) - rank(b) || a.sort_order - b.sort_order)) {
+        let hit: P | null = null;
+        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || p.r[12].length > hit.r[12].length)) hit = p;
         if (hit) out.push(hit);
         if (out.length >= limit) break;
       }
@@ -386,6 +402,7 @@ export function createCatalogueSource(): DataSource {
       return {
         ...sm,
         description: p.r[9],
+        specs: p.r[15] ?? {},
         altPartNumbers: p.r[6],
         brandIsOem: (p.r[10] & 4) === 4,
         category: { id: sub.id, name: sub.name, slug: sub.slug },

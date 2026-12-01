@@ -14,7 +14,8 @@ export function productLinks(settings: ShopSettings, p: ProductDetail) {
   // Exactly one fitment row: say that car. Otherwise no car until the visitor picks one.
   const only = p.fitments.length === 1 ? p.fitments[0] : undefined;
   const car = only ? fitmentCar(only) : null;
-  const vars = { name: p.name, code: p.code, part_number: p.partNumber, link };
+  // The RM shop code stays out of the message: the customer sees it, and the link already names the part.
+  const vars = { name: p.name, code: null, part_number: p.partNumber, link };
   const text = buildMessage(settings.whatsapp_template, { ...vars, car });
   return {
     text,
@@ -26,10 +27,10 @@ export function productLinks(settings: ShopSettings, p: ProductDetail) {
 
 /** "Not sure it fits? Ask us with your car number": names the part and asks for the registration number. */
 export function fitQuestion(settings: ShopSettings, p: ProductDetail): string {
-  const ids = [p.partNumber ? `Part no. ${p.partNumber}` : null, `code ${p.code}`].filter(Boolean).join(', ');
+  const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
   const link = absoluteUrl(routes.product(p.slug));
   return waHref(
     settings.whatsapp,
-    `Hi Raghav Motors, will ${p.name} (${ids}) fit my car? ${link}\nMy car number:`,
+    `Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}\nMy car number:`,
   );
 }

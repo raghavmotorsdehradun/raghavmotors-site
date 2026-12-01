@@ -1,0 +1,46 @@
+---
+/**
+ * Model on the enquiry forms (request a part, jump start). A styled select like Car make, filled
+ * with the models of the chosen make that have parts in the catalogue, most-stocked first (see
+ * DataSource.getCarsWithParts). "Other model", or make "Other", swaps it for a text box in the
+ * same spot; only the visible control is enabled, so exactly one "model" value is submitted.
+ * src/scripts/model-field.ts refills the list when the make changes.
+ */
+import type { CarChoice } from '../../lib/data/types';
+
+interface Props {
+  cars: CarChoice[];
+  make: string;
+  model: string;
+  maxlength?: number;
+}
+const { cars, make, model, maxlength = 60 } = Astro.props;
+const models = cars.find((c) => c.name === make)?.models ?? [];
+const typed = make === 'Other' || (model !== '' && !models.includes(model));
+---
+<div class="field" data-model-field data-models={JSON.stringify(Object.fromEntries(cars.map((c) => [c.name, c.models])))}>
+  <label class="field-label" for="model">Model</label>
+  <select id="model" name="model" class="input sel" data-model-select hidden={typed} disabled={typed}>
+    <option value="">Choose</option>
+    {models.map((n) => <option value={n} selected={n === model}>{n}</option>)}
+    {make && make !== 'Other' && <option value="__other">Other model</option>}
+  </select>
+  <input
+    id="model-text"
+    name="model"
+    class="input"
+    value={typed ? model : ''}
+    placeholder="Your car model"
+    aria-label="Model"
+    maxlength={maxlength}
+    autocomplete="off"
+    autocapitalize="words"
+    data-model-text
+    hidden={!typed}
+    disabled={!typed}
+  />
+</div>
+<style>
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .input[hidden] { display: none; }
+</style>

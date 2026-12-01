@@ -9,6 +9,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../database.types';
 import { SUPABASE_ANON_KEY, SUPABASE_URL, imageUrl } from '../config';
+import { carChoices } from './types';
 import type {
   BrandRow,
   CarMakeRow,
@@ -160,6 +161,24 @@ export function createSupabaseSource(): DataSource {
       return (must(res, 'brands') as BrandRow[]).sort(bySort);
     },
     getMakes: makesWithModels,
+    async getCarsWithParts() {
+      // RLS only returns fitments of live products, so hidden or deleted products never count.
+      // PostgREST caps a response at 1000 rows: read in pages.
+      const seen = new Set<string>();
+      const n = new Map<string, number>();
+      for (let from = 0; ; from += 1000) {
+        const res = await db.from('product_fitments').select('product_id, model_id').not('model_id', 'is', null).order('id').range(from, from + 999);
+        const rows = must(res, 'product_fitments') as { product_id: string; model_id: string | null }[];
+        for (const r of rows) {
+          const key = `${r.product_id}|${r.model_id}`;
+          if (!r.model_id || seen.has(key)) continue;
+          seen.add(key);
+          n.set(r.model_id, (n.get(r.model_id) ?? 0) + 1);
+        }
+        if (rows.length < 1000) break;
+      }
+      return carChoices(await makesWithModels(), n);
+    },
     async getHomeMakes() {
       const res = await db.from('car_makes').select('id, name, slug, logo_path, show_on_home, sort_order').eq('show_on_home', true).order('sort_order');
       return (must(res, 'car_makes') as CarMakeRow[]).sort(bySort);
@@ -194,12 +213,13 @@ export function createSupabaseSource(): DataSource {
       const res = await db
         .from('products')
         .select(
-          'id, code, name, slug, category_id, brand_id, part_number, alt_part_numbers, description, stock, is_universal, is_featured, featured_order, updated_at, brands(name, is_oem), categories(id, name, slug, parent:parent_id(id, name, slug)), product_images(path_full, path_thumb, width, height, alt, sort_order), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))',
+          'id, code, name, slug, category_id, brand_id, part_number, alt_part_numbers, description, specs, stock, is_universal, is_featured, featured_order, updated_at, brands(name, is_oem), categories(id, name, slug, parent:parent_id(id, name, slug)), product_images(path_full, path_thumb, width, height, alt, sort_order), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))',
         )
         .eq('slug', slug)
         .maybeSingle();
       type Row = ListRow & {
         description: string | null;
+        specs: Record<string, string | number | null> | null;
         alt_part_numbers: string[];
         brands: { name: string; is_oem: boolean } | null;
         categories: { id: string; name: string; slug: string; parent: { id: string; name: string; slug: string } | null };
@@ -211,6 +231,7 @@ export function createSupabaseSource(): DataSource {
       return {
         ...toSummary(r),
         description: r.description,
+        specs: r.specs ?? {},
         altPartNumbers: r.alt_part_numbers ?? [],
         brandIsOem: r.brands?.is_oem ?? false,
         category: { id: r.categories.id, name: r.categories.name, slug: r.categories.slug },

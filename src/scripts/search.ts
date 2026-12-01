@@ -4,7 +4,7 @@
  */
 import { routes } from '../lib/routes';
 
-interface Item { code: string; name: string; slug: string; partNumber: string | null; thumb: string | null }
+interface Item { name: string; slug: string; meta: string; thumb: string | null }
 
 const input = document.querySelector<HTMLInputElement>('[data-search-input]');
 const list = document.querySelector<HTMLUListElement>('[data-search-list]');
@@ -31,7 +31,7 @@ if (input && list) {
       const a = document.createElement('a');
       a.href = routes.product(it.slug); a.tabIndex = -1;
       const n = document.createElement('span'); n.className = 'sg-name'; n.textContent = it.name;
-      const m = document.createElement('span'); m.className = 'sg-meta'; m.textContent = it.partNumber ?? it.code;
+      const m = document.createElement('span'); m.className = 'sg-meta'; m.textContent = it.meta;
       a.append(n, m); li.append(a); list.append(li);
     });
     const all = document.createElement('li');

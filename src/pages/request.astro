@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
+import ModelField from '../components/enquiry/ModelField.astro';
 import PhotoPicker from '../components/enquiry/PhotoPicker.astro';
 import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { getData } from '../lib/data';
@@ -17,12 +18,12 @@ import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 
 const data = getData();
-const [settings, makes] = await Promise.all([data.getSettings(), data.getMakes()]);
+const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
 const sp = Astro.url.searchParams;
 const get = (k: string, max = 120) => (sp.get(k) ?? '').trim().slice(0, max);
 const f = {
   make: get('make'),
-  model: get('model'),
+  model: get('model', 60).replace(/^__other$/, ''),
   year: get('year', 4).replace(/\D/g, ''),
   part: get('part', 600) || get('q', 600) || get('category', 600),
   pn: get('pn', 60),
@@ -31,8 +32,6 @@ const f = {
 const message = withEnquiry(requestMessage(f), { name: f.name });
 const ready = f.part.length > 0;
 const sendHref = ready ? waHref(settings.whatsapp, message) : '#part';
-const modelsByMake = Object.fromEntries(makes.map((m) => [m.name, m.models.map((x) => x.name)]));
-const listModels = modelsByMake[f.make] ?? [];
 const submitted = sp.has('make') || sp.has('part') || sp.has('model');
 const alt = altPhone(settings);
 ---
@@ -53,7 +52,6 @@ const alt = altPhone(settings);
       class="form"
       data-request-form
       data-wa={settings.whatsapp}
-      data-models={JSON.stringify(modelsByMake)}
     >
       <div class="col col-car">
       <div class="pair">
@@ -61,23 +59,19 @@ const alt = altPhone(settings);
           <label class="field-label" for="make">Car make</label>
           <select id="make" name="make" class="input sel">
             <option value="">Choose</option>
-            {makes.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+            {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
             <option value="Other" selected={f.make === 'Other'}>Other</option>
           </select>
         </div>
-        <div class="field">
-          <label class="field-label" for="model">Model</label>
-          <input id="model" name="model" class="input" value={f.model} list="models" maxlength="60" autocomplete="off" autocapitalize="words" />
-          <datalist id="models">{listModels.map((n) => <option value={n} />)}</datalist>
-        </div>
+        <ModelField cars={cars} make={f.make} model={f.model} />
         <div class="field year">
           <label class="field-label" for="year">Year</label>
-          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="2018" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
         </div>
       </div>
       <div class="field">
         <label class="field-label" for="part">Part you need</label>
-        <textarea id="part" name="part" class="input" rows="3" maxlength="600" required aria-describedby="part-err">{f.part}</textarea>
+        <textarea id="part" name="part" class="input" rows="3" maxlength="600" placeholder="e.g. Front brake pads" required aria-describedby="part-err">{f.part}</textarea>
         <p id="part-err" class="err" role="alert" hidden>Tell us which part you need.</p>
       </div>
       <input id="pn" name="pn" type="hidden" value={f.pn} />
@@ -135,10 +129,6 @@ const alt = altPhone(settings);
   :global(html:not(.js)) .enq-compact :global(.enq-field:first-child) { grid-column: 1 / -1; }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .opt { color: var(--text-muted); }
-  .sel {
-    appearance: none; padding-right: 30px; text-overflow: ellipsis;
-    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 8px center / 16px no-repeat;
-  }
   textarea.input { line-height: 1.45; resize: vertical; min-height: 96px; }
   .mono-in { font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; letter-spacing: 0; }
   .help { margin-top: 8px; font-size: var(--t-small); line-height: 1.4; color: var(--text-muted); }
