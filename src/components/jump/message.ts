@@ -1,7 +1,7 @@
 /**
- * Jump-start WhatsApp message, shared by the server render (no-JS) and src/scripts/jump-start.ts.
+ * Jump start WhatsApp message, shared by the server render (no-JS) and src/scripts/jump-start.ts.
  * Pure. Empty parts are left out; nothing here ever blocks sending.
- *   Hi Raghav Motors, I need jump-start help.
+ *   Hi Raghav Motors, I need a jump start.
  *   Car: Maruti Suzuki Swift.
  *   Location: https://maps.google.com/?q=30.316500,78.032200
  *   Battery: Exide, 3 years.
@@ -33,7 +33,7 @@ export function jumpMessage(v: JumpFields): string {
   const where = loc && area ? `${loc} (${area})` : loc || area;
   const battery = [clean(v.batteryBrand, 60), clean(v.batteryAge, 40)].filter(Boolean).join(', ');
 
-  const lines = ['Hi Raghav Motors, I need jump-start help.'];
+  const lines = ['Hi Raghav Motors, I need a jump start.'];
   if (car) lines.push(`Car: ${car}.`);
   if (where) lines.push(`Location: ${where}`);
   if (battery) lines.push(`Battery: ${battery}.`);

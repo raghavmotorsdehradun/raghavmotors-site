@@ -113,7 +113,7 @@ export function initPhotoPicker(root: HTMLElement): PhotoPickerApi {
     items.splice(at, 1);
     if (it.url) URL.revokeObjectURL(it.url);
     it.li.remove();
-    say(items.length ? '' : 'Photo removed.');
+    say(items.length ? `Photo removed. ${items.length} ${items.length === 1 ? 'photo' : 'photos'} left.` : 'Photo removed.');
     refresh();
     (items[Math.min(at, items.length - 1)]?.li.querySelector('button') ?? add).focus();
   };

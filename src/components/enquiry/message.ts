@@ -11,9 +11,8 @@ export function requestMessage(v: RequestFields): string {
 
 export interface EnquiryExtras {
   name: string;
-  /** Only when the save worked: the shop quotes it, and the admin link opens the enquiry. */
+  /** Only when the save worked: a short reference the shop can quote (never an internal link). */
   ref?: string;
-  adminLink?: string;
   /** Photos chosen on the page: how many, and how many reached the shop's storage. */
   photos?: { tried: number; stored: number };
 }
@@ -24,7 +23,6 @@ export interface EnquiryExtras {
  *   Name: Amit
  *   Photos: 2 sent on the website
  *   Ref: 1E8A40C2
- *   https://<site>/admin/enquiries/?id=<id>
  */
 export function withEnquiry(base: string, x: EnquiryExtras): string {
   const lines = [base];
@@ -36,6 +34,5 @@ export function withEnquiry(base: string, x: EnquiryExtras): string {
     else lines.push('Photos: I will attach them here.');
   }
   if (x.ref) lines.push(`Ref: ${x.ref}`);
-  if (x.adminLink) lines.push(x.adminLink);
   return lines.join('\n');
 }

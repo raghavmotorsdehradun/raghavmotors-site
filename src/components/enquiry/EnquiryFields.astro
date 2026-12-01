@@ -17,8 +17,10 @@ interface Props {
   /** One short line above the fields (optional). */
   hint?: string;
   nameValue?: string;
+  /** false on jump start: an emergency form asks only name and mobile. */
+  email?: boolean;
 }
-const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValue = '' } = Astro.props;
+const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValue = '', email = true } = Astro.props;
 ---
 <fieldset class="enq" data-enq-fields data-required={required ? 'true' : 'false'}>
   <legend class="eyebrow">Your details</legend>
@@ -34,11 +36,11 @@ const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValu
     <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" placeholder="10-digit number" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby={`${prefix}-phone-err`} />
     <p class="enq-err" id={`${prefix}-phone-err`} role="alert" hidden></p>
   </div>
-  <div class="enq-field js-only">
+  {email && <div class="enq-field js-only">
     <label class="field-label" for={`${prefix}-email`}>Email <span class="opt">(optional)</span></label>
     <input class="input" id={`${prefix}-email`} data-enq-email type="email" placeholder="e.g. you@gmail.com" inputmode="email" autocomplete="email" maxlength="120" aria-describedby={`${prefix}-email-err`} />
     <p class="enq-err" id={`${prefix}-email-err`} role="alert" hidden></p>
-  </div>
+  </div>}
   </div>
 </fieldset>
 <style>
