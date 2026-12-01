@@ -6,6 +6,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
+import '../styles/type-preview.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
@@ -88,6 +89,8 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- TYPE PREVIEW (temporary): ?type=b|c|d|e switches the type system for this tab, ?type=a returns. See styles/type-preview.css -->
+    <script is:inline>(function(){try{var q=new URLSearchParams(location.search).get('type'),s=sessionStorage,d=document.documentElement;if(q){s.setItem('rm-tp','1');if(/^[b-e]$/.test(q))s.setItem('rm-type',q);else s.removeItem('rm-type')}var t=s.getItem('rm-type');if(t)d.dataset.type=t;if(!s.getItem('rm-tp'))return;document.addEventListener('DOMContentLoaded',function(){var n=document.createElement('nav');n.className='tp-switch';n.setAttribute('aria-label','Type preview');[['a','A'],['b','B'],['c','C'],['d','D'],['e','E']].forEach(function(o){var a=document.createElement('a');a.href=location.pathname+'?type='+o[0];a.textContent=o[1];if((t||'a')===o[0])a.setAttribute('aria-current','true');n.appendChild(a)});document.body.appendChild(n)})}catch(e){}})();</script>
     <meta property="og:site_name" content={settings.shop_name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title ?? settings.shop_name} />
