@@ -4,7 +4,7 @@
  * and spelling exactly (a fragment is fine, a paraphrase is not); list 5-star reviews only,
  * because each card shows 5 stars; NO aggregateRating in JSON-LD (self-serving review markup
  * is against Google's rules). Emojis are left out of the quotes on the owner's request (29 Nov 2026);
- * that is the only change allowed to a review's text. Shown on the home page by components/home/GoogleReviews.astro.
+ * that is the only change allowed to a review's text. Shown on the home and contact pages by components/home/GoogleReviews.astro, mixed with Justdial.
  * To update: change rating/count/asOf, or add a { name, quote } entry. Nothing else needs editing.
  */
 export const googleRating = {
@@ -15,8 +15,11 @@ export const googleRating = {
   linkText: 'Read all reviews on Google',
 } as const;
 
-/** The shop's Justdial profile (owner, 1 Dec 2026). Link only: no Justdial rating is shown. */
+/** The shop's Justdial profile and rating (read from Justdial on 1 Dec 2026: 5.0 from 713 ratings). */
 export const justdial = {
+  rating: '5.0',
+  count: 713,
+  asOf: 'December 2026',
   url: 'https://www.justdial.com/Dehradun/Raghav-Motors-Near-Madhuban-Hotel-And-Vishal-Mega-Mart-Dilaram-Bazar/9999PX135-X135-141121133343-L6R4_BZDET',
   label: 'Justdial',
   linkText: 'Read reviews on Justdial',
@@ -65,4 +68,37 @@ export const reviewExcerpts: readonly ReviewExcerpt[] = [
   { name: "Anubhav Chhabra", when: '2025', quote: "Wonderful experience. You can get every small spare part of most of the car brands. Very good service. Owner is very helpful." },
 ];
 
-export const ratingLine = `${googleRating.rating} on Google from ${googleRating.count} reviews`;
+/**
+ * 5-star Justdial reviews, copied verbatim from the Justdial listing on 1 Dec 2026 (only the 11
+ * newest are readable without signing in). Emojis left out, as for Google. No dates: Justdial
+ * shows "14 Nov" without a year. Left out on purpose: the template-like ones about buying a
+ * vehicle, mileage, interiors or insurance cover (wrong for a parts shop), one comparing with
+ * "other shops", and repeats. Sunil Madan's is an exact fragment (it goes on about insurance).
+ */
+export const justdialExcerpts: readonly ReviewExcerpt[] = [
+  { source: 'justdial', name: "Rishu Kanojia", quote: "I bought a car battery from Raghav Motors they were very quick and fast they installed car battery less than the market prices and had the best experience for my car keep up the good work" },
+  { source: 'justdial', name: "Kallu Padwala", quote: "Great shop with variety of amaron and Exide battery at this shop great owner and service and home service also available" },
+  { source: 'justdial', name: "Sunil Madan", quote: "I recently had an excellent experience at Raghav Motors! The knowledgeable staff guided me through the selection process, ensuring I found the perfect vehicle parts. Booking was quick and hassle-free, plus they offer genuine parts at reasonable prices." },
+  { source: 'justdial', name: "Pankaj Chamola", quote: "Best car battery shop all over dehradun at best prices in dehradun" },
+  { source: 'justdial', name: "Kuldeep Naithani", quote: "I had a great experience with Raghav Motors, a vehicle products company. They offer top-grade products that are very high quality. I was happy to learn that they provide a warranty for their products, which shows they care about customer satisfaction. Overall, my interaction with Raghav Motors was excellent. I felt confident in their products and appreciated the good service they provided." },
+];
+
+/** Google and Justdial mixed for the scrolling row: the Justdial cards spread evenly through the
+ *  Google ones (Google first), so the two sources keep taking turns. Nothing is dropped. */
+export const mixedReviews: readonly ReviewExcerpt[] = (() => {
+  const g = [...reviewExcerpts];
+  const j = [...justdialExcerpts];
+  if (!j.length) return g;
+  const step = g.length / j.length;
+  const out: ReviewExcerpt[] = [];
+  let gi = 0;
+  j.forEach((r, i) => {
+    const upto = Math.max(1, Math.round(step * (i + 1) - step / 2));
+    while (gi < upto && gi < g.length) out.push(g[gi++]!);
+    out.push(r);
+  });
+  while (gi < g.length) out.push(g[gi++]!);
+  return out;
+})();
+
+export const ratingLine = `${googleRating.rating} on Google from ${googleRating.count} reviews, ${justdial.rating} on Justdial from ${justdial.count} ratings`;
