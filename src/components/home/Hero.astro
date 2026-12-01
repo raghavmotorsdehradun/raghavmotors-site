@@ -27,6 +27,7 @@ import Icon from '../Icon.astro';
 import { CAR_LINES, KNOCKOUT, SPANNER, REAR_WHEEL, FRONT_WHEEL } from './car-geometry';
 import { routes } from '../../lib/routes';
 import { mapsHref } from '../../lib/format';
+import { delivery } from '../../content/shop';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings; tree: CategoryNode[] }
@@ -177,6 +178,15 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     </div>
     <p class="hours"><span>{s.hours_text}.</span><span>{s.supply_note}.</span></p>
   </div>
+
+  <!-- Desktop only (1024+): four shop facts along the foot of the hero, over the reflection,
+       so the space under the words is not empty. Replaces the hours line in the copy there. -->
+  <ul class="facts wrap" aria-label="At the shop">
+    <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text}</span></li>
+    <li><span class="fk">Parts 24x7</span><span class="fv">{s.supply_note}</span></li>
+    <li><span class="fk">Delivery</span><span class="fv">{delivery.short.replace(/\.$/, '')}</span></li>
+    <li><a class="fx" href={routes.jumpStart}><span class="fk">Jump start <Icon name="bolt" size={13} /></span><span class="fv">Car won't start? Get help <Icon name="arrow-right" size={15} class="fgo" /></span></a></li>
+  </ul>
 </section>
 
 <style>
@@ -230,6 +240,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .nw { white-space: nowrap; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   .acts.desk, .hours.desk { display: none; }
+  .facts { display: none; }
   .foot { position: absolute; left: 0; right: 0; bottom: calc(var(--bar-h) + 24px); z-index: 3; display: flex; flex-direction: column; gap: 14px; }
   .foot .btn-primary { background: rgba(11, 11, 12, 0.72); }
   /* hours and the 24x7 line on one line, split by a lime dot; they wrap at the dot only if a phone is too narrow */
@@ -414,6 +425,25 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   @media (min-width: 1024px) and (max-width: 1199px) {
     .hero { --pw: 46vw; --pl: calc(100% - var(--pw) - 2vw); }
   }
+  @media (min-width: 1024px) {
+    .hours.desk { display: none; }
+    .facts {
+      position: absolute; left: 0; right: 0; bottom: 40px; z-index: 3;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px;
+      margin: 0 auto; list-style: none;
+    }
+    .facts li { min-width: 0; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+    .facts .fk, .facts .fv { display: flex; align-items: center; gap: 6px; }
+    .fk { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .fk :global(svg) { color: var(--accent); }
+    .fv { font-size: 15px; color: var(--text); line-height: 1.35; }
+    .fx { color: inherit; text-decoration: none; display: block; }
+    .fx :global(.fgo) { color: var(--accent); transition: transform var(--dur) var(--ease-out); }
+    @media (hover: hover) { .fx:hover .fv { color: var(--accent); } .fx:hover :global(.fgo) { transform: translateX(3px); } }
+    .facts { animation: rise-in 0.7s var(--ease-out) 1.86s backwards; }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) { .facts { gap: 0 24px; } .fv { font-size: 14px; } }
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .facts { animation: none; } }
   @media (min-width: 1200px) {
     .hero { --cx: calc(100% - var(--pw) / 2 - 3vw); }
     .hero { --t-hero: 80px; --tr-hero: -2px; --pw: 48vw; --pl: calc(100% - var(--pw) - 3vw); --g: 72%; }
