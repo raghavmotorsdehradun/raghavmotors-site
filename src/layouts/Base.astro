@@ -6,6 +6,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
+import '../styles/type.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
@@ -87,7 +88,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:site_name" content={settings.shop_name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title ?? settings.shop_name} />

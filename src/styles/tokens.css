@@ -8,34 +8,35 @@
  * passes 4.5:1 on every surface step (--bg .. --surface-3); --line / --line-strong are decorative.
  */
 
-/* Archivo (Omnibus-Type, SIL OFL), one variable file: weight 400-700, width 100-125%.
-   Option A "Showroom" (30 Nov 2026): one family, the personality comes from its width.
-   Body and UI at width 100%, display headings at --wd-display. Part numbers and codes use the
-   same face with tabular figures (no monospace). Subset to Latin; the rupee sign is separate. */
+/* Saira (Omnibus-Type, SIL OFL), one variable file: weight 400-700, width 75-100%.
+   Type round 4 "Pit Lane" (1 Dec 2026): headings in condensed bold capitals (width --wd-display),
+   body and UI at width 100%, labels in small spaced capitals. Part numbers use the same face with
+   tabular figures. Subset to Latin (scripts/subset-fonts.py); the rupee sign is separate.
+   The heading/label treatment lives in styles/type.css. */
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Saira';
   font-style: normal;
   font-weight: 400 700;
-  font-stretch: 100% 125%;
+  font-stretch: 75% 100%;
   font-display: swap;
-  src: url('/fonts/archivo-var.woff2') format('woff2');
+  src: url('/fonts/saira-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Saira';
   font-style: normal;
   font-weight: 400 700;
-  font-stretch: 100% 125%;
+  font-stretch: 75% 100%;
   font-display: swap;
-  src: url('/fonts/archivo-rupee.woff2') format('woff2');
+  src: url('/fonts/saira-rupee.woff2') format('woff2');
   unicode-range: U+20B9;
 }
-/* Metric-matched fallback so the swap does not shift the layout much. */
+/* Fallback tuned so the swap does not shift the layout much. */
 @font-face {
-  font-family: 'Archivo Fallback';
+  font-family: 'Saira Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Roboto');
-  size-adjust: 104%;
-  ascent-override: 88%;
-  descent-override: 21%;
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 28%;
 }
 
 :root {
@@ -104,13 +105,13 @@
   --focus-on-dark: var(--accent);
 
   /* ---- type ---- */
-  --font-sans: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
+  --font-sans: 'Saira', 'Saira Fallback', system-ui, sans-serif;
   /* No monospace any more: codes and part numbers use the brand face with tabular figures.
      Kept as a name so existing rules keep working; pair it with --num where digits line up. */
   --font-mono: var(--font-sans);
   --num: tabular-nums;
-  /* width axis: display headings run a little wide (the Showroom look), text stays normal */
-  --wd-display: 112%;
+  /* width axis: display headings run condensed (Pit Lane), text stays normal */
+  --wd-display: 75%;
   --wd-label: 100%;
   --w-display: 500;
 
