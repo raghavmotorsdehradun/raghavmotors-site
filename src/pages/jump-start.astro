@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
+import FormStep from '../components/enquiry/FormStep.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import ModelField from '../components/enquiry/ModelField.astro';
 import { withEnquiry } from '../components/enquiry/message';
@@ -74,75 +75,90 @@ const facts = [
       data-jump-form
       data-wa={settings.whatsapp}
     >
-      <div class="col-car">
-        <div class="pair">
-          <div class="field">
-            <label class="field-label" for="make">Car make</label>
-            <select id="make" name="make" class="input sel">
-              <option value="">Choose make</option>
-              {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
-              <option value="Other" selected={f.make === 'Other'}>Other</option>
-            </select>
-          </div>
-          <ModelField cars={cars} make={f.make} model={f.model} />
-        </div>
-
-        <fieldset class="fuel">
-          <legend class="field-label">Fuel type</legend>
-          <div class="chips">
-            {FUEL_TYPES.map((x) => (
-              <label class="chip"><input type="radio" name="fuel" value={x} checked={f.fuel === x} /><span>{x}</span></label>
-            ))}
-          </div>
-        </fieldset>
-
-        <div class="field">
-          <label class="field-label" for="area">Area or landmark</label>
-          <div class="area-row">
-            <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="off" autocapitalize="words" aria-describedby="loc-status" />
-            <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)} aria-label="Use my location">
-              <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
-            </button>
-          </div>
-          <input type="hidden" name="loc" value={f.loc} />
-          <p class="loc-added js-only" data-loc-added tabindex="-1" hidden={!f.loc}>
-            <span class="loc-main"><Icon name="check" size={16} stroke={2} class="ok" /><strong>Location added</strong><button type="button" class="remove" data-loc-remove>Remove</button></span>
-            <span class="loc-line mono" data-loc-line>{f.loc}</span>
-          </p>
-          <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
-        </div>
-
-        <details class="battery" open={batteryOpen}>
-          <summary><span>Battery details (optional)</span><Icon name="chevron-down" size={18} class="chev" /></summary>
+      <div class="steps">
+        <FormStep n={1} title="Your car" id="st-car">
           <div class="pair">
             <div class="field">
-              <label class="field-label" for="bb">Battery brand</label>
-              <input id="bb" name="bb" class="input" value={f.batteryBrand} placeholder="e.g. Amaron" autocomplete="off" autocapitalize="words" />
+              <label class="field-label" for="make">Car make</label>
+              <select id="make" name="make" class="input sel">
+                <option value="">Choose make</option>
+                {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+                <option value="Other" selected={f.make === 'Other'}>Other</option>
+              </select>
             </div>
-            <div class="field">
-              <label class="field-label" for="ba">Battery age</label>
-              <input id="ba" name="ba" class="input" value={f.batteryAge} placeholder="e.g. 3 years" autocomplete="off" />
+            <ModelField cars={cars} make={f.make} model={f.model} />
+          </div>
+
+          <fieldset class="fuel">
+            <legend class="field-label">Fuel type</legend>
+            <div class="chips">
+              {FUEL_TYPES.map((x) => (
+                <label class="chip"><input type="radio" name="fuel" value={x} checked={f.fuel === x} /><span>{x}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        </FormStep>
+
+        <FormStep n={2} title="Where you are" id="st-where">
+          <div class="field">
+            <label class="field-label" for="area">Area or landmark</label>
+            <div class="area-row">
+              <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="off" autocapitalize="words" aria-describedby="loc-status" />
+              <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)} aria-label="Use my location">
+                <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
+              </button>
+            </div>
+            <input type="hidden" name="loc" value={f.loc} />
+            <p class="loc-added js-only" data-loc-added tabindex="-1" hidden={!f.loc}>
+              <span class="loc-main"><Icon name="check" size={16} stroke={2} class="ok" /><strong>Location added</strong><button type="button" class="remove" data-loc-remove>Remove</button></span>
+              <span class="loc-line mono" data-loc-line>{f.loc}</span>
+            </p>
+            <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
+          </div>
+        </FormStep>
+
+        <details class="fstep battery" open={batteryOpen}>
+          <summary class="fstep-head">
+            <span class="fstep-n" aria-hidden="true">03</span>
+            <span class="fstep-t">Battery details</span>
+            <span class="fstep-tag">Optional</span>
+            <Icon name="chevron-down" size={18} class="chev" />
+          </summary>
+          <div class="fstep-body">
+            <div class="pair">
+              <div class="field">
+                <label class="field-label" for="bb">Battery brand</label>
+                <input id="bb" name="bb" class="input" value={f.batteryBrand} placeholder="e.g. Amaron" autocomplete="off" autocapitalize="words" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="ba">Battery age</label>
+                <input id="ba" name="ba" class="input" value={f.batteryAge} placeholder="e.g. 3 years" autocomplete="off" />
+              </div>
             </div>
           </div>
         </details>
         {/* Desktop (two-column layout, 900px+) shows the battery fields open; phones keep them folded. Inline so it runs before paint, with no jump. */}
         <script is:inline>if(matchMedia('(min-width: 900px)').matches){var b=document.querySelector('details.battery');if(b)b.open=true;}</script>
+
+        <FormStep n={4} title="Your details" id="st-you" class="you">
+          <EnquiryFields prefix="js" required={false} nameValue={name} showLegend={false} />
+        </FormStep>
       </div>
 
-      <div class="col-send">
-        <div class="enq-compact"><EnquiryFields prefix="js" required={false} nameValue={name} /></div>
-
-        <div class="preview" hidden aria-hidden="true"><span class="msg" data-preview>{message}</span></div>
-
-        <p class="status send-status" data-send-status role="status" aria-live="polite"></p>
-        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="jump_start" target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={22} stroke={1.8} /><span>Send on WhatsApp</span>
-        </a>
-        <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Add these details to the message'}</button>
-        <div class="call-list" aria-label="Or call">
-          <ContactLink channel="call" source="jump_start" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-          {alt && <ContactLink channel="call" source="jump_start" phone={alt} label={`Call ${displayPhone(alt)}`} />}
-        </div>
+      <div class="side">
+        <FormStep n={5} title="Send" id="st-send" class="send-step">
+          <div class="preview" hidden aria-hidden="true"><span class="msg" data-preview>{message}</span></div>
+          <p class="status send-status" data-send-status role="status" aria-live="polite"></p>
+          <a id="send" class="btn-wa send" href={sendHref} data-send data-tap="whatsapp" data-source="jump_start" target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={22} stroke={1.8} /><span>Send on WhatsApp</span>
+          </a>
+          <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Add these details to the message'}</button>
+          <div class="or" aria-hidden="true"><span>or call</span></div>
+          <div class="call-list" aria-label="Or call">
+            <ContactLink channel="call" source="jump_start" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+            {alt && <ContactLink channel="call" source="jump_start" phone={alt} label={`Call ${displayPhone(alt)}`} />}
+          </div>
+        </FormStep>
       </div>
     </form>
   </div>
@@ -170,8 +186,10 @@ const facts = [
   .mark { width: 6px; height: 6px; background: var(--text-muted); flex-shrink: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .form { display: grid; gap: 16px; padding-block: 18px 24px; }
-  .col-car, .col-send { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  /* Owner, 1 Dec 2026: numbered panels (car, place, battery, details, send) with clear breaks.
+     Phones: one stack. Desktop: the panels on the left, Send and Call in a sticky column. */
+  .form { display: grid; gap: 14px; padding-block: 18px 32px; }
+  .steps, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   @media (max-width: 359px) { .pair { grid-template-columns: minmax(0, 1fr); } }
   .field { display: flex; flex-direction: column; min-width: 0; }
@@ -205,25 +223,24 @@ const facts = [
   .status { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
   .status:empty { display: none; }
 
-  .battery { border-top: var(--rule); border-bottom: var(--rule); }
-  .battery summary {
-    display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer;
-    list-style: none; font-weight: 500;
-  }
+  /* Battery: the panel head is the summary; folded on phones, open on desktop. */
+  .battery summary { list-style: none; cursor: pointer; align-items: center; min-height: 28px; }
   .battery summary::-webkit-details-marker { display: none; }
-  .battery :global(.chev) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out); }
+  .battery:not([open]) { padding-bottom: 4px; }
+  .battery:not([open]) summary { border-bottom-color: transparent; margin-bottom: 0; }
+  .battery :global(.chev) { color: var(--text-muted); flex-shrink: 0; transition: transform var(--dur) var(--ease-out); }
   .battery[open] :global(.chev) { transform: rotate(180deg); }
-  .battery .pair { padding-bottom: 14px; }
+  .battery summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (hover: hover) { .battery summary:hover .fstep-t { color: var(--accent); } }
 
-  /* Details: name and mobile side by side, email under them; no heading rule. */
-  .enq-compact :global(.enq) { border-top: 0; padding-top: 0; }
-  .enq-compact :global(.enq legend) { margin-bottom: 8px; }
-  .enq-compact :global(.enq-body) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
-
+  /* Details: name and mobile side by side, email under them. */
+  :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
+  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; }
   /* A wrapped "(optional)" label must not push its box lower than its neighbour's. */
-  .enq-compact :global(.enq-field) { justify-content: flex-end; }
-  .enq-compact :global(.enq-field:last-child) { grid-column: 1 / -1; }
+  :global(.fstep.you) :global(.enq-field) { justify-content: flex-end; }
+  :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
 
+  .send-step :global(.fstep-body) { gap: 12px; }
   .preview[hidden] { display: none; }
   .send { min-height: 58px; font-size: 18px; gap: 10px; }
   .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
@@ -234,8 +251,10 @@ const facts = [
   :global(html.js) .js-only { display: flex; }
   :global(html.js) .js-only[hidden] { display: none; }
 
+  .or { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .call-list :global(.btn-call) { min-height: 48px; font-size: 15px; padding-inline: 8px; }
+  .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
   @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (max-width: 480px) {
@@ -248,9 +267,15 @@ const facts = [
     .facts { flex-direction: column; gap: 8px; padding-bottom: 6px; }
     .fact dd { font-size: 17px; }
     .form {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(40px, 6vw, 96px); padding-block: 32px 40px; align-items: start;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+      gap: 20px clamp(24px, 3vw, 40px); align-items: start; padding-block: 32px 80px;
     }
-    .col-send { padding: 24px; background: var(--surface-1); border: 1px solid var(--line); }
+    .steps { gap: 20px; }
+    .side { position: sticky; top: calc(var(--header-h) + 20px); }
+    .call-list { grid-template-columns: 1fr; }
+    .call-list :global(.btn-call) { min-height: 56px; font-size: 16px; }
+  }
+  @media (min-width: 1200px) {
+    .form { grid-template-columns: minmax(0, 760px) minmax(340px, 400px); justify-content: space-between; }
   }
 </style>

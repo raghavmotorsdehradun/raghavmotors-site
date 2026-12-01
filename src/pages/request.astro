@@ -8,6 +8,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
+import FormStep from '../components/enquiry/FormStep.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import ModelField from '../components/enquiry/ModelField.astro';
 import PhotoPicker from '../components/enquiry/PhotoPicker.astro';
@@ -45,7 +46,7 @@ const alt = altPhone(settings);
     <h1 class="t-page">Request a part</h1>
   </div>
 
-  <div class="wrap layout">
+  <div class="wrap">
     <form
       method="get"
       action={`${routes.request}#send`}
@@ -53,89 +54,96 @@ const alt = altPhone(settings);
       data-request-form
       data-wa={settings.whatsapp}
     >
-      <div class="col col-car">
-      <div class="pair">
-        <div class="field">
-          <label class="field-label" for="make">Car make</label>
-          <select id="make" name="make" class="input sel">
-            <option value="">Choose</option>
-            {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
-            <option value="Other" selected={f.make === 'Other'}>Other</option>
-          </select>
-        </div>
-        <ModelField cars={cars} make={f.make} model={f.model} />
-        <div class="field year">
-          <label class="field-label" for="year">Year</label>
-          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="YYYY" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
-        </div>
-      </div>
-      <div class="field">
-        <label class="field-label" for="part">Part you need</label>
-        <textarea id="part" name="part" class="input" rows="3" maxlength="600" placeholder="e.g. Front brake pads" required aria-describedby="part-err">{f.part}</textarea>
-        <p id="part-err" class="err" role="alert" hidden>Tell us which part you need.</p>
-      </div>
-      <input id="pn" name="pn" type="hidden" value={f.pn} />
+      <div class="steps">
+        <FormStep n={1} title="Your car" id="st-car">
+          <div class="pair">
+            <div class="field">
+              <label class="field-label" for="make">Car make</label>
+              <select id="make" name="make" class="input sel">
+                <option value="">Choose</option>
+                {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+                <option value="Other" selected={f.make === 'Other'}>Other</option>
+              </select>
+            </div>
+            <ModelField cars={cars} make={f.make} model={f.model} />
+            <div class="field year">
+              <label class="field-label" for="year">Year</label>
+              <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="YYYY" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+            </div>
+          </div>
+        </FormStep>
 
-      <PhotoPicker />
+        <FormStep n={2} title="The part" id="st-part">
+          <div class="field">
+            <label class="field-label" for="part">Part you need</label>
+            <textarea id="part" name="part" class="input" rows="3" maxlength="600" placeholder="e.g. Front brake pads" required aria-describedby="part-err">{f.part}</textarea>
+            <p id="part-err" class="err" role="alert" hidden>Tell us which part you need.</p>
+          </div>
+          <input id="pn" name="pn" type="hidden" value={f.pn} />
+          <PhotoPicker />
+        </FormStep>
+
+        <FormStep n={3} title="Your details" id="st-you" class="you">
+          <EnquiryFields prefix="rq" nameValue={f.name} showLegend={false} />
+        </FormStep>
       </div>
 
-      <div class="col col-you">
-      <div class="enq-compact"><EnquiryFields prefix="rq" nameValue={f.name} /></div>
+      <div class="side">
+        <FormStep n={4} title="Send" id="st-send" class="send-step">
+          <div class="preview" aria-live="polite" hidden={!ready}>
+            <span class="eyebrow">WhatsApp will open with</span>
+            <span class="msg" data-preview>{ready ? message : ''}</span>
+          </div>
+          <div class="actions">
+            <p class="status" data-send-status role="status" aria-live="polite"></p>
+            <a id="send" class="btn-wa send" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
+              <Icon name="whatsapp" size={22} stroke={1.8} /><span data-send-label>Send on WhatsApp</span>
+            </a>
+            <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>
+          </div>
+        </FormStep>
 
-      <div class="preview" aria-live="polite" hidden={!ready}>
-        <span class="eyebrow">WhatsApp will open with</span>
-        <span class="msg" data-preview>{ready ? message : ''}</span>
-      </div>
-
-      <div class="actions">
-        <p class="status" data-send-status role="status" aria-live="polite"></p>
-        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
-          <Icon name="whatsapp" size={22} stroke={1.8} /><span data-send-label>Send on WhatsApp</span>
-        </a>
-        <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>
-      </div>
+        <aside class="after" aria-labelledby="after-h">
+          <h2 id="after-h" class="t-sub">Prefer to talk?</h2>
+          <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
+          <div class="call-list">
+            <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+            {alt && <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />}
+          </div>
+        </aside>
       </div>
     </form>
-
-    <aside class="after" aria-labelledby="after-h">
-      <h2 id="after-h" class="t-sub">Prefer to talk?</h2>
-      <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
-      <div class="call-list">
-        <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-        {alt && <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />}
-      </div>
-    </aside>
   </div>
   <script>import '../scripts/request-form';</script>
 </Base>
 <style>
   .head { padding-block: 20px 0; }
   .head h1 { margin: 0; }
-  .layout { display: grid; gap: 36px; padding-block: 18px 0; }
-  .form { display: flex; flex-direction: column; gap: 22px; max-width: 560px; }
-  .col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  /* Owner, 1 Dec 2026: numbered panels (car, part, details, send) instead of three loose columns.
+     Phones: one stack. Desktop: the panels on the left, Send and the call numbers in a sticky
+     column on the right. The page may scroll; the footer sits below. */
+  .form { display: grid; gap: 14px; padding-block: 18px 32px; }
+  .steps, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   /* Make, model and a narrow year on one row; very small phones put the year under them. */
   .pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 72px; gap: 14px 10px; }
   .pair .year .input { padding-inline: 10px; text-align: center; }
-  @media (max-width: 339px) {
+  @media (max-width: 359px) {
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .pair .year { grid-column: 1 / -1; }
     .pair .year .input { text-align: left; padding-inline: 14px; }
   }
   /* Your details in two rows: name and mobile, then email. */
-  .enq-compact :global(.enq) { padding-top: 0; }
-  .enq-compact :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 10px; }
-  .enq-compact :global(.enq-field:last-child) { grid-column: 1 / -1; }
-  :global(html:not(.js)) .enq-compact :global(.enq-field:first-child) { grid-column: 1 / -1; }
+  :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
+  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; }
+  :global(.fstep.you) :global(.enq-field) { justify-content: flex-end; }
+  :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
+  :global(html:not(.js) .fstep.you) :global(.enq-field:first-child) { grid-column: 1 / -1; }
   .field { display: flex; flex-direction: column; min-width: 0; }
-  .opt { color: var(--text-muted); }
   textarea.input { line-height: 1.45; resize: vertical; min-height: 96px; }
-  .mono-in { font-family: var(--font-mono); font-variant-numeric: var(--num); font-weight: 500; letter-spacing: 0; }
-  .help { margin-top: 8px; font-size: var(--t-small); line-height: 1.4; color: var(--text-muted); }
   .err { margin: 8px 0 0; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--danger); }
   .err[hidden] { display: none; }
   .preview[hidden] { display: none; }
-  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface-1); border: var(--rule); padding: 14px 16px; }
+  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--bg); border: 1px solid var(--line); padding: 14px 16px; }
   .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
   .actions { display: flex; flex-direction: column; gap: 12px; }
   .send { min-height: 64px; font-size: 18px; gap: 10px; }
@@ -146,22 +154,26 @@ const alt = altPhone(settings);
   .nojs-only { display: none; justify-content: center; }
   :global(html:not(.js)) .nojs-only { display: flex; }
 
-  .after { display: flex; flex-direction: column; gap: 10px; max-width: 560px; padding-top: 28px; border-top: var(--rule); }
+  .after { display: flex; flex-direction: column; gap: 10px; padding: 22px 0 0; }
+  .after h2 { margin: 0; }
   .a-t { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-2); }
-  .call-list { display: grid; gap: 10px; margin-top: 6px; }
-  .call-list :global(.btn-call) { min-height: 56px; font-size: 16px; }
+  .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .call-list :global(.btn-call) { min-height: 56px; font-size: 16px; padding-inline: 8px; }
+  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (min-width: 900px) {
-    .head { padding-block: 32px 0; }
-    .layout { grid-template-columns: minmax(0, 560px) minmax(0, 320px); gap: 64px; padding-block: 24px 0; }
-    .after { border-top: 0; border-left: var(--rule); padding: 0 0 0 32px; align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
+    .head { padding-block: 36px 0; }
+    .form {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+      gap: 20px clamp(24px, 3vw, 40px); align-items: start; padding-block: 28px 80px;
+    }
+    .steps { gap: 20px; }
+    .side { gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
+    .after { padding: 4px 4px 0; }
+    .call-list { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 104px; }
   }
-  /* Wide screens: car and part on the left, your details and Send in the middle, calls on the right. */
-  @media (min-width: 1180px) {
-    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 56px; }
-    .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; max-width: none; align-items: start; }
-    .pair { grid-template-columns: 1fr 1fr 0.6fr; }
-    .col-you :global(.enq) { border-top: 0; padding-top: 0; }
-    .col-you :global(.enq legend) { margin-bottom: 0; padding-bottom: 14px; }
+  @media (min-width: 1200px) {
+    .form { grid-template-columns: minmax(0, 760px) minmax(340px, 400px); justify-content: space-between; }
   }
 </style>

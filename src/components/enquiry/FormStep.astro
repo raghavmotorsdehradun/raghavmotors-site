@@ -1,0 +1,41 @@
+---
+/**
+ * One numbered panel on the enquiry forms (Request a part, Jump start): a lime index, a short
+ * title, an optional tag on the right, then the fields. Panels step the surface up from the page
+ * so each group (car, part, place, details, send) reads as its own block on phone and desktop.
+ * Bare on purpose: no helper paragraphs (owner's rule for forms).
+ */
+interface Props {
+  n: number;
+  title: string;
+  /** Small tag on the right of the title, e.g. "Optional". */
+  tag?: string;
+  /** id for the title; the panel is labelled by it. */
+  id: string;
+  class?: string;
+}
+const { n, title, tag, id, class: cls } = Astro.props;
+---
+<section class:list={['fstep', cls]} aria-labelledby={id}>
+  <div class="fstep-head">
+    <span class="fstep-n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+    <h2 class="fstep-t" id={id}>{title}</h2>
+    {tag && <span class="fstep-tag">{tag}</span>}
+  </div>
+  <div class="fstep-body"><slot /></div>
+</section>
+<style is:global>
+  /* Shared by FormStep and the folding Battery panel on Jump start (a <details> with the same parts). */
+  .fstep { min-width: 0; background: var(--surface-1); border: 1px solid var(--line); padding: 18px 16px 20px; }
+  .fstep-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: var(--rule); }
+  .fstep-n { font-variant-numeric: var(--num); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); flex-shrink: 0; }
+  html:root .fstep-t { margin: 0; font-size: 19px; line-height: 1.2; font-weight: 700; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); }
+  .fstep-tag { margin-left: auto; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
+  .fstep-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  /* Phones: each panel runs edge to edge as a band, so the fields keep the full width. */
+  @media (max-width: 599px) {
+    .fstep { margin-inline: calc(-1 * var(--gutter)); border-inline: 0; padding-inline: var(--gutter); }
+  }
+  @media (min-width: 600px) { .fstep { padding: 22px 24px 26px; } .fstep-head { margin-bottom: 20px; } }
+  @media (min-width: 1024px) { .fstep { padding: 26px 28px 30px; } html:root .fstep-t { font-size: 21px; } }
+</style>

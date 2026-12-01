@@ -19,11 +19,13 @@ interface Props {
   nameValue?: string;
   /** false on jump start: an emergency form asks only name and mobile. */
   email?: boolean;
+  /** false when a panel title already says "Your details": the legend stays for screen readers only. */
+  showLegend?: boolean;
 }
-const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValue = '', email = true } = Astro.props;
+const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValue = '', email = true, showLegend = true } = Astro.props;
 ---
 <fieldset class="enq" data-enq-fields data-required={required ? 'true' : 'false'}>
-  <legend class="eyebrow">Your details</legend>
+  <legend class:list={[showLegend ? 'eyebrow' : 'sr-only']}>Your details</legend>
   <div class="enq-body">
   {hint && <p class="enq-hint">{hint}</p>}
   <div class="enq-field">
