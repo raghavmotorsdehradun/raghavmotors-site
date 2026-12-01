@@ -57,8 +57,8 @@ const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 ==
 // links and stand in for the matching service lines, so nothing is said twice.
 type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean };
 const tiles: Tile[] = [{ name: 'Jump start', text: "Car won't start? We come to you, day or night, anywhere in Dehradun.", href: routes.jumpStart, icon: 'bolt', js: true }];
-if (accessories) tiles.push({ name: accessories.name, text: accessories.description || 'Accessories and car care products.', href: routes.category(accessories.slug), icon: 'care' });
-if (batteries) tiles.push({ name: batteries.name, text: batteries.description || 'Battery change and replacement.', href: routes.category(batteries.slug), icon: 'battery' });
+if (accessories) tiles.push({ name: accessories.name, text: accessories.description || 'Mats, rain visors, horns and car care.', href: routes.category(accessories.slug), icon: 'care' });
+if (batteries) tiles.push({ name: batteries.name, text: batteries.description || 'Amaron and Exide batteries, changed for you.', href: routes.category(batteries.slug), icon: 'battery' });
 for (const x of services) {
   if (accessories && /accessor/i.test(x.name)) continue;
   if (batteries && /batter/i.test(x.name)) continue;
@@ -194,10 +194,12 @@ for (const x of services) {
 
   <section class="band cv" data-band aria-labelledby="h-band">
     <div class="wrap band-in">
-      <p class="eyebrow">For workshops and garages</p>
-      <h2 id="h-band" class="b-head" data-band-text>Send us your list. We'll pack it and deliver<span class="accent">.</span></h2>
+      <h2 id="h-band" class="b-head" data-band-text>For workshops and garages<span class="accent">.</span></h2>
       <div class="b-row">
-        <p class="b-copy">WhatsApp your parts list. We check it and pack it. Collect from the shop, or we send it to you.</p>
+        <div class="b-text">
+          <p class="b-sub">Send us your list. We'll pack it and deliver.</p>
+          <p class="b-copy">WhatsApp your parts list. We check it and pack it. Collect from the shop, or we send it to you.</p>
+        </div>
         <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
@@ -358,8 +360,10 @@ for (const x of services) {
   .band { background: var(--surface-1); border-bottom: var(--rule); overflow: hidden; }
   .band-in { padding-top: 48px; padding-bottom: 44px; }
   .band .eyebrow { margin-bottom: 16px; }
-  .b-head { font-weight: 500; font-size: clamp(40px, 11vw, 56px); line-height: 1; letter-spacing: var(--tr-d1); text-wrap: balance; max-width: 15ch; will-change: transform; }
+  .b-head { font-weight: 500; font-size: clamp(40px, 11vw, 56px); line-height: 1; letter-spacing: var(--tr-d1); text-wrap: balance; max-width: 14ch; will-change: transform; }
   .b-row { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 20px; }
+  .b-text { display: flex; flex-direction: column; gap: 8px; }
+  .b-sub { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--text); max-width: 30ch; }
   .b-copy { max-width: 34ch; color: var(--text-2); }
 
   /* ---- request + visit: one compact block ---- */
@@ -416,6 +420,7 @@ for (const x of services) {
     .band .eyebrow { margin-bottom: 24px; }
     .b-row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px; margin-top: 28px; }
     .b-copy { font-size: var(--t-lede); }
+    .b-sub { font-size: 24px; max-width: none; }
 
     .lede { font-size: var(--t-lede); }
   }

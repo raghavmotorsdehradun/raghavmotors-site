@@ -37,10 +37,10 @@ export const delivery = {
  * confirmed the detail; do not add descriptions that are not confirmed.
  */
 export const services = [
-  { name: 'Accessories and car care products', text: null },
-  { name: 'Battery change and replacement', text: null },
-  { name: 'Service and maintenance', text: null },
-  { name: 'Denting and painting', text: null },
+  { name: 'Accessories and car care products', text: 'Mats, rain visors, horns and car care.' },
+  { name: 'Battery change and replacement', text: 'Amaron and Exide batteries, changed for you.' },
+  { name: 'Service and maintenance', text: 'Oil and filter changes, brakes and regular servicing.' },
+  { name: 'Denting and painting', text: 'Dent repair and paintwork after a scrape or knock.' },
   { name: 'Roadside help', text: 'A mechanic and the parts needed when your car is stuck.' },
 ] as const;
 
