@@ -66,7 +66,9 @@ const {
   showBar = true,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${settings.shop_name}` : `${settings.shop_name}, car parts in Dehradun`;
-const canonical = absoluteUrl(path);
+const isNotFound = Astro.response.status === 404;
+// one canonical per page: no trailing slash (except the home page), none at all on a 404
+const canonical = absoluteUrl(path.length > 1 ? path.replace(/\/+$/, '') : path);
 const og = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
 const isDefaultOg = ogImage === '/og-default.png';
 const ogSize = ogImageSize ?? (isDefaultOg ? { width: 1200, height: 630 } : null);
@@ -82,7 +84,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
     {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0B0B0C" />
     <meta name="color-scheme" content="dark" />
