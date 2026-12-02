@@ -229,6 +229,8 @@ def main(argv=None) -> int:
         for b in brands:
             house |= set(RULES["same_house"].get(b, []))
             for s in a["sources"]:
+                if a.get("generic") and any(s.split("://", 1)[-1].startswith(g) for g in RULES.get("generic_sources", [])):
+                    continue   # unbranded photo of the part type from a free-licence library
                 if not source_allowed(b, s):
                     reject.append(f"source is not {b}'s own site or catalogue: {s[:80]}")
                     break

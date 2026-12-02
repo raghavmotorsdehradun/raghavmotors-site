@@ -23,17 +23,24 @@ brand_sources:
   Mobil: [www.mobil.co.in/]
   Optibelt: [mediaplus3.optibelt.com/]
   Philips: [images.philips.com/]
+  Gabriel: [imagepipe/raw/gabriel/]
+  Osram: [look.ams-osram.com/]
+  NGK: [ngk.com.au/wp-content/]
+  Hella: [www.hella.com/techworld/]
   Shell: [www.shell.in/]
-  TVS Girling: [partscatalogue.brakesindia.com/]
+  TVS Girling: [partscatalogue.brakesindia.com/, www.tvsgirling.com/wp-content/]
   Uno Minda: [unomindakart.com/]
-  ZIP: [cache/zip/]
-  Lumax: [cache/groupa/lumax/]
-  Liqui Moly: [cache/liquimoly/]
+  ZIP: [cache/zip/, zipfilters.com/wp-content/uploads/]
+  Lumax: [cache/groupa/lumax/, imagepipe/raw/lumax/]
+  Liqui Moly: [cache/liquimoly/, www.liqui-moly.com/media/]
   # family images (one official brand photo per product type)
   Bosch: [www.boschaftermarket.com/]
   Valeo: [assets-valeo.keepeek.com/]
   Motul: [azupim01.motul.com/]
   Champion: [www.championautoparts.com/]
+
+# Unbranded photos of a part type (family.yaml scope: generic), free licence, no logo visible.
+generic_sources: [upload.wikimedia.org/]
 
 # Names that may appear on a brand's own pack without being "another brand".
 same_house:

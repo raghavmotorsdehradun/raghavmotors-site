@@ -58,6 +58,45 @@ def product_sources(p: dict) -> list[tuple[str, str]]:
     return src
 
 
+SOURCES_FILE = Path(__file__).parent / "sources.jsonl"
+FAMILY_FILE = Path(__file__).parent / "family.yaml"
+
+
+def load_families() -> list[dict]:
+    """family.yaml: one official brand photo per brand + product type (scope: generic = unbranded photo)."""
+    if not FAMILY_FILE.exists():
+        return []
+    import yaml
+    return (yaml.safe_load(FAMILY_FILE.read_text()) or {}).get("families", [])
+
+
+def curated_sources(products: list[dict]) -> list[tuple[str, str, list[dict]]]:
+    """sources.jsonl: {"keys": [product id or stage-1 key, ...], "url": ..., "page": ..., "shows": ...} per line.
+    A catalogue product id stands for every stage-1 key merged into it (out/key-map.json)."""
+    if not SOURCES_FILE.exists():
+        return []
+    by_key = {p["key"]: p for p in products}
+    members: dict[str, list[str]] = defaultdict(list)
+    km = CATALOGUE / "out" / "key-map.json"
+    if km.exists():
+        for k, v in json.loads(km.read_text()).items():
+            if isinstance(v, dict) and v.get("product_id"):
+                members[v["product_id"]].append(k)
+    out = []
+    for line in SOURCES_FILE.read_text().splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        e = json.loads(line)
+        ps = []
+        for k in e["keys"]:
+            for sk in [k, *members.get(k, [])]:
+                if sk in by_key and by_key[sk] not in ps:
+                    ps.append(by_key[sk])
+        if ps:
+            out.append(("url" if e["url"].startswith("http") else "file", e["url"], ps))
+    return out
+
+
 def _resolve_local(ref: str) -> Path | None:
     for cand in (CATALOGUE / ref, CATALOGUE.parent / ref):
         if cand.exists():
@@ -141,21 +180,24 @@ def run_assets(args) -> int:
     for p in products:
         for s in product_sources(p)[: cfg.max_images_per_product]:
             uses[s].append(p)
-    # products with no photo of their own: the brand's family image for that product type, if we have one
-    fam_file = Path(__file__).parent / "family.yaml"
-    family_urls = set()
-    if fam_file.exists():
-        import yaml
-        fam = {}
-        for f in (yaml.safe_load(fam_file.read_text()) or {}).get("families", []):
-            for sc in f["subcategories"]:
-                fam[(f["brand"], sc)] = f["url"]
-        have = {p["key"] for ps in uses.values() for p in ps}
+    # hand-picked photos per product (imagepipe/sources.jsonl, written by the image-sourcing work)
+    for kind, ref, ps in curated_sources(products):
+        for p in ps:
+            if p not in uses[(kind, ref)]:
+                uses[(kind, ref)].append(p)
+    # the brand's family image for that product type, attached to every product of that type as a fallback
+    # (publish shows a product's own verified photo first; the family photo only when it has none)
+    family_urls, generic_urls = set(), set()
+    for f in load_families():
+        u = f["url"]
+        ref = ("url" if u.startswith("http") else "file", u)
         for p in products:
-            u = fam.get((p["brand"], p.get("subcategory")))
-            if u and p["key"] not in have:
-                uses[("url", u)].append(p)
+            if p["brand"] == f["brand"] and p.get("subcategory") in f["subcategories"]:
+                if p not in uses[ref]:
+                    uses[ref].append(p)
                 family_urls.add(u)
+                if f.get("scope") == "generic":
+                    generic_urls.add(u)
     refs = list(uses)
     if args.limit:
         # a spread across brands for trial runs
@@ -199,6 +241,8 @@ def run_assets(args) -> int:
         a["sources"].append(ref)
         if ref in family_urls:
             a["family"] = True
+        if ref in generic_urls:
+            a["generic"] = True
         for p in uses[(kind, ref)]:
             if p["key"] not in a["keys"]:
                 a["keys"].append(p["key"])
@@ -298,7 +342,7 @@ def publish(args) -> int:
                            width=STATIC_FULL, height=STATIC_FULL)
                 wanted.add(aid)
             imgs.append(img)
-        good = [i for i in imgs if i["verified"]]
+        good = sorted((i for i in imgs if i["verified"]), key=lambda i: i["scope"] != "exact")
         result[k] = {"brand": products[k]["brand"], "verified": bool(good),
                      "scope": (good or imgs)[0]["scope"], "images": good or imgs}
     total = 0

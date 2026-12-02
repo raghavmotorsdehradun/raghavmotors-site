@@ -6,8 +6,7 @@ families:
   - Brake Pads
   url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/brakes_4/brake-pad_res_1280x720.webp
   page: https://ap.boschaftermarket.com/in/en/parts/brakes/
-  shows: Bosch brake pad set (four pads), product only, white background; 16:9 canvas,
-    crop to square
+  shows: Bosch brake pad set (four pads), product only, white background; 16:9 canvas, crop to square
   size:
   - 1280
   - 720
@@ -16,8 +15,7 @@ families:
   - Brake Shoes
   url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/brakes_4/brake-shoes_res_1280x720.webp
   page: https://ap.boschaftermarket.com/in/en/parts/brakes/
-  shows: Bosch brake shoes set, product only, white background; 16:9 canvas, crop
-    to square
+  shows: Bosch brake shoes set, product only, white background; 16:9 canvas, crop to square
   size:
   - 1280
   - 720
@@ -26,8 +24,7 @@ families:
   - Wiper Blades
   url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/aerotwin_flat.jpg
   page: https://ap.boschaftermarket.com/in/en/parts/wiper-blades/
-  shows: Bosch Aerotwin flat wiper blade with its pack, white background; 16:9 canvas,
-    crop to square
+  shows: Bosch Aerotwin flat wiper blade with its pack, white background; 16:9 canvas, crop to square
   size:
   - 3200
   - 1800
@@ -36,8 +33,7 @@ families:
   - Brake Pads
   url: https://assets-valeo.keepeek.com/medias/domain8143/media1695/255547-uvsa28xdj1-preview1.png
   page: https://www.valeoservice.com/en-com/passenger-car/car-brakes-and-braking-systems-cars/car-brake-pads-0
-  shows: Valeo Brake Pads box with pad set, transparent background (reflection under
-    pack)
+  shows: Valeo Brake Pads box with pad set, transparent background (reflection under pack)
   size:
   - 574
   - 607
@@ -59,3 +55,129 @@ families:
   size:
   - 760
   - 560
+- brand: Gabriel
+  subcategories:
+  - Shock Absorbers
+  url: imagepipe/raw/gabriel/shock.png
+  page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
+  shows: Gabriel 4W shock absorber, black body, partial blue Gabriel label, white background, no readable part number. Extracted
+    from official catalogue PDF p.13; local file /tmp/claude-0/-home-user/5f536f50-bf61-5a2d-8095-0df3858707f4/scratchpad/dl/suspension/gb/im/gabriel_shock.png
+  size:
+  - 408
+  - 534
+- brand: Gabriel
+  subcategories:
+  - Struts
+  url: imagepipe/raw/gabriel/strut.png
+  page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
+  shows: Gabriel MacPherson strut assembly with coil spring and top mount, white background, no readable number. Extracted
+    from official catalogue PDF p.26; local file /tmp/claude-0/-home-user/5f536f50-bf61-5a2d-8095-0df3858707f4/scratchpad/dl/suspension/gb/im/gabriel_strut.png
+  size:
+  - 490
+  - 279
+- brand: Gabriel
+  subcategories:
+  - Stabiliser Links
+  url: imagepipe/raw/gabriel/stablink.png
+  page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
+  shows: Gabriel stabiliser link (metal rod, ball joint ends), white background. Extracted from official catalogue PDF p.70;
+    local file /tmp/claude-0/-home-user/5f536f50-bf61-5a2d-8095-0df3858707f4/scratchpad/dl/suspension/gb/im/gabriel_stablink.png
+  size:
+  - 527
+  - 116
+- brand: Gabriel
+  subcategories:
+  - Brake Pads
+  url: imagepipe/raw/gabriel/pad.png
+  page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
+  shows: Gabriel front brake pad with wear-sensor wire, GABRIEL logo, white background; sensor variant shown. Extracted from
+    official catalogue PDF p.79; local file /tmp/claude-0/-home-user/5f536f50-bf61-5a2d-8095-0df3858707f4/scratchpad/dl/suspension/gb/im/gabriel_pad.png
+  size:
+  - 459
+  - 183
+- brand: Bosch
+  subcategories:
+  - Air Filters
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pc_air-filter_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/filters/
+  shows: Bosch air filters (round and panel type), product only, white background; 16:9 canvas, crop to square
+  size:
+  - 1280
+  - 720
+- brand: Bosch
+  subcategories:
+  - Cabin Filters
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/cabin-filter-standard_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/filters/
+  shows: Pair of Bosch cabin filters, product only, white background
+  size:
+  - 1280
+  - 720
+- brand: Bosch
+  subcategories:
+  - Oil Filters
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pc_oil-filter_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/filters/
+  shows: Bosch spin-on oil filter and filter element, product only, white background
+  size:
+  - 1280
+  - 720
+- brand: Bosch
+  subcategories:
+  - Fuel Filters
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pc_diesel_filter_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/filters/
+  shows: Bosch fuel filters (inline and canister), product only, white background
+  size:
+  - 1280
+  - 720
+- brand: TVS Girling
+  subcategories:
+  - Brake Discs
+  url: https://www.tvsgirling.com/wp-content/uploads/2024/06/rotors-bg-img-1.webp
+  page: https://www.tvsgirling.com/passenger-cars-scv/
+  shows: Two TVS Girling-site brake discs (one vented dark, one plain) photographed on light background, no labels or branding
+    visible
+  size:
+  - 735
+  - 538
+- brand: TVS Girling
+  subcategories:
+  - Brake Shoes
+  url: https://www.tvsgirling.com/wp-content/uploads/2024/07/kit-lined-shoe-1.webp
+  page: https://www.tvsgirling.com/passenger-cars-scv-tvs-apache-lined-shoe/
+  shows: Lined brake shoe set (pair of drum brake shoes with springs), product only on white background, no readable text
+  size:
+  - 500
+  - 500
+- brand: NGK
+  subcategories:
+  - Spark Plugs
+  url: https://ngk.com.au/wp-content/uploads/2016/11/Spark-Plug.png
+  page: https://ngk.com.au/products/spark-plugs/
+  shows: Single NGK spark plug photographed at an angle on a transparent background (NGK lettering partly cut off, no plug
+    code legible)
+  size:
+  - 700
+  - 563
+- brand: Hella
+  subcategories:
+  - Horns
+  url: https://www.hella.com/techworld/assetsfs/images/10138593a_am0_customresolution.jpg
+  page: https://www.hella.com/techworld/in/car-parts/service-parts/horns-and-fanfares/
+  shows: Pair of red Hella disc horns, product only on white background, no readable text
+  size:
+  - 798
+  - 525
+- brand: Gabriel
+  subcategories:
+  - Control Arms
+  url: imagepipe/raw/gabriel/arm.png
+  page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
+  shows: Gabriel lower control arm with GABRIEL marking, white background (catalogue photo, 333 px)
+- brand: Gabriel
+  subcategories:
+  - Tie Rod Ends
+  url: imagepipe/raw/gabriel/tre.png
+  page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
+  shows: Gabriel tie rod end, white background (catalogue photo, 334 px)
