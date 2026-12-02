@@ -28,7 +28,7 @@ if (raw && !(soft && carRemovedThisVisit())) {
 const car = getCar();
 
 // 2. Pill label and behaviour.
-if (pill && car) {
+if (pill && car && (pill.dataset.car || carKey(car))) {
   if (pill.dataset.car) {
     // filtered by the car: add the year to the label
     const b = pill.querySelector('[data-car-label]');
@@ -39,9 +39,9 @@ if (pill && car) {
     const u = new URL(location.href);
     u.searchParams.set('model', carKey(car));
     u.searchParams.delete('page');
-    const label = carLabel(car, true);
+    const label = car.modelName ?? carLabel(car, true); // the model only (no year): it always fits next to "Only for my"
     if (txt) {
-      txt.textContent = 'Show parts for my ';
+      txt.textContent = 'Only for my ';
       const b = document.createElement('b'); b.textContent = label; txt.append(b);
     }
     pill.href = u.pathname + u.search;
@@ -50,9 +50,9 @@ if (pill && car) {
   }
 }
 
-// 3. Carry the car through catalogue links.
-if (car) {
-  const key = carKey(car);
+// 3. Carry the car through catalogue links (a make-only car has no ?model= value: nothing to carry).
+const key = car ? carKey(car) : '';
+if (car && key) {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="/category/"], a[href="/search"], a[href^="/search?"]').forEach((a) => {
     if (a.hasAttribute('data-car-remove') || a.hasAttribute('data-keep')) return;
     const u = new URL(a.getAttribute('href')!, location.origin);

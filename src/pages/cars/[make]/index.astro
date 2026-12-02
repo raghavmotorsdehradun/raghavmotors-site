@@ -30,14 +30,14 @@ const models = make.models
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
   <PageBand title={make.name} eyebrow="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
     text={`Which ${make.name} do you drive?`} />
-  <Steps label="Shop by car steps" steps={[{ label: 'Maker', value: make.name, href: routes.cars }, { label: 'Model', current: true }, { label: 'Parts' }]} />
+  <Steps label="Shop by car steps" steps={[{ label: 'Make', value: make.name, href: routes.cars }, { label: 'Model', current: true }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-models">
     <h2 id="h-models" class="t-eyebrow head">Choose your {make.name} model</h2>
     {models.length === 0
       ? <p class="none">No {make.name} models are listed yet. Send us your model and the part you need.</p>
       : <PickGrid items={models} label={`${make.name} models`} />}
   </section>
-  <section class="wrap end"><RequestBox heading="Model not listed? Send us your car model." text="Tell us the model and the part you need, and we will reply on WhatsApp." /></section>
+  <section class="wrap end"><RequestBox heading="Model not listed? Send us your car model." text="Tell us the model and the part you need, and we'll reply on WhatsApp." /></section>
 </Base>
 <style>
   .block { padding-top: 24px; }

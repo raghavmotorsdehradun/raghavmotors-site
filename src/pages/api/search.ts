@@ -7,7 +7,7 @@
 import { GENERAL_FIT, fitSummary } from '../../lib/format';
 import type { APIRoute } from 'astro';
 import { getData } from '../../lib/data';
-import { cleanQuery, isSearchable, pickBrands, pickSizes, resolveFilters } from '../../components/catalogue/lib';
+import { cleanQuery, dropLookAlikes, isSearchable, pickBrands, pickSizes, resolveFilters } from '../../components/catalogue/lib';
 
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -40,7 +40,7 @@ export const GET: APIRoute = async ({ url }) => {
       brandIds: brands.map((b) => b.id),
       modelId: f.car?.model.id ?? null,
       sizes,
-      limit: count ? 50 : 6,
+      limit: count ? 50 : 12,
       offset: 0,
     });
     if (count) {
@@ -52,12 +52,14 @@ export const GET: APIRoute = async ({ url }) => {
     const named = ` ${q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
     const prefer = [f.car?.model.name, ...res.items.flatMap((p) => p.fitments.map((x) => x.model))]
       .filter((m): m is string => !!m && named.includes(` ${m.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `));
-    const items = res.items.map((p) => {
+    // exact look-alikes (same name, same spec, same fit line) show once; twelve are read so six can still show
+    const unique = dropLookAlikes(res.items, prefer);
+    const items = unique.slice(0, 6).map((p) => {
       const fits = p.isUniversal ? GENERAL_FIT : fitSummary(p.fitments, { prefer, show: 2 });
       const meta = [p.keySpec, fits && !p.isUniversal ? `Fits ${fits}` : fits].filter(Boolean).join(' · ');
       return { name: p.name, slug: p.slug, meta, thumb: p.thumb?.src ?? null };
     });
-    return new Response(JSON.stringify({ items, more: res.hasMore }), { headers: HEADERS });
+    return new Response(JSON.stringify({ items, more: res.hasMore || unique.length > 6 }), { headers: HEADERS });
   } catch {
     return new Response(JSON.stringify({ items: [], more: false, error: true }), { status: 500, headers: { ...HEADERS, 'Cache-Control': 'no-store' } });
   }

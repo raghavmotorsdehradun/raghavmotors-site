@@ -30,9 +30,9 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   <form method="get" action={action} class="form">
     {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
     <header class="head">
-      <h2 id="sheet-h">Filters</h2>
+      <h2 id="sheet-h">Refine</h2>
       <a class="clear" href={clearHref} data-keep>Clear all</a>
-      <a class="x" href="#" data-sheet-close aria-label="Close filters"><Icon name="close" size={20} /></a>
+      <a class="x" href="#" data-sheet-close aria-label="Close"><Icon name="close" size={20} /></a>
     </header>
     <div class="body">
       <FilterGroups idp="sheet" withYear {...spec} />

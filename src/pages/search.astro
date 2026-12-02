@@ -15,7 +15,7 @@ import ContactLink from '../components/ContactLink.astro';
 import { GENERAL_MESSAGE, searchMessage } from '../lib/whatsapp';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, resolveFilters, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
+import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, dropLookAlikes, resolveFilters, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -44,6 +44,9 @@ const [res, facets] = hasQuery && !badFilter
   ])
   : [{ items: [], hasMore: false, total: 0 }, { brands: [], sizes: [], types: {}, tops: {} }];
 const items = res.items;
+// The car the visitor chose, or the one the words name ("swift brake pads"): its parts lead and it is named first in "Fits ...".
+const lead = car ? { slug: car.model.slug, name: car.model.name } : named ? { slug: named.model.slug, name: named.model.name } : null;
+const shown = dropLookAlikes(items, lead ? [lead.name] : []);
 
 const keep = { q: q || null, model: carKey, brand: picked.map((b) => b.slug), size: sizes, category: cat?.slug ?? null };
 const here = routes.search();
@@ -106,7 +109,7 @@ const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total ===
     >
       {!noResults && (
         <>
-          <ResultGrid items={items} settings={settings} car={car ? { slug: car.model.slug, name: car.model.name } : null} label="Search results" />
+          <ResultGrid items={shown} settings={settings} car={lead} label="Search results" />
           <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
             prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
             nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />

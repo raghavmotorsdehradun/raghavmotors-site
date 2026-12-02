@@ -13,7 +13,7 @@ import type {
   CarMakeRow,
 } from '../../lib/data/types';
 import { routes } from '../../lib/routes';
-import { carFullName } from '../../lib/format';
+import { carFullName, fitSummary } from '../../lib/format';
 
 export const PAGE_SIZE = 24;
 
@@ -126,6 +126,22 @@ export function pageOverflow(page: number, itemCount: number, total: number | nu
 export function pageNumber(raw: string | null): number {
   const n = Number.parseInt(raw ?? '1', 10);
   return Number.isFinite(n) && n >= 1 ? Math.min(n, 200) : 1;
+}
+
+/* ---------- Duplicate rows ---------- */
+
+/**
+ * Drops rows a visitor could not tell apart: the same name with the same spec and the same "Fits ..."
+ * line. The first one (the best ranked) stays. `prefer` is the car model names named first in that line.
+ */
+export function dropLookAlikes(items: ProductSummary[], prefer: string[] = []): ProductSummary[] {
+  const seen = new Set<string>();
+  return items.filter((p) => {
+    const key = [p.name, p.keySpec ?? '', p.packLabel ?? '', p.isUniversal ? 'general' : fitSummary(p.fitments, { prefer, show: 2 })].join('|').toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /* ---------- Titles ---------- */
