@@ -132,7 +132,9 @@ if (p && carCounts) {
           {p.fitNote && <p class="t-label note">{p.fitNote}</p>}
 
           <div class="stock">
-            <StockLabel stock={p.stock} settings={settings} size="md" />
+            {p.discontinued
+              ? <p class="gone" role="note">No longer available. Ask us for an alternative.</p>
+              : <StockLabel stock={p.stock} settings={settings} size="md" />}
           </div>
 
           {!p.isUniversal && <MyCar class="mycar-p" fit prompt="to check it fits" />}
@@ -203,6 +205,7 @@ if (p && carCounts) {
   .optlist { display: flex; flex-wrap: wrap; gap: 8px; }
   .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); }
   .optpn { font-size: 12px; color: var(--text-muted); }
+  .gone { margin: 0; font-size: 16px; font-weight: 500; color: var(--text); }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
   .info :global(.mycar-p) { margin: 4px 0 6px; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }

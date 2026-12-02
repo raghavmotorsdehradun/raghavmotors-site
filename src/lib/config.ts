@@ -37,6 +37,15 @@ export function isIndexable(url: URL): boolean {
 /** Fixture (SAMPLE) mode whenever Supabase is not configured. */
 export const SAMPLE_MODE = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
+/** Supabase is configured: the shop's changes (overlay) are read, enquiries are saved. */
+export const DB_ENABLED = !!SUPABASE_URL && !!SUPABASE_ANON_KEY;
+
+/**
+ * Where the public catalogue comes from. Always the bundled catalogue plus the shop's overlay
+ * (when DB_ENABLED), unless PUBLIC_CATALOGUE_SOURCE=supabase (the older all-in-Supabase source).
+ */
+export const CATALOGUE_FROM_SUPABASE = DB_ENABLED && import.meta.env.PUBLIC_CATALOGUE_SOURCE === 'supabase';
+
 export type Bucket = 'product-images' | 'site-images';
 
 /**

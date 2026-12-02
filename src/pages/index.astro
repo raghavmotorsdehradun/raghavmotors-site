@@ -31,7 +31,7 @@ const [settings, tree, makes, featuredList] = await Promise.all([
   data.getSettings(),
   data.getCategoryTree(),
   data.getHomeMakes(),
-  data.getFeatured(4),
+  data.getFeatured(12),
 ]);
 const s = settings;
 const alt = altPhone(s);
@@ -49,8 +49,9 @@ const svcIcon = (name: string) =>
   /batter/i.test(name) ? 'battery' : /dent|paint/i.test(name) ? 'paint' : /roadside/i.test(name) ? 'road' : /accessor|care/i.test(name) ? 'care' : 'wrench';
 const cats = tree.filter((c) => !highlightIds.has(c.id)).slice(0, 8);
 
-// featured: only products with a real photo (never the placeholder drawings)
-const featured = featuredList.filter((p) => p.thumb && !p.thumb.src.startsWith('/sample/')).slice(0, 4);
+// featured: the shop's own pick as chosen (a part without a photo shows its placeholder); the automatic
+// pick (and the all-Supabase source) only has products with a real photo, never the placeholder drawings
+const featured = data.mode === 'sample' ? featuredList : featuredList.filter((p) => p.thumb && !p.thumb.src.startsWith('/sample/')).slice(0, 4);
 const banner = s.banner_title ? { title: s.banner_title, text: s.banner_text, href: s.banner_link } : null;
 // desktop columns so the last row is never a lonely tile: 1-5 in one row, 6 and 9 in threes, else fours
 const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 === 0 && cats.length % 4 !== 0 ? 3 : 4;
