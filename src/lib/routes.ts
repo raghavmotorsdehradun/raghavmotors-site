@@ -30,6 +30,7 @@ export const NAV = [
   { href: routes.request, label: 'Request a part' },
   { href: routes.workshops, label: 'Workshops and garages' },
   { href: routes.jumpStart, label: 'Jump start' },
+  { href: routes.services, label: 'Car services' },
   { href: '/delivery', label: 'Delivery areas' },
   { href: routes.contact, label: 'About and contact' },
 ] as const;
