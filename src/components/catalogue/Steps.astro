@@ -56,7 +56,11 @@ const defaultPrompt = (l: string) => `Pick a ${l.toLowerCase()}`;
   ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
   li { min-width: 0; border-top: 2px solid var(--line-strong); }
   li.done { border-top-color: var(--accent-line); }
-  li.current { border-top: 3px solid var(--accent); margin-top: -1px; background: linear-gradient(to bottom, rgba(212, 245, 66, 0.10), rgba(212, 245, 66, 0) 85%); }
+  li.current { position: relative; border-top: 3px solid var(--line-strong); margin-top: -1px; background: linear-gradient(to bottom, rgba(212, 245, 66, 0.10), rgba(212, 245, 66, 0) 85%); }
+  /* the active bar fills from the left on arrival, over the neutral rule */
+  li.current::before { content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: step-fill var(--dur-slow) var(--ease-expo) 350ms backwards; }
+  @keyframes step-fill { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { li.current::before { animation: none; } }
   li.current > div, li.current > a { padding-inline: 6px; }
   a, li > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 4px; min-height: 56px; color: var(--text); text-decoration: none; }
   .k { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.2; color: var(--text-muted); white-space: nowrap; }

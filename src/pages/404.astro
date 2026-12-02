@@ -33,7 +33,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
         <button type="submit"><Icon name="search" size={22} /><span class="sr-only">Search</span></button>
       </form>
 
-      <div class="go">
+      <div class="go" data-enter>
         <a class="btn-primary" href={routes.request}><span>Can't find it? Ask us</span><Icon name="arrow-right" size={20} /></a>
         <a class="link-arrow" href={routes.jumpStart}>Jump start help, 24x7 <Icon name="bolt" size={16} stroke={1.8} class="bolt" /> <Icon name="arrow-right" size={18} /></a>
       </div>
@@ -48,7 +48,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
         </div>
         <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
       </div>
-      <ul role="list">
+      <ul role="list" data-stagger>
         {tree.map((c) => (
           <li>
             <a class="row-link" href={routes.category(c.slug)}>

@@ -144,6 +144,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
 <script>
   // Header tone switch (hero pages), search overlay, menu dismissal.
   import { initSearchOverlay } from '../scripts/search-overlay';
+  import { initHeaderScroll } from '../scripts/header-scroll';
   const header = document.querySelector<HTMLElement>('.site-header');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (header && header.dataset.mode === 'hero' && hero && 'IntersectionObserver' in window) {
@@ -153,6 +154,19 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     );
     io.observe(hero);
   }
+
+  if (header) initHeaderScroll(header);
+
+  // Exit animation for a <dialog> / <details>: add .is-closing, wait for the CSS animation, then finish.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const animateOut = (el: HTMLElement, done: () => void) => {
+    if (calm.matches || el.classList.contains('is-closing')) { done(); return; }
+    el.classList.add('is-closing');
+    let fin = false;
+    const end = () => { if (fin) return; fin = true; el.classList.remove('is-closing'); done(); };
+    el.addEventListener('animationend', (e) => { if (e.target === el || (e.target as Element).classList.contains('menu-panel')) end(); });
+    setTimeout(end, 320);
+  };
 
   // Logo hand-off: the header's car appears once the hero's car has left the screen.
   const heroCar = document.querySelector<HTMLElement>('[data-car]');
@@ -183,11 +197,12 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       document.documentElement.classList.add('menu-open');
       input?.focus();
     });
-    dlg.querySelector('[data-search-close]')?.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    const closeSearch = () => { if (dlg.open) animateOut(dlg, () => dlg.close()); };
+    dlg.querySelector('[data-search-close]')?.addEventListener('click', closeSearch);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) closeSearch(); });
     // One Escape closes the overlay, even with text typed (a search field would only clear itself).
     dlg.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dlg.close(); }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeSearch(); }
     }, true);
     dlg.addEventListener('close', () => {
       document.documentElement.classList.remove('menu-open');
@@ -206,7 +221,10 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     ));
     const setInert = (on: boolean) => behind().forEach((el) => { el.inert = on; });
     const loopable = () => [summary, ...Array.from(menu.querySelectorAll<HTMLElement>('.menu-panel a[href]'))].filter(Boolean) as HTMLElement[];
-    const close = (refocus: boolean) => { menu.open = false; if (refocus) summary?.focus(); };
+    const shut = () => { menu.open = false; };
+    const close = (refocus: boolean) => { if (menu.open) animateOut(menu, shut); if (refocus) summary?.focus(); };
+    // closing by the button: let the panel fade out first
+    summary?.addEventListener('click', (e) => { if (menu.open && !calm.matches) { e.preventDefault(); close(false); } });
     document.addEventListener('keydown', (e) => {
       if (!menu.open) return;
       if (e.key === 'Escape') { close(true); return; }
@@ -220,7 +238,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       if (menu.open && !menu.contains(e.target as Node)) summary?.focus();
     });
     document.addEventListener('click', (e) => {
-      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      if (menu.open && (!menu.contains(e.target as Node) || e.target === menu)) close(false);
     });
     menu.addEventListener('toggle', () => {
       document.documentElement.classList.toggle('menu-open', menu.open);
@@ -254,8 +272,13 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     background: #0b0b0c;
     border-bottom: 1px solid var(--line);
     color: var(--text);
-    transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out;
+    transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out, transform var(--dur) var(--ease-out);
   }
+  /* scrolling down on a phone / tablet: the whole header (both rows) steps out; see scripts/header-scroll.ts */
+  .site-header.is-away { transform: translate3d(0, -100%, 0); box-shadow: none; }
+  /* sticky bars under the header close the gap while it is away */
+  :global(html.hdr-hidden .lbar) { top: var(--safe-top); }
+  :global(.lbar) { transition: top var(--dur) var(--ease-out); }
   .site-header[data-mode='hero'] { position: fixed; left: 0; right: 0; }
   /* very short screens (landscape phone, 400% zoom): the header scrolls away instead of covering the page */
   @media (max-height: 480px) and (max-width: 1023px) {
@@ -394,6 +417,13 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     }
     .desk-nav a + a::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--line-strong); }
     .desk-nav a:hover { color: var(--text); }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .desk-nav a:not([aria-current='page'])::after {
+        content: ''; position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; background: var(--accent);
+        transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out);
+      }
+      .desk-nav a:not([aria-current='page']):hover::after { transform: scaleX(1); }
+    }
     .desk-nav a[aria-current='page'] { color: var(--text); }
     .desk-nav a[aria-current='page']::after {
       content: ''; position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; background: var(--accent);
@@ -414,6 +444,32 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     padding: 8px 0 calc(var(--bar-h) + 24px + env(safe-area-inset-bottom, 0px));
     border-top: var(--rule);
   }
+  /* open: the panel eases down, the rows follow one after another (40ms apart, capped at 8); close reverses */
+  .menu[open] .menu-panel { animation: mp-in var(--dur) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both; }
+  .menu.is-closing .menu-panel { animation: mp-out var(--dur-fast) var(--ease-out) both; }
+  .menu[open] .menu-panel li, .menu[open] .menu-actions, .menu[open] .menu-meta {
+    animation: mp-item var(--dur) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both; animation-delay: calc(var(--i, 0) * 40ms + 40ms);
+  }
+  .menu.is-closing .menu-panel li, .menu.is-closing .menu-actions, .menu.is-closing .menu-meta { animation: none; }
+  .menu-panel li:nth-child(1) { --i: 0; } .menu-panel li:nth-child(2) { --i: 1; } .menu-panel li:nth-child(3) { --i: 2; }
+  .menu-panel li:nth-child(4) { --i: 3; } .menu-panel li:nth-child(5) { --i: 4; } .menu-panel li:nth-child(6) { --i: 5; }
+  .menu-panel li:nth-child(7) { --i: 6; } .menu-panel li:nth-child(n+8) { --i: 7; }
+  .menu-actions { --i: 5; } .menu-meta { --i: 6; }
+  @keyframes mp-in { from { opacity: 0; transform: translate3d(0, -8px, 0); } to { opacity: 1; transform: none; } }
+  @keyframes mp-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+  @keyframes mp-item { from { opacity: 0; transform: translate3d(0, -6px, 0); } to { opacity: 1; transform: none; } }
+  /* tablet: the panel is a side column; a scrim fades in over the page beside it */
+  @media (min-width: 768px) {
+    .menu[open]::after {
+      content: ''; position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; top: calc(var(--header-h) - var(--subnav-h));
+      background: rgba(0, 0, 0, 0.6); animation: sd-fade var(--dur) var(--ease-out) both;
+    }
+    .menu.is-closing::after { animation: sd-fade-out var(--dur-fast) var(--ease-out) both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header { transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out; }
+    .menu[open] .menu-panel, .menu[open] .menu-panel li, .menu[open] .menu-actions, .menu[open] .menu-meta, .menu[open]::after { animation: none; }
+  }
   .menu-panel .row-link { font-size: 22px; letter-spacing: -0.6px; min-height: 60px; font-weight: 500; }
   .menu-panel .row-link[aria-current='page'] { color: var(--accent); }
   .lbl { display: inline-flex; align-items: center; gap: 10px; }
@@ -425,6 +481,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   }
   @media (max-height: 480px) and (max-width: 1023px) { .menu-panel { padding-bottom: 24px; } }
   :global(html.menu-open) { overflow: hidden; }
+  /* a header coming back while the menu opens snaps into place: the fixed panel inside it must not ride a transform */
+  :global(html.menu-open) .site-header { transition-property: background-color, border-color; }
 
   /* ---- search overlay ---- */
   .search-dialog {
@@ -436,7 +494,14 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   }
   .search-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
   .search-dialog[open] { animation: sd-in var(--dur) var(--ease-out); }
+  .search-dialog[open]::backdrop { animation: sd-fade var(--dur) var(--ease-out) both; }
+  .search-dialog.is-closing { animation: sd-out 180ms var(--ease-out) both; }
+  .search-dialog.is-closing::backdrop { animation: sd-fade-out 180ms var(--ease-out) both; }
   @keyframes sd-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+  @keyframes sd-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes sd-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sd-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .search-dialog[open], .search-dialog[open]::backdrop, .search-dialog.is-closing { animation: none; } }
   .sd-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-row-h); }
   .sd-close { margin-right: -10px; }
   .sd-field {

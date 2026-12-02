@@ -5,7 +5,7 @@ import type { ProductSummary, ShopSettings } from '../../lib/data/types';
 interface Props { items: ProductSummary[]; settings: ShopSettings; eagerFirst?: number; label: string; wide?: boolean; car?: { slug: string; name: string } | null }
 const { items, settings, eagerFirst = 2, label, wide = false, car = null } = Astro.props;
 ---
-<ul class:list={['grid', { wide }]} role="list" aria-label={label}>
+<ul class:list={['grid', { wide }]} role="list" aria-label={label} data-fx-grid data-stagger>
   {items.map((p, i) => <li><ProductTile product={p} settings={settings} eager={i < eagerFirst} car={car} /></li>)}
 </ul>
 <style>

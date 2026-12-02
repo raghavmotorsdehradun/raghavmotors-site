@@ -47,7 +47,7 @@ const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
     -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
     mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
     opacity: 0.95; pointer-events: none;
-    animation: art-in 1.1s cubic-bezier(0.2, 0.8, 0.24, 1) 0.1s backwards;
+    animation: art-in 1.1s var(--ease-expo) 100ms backwards;
   }
   @keyframes art-in { from { transform: translateX(56px) rotate(24deg); } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
