@@ -1,77 +1,114 @@
+import type { ComponentType } from 'preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { getAdminData, IS_DEMO } from './data';
-import type { AdminData } from './data/types';
 import { AppError } from './data/errors';
-import { AppCtx, BrandBand, Icon, Notice, Spinner, useConfirm, useToasts, type Ctx } from './ui';
+import { AdminContext, type AdminCtx } from './ctx';
+import { getStore, IS_DEMO } from './store';
+import type { AdminCatalogue, AdminStore } from './store/types';
+import { BrandBand, Icon, Notice, Spinner, useConfirm, useToasts, type IconName } from './ui';
 import { Login, NoAdmin } from './Login';
-import { ProductList } from './screens/ProductList';
-import { DeletedList } from './screens/DeletedList';
-import { ProductForm } from './screens/ProductForm';
-import { Lists } from './screens/Lists';
-import { SettingsScreen } from './screens/Settings';
-import { StatsScreen } from './screens/Stats';
-import { EnquiryDetail, EnquiryList } from './screens/Enquiries';
+import { Home } from './screens/Home';
+import { ProductsScreen } from './screens/Products';
+import { CategoriesScreen } from './screens/Categories';
+import { FeaturedScreen } from './screens/Featured';
+import { HistoryScreen } from './screens/History';
+import { DeletedScreen } from './screens/Deleted';
+import { MoreScreen } from './screens/More';
 
 type Phase = 'boot' | 'offline' | 'login' | 'noadmin' | 'app';
 
-/** The WhatsApp link /admin/enquiries/?id=<uuid> opens that enquiry (data-contract 13.6). */
+/** Screens other packages build. import.meta.glob keeps the build working while a file does not exist yet. */
+type Mod = Record<string, unknown>;
+const editorMods = import.meta.glob('./screens/product/ProductEditor.tsx') as Record<string, () => Promise<Mod>>;
+const leadsMods = import.meta.glob('./screens/Leads.tsx') as Record<string, () => Promise<Mod>>;
+
+function useLazy(mods: Record<string, () => Promise<Mod>>, want = true): Mod | null | 'missing' {
+  const [m, setM] = useState<Mod | null | 'missing'>(null);
+  useEffect(() => {
+    if (!want) return;
+    const load = Object.values(mods)[0];
+    if (!load) return setM('missing');
+    load().then(setM, () => setM('missing'));
+  }, [want]);
+  return m;
+}
+const pick = <T,>(m: Mod, name: string): T | undefined => (m[name] ?? undefined) as T | undefined;
+
+/** The WhatsApp link /admin/enquiries/?id=<uuid> opens that lead; the old hash routes still work. */
 function startHash(): string {
-  if (location.hash) return location.hash;
   if (/^\/admin\/enquiries\/?$/.test(location.pathname)) {
     const id = new URLSearchParams(location.search).get('id') || '';
-    return /^[0-9a-f-]{36}$/i.test(id) ? `#/enquiries/${id.toLowerCase()}` : '#/enquiries';
+    const h = /^[0-9a-f-]{36}$/i.test(id) ? `#/leads/${id.toLowerCase()}` : '#/leads';
+    history.replaceState(null, '', '/admin/' + h);
+    return h;
   }
-  return '#/products';
+  return fixHash(location.hash);
+}
+function fixHash(h: string): string {
+  if (!h || h === '#') return '#/';
+  return h.replace(/^#\/enquiries/, '#/leads');
 }
 
-export function useHash(): [string, (h: string, replace?: boolean) => void] {
+export function useHash(): [string, (h: string) => void] {
   const [hash, setHash] = useState(startHash);
   useEffect(() => {
-    const on = () => { setHash(location.hash || '#/products'); window.scrollTo(0, 0); };
+    const on = () => { setHash(fixHash(location.hash)); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  const go = useCallback((h: string, replace = false) => {
-    if (replace) history.replaceState(null, '', h);
-    else location.hash = h;
-    setHash(h);
-  }, []);
+  const go = useCallback((h: string) => { location.hash = h; }, []);
   return [hash, go];
 }
 
-const NAV = [
-  { href: '#/products', label: 'Products', match: /^#\/products\/?$/ },
-  { href: '#/enquiries', label: 'Enquiries', match: /^#\/enquiries/ },
-  { href: '#/deleted', label: 'Deleted', match: /^#\/deleted/ },
-  { href: '#/lists/categories', label: 'Lists', match: /^#\/lists/ },
-  { href: '#/settings', label: 'Settings', match: /^#\/settings/ },
-  { href: '#/stats', label: 'Stats', match: /^#\/stats/ },
+interface NavItem { href: string; label: string; icon: IconName; test: (route: string) => boolean }
+const TABS: NavItem[] = [
+  { href: '#/', label: 'Home', icon: 'home', test: (r) => r === '' },
+  { href: '#/products', label: 'Products', icon: 'box', test: (r) => r === 'products' },
+  { href: '#/featured', label: 'Featured', icon: 'star', test: (r) => r === 'featured' },
+  { href: '#/leads', label: 'Leads', icon: 'chat', test: (r) => r === 'leads' },
+  { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted'].includes(r) },
 ];
+const RAIL_MORE: NavItem[] = [
+  { href: '#/categories', label: 'Categories', icon: 'grid', test: (r) => r === 'categories' },
+  { href: '#/history', label: 'History', icon: 'clock', test: (r) => r === 'history' },
+  { href: '#/deleted', label: 'Recently deleted', icon: 'bin', test: (r) => r === 'deleted' },
+];
+const RAIL: NavItem[] = [...TABS.slice(0, 4), ...RAIL_MORE];
 
 export default function App() {
-  const [data, setData] = useState<AdminData | null>(null);
+  const [store, setStore] = useState<AdminStore | null>(null);
   const [phase, setPhase] = useState<Phase>('boot');
   const [loginNote, setLoginNote] = useState<string | null>(null);
   const [email, setEmail] = useState('');
-  const [bytes, setBytes] = useState<number | null>(null);
-  const [newEnq, setNewEnq] = useState(0);
-  const [menu, setMenu] = useState(false);
+  const [catalogue, setCatalogue] = useState<AdminCatalogue | null>(null);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [newLeads, setNewLeads] = useState(0);
   const quiet = useRef(false);
-  const signOut = async (d: AdminData) => { quiet.current = true; await d.auth.signOut(); setTimeout(() => (quiet.current = false), 500); };
-  const [hash, go] = useHash();
+  const [hash] = useHash();
   const toasts = useToasts();
   const confirm = useConfirm();
+  const leads = useLazy(leadsMods, phase === 'app');
+
+  const signOut = async (s: AdminStore) => { quiet.current = true; await s.auth.signOut(); setCatalogue(null); setTimeout(() => (quiet.current = false), 500); };
+
+  const loadAll = useCallback(async (s: AdminStore) => {
+    setLoadErr(null);
+    try { setCatalogue(await s.load()); }
+    catch (e) {
+      if (e instanceof AppError && e.kind === 'expired') { setLoginNote(e.message); setPhase('login'); return; }
+      setLoadErr(e instanceof AppError ? e.message : 'The product list could not be loaded. Check your internet and try again.');
+    }
+  }, []);
 
   const boot = useCallback(async () => {
     setPhase('boot');
     try {
-      const d = await getAdminData();
-      setData(d);
-      const s = await d.auth.session();
-      if (!s) return setPhase('login');
-      setEmail(s.email ?? '');
-      if (await d.auth.isAdmin()) setPhase('app');
-      else { await signOut(d); setPhase('noadmin'); }
+      const s = await getStore();
+      setStore(s);
+      const sess = await s.auth.session();
+      if (!sess) return setPhase('login');
+      setEmail(sess.email ?? '');
+      if (await s.auth.isAdmin()) { setPhase('app'); loadAll(s); }
+      else { await signOut(s); setPhase('noadmin'); }
     } catch (e) {
       if (e instanceof AppError && e.kind === 'expired') return setPhase('login');
       setPhase('offline');
@@ -80,42 +117,41 @@ export default function App() {
   useEffect(() => { boot(); }, [boot]);
 
   useEffect(() => {
-    if (!data) return;
-    return data.auth.onSignedOut(() => { if (quiet.current) return; setLoginNote('You were logged out. Log in again. Your unsaved changes are kept.'); setPhase('login'); });
-  }, [data]);
+    if (!store) return;
+    return store.auth.onSignedOut(() => { if (quiet.current) return; setLoginNote('You were logged out. Log in again. Your unsaved changes are kept.'); setPhase('login'); });
+  }, [store]);
 
+  // New leads count for the badge (package D's file, when it exists).
   useEffect(() => {
-    if (phase !== 'app' || !data) return;
-    data.stats.storageBytes().then(setBytes).catch(() => {});
-  }, [phase, data]);
+    if (phase !== 'app' || !leads || leads === 'missing') return;
+    const fn = pick<() => Promise<number>>(leads, 'newLeadsCount');
+    fn?.().then(setNewLeads).catch(() => {});
+  }, [phase, leads, hash]);
 
-  useEffect(() => {
-    if (phase !== 'app' || !data) return;
-    data.enquiries.newCount().then(setNewEnq).catch(() => {});
-  }, [phase, data, hash]);
-
-  const ctx = useMemo<Ctx | null>(() => data && {
-    data,
-    toast: toasts.show,
+  const ctx = useMemo<AdminCtx | null>(() => store && catalogue && {
+    store,
+    catalogue,
+    reload: async () => { setCatalogue(await store.load()); },
+    toast: (message, tone) => toasts.show({ text: message, tone }),
     confirm: confirm.ask,
-    go,
-    expired: () => { setLoginNote('Your login ran out. Log in again. Your unsaved changes are kept.'); setPhase('login'); },
-    storage: bytes === null ? null : { bytes },
-  }, [data, bytes]);
+    go: (h) => { location.hash = h; },
+  }, [store, catalogue]);
 
   async function afterLogin() {
-    if (!data) return;
+    if (!store) return;
     setLoginNote(null);
     try {
-      const s = await data.auth.session();
+      const s = await store.auth.session();
       setEmail(s?.email || '');
-      if (!(await data.auth.isAdmin())) { await signOut(data); return setPhase('noadmin'); }
+      if (!(await store.auth.isAdmin())) { await signOut(store); return setPhase('noadmin'); }
       setPhase('app');
+      loadAll(store);
     } catch (e) {
       setLoginNote((e as AppError).message);
       setPhase('login');
     }
   }
+  const doSignOut = async () => { if (!store) return; await signOut(store); setLoginNote(null); setPhase('login'); };
 
   const banner = IS_DEMO && <div class="a-demo" role="note">Demo data, nothing is saved</div>;
 
@@ -132,66 +168,95 @@ export default function App() {
       </>
     );
   }
-  if (phase === 'login' && data) return <>{banner}<Login data={data} notice={loginNote} onDone={afterLogin} /></>;
-  if (phase === 'noadmin' && data) return <>{banner}<NoAdmin data={data} onOut={() => setPhase('login')} /></>;
-  if (!ctx || !data) return null;
+  if (phase === 'login' && store) return <>{banner}<Login store={store} notice={loginNote} onDone={afterLogin} /></>;
+  if (phase === 'noadmin') return <>{banner}<NoAdmin onOut={() => setPhase('login')} /></>;
 
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  const isForm = (parts[0] === 'products' || parts[0] === 'enquiries') && parts.length > 1;
+  if (!ctx || !store) {
+    return (
+      <>
+        {banner}
+        <main class="a-main" id="main">
+          {loadErr
+            ? <div class="a-pad"><Notice tone="error" action={{ label: 'Retry', run: () => store && loadAll(store) }}>{loadErr}</Notice></div>
+            : <Spinner label="Loading the product list" />}
+        </main>
+      </>
+    );
+  }
+
+  const pathRaw = hash.replace(/^#\/?/, '').split('?')[0] ?? '';
+  const parts = pathRaw.split('/').filter(Boolean);
+  const route = parts[0] ?? '';
+  const isForm = (route === 'products' && parts.length > 1) || (route === 'leads' && parts.length > 1);
+
   let screen;
-  if (parts[0] === 'enquiries' && parts[1]) screen = <EnquiryDetail key={parts[1]} id={parts[1]} />;
-  else if (parts[0] === 'enquiries') screen = <EnquiryList />;
-  else if (isForm) screen = <ProductForm key={parts[1] ?? 'x'} id={parts[1] === 'new' ? null : (parts[1] ?? null)} />;
-  else if (parts[0] === 'deleted') screen = <DeletedList />;
-  else if (parts[0] === 'lists') screen = <Lists tab={(parts[1] as 'categories' | 'cars' | 'brands') || 'categories'} />;
-  else if (parts[0] === 'settings') screen = <SettingsScreen />;
-  else if (parts[0] === 'stats') screen = <StatsScreen />;
-  else screen = <ProductList />;
+  if (route === 'products' && parts[1]) screen = <EditorHost key={parts[1]} id={parts[1] === 'new' ? null : parts[1]} />;
+  else if (route === 'products') screen = <ProductsScreen />;
+  else if (route === 'categories') screen = <CategoriesScreen />;
+  else if (route === 'featured') screen = <FeaturedScreen />;
+  else if (route === 'leads') screen = <LeadsHost mod={leads} id={parts[1] ?? null} />;
+  else if (route === 'history') screen = <HistoryScreen />;
+  else if (route === 'deleted') screen = <DeletedScreen />;
+  else if (route === 'more') screen = <MoreScreen email={email} onSignOut={doSignOut} />;
+  else screen = <Home newLeads={leads && leads !== 'missing' ? newLeads : null} />;
 
-  const title = parts[0] === 'enquiries' ? 'Enquiries' : parts[0] === 'deleted' ? 'Recently deleted' : parts[0] === 'lists' ? 'Lists' : parts[0] === 'settings' ? 'Shop settings' : parts[0] === 'stats' ? 'Stats' : 'Products';
+  const badge = (it: NavItem) => (it.href === '#/leads' && newLeads > 0 ? <span class="a-tab-n" aria-label={`, ${newLeads} new`}>{newLeads > 99 ? '99+' : newLeads}</span> : null);
 
   return (
-    <AppCtx.Provider value={ctx}>
+    <AdminContext.Provider value={ctx}>
       {banner}
-      {!isForm && (
-        <header class="a-top">
-          <div class="a-top-in">
-            <div class="a-top-text">
-              <span class="a-brand"><img src="/logo-mark.svg" alt="" width="22" height="22" />Raghav Motors <span class="a-brand-sub">Admin</span></span>
-              <h1 class="a-top-title">{title}</h1>
-            </div>
-            <div class="a-top-links">
-              <span class="a-top-who">{email}</span>
-              <a href="/" target="_blank" rel="noopener">View website</a>
-              <button type="button" onClick={async () => { await signOut(data); setLoginNote(null); setPhase('login'); }}>Sign out</button>
-            </div>
-            <button type="button" class="a-iconbtn a-menubtn" aria-label="Admin menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-              <Icon name={menu ? 'close' : 'menu'} />
-            </button>
+      <div class={'a-shell' + (isForm ? ' is-form' : '')}>
+        <aside class="a-rail" aria-label="Admin sections">
+          <a class="a-rail-brand" href="#/"><img src="/logo-mark.svg" alt="" width="28" height="28" /><span>Raghav Motors<small>Admin</small></span></a>
+          <nav class="a-rail-nav">
+            {RAIL.map((n, i) => (
+              <>
+                {i === 4 && <div class="a-rail-sep" role="presentation" />}
+                <a href={n.href} aria-current={n.test(route) ? 'page' : undefined}><Icon name={n.icon} size={20} />{n.label}{badge(n)}</a>
+              </>
+            ))}
+          </nav>
+          <div class="a-rail-foot">
+            <span class="a-rail-who">{email}</span>
+            <a href="/" target="_blank" rel="noopener"><Icon name="site" size={18} />View website</a>
+            <button type="button" onClick={doSignOut}><Icon name="out" size={18} />Sign out</button>
           </div>
-          {menu && (
-            <div class="a-menu" role="menu">
-              <div class="a-menu-who">{email || 'Signed in'}</div>
-              <a role="menuitem" href="/" target="_blank" rel="noopener">View website <Icon name="site" size={18} /></a>
-              <button type="button" role="menuitem" onClick={async () => { setMenu(false); await signOut(data); setLoginNote(null); setPhase('login'); }}>
-                Sign out <Icon name="out" size={18} />
-              </button>
-            </div>
+        </aside>
+        <div class="a-body">
+          {!isForm && (
+            <header class="a-top">
+              <a class="a-brand" href="#/"><img src="/logo-mark.svg" alt="" width="24" height="24" />Raghav Motors <span class="a-brand-sub">Admin</span></a>
+            </header>
           )}
-        </header>
-      )}
-      {!isForm && (
-        <nav class="a-nav" aria-label="Admin sections">
-          {NAV.map((n) => (
-            <a href={n.href} aria-current={n.match.test(hash) || (n.href === '#/products' && hash === '#/') ? 'page' : undefined}>
-              {n.label}{n.href === '#/enquiries' && newEnq > 0 && <span class="a-nav-n" aria-label={`, ${newEnq} new`}>{newEnq > 99 ? '99+' : newEnq}</span>}
-            </a>
-          ))}
-        </nav>
-      )}
-      <main class={'a-main' + (isForm ? ' is-form' : '')} id="main">{screen}</main>
+          <main class={'a-main' + (isForm ? ' is-form' : '')} id="main">{screen}</main>
+        </div>
+        {!isForm && (
+          <nav class="a-tabs" aria-label="Admin sections">
+            {TABS.map((n) => (
+              <a href={n.href} aria-current={n.test(route) ? 'page' : undefined}><span class="a-tab-ic"><Icon name={n.icon} size={22} />{badge(n)}</span><span>{n.label}</span></a>
+            ))}
+          </nav>
+        )}
+      </div>
       {toasts.node}
       {confirm.node}
-    </AppCtx.Provider>
+    </AdminContext.Provider>
   );
+}
+
+function LeadsHost({ mod, id }: { mod: Mod | null | 'missing'; id: string | null }) {
+  if (mod === null) return <Spinner />;
+  const List = mod === 'missing' ? undefined : pick<ComponentType<Record<string, never>>>(mod, 'LeadsScreen');
+  const Detail = mod === 'missing' ? undefined : pick<ComponentType<{ id: string }>>(mod, 'LeadDetail');
+  if (id && Detail) return <Detail key={id} id={id} />;
+  if (!id && List) return <List />;
+  return <div class="a-pad"><Notice>Leads are not part of this build yet.</Notice></div>;
+}
+
+function EditorHost({ id }: { id: string | null }) {
+  const m = useLazy(editorMods);
+  if (m === null) return <Spinner />;
+  const Editor = m === 'missing' ? undefined : (pick<ComponentType<{ id: string | null }>>(m, 'ProductEditor') ?? pick<ComponentType<{ id: string | null }>>(m, 'default'));
+  if (!Editor) return <div class="a-pad"><Notice>The product editor is not part of this build yet.</Notice></div>;
+  return <Editor id={id} />;
 }

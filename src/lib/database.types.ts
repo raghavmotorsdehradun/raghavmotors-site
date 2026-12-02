@@ -578,9 +578,9 @@ export type Database = {
         Row: {
           id: string;
           type: Database['public']['Enums']['enquiry_type'];
-          name: string;
-          /** Indian mobile, 10 digits, stored normalised (e.g. 9719191710). */
-          phone: string;
+          name: string | null;
+          /** Indian mobile, 10 digits, stored normalised (e.g. 9719191710). A row has a phone or an email. */
+          phone: string | null;
           email: string | null;
           message: string | null;
           car_make: string | null;
@@ -588,6 +588,9 @@ export type Database = {
           /** 4 digits, e.g. "2016". */
           car_year: string | null;
           product_id: string | null;
+          /** Catalogue product id or slug (the /part/<slug> page) and its name, for product price leads. */
+          product_ref: string | null;
+          product_name: string | null;
           /** Google Maps link only (https://www.google.com/maps?q=lat,lng, maps.app.goo.gl/...). */
           location_url: string | null;
           location_text: string | null;
@@ -606,10 +609,10 @@ export type Database = {
           /** Send it (crypto.randomUUID(), lower-case): photo paths and the WhatsApp link use it. */
           id?: string;
           type: Database['public']['Enums']['enquiry_type'];
-          /** 1 to 60 characters after trimming. */
-          name: string;
+          /** 1 to 60 characters after trimming; optional for product leads. */
+          name?: string | null;
           /** Any of 9719191710, +91 97191 91710, 09719191710: stored as 10 digits. Mobile numbers only (6-9 first). */
-          phone: string;
+          phone?: string | null;
           email?: string | null;
           /** Up to 1000 characters. Required for part_request. */
           message?: string | null;
@@ -618,6 +621,8 @@ export type Database = {
           car_year?: string | null;
           /** Live products only. */
           product_id?: string | null;
+          product_ref?: string | null;
+          product_name?: string | null;
           /** jump_start needs location_url or location_text. */
           location_url?: string | null;
           location_text?: string | null;
@@ -731,8 +736,8 @@ export type Database = {
           id: string;
           type: Database['public']['Enums']['enquiry_type'];
           status: Database['public']['Enums']['enquiry_status'];
-          name: string;
-          phone: string;
+          name: string | null;
+          phone: string | null;
           email: string | null;
           message: string | null;
           car_make: string | null;
@@ -740,6 +745,7 @@ export type Database = {
           car_year: string | null;
           product_id: string | null;
           product_code: string | null;
+          product_ref: string | null;
           product_name: string | null;
           location_url: string | null;
           location_text: string | null;
@@ -756,6 +762,11 @@ export type Database = {
           /** created_at + 90 days: the weekly job deletes the photos after this. */
           photos_expire_at: string;
         };
+        Relationships: [];
+      };
+      /** One row per person (phone, else email) across their enquiries. Admins only. */
+      admin_leads: {
+        Row: Record<string, unknown>;
         Relationships: [];
       };
     };
@@ -873,6 +884,10 @@ export type Database = {
         Returns: Json;
       };
       /** Anyone. The overlay version as text; changes on every write to a shop_* table. */
+      set_shop_featured: {
+        Args: { ids: string[] };
+        Returns: undefined;
+      };
       get_site_version: {
         Args: never;
         Returns: string;

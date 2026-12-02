@@ -6,6 +6,8 @@
  * while those are on screen, so the same two buttons never show twice.
  */
 import ContactLink from './ContactLink.astro';
+import LeadSheet from './LeadSheet.astro';
+import { PRICE_LABEL } from './product/wa';
 import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import type { ShopSettings } from '../lib/data/types';
 
@@ -23,6 +25,7 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
   <ContactLink channel="whatsapp" source="sticky_bar" whatsapp={settings.whatsapp} text={text} productId={productId} label={waLabel} />
   <ContactLink channel="call" source="sticky_bar" phone={settings.phone} productId={productId} />
 </nav>
+{waLabel === PRICE_LABEL && <LeadSheet />}
 
 <style>
   .contact-bar {

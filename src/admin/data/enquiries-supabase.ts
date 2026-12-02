@@ -1,62 +1,100 @@
-/** Real enquiries calls (docs/data-contract.md 13.7). Admins only: RLS refuses everyone else. */
-import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '../../lib/database.types';
-import { AppError, MSG, run, toAppError } from './errors';
-import { searchParts } from './enquiries-lib';
-import type { AdminData, EnquiryQuery, EnquiryRow } from './types';
+/** Real leads calls: admin_leads (people) and admin_enquiry_list (enquiries). Admins only: RLS refuses everyone else. */
+import { AppError, MSG, toAppError } from './errors';
+import { getClient, type Client } from '../store/client';
+import { PAGE, searchParts, sinceOf, type LeadFilters, type LeadRow, type LeadsApi, type PersonRow } from './enquiries-lib';
 
-export const ENQ_PAGE = 50;
+const pg = (v: string) => v.replace(/[,()*\\%_"]/g, '');
 
-export function makeEnquiries(sb: SupabaseClient<Database>): AdminData['enquiries'] {
-  function filtered(q: Omit<EnquiryQuery, 'page'>, from: number, to: number, count = false) {
-    let r = sb.from('admin_enquiry_list').select('*', count ? { count: 'exact' } : undefined).order('created_at', { ascending: false }).range(from, to);
-    if (q.status) r = r.eq('status', q.status);
-    if (q.type) r = r.eq('type', q.type);
-    if (q.offersOnly) r = r.eq('offers_ok', true);
-    const { text, digits } = searchParts(q.search);
-    const ors = [text && `name.ilike.*${text}*`, digits && `phone.like.*${digits}*`].filter(Boolean);
-    if (ors.length) r = r.or(ors.join(','));
-    return r;
+export function makeSupabaseLeads(): LeadsApi {
+  const sb = (): Promise<Client> => getClient();
+
+  const orSearch = (f: LeadFilters, cols: string[]) => {
+    const { text, digits } = searchParts(f.search);
+    return [...(text ? cols.map((c) => `${c}.ilike.*${text}*`) : []), ...(digits ? [`phone.like.*${digits}*`] : [])].join(',');
+  };
+
+  async function peopleQuery(f: LeadFilters, from: number, to: number, count: boolean) {
+    const c = await sb();
+    let q = c.from('admin_leads').select('*', count ? { count: 'exact' } : undefined).order('last_seen', { ascending: false }).range(from, to);
+    if (f.status) q = q.eq('last_status', f.status);
+    if (f.type) q = q.contains('types', [f.type]);
+    const since = sinceOf(f.range);
+    if (since) q = q.gte('last_seen', since);
+    const ors = orSearch(f, ['name', 'email', 'all_asked']);
+    if (ors) q = q.or(ors);
+    return q;
+  }
+
+  async function enquiryQuery(f: LeadFilters, from: number, to: number, count: boolean) {
+    const c = await sb();
+    let q = c.from('admin_enquiry_list').select('*', count ? { count: 'exact' } : undefined).order('created_at', { ascending: false }).range(from, to);
+    if (f.status) q = q.eq('status', f.status);
+    if (f.type) q = q.eq('type', f.type);
+    const since = sinceOf(f.range);
+    if (since) q = q.gte('created_at', since);
+    if (f.person) {
+      const ors = [f.person.phone && `phone.eq.${pg(f.person.phone)}`, f.person.email && `email.eq.${pg(f.person.email)}`].filter(Boolean).join(',');
+      if (ors) q = q.or(ors);
+    }
+    const ors = orSearch(f, ['name', 'email', 'product_name', 'message']);
+    if (ors) q = q.or(ors);
+    return q;
   }
 
   return {
-    async list(q) {
-      const res = await filtered(q, q.page * ENQ_PAGE, q.page * ENQ_PAGE + ENQ_PAGE - 1, true);
-      if (res.error) throw toAppError(res.error);
-      const rows = (res.data ?? []) as EnquiryRow[];
-      const total = res.count ?? rows.length;
-      return { rows, total, hasMore: (q.page + 1) * ENQ_PAGE < total };
+    async people(f, page) {
+      const r = await peopleQuery(f, page * PAGE, page * PAGE + PAGE - 1, true);
+      if (r.error) throw toAppError(r.error);
+      const rows = (r.data ?? []) as PersonRow[];
+      const total = r.count ?? rows.length;
+      return { rows, total, hasMore: (page + 1) * PAGE < total };
+    },
+    async enquiries(f, page) {
+      const r = await enquiryQuery(f, page * PAGE, page * PAGE + PAGE - 1, true);
+      if (r.error) throw toAppError(r.error);
+      const rows = (r.data ?? []) as LeadRow[];
+      const total = r.count ?? rows.length;
+      return { rows, total, hasMore: (page + 1) * PAGE < total };
     },
     async get(id) {
-      const row = await run(() => sb.from('admin_enquiry_list').select('*').eq('id', id).single());
-      return row as EnquiryRow;
+      const c = await sb();
+      const r = await c.from('admin_enquiry_list').select('*').eq('id', id).maybeSingle();
+      if (r.error) throw toAppError(r.error);
+      if (!r.data) throw new AppError('notfound', 'That lead no longer exists.', 'PGRST116');
+      return r.data as LeadRow;
     },
     async photoUrls(paths) {
       if (!paths.length) return [];
-      const res = await sb.storage.from('enquiry-photos').createSignedUrls(paths, 3600);
-      if (res.error) throw toAppError(res.error);
-      return paths.map((p) => res.data?.find((d) => d.path === p)?.signedUrl || null);
+      const c = await sb();
+      const r = await c.storage.from('enquiry-photos').createSignedUrls(paths, 3600);
+      if (r.error) throw toAppError(r.error);
+      return paths.map((p) => r.data?.find((d) => d.path === p)?.signedUrl || null);
     },
     async update(id, v) {
-      const rows = await run(() => sb.from('enquiries').update({ status: v.status, admin_note: v.admin_note }).eq('id', id).select('id, status'));
-      if (!rows.length) throw new AppError('denied', `Not saved. ${MSG.denied}`, '42501');
+      const c = await sb();
+      const r = await c.from('enquiries').update({ status: v.status, admin_note: v.admin_note }).eq('id', id).select('id');
+      if (r.error) throw toAppError(r.error);
+      if (!r.data?.length) throw new AppError('denied', `Not saved. ${MSG.denied}`, '42501');
     },
     async remove(id, photoPaths) {
-      if (photoPaths.length) await sb.storage.from('enquiry-photos').remove(photoPaths).catch(() => {});
-      const rows = await run(() => sb.from('enquiries').delete().eq('id', id).select('id'));
-      if (!rows.length) throw new AppError('denied', `Not deleted. ${MSG.denied}`, '42501');
+      const c = await sb();
+      if (photoPaths.length) await c.storage.from('enquiry-photos').remove(photoPaths).catch(() => {});
+      const r = await c.from('enquiries').delete().eq('id', id).select('id');
+      if (r.error) throw toAppError(r.error);
+      if (!r.data?.length) throw new AppError('denied', `Not deleted. ${MSG.denied}`, '42501');
     },
     async newCount() {
-      const res = await sb.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new');
-      if (res.error) throw toAppError(res.error);
-      return res.count ?? 0;
+      const c = await sb();
+      const r = await c.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new');
+      if (r.error) throw toAppError(r.error);
+      return r.count ?? 0;
     },
-    async exportRows(q) {
-      const out: EnquiryRow[] = [];
+    async exportPeople(f) {
+      const out: PersonRow[] = [];
       for (let from = 0; ; from += 1000) {
-        const res = await filtered(q, from, from + 999);
-        if (res.error) throw toAppError(res.error);
-        const rows = (res.data ?? []) as EnquiryRow[];
+        const r = await peopleQuery(f, from, from + 999, false);
+        if (r.error) throw toAppError(r.error);
+        const rows = (r.data ?? []) as PersonRow[];
         out.push(...rows);
         if (rows.length < 1000) break;
       }

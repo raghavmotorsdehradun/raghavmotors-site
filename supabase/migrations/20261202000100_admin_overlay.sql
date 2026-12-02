@@ -202,3 +202,19 @@ begin
 end $$;
 revoke execute on function public.purge_deleted_shop_products() from public, anon, authenticated;
 grant  execute on function public.purge_deleted_shop_products() to service_role;
+
+-- ---------------------------------------------------------------------
+-- set_shop_featured(ids): replace the Featured list in one transaction (admins only)
+-- ---------------------------------------------------------------------
+create or replace function public.set_shop_featured(ids text[])
+returns void language plpgsql security invoker set search_path = ''
+as $$
+begin
+  if not public.is_admin() then raise exception 'Not allowed' using errcode = '42501'; end if;
+  delete from public.shop_featured where true;
+  insert into public.shop_featured (product_id, position)
+    select x.id, x.ord - 1 from unnest(ids) with ordinality as x(id, ord)
+    on conflict (product_id) do nothing;
+end $$;
+revoke execute on function public.set_shop_featured(text[]) from public, anon;
+grant  execute on function public.set_shop_featured(text[]) to authenticated;

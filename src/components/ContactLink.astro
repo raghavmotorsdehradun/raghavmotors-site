@@ -6,6 +6,7 @@
 import Icon from './Icon.astro';
 import { displayPhone, telHref } from '../lib/format';
 import { waHref } from '../lib/whatsapp';
+import { PRICE_LABEL } from './product/wa';
 import type { EnquirySource } from '../lib/data/types';
 
 interface Props {
@@ -25,6 +26,8 @@ const href = channel === 'whatsapp' ? waHref(whatsapp, text) : telHref(phone);
 // button and its icon already say WhatsApp. The buy box shows the full label.
 const TAIL = ' on WhatsApp';
 const split = channel === 'whatsapp' && label && label.endsWith(TAIL) ? label.slice(0, -TAIL.length) : null;
+// "Get price on WhatsApp" (product pages) opens the optional lead sheet first (src/scripts/lead-sheet.ts).
+const lead = channel === 'whatsapp' && label === PRICE_LABEL;
 const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : `Call ${displayPhone(phone)}`;
 ---
 <a
@@ -33,6 +36,7 @@ const defaultLabel = channel === 'whatsapp' ? 'Ask on WhatsApp' : `Call ${displa
   data-tap={channel}
   data-source={source}
   data-product={productId || undefined}
+  data-lead={lead ? '' : undefined}
   target={channel === 'whatsapp' ? '_blank' : undefined}
   rel={channel === 'whatsapp' ? 'noopener' : undefined}
 >

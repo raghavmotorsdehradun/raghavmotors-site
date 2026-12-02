@@ -34,7 +34,7 @@ begin;
 select tests.as_anon();
 select tests.lives($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'A', '9719191710', '/')$$, 'phone: 10 digits accepted');
 select tests.lives($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'B', '919812345678', '/')$$, 'phone: 91 + 10 digits accepted');
-select tests.lives($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'C', '09876543210', '/')$$, 'phone: 0 + 10 digits accepted');
+select tests.lives($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'C', '09876501234', '/')$$, 'phone: 0 + 10 digits accepted');
 select tests.lives($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'D', '+91 70000 11111', '/')$$, 'phone: +91 with spaces accepted');
 select tests.throws($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'E', '12345', '/')$$, '23514', 'phone: too short refused');
 select tests.throws($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'F', '5719191710', '/')$$, '23514', 'phone: must start with 6-9 (mobile)');
@@ -43,13 +43,14 @@ select tests.throws($$insert into public.enquiries (type, name, phone, page_path
 select tests.throws($$insert into public.enquiries (type, name, phone, page_path) values ('other', 'I', '97191917100', '/')$$, '23514', 'phone: 11 digits not starting with 0 refused');
 select tests.throws($$insert into public.enquiries (type, name, page_path) values ('other', 'J', '/')$$, '23514', 'phone: missing is refused');
 select tests.reset();
-select tests.eq((select string_agg(phone, ',' order by name) from public.enquiries), '9719191710,9812345678,9876543210,7000011111', 'phones stored normalised');
+select tests.eq((select string_agg(phone, ',' order by name) from public.enquiries), '9719191710,9812345678,9876501234,7000011111', 'phones stored normalised');
 rollback;
 
 -- Other checks
 begin;
 select tests.as_anon();
-select tests.throws($$insert into public.enquiries (type, name, phone, page_path) values ('other', '   ', '9719191710', '/')$$, '23502', 'blank name refused');
+select tests.lives($$insert into public.enquiries (type, name, phone, page_path) values ('other', '   ', '9719191710', '/')$$, 'blank name stored as null (leads: the name is optional)');
+select tests.throws($$insert into public.enquiries (type, name, phone, page_path) values ('workshop', '   ', '9719191710', '/workshops')$$, '23514', 'a workshop/request/jump-start form still needs a name');
 select tests.throws($$insert into public.enquiries (type, name, phone, page_path) values ('other', repeat('n', 61), '9719191710', '/')$$, '23514', 'name over 60 characters refused');
 select tests.throws($$insert into public.enquiries (type, name, phone, page_path, email) values ('other', 'X', '9719191710', '/', 'not-an-email')$$, '23514', 'bad email refused');
 select tests.lives($$insert into public.enquiries (type, name, phone, page_path, email) values ('other', 'Blank email', '9719191710', '/', '  ')$$, 'blank email stored as null');
@@ -227,8 +228,8 @@ rollback;
 -- ---------------------------------------------------------------------
 select tests.eq((select string_agg(column_name, ',' order by column_name) from information_schema.column_privileges
                   where table_schema = 'public' and table_name = 'enquiries' and grantee = 'anon' and privilege_type = 'INSERT'),
-                'battery_details,car_make,car_model,car_year,email,id,location_text,location_url,message,name,offers_ok,page_path,phone,product_id,source,type',
-                'anon may insert exactly the 16 visitor columns (not status, admin_note, created_at, updated_at)');
+                'battery_details,car_make,car_model,car_year,email,id,location_text,location_url,message,name,offers_ok,page_path,phone,product_id,product_name,product_ref,source,type',
+                'anon may insert exactly the 18 visitor columns (not status, admin_note, created_at, updated_at)');
 select tests.eq((select string_agg(privilege_type, ',' order by privilege_type) from information_schema.column_privileges
                   where table_schema = 'public' and table_name = 'enquiries' and grantee = 'anon' and privilege_type <> 'INSERT'),
                 null, 'anon has no other column rights on enquiries');
