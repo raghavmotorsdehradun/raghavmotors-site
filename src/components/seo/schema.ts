@@ -4,6 +4,7 @@
  */
 import { absoluteUrl } from '../../lib/config';
 import { justdial } from '../../content/reviews';
+import { delivery } from '../../content/shop';
 import { altPhone, e164India } from '../../lib/format';
 import type { ProductDetail, ShopSettings } from '../../lib/data/types';
 
@@ -41,6 +42,9 @@ export function businessSchema(s: ShopSettings): Json {
       addressCountry: 'IN',
     },
     openingHoursSpecification: OPENING_HOURS,
+    description: `Car parts, accessories and batteries on Rajpur Road, Dehradun. Genuine company parts and many other brands, from budget to premium. ${delivery.localText} Parts sent to ${delivery.sentTo.join(', ')}.`,
+    areaServed: [delivery.local, ...delivery.sentTo].map((name) => ({ '@type': 'City', name })),
+    contactPoint: { '@type': 'ContactPoint', telephone: e164India(s.phone), contactType: 'customer service' },
   };
   if (s.map_url) out.hasMap = s.map_url;
   if (sameAs.length) out.sameAs = sameAs;
@@ -85,4 +89,22 @@ export function productCrumbs(p: ProductDetail, path: string): Crumb[] {
   trail.push({ name: p.category.name, path: `/category/${p.category.slug}` });
   trail.push({ name: p.name, path });
   return trail;
+}
+
+/** Jump start service (the one place a price is allowed: from 600 rupees). Provider is the shop entity. */
+export function jumpStartSchema(path: string): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Jump start',
+    name: 'Jump start in Dehradun',
+    url: absoluteUrl(path),
+    provider: { '@id': absoluteUrl('/#shop') },
+    areaServed: { '@type': 'City', name: 'Dehradun' },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: 600, priceCurrency: 'INR' },
+    },
+  };
 }

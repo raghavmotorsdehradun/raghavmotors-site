@@ -1,6 +1,6 @@
 /**
  * Workshops: name and mobile are required, then the enquiry is saved and WhatsApp opens with the
- * parts-list message. WhatsApp opens even if the save fails. Without JS the green link works as is.
+ * parts-list message (the name is added after "I run a workshop"). WhatsApp opens even if the save fails. Without JS the green link works as is.
  */
 import { bindDetails, sendEnquiry, takeOverTap } from './enquiry';
 
@@ -12,7 +12,8 @@ if (form) {
   const details = bindDetails(form.querySelector<HTMLElement>('[data-enq-fields]')!);
   const tap = takeOverTap(send);
   const wa = form.dataset.wa || '';
-  const base = form.dataset.message || '';
+  const intro = form.dataset.intro || '';
+  const fallback = form.dataset.message || '';
   const idle = label.textContent || '';
   let sending = false;
 
@@ -26,6 +27,8 @@ if (form) {
     const d = details.validate(true);
     if (!d.ok) return;
     sending = true;
+    // "Hi Raghav Motors, I run a workshop, Amit. Sending my parts list:"
+    const base = intro ? `${intro}, ${d.values.name}. Sending my parts list:` : fallback;
     busy(true, 'Saving your details');
     try {
       await sendEnquiry({
