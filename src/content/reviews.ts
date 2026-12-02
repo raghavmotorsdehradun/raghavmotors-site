@@ -25,6 +25,19 @@ export const justdial = {
   linkText: 'Read reviews on Justdial',
 } as const;
 
+/**
+ * "Write a review" links (2 Dec 2026). Google: the write-review form for the shop's Maps listing
+ * (place ID ChIJd5OU3cEpCTkRxl1Q9HddMOU, worked out from the Maps link and checked in a browser:
+ * it opens the star-rating box for RAGHAV MOTORS, 87 Rajpur Road). Justdial has no direct form,
+ * so its link is the profile, where "Rate" is. Rules: ask everyone the same way; never offer
+ * anything for a review, never ask only happy customers, never tell people what to write.
+ * The printed QR card in the shop (project files, raghavmotors/review-card/) points to the same Google link.
+ */
+export const writeReview = {
+  google: 'https://search.google.com/local/writereview?placeid=ChIJd5OU3cEpCTkRxl1Q9HddMOU',
+  justdial: justdial.url,
+} as const;
+
 export interface ReviewExcerpt {
   /** Reviewer's name exactly as shown on Google. */
   name: string;

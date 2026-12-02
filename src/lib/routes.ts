@@ -18,6 +18,8 @@ export const routes = {
   brand: (slug: string) => `/brands/${slug}`,
   /** Where parts are delivered and sent (SEO package). */
   delivery: '/delivery',
+  /** Short link the shop sends after a sale: Google and Justdial review buttons (noindex). */
+  review: '/review',
   admin: '/admin',
 } as const;
 
