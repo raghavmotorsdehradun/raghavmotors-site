@@ -4,8 +4,8 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 519 (4596 products)
-- Groups where the car list is also the same: 165 (2623 products)
+- Groups: 503 (4540 products)
+- Groups where the car list is also the same: 154 (2584 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
@@ -46,8 +46,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Gabriel | Ball Joints | 24 |
 | Uno Minda | Indicators & Other Lamps | 24 |
 | Uno Minda | Fog Lamps | 21 |
-| Uno Minda | Car Batteries | 20 |
-| Exide | Car Batteries | 19 |
 | Valeo | Clutch Cables & Cylinders | 19 |
 | Auto Koi | Struts | 15 |
 | Gabriel | Suspension Parts | 11 |
@@ -95,10 +93,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Bosch Impact Horn, Set: F 002 H50 961-8F8, F 002 H50 964-8F8
 - Bosch Nickel Spark Plug, Single: 0 242 129 510, 0 242 129 515, 0 242 129 521, 0 242 135 515, 0 242 135 528, 0 242 135 545, 0 242 140 507, 0 242 140 560, 0 242 140 563, 0 242 145 589, 0 242 229 630, 0 242 229 656
 - Bosch Platinum Spark Plug: 0 242 229 652, 0 242 230 557, 0 242 230 572, 0 242 230 599, 0 242 230 601, 0 242 230 602, 0 242 236 562, 0 242 236 614, 0 242 236 616, 0 242 236 618, 0 242 236 647
-- Exide 4W Series 48 Car Battery 65Ah, Left or right: 48S-70RF/LF, 48S-70R/L
-- Exide Drive Car Battery: DRIVE40LBH, DRIVE45R, DRIVE700R, DRIVE700RF, DRIVE80L, DRIVE80LF, DRIVE80R, DRIVE80RF
-- Exide Eezy Car Battery: EY105D31L, EY105D31R, EY700, EY700F, EY80D23R
-- Exide Ride Car Battery: RIDE700L, RIDE700LF, RIDE700R, RIDE700RF
 - Gabriel Ball Joint: AM-BJ361003P, AM-BJ361005P, AM-BJ361006P, AM-BJ361007P, AM-BJ361009P, AM-BJ361010P, AM-BJ361011P, AM-BJ361018P, AM-BJ361019P, AM-BJ361024P, AM-BJ361025P, AM-BJ361026P
 - Gabriel Front Brake Pads: AM-BP363003F, AM-BP363003F-1, AM-BP363005F, AM-BP363006F, AM-BP363008F, AM-BP363010F, AM-BP363012F, AM-BP363021F, AM-BP363021F-1, AM-BP363022F, AM-BP363023F, AM-BP363024F
 - Gabriel Front Brake Pads, New Model: AM-BP363001F, AM-BP363007F, AM-BP363011F, AM-BP363014F, AM-BP363020F, AM-BP363020F-1, AM-BP363094F, AM-BP363117F, AM-BP363120F
@@ -212,13 +206,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Air Filter: AF4010PM, AF4011PU, AF4032FO, AF4041EL, AF4043PU, AF4044PM, AF4060PU, AF4062PU, AF4065PU, AF4067PU, AF4070PU, AF4075PM
 - Uno Minda Cabin Air Filter: CF7001, CF7002, CF7003, CF7004, CF7004-P, CF7005, CF7006, CF7007, CF7008, CF7008-P, CF7010, CF7011
 - Uno Minda Car Brake Pad: BR-1001, BR-1003, BR-1004, BR-1006, BR-1007, BR-1009, BR-1010S, BR-1014OS, BR-1016, BR-1102, BR-1103, BR-1105
-- Uno Minda Energie Car Battery, 55-month warranty: ER-D5000, ER-D5500
-- Uno Minda Energie Car Battery, Left positive, 12-month warranty: ERK-5500L, ERK-5500L-BH, ERK-8000L
-- Uno Minda Energie Car Battery, Left positive, 18-month warranty: ERK-9500L, ERY-8000L
-- Uno Minda Energie Car Battery, Left positive, 44-month warranty: ERB-3800L, ERB-8000L
-- Uno Minda Energie Car Battery, Left positive, 55-month warranty: ER-3800L, ER-4000L-BH, ER-8500L, ER-9000L-BH, ER-D4500L, ER-D6500L
-- Uno Minda Energie Car Battery, Right positive, 44-month warranty: ERB-3800R, ERB-8000R
-- Uno Minda Energie Car Battery, Right positive, 55-month warranty: ER-3800R, ER-8500R, ER-D4500R
 - Uno Minda Fog Light: FF-5002BKTD, FF-5005B, FF-5006B, FF-5017M, FF-5018M, FF-5023AM, FF-5024AM, FF-5039A, FF-5039M, FF-5045M, FF-5046M, FF-5047M
 - Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7047B, IL-7055, IL-7056, IL-7064B
 - Uno Minda H4 Bulb, 100/90W: H4-5002H, H4-5014H
