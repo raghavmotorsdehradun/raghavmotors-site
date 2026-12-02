@@ -33,14 +33,42 @@ import Icon from '../Icon.astro';
     </footer>
   </form>
 </dialog>
+<script>
+  // Exit animation for the picker (the open/save logic lives in scripts/my-car.ts): closing by the X,
+  // the backdrop or Escape slides it away first; Save and Remove close it at once, as before.
+  const dlg = document.querySelector<HTMLDialogElement>('[data-car-dialog]');
+  if (dlg) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const out = () => {
+      if (!dlg.open || dlg.classList.contains('is-closing')) return;
+      dlg.classList.add('is-closing');
+      let fin = false;
+      const end = () => { if (fin) return; fin = true; dlg.classList.remove('is-closing'); dlg.close(); };
+      dlg.addEventListener('animationend', end, { once: true });
+      setTimeout(end, 320);
+    };
+    dlg.addEventListener('click', (e) => {
+      if (calm.matches) return;
+      const t = e.target as Element;
+      if (t === dlg || t.closest('[data-car-close]')) { e.stopImmediatePropagation(); out(); }
+    }, true);
+    dlg.addEventListener('cancel', (e) => { if (!calm.matches) { e.preventDefault(); out(); } });
+  }
+</script>
 <style>
   .cardlg {
     margin: auto 0 0; padding: 0; border: 0; border-top: 1px solid var(--line-strong);
     width: 100%; max-width: none; background: var(--surface-2) var(--grad-raised); color: var(--text); box-shadow: var(--shadow-pop);
   }
   .cardlg::backdrop { background: rgba(0, 0, 0, 0.72); }
-  .cardlg[open] { animation: cd-up var(--dur) var(--ease-out) both; }
+  .cardlg[open] { animation: cd-up 360ms var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both; }
+  .cardlg[open]::backdrop { animation: cd-fade var(--dur) var(--ease-out) both; }
+  .cardlg.is-closing { animation: cd-down 220ms var(--ease-inout) both; }
+  .cardlg.is-closing::backdrop { animation: cd-fade-out 220ms var(--ease-out) both; }
   @keyframes cd-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes cd-down { from { transform: none; } to { transform: translateY(100%); } }
+  @keyframes cd-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes cd-fade-out { from { opacity: 1; } to { opacity: 0; } }
   .form { display: flex; flex-direction: column; }
   .head { display: flex; align-items: center; padding: 0 4px 0 20px; min-height: 60px; border-bottom: var(--rule); }
   .head h2 { font-size: var(--t-h3); font-weight: 500; letter-spacing: var(--tr-h3); margin-right: auto; }
@@ -60,11 +88,13 @@ import Icon from '../Icon.astro';
   @media (min-width: 768px) {
     .cardlg { margin: 0 0 0 auto; width: 420px; height: 100dvh; max-height: none; border-top: 0; border-left: 1px solid var(--line-strong); }
     .cardlg[open] { animation-name: cd-in; }
+    .cardlg.is-closing { animation-name: cd-out; }
     @keyframes cd-in { from { transform: translateX(100%); } to { transform: none; } }
+    @keyframes cd-out { from { transform: none; } to { transform: translateX(100%); } }
     .form { height: 100%; }
     .body { padding: 28px; align-content: start; flex: 1; }
     .head { padding-left: 28px; }
     .foot { padding-inline: 28px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cardlg[open] { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .cardlg[open], .cardlg[open]::backdrop, .cardlg.is-closing { animation: none; } }
 </style>
