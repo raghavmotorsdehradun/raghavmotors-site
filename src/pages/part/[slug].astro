@@ -15,7 +15,9 @@ import ProductGallery from '../../components/product/ProductGallery.astro';
 import PartDetails from '../../components/product/PartDetails.astro';
 import MyCar from '../../components/car/MyCar.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
-import { productLinks, fitQuestion, PRICE_LABEL } from '../../components/product/wa';
+import { productLinks, fitQuestion, photoRequest, PRICE_LABEL } from '../../components/product/wa';
+import { googleRating } from '../../content/reviews';
+import { delivery } from '../../content/shop';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
 import { getData } from '../../lib/data';
 import { GENERAL_FIT, fitSummary, shortMake } from '../../lib/format';
@@ -56,10 +58,20 @@ const specs = p ? specRows(p.specs) : [];
 const makers = p ? [...new Map(p.fitments.map((f) => [f.makeSlug, shortMake(f.make)])).entries()].sort((a, b) => a[1].localeCompare(b[1])) : [];
 const MAKERS_SHOWN = 6;
 // The part number may sit in the <title> (this is the product page); it tells apart parts with one name.
-const pageTitle = p ? (p.partNumber && !p.name.toLowerCase().includes(p.partNumber.toLowerCase()) ? `${p.name} ${p.partNumber}` : p.name) : '';
+const titleCore = p ? (p.partNumber && !p.name.toLowerCase().includes(p.partNumber.toLowerCase()) ? `${p.name} ${p.partNumber}` : p.name) : '';
+// A short title that lacks the brand gets it in front (titles stay under about 65 characters with the shop name).
+const pageTitle = p && p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) && p.brand.length + titleCore.length < 46 ? `${p.brand} ${titleCore}` : titleCore;
 // A drawing stands in until the part has a photo: link previews and structured data use real photos only.
 const realPhotos = p ? p.images.filter((i) => !i.src.startsWith('/sample/')) : [];
 const photo = realPhotos[0];
+// Models that have a /cars page with parts: the fit list links only to those.
+const [carCounts, allMakes] = p ? await Promise.all([data.getCarPartCounts(), data.getMakes()]) : [null, []];
+const linkableModels: string[] = [];
+if (p && carCounts) {
+  for (const make of allMakes) for (const m of make.models) {
+    if ((carCounts.models.get(m.id) ?? 0) > 0 && p.fitments.some((f) => f.makeSlug === make.slug && f.modelSlug === m.slug)) linkableModels.push(`${make.slug}/${m.slug}`);
+  }
+}
 ---
 {!p ? (
   <Base settings={settings} title="Part not found" noindex back={{ href: routes.categories, label: 'All categories' }}>
@@ -81,7 +93,8 @@ const photo = realPhotos[0];
     barWaLabel={PRICE_LABEL}
   >
     <div class="wrap product">
-      <div class="media"><ProductGallery images={p.images} name={p.name} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}</div>
+      <div class="media"><ProductGallery images={p.images} name={p.name} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}
+        {realPhotos.length === 0 && <a class="row-link photoask" href={photoRequest(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}><span>Ask for a photo on WhatsApp</span><Icon name="arrow-right" size={18} class="arrow" /></a>}</div>
 
       <div class="info">
         <section class="head" aria-labelledby="pname">
@@ -131,13 +144,18 @@ const photo = realPhotos[0];
             <span>Not sure it fits? Tell us your car and we'll check</span>
             <Icon name="arrow-right" size={18} class="arrow" />
           </a>
+          <ul class="trust" role="list">
+            <li><Icon name="check" size={16} stroke={1.8} /><span><a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google from {googleRating.count} reviews</a></span></li>
+            <li><Icon name="check" size={16} stroke={1.8} /><span>Genuine company parts and many other brands</span></li>
+            <li><Icon name="check" size={16} stroke={1.8} /><span>{delivery.localText} Help on call or WhatsApp 24x7.</span></li>
+          </ul>
         </section>
 
       </div>
     </div>
 
     <div class="wrap lower">
-      <PartDetails p={p} specs={specs} />
+      <PartDetails p={p} specs={specs} linkable={linkableModels} />
     </div>
 
     {related.length > 0 && (
@@ -191,6 +209,12 @@ const photo = realPhotos[0];
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
   .lower { padding-top: 40px; display: flex; flex-direction: column; gap: 28px; }
   .ask { font-size: 15px; margin-top: 4px; }
+  .trust { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+  .trust li { display: flex; gap: 10px; align-items: flex-start; }
+  .trust :global(svg) { flex: none; margin-top: 2px; color: var(--accent); }
+  .trust a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .photoask { margin: 0 var(--gutter); font-size: 15px; }
+  @media (min-width: 900px) { .photoask { margin-inline: 0; } }
   .related { padding-top: var(--section-gap); }
   .related .h2 { margin-bottom: 14px; }
   .scroller {

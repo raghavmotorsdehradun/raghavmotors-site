@@ -23,6 +23,7 @@ out/look-alikes.md for the next review.
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -38,7 +39,10 @@ def load() -> dict[str, dict]:
     where: dict[str, str] = {}
     if not REVIEW_DIR.exists():
         return out
+    only = {x.strip() for x in os.environ.get("REVIEW_FILES", "").split(",") if x.strip()}
     for f in sorted(REVIEW_DIR.glob("*.jsonl")):
+        if only and f.stem not in only:      # REVIEW_FILES=brakes,belts builds with those files only
+            continue
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             line = line.strip()
             if not line or line.startswith("//"):
@@ -83,8 +87,9 @@ def apply_specs(specs: dict, r: dict | None) -> dict:
 # --------------------------------------------------------------------------- telling look-alikes apart
 
 # Spec fields that tell two otherwise identical products apart, most useful to a buyer first.
-TELL = ["terminal", "capacity", "model", "position", "side", "size", "length", "teeth", "width", "ribs", "plug_type",
-        "bulb_type", "power", "colour", "type", "version", "pieces", "battery_size", "range", "dimensions", "warranty"]
+TELL = ["terminal", "capacity", "model", "position", "side", "engine", "for_engines", "engine_size", "version", "type",
+        "size", "length", "teeth", "width", "ribs", "plug_type", "bulb_type", "power", "technology", "colour", "material",
+        "pieces", "battery_size", "range", "dimensions", "warranty"]
 
 TERMINAL_TAG = {"Left": "Left positive", "Right": "Right positive"}
 
@@ -96,7 +101,8 @@ def _short(key: str, v: str) -> str:
     if key == "capacity":
         return v.replace(" ", "")
     if key == "warranty":
-        return v.replace(" months", "-month warranty")
+        m = re.match(r"(\d+)\s*months?", v)
+        return f"{m.group(1)}-month warranty" if m else v
     if key == "teeth":
         return f"{v} teeth" if v.isdigit() else v
     if key == "ribs":
@@ -119,12 +125,14 @@ def tell_apart(products: list[dict]) -> list[dict]:
         rest = list(range(len(ps)))
         for key in TELL:
             vals = [(ps[i].get("specs") or {}).get(key) for i in rest]
-            if len(set(vals)) < 2 or any(v is None for v in vals):
+            if len(set(vals)) < 2:
                 continue
-            if any(_short(key, v).lower() in name.lower() for v in vals):
+            if any(v is not None and _short(key, v).lower() in name.lower() for v in vals):
                 continue
             for i in rest:
-                added[i].append(_short(key, ps[i]["specs"][key]))
+                v = (ps[i].get("specs") or {}).get(key)
+                if v is not None:
+                    added[i].append(_short(key, v))
             # keep going only for products still sharing title + tags
             sig = Counter(tuple(added[i]) for i in rest)
             rest = [i for i in rest if sig[tuple(added[i])] > 1]

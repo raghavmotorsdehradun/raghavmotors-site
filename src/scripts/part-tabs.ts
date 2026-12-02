@@ -8,7 +8,19 @@ if (root) {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panel = (id: string) => root.querySelector<HTMLElement>(`[data-panel="${id}"]`);
 
+  const strip = root.querySelector<HTMLElement>('.tabs');
+  const ink = root.querySelector<HTMLElement>('[data-ink]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // The sliding underline: geometry is read here only (start, click, resize), never while scrolling.
+  const place = () => {
+    const on = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+    if (!strip || !ink || !on || !on.offsetWidth) return;
+    strip.style.setProperty('--ix', `${on.offsetLeft}px`);
+    strip.style.setProperty('--iw', String(on.offsetWidth / 100));
+    strip.classList.add('has-ink');
+  };
   const show = (id: string, focus = false) => {
+    const was = tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.tab;
     for (const t of tabs) {
       const on = t.dataset.tab === id;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -17,7 +29,21 @@ if (root) {
       if (pnl) { if (on) pnl.removeAttribute('hidden'); else pnl.setAttribute('hidden', 'until-found'); }
       if (on && focus) t.focus();
     }
+    place();
+    if (was !== id && !calm.matches) {
+      const pnl = panel(id);
+      if (pnl) {
+        pnl.classList.remove('pn-in');
+        void pnl.offsetWidth; // restart the fade
+        pnl.classList.add('pn-in');
+        pnl.addEventListener('animationend', () => pnl.classList.remove('pn-in'), { once: true });
+      }
+    }
   };
+  place();
+  requestAnimationFrame(() => requestAnimationFrame(() => strip?.classList.add('ink-go')));
+  addEventListener('resize', place, { passive: true });
+  document.fonts?.ready.then(place);
 
   // Bring the tab bar into view if the user tapped a tab while it was stuck under the header.
   const keepInView = () => {

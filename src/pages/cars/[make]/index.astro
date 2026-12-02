@@ -25,7 +25,7 @@ const models = make.models
   .sort((a, b) => b.n - a.n || a.i - b.i)
   .map(({ m, n }) => ({ name: m.name, href: routes.model(make.slug, m.slug), count: n, meta: years(m.year_from, m.year_to) || null }));
 ---
-<Base settings={settings} title={`${make.name} parts`}
+<Base settings={settings} title={`${make.name} spare parts in Dehradun`}
   description={`Choose your ${make.name} model to see the parts that fit it at Raghav Motors, Dehradun.`}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
   <PageBand title={make.name} eyebrow="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
