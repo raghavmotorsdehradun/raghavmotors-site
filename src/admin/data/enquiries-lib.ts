@@ -34,6 +34,8 @@ export interface LeadRow {
   photo_paths: string[];
   photo_count: number;
   photos_expire_at: string;
+  /** Spam check could not vouch for it (docs/spam-protection.md). Hidden by default. */
+  suspect: boolean;
 }
 
 /** One person (a row of admin_leads): all their enquiries together. */
@@ -52,6 +54,8 @@ export interface PersonRow {
   all_asked: string | null;
   types: EnquiryType[];
   offers_ok: boolean;
+  /** True only when every enquiry from this person is suspect. */
+  suspect: boolean;
 }
 
 export type Range = 'all' | 'today' | '7d' | '30d';
@@ -60,6 +64,8 @@ export interface LeadFilters {
   type: EnquiryType | '';
   status: EnquiryStatus | '';
   range: Range;
+  /** Include suspected spam (hidden by default). */
+  showSuspect?: boolean;
   /** Only this person's enquiries (their phone and/or email). */
   person?: { phone: string | null; email: string | null } | null;
 }
@@ -74,6 +80,8 @@ export interface LeadsApi {
   update(id: string, v: { status: EnquiryStatus; admin_note: string | null }): Promise<void>;
   remove(id: string, photoPaths: string[]): Promise<void>;
   newCount(): Promise<number>;
+  /** How many people are hidden as suspected spam. */
+  suspectCount(): Promise<number>;
   /** Every person matching the filters (for the CSV). */
   exportPeople(f: LeadFilters): Promise<PersonRow[]>;
 }

@@ -21,7 +21,7 @@ const samplePhoto = (n: number) =>
 interface Seed {
   t: EnquiryType; st?: EnquiryStatus; who: number; mins: number;
   name?: boolean; phone?: boolean; email?: boolean;
-  ref?: string; pname?: string; msg?: string; car?: [string, string, string]; loc?: string; locText?: string; battery?: string; photos?: number; note?: string; src?: string;
+  ref?: string; pname?: string; msg?: string; car?: [string, string, string]; loc?: string; locText?: string; battery?: string; photos?: number; note?: string; src?: string; suspect?: boolean;
 }
 const P = (who: number) => `98000000${String(who).padStart(2, '0')}`;
 
@@ -52,6 +52,8 @@ const SEEDS: Seed[] = [
   { t: 'product', who: 22, st: 'contacted', mins: 25 * D, name: true, email: true, ref: 'sample-fog-lamp-set', pname: 'SAMPLE Fog Lamp Set' },
   { t: 'jump_start', who: 23, mins: 33 * D, name: true, phone: true, locText: 'Near the railway station', car: ['Hyundai', 'Creta', '2020'], src: 'jump_start_form' },
   { t: 'other', who: 24, mins: 40 * D, name: true, phone: true, email: true, msg: 'Is there a delivery to Mussoorie? ' + 'This is a long sample message to check wrapping. '.repeat(3), src: 'form' },
+  { t: 'product', who: 26, mins: 50 * H, phone: true, ref: 'sample-oil-filter', pname: 'SAMPLE Oil Filter', suspect: true },
+  { t: 'other', who: 27, mins: 70 * H, name: true, phone: true, msg: 'SAMPLE suspected spam row.', src: 'form', suspect: true },
   { t: 'product', who: 25, mins: 55 * D, name: true, phone: true, ref: 'sample-front-brake-pad-set', pname: 'SAMPLE Front Brake Pad Set' },
 ];
 
@@ -72,7 +74,7 @@ function build(): LeadRow[] {
       location_url: s.loc ?? null, location_text: s.locText ?? null, battery_details: s.battery ?? null,
       offers_ok: true, page_path: s.ref ? `/part/${s.ref}` : s.t === 'workshop' ? '/workshops' : s.t === 'jump_start' ? '/jump-start' : '/request',
       source: s.src ?? 'product_price', admin_note: s.note ?? null, created_at: created, updated_at: created,
-      photo_paths: Array.from({ length: photos }, (_, k) => `demo/${uuid(i + 1)}/${k + 1}.webp`), photo_count: photos,
+      photo_paths: Array.from({ length: photos }, (_, k) => `demo/${uuid(i + 1)}/${k + 1}.webp`), photo_count: photos, suspect: s.suspect ?? false,
       photos_expire_at: new Date(new Date(created).getTime() + 90 * 86_400_000).toISOString(),
     } satisfies LeadRow;
   });
@@ -106,8 +108,9 @@ function people(f: LeadFilters): PersonRow[] {
       first_seen: rs[rs.length - 1]!.created_at, last_seen: rs[0]!.created_at,
       last_status: rs[0]!.status, last_type: rs[0]!.type, last_asked: asked(rs[0]!),
       all_asked: [...new Set(rs.map(asked).filter(Boolean))].join(' | '),
-      types: [...new Set(rs.map((r) => r.type))].sort(), offers_ok: rs.some((r) => r.offers_ok),
+      types: [...new Set(rs.map((r) => r.type))].sort(), offers_ok: rs.some((r) => r.offers_ok), suspect: rs.every((r) => r.suspect),
     };
+    if (!f.showSuspect && p.suspect) continue;
     if (f.status && p.last_status !== f.status) continue;
     if (f.type && !p.types.includes(f.type)) continue;
     if (since && p.last_seen < since) continue;
@@ -120,6 +123,7 @@ function people(f: LeadFilters): PersonRow[] {
 function enquiries(f: LeadFilters): LeadRow[] {
   const since = sinceOf(f.range);
   return ROWS.filter((r) => {
+    if (!f.showSuspect && r.suspect) return false;
     if (f.status && r.status !== f.status) return false;
     if (f.type && r.type !== f.type) return false;
     if (since && r.created_at < since) return false;
@@ -143,7 +147,8 @@ export function makeDemoLeads(): LeadsApi {
     async photoUrls(paths) { await wait(); return paths.map((p) => samplePhoto(Number(/(\d)\.webp$/.exec(p)?.[1] ?? 1))); },
     async update(id, v) { await wait(); ROWS = ROWS.map((r) => (r.id === id ? { ...r, status: v.status, admin_note: v.admin_note, updated_at: new Date().toISOString() } : r)); },
     async remove(id) { await wait(); ROWS = ROWS.filter((r) => r.id !== id); },
-    async newCount() { return ROWS.filter((r) => r.status === 'new').length; },
+    async newCount() { return ROWS.filter((r) => r.status === 'new' && !r.suspect).length; },
+    async suspectCount() { return people({ search: '', type: '', status: '', range: 'all', showSuspect: true }).filter((p) => p.suspect).length; },
     async exportPeople(f) { await wait(); return people(f); },
   };
 }
