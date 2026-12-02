@@ -8417,8 +8417,7 @@
 "variant_key": "bosch-9451037405"
 },
 "bosch-9451037446": {
-"product_id": "bosch-9451037446",
-"variant_key": "bosch-9451037446"
+"removed": "checked: Bosch application chart lists Mahindra Maxx/NC 640 pickups only: commercial vehi"
 },
 "bosch-9951030131": {
 "product_id": "bosch-9951030131",
@@ -8476,8 +8475,7 @@
 "variant_key": "bosch-f002h20236"
 },
 "bosch-f002h20244": {
-"product_id": "bosch-f002h20244",
-"variant_key": "bosch-f002h20244"
+"removed": "checked: Bosch application chart lists a Mahindra 475 DI tractor only"
 },
 "bosch-f002h20264": {
 "product_id": "bosch-f002h20264",
@@ -30895,8 +30893,7 @@
 "removed": "truck or bus"
 },
 "uno-minda-af1140pu": {
-"product_id": "uno-minda-af1140pu",
-"variant_key": "uno-minda-af1140pu"
+"removed": "checked: Mahindra Jeeto is a mini truck (goods carrier)"
 },
 "uno-minda-af2002el": {
 "removed": "two-wheeler (motorcycle air filter code)"
@@ -35096,16 +35093,14 @@
 "variant_key": "zip-za4033"
 },
 "zip-za4034": {
-"product_id": "zip-za4034",
-"variant_key": "zip-za4034"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Super Carry Diesel), not a passe"
 },
 "zip-za4035": {
 "product_id": "zip-za4035",
 "variant_key": "zip-za4035"
 },
 "zip-za4036": {
-"product_id": "zip-za4036",
-"variant_key": "zip-za4036"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Super Carry Cng / Petrol), not a"
 },
 "zip-za4037": {
 "product_id": "zip-za4037",
@@ -35148,8 +35143,7 @@
 "variant_key": "zip-za4046"
 },
 "zip-za4047": {
-"product_id": "zip-za4047",
-"variant_key": "zip-za4047"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Super Carry T-2), not a passenge"
 },
 "zip-za4048": {
 "product_id": "zip-za4048",
@@ -35180,16 +35174,13 @@
 "variant_key": "zip-za4056"
 },
 "zip-za4057": {
-"product_id": "zip-za4057",
-"variant_key": "zip-za4057"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Ace Magic N/M (Oval Shape)), not"
 },
 "zip-za4058": {
-"product_id": "zip-za4058",
-"variant_key": "zip-za4058"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Ace Magic Cng (Oval Shape)), not"
 },
 "zip-za4059": {
-"product_id": "zip-za4059",
-"variant_key": "zip-za4059"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Ace-Super / Venture / Intra Bs-6"
 },
 "zip-za4060": {
 "product_id": "zip-za4060",
@@ -35224,16 +35215,14 @@
 "variant_key": "zip-za4067"
 },
 "zip-za4071": {
-"product_id": "zip-za4071",
-"variant_key": "zip-za4071"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Ace Iris / Zip), not a passenger"
 },
 "zip-za4072": {
 "product_id": "zip-za4072",
 "variant_key": "zip-za4072"
 },
 "zip-za4073": {
-"product_id": "zip-za4073",
-"variant_key": "zip-za4073"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Ace Magic N/M (Oval Shape)), not"
 },
 "zip-za4074": {
 "product_id": "zip-za4074",
@@ -35484,12 +35473,10 @@
 "variant_key": "zip-za4207"
 },
 "zip-za4208": {
-"product_id": "zip-za4208",
-"variant_key": "zip-za4208"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Maxximo), not a passenger car pa"
 },
 "zip-za4209": {
-"product_id": "zip-za4209",
-"variant_key": "zip-za4209"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Gio), not a passenger car part"
 },
 "zip-za4210": {
 "removed": "tractor"
@@ -35512,15 +35499,13 @@
 "variant_key": "zip-za4215"
 },
 "zip-za4216": {
-"product_id": "zip-za4216",
-"variant_key": "zip-za4216"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Jeeto), not a passenger car part"
 },
 "zip-za4217": {
 "removed": "truck or bus"
 },
 "zip-za4218": {
-"product_id": "zip-za4218",
-"variant_key": "zip-za4218"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Supro), not a passenger car part"
 },
 "zip-za4219": {
 "removed": "truck or bus"
@@ -35552,8 +35537,7 @@
 "variant_key": "zip-za4226"
 },
 "zip-za4227": {
-"product_id": "zip-za4227",
-"variant_key": "zip-za4227"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Bolero 2.5 Ltr Pickup Bs-6), not"
 },
 "zip-za4228": {
 "product_id": "zip-za4228",
@@ -36082,8 +36066,7 @@
 "removed": "truck or bus"
 },
 "zip-za8402": {
-"product_id": "zip-za8402",
-"variant_key": "zip-za8402"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Veero), not a passenger car part"
 },
 "zip-za9051": {
 "removed": "truck or bus"
@@ -36110,8 +36093,7 @@
 "removed": "truck or bus"
 },
 "zip-za9069": {
-"product_id": "zip-za9069",
-"variant_key": "zip-za9069"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Dost), not a passenger car part"
 },
 "zip-za9070": {
 "removed": "truck or bus"
@@ -36120,12 +36102,10 @@
 "removed": "not a car part (bus)"
 },
 "zip-za9072": {
-"product_id": "zip-za9072",
-"variant_key": "zip-za9072"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Bada Dost Bs-6), not a passenger"
 },
 "zip-za9073": {
-"product_id": "zip-za9073",
-"variant_key": "zip-za9073"
+"removed": "checked: Goods carrier / pickup / mini truck (Air Filter Dost Bs-6), not a passenger car "
 },
 "zip-za9352": {
 "removed": "truck or bus"
@@ -37061,16 +37041,14 @@
 "variant_key": "zip-zd3134"
 },
 "zip-zd3135": {
-"product_id": "zip-zd3135",
-"variant_key": "zip-zd3135"
+"removed": "checked: Goods carrier / pickup / mini truck (Diesel Filter Maxximo / Ape / Ace Magic / A"
 },
 "zip-zd3136": {
 "product_id": "zip-zd3136",
 "variant_key": "zip-zd3136"
 },
 "zip-zd3137": {
-"product_id": "zip-zd3137",
-"variant_key": "zip-zd3137"
+"removed": "checked: Goods carrier / pickup / mini truck (Diesel Filter Jeeto / Supro), not a passeng"
 },
 "zip-zd3138": {
 "removed": "truck or bus"
@@ -37084,8 +37062,7 @@
 "variant_key": "zip-zd3140"
 },
 "zip-zd3141": {
-"product_id": "zip-zd3141",
-"variant_key": "zip-zd3141"
+"removed": "checked: Goods carrier / pickup / mini truck (Diesel Filter Supro Bs-6), not a passenger "
 },
 "zip-zd3161": {
 "product_id": "zip-zd3161",
@@ -37208,8 +37185,7 @@
 "variant_key": "zip-zd3575"
 },
 "zip-zd3576": {
-"product_id": "zip-zd3576",
-"variant_key": "zip-zd3576"
+"removed": "checked: Goods carrier / pickup / mini truck (Diesel Filter Intra V10 800Cc Bs-6/Dost Bs-"
 },
 "zip-zd3680": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -37366,12 +37342,14 @@
 "removed": "three-wheeler"
 },
 "zip-zg2022": {
-"product_id": "zip-zg2022",
-"variant_key": "zip-zg2022"
+"note": "same part listed twice (checked)",
+"product_id": "zip-zp2022",
+"variant_key": null
 },
 "zip-zg2075": {
-"product_id": "zip-zg2075",
-"variant_key": "zip-zg2075"
+"note": "same part listed twice (checked)",
+"product_id": "zip-zp2075",
+"variant_key": null
 },
 "zip-zk8000": {
 "product_id": "zip-zk8000",
@@ -37558,8 +37536,7 @@
 "removed": "truck or bus"
 },
 "zip-zo1046": {
-"product_id": "zip-zo1046",
-"variant_key": "zip-zo1046"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Ace Dicor / Ace Mega / Intra V10"
 },
 "zip-zo1049": {
 "product_id": "zip-zo1049",
@@ -37646,24 +37623,21 @@
 "variant_key": "zip-zo1131"
 },
 "zip-zo1132": {
-"product_id": "zip-zo1132",
-"variant_key": "zip-zo1132"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Maxximo O/M), not a passenger ca"
 },
 "zip-zo1133": {
 "product_id": "zip-zo1133",
 "variant_key": "zip-zo1133"
 },
 "zip-zo1134": {
-"product_id": "zip-zo1134",
-"variant_key": "zip-zo1134"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Gio), not a passenger car part"
 },
 "zip-zo1135": {
 "product_id": "zip-zo1135",
 "variant_key": "zip-zo1135"
 },
 "zip-zo1136": {
-"product_id": "zip-zo1136",
-"variant_key": "zip-zo1136"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Jeeto), not a passenger car part"
 },
 "zip-zo1137": {
 "product_id": "zip-zo1137",
@@ -37989,12 +37963,10 @@
 "removed": "tractor"
 },
 "zip-zo9005": {
-"product_id": "zip-zo9005",
-"variant_key": "zip-zo9005"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Dost), not a passenger car part"
 },
 "zip-zo9006": {
-"product_id": "zip-zo9006",
-"variant_key": "zip-zo9006"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Dost N/M), not a passenger car p"
 },
 "zip-zo9007": {
 "removed": "not a car part (bus)"
@@ -38039,8 +38011,7 @@
 "removed": "truck or bus"
 },
 "zip-zo9120": {
-"product_id": "zip-zo9120",
-"variant_key": "zip-zo9120"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Veero), not a passenger car part"
 },
 "zip-zo9151": {
 "removed": "truck or bus"
@@ -38133,8 +38104,7 @@
 "variant_key": "zip-zp2015"
 },
 "zip-zp2016": {
-"product_id": "zip-zp2016",
-"variant_key": "zip-zp2016"
+"removed": "checked: Goods carrier / pickup / mini truck (Petrol Filter Super Carry), not a passenger"
 },
 "zip-zp2017": {
 "product_id": "zip-zp2017",
@@ -38161,8 +38131,7 @@
 "variant_key": "zip-zp2022"
 },
 "zip-zp2023": {
-"product_id": "zip-zp2023",
-"variant_key": "zip-zp2023"
+"removed": "checked: Goods carrier / pickup / mini truck (Petrol Filter Super Carry T-2), not a passe"
 },
 "zip-zp2031": {
 "product_id": "zip-zp2031",
@@ -38292,8 +38261,7 @@
 "variant_key": "zip-zs1042"
 },
 "zip-zs1043": {
-"product_id": "zip-zs1043",
-"variant_key": "zip-zs1043"
+"removed": "checked: Goods carrier / pickup / mini truck (Oil Filter Steering Leyland), not a passeng"
 },
 "zip-zs1045": {
 "product_id": "zip-zs1045",

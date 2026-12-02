@@ -1,7 +1,7 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 9871
-- Removed: 1199
+- Removed: 1235
   - two-wheeler: 487
   - truck or bus: 204
   - not a car part: 165
@@ -11,10 +11,15 @@
   - no product name in the source: 37
   - three-wheeler: 31
   - tractor: 31
-- Sellable items kept: 8709
-- Products after unifying options: 7764 (769 have options, 1602 options in all)
-- Products linked to at least one car model: 5525; marked 'any car' (oils, bulbs by type, horns...): 545; no car link: 1694
-- Car makes: 30; models: 322; models with at least one product: 291
+  - checked: Goods carrier / pickup / mini truck: 31
+  - same part listed twice: 2
+  - checked: Bosch application chart lists Mahindra Maxx/NC 640 pickups only: commercial vehi: 1
+  - checked: Bosch application chart lists a Mahindra 475 DI tractor only: 1
+  - checked: Mahindra Jeeto is a mini truck: 1
+- Sellable items kept: 8673
+- Products after unifying options: 7728 (769 have options, 1602 options in all)
+- Products linked to at least one car model: 5500; marked 'any car' (oils, bulbs by type, horns...): 545; no car link: 1683
+- Car makes: 30; models: 322; models with at least one product: 290
 
 ## Products per category
 
@@ -25,11 +30,11 @@
 | Engine Oil & Fluids | Gear Oil | 29 |
 | Engine Oil & Fluids | Coolant | 11 |
 | Engine Oil & Fluids | Brake Fluid | 9 |
-| Filters | Air Filters | 382 |
+| Filters | Air Filters | 364 |
 | Filters | Cabin Filters | 275 |
-| Filters | Oil Filters | 186 |
-| Filters | Fuel Filters | 177 |
-| Filters | Other Filters | 18 |
+| Filters | Oil Filters | 176 |
+| Filters | Fuel Filters | 171 |
+| Filters | Other Filters | 16 |
 | Brakes | Brake Pads | 663 |
 | Brakes | Brake Cylinders & Calipers | 121 |
 | Brakes | Brake Parts | 105 |
@@ -83,10 +88,10 @@
 | Auto Koi | 1234 | 1179 |
 | Optibelt | 1147 | 0 |
 | Gabriel | 1109 | 1077 |
-| ZIP | 740 | 705 |
-| Bosch | 623 | 548 |
+| ZIP | 707 | 673 |
+| Bosch | 621 | 555 |
 | Lumax | 542 | 479 |
-| Uno Minda | 459 | 371 |
+| Uno Minda | 458 | 371 |
 | TVS Girling | 454 | 428 |
 | Galio | 313 | 256 |
 | Valeo | 240 | 229 |
