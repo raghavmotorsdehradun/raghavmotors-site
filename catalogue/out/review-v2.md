@@ -1,25 +1,30 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 9871
-- Removed: 1235
+- Removed: 1358
   - two-wheeler: 487
   - truck or bus: 204
   - not a car part: 165
   - segment not stated by the source: 85
+  - checked: Not a four-wheeler car part: commercial vehicle: 84
   - fits only luxury imports the shop does not serve: 83
   - drum or bulk pack: 76
   - no product name in the source: 37
   - three-wheeler: 31
   - tractor: 31
   - checked: Goods carrier / pickup / mini truck: 31
+  - checked: Home UPS / inverter battery: 20
+  - checked: Dealer-list code only: 17
   - same part listed twice: 2
+  - checked: Bolero Maxi Pick Up: 1
+  - checked: Junk row: name is only "Maruti Suzuki Mahindra & Mahindra" with no part descript: 1
   - checked: Bosch application chart lists Mahindra Maxx/NC 640 pickups only: commercial vehi: 1
   - checked: Bosch application chart lists a Mahindra 475 DI tractor only: 1
   - checked: Mahindra Jeeto is a mini truck: 1
-- Sellable items kept: 8673
-- Products after unifying options: 7728 (769 have options, 1602 options in all)
-- Products linked to at least one car model: 5500; marked 'any car' (oils, bulbs by type, horns...): 545; no car link: 1683
-- Car makes: 30; models: 322; models with at least one product: 290
+- Sellable items kept: 8550
+- Products after unifying options: 7601 (773 have options, 1610 options in all)
+- Products linked to at least one car model: 5430; marked 'any car' (oils, bulbs by type, horns...): 545; no car link: 1626
+- Car makes: 30; models: 322; models with at least one product: 288
 
 ## Products per category
 
@@ -41,19 +46,19 @@
 | Brakes | Brake Hoses & Cables | 56 |
 | Brakes | Brake Shoes | 53 |
 | Brakes | Brake Discs | 44 |
-| Batteries | Car Batteries | 217 |
-| Suspension & Steering | Struts | 448 |
-| Suspension & Steering | Tie Rod Ends | 312 |
-| Suspension & Steering | Control Arms | 237 |
-| Suspension & Steering | Shock Absorbers | 213 |
-| Suspension & Steering | Bushes | 211 |
-| Suspension & Steering | Mounts | 166 |
-| Suspension & Steering | Ball Joints | 135 |
-| Suspension & Steering | Suspension Parts | 129 |
-| Suspension & Steering | Stabiliser Links | 115 |
-| Suspension & Steering | Steering Parts | 75 |
+| Batteries | Car Batteries | 200 |
+| Suspension & Steering | Struts | 442 |
+| Suspension & Steering | Tie Rod Ends | 297 |
+| Suspension & Steering | Control Arms | 222 |
+| Suspension & Steering | Bushes | 206 |
+| Suspension & Steering | Shock Absorbers | 205 |
+| Suspension & Steering | Mounts | 163 |
+| Suspension & Steering | Ball Joints | 128 |
+| Suspension & Steering | Stabiliser Links | 114 |
+| Suspension & Steering | Suspension Parts | 109 |
+| Suspension & Steering | Steering Parts | 67 |
 | Suspension & Steering | Suspension Kits | 18 |
-| Suspension & Steering | Springs | 13 |
+| Suspension & Steering | Springs | 11 |
 | Lighting | Headlights | 219 |
 | Lighting | Tail Lights | 206 |
 | Lighting | Bulbs | 176 |
@@ -79,15 +84,15 @@
 | Car Audio | Amplifiers & Subwoofers | 3 |
 | Car Care | Cleaners & Polish | 44 |
 | Car Care | Air Fresheners | 3 |
-| More Parts | Other Parts | 31 |
+| More Parts | Other Parts | 11 |
 
 ## Products per brand
 
 | brand | products | with car link |
 |---|---|---|
-| Auto Koi | 1234 | 1179 |
+| Auto Koi | 1157 | 1122 |
 | Optibelt | 1147 | 0 |
-| Gabriel | 1109 | 1077 |
+| Gabriel | 1096 | 1064 |
 | ZIP | 707 | 673 |
 | Bosch | 621 | 555 |
 | Lumax | 542 | 479 |
@@ -96,10 +101,10 @@
 | Galio | 313 | 256 |
 | Valeo | 240 | 229 |
 | Liqui Moly | 162 | 0 |
-| Amaron | 112 | 52 |
 | Osram | 104 | 32 |
 | Exide | 98 | 58 |
 | Blaupunkt | 81 | 0 |
+| Amaron | 75 | 52 |
 | NGK | 68 | 67 |
 | Motul | 43 | 0 |
 | Servo | 37 | 6 |

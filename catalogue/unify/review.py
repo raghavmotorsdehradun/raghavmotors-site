@@ -101,7 +101,8 @@ def _short(key: str, v: str) -> str:
     if key == "capacity":
         return v.replace(" ", "")
     if key == "warranty":
-        return v.replace(" months", "-month warranty")
+        m = re.match(r"(\d+)\s*months?", v)
+        return f"{m.group(1)}-month warranty" if m else v
     if key == "teeth":
         return f"{v} teeth" if v.isdigit() else v
     if key == "ribs":
