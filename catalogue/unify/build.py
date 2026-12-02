@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .cars import Cars, Fit, norm
-from . import present, clean
+from . import present, clean, review
 
 CAT = Path(__file__).resolve().parent.parent
 OUT = CAT / "out"
@@ -600,6 +600,15 @@ def load_manual() -> dict:
 
 def run() -> dict:
     manual = load_manual()
+    rv = review.load()
+    old_cat = OUT / "catalogue.json"
+    old_slugs = {}
+    if old_cat.exists():
+        for op in json.loads(old_cat.read_text(encoding="utf-8"))["products"]:
+            old_slugs[op["id"]] = op["slug"]
+            for v in op.get("variants") or []:
+                old_slugs.setdefault(v["key"], op["slug"])
+    merged_into: dict[str, str] = {}
     cars = Cars()
     bulb_chart = load_bulb_chart(cars)
     raw_idx = load_raw_index()
@@ -622,6 +631,16 @@ def run() -> dict:
             for l in ml["links"]:
                 if cars.get(l["make"], l["model"]):
                     fits.append(Fit(l["make"], l["model"], l.get("year_from"), l.get("year_to"), None))
+        r = rv.get(p["key"]) or {}
+        if r.get("fits") is not None:
+            fits = [Fit(f[0], f[1], f[2] if len(f) > 2 else None, f[3] if len(f) > 3 else None, f[4] if len(f) > 4 else None)
+                    for f in r["fits"] if cars.get(f[0], f[1])]
+        if not why and r.get("drop"):
+            why = "checked: " + r["drop"][:80]
+        if not why and r.get("merge_into"):
+            merged_into[p["key"]] = r["merge_into"]
+            removed["same part listed twice"] += 1
+            continue
         pack = (p.get("specs") or {}).get("pack_size") or ""
         m = DRUM.match(pack)
         if not why and m and float(m.group(1)) > 20:
@@ -715,17 +734,18 @@ def run() -> dict:
             shown = present.title(name, p, first["sub"], sspecs)
             shown = clean.clean_title(shown, p, first["sub"], fits, cars, [i["p"].get("part_number") for i in g if i["p"].get("part_number")],
                                       sspecs)
+            r = rv.get(p["key"]) or {}
+            sspecs = review.apply_specs(sspecs, r)
+            if shown and r.get("title"):
+                shown = r["title"]
+            if shown and r.get("tag"):
+                shown = f"{shown}, {r['tag']}"
             if not shown:                       # no usable product name (a row that is only a car make)
                 for i in g:
                     keymap[i["p"]["key"]] = {"removed": "no product name in the source"}
                 removed["no product name in the source"] += len(g)
                 continue
-            slug = slugify(shown if len(g) > 1 or not p.get("part_number") else f"{shown} {p['part_number']}")
-            base, n = slug, 2
-            while slug in used_slugs:
-                slug = f"{base}-{n}"
-                n += 1
-            used_slugs.add(slug)
+            slug = None                         # set after look-alikes are told apart (below)
             variants = []
             for i in g:
                 if i.get("_dup"):
@@ -743,7 +763,7 @@ def run() -> dict:
             any_car, universal = clean.general_flags(first["sub"], fits, (first["sub"] in ANY_CAR_SUBS or bool(p.get("fits_all_cars"))) and not fits,
                                                      bool(p.get("fits_all_cars")) and not fits)
             products.append({
-                "id": p["key"], "slug": slug, "name": shown, "_full": full, "_base": name, "_fits": fits, "_cars": with_cars, "brand": p["brand"], "genuine": bool(p.get("genuine")),
+                "id": p["key"], "slug": slug, "_grp": len(g) > 1, "name": shown, "_full": full, "_base": name, "_fits": fits, "_cars": with_cars, "brand": p["brand"], "genuine": bool(p.get("genuine")),
                 "category": first["cat"], "subcategory": first["sub"],
                 "part_number": None if multi else p.get("part_number"),
                 "alt_part_numbers": sorted(set(alt))[:10],
@@ -775,6 +795,37 @@ def run() -> dict:
     for pr in products:
         del pr["_base"], pr["_fits"], pr["_cars"], pr["_full"]
 
+    # ---------------------------------------------------------------- look-alikes get a telling spec; then slugs
+    # slugs come from the title before the telling spec is added, so links stay put when specs are filled in later
+    base_names = {id(pr): pr["name"] for pr in products}
+    alike = review.tell_apart(products)
+    review.report(alike, OUT / "look-alikes.md")
+    for pr in products:
+        nm = base_names[id(pr)]
+        slug = slugify(nm if pr.pop("_grp") or not pr["part_number"] else f"{nm} {pr['part_number']}")
+        base, n = slug, 2
+        while slug in used_slugs:
+            slug = f"{base}-{n}"
+            n += 1
+        used_slugs.add(slug)
+        pr["slug"] = slug
+
+    # ---------------------------------------------------------------- hand-checked merges point at the kept product
+    where = {}
+    for pr in products:
+        where[pr["id"]] = pr["id"]
+        for v in pr["variants"]:
+            where[v["key"]] = pr["id"]
+    for k, tgt in merged_into.items():
+        seen = {k}
+        while tgt in merged_into and tgt not in seen:
+            seen.add(tgt)
+            tgt = merged_into[tgt]
+        if tgt not in where:
+            raise SystemExit(f"review: {k} merges into {tgt}, which is not in the catalogue")
+        keymap[k] = {"product_id": where[tgt], "variant_key": tgt if tgt in where and where[tgt] != tgt else None,
+                     "note": "same part listed twice (checked)"}
+
     # ---------------------------------------------------------------- write
     makes = []
     linked = Counter()
@@ -802,6 +853,7 @@ def run() -> dict:
     out = {"_note": "Built by catalogue/unify/build.py. No prices. Do not edit by hand.", "makes": makes, "categories": cats,
            "brands": brands, "products": products}
     (OUT / "catalogue.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    moved = review.update_redirects(old_slugs, products, keymap, CAT.parent / "src" / "lib" / "data" / "part-slug-redirects.json")
     (OUT / "key-map.json").write_text(json.dumps(keymap, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 
     n_var = sum(len(pr["variants"]) for pr in products)
@@ -823,7 +875,8 @@ def run() -> dict:
     for b, n in bc.most_common():
         rep.append(f"| {b} | {n} | {bf[b]} |")
     (OUT / "review-v2.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
-    return {"products": len(products), "removed": dict(removed), "with_fit": with_fit, "variants": n_var}
+    return {"products": len(products), "removed": dict(removed), "with_fit": with_fit, "variants": n_var,
+            "look_alike_groups": len(alike), "redirects_added": moved}
 
 
 if __name__ == "__main__":
