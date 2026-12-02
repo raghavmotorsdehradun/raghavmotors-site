@@ -32,6 +32,12 @@ export const delivery = {
   short: 'Across Dehradun, and further on request.',
 } as const;
 
+/** Footer line: where parts go, built from `delivery` (never retyped). */
+export const deliveryLine = `${delivery.localText} Sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`;
+
+/** Genuine company parts and many brands, budget to premium (owner's wording, 1 Dec 2026). */
+export const rangeLine = 'Genuine company parts and many other brands, from budget to premium.';
+
 /**
  * What the shop does besides selling parts. Parts stay the core of the site:
  * show these as a short, quiet list, never as a product section. `text` only where the owner
