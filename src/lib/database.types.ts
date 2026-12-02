@@ -647,6 +647,38 @@ export type Database = {
           },
         ];
       };
+      /** The shop's changes to the bundled catalogue (admins only; the site reads them through site_overlay()). */
+      shop_products: {
+        Row: { id: string; is_new: boolean; status: 'published' | 'hidden' | 'discontinued'; doc: Json; slug: string | null; deleted_at: string | null; updated_at: string; updated_by: string | null };
+        Insert: { id: string; is_new: boolean; status: 'published' | 'hidden' | 'discontinued'; doc?: Json; slug?: string | null; deleted_at?: string | null; updated_at?: string; updated_by?: string | null };
+        Update: { id?: string; is_new?: boolean; status?: 'published' | 'hidden' | 'discontinued'; doc?: Json; slug?: string | null; deleted_at?: string | null; updated_at?: string; updated_by?: string | null };
+        Relationships: [];
+      };
+      shop_categories: {
+        Row: { id: string; parent_id: string | null; name: string; slug: string; sort_order: number | null; hidden: boolean; is_new: boolean; updated_at: string };
+        Insert: { id: string; parent_id?: string | null; name: string; slug: string; sort_order?: number | null; hidden?: boolean; is_new: boolean; updated_at?: string };
+        Update: { id?: string; parent_id?: string | null; name?: string; slug?: string; sort_order?: number | null; hidden?: boolean; is_new?: boolean; updated_at?: string };
+        Relationships: [];
+      };
+      shop_brands: {
+        Row: { name: string; created_at: string };
+        Insert: { name: string; created_at?: string };
+        Update: { name?: string; created_at?: string };
+        Relationships: [];
+      };
+      shop_featured: {
+        Row: { product_id: string; position: number };
+        Insert: { product_id: string; position: number };
+        Update: { product_id?: string; position?: number };
+        Relationships: [];
+      };
+      /** Append-only (admins can insert and read, never update or delete). by_name is filled by a trigger. */
+      shop_history: {
+        Row: { id: number; at: string; by_user: string | null; by_name: string | null; entity: string; entity_id: string | null; action: string; label: string | null };
+        Insert: { id?: number; at?: string; by_user?: string | null; by_name?: string | null; entity: string; entity_id?: string | null; action: string; label?: string | null };
+        Update: never;
+        Relationships: [];
+      };
     };
     Views: {
       /** Admin list screen. security_invoker: anon has no grant; non-admins see only live rows. */
@@ -834,6 +866,21 @@ export type Database = {
       enquiry_photo_upload_ok: {
         Args: { p_name: string };
         Returns: boolean;
+      };
+      /** Anyone. The whole overlay as one JSON document (shape: Overlay in src/lib/data/overlay-types.ts). */
+      site_overlay: {
+        Args: never;
+        Returns: Json;
+      };
+      /** Anyone. The overlay version as text; changes on every write to a shop_* table. */
+      get_site_version: {
+        Args: never;
+        Returns: string;
+      };
+      /** SERVICE ROLE ONLY (weekly job). Removes shop products deleted more than 30 days ago; returns how many. */
+      purge_deleted_shop_products: {
+        Args: never;
+        Returns: number;
       };
     };
     Enums: {

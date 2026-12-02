@@ -39,12 +39,14 @@ const extra = [/accessor/, /batter/]
 const shop: { href: string; label: string; bolt?: boolean }[] = [
   { href: routes.categories, label: 'All categories' },
   { href: routes.cars, label: 'Shop by car' },
+  { href: routes.brands, label: 'Brands' },
   ...extra,
   { href: routes.request, label: 'Request a part' },
   { href: routes.jumpStart, label: 'Jump start', bolt: true },
 ];
 const help = [
   { href: routes.workshops, label: 'Workshops and garages' },
+  { href: routes.delivery, label: 'Delivery areas' },
   { href: routes.contact, label: 'About and contact' },
   { href: routes.search(), label: 'Search parts' },
 ];
@@ -54,7 +56,7 @@ const help = [
     <div class="brand">
       <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
       {!hideLine && <p class="line">{story.short}</p>}
-      <p class="deliv">{deliveryLine}</p>
+      <p class="deliv"><a href={routes.delivery}>{deliveryLine}</a></p>
       {socials.length > 0 && (
         <ul role="list" class="socials">
           {socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
@@ -121,6 +123,8 @@ const help = [
   .wordmark :global(.logo) { height: 32px; }
   .line { display: none; margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; white-space: nowrap; }
   .deliv { margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; max-width: 40ch; flex-basis: 100%; }
+  .deliv a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; }
+  .deliv a:hover { color: var(--accent); }
   .col { min-width: 0; }
   .col h2 { margin: 0 0 4px; }
   ul { padding: 0; margin: 0; list-style: none; }

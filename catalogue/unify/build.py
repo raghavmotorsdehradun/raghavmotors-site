@@ -609,6 +609,7 @@ def run() -> dict:
             for v in op.get("variants") or []:
                 old_slugs.setdefault(v["key"], op["slug"])
     merged_into: dict[str, str] = {}
+    merged_pn: dict[str, str] = {}
     cars = Cars()
     bulb_chart = load_bulb_chart(cars)
     raw_idx = load_raw_index()
@@ -639,6 +640,8 @@ def run() -> dict:
             why = "checked: " + r["drop"][:80]
         if not why and r.get("merge_into"):
             merged_into[p["key"]] = r["merge_into"]
+            if p.get("part_number"):
+                merged_pn[p["key"]] = p["part_number"]
             removed["same part listed twice"] += 1
             continue
         pack = (p.get("specs") or {}).get("pack_size") or ""
@@ -827,6 +830,10 @@ def run() -> dict:
             raise SystemExit(f"review: {k} merges into {tgt}, which is not in the catalogue")
         keymap[k] = {"product_id": where[tgt], "variant_key": tgt if tgt in where and where[tgt] != tgt else None,
                      "note": "same part listed twice (checked)"}
+        if k in merged_pn:                  # the dropped listing's number stays findable on the kept product
+            kept = next(pr for pr in products if pr["id"] == where[tgt])
+            if merged_pn[k] not in kept["alt_part_numbers"] and merged_pn[k] != kept["part_number"]:
+                kept["alt_part_numbers"] = sorted(kept["alt_part_numbers"] + [merged_pn[k]])
 
     # ---------------------------------------------------------------- write
     makes = []
