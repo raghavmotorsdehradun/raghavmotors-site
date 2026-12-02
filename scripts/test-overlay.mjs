@@ -16,14 +16,15 @@ const change = (id, status, d = {}, extra = {}) => ({ id, isNew: false, status, 
 
 t('decode: product count and a known product', () => {
   assert.equal(base.products.length, raw.products.length);
-  assert.equal(p0.id, 'amaron-aambl0bl400lmf');
-  assert.equal(p0.slug, 'amaron-black-car-battery-aam-bl-0bl400lmf');
-  assert.equal(p0.name, 'Amaron Black Car Battery');
-  assert.equal(p0.brand, raw.brands[raw.products[0][3]]);
-  assert.equal(p0.partNumber, 'AAM-BL-0BL400LMF');
+  // compare against the raw tuple, so the test survives catalogue rebuilds
+  const r0 = raw.products[0];
+  assert.equal(p0.id, r0[0]);
+  assert.equal(p0.slug, r0[1]);
+  assert.equal(p0.name, r0[2]);
+  assert.equal(p0.brand, raw.brands[r0[3]]);
+  assert.equal(p0.partNumber, r0[5]);
   assert.equal(p0.stock, 'on_order');
-  assert.deepEqual(p0.specs[0], ['range', 'Black']);
-  assert.equal(p0.specs.length, 5);
+  assert.equal(p0.specs.length, Object.values(r0[15] ?? {}).filter((v) => v !== null && v !== '').length);
   assert.match(p0.fits[0].modelId, /^md-[a-z0-9-]+-[a-z0-9-]+$/);
   assert.equal(p0.fits.length, raw.products[0][12].length);
   assert.equal(p0.index, 0);

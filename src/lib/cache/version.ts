@@ -12,12 +12,12 @@
  * No promise is shared between requests on purpose: workerd cancels continuations that belong to
  * another (finished) request, so each request that finds the value stale does its own small fetch.
  */
-import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseKeyHeaders } from '../config';
+import { DB_ENABLED, SUPABASE_URL, supabaseKeyHeaders } from '../config';
 
 declare const __BUILD_ID__: string;
 export const BUILD_ID: string = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';
 
-const DB = !!SUPABASE_URL && !!SUPABASE_ANON_KEY;
+const DB = DB_ENABLED;
 const FRESH_MS = 30_000;
 const TIMEOUT_MS = 1_500;
 
