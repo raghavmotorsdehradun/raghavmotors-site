@@ -1,0 +1,92 @@
+---
+/**
+ * /brands/<slug>: one brand's parts (local search: "Amaron battery Dehradun").
+ * ?category=<slug> narrows this page (each brand x category view is its own indexable page); ?page=N pages.
+ * Any other filter in the URL makes the page noindex.
+ */
+import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/catalogue/PageBand.astro';
+import Chips from '../../components/catalogue/Chips.astro';
+import ResultGrid from '../../components/listing/ResultGrid.astro';
+import Pager from '../../components/catalogue/Pager.astro';
+import RequestBox from '../../components/catalogue/RequestBox.astro';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+import { waHref } from '../../lib/whatsapp';
+import { breadcrumbSchema } from '../../components/seo/schema';
+import { clip } from '../../components/seo/meta';
+import { PAGE_SIZE, pageNumber, pageOverflow, withQuery, withoutTrailingSlash } from '../../components/catalogue/lib';
+import { brandPath, brandsPath, joinNames } from '../../components/brand/lib';
+
+const slashTo = withoutTrailingSlash(Astro.url);
+if (slashTo) return Astro.redirect(slashTo, 301);
+const sp = Astro.url.searchParams;
+const data = getData();
+const [settings, brands, tree] = await Promise.all([data.getSettings(), data.getBrands(), data.getCategoryTree()]);
+const brand = brands.find((b) => b.slug === Astro.params.slug);
+if (!brand) return Astro.rewrite('/404');
+
+const here = brandPath(brand.slug);
+const facets = await data.getFacets({ q: '', brandIds: [brand.id] });
+const tops = tree.filter((c) => (facets.tops[c.id] ?? 0) > 0).sort((a, b) => (facets.tops[b.id] ?? 0) - (facets.tops[a.id] ?? 0));
+const catSlug = sp.get('category');
+const chosen = catSlug ? tree.flatMap((c) => [c, ...c.children]).find((c) => c.slug === catSlug) ?? null : null;
+const page = pageNumber(sp.get('page'));
+
+const res = await data.listProducts({ q: '', brandIds: [brand.id], categoryId: chosen?.id ?? null, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE });
+const items = res.items;
+const total = typeof res.total === 'number' ? res.total : null;
+const keep = { category: chosen?.slug ?? null };
+// Nothing for this brand in that category: back to the brand page. A page past the end: the last page.
+if (items.length === 0 && page === 1 && chosen) return Astro.redirect(here, 302);
+const overflow = pageOverflow(page, items.length, total, PAGE_SIZE);
+if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: overflow > 1 ? overflow : null }), 302);
+if (items.length === 0) return Astro.rewrite('/404');
+
+const known = new Set(['category', 'page']);
+const extra = [...sp.keys()].some((k) => !known.has(k)) || (catSlug !== null && !chosen);
+const batteryOnly = tops.length > 0 && tops.every((c) => /batter/i.test(c.name));
+const thing = batteryOnly ? 'car batteries' : 'car parts';
+const baseTitle = chosen ? `${brand.name} ${chosen.name} in Dehradun` : `${brand.name} ${thing} in Dehradun`;
+const title = page > 1 ? `${baseTitle}, page ${page}` : baseTitle;
+const catNames = batteryOnly ? [] : tops.slice(0, 4).map((c) => c.name.toLowerCase());
+const intro = chosen
+  ? `${brand.name} ${chosen.name.toLowerCase()} at Raghav Motors.`
+  : `${brand.is_oem ? 'Genuine ' : ''}${brand.name} parts at Raghav Motors${catNames.length ? `: ${joinNames(catNames)}` : ''}.`;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+const desc = clip((page > 1 ? `Page ${page}. ` : '') + (chosen
+  ? `${brand.name} ${chosen.name.toLowerCase()} for cars at Raghav Motors, Rajpur Road, Dehradun.${total ? ` ${fmt(total)} ${total === 1 ? 'part' : 'parts'} listed.` : ''} Check the part number, then ask on WhatsApp.`
+  : `${brand.name} ${thing} at Raghav Motors, Rajpur Road, Dehradun${catNames.length ? `: ${joinNames(catNames)}` : ''}. Check the part number and fit, then ask on WhatsApp.`));
+const tabs = [
+  { label: 'All', href: here, active: !chosen },
+  ...tops.map((c) => ({ label: c.name, href: withQuery(here, { category: c.slug }), active: chosen?.id === c.id || chosen?.parent_id === c.id })),
+];
+const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands', href: brandsPath }, { label: brand.name }];
+const waText = `Hi Raghav Motors, I'm looking for ${brand.name}${chosen ? ' ' + chosen.name.toLowerCase() : ''}.\nMy car (make, model, year):`;
+const countText = total !== null ? `${fmt(total)} ${total === 1 ? 'part' : 'parts'}` : null;
+const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
+---
+<Base settings={settings} title={title} description={desc} noindex={extra} path={canonical}
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: brandsPath }, { name: brand.name, path: here }])]}>
+  <PageBand title={brand.name} crumbs={crumbs} text={intro} />
+  <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>
+  {tops.length > 1 && <div class="wrap tabs"><Chips chips={tabs} label={`${brand.name} categories`} /></div>}
+  <section class="wrap list" aria-label={`${brand.name} parts`}>
+    <h2 class="t-sub">{chosen ? `${brand.name} ${chosen.name.toLowerCase()}` : `All ${brand.name} parts`}</h2>
+    {countText && <p class="count">{countText}</p>}
+    <ResultGrid items={items} settings={settings} wide label={`${brand.name} parts`} />
+    <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
+      prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
+      nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />
+    <div class="end"><RequestBox /></div>
+  </section>
+</Base>
+<style>
+  .notsure { padding-top: 14px; font-size: 15px; color: var(--text-2); }
+  .notsure a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .tabs { padding-top: 16px; }
+  .list { padding-top: 24px; }
+  .count { margin: 4px 0 16px; font-size: 14px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .end { padding-top: 40px; padding-bottom: 8px; }
+  @media (min-width: 768px) { .end { padding-top: 56px; } }
+</style>
