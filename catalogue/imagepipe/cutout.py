@@ -82,7 +82,7 @@ def _drop_insets(rgb: np.ndarray, a: np.ndarray) -> tuple[np.ndarray, bool]:
         (neutral if s < 0.08 and bright < 0.06 else colour).append((i, size, sl))
     if not neutral or not colour:
         return a, False
-    if sum(c[1] for c in neutral) < (0.6 if len(neutral) >= 2 else 2.0) * sum(c[1] for c in colour):
+    if sum(c[1] for c in neutral) < (0.6 if len(neutral) >= 2 else 1.2) * sum(c[1] for c in colour):
         return a, False
     lower = [c for c in colour if c[2][0].start >= top + 0.45 * (bot - top)]
     if len(lower) != len(colour):
