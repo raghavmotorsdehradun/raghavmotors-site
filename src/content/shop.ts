@@ -55,7 +55,7 @@ export const services = [
 /** Jump start (owner, 28 Nov 2026). "Starts at ₹600" is the ONLY price allowed on the site, and only on /jump-start. */
 export const jumpStart = {
   pointer: 'Jump start help, 24x7, anywhere in Dehradun.',
-  availability: 'Available 24x7',
+  availability: '24x7',
   coverage: 'All of Dehradun',
   price: 'Starts at ₹600',
 } as const;

@@ -44,8 +44,8 @@ const submitted = sp.has('make') || sp.has('area') || sp.has('model');
 const FUEL_ICON = { Petrol: 'pump', Diesel: 'drop', CNG: 'cylinder', Hybrid: 'leaf', EV: 'plug' } as const;
 const facts = [
   { label: 'Hours', value: jumpStart.availability, icon: 'clock' },
-  { label: 'Where', value: jumpStart.coverage, icon: 'pin' },
-  { label: 'Charges', value: jumpStart.price, icon: 'bolt' },
+  { label: 'Area', value: jumpStart.coverage, icon: 'pin' },
+  { label: 'Charge', value: jumpStart.price, icon: 'bolt' },
 ] as const;
 ---
 <Base
@@ -80,7 +80,7 @@ const facts = [
             <div class="field">
               <label class="field-label" for="make">Car make</label>
               <select id="make" name="make" class="input sel">
-                <option value="">Choose make</option>
+                <option value="">Make</option>
                 {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
                 <option value="Other" selected={f.make === 'Other'}>Other</option>
               </select>
@@ -230,9 +230,9 @@ const facts = [
 
   /* Details: name and mobile side by side, email under them. */
   :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
-  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; }
-  /* A wrapped "(optional)" label must not push its box lower than its neighbour's. */
-  :global(.fstep.you) :global(.enq-field) { justify-content: flex-end; }
+  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; align-items: start; }
+  /* Top-aligned: a wrapped label or an error never moves a box relative to its neighbour. */
+  :global(.fstep.you) :global(.enq-field) { justify-content: flex-start; }
   :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
 
   .send-step :global(.fstep-body) { gap: 12px; }
@@ -263,5 +263,6 @@ const facts = [
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 20px; align-items: start; padding-block: 24px 64px;
     }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
   }
 </style>

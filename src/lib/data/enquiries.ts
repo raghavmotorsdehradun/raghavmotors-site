@@ -85,7 +85,7 @@ export function isEmail(s: string): boolean {
 
 export const PHONE_ERROR = 'Enter a 10-digit mobile number, like 9876543210.';
 export const NAME_ERROR = 'Enter your name.';
-export const EMAIL_ERROR = 'That email does not look right. Check it or leave it empty.';
+export const EMAIL_ERROR = "That email doesn't look right. Check it or leave it empty.";
 
 /** The id is made here so photos and the WhatsApp link can use it before the row could be read back. */
 export const newEnquiryId = (): string =>

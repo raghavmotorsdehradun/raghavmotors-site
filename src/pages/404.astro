@@ -18,7 +18,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 <Base
   settings={settings}
   title="Page not found"
-  description="That page is not on the site. Search for a part, browse the categories or ask the shop."
+  description="That page isn't on the site. Search for a part, browse the categories or ask the shop."
   noindex
 >
   <section class="wrap section lost">
@@ -29,7 +29,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 
       <form class="search" action={routes.search()} method="get" role="search">
         <label class="sr-only" for="nf-q">Search parts</label>
-        <input id="nf-q" name="q" type="search" placeholder="Part name or part number" autocomplete="off" enterkeyhint="search" />
+        <input id="nf-q" name="q" type="search" placeholder="Part name, part number or car" autocomplete="off" enterkeyhint="search" />
         <button type="submit"><Icon name="search" size={22} /><span class="sr-only">Search</span></button>
       </form>
 

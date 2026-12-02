@@ -6,11 +6,11 @@ import Icon from '../Icon.astro';
 <section class="wrap nf">
   <p class="eyebrow">Part not found</p>
   <h1 class="t-page">We can't find that part.</h1>
-  <p class="t-lede">The link may be old. Search by name or part number, or ask us and we'll help.</p>
+  <p class="t-lede">The link may be old. Search by name or part number, or ask us.</p>
   <form action={routes.search()} method="get" role="search" class="find">
     <label for="nf-q" class="field-label">Search parts</label>
     <div class="field">
-      <input id="nf-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Part name or part number" />
+      <input id="nf-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Part name, part number or car" />
       <button type="submit" aria-label="Search"><Icon name="search" /></button>
     </div>
   </form>

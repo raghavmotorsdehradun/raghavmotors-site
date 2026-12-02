@@ -112,13 +112,12 @@ if (form) {
 
   locate.addEventListener('click', () => {
     if (!window.isSecureContext || !navigator.geolocation) {
-      say('Location is not available on this phone or browser. Type your area or a landmark below.', true);
+      say("Location isn't available on this phone or browser. Type your area or a landmark below.", true);
       return;
     }
     locate.disabled = true;
     locate.setAttribute('aria-busy', 'true');
-    locate.querySelector('span')!.textContent = 'Finding you';
-    say('Finding your location. You can send on WhatsApp now if you prefer.');
+    locate.querySelector('span')!.textContent = 'Finding your location';
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         idle();
@@ -132,9 +131,9 @@ if (form) {
         idle();
         say(
           err.code === err.PERMISSION_DENIED
-            ? 'Location is blocked, so we could not read it. Type your area or a landmark below.'
+            ? "Location is blocked, so we couldn't read it. Type your area or a landmark below."
             : err.code === err.TIMEOUT
-              ? 'Could not find you in time. Type your area or a landmark below.'
+              ? 'Could not get your location in time. Type your area or a landmark below.'
               : 'Could not read your location. Type your area or a landmark below.',
           true,
         );
