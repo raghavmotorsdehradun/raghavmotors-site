@@ -22,7 +22,7 @@ const list = `${towns.slice(0, -1).join(', ')} and ${towns[towns.length - 1]}`;
 const title = `Car parts delivery in ${delivery.local}, ${towns[0]}, ${towns[2]}`;
 const description = clip(`Car parts delivered in ${delivery.local} and sent to ${list}. Tell us the part on WhatsApp.`);
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Delivery' }];
-const here = '/delivery';
+const here = routes.delivery;
 const places = [
   { id: 'dehradun', name: delivery.local, text: delivery.localText, local: true, wa: msg(delivery.local) },
   ...towns.map((t) => ({ id: slug(t), name: t, text: `We send parts to ${t}. Tell us the part and your car on WhatsApp, and we confirm it and send it.`, local: false, wa: msg(t) })),

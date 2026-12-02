@@ -28,7 +28,7 @@ const makes = allMakes
 const main = makes.slice(0, MAIN);
 const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 ---
-<Base settings={settings} title="Shop by car"
+<Base settings={settings} title="Car spare parts by make and model, Dehradun"
   description="Pick your car maker, then your model, to see the parts that fit it at Raghav Motors, Dehradun."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }])]}>
   <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} text="Which car do you drive? Start with the maker." />
