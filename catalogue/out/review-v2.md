@@ -1,14 +1,15 @@
 # Catalogue review, stage 2 (unify)
 
-- Stage-1 items read: 9871
-- Removed: 1738
+- Stage-1 items read: 11470
+- Removed: 1948
   - two-wheeler: 487
   - checked: timing belt with no size or car data from Optibelt: 327
-  - truck or bus: 204
-  - not a car part: 165
+  - truck or bus: 225
+  - new source item with no car we list: 190
+  - not a car part: 166
   - segment not stated by the source: 85
   - checked: Not a four-wheeler car part: commercial vehicle: 84
-  - fits only luxury imports the shop does not serve: 83
+  - fits only luxury imports the shop does not serve: 81
   - drum or bulk pack: 76
   - same part listed twice: 39
   - no product name in the source: 37
@@ -28,52 +29,56 @@
   - checked: Name says Tata 1516, a truck/bus model, not a car.: 1
   - checked: Placeholder row: the part number "Lifetime" is a product-line word, and the row : 1
   - checked: Name says it is for Tata heavy commercial vehicles: 1
-- Sellable items kept: 8170
-- Products after unifying options: 7221 (773 have options, 1610 options in all)
-- Products linked to at least one car model: 5391; marked 'any car' (oils, bulbs by type, horns...): 546; no car link: 1284
-- Car makes: 30; models: 323; models with at least one product: 293
+- Sellable items kept: 9559
+- Products after unifying options: 8490 (871 have options, 1811 options in all)
+- Products linked to at least one car model: 6572; marked 'any car' (oils, bulbs by type, horns...): 614; no car link: 1304
+- Car makes: 30; models: 323; models with at least one product: 296
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| Engine Oil & Fluids | Engine Oil | 180 |
-| Engine Oil & Fluids | Additives & Other Fluids | 86 |
-| Engine Oil & Fluids | Gear Oil | 29 |
-| Engine Oil & Fluids | Coolant | 11 |
-| Engine Oil & Fluids | Brake Fluid | 9 |
-| Filters | Air Filters | 364 |
-| Filters | Cabin Filters | 275 |
-| Filters | Oil Filters | 176 |
-| Filters | Fuel Filters | 171 |
+| Engine Oil & Fluids | Engine Oil | 212 |
+| Engine Oil & Fluids | Additives & Other Fluids | 103 |
+| Engine Oil & Fluids | Gear Oil | 38 |
+| Engine Oil & Fluids | Coolant | 18 |
+| Engine Oil & Fluids | Brake Fluid | 12 |
+| Filters | Air Filters | 489 |
+| Filters | Cabin Filters | 370 |
+| Filters | Oil Filters | 280 |
+| Filters | Fuel Filters | 246 |
 | Filters | Other Filters | 16 |
-| Brakes | Brake Pads | 650 |
-| Brakes | Brake Cylinders & Calipers | 121 |
+| Brakes | Brake Pads | 662 |
+| Brakes | Brake Cylinders & Calipers | 125 |
 | Brakes | Brake Parts | 105 |
-| Brakes | Brake Hoses & Cables | 56 |
-| Brakes | Brake Shoes | 53 |
-| Brakes | Brake Discs | 44 |
-| Batteries | Car Batteries | 200 |
+| Brakes | Brake Shoes | 59 |
+| Brakes | Brake Hoses & Cables | 57 |
+| Brakes | Brake Discs | 54 |
+| Batteries | Car Batteries | 219 |
 | Suspension & Steering | Struts | 442 |
+| Suspension & Steering | Bushes | 346 |
+| Suspension & Steering | Mounts | 328 |
 | Suspension & Steering | Tie Rod Ends | 288 |
 | Suspension & Steering | Control Arms | 219 |
-| Suspension & Steering | Bushes | 206 |
 | Suspension & Steering | Shock Absorbers | 202 |
-| Suspension & Steering | Mounts | 163 |
 | Suspension & Steering | Ball Joints | 127 |
-| Suspension & Steering | Stabiliser Links | 114 |
+| Suspension & Steering | Stabiliser Links | 116 |
 | Suspension & Steering | Suspension Parts | 101 |
+| Suspension & Steering | Gas Springs | 91 |
+| Suspension & Steering | Drive Shafts | 75 |
 | Suspension & Steering | Steering Parts | 67 |
 | Suspension & Steering | Suspension Kits | 18 |
 | Suspension & Steering | Springs | 11 |
-| Lighting | Headlights | 218 |
-| Lighting | Tail Lights | 205 |
-| Lighting | Bulbs | 176 |
+| Lighting | Tail Lights | 364 |
+| Lighting | Headlights | 293 |
+| Lighting | Bulbs | 203 |
 | Lighting | Indicators & Other Lamps | 132 |
 | Lighting | Fog Lamps | 82 |
 | Lighting | LED Bulbs | 45 |
 | Lighting | Lamp Lenses & Reflectors | 5 |
 | Ignition | Spark Plugs | 214 |
+| Ignition | Glow Plugs | 8 |
+| Ignition | Ignition Coils | 5 |
 | Clutch | Clutch Cables & Cylinders | 95 |
 | Belts & Pulleys | Fan & Drive Belts | 820 |
 | Wipers | Wiper Blades | 154 |
@@ -90,36 +95,37 @@
 | Car Audio | Amplifiers & Subwoofers | 3 |
 | Car Care | Cleaners & Polish | 44 |
 | Car Care | Air Fresheners | 3 |
-| More Parts | Other Parts | 1 |
+| More Parts | Other Parts | 4 |
 
 ## Products per brand
 
 | brand | products | with car link |
 |---|---|---|
+| Gabriel | 1532 | 1500 |
 | Auto Koi | 1157 | 1122 |
-| Gabriel | 1059 | 1027 |
 | Optibelt | 820 | 0 |
+| Bosch | 789 | 723 |
+| Uno Minda | 709 | 625 |
 | ZIP | 707 | 673 |
-| Bosch | 621 | 555 |
 | Lumax | 540 | 479 |
-| Uno Minda | 454 | 370 |
-| TVS Girling | 454 | 428 |
+| TVS Girling | 489 | 463 |
 | Galio | 313 | 255 |
 | Valeo | 240 | 229 |
+| Mahle | 231 | 231 |
 | Liqui Moly | 162 | 0 |
+| Exide | 108 | 58 |
 | Osram | 104 | 32 |
-| Exide | 98 | 58 |
+| Amaron | 84 | 52 |
 | Blaupunkt | 81 | 0 |
-| Amaron | 75 | 52 |
-| NGK | 68 | 67 |
-| Motul | 43 | 0 |
+| NGK | 81 | 80 |
+| Motul | 57 | 0 |
+| Bardahl | 48 | 0 |
+| Philips | 43 | 27 |
 | Servo | 37 | 6 |
-| Philips | 37 | 21 |
 | Mobil | 35 | 0 |
+| Shell | 33 | 0 |
 | Hella | 24 | 0 |
-| Bardahl | 23 | 0 |
-| Castrol | 20 | 1 |
+| Castrol | 23 | 1 |
 | Amaron Hi-Life | 17 | 0 |
 | Champion | 16 | 16 |
-| Shell | 14 | 0 |
-| Delphi | 2 | 0 |
+| Delphi | 10 | 0 |

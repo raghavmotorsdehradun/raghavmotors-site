@@ -59,18 +59,18 @@ const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 ==
 // "Also at the shop" (owner, 1 Dec 2026: merge it with "We fix cars too", they are alike):
 // one grid of tiles. Jump start first and lit; the shop's accessory and battery categories are
 // links and stand in for the matching service lines, so nothing is said twice.
-type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean };
+type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean; plain?: boolean };
 const tiles: Tile[] = [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', js: true }];
 // Roadside help sits next to Jump start (owner, 1 Dec 2026: the two road-help tiles side by side on phones).
 const road = services.find((x) => /roadside/i.test(x.name));
-if (road) tiles.push({ name: road.name, text: road.short, href: null, icon: 'road' });
+if (road) tiles.push({ name: road.name, text: road.short, href: routes.service(road.slug), icon: 'road', plain: true });
 if (accessories) tiles.push({ name: accessories.name, text: 'Mats, visors, horns, car care.', href: routes.category(accessories.slug), icon: 'care' });
-if (batteries) tiles.push({ name: batteries.name, text: 'Amaron and Exide, fitted for you.', href: routes.category(batteries.slug), icon: 'battery' });
+if (batteries) tiles.push({ name: batteries.name, text: 'Amaron and Exide, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' });
 for (const x of services) {
   if (x === road) continue;
   if (accessories && /accessor/i.test(x.name)) continue;
   if (batteries && /batter/i.test(x.name)) continue;
-  tiles.push({ name: x.name, text: x.short, href: null, icon: svcIcon(x.name) });
+  tiles.push({ name: x.name, text: x.short, href: routes.service(x.slug), icon: svcIcon(x.name), plain: true });
 }
 ---
 <Base
@@ -190,7 +190,7 @@ for (const x of services) {
             </>
           );
           return (
-            <li class:list={['svc', { 'svc-js': t.js, 'svc-plain': !t.href }]}>
+            <li class:list={['svc', { 'svc-js': t.js, 'svc-plain': t.plain }]}>
               {t.href ? <a class="svc-box" href={t.href} data-light={t.js ? undefined : ''}>{inner}</a> : <div class="svc-box" data-light>{inner}</div>}
             </li>
           );

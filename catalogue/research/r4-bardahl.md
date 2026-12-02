@@ -1,0 +1,10 @@
+# r4 Bardahl (India)
+- Source: ELVI Bardahl India Pvt Ltd official site (the India licensee). robots.txt has no restrictive rules. Listing pages: https://www.elvibardahl.com/subcategory/after-market-retail/{motor-oils,additives,radiator-coolants} and https://www.elvibardahl.com/subcategory/after-market-oem-dealerships/additives. Fetched with a generic client, 1 request/second. Extractor: extractors/r4_bardahl.py (reads saved HTML in inputs/r4/bardahl/).
+- Written: 51 records, all new (the 23 held records are Bardahl US item numbers, a different numbering; none match). 7 car engine oils (Polar N 10W-40, Syn-Polar N 5W-30, MVPN 5W-30 and 5W-40, UltraSyn-Polar N 5W-40, Power DI 15W-40, Power DF+ 20W-40), 3 radiator coolants (B70 Premax, B20 G, B10 RTU), and 41 additive/treatment articles with India product numbers and pack sizes (LV0... codes, retail codes end in R; OEM/dealer codes without R are the same products under another code).
+- Engine oils and coolants: the listing prints no product number, pack size, API/ACEA or approvals, so none are recorded (part_number null, confidence medium). Power DI and Power DF+ are marked vehicle_segment unknown (the site calls DF+ a diesel oil and does not say car or truck); check before importing.
+- Left out on purpose: Power F and Power DH (heavy diesel), Moto/scooter/Xtr 4T (bikes), Farmstar (tractor), Mextran gear oil 80W-90 (only listed with a 7.5 L pack, looks like truck axle oil), Auto Care and Mechanical Maintenance ranges (cleaners, polish, sprays: outside this package, but the same site has them with codes).
+- Human check: B20 G is described as a 1:3 concentrate, B70 as concentrate, B10 as ready to use; no colour or pack sizes printed.
+
+## Lead's post-processing (2026-12-02)
+The OEM/dealer listing repeats 12 retail additives under the same code without the trailing "R". Those 12 rows were dropped and their code kept as an other part number on the retail record, so each product appears once.
+Power DI 15W-40 and Power DF+ 20W-40 were also removed: the site does not say they are for cars rather than trucks.

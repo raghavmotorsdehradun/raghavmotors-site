@@ -1,8 +1,8 @@
 # Catalogue harness report
 
-- Files read: 44 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-ngk.jsonl, r3-servo.jsonl, r3-shell.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, uno-minda.jsonl, valeo.jsonl)
-- Records valid: 11345, rejected: 446
-- Canonical products: 9871; in import.csv: 8157; kept out of import.csv: 1714
+- Files read: 63 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
+- Records valid: 13235, rejected: 3303
+- Canonical products: 11470; in import.csv: 9751; kept out of import.csv: 1719
 
 ## Records per source
 
@@ -17,7 +17,18 @@
 | liquimoly-special-tec-2026-10 | 11 | 11 | 0 |
 | lumax-4w-bulb-catalogue-application-chart | 446 | 0 | 446 |
 | motul-india-2026-07 | 249 | 249 | 0 |
+| r3-oil-recommendations | 2078 | 0 | 2078 |
+| r4-amaron-site | 62 | 62 | 0 |
+| r4-bardahl-elvi-india | 43 | 43 | 0 |
+| r4-bosch-filters-pc-catalogue | 397 | 397 | 0 |
+| r4-exide-exidecare | 74 | 74 | 0 |
+| r4-gabriel-gil-catalogue-2025 | 587 | 587 | 0 |
+| r4-mahle-anand-ecatalogue | 238 | 238 | 0 |
+| r4-ngk-india-charts | 13 | 13 | 0 |
+| r4-tvs-girling-brakesindia-newarrival | 95 | 95 | 0 |
+| r4-uno-minda-unomindakart | 317 | 317 | 0 |
 | sf-retailer-2026-10 | 70 | 70 | 0 |
+| unlinked | 779 | 0 | 779 |
 | valeo-india-brake_eu2026 | 27 | 27 | 0 |
 | valeo-india-flipbooks | 101 | 101 | 0 |
 | valeo-india-horn_relay2026 | 7 | 7 | 0 |
@@ -33,10 +44,11 @@
 | web-bosch-india-r3 | 546 | 546 | 0 |
 | web-brakesindia-catalogue | 513 | 513 | 0 |
 | web-castrol-in | 19 | 19 | 0 |
-| web-castrol-in-r3 | 19 | 19 | 0 |
+| web-castrol-in-r3 | 25 | 25 | 0 |
 | web-champion-india-catalogue | 15 | 15 | 0 |
 | web-champion-india-r3 | 17 | 17 | 0 |
 | web-delphi-apac | 2 | 2 | 0 |
+| web-delphi-apac-r3 | 10 | 10 | 0 |
 | web-exide-finder | 64 | 64 | 0 |
 | web-gabriel-gil-catalogue-2025 | 1453 | 1453 | 0 |
 | web-galioindia | 562 | 562 | 0 |
@@ -45,26 +57,28 @@
 | web-lumax-4w-bulb-catalogue | 59 | 59 | 0 |
 | web-lumax-pv-lighting-catalogue | 697 | 697 | 0 |
 | web-mobil-in | 28 | 28 | 0 |
-| web-mobil-in-r3 | 35 | 35 | 0 |
+| web-mobil-in-r3 | 33 | 33 | 0 |
+| web-motul-in-r3 | 23 | 23 | 0 |
 | web-ngk-india-application-charts | 51 | 51 | 0 |
 | web-ngk-india-r3 | 64 | 64 | 0 |
 | web-optibelt-catalogue | 1149 | 1149 | 0 |
 | web-osram-ecat | 117 | 117 | 0 |
-| web-philips-india-prx | 45 | 45 | 0 |
+| web-philips-india-prx | 51 | 51 | 0 |
 | web-servo-iocl | 12 | 12 | 0 |
 | web-servo-iocl-r3 | 38 | 38 | 0 |
 | web-shell-in | 11 | 11 | 0 |
 | web-shell-in-r3 | 11 | 11 | 0 |
+| web-shell-lubematch-in-r3 | 21 | 21 | 0 |
 | web-unomindakart | 828 | 828 | 0 |
 | zip-cabin-2026-01 | 194 | 194 | 0 |
 | zip-catalogue-2026-03 | 969 | 969 | 0 |
 | zip-pricelist-2026-03 | 836 | 836 | 0 |
 
-Products backed by 2+ sources: 1026
+Products backed by 2+ sources: 1316
 
 ## Rejected records
 
-446 rejected. Prices are never accepted.
+3303 rejected. Prices are never accepted.
 
 - r3-bulb-applications.jsonl:1: source_type: Field required
 - r3-bulb-applications.jsonl:2: source_type: Field required
@@ -126,54 +140,55 @@ Products backed by 2+ sources: 1026
 - r3-bulb-applications.jsonl:58: source_type: Field required
 - r3-bulb-applications.jsonl:59: source_type: Field required
 - r3-bulb-applications.jsonl:60: source_type: Field required
-- ... and 386 more
+- ... and 3243 more
 
 ## Products per brand
 
 | brand | products |
 |---|---|
-| Gabriel | 1453 |
+| Gabriel | 2040 |
 | Auto Koi | 1367 |
 | Optibelt | 1149 |
+| Uno Minda | 1134 |
 | ZIP | 973 |
-| Uno Minda | 818 |
+| Bosch | 910 |
 | Lumax | 756 |
-| Bosch | 686 |
-| TVS Girling | 513 |
+| TVS Girling | 608 |
 | Galio | 343 |
 | Liqui Moly | 321 |
-| Motul | 248 |
+| Motul | 271 |
 | Valeo | 245 |
+| Mahle | 238 |
 | Amaron Hi-Life | 184 |
-| Exide | 134 |
-| Amaron | 122 |
+| Exide | 144 |
+| Amaron | 131 |
 | Osram | 117 |
 | Blaupunkt | 82 |
-| NGK | 68 |
-| Mobil | 63 |
+| NGK | 81 |
+| Bardahl | 66 |
+| Mobil | 61 |
+| Philips | 51 |
 | Servo | 49 |
-| Philips | 45 |
-| Castrol | 37 |
+| Castrol | 43 |
+| Shell | 43 |
 | Hella | 34 |
-| Bardahl | 23 |
-| Shell | 22 |
 | Champion | 17 |
-| Delphi | 2 |
+| Delphi | 12 |
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| (no category) |  | 938 |
-| Batteries | Car Batteries | 262 |
+| (no category) |  | 943 |
+| Batteries | Car Batteries | 281 |
 | Belts & Pulleys | Fan & Drive Belts | 821 |
 | Belts & Pulleys | Pulleys & Tensioners | 3 |
 | Belts & Pulleys | Timing Belts & Kits | 328 |
-| Brakes | Brake Cylinders & Calipers | 143 |
-| Brakes | Brake Discs | 39 |
-| Brakes | Brake Hoses & Cables | 58 |
-| Brakes | Brake Pads | 696 |
-| Brakes | Brake Shoes | 51 |
+| Brakes | Brake Cylinders & Calipers | 155 |
+| Brakes | Brake Discs | 62 |
+| Brakes | Brake Hoses & Cables | 59 |
+| Brakes | Brake Pads | 737 |
+| Brakes | Brake Shoes | 61 |
 | Car Accessories | Car Covers | 35 |
 | Car Accessories | Floor Mats | 293 |
 | Car Accessories | Gadgets & Tools | 5 |
@@ -183,39 +198,43 @@ Products backed by 2+ sources: 1026
 | Car Audio | Speakers | 6 |
 | Car Care | Air Fresheners | 3 |
 | Car Care | Cleaners & Polish | 23 |
-| Clutch | Clutch Cables & Cylinders | 45 |
+| Clutch | Clutch Cables & Cylinders | 49 |
 | Electricals | Horns | 100 |
 | Electricals | Relays, Switches & Fuses | 5 |
 | Electricals | Sensors | 7 |
-| Engine Oil & Fluids | Additives & Other Fluids | 139 |
-| Engine Oil & Fluids | Brake Fluid | 13 |
-| Engine Oil & Fluids | Coolant | 25 |
-| Engine Oil & Fluids | Engine Oil | 589 |
-| Engine Oil & Fluids | Gear Oil | 73 |
+| Engine Oil & Fluids | Additives & Other Fluids | 174 |
+| Engine Oil & Fluids | Brake Fluid | 19 |
+| Engine Oil & Fluids | Coolant | 32 |
+| Engine Oil & Fluids | Engine Oil | 630 |
+| Engine Oil & Fluids | Gear Oil | 84 |
 | Exhaust | Silencers | 2 |
-| Filters | Air Filters | 548 |
-| Filters | Cabin Filters | 290 |
-| Filters | Fuel Filters | 202 |
-| Filters | Oil Filters | 236 |
+| Filters | Air Filters | 692 |
+| Filters | Cabin Filters | 404 |
+| Filters | Fuel Filters | 285 |
+| Filters | Oil Filters | 358 |
+| Ignition | Glow Plugs | 8 |
+| Ignition | Ignition Coils | 5 |
 | Ignition | Spark Plugs | 235 |
-| Lighting | Bulbs | 291 |
+| Lighting | Bulbs | 318 |
 | Lighting | Fog Lamps | 96 |
-| Lighting | Headlights | 279 |
+| Lighting | Headlights | 398 |
 | Lighting | Indicators & Other Lamps | 157 |
 | Lighting | LED Bulbs | 52 |
-| Lighting | Tail Lights | 293 |
+| Lighting | Tail Lights | 469 |
 | Mirrors | Side Mirrors | 72 |
 | Suspension & Steering | Ball Joints | 104 |
-| Suspension & Steering | Bushes | 196 |
+| Suspension & Steering | Bushes | 341 |
 | Suspension & Steering | Control Arms | 353 |
-| Suspension & Steering | Mounts | 171 |
+| Suspension & Steering | Drive Shafts | 140 |
+| Suspension & Steering | Gas Springs | 128 |
+| Suspension & Steering | Mounts | 345 |
 | Suspension & Steering | Shock Absorbers | 218 |
 | Suspension & Steering | Springs | 13 |
 | Suspension & Steering | Stabiliser Links | 115 |
 | Suspension & Steering | Steering Parts | 32 |
 | Suspension & Steering | Struts | 710 |
 | Suspension & Steering | Tie Rod Ends | 319 |
-| Wipers | Wiper Blades | 179 |
+| Wipers | Wiper Blades | 178 |
 
 ## Kept out of import.csv
 
@@ -226,7 +245,7 @@ Products backed by 2+ sources: 1026
 | cv | 161 |
 | tractor | 31 |
 
-Other products not in the CSV (806):
+Other products not in the CSV (811):
 
 - auto-koi-kfmf13900: no category (steering/suspension part)
 - auto-koi-kfof12019: no category (steering/suspension part)
@@ -288,7 +307,7 @@ Other products not in the CSV (806):
 - auto-koi-kmmf3052: no category (steering/suspension part)
 - auto-koi-kmmf3054: no category (steering/suspension part)
 - auto-koi-kmmf3055: no category (steering/suspension part)
-- ... and 746 more
+- ... and 751 more
 
 ## Unmatched brands (add to harness/dict/brands.yaml)
 
@@ -318,7 +337,11 @@ Other products not in the CSV (806):
 - `cabin air purifier filter` x3
 - `fuel strainer` x3
 - `accessory` x3
+- `drum brake assembly` x2
 - `car finger guard` x1
+- `other fluid` x1
+- `disc brake kit` x1
+- `kit high performance system` x1
 
 ## Unmatched fitment text, four-wheeler records (kept in products.jsonl as fitment_unmatched, not in the CSV)
 
@@ -382,18 +405,19 @@ Other products not in the CSV (806):
 - `ASK LYD GURU / PARTNER NEW` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p13; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p38)
 - `SUPER CARRY CNG` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p48)
 - `CAV TYPE PUMP` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p12; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p34; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p44)
-- ... and 256 more
+- ... and 272 more
 
 Words left over in otherwise matched fitment text (variants, trims or unknown models):
 
 - `side` x1099
+- `klasse` x624
+- `f` x610
 - `driver` x551
 - `passenger` x542
 - `gfx` x527
-- `f` x489
+- `e` x453
 - `inch` x428
-- `klasse` x364
-- `e` x336
+- `i` x324
 - `size` x311
 - `l` x291
 - `1st` x276
@@ -401,52 +425,51 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `cover` x257
 - `mats` x255
 - `body` x254
+- `td` x235
 - `2nd` x228
-- `i` x221
-- `d` x200
-- `p` x175
-- `s` x144
+- `d` x219
+- `coupe` x197
+- `p` x189
+- `s` x179
+- `m` x151
+- `c` x150
+- `4wd` x150
 - `long` x141
 - `floor` x141
 - `life` x138
-- `coupe` x133
-- `m` x130
 - `motors` x128
+- `ii` x126
+- `universal` x125
 - `fit` x117
-- `c` x115
-- `ii` x108
-- `universal` x103
-- `fluidic` x102
-- `engine` x90
+- `fluidic` x104
+- `g` x101
+- `16v` x100
+- `invader` x99
+- `4i` x95
+- `2i` x95
+- `engine` x92
+- `0i` x92
+- `x` x88
+- `3rd` x86
 - `mat` x86
-- `3rd` x85
 - `use` x83
 - `adapter` x83
-- `x` x75
+- `maxx` x81
+- `c7` x80
+- `tt` x78
+- `gt` x76
 - `trunk` x72
-- `c7` x71
-- `invader` x69
-- `g` x68
-- `maxx` x67
+- `leyland` x71
+- `6i` x69
+- `4x4` x69
+- `4g` x69
 - `class` x66
-- `gt` x64
-- `leyland` x64
-- `tt` x60
-- `800cc` x60
-- `4g` x60
-- `4wd` x58
-- `r` x57
-- `weather` x57
-- `waterproof` x56
-- `custom` x56
-- `active` x55
-- `premium` x55
-- `anti` x55
-- `slip` x54
-- `washable` x54
-- `w` x53
-- `sport` x51
-- ... and 1707 more
+- `r` x66
+- `8i` x66
+- `cabrio` x66
+- `cls` x64
+- `active` x61
+- ... and 1752 more
 
 Ambiguous model names (first make taken):
 
@@ -458,6 +481,7 @@ Ambiguous model names (first make taken):
 - bosch-3397005291: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
 - bosch-3397005293: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
 - bosch-3397005295: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397005295: categories differ: [('Filters', 'Oil Filters'), ('Wipers', 'Wiper Blades')]
 - bosch-3397005296: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
 - bosch-3397010051: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-wiper-blades-india-catalogue.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
 - bosch-3397010053: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
@@ -500,21 +524,20 @@ Ambiguous model names (first make taken):
 - champion-rn9yc: spec `engine_type` 'petrol / CNG' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'petrol' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
 - champion-rn9yc4: spec `series` 'Copper+ (as printed in the catalogue's list)' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'Copper+' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
 - champion-rn9yc4: spec `engine_type` 'petrol / CNG' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'petrol' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
-- galio-gfeb001: spec `tags` 'Alto (Type-2), Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Alto (Type-1), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-alto-type-1-alto-type-2) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Alto, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-alto)
-- galio-gfeb002: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Alto 800 (2012 To 2019), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-alto-800-2012-to-2019) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Zen (1994 to 2000), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-zen-1994-to-2000)
-- galio-gfeb003: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Wagon-R (2000 To 2009), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-wagon-r-2000-to-2009) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Alto K-10 (Gen 3) (2010 To 2013), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-alto-k-10-gen-3-2010-to-2013) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Alto K-10 (Gen 2) (2014-2021), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-alto-k-10-gen-2-2014-2021) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Alto K-10 (Gen 1) (2022 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-alto-k-10-gen-1-2022-onwards)
-- galio-gfeb004: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Ignis (2016 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-ignis-2016-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Renault Kwid Redi-Go (2015 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-renault-kwid-redi-go-2015-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Honda Brio (2013), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-honda-brio-2013) vs 'Car Accessories, Car Body Cover, Car Body Cover for Chevrolet Spark (2010), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-chevrolet-spark-2010) vs 'Car Accessories, Car Body Cover, Car Body Cover for Datsun Go (2013 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-datsun-go-2013-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Santro (2018 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-santro-2018-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai i10 (2007 To 2010), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i10-2007-to-2010) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Santro Xing, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-santro-xing) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Eon (2011), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-eon-2011) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Estilo (2007), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-estilo-2007) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki A-Star (2008), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-a-star-2008)
-- galio-gfeb004: spec `vendor_field` 'MARUTI SUZUKI' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-ignis-2016-onwards, https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-estilo-2007, https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-a-star-2008) vs 'RENAULT' (https://galioindia.com/products/gfx-car-body-cover-for-renault-kwid-redi-go-2015-onwards) vs 'HONDA' (https://galioindia.com/products/gfx-car-body-cover-for-honda-brio-2013) vs 'CHEVROLET' (https://galioindia.com/products/gfx-car-body-cover-for-chevrolet-spark-2010) vs 'DATSUN' (https://galioindia.com/products/gfx-car-body-cover-for-datsun-go-2013-onwards) vs 'HYUNDAI' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-santro-2018-onwards, https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i10-2007-to-2010, https://galioindia.com/products/gfx-car-body-cover-for-hyundai-santro-xing, https://galioindia.com/products/gfx-car-body-cover-for-hyundai-eon-2011)
-- galio-gfeb005: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Swift (Gen 2) (2018 / 2024 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-swift-gen-2-2018-2024-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai i10 Grand (2014 To 2018), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i10-grand-2014-to-2018) vs 'Car Accessories, Car Body Cover, Car Body Cover for Renault Kwid (2015 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-renault-kwid-2015-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Tiago (2016 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-tiago-2016-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Chevrolet Beat (2010 To 2015), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-chevrolet-beat-2010-to-2015) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Indica (2000-2007), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-indica-2000-2007) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Celerio (2013 to 2020 / 2021 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-celerio-2013-to-2020-2021-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Swift (Gen 1) (2005 To 2010), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-swift-gen-1-2005-to-2010) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki S-Presso (2019 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-s-presso-2019-onwards)
-- galio-gfeb005: spec `vendor_field` 'MARUTI SUZUKI' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-swift-gen-2-2018-2024-onwards, https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-celerio-2013-to-2020-2021-onwards, https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-swift-gen-1-2005-to-2010, https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-s-presso-2019-onwards) vs 'HYUNDAI' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i10-grand-2014-to-2018) vs 'RENAULT' (https://galioindia.com/products/gfx-car-body-cover-for-renault-kwid-2015-onwards) vs 'TATA MOTORS' (https://galioindia.com/products/gfx-car-body-cover-for-tata-tiago-2016-onwards, https://galioindia.com/products/gfx-car-body-cover-for-tata-indica-2000-2007) vs 'CHEVROLET' (https://galioindia.com/products/gfx-car-body-cover-for-chevrolet-beat-2010-to-2015)
-- galio-gfeb006: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai i20 (2009 To 2012), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i20-2009-to-2012) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Swift (Gen 3) (2011 To 2017), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-swift-gen-3-2011-to-2017) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai i10 Grand Nios (2019 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i10-grand-nios-2019-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Skoda Fabia, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-skoda-fabia) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Bolt (2015 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-bolt-2015-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Ford Figo (2015 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-ford-figo-2015-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Chevrolet Sail UVA, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-chevrolet-sail-uva) vs 'Car Accessories, Car Body Cover, Car Body Cover for Ford Figo (Old Type-I), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-ford-figo-old-type-i) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Getz (2005 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-getz-2005-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Vista (1998 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-vista-1998-onwards)
-- galio-gfeb006: spec `vendor_field` 'HYUNDAI' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i20-2009-to-2012, https://galioindia.com/products/gfx-car-body-cover-for-hyundai-i10-grand-nios-2019-onwards, https://galioindia.com/products/gfx-car-body-cover-for-hyundai-getz-2005-onwards) vs 'MARUTI SUZUKI' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-swift-gen-3-2011-to-2017) vs 'SKODA' (https://galioindia.com/products/gfx-car-body-cover-for-skoda-fabia) vs 'TATA MOTORS' (https://galioindia.com/products/gfx-car-body-cover-for-tata-bolt-2015-onwards, https://galioindia.com/products/gfx-car-body-cover-for-tata-vista-1998-onwards) vs 'FORD' (https://galioindia.com/products/gfx-car-body-cover-for-ford-figo-2015-onwards, https://galioindia.com/products/gfx-car-body-cover-for-ford-figo-old-type-i) vs 'CHEVROLET' (https://galioindia.com/products/gfx-car-body-cover-for-chevrolet-sail-uva)
-- galio-gfeb007: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Dzire (Gen 1) (2008 To 2011), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-dzire-gen-1-2008-to-2011) vs 'Car Accessories, Car Body Cover, Car Body Cover for Nissan Micra (2012 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-nissan-micra-2012-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Renault Pulse (2011 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-renault-pulse-2011-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Toyota Etios Liva (2011 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-toyota-etios-liva-2011-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Fiat Punto, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-fiat-punto) vs 'Car Accessories, Car Body Cover, Car Body Cover for Volkswagen Polo (2010 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-volkswagen-polo-2010-onwards)
-- galio-gfeb007: spec `vendor_field` 'MARUTI SUZUKI' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-dzire-gen-1-2008-to-2011) vs 'NISSAN' (https://galioindia.com/products/gfx-car-body-cover-for-nissan-micra-2012-onwards) vs 'RENAULT' (https://galioindia.com/products/gfx-car-body-cover-for-renault-pulse-2011-onwards) vs 'TOYOTA' (https://galioindia.com/products/gfx-car-body-cover-for-toyota-etios-liva-2011-onwards) vs 'FIAT' (https://galioindia.com/products/gfx-car-body-cover-for-fiat-punto) vs 'VOLKSWAGEN' (https://galioindia.com/products/gfx-car-body-cover-for-volkswagen-polo-2010-onwards)
-- galio-gfeb008: spec `tags` 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Dzire (Gen 2) (2012 To 2016), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-dzire-gen-2-2012-to-2016) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Accent (2002 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-accent-2002-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Esteem, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-esteem) vs 'Car Accessories, Car Body Cover, Car Body Cover for Mahindra Renault Logan (2007 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-mahindra-renault-logan-2007-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Ford Ikon, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-ford-ikon) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Indigo Old/New/CS, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-indigo-old-new-cs)
-- galio-gfeb008: spec `vendor_field` 'MARUTI SUZUKI' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-dzire-gen-2-2012-to-2016, https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-esteem) vs 'HYUNDAI' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-accent-2002-onwards) vs 'MAHINDRA RENAULT' (https://galioindia.com/products/gfx-car-body-cover-for-mahindra-renault-logan-2007-onwards) vs 'FORD' (https://galioindia.com/products/gfx-car-body-cover-for-ford-ikon) vs 'TATA MOTORS' (https://galioindia.com/products/gfx-car-body-cover-for-tata-indigo-old-new-cs)
-- galio-gfeb009: spec `tags` 'Car Accessories, Car Body Cover, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-verna-old-2011-to-2016) vs '2020, 2024 Onwards), Car Accessories, Car Body Cover, Car Body Cover for Maruti Suzuki Dzire (Gen 3) (2017, Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-maruti-suzuki-dzire-gen-3-2017-2020-2024-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Aura (2020 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-aura-2020-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Hyundai Xcent (2013 To 2017), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-hyundai-xcent-2013-to-2017) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Tigor (2016 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-tigor-2016-onwards) vs 'Car Accessories, Car Body Cover, Car Body Cover for Honda Amaze (Gen 1) (2013 To 2017), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-honda-amaze-gen-1-2013-to-2017) vs 'Car Accessories, Car Body Cover, Car Body Cover for Ford Aspire (2015 To 2016), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-ford-aspire-2015-to-2016) vs 'Car Accessories, Car Body Cover, Car Body Cover for Tata Zest (2014 Onwards), Car Exterior Accessories' (https://galioindia.com/products/gfx-car-body-cover-for-tata-zest-2014-onwards)
-- ... and 94 more
+- exide-agmidin50: spec `series` 'AGMi' (https://www.exidecare.com/find-exide/products/exide-agmi/agmidin50) vs 'EXIDE AGMI' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-agmi/agmidin50)
+- exide-agmidin60: spec `series` 'AGMi' (https://www.exidecare.com/find-exide/products/exide-agmi/agmidin60) vs 'EXIDE AGMI' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-agmi/agmidin60)
+- exide-dr40lbh: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/dr40lbh) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/dr40lbh)
+- exide-dr700f: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/dr700f) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/dr700f)
+- exide-drdin50: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/drdin50) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/drdin50)
+- exide-drdin60: spec `series` 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/drdin60) vs 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/drdin60)
+- exide-drdin66: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/drdin66) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/drdin66)
+- exide-drive35l: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive35l) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive35l)
+- exide-drive40lbh: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive40lbh) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive40lbh)
+- exide-drive45l: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive45l) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive45l)
+- exide-drive45r: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive45r) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive45r)
+- exide-drive700r: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive700r) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive700r)
+- exide-drive700rf: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive700rf) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive700rf)
+- ... and 162 more
 
 ## Text removed or fields over the CSV limits
 
@@ -522,15 +545,26 @@ Ambiguous model names (first make taken):
 - Additives Brochure_250415_112506.pdf#p16: description dropped (sourcing / vendor wording)
 - Additives Brochure_250415_112506.pdf#p23: description dropped (sourcing / vendor wording)
 - https://galioindia.com/products/gfx-premium-car-trunk-mat-for-toyota-fortuner-2016-onwards: description dropped (sourcing / vendor wording)
+- bosch-f002h26323: 11 other part numbers, first 10 written
+- mahle-na: 17 other part numbers, first 10 written
 
-## Importable products without images (4114 of 8157)
+## Importable products without images (5332 of 9751)
 
+- amaron-aambl0bl600lmf (Amaron Black Car Battery, BL600L)
+- amaron-aambl0bl600rmf (Amaron Black Car Battery, BL600R)
 - amaron-aamblbl0040lmf (Amaron Black Car Battery, BL0040LMF)
 - amaron-aamblbl0040rmf (Amaron Black Car Battery, BL0040RMF)
 - amaron-aamblbl0070lmf (Amaron Black Car Battery, BL0070LMF)
 - amaron-aamblbl0070rmf (Amaron Black Car Battery, BL0070RMF)
 - amaron-aamblbl0080rmf (Amaron Black Car Battery, BL0080RMF)
+- amaron-aamfr0fr300rmf (Amaron Fresh Car Battery, FR300RMF)
+- amaron-aamfr0fr400lmf (Amaron Fresh Car Battery, FR400LMF)
+- amaron-aamfr0fr400rmf (Amaron Fresh Car Battery, FR400RMF)
+- amaron-aamfr0fr650lmf (Amaron Fresh Car Battery, FR650LMF)
+- amaron-aamfr0fr650rmf (Amaron Fresh Car Battery, FR650RMF)
 - amaron-aamgo00034b20l (Amaron Go 32Ah Car Battery, 34B20L)
+- amaron-aampr00050b20l (Amaron Pro 40Ah Car Battery, 50B20L)
+- amaron-aampr00050b20r (Amaron Pro 40Ah Car Battery, 50B20R)
 - amaron-aampr0bh80d31l (Amaron Pro 80Ah Car Battery)
 - amaron-apz09000pz3wmf (Amaron Car Battery, 9-month warranty)
 - amaron-apz120nt1200mf (Amaron Car Battery, 12-month warranty)
@@ -576,18 +610,9 @@ Ambiguous model names (first make taken):
 - amaron-hi-life-ahlafzzabfdot30100 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.1 L)
 - amaron-hi-life-ahlafzzabfdot30250 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.25 L)
 - amaron-hi-life-ahlafzzahoat000c131000 (Amaron Hi-Life Automotive Fluid Coolant, 1 L)
-- amaron-hi-life-ahlafzzaoat0000c171000 (Amaron Hi-Life Automotive Fluid Coolant, 1 L)
-- amaron-hi-life-ahlafzzaoatantifrz1000 (Amaron Hi-Life Automotive Fluid Antifreeze Coolant, 1 L)
-- amaron-hi-life-ahlafzzaoatwb00c141000 (Amaron Hi-Life Automotive Fluid WB Coolant, 1 L)
-- amaron-hi-life-ahlafzzb000adblue5000 (Amaron Hi-Life Automotive Fluid Adblue, 5 L)
-- amaron-hi-life-ahlafzzbhoat000c133000 (Amaron Hi-Life Automotive Fluid Coolant, 3 L)
-- amaron-hi-life-ahlafzzbhoat000c135000 (Amaron Hi-Life Automotive Fluid Coolant, 5 L)
-- amaron-hi-life-ahlafzzboat0000c173000 (Amaron Hi-Life Automotive Fluid Coolant, 3 L)
-- amaron-hi-life-ahlafzzboat0000c175000 (Amaron Hi-Life Automotive Fluid Coolant, 5 L)
-- amaron-hi-life-ahlafzzc000adblue010l (Amaron Hi-Life Automotive Fluid Adblue, 10 L)
-- ... and 4054 more
+- ... and 5272 more
 
-## Names still shared by importable products (528 names)
+## Names still shared by importable products (625 names)
 
 Names are made distinct with series, specs, then fitment (never the part number). What remains:
 
@@ -595,34 +620,52 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - Optibelt ZRK (s for passenger cars) Timing Belt x328
 - Uno Minda Floor Mats, Lifetime 5D Piece x53
 - Uno Minda Energie Car Battery x27
+- Uno Minda Bulb x26
 - Auto Koi Front Mount x25
+- Uno Minda Tail Light for Tata Indica x25
 - Uno Minda Air Filter x23
+- Uno Minda Tail Light for Mahindra Bolero x17
+- Uno Minda Tail Light for Maruti Suzuki WagonR x14
 - Auto Koi Tie Rod End for Mahindra x13
+- Uno Minda Head Light Headlight for Tata Indigo x12
+- Uno Minda Tail Light for Toyota Innova x12
+- Uno Minda Tail Light for Mahindra Scorpio x12
+- Uno Minda Head Light Headlight for Mahindra Bolero x11
 - Auto Koi Front Bush for Hyundai x10
 - Auto Koi Front Bush for Renault x10
 - Auto Koi Strut for Renault x10
 - Auto Koi Tie Rod End for Maruti Suzuki x9
 - Auto Koi Ball Joint for Maruti Suzuki x9
 - Lumax LED Bulb x9
+- Uno Minda Tail Light for Mahindra x8
 - Amaron Car Battery, 36-month warranty, Left or right terminal x7
 - Lumax Headlight, without motor for Tata Indigo x7
 - Lumax Rear Tail Light, with wire for Maruti Suzuki x7
+- Uno Minda Head Light Headlight for Tata x7
+- Uno Minda Head Light Headlight for Maruti Suzuki Alto x7
 - Uno Minda And Side Front Lamp for Maruti Suzuki x7
 - ZIP Air Filter x7
 - Auto Koi Ball Joint, Endeavour Type Assy x6
 - Auto Koi Front Bush x6
 - Lumax Left Tail Light, with wire for Tata x6
 - TVS Girling Booster TMC Assembly Brake Cylinder for Mahindra (MUV / SUV) x6
+- Uno Minda Head Light Headlight for Mahindra x6
 - Uno Minda Head Light Headlight x6
+- Uno Minda Head Light Headlight for Renault Kwid x6
+- Uno Minda Tail Light for Tata Sumo x6
+- Uno Minda Tail Light for Maruti Suzuki Dzire x6
 - ZIP Air Filter for Mahindra x6
 - Amaron Car Battery, 12-month warranty x5
 - Auto Koi Ball Joint for Tata x5
+- Bosch Element Engine Air Filter for BMW x5
+- Bosch Activated Carbon Cabin Filter for BMW x5
 - Hella Horn x5
 - Lumax Lamp for Maruti Suzuki Zen x5
 - Lumax Right Tail Light, with wire for Tata x5
 - TVS Girling Booster TMC Assembly Brake Cylinder for Tata Indica x5
-- Uno Minda Bulb x5
-- Uno Minda Tail Light for Mahindra Bolero x5
+- Uno Minda Head Light Headlight for Hyundai Santro x5
+- Uno Minda Head Light Headlight for Maruti Suzuki Swift x5
+- Uno Minda Tail Light for Maruti Suzuki x5
 - ZIP Oil Filter x5
 - ZIP Fuel Filter, Petrol for Maruti Suzuki x5
 - Auto Koi Tie Rod End for Hyundai x4
@@ -633,25 +676,7 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - Auto Koi Front Bush for Chevrolet x4
 - Auto Koi Strut x4
 - Auto Koi Right Mount x4
-- Auto Koi Tie Rod End, Tiago Tigor Assy x4
-- Bosch Brake Pads for Toyota Innova x4
-- Bosch Cabin Filter for Mercedes-Benz (CDI) x4
-- Bosch Brake Pads for Toyota Corolla x4
-- Lumax Headlight, without motor for Mahindra Bolero x4
-- Lumax Left Headlight, without motor for Mahindra Bolero (2011-2020, T3) x4
-- Lumax Right Headlight, without motor for Mahindra Bolero (2011-2020, T3) x4
-- Lumax Left Tail Light, with wire for Maruti Suzuki x4
-- Lumax Right Tail Light, with wire for Maruti Suzuki x4
-- Lumax Bulb x4
-- TVS Girling Assembly Brake Pads for Honda City x4
-- TVS Girling Assembly Brake Pads for Hyundai Verna x4
-- Uno Minda Reverse Horn x4
-- Uno Minda Brake Pads for Mahindra XUV500 x4
-- Uno Minda Light Fog Lamp for Mahindra Bolero x4
-- Uno Minda And Side Front Lamp for Tata Ace x4
-- Uno Minda Tail Light for Maruti Suzuki WagonR x4
-- Uno Minda Tail Light for Tata Indica x4
-- ... and 468 more
+- ... and 565 more
 
 ## Product type corrected from the part-number prefix (2)
 

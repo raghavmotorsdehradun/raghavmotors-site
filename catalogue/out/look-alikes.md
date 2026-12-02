@@ -4,91 +4,117 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 502 (4157 products)
-- Groups where the car list is also the same: 135 (1895 products)
+- Groups: 560 (5292 products)
+- Groups where the car list is also the same: 160 (2821 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
 | Gabriel | Brake Pads | 199 |
+| Uno Minda | Tail Lights | 190 |
+| Gabriel | Bushes | 142 |
 | Lumax | Headlights | 100 |
+| Gabriel | Mounts | 99 |
+| Uno Minda | Headlights | 94 |
+| Mahle | Air Filters | 93 |
 | Lumax | Tail Lights | 91 |
 | Gabriel | Struts | 90 |
+| TVS Girling | Brake Cylinders & Calipers | 87 |
+| Gabriel | Gas Springs | 85 |
 | ZIP | Air Filters | 85 |
 | TVS Girling | Brake Pads | 82 |
+| Bosch | Cabin Filters | 79 |
 | Bosch | Air Filters | 79 |
-| TVS Girling | Brake Cylinders & Calipers | 79 |
 | Uno Minda | Brake Pads | 69 |
 | Auto Koi | Control Arms | 60 |
 | Bosch | Wiper Blades | 58 |
-| TVS Girling | Brake Parts | 56 |
+| Mahle | Oil Filters | 57 |
 | Galio | Floor Mats | 54 |
 | ZIP | Oil Filters | 53 |
+| TVS Girling | Brake Parts | 50 |
 | TVS Girling | Brake Hoses & Cables | 50 |
 | Gabriel | Shock Absorbers | 49 |
 | Uno Minda | Cabin Filters | 47 |
 | Lumax | Indicators & Other Lamps | 41 |
-| Uno Minda | Tail Lights | 39 |
-| Bosch | Cabin Filters | 37 |
+| Mahle | Fuel Filters | 41 |
+| Mahle | Cabin Filters | 40 |
+| Gabriel | Control Arms | 36 |
 | Optibelt | Fan & Drive Belts | 36 |
+| Gabriel | Drive Shafts | 35 |
 | Galio | Car Covers | 35 |
 | Bosch | Spark Plugs | 34 |
-| Gabriel | Control Arms | 34 |
 | TVS Girling | Brake Discs | 33 |
 | Uno Minda | Air Filters | 33 |
 | Lumax | Fog Lamps | 30 |
-| Uno Minda | Headlights | 27 |
+| Uno Minda | Bulbs | 27 |
 | Auto Koi | Bushes | 26 |
+| Gabriel | Stabiliser Links | 26 |
 | Valeo | Brake Pads | 26 |
 | Uno Minda | Indicators & Other Lamps | 24 |
+| Bosch | Fuel Filters | 21 |
 | Uno Minda | Fog Lamps | 21 |
 | Valeo | Clutch Cables & Cylinders | 19 |
 | Auto Koi | Struts | 15 |
-| Bosch | Fuel Filters | 10 |
 | Hella | Horns | 9 |
 | Philips | Bulbs | 8 |
 | Auto Koi | Mounts | 7 |
 | TVS Girling | Sensors | 7 |
 | Bosch | Horns | 6 |
+| Amaron | Car Batteries | 5 |
 | Motul | Cleaners & Polish | 5 |
-| Uno Minda | Bulbs | 5 |
 | Blaupunkt | Speakers | 4 |
 | ZIP | Cabin Filters | 4 |
 | Galio | Air Fresheners | 3 |
+| Bardahl | Additives & Other Fluids | 2 |
 | Blaupunkt | Music Systems | 2 |
 | Blaupunkt | Other Accessories | 2 |
 | Blaupunkt | Gadgets & Tools | 2 |
 | Blaupunkt | Amplifiers & Subwoofers | 2 |
+| Castrol | Engine Oil | 2 |
 | Lumax | Bulbs | 2 |
+| Mobil | Engine Oil | 2 |
 | Osram | Bulbs | 2 |
 | Uno Minda | Horns | 2 |
 | Uno Minda | LED Bulbs | 2 |
 
 ## Groups (same cars)
 
+- Amaron Fresh Car Battery, Left positive: AAM-FR-0FR400LMF, AAM-FR-0FR650LMF
+- Amaron Fresh Car Battery, Right positive: AAM-FR-0FR300RMF, AAM-FR-0FR400RMF, AAM-FR-0FR650RMF
 - Auto Koi Bracket Assembly Mounting Torque Rod Rear: KRPF14572, KRPF14573
 - Auto Koi Bracket Assembly Mounting Transaxle, Left: KRPF14570, KRPF14571
 - Auto Koi Front Suspension Bushing Kit: KRPF14035, KRPF14062, KRPF14064, KRPF14086, KRPF14097, KRPF14100, KRPF14113, KRPF14121, KRPF14153, KRPF14156, KRPF14159, KRPF14263
 - Auto Koi Mounting Torque Rod Rear: KRPF14567, KRPF14578, KRPF14582
 - Auto Koi Strut Kit Front with Bearing PU: KRPF14093, KRPF14333, KRPF14341, KRPF14342, KRPF14351, KRPF14354, KRPF14356, KRPF14385, KRPF14410, KRPF14412, KRPF14416, KRPF14621
 - Auto Koi Track Control Arm Assembly: auto-koi-kfof12003, auto-koi-kfof12005, auto-koi-kfof12011, auto-koi-kfof12021, auto-koi-kftf11012, auto-koi-kftf11014, auto-koi-kgmf8018, auto-koi-kgmf8021, auto-koi-kgmf8023, auto-koi-kgmf8036, auto-koi-khmf2015, auto-koi-khmf2022
+- Bardahl Special Duty Additive: 1532, bardahl-lv01023011
 - Blaupunkt CCA Speaker Wire, 12 gauge: BP-12S-100, BP-12S-300
 - Blaupunkt CCA Speaker Wire, 14 gauge: BP-14S-100-CCA, BP-14S-300-CCA
 - Blaupunkt Jamaica 990, 10.33 inch: blaupunkt-blaupunkt-jamaica-990-10-33-a514b3, blaupunkt-blaupunkt-jamaica-990-oe-fit-thar-26-1cm-fa5312
 - Blaupunkt Quick Car Charger: blaupunkt-blaupunkt-quick-car-charger-bp-cc-508-q1-fb705d, blaupunkt-blaupunkt-quick-car-charger-bp-cc-508-q2-2c7184
 - Blaupunkt Tyre Inflator, 12 V: blaupunkt-blaupunkt-tyre-inflator-tif-21da-12v-b6c23a, blaupunkt-blaupunkt-tyre-inflator-tif-da-12v-6890f0
 - Blaupunkt Underseat Amplifier Wiring Kit, OFC: BP-4A-US, BP-8A
+- Bosch Activated Carbon Cabin Filter: 1 987 432 300, 1 987 432 336, 1 987 432 371, 1 987 432 415, 1 987 432 419, 1 987 432 422, 1 987 432 537, 1 987 432 542, 1 987 432 597, 1 987 435 502, 1 987 435 522, 1 987 435 538
 - Bosch Aerotwin Plus Wiper Blade: 3 397 002 010, 3 397 006 832, 3 397 006 835, 3 397 006 838, 3 397 006 839, 3 397 006 840, 3 397 006 941, 3 397 006 953, 3 397 013 061, 3 397 013 062, 3 397 013 063, 3 397 013 066
 - Bosch Aerotwin Wiper Blade, Set: 3 397 007 073, 3 397 007 423, 3 397 007 524, 3 397 007 556, 3 397 007 558, 3 397 007 587, 3 397 007 639, 3 397 007 855, 3 397 007 861, 3 397 009 016, 3 397 009 052, 3 397 009 054
 - Bosch Air Filter: 1 457 433 043, 1 457 433 065, 1 457 433 333, 1 457 433 575, 1 457 433 589, 1 457 433 698, 1 457 433 953, 1 987 429 166, 1 987 429 402, 1 987 429 404, 9 951 030 131, F 002 H20 272
-- Bosch Cabin Filter: 1 987 432 051, 1 987 432 070, 1 987 432 072, 1 987 432 081, 1 987 432 085, 1 987 432 097, 1 987 432 312, 1 987 432 357, 1 987 432 570, 1 987 435 001, 1 987 435 058, 1 987 435 505
+- Bosch Cabin Filter: 0 986 AF5 529, 1 987 432 012, 1 987 432 051, 1 987 432 057, 1 987 432 070, 1 987 432 072, 1 987 432 081, 1 987 432 084, 1 987 432 085, 1 987 432 097, 1 987 432 132, 1 987 432 164
+- Bosch Element Fuel Filter: 0 450 902 161, F 002 H21 299, F 002 H24 518, F 026 402 217, F 026 402 248, F 026 402 254, F 026 402 261, F 026 402 353, F 026 402 360, F 026 402 533, F 026 402 809
 - Bosch Europa FC4 Disc Horn, Set, 140 mm: F 002 H50 910-8F8, F 002 H50 911-8F8
 - Bosch Fuel Filter, Pipe filter: 0 450 906 374, 0 450 906 457, 0 986 450 509, 1 457 434 437, F 002 H23 421, F 002 H23 423, F 002 H26 307, F 026 402 076, F 026 402 103, F 026 402 106
 - Bosch Horn: F 002 H10 187-8F8, F 002 H10 188-8F8
 - Bosch Impact Horn, Set: F 002 H50 961-8F8, F 002 H50 964-8F8
 - Bosch Nickel Spark Plug, Single: 0 242 129 510, 0 242 129 515, 0 242 129 521, 0 242 135 515, 0 242 135 528, 0 242 135 545, 0 242 140 507, 0 242 140 560, 0 242 140 563, 0 242 145 589, 0 242 229 630, 0 242 229 656
 - Bosch Platinum Spark Plug: 0 242 229 652, 0 242 230 557, 0 242 230 572, 0 242 230 599, 0 242 230 601, 0 242 230 602, 0 242 236 562, 0 242 236 614, 0 242 236 616, 0 242 236 618, 0 242 236 647
+- Castrol GTX 15W-40 Engine Oil, Diesel: castrol-castrol-gtx-15w-40-engine-oil-4da834, castrol-castrol-gtx-15w-40-engine-oil-b2f2bb
+- Gabriel Bush: AM-G105143, AM-G105148, AM-G105151, AM-G105157, AM-G105159, AM-G105172, AM-G105186, AM-G105187, AM-G105188, AM-G105191, AM-G105192, AM-G105193
+- Gabriel Drive Shaft: gabriel-amds362018, gabriel-amds362020, gabriel-amds362022, gabriel-amds362028, gabriel-amds362031, gabriel-amds362032, gabriel-amds362034, gabriel-amds362043, gabriel-amds362057, gabriel-amds362068, gabriel-amds362071, gabriel-amds362076
+- Gabriel Drive Shaft, Diesel, Left: AM-DS362041, AM-DS362044, AM-DS362112
+- Gabriel Drive Shaft, Petrol: gabriel-amds362001, gabriel-amds362004, gabriel-amds362006, gabriel-amds362025, gabriel-amds362040, gabriel-amds362039, gabriel-amds362059, gabriel-amds362077, gabriel-amds362090, gabriel-amds362086, gabriel-amds362087, gabriel-amds362109
 - Gabriel Front Brake Pads: AM-BP363003F, AM-BP363005F, AM-BP363006F, AM-BP363008F, AM-BP363010F, AM-BP363012F, AM-BP363021F, AM-BP363022F, AM-BP363023F, AM-BP363024F, AM-BP363027F, AM-BP363029F
 - Gabriel Front Brake Pads, With shim: AM-BP363031F, AM-BP363032F, AM-BP363047F, AM-BP363057F, AM-BP363088F, AM-BP363131F, AM-BP363136F, AM-BP363139F, AM-BP363142F, AM-BP363150F, AM-BP363158F, AM-BP363159F
+- Gabriel Front Mount: AM-4094181, AM-4094182, AM-4200001, AM-G100037, AM-G100051-1, AM-G100052-1, AM-G100055, AM-G101065, AM-G101070-1, AM-G101117-1, AM-G101119-1, AM-G101120-1
+- Gabriel Front Mount, New Model: AM-G100056, AM-G105243, AM-K101080-1, AM-K101131-1
+- Gabriel Front Mount, Type 5: AM-G101113-1, AM-G101135-1, AM-G105214-1
 - Gabriel Front Shock Absorber: AM-G23061, AM-S400066, AM-S600821, AM-S700153, AM-S700343, AM-S700589, AM-SG14457
 - Gabriel Front Strut Assembly, Gas, Petrol: gabriel-amg07637, gabriel-amg07675, gabriel-amg07862, gabriel-amg078621, gabriel-amk07829
 - Gabriel Front Strut Assembly, Gas, Petrol, Type 3: gabriel-amg07876, gabriel-amg078761
@@ -97,11 +123,17 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Gabriel Front Strut Damper, Gas, without Bracket, Type 6: gabriel-amg26131, gabriel-amg261311
 - Gabriel Front Strut Damper, without Bracket: gabriel-am4010031, AM-A14177, AM-A14233, gabriel-ama14434, gabriel-amg01885, gabriel-amg01a1189, gabriel-amg04125, gabriel-amg04196, AM-G07437, AM-G07438, gabriel-amg07904, gabriel-amk07884
 - Gabriel Front Strut Damper, without Bracket, 20 dia: gabriel-amg01250, gabriel-amg0169, gabriel-amg01880
+- Gabriel Front Suspension Kit: AM-G105142, AM-G105149, AM-G105150, AM-G105152, AM-G105154, AM-G105155, AM-G105162, AM-G105164, AM-G105245, AM-G105246, AM-G105248, AM-G105249
+- Gabriel Front Suspension Kit, Type 1: AM-G105289, AM-G105343
+- Gabriel Gas Spring: AM-1321113306, gabriel-am1321114506, AM-1321119401, gabriel-am1331118901, AM-G81501-1, AM-G81502-1, gabriel-amg815071, gabriel-amg81516, gabriel-amg815091, gabriel-amg815111, gabriel-amg81514, gabriel-amg81518
 - Gabriel Rear Brake Pads: AM-BP363009R, AM-BP363013R, AM-BP363028R, AM-BP363040R, AM-BP363046R, AM-BP363062R, AM-BP363068R, AM-BP363089R, AM-BP363093R, AM-BP363114R, AM-BP363119R, AM-BP363146R
 - Gabriel Rear Brake Pads, New Model, With shim: AM-BP363050R, AM-BP363101R, AM-BP363154R, AM-BP363264R, AM-BP363268R
 - Gabriel Rear Brake Pads, With shim: AM-BP363033R, AM-BP363051R, AM-BP363121R, AM-BP363133R, AM-BP363137R, AM-BP363143R, AM-BP363147R, AM-BP363160R, AM-BP363161R, AM-BP363163R, AM-BP363166R, AM-BP363169R
 - Gabriel Rear Shock Absorber: AM-A14101, AM-A14449, AM-G01A1202, AM-G01A1260, AM-G01A1288, AM-G01A1289, AM-G04091, AM-G04198, AM-G07783, AM-G14469, AM-G18160, AM-G23062
 - Gabriel Rear Strut Damper, Gas, without Bracket: AM-A17103, AM-A17106, AM-A17109, AM-A17112, AM-A17116, gabriel-amg01887, gabriel-amg04109
+- Gabriel Rear Suspension Kit: AM-G105252, AM-G105295, AM-G115006, AM-G115010, AM-G115017, AM-G115019, AM-G115029, AM-G115066
+- Gabriel Stabiliser Link: AM-G115024, AM-G115039, AM-SL359001S, AM-SL359003S, AM-SL359007S, AM-SL359012S, AM-SL359015S, AM-SL359017S, AM-SL359018S, AM-SL359022S, AM-SL359026S, AM-SL359027S
+- Gabriel Suspension Kit: AM-G105163, AM-G105271, AM-G115037, AM-G115038, AM-G115042K, AM-G115043K, AM-G115044K, AM-G115045K, AM-G115046K, AM-G115047K
 - Gabriel Track Control Arm: gabriel-amca357003p, gabriel-amca357005p, gabriel-amca357007p, gabriel-amca357011p, gabriel-amca357017p, gabriel-amca357019p, gabriel-amca357021p, gabriel-amca357025p, gabriel-amca357027p, gabriel-amca357029p, gabriel-amca357031p, gabriel-amca357035p
 - Gabriel Track Control Arm, Type 3: AM-CA3570102S, gabriel-amca357082p
 - Galio Dash N Console Air Freshener: GAF-010-L, GAF-014-L, GAF-018-A
@@ -135,6 +167,11 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Lumax Tail Light, With wire, LED: lumax-046rcas11rdl, lumax-046rcas6rbl, lumax-072rcatrnkfrnl, lumax-072rcayrsltsl, lumax-131rcadzr17l, lumax-148rcawrv20l
 - Lumax Tail Light, Without wire: lumax-013rcucsl, lumax-013rcuil, lumax-013rcunl, lumax-017rcul, lumax-027rcunml, lumax-027rcuel, lumax-027rcut4l, lumax-028rcul, lumax-028rcunl, lumax-028rcunla, lumax-029rcul, lumax-029rcunl
 - Lumax Tail Light, Without wire, LED: lumax-131rcuswt18l, lumax-046rcus6clrl, lumax-046rcus6rbl, 046-RCU-S6-RB-|
+- Mahle Air Filter: LX 2522, LX 2524, LX 2653, LX 2654, LX 2656, LX 2658, LX 2661/1, LX 2662, LX 2665, LX 2666, LX 2667, LX 2667/1
+- Mahle Cabin Filter: LA 1082, LA 1083, LA 1084, LA 1094, LA 1095, LA 1167, LA 1168, LA 1169, LA 1229, LA 1230, LA 1268, LA 1269
+- Mahle Fuel Filter: KC 364, KC 367, KC 433, KC 443, KC 506, KI 402, KI 403, KL 1135, KL 1143, KL 1146, KL 1147, KL 1148
+- Mahle Oil Filter: OC 1016, OC 1084/3, OC 1137, OC 1172, OC 1184, OC 1195, OC 1199, OC 1200, OC 1204, OC 1205, OC 1206, OC 1207
+- Mobil Super 1000 TM 15W-40 Engine Oil: mobil-mobil-super-1000-tm-15w-40-engine-oil-815517, mobil-mobil-super-1000-tm-15w-40-engine-oil-9fae3f
 - Motul EZ LUBE: motul-motul-ez-lube-400-ml-f36cc8, motul-motul-ez-lube-50-ml-b5cca0, motul-motul-ez-lube-75-ml-36160d
 - Motul Throttle BODY Clean: motul-motul-throttle-body-clean-100-ml-dfb4b1, motul-motul-throttle-body-clean-400-ml-7583e6
 - Optibelt Ribbed Belt, 4 ribs, 643 mm: 4 EPK 643, 4 PK 643
@@ -166,7 +203,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - TVS Girling Brake Pad Kit: 29932288, 29932372, 29932395, 29932449, 29932500, 29932535, 29932547, 29932569, 29932581, 29932588, 29932596, 29932631
 - TVS Girling Brake Pad Kit (front): 29932897, 29933334, 29933369, 29933404, 29933583, 29933588
 - TVS Girling Brake Pad Kit (rear): 29933194, 29933208, 29933213, 29933325, 29933499, 29933509
-- TVS Girling Carrier Kit: 29933724, 29933725, 29933726, 29933727, 29933728, 29933729
+- TVS Girling Carrier Kit: 29932635, 29932636, 29933724, 29933725, 29933726, 29933727, 29933728, 29933729
 - TVS Girling Clutch Master Cylinder Assembly: 29066488, 29066505, 29066772, 29066848, 29066884, 29066932, 29067061, 29067104, 29067484, 29067547, 29067548, 29067549
 - TVS Girling Combo Kit (2 Brake Discs + Brake Pads): 29932785, 29932966, 29932967, 29932970, 29932971, 29932972, 29932974, 29932975, 29932976, 29932979, 29932980, 29932982
 - TVS Girling Front Caliper Assembly: tvs-girling-29032013, tvs-girling-29032059, tvs-girling-29032057, tvs-girling-29032395, tvs-girling-29032407, tvs-girling-29032409, tvs-girling-29032446, tvs-girling-29032499, tvs-girling-29032515, tvs-girling-29032582, tvs-girling-29032643, tvs-girling-29033246
@@ -187,9 +224,10 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Fog Light: FF-5002BKTD, FF-5005B, FF-5006B, FF-5017M, FF-5018M, FF-5023AM, FF-5024AM, FF-5039A, FF-5039M, FF-5045M, FF-5046M, FF-5047M
 - Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7047B, IL-7055, IL-7056, IL-7064B
 - Uno Minda H4 Bulb, 100/90W: H4-5002H, H4-5014H
-- Uno Minda Head Light: HL-5194, HL-55008W, HL-5591MA, HL-5591MM, HL-5592MA, HL-5593, HL-5601AM, HL-5602AM, HL-5629MB, HL-5635AM, HL-5636AM, HL-5653
+- Uno Minda Halogen Bulb: H11B-7034, H16-7028, H1-7001, H1-7002, H27-7010, H3-7031, H4-5001, H4-5002, H4-5004, H4-5005, H4-5009, H4-5010
+- Uno Minda Head Light: HL-5194, HL-55001, HL-55002, HL-55007AW, HL-55007AY, HL-55007BY, HL-55007CY, HL-55007W, HL-55007Y, HL-55008AW, HL-55008AY, HL-55008BY
 - Uno Minda Premium LED Headlight Bulb 6000K: H11, H16
-- Uno Minda Tail Light: TL-6128M, TL-65003, TL-65016, TL-6511, TL-6513M, TL-6528, TL-6531BM, TL-6531M, TL-6533CUMB, TL-6533UMA, TL-6534LMB, TL-6538CAM
+- Uno Minda Tail Light: TL-6127M, TL-6128M, TL-65001, TL-65002, TL-65003, TL-65004, TL-65005, TL-65006, TL-65007, TL-65008, TL-65009, TL-65010
 - Uno Minda Wedge Bulb: WDG-6001, WDG-6002, WDG-6003
 - Valeo Clutch Release Cylinder: 1100123, 1100220, 1120619, 1120719, 1120819, 1120919, 1121019, 3101419, 3104519, 3104619, 404965, 804707
 - Valeo Front Brake Pads: 207554, 207561, 207569, 207573, 207575, 207577, 207589, 207593, 207595, 207601, 207609

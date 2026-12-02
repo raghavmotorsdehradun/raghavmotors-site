@@ -1,0 +1,5 @@
+# r4 Uno Minda
+Source: official Uno Minda aftermarket e-catalogue https://unomindakart.com/product-listing/<slug>?show_out_of_stock=1 (robots allows; 1 req/s). Prices/stock badges ignored. Extractor: extractors/r4_uno_minda.py (reuses the earlier extractor's card parser).
+Gap found: earlier crawl capped at 6-8 pages; the site lists 339 tail lamps, 401 head lamps, 100 halogen bulbs, etc. Deep-crawled tail-light, head-light, halogen-bulb, fog-light, disc/trumpet horn, indicator, led-bulbs.
+Records: 317 new (178 tail lamps, 120 headlamps, 19 halogen bulbs), car models only (post-filter drops tractor, truck, bus, 3W, 2W, Magic/Winger/Dost-type LCV, and unknown-segment rows). Left/right position added when the title prints LH/RH (58). Fitment is title text only (fitment_raw), no structured makes/years.
+Not found: ignition-coil and front-fog-lamp slugs return 0 products. Human check: listing titles are the only source (no detail pages), model spellings as printed; some titles are generic ("Tractors Universal") and were filtered by keyword so a few non-car rows may remain.

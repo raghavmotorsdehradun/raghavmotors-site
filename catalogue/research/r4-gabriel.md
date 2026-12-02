@@ -1,0 +1,6 @@
+# r4 Gabriel (shock absorbers, struts, suspension)
+- Existing `gabriel.jsonl` (1453) already covers 4W shock absorbers, struts, suspension parts and brake pads from the official GIL All Products Catalogue Jun 2025 (anandgroupindia.com PDF, 111 pages, saved at inputs/r4/gabriel/gil25.pdf).
+- New: 587 records in `r4-gabriel.jsonl` for pages that were not extracted before: strut mounts / strut bearing & repair kits (pdf p43-47), gas springs for bonnet/tailgate (p57-61), suspension bush kits (p65-69), drive shafts (p88-92). Cars only (Maruti Suzuki, Hyundai, Tata, Mahindra, Honda, Toyota, Ford, Renault, Nissan, Kia, VW, Skoda, Chevrolet and others by the printed make prefix); 2W/3W/CV/luxury prefixes skipped. Codes already in gabriel.jsonl are skipped.
+- Extractor: `extractors/r4_gabriel.py`. Application text is the catalogue's own abbreviation (e.g. `MS SWFT T3/DZRE T2/ERTG SUSP BUSH KIT (SET OF 6) FR`); make decoded from prefix, model NOT expanded (needs the abbreviation dictionary, a harness job). Confidence medium.
+- Check: wrapped application lines (text continuing after the pack/price columns) are joined by a heuristic; a handful of names could be truncated or over-joined. Prices never captured.
+- Not done: Gabriel brake fluid / coolant, 2W/CV pages (out of scope).

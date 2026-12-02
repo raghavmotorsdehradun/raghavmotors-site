@@ -1,0 +1,60 @@
+---
+/** /services: what the shop does besides selling parts. Facts from src/content/shop.ts. */
+import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/catalogue/PageBand.astro';
+import Icon from '../../components/Icon.astro';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+import { telHref, displayPhone } from '../../lib/format';
+import { waHref, GENERAL_MESSAGE } from '../../lib/whatsapp';
+import { services, jumpStart } from '../../content/shop';
+import { breadcrumbSchema } from '../../components/seo/schema';
+import { clip } from '../../components/seo/meta';
+
+const data = getData();
+const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
+const acc = tree.flatMap((t) => [t, ...t.children]).find((x) => /accessor/.test(x.slug));
+const rows = [
+  ...services.map((s) => ({ name: s.name, text: s.text, href: s.slug === 'accessories' ? (acc ? routes.category(acc.slug) : routes.categories) : routes.service(s.slug) })),
+  { name: 'Jump start', text: jumpStart.pointer, href: routes.jumpStart },
+];
+const description = clip(`Car service and maintenance, denting and painting, battery replacement, roadside help and jump start in Dehradun. ${settings.hours_text}.`);
+const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Services' }];
+---
+<Base settings={settings} title="Car services in Dehradun" description={description} path={routes.services}
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Services', path: routes.services }])]}>
+  <PageBand title="Car services in Dehradun" eyebrow="Services" crumbs={crumbs}
+    text="Service, denting and painting, battery change and help on the road, at the shop on Rajpur Road." />
+
+  <div class="wrap page">
+    <ul class="rows" role="list">
+      {rows.map((r) => (
+        <li>
+          <a class="row" href={r.href}>
+            <span class="info"><span class="t-sub name">{r.name}</span><span class="txt">{r.text}</span></span>
+            <Icon name="arrow-right" size={20} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="acts">
+      <a class="btn-wa" href={waHref(settings.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="service"><Icon name="whatsapp" size={18} stroke={1.8} />Ask on WhatsApp</a>
+      <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="service">Call <span class="mono">{displayPhone(settings.phone)}</span></a>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding-top: 8px; padding-bottom: 32px; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-bottom: var(--rule); color: var(--text); text-decoration: none; }
+  .info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .name { margin: 0; }
+  .txt { color: var(--text-2); line-height: var(--lh-body); max-width: 56ch; }
+  .row :global(svg) { flex-shrink: 0; color: var(--text-muted); transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) { .row:hover .name { color: var(--accent); } .row:hover :global(svg) { transform: translateX(4px); color: var(--accent); } }
+  .acts { display: flex; flex-direction: column; gap: 4px; max-width: 360px; padding-top: 28px; }
+  .acts .btn-wa { width: 100%; }
+  .call { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: var(--text-2); text-decoration: none; font-size: 15px; }
+  .call .mono { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
+  @media (min-width: 768px) { .page { padding-top: 16px; padding-bottom: 56px; } .row { padding: 28px 0; } }
+</style>
