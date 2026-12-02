@@ -23,6 +23,7 @@ import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
 import { delivery, services, story, rangeLine } from '../content/shop';
+import { googleRating } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
 
 const data = getData();
@@ -76,7 +77,7 @@ for (const x of services) {
   headerTone="hero"
   footerFacts={false}
   title="Car parts, accessories and batteries in Dehradun"
-  description={`Car parts, accessories and batteries at ${shortAddress(s)}, Dehradun. ${s.hours_text}. 4.9 on Google from 453 reviews.`}
+  description={`Car parts, accessories and batteries at ${shortAddress(s)}, Dehradun. ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />
 

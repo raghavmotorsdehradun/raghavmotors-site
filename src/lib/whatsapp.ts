@@ -68,7 +68,7 @@ export function searchMessage(q: string): string {
 
 /** Category page: names the category, asks for the car. */
 export function categoryMessage(name: string): string {
-  return `Hi Raghav Motors, I'm looking for ${name.toLowerCase()}.\nMy car (make, model, year):`;
+  return `Hi Raghav Motors, I'm looking for ${name}.\nMy car (make, model, year):`;
 }
 
 /** "Can't find your part?" message (WirePublic.dc.html, page 5). */

@@ -18,7 +18,7 @@ const alt = altPhone(settings);
 const steps = [
   'Send your list on WhatsApp: part numbers, part names, or a photo of the old part or your written list.',
   'We reply on the same chat. Tell us if you want genuine, a particular brand, budget or premium.',
-  `Collect from the shop, or we deliver in ${delivery.local} and send to ${delivery.sentTo.slice(0, 3).join(', ')} and the hills.`,
+  'Collect from the shop, or we send the parts to you.',
 ];
 ---
 <Base
@@ -61,7 +61,7 @@ const steps = [
         </section>
       )}
     </div>
-    <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE} data-intro={INTRO}>
+    <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
       <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
       <p class="status" data-send-status role="status" aria-live="polite"></p>
       <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
