@@ -41,7 +41,7 @@ function fillStrips() {
     if (show) {
       const u = new URL(location.href);
       const key = car ? carKey(car) : '';
-      const already = !car || u.searchParams.get('model') === key || /^\/cars\//.test(u.pathname);
+      const already = !car || !key || u.searchParams.get('model') === key || /^\/cars\//.test(u.pathname);
       show.hidden = already;
       if (!already && car) {
         u.searchParams.set('model', key);
