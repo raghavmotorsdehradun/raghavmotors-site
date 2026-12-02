@@ -183,6 +183,8 @@ const KIND_WORDS: [string, string][] = [
   ['brake fluid', 'Brake Fluid'], ['brake oil', 'Brake Fluid'], ['additive', 'Additives & Other Fluids'], ['additives', 'Additives & Other Fluids'],
   ['oil filter', 'Oil Filters'], ['air filter', 'Air Filters'], ['ac filter', 'Cabin Filters'], ['cabin filter', 'Cabin Filters'],
   ['fuel filter', 'Fuel Filters'], ['diesel filter', 'Fuel Filters'], ['filter', 'Filters'], ['filters', 'Filters'],
+  ['gas spring', 'Gas Springs'], ['bonnet strut', 'Gas Springs'], ['dickey strut', 'Gas Springs'], ['tailgate strut', 'Gas Springs'],
+  ['drive shaft', 'Drive Shafts'], ['axle shaft', 'Drive Shafts'], ['cv joint', 'Drive Shafts'], ['glow plug', 'Glow Plugs'], ['ignition coil', 'Ignition Coils'],
   ['brake pad', 'Brake Pads'], ['brake pads', 'Brake Pads'], ['disc pad', 'Brake Pads'], ['brake shoe', 'Brake Shoes'], ['brake shoes', 'Brake Shoes'],
   ['brake disc', 'Brake Discs'], ['disc', 'Brake Discs'], ['rotor', 'Brake Discs'], ['caliper', 'Brake Cylinders & Calipers'], ['brake', 'Brakes'], ['brakes', 'Brakes'],
   ['battery', 'Batteries'], ['batteries', 'Batteries'], ['shocker', 'Shock Absorbers'], ['shockers', 'Shock Absorbers'],

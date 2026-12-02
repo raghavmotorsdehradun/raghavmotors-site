@@ -96,7 +96,7 @@ SINGULAR = {
     "Spark Plugs": "Spark Plug", "Bulbs": "Bulb", "LED Bulbs": "LED Bulb", "Fog Lamps": "Fog Lamp", "Headlights": "Headlight",
     "Tail Lights": "Tail Light", "Indicators & Other Lamps": "Lamp", "Lamp Lenses & Reflectors": "Lamp Lens",
     "Side Mirrors": "Side Mirror", "Ball Joints": "Ball Joint", "Bushes": "Bush", "Control Arms": "Control Arm",
-    "Mounts": "Mount", "Shock Absorbers": "Shock Absorber", "Springs": "Spring", "Stabiliser Links": "Stabiliser Link",
+    "Mounts": "Mount", "Shock Absorbers": "Shock Absorber", "Springs": "Spring", "Gas Springs": "Gas Spring", "Drive Shafts": "Drive Shaft", "Stabiliser Links": "Stabiliser Link",
     "Steering Parts": "Steering Part", "Struts": "Strut", "Tie Rod Ends": "Tie Rod End", "Wiper Blades": "Wiper Blade",
     "Suspension Kits": "Suspension Kit", "Suspension Parts": "Suspension Part", "Brake Parts": "Brake Part",
     "Clutch Cables & Cylinders": "Clutch Cylinder", "Silencers": "Silencer", "Sensors": "Sensor",
@@ -405,7 +405,7 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
         words_ = app.split()[1:]
         desc = " ".join(words_)
         q = []
-        if re.search(r"\bGAS\b", desc):
+        if re.search(r"\bGAS\b", desc) and not re.search(r"\bGAS SPRING\b", desc):
             q.append("Gas")
         if re.search(r"\bABS\b", desc):
             q.append("with ABS")
@@ -507,6 +507,9 @@ def base_name(p: dict, sub: str, fits: list[Fit], cars: Cars) -> tuple[str, str 
         return tidy(old.split(", Type of lamp")[0].split(", LED-")[0]), None
     if brand == "Champion":
         return f"Champion Copper Plus Spark Plug {specs.get('plug_code') or p.get('part_number') or ''}".strip(), None
+    if brand == "NGK" and re.search(r"ignition coil|glow plug", " ".join(p.get("product_type_raw") or []), re.I):
+        kind = "Glow Plug" if re.search(r"glow", " ".join(p.get("product_type_raw") or []), re.I) else "Ignition Coil"
+        return f"NGK {kind}", None
     if brand == "NGK":
         ser = re.sub(r"\s*\(.*\)", "", specs.get("series") or "")
         return tidy(f"NGK {ser} Spark Plug {specs.get('plug_code') or ''}"), None
@@ -655,6 +658,12 @@ def run() -> dict:
             removed[why.split(" (")[0]] += 1
             continue
         cat, sub = categorise(p)
+        # items that come only from the round-4 web sources must name a car we list, unless they suit any car
+        if (not fits and sub not in ANY_CAR_SUBS and sub != "Car Batteries"
+                and all(str(s_.get("source") or "").startswith("r4-") for s_ in p.get("sources") or [])):
+            keymap[p["key"]] = {"removed": "new source item with no car we list"}
+            removed["new source item with no car we list"] += 1
+            continue
         if sub in ("Bulbs", "LED Bulbs") and not fits and sub == "Bulbs":
             sp = p.get("specs") or {}
             m2 = BULB_TYPE.search(" ".join([str(sp.get("bulb_type") or ""), str(sp.get("ece_category") or ""), *(p.get("name_raw") or [])]))

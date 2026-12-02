@@ -417,6 +417,8 @@ WHAT = {
     "Bushes": "Rubber or PU cushion in the suspension that absorbs knocks and noise.",
     "Mounts": "Holds a part to the body and soaks up vibration.",
     "Springs": None,
+    "Gas Springs": "Gas-filled strut that lifts and holds the bonnet or tailgate open.",
+    "Drive Shafts": "Carries drive from the gearbox to the wheel through its CV joints.",
     "Steering Parts": None,
     "Suspension Kits": "A set of suspension parts for one car.",
     "Suspension Parts": None,

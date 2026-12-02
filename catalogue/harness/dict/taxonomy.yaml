@@ -44,6 +44,8 @@ categories:
       - {name: Control Arms, noun: Control Arm, keywords: [control arm, wishbone, lower arm, suspension arm]}
       - {name: Wheel Bearings & Hubs, noun: Wheel Bearing, keywords: [wheel bearing, hub bearing, hub assembly, wheel hub]}
       - {name: Steering Parts, noun: Steering Part, keywords: [steering rack, steering column, steering box, power steering pump, steering pump, steering gear]}
+      - {name: Gas Springs, noun: Gas Spring, keywords: [gas spring, bonnet strut, tailgate strut, boot strut, dickey strut, hood gas spring, gas strut]}
+      - {name: Drive Shafts, noun: Drive Shaft, keywords: [drive shaft, driveshaft, axle shaft, cv axle, cv joint, half shaft]}
       - {name: Springs, noun: Coil Spring, keywords: [coil spring, suspension spring, spring]}
       - {name: Mounts, noun: Mount, keywords: [engine mount, gearbox mount, strut mount, shock absorber mount, top mount, mounting]}
   - name: Belts & Pulleys
