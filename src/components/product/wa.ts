@@ -12,6 +12,15 @@ export const PRICE_LABEL = 'Get price on WhatsApp';
 export const CAR_TOKEN = '@@CAR@@';
 export const CAR_TOKEN_ENCODED = encodeURIComponent(CAR_TOKEN);
 
+/** Last line of a message sent without a car. */
+export const CAR_PROMPT = 'My car (make, model, year):';
+
+/** "Ask for a photo" on a part that has only a drawing. */
+export function photoRequest(settings: ShopSettings, p: ProductDetail): string {
+  const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
+  return waHref(settings.whatsapp, `Hi Raghav Motors, please send a photo of ${p.name}${ids}. ${absoluteUrl(routes.product(p.slug))}`);
+}
+
 /**
  * Products with pack-size options (4 L / 5 L ...) have no single part number. The page does not let
  * the visitor pick one, so the message lists the options, each with its part number when it has
@@ -38,7 +47,8 @@ export function productLinks(settings: ShopSettings, p: ProductDetail) {
   const car = only ? fitmentCar(only) : null;
   // The RM shop code stays out of the message: the customer sees it, and the link already names the part.
   const vars = { name: p.name, code: null, part_number: p.partNumber, link };
-  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p);
+  // No car yet: end with an open line so the customer fills it in and the shop gets the car.
+  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p) + (car ? '' : `\n${CAR_PROMPT}`);
   return {
     text,
     href: waHref(settings.whatsapp, text),
@@ -53,6 +63,6 @@ export function fitQuestion(settings: ShopSettings, p: ProductDetail): string {
   const link = absoluteUrl(routes.product(p.slug));
   return waHref(
     settings.whatsapp,
-    withOptions(`Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}`, p) + '\nMy car (make, model, year):',
+    withOptions(`Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}`, p) + `\n${CAR_PROMPT}`,
   );
 }

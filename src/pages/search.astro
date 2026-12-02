@@ -11,6 +11,8 @@ import ResultGrid from '../components/listing/ResultGrid.astro';
 import Pager from '../components/catalogue/Pager.astro';
 import RequestBox from '../components/catalogue/RequestBox.astro';
 import Icon from '../components/Icon.astro';
+import ContactLink from '../components/ContactLink.astro';
+import { GENERAL_MESSAGE, searchMessage } from '../lib/whatsapp';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, resolveFilters, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
@@ -113,6 +115,10 @@ const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total ===
       )}
       {noResults && (
         <div class="none">
+          <div class="ask">
+            <ContactLink channel="whatsapp" source="cant_find" whatsapp={settings.whatsapp} text={q ? searchMessage(q) : GENERAL_MESSAGE} />
+            <ContactLink channel="call" source="cant_find" phone={settings.phone} />
+          </div>
           <RequestBox variant="empty" q={q || undefined} />
           <ul class="tips" role="list">
             {q && <li>Check the spelling, or try the part number without dashes.</li>}
@@ -142,6 +148,8 @@ const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total ===
 <style>
   .top { padding-top: 24px; padding-bottom: 16px; }
   .none { display: flex; flex-direction: column; gap: 24px; }
+  .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 560px; }
+  .ask :global(a) { min-height: 54px; }
   .tips { margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 15px; line-height: 1.5; display: grid; gap: 4px; }
   .tips a { color: var(--text); }
   .cats { margin: 0; padding: 0; list-style: none; border-top: var(--rule); max-width: 720px; }
