@@ -4,17 +4,17 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 478 (4652 products)
-- Groups where the car list is also the same: 162 (2836 products)
+- Groups: 519 (4596 products)
+- Groups where the car list is also the same: 165 (2623 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
 | Optibelt | Timing Belts & Kits | 327 |
 | Gabriel | Brake Pads | 230 |
-| Galio | Floor Mats | 164 |
-| Lumax | Tail Lights | 158 |
-| Lumax | Headlights | 148 |
+| Galio | Floor Mats | 151 |
+| Lumax | Headlights | 100 |
 | Gabriel | Shock Absorbers | 95 |
+| Lumax | Tail Lights | 91 |
 | Gabriel | Struts | 90 |
 | ZIP | Air Filters | 85 |
 | TVS Girling | Brake Pads | 82 |
@@ -22,17 +22,15 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | TVS Girling | Brake Cylinders & Calipers | 79 |
 | Gabriel | Tie Rod Ends | 76 |
 | Uno Minda | Brake Pads | 69 |
-| Lumax | Indicators & Other Lamps | 61 |
 | Auto Koi | Control Arms | 60 |
 | Bosch | Wiper Blades | 58 |
 | TVS Girling | Brake Parts | 56 |
-| Uno Minda | Floor Mats | 53 |
 | ZIP | Oil Filters | 53 |
 | TVS Girling | Brake Hoses & Cables | 50 |
-| Valeo | Clutch Cables & Cylinders | 50 |
+| Uno Minda | Floor Mats | 48 |
 | Uno Minda | Cabin Filters | 47 |
-| Uno Minda | Tail Lights | 41 |
-| Lumax | Fog Lamps | 39 |
+| Lumax | Indicators & Other Lamps | 41 |
+| Uno Minda | Tail Lights | 39 |
 | Bosch | Cabin Filters | 37 |
 | Gabriel | Control Arms | 37 |
 | Optibelt | Fan & Drive Belts | 36 |
@@ -40,6 +38,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Bosch | Spark Plugs | 34 |
 | TVS Girling | Brake Discs | 33 |
 | Uno Minda | Air Filters | 33 |
+| Lumax | Fog Lamps | 30 |
 | Uno Minda | Headlights | 27 |
 | Auto Koi | Bushes | 26 |
 | Gabriel | Stabiliser Links | 26 |
@@ -49,8 +48,8 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Uno Minda | Fog Lamps | 21 |
 | Uno Minda | Car Batteries | 20 |
 | Exide | Car Batteries | 19 |
+| Valeo | Clutch Cables & Cylinders | 19 |
 | Auto Koi | Struts | 15 |
-| Uno Minda | Side Mirrors | 12 |
 | Gabriel | Suspension Parts | 11 |
 | Bosch | Fuel Filters | 10 |
 | Hella | Horns | 9 |
@@ -58,24 +57,22 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Auto Koi | Mounts | 7 |
 | TVS Girling | Sensors | 7 |
 | Bosch | Horns | 6 |
-| Lumax | Bulbs | 6 |
 | Motul | Cleaners & Polish | 5 |
 | Uno Minda | Bulbs | 5 |
 | Blaupunkt | Speakers | 4 |
 | ZIP | Cabin Filters | 4 |
 | Galio | Air Fresheners | 3 |
-| Amaron Hi-Life | Other Parts | 2 |
 | Blaupunkt | Music Systems | 2 |
 | Blaupunkt | Other Accessories | 2 |
 | Blaupunkt | Gadgets & Tools | 2 |
 | Blaupunkt | Amplifiers & Subwoofers | 2 |
+| Lumax | Bulbs | 2 |
 | Osram | Bulbs | 2 |
 | Uno Minda | Horns | 2 |
 | Uno Minda | LED Bulbs | 2 |
 
 ## Groups (same cars)
 
-- Amaron Hi-Life Hydraulic OIL AW 68: AHL-HDF-ZB000000AW68-5000, AHL-HDF-ZC000000AW68-020L
 - Auto Koi Bracket Assembly Mounting Torque Rod Rear: KRPF14572, KRPF14573
 - Auto Koi Bracket Assembly Mounting Transaxle, Left: KRPF14570, KRPF14571
 - Auto Koi Front Suspension Bushing Kit: KRPF14035, KRPF14062, KRPF14064, KRPF14086, KRPF14097, KRPF14100, KRPF14113, KRPF14121, KRPF14153, KRPF14156, KRPF14159, KRPF14263
@@ -136,28 +133,35 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Galio GFX Car Cover: GFEB-001, GFEB-002, GFEB-003, GFEB-004, GFEB-005, GFEB-006, GFEB-007, GFEB-008, GFEB-009, GFEB-010, GFEB-011, GFEB-012
 - Galio GFX Floor Mats: GLLM-121-A, GLLM-121-M, GLLM-122-A, GLLM-122-M, GLLM-123
 - Galio GFX Life Long Floor Mats: GLLM-001, GLLM-002, GLLM-004, GLLM-005, GLLM-006, GLLM-007, GLLM-008, GLLM-009, GLLM-010, GLLM-011, GLLM-011-M, GLLM-012
+- Galio GFX Life Long Floor Mats, Legender: GLLM-018-A ( L ), GLLM-018-M ( L )
+- Galio GFX Life Long Floor Mats, Thar Roxx: GLLM-092-A, GLLM-092-M
 - Galio GFX Pro Floor Mats: GLCM-001, GLCM-003, GLCM-004, GLCM-005, GLCM-006-A, GLCM-006-M, GLCM-007, GLCM-008, GLCM-009, GLCM-010, GLCM-011, GLCM-012
-- Galio GFX Trunk Floor Mats: GFTM-067, GFTM-068, GFTM-071, GFTM-072, GFTM-073, GFTM-074, GFTM-074-C, GFTM-076
 - Hella Disc Horn, 335 Hz, 1 x 66 W: 002952811, 002952861
 - Hella Disc Horn, Set, 350/420 Hz: 011225881, 011225891
 - Hella Horn, Set, 280/380 Hz: 004811081, 004811091, 004811101
 - Hella Horn, Set, 300/500 Hz: 003399801, 003399911
-- Lumax Fog Lamp: lumax-011rflmr, 012-RFL-D|, lumax-013ffll, 015-FFL-NXON-SET, 027-FFL-ECO-LED-SET, 027-FFL-ECO-SET, 027-FFL-T4, 028-FFL-KL, 028-FFL-KR, 039-FFL-DRL-SET, 039-FFL-M-55W-SET, 039-FFL-M-LR
-- Lumax H3 Bulb, 55W: 12V-H3-55W, 12V-H3-55W-RL
-- Lumax H4 Bulb, 100/90W: 12-H4-43-100/90RL, 12-H4-45-100/90RL
-- Lumax Headlight: lumax-008hlgl, 012-HLA-DWL, lumax-029hlull, 030-HLU-MNP, 030-HLU-T, 031-HLA, 031-HLA-MN, 031-HLA-MNP, 032-HLA-A, 033-HLA-A, 033-HLU-A, 047-HLA-B-DRL
+- Lumax Fog Lamp: 046-FFL-SC-17-WOW, 047-FFL-BR-WOCY, 047-FFL-BRY, 072-FFL-ETOS-R, 147-FFL-R, lumax-148fflamzel
+- Lumax Fog Lamp, Front: lumax-013ffll, 027-FFL-T4, 039-FFL-M-LR, 039-FFL-M-LR-SSW, lumax-046fflthrl, 047-FFL-BR, 047-FFL-BR-20, 047-FFL-BR-C, 047-FFL-BR-WOC, lumax-072fflcrstl, lumax-072fflit3l, lumax-115fflhxal
+- Lumax Fog Lamp, Front, LED: 039-FFL-SWFT-LED, 039-FFL-SWFT-LED-S, 046-FFL-SC-LED-W, 072-FFL-L-CYST-S, 072-FFL-LED-2F-S
+- Lumax Fog Lamp, Front, Set of 2: 015-FFL-NXON-SET, 027-FFL-ECO-SET, 039-FFL-DRL-SET, 039-FFL-M-55W-SET, 039-FFL-MLR-SET, 046-FFL-SC17-SET, 047-FFL-BR-DRL-SET, 072-FFL-CRST-SET, 072-FFL-ETOS-SET, 115-FFL-SET, 131-FFL-SWT-18-SET
+- Lumax Front Combination Lamp: 030-FCA, lumax-033fcal, lumax-033fcaledl, 033-FCA-LB, 033-FCA-RB
 - Lumax Headlight Assembly with Motor and Bulbs: 048-HLA-ML, 048-HLA-MR
-- Lumax Headlight, Right: 013-HLA-CSR, 013-HLU-CSR, 029-HLUR, 046-HLA-XR-WMR, 072-HLU-IN-T3-R, 129-HLA-SPSO-BLB-R, 131-HLA-BL-R, 47-HLU-T2-WMR
-- Lumax Headlight, with motor: lumax-011hlawml, lumax-012hladml, 012-HLA-DWR, lumax-0131hlasw18ml, lumax-039hladml, lumax-039hlaml, lumax-131hlabml, lumax-131hlaml, lumax-027hla19ml, lumax-027hlaeml, lumax-027hlat4ml, lumax-028hlakdml
-- Lumax Headlight, without motor: lumax-007hlal, lumax-011hladl, 013-HLA-CS-YL, 013-HLA-CS-YL-BK, 013-HLA-CS-YR, 013-HLA-CS-YR-BK, lumax-013hlail, 013-HLA-NWM, 013-HLU-CS-YL, 013-HLU-CS-YL-BK, 013-HLU-CS-YR, 013-HLU-CS-YR-BK
-- Lumax Headlight, without motor, Left: 008-HLA-L, 013-HLA-CSL, 013-HLU-CSL, 027-HLA-E-WML, 131-HLU-SW18-L, 044-HLU-TVR-T3-L, 046-HLA-XR-WML, 47-HLU-T2-WML, 072-HLU-IN-T3-L, 081-HLU-I-10 T-2L, 082-HLU-T2-L, 115-HLU-TIGR-WML
-- Lumax Lamp: 013-FTC-D, 017-SLA-DL, 017-SLA-DR, 030-FCA, 030-HLU-N, 030-HLU-PNA, 032-CLA, 032-HLU, lumax-033fcal, lumax-033fcaledl, lumax-033fcaledlgwl, 033-FCA-LB
+- Lumax Headlight, Assembly: 031-HLA, 031-HLA-MN, 031-HLA-MNP, 032-HLA-A, 033-HLA-A, 047-HLA-B-DRL, 047-HLA-B-DRL-IND, 047-HLA-B-MFR
+- Lumax Headlight, Unit: lumax-029hlull, 030-HLU-MNP, 030-HLU-T, 033-HLU-A
+- Lumax Headlight, with motor, Assembly: lumax-011hlawml, lumax-012hladml, lumax-0131hlasw18ml, lumax-039hladml, lumax-039hlaml, lumax-131hlabml, lumax-027hla19ml, lumax-027hlaeml, lumax-027hlat4ml, lumax-028hlakdml, lumax-028hlaknl, lumax-028hlanml
+- Lumax Headlight, without motor, Assembly: lumax-011hladl, 013-HLA-CS-YL-BK, 013-HLA-CS-YR-BK, lumax-013hlail, 013-HLA-NWM, lumax-017hlamwl, lumax-027hlat4wml, lumax-028hlakdwml, lumax-028hlal, lumax-028hlawml, lumax-028hlanwml, lumax-034hlal
+- Lumax Headlight, without motor, Unit: 013-HLU-CS-YL-BK, 013-HLU-CS-YR-BK, lumax-017hlut2wml, lumax-027hlunwml, lumax-029hlunwmbkl, lumax-029hlunwml, lumax-046hlutuv300l, lumax-047hlubrwml, 047-HLU-B, 047-HLU-BR-20-BVR, lumax-072hluetosl, lumax-115hluwml
 - Lumax Reverse Light, Magnetic: 073-REV-MA-24V, 073-REV-MUA, 073-REV-MUB
 - Lumax Revolving Magnetic Lamp Lens: 074-REL-MUA, 074-REL-MUB
-- Lumax Side Indicator: 008-SIA, 008-SIL, lumax-011blll, lumax-o11blal, 011-BLL-CR, 011-SIA-M, lumax-017blall, 027-SIA, 027-SIA-A, 027-SIA-N, 027-SIL, 031-SIA
-- Lumax Tail Light: 007-RCA-TL, 007-RCA-TR, lumax-011tlaml, lumax-o11tllml, 012-RCA-DL, 012-RCA-DR, 012-RCU-DR, lumax-013rcacsl, lumax-013rcucsl, lumax-013rcuil, lumax-013rcanl, lumax-013rcunl
-- Lumax Tail Light, Left: 012-RCU-DL, 034-RCU-L, 046-RCA-S6-CLR-L, 081-RCU-GNDI10-L, 081-RCA-XCNT-L, 148-RCU-L, 081-RCU-L, 115-RCA-HXA-TSL, 146-RCU-QL, 148-RCU-JZ-L, 148-RCA-JBL, 149-RCA-PJ-TS-LH
-- Lumax Tail Light, Right: O11-TLA-R, 115-RCA-HXA-TSR, 028-RCA-K-DR, 028-RCU-K-DR, 072-RCA-YRS-L-TSR, 081-RCU-XCNT-RH, 081-RCU-GNDI10-R, 081-RCU-R, 132-RCA-XL6-NM-BSR, 148-RCA-JAZ-UPR-R, 148-RCA-JBR, 148-RCU-R
+- Lumax Side Indicator: 008-SIA, lumax-011blll, lumax-o11blal, 011-SIA-M, lumax-017blall, 027-SIA, 027-SIA-A, 027-SIA-N, 031-SIA, 032-SIA, 033-SIA, 034-SIA
+- Lumax Side Indicator Lens: 008-SIL, O11-BLL-R, 011-BLL-CR, 027-SIL, 031-SIL, 034-SIL, 034-SIL-M, O11-BLL-CL
+- Lumax Tail Light, Body side, With wire: lumax-072rcayrsbbsl, lumax-115rcaaltzbsl, lumax-115rcahxabsl, lumax-115rcatigrbsl
+- Lumax Tail Light, Right, Without wire: 028-RCU-K-DR, 081-RCU-XCNT-RH, 081-RCU-GNDI10-R, 081-RCU-R, 148-RCU-R, 148-RCU-WRV-R
+- Lumax Tail Light, Upper, Left, With wire: 132-RCA-XL6-19-UPL, 132-RCA-XL6-NM-UPL
+- Lumax Tail Light, With wire: lumax-011tlaml, lumax-013rcacsl, lumax-013rcanl, lumax-017rcat2l, lumax-027rcanml, lumax-028rcal, lumax-032rcal, lumax-032rcaml, lumax-033rcal, lumax-046rcaswll, lumax-046rcaswul, lumax-046rcaxl
+- Lumax Tail Light, With wire, LED: lumax-046rcas11rdl, lumax-046rcas6rbl, lumax-072rcatrnkfrnl, lumax-072rcayrsltsl, lumax-131rcadzr17l, lumax-148rcawrv20l
+- Lumax Tail Light, Without wire: lumax-013rcucsl, lumax-013rcuil, lumax-013rcunl, lumax-017rcul, lumax-027rcunml, lumax-027rcuel, lumax-027rcut4l, lumax-028rcul, lumax-028rcunl, lumax-028rcunla, lumax-029rcul, lumax-029rcunl
+- Lumax Tail Light, Without wire, LED: lumax-131rcuswt18l, lumax-046rcus6clrl, lumax-046rcus6rbl, 046-RCU-S6-RB-|
 - Motul EZ LUBE: motul-motul-ez-lube-400-ml-f36cc8, motul-motul-ez-lube-50-ml-b5cca0, motul-motul-ez-lube-75-ml-36160d
 - Motul Throttle BODY Clean: motul-motul-throttle-body-clean-100-ml-dfb4b1, motul-motul-throttle-body-clean-400-ml-7583e6
 - Optibelt Ribbed Belt, 4 ribs, 643 mm: 4 EPK 643, 4 PK 643
@@ -219,15 +223,12 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7047B, IL-7055, IL-7056, IL-7064B
 - Uno Minda H4 Bulb, 100/90W: H4-5002H, H4-5014H
 - Uno Minda Head Light: HL-5194, HL-55008W, HL-5591MA, HL-5591MM, HL-5592MA, HL-5593, HL-5601AM, HL-5602AM, HL-5629MB, HL-5635AM, HL-5636AM, HL-5653
-- Uno Minda Lifetime 5D Car Mats 3 Piece (2 Row without Boot): UNO-MATS-ALTROZ22, UNO-MATS-AURA20, UNO-MATS-BRZZA16, UNO-MATS-BRZZA22, UNO-MATS-CITY, UNO-MATS-CRETA15, UNO-MATS-CRETA24-FL, UNO-MATS-CURV, UNO-MATS-DZIRE17, UNO-MATS-FRONX23, UNO-MATS-GLANZA22, UNO-MATS-GRANDVITRA22
-- Uno Minda Lifetime 5D Car Mats 4 Piece (3 Row without Boot): UNO-MATS-ERTIGA18, UNO-MATS-FO, UNO-MATS-HYCROSS22-AT-WB, UNO-MATS-RUMION, UNO-MATS-SAFARI21-AT, UNO-MATS-SAFARI21-MT, UNO-MATS-SAFARI-FL-AT, UNO-MATS-XL6-22, UNO-MATS-XUV700-21
+- Uno Minda Lifetime 5D Car Mats 3 Piece (2 Row without Boot): UNO-MATS-ALTROZ22, UNO-MATS-AURA20, UNO-MATS-BRZZA16, UNO-MATS-BRZZA22, UNO-MATS-CITY, UNO-MATS-CRETA15, UNO-MATS-CURV, UNO-MATS-DZIRE17, UNO-MATS-FRONX23, UNO-MATS-GLANZA22, UNO-MATS-GRANDVITRA22, UNO-MATS-HARIER19
+- Uno Minda Lifetime 5D Car Mats 4 Piece (3 Row without Boot): UNO-MATS-ERTIGA18, UNO-MATS-FO, UNO-MATS-HYCROSS22-AT-WB, UNO-MATS-RUMION, UNO-MATS-SAFARI21-AT, UNO-MATS-SAFARI21-MT, UNO-MATS-XL6-22, UNO-MATS-XUV700-21
 - Uno Minda Lifetime 5D Car Mats 5 Piece (4 Row with Boot): UNO-MATS-ERTIGA18-WBOOT, UNO-MATS-FRTNR, UNO-MATS-INV-HY, UNO-MATS-RUMION-WBOOT, UNO-MATS-SAFARI21-AT-WB, UNO-MATS-SAFARI21-MT-WB, UNO-MATS-SCORPION23-MT-WB, UNO-MATS-XL6-22-WBOOT
 - Uno Minda Premium LED Headlight Bulb 6000K: H11, H16
-- Uno Minda Rear View Mirror: RV-13007L, RV-13007R
-- Uno Minda Rear View Mirror Assembly: RV-13002L, RV-9004L, RV-9004R, RVMP-11005R, RVMP-13010L, RVMP-13010R, RVMP-13013R, RVMP-15001R, RVMP-16002R, RVMP-16003L
-- Uno Minda Tail Light: TL-6128M, TL-65003, TL-65012, TL-65016, TL-6511, TL-6513M, TL-6528, TL-6531BM, TL-6531M, TL-6533CUMB, TL-6533UMA, TL-6534LMB
+- Uno Minda Tail Light: TL-6128M, TL-65003, TL-65016, TL-6511, TL-6513M, TL-6528, TL-6531BM, TL-6531M, TL-6533CUMB, TL-6533UMA, TL-6534LMB, TL-6538CAM
 - Uno Minda Wedge Bulb: WDG-6001, WDG-6002, WDG-6003
-- Valeo Clutch Concentric Slave Cylinder: 1100028, 1100126, 1100431, 1100531, 1101431, 1101728, 1101828, 1101934, 1102134, 1102228, 1102434, 1107931
 - Valeo Clutch Release Cylinder: 1100123, 1100220, 1120619, 1120719, 1120819, 1120919, 1121019, 3101419, 3104519, 3104619, 404965, 804707
 - Valeo Front Brake Pads: 207554, 207561, 207569, 207573, 207575, 207577, 207589, 207593, 207595, 207601, 207609
 - Valeo Rear Brake Pads: 207570, 207572, 207574, 207578, 207580, 207586, 207594, 207596, 207600, 207602, 207604, 207605
