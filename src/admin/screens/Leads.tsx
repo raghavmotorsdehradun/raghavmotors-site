@@ -72,14 +72,16 @@ export function LeadsScreen() {
   const [err, setErr] = useState('');
   const [busyMore, setBusyMore] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [showSuspect, setShowSuspect] = useState(false);
+  const [suspects, setSuspects] = useState(0);
   const search = useDebounced(f.search);
   const seq = useRef(0);
   useEffect(() => saved.set(f), [f]);
 
   const filters = useCallback((): LeadFilters => ({
-    search, type: f.type, status: f.status, range: f.range,
+    search, type: f.type, status: f.status, range: f.range, showSuspect,
     person: person ? { phone: person.phone, email: person.email } : null,
-  }), [search, f.type, f.status, f.range, person]);
+  }), [search, f.type, f.status, f.range, showSuspect, person]);
 
   const load = useCallback(async (page: number) => {
     const my = ++seq.current;
@@ -102,6 +104,7 @@ export function LeadsScreen() {
       setState('error');
     }
   }, [api, f.view, person, filters]);
+  useEffect(() => { api.suspectCount().then(setSuspects).catch(() => {}); }, [api, state]);
   useEffect(() => { setState((s) => (s === 'ready' ? s : 'loading')); void load(0); }, [load]);
 
   const showingPeople = f.view === 'people' && !person;
@@ -181,6 +184,12 @@ export function LeadsScreen() {
         <div class="ld-count" aria-live="polite">
           {state === 'ready' ? (filtered || person ? `${total} ${total === 1 ? noun[0] : noun[1]} found` : plural(total, noun[0], noun[1])) : ' '}
         </div>
+        {(suspects > 0 || showSuspect) && (
+          <label class="ld-suspect">
+            <input type="checkbox" checked={showSuspect} onChange={(e) => setShowSuspect((e.target as HTMLInputElement).checked)} />
+            <span>Show suspected spam ({suspects})</span>
+          </label>
+        )}
         {person && (
           <div class="ld-chip">
             <span>Showing <strong>{person.name || (person.phone ? showPhone(person.phone) : person.email)}</strong></span>

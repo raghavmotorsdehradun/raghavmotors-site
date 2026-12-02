@@ -69,3 +69,7 @@ body.a-app .ld-list { list-style: none; margin: 0; padding: 0 16px; }
   .ld-detail { padding-inline: 0; }
   .ld-hdr { padding-inline: 0; }
 }
+
+/* "Show suspected spam (n)": a plain checkbox row, 44 px tall */
+.ld-suspect { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9375rem; color: var(--ink-2, inherit); cursor: pointer; }
+.ld-suspect input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }

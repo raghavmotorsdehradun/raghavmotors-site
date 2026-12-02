@@ -10,6 +10,10 @@
  * In SAMPLE mode (no Supabase configured) nothing is sent: it logs and resolves "not saved".
  */
 import { SAMPLE_MODE, SUPABASE_URL, supabaseKeyHeaders } from '../config';
+import { getTurnstileToken, takeTurnstileToken, warmTurnstile } from '../turnstile';
+
+// Start the invisible spam check the first time anything on the page gets focus (never on page load).
+if (typeof document !== 'undefined') document.addEventListener('focusin', () => warmTurnstile(), { once: true });
 
 export type EnquiryType = 'part_request' | 'jump_start' | 'workshop' | 'product' | 'other';
 
@@ -163,11 +167,14 @@ export async function saveEnquiry(input: EnquiryInput, opts: SaveOptions = {}): 
   try {
     // The insert is NOT aborted at the timeout: it is a keepalive request, so it can still land
     // after WhatsApp has opened. We only stop WAITING for it (the message then has no ref).
-    const insert = fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+    // Through the site's own /api/lead (spam check + database gate). A token that is not ready
+    // within 1 s is simply left out: the lead is then kept, marked suspect. Never blocks WhatsApp.
+    const token = takeTurnstileToken() ?? (await getTurnstileToken(1000));
+    const insert = fetch('/api/lead', {
       method: 'POST',
       keepalive: true,
-      headers: { ...headers(), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify(row),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...row, token: token ?? undefined, hp: '' }),
     });
     insert.catch(() => {});
     const ms = opts.timeoutMs ?? 4000;

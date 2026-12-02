@@ -601,6 +601,8 @@ export type Database = {
           source: string;
           status: Database['public']['Enums']['enquiry_status'];
           admin_note: string | null;
+          /** Spam check could not vouch for it; set only through submit_enquiry. */
+          suspect: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -634,6 +636,7 @@ export type Database = {
           source?: string;
           status?: never;
           admin_note?: never;
+          suspect?: never;
           created_at?: never;
           updated_at?: never;
         };
@@ -761,6 +764,7 @@ export type Database = {
           photo_count: number;
           /** created_at + 90 days: the weekly job deletes the photos after this. */
           photos_expire_at: string;
+          suspect: boolean;
         };
         Relationships: [];
       };
@@ -771,6 +775,16 @@ export type Database = {
       };
     };
     Functions: {
+      /** Lead gate (docs/spam-protection.md): the site's /api/lead saves through this with LEAD_GATE_SECRET. Returns the enquiry id. */
+      submit_enquiry: {
+        Args: { payload: Record<string, unknown>; gate: string };
+        Returns: string;
+      };
+      /** Service role / SQL editor only: store the gate secret's hash and switch require_gate. */
+      set_lead_gate: {
+        Args: { secret: string; require: boolean };
+        Returns: undefined;
+      };
       /** true when the caller is logged in and listed in admin_users. */
       is_admin: {
         Args: never;
