@@ -30,18 +30,20 @@ SKIP_EXT = (".svg", ".gif", ".ico")
 
 def live_products(prod_path: Path) -> list[dict]:
     """Products that can reach the site: importable and not removed by the catalogue thread."""
-    removed = set()
+    removed, on_site = set(), set()
     km = CATALOGUE / "out" / "key-map.json"
     if km.exists():
         for k, v in json.loads(km.read_text()).items():
             if isinstance(v, dict) and v.get("removed"):
                 removed.add(k)
+            elif isinstance(v, dict) and v.get("product_id"):
+                on_site.add(k)   # the catalogue stage put it on the site, even when stage 1 said import: false
     out = []
     for line in prod_path.read_text().splitlines():
         if not line.strip():
             continue
         p = json.loads(line)
-        if p["key"] in removed or not p.get("import", True):
+        if p["key"] in removed or (not p.get("import", True) and p["key"] not in on_site):
             continue
         out.append(p)
     return out
@@ -291,7 +293,7 @@ def run_assets(args) -> int:
 STATIC_DIR = CATALOGUE.parent / "public" / "catalogue-img"
 STATIC_URL = "/catalogue-img"
 STATIC_FULL = 800
-MIN_PRODUCT_PX = 400   # product must cover at least this many source pixels, otherwise the placeholder stays
+MIN_PRODUCT_PX = 300   # (was 400; lowered 2026-12-02 so official 300-400 px photos beat no photo) product must cover at least this many source pixels, otherwise the placeholder stays
 
 
 def pub_id(aid: str, a: dict) -> str:

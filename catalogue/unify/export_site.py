@@ -16,7 +16,7 @@ SITE = CAT.parent / "src" / "lib" / "data" / "catalogue.gen.json"
 
 
 # Photos held back after a spot check, treated as unverified until fixed. Edit freely.
-HOLD_BRANDS = {"TVS Girling", "Blaupunkt"}          # line drawings; edges cut off by the frame
+HOLD_BRANDS: set[str] = set()   # TVS Girling and Blaupunkt released 2026-12-02: line drawings and price badges are now rejected by the reviews
 HOLD_ASSETS = {"70380fb55644",                      # Bosch wiper with a leftover white backing patch
                "eff5763e43d8",                      # Galio photo with banner text on it
                "7cac8bc7d774"}                      # Liqui Moly ghosted double image
