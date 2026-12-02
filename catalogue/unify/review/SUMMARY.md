@@ -17,3 +17,11 @@ Every fix is a checked line in `<family>.jsonl` in this folder, with its source.
 4. Galio car covers: one Galio code covers many cars; better as one product per car (pipeline change).
 5. TVS Girling discs, boosters and pad kits: no public catalogue.
 6. cars.yaml has Thar Roxx, Fortuner Legender, Hector Plus, Nexon EV and Curvv EV only as aliases of the base car.
+
+## Lead's decisions (garv: "make your own decisions", 2 Dec 2026)
+- Optibelt timing belts with no size and no car (327) are off the site: a bare number tells a customer nothing. Back on when the reference catalogue data arrives (lead-decisions.jsonl).
+- Gabriel "-1" pairs with the same text, cars and pack (37) are shown once; the -1 number stays searchable on the kept product.
+- Mini trucks and pickups stay off.
+- Thar Roxx is its own model (2024-) in cars.yaml. Legender, Hector Plus, Nexon EV and Curvv EV stay aliases (same parts as the base car for most items).
+- Galio covers stay one product per Galio code (one cover fits many cars; the car list shows them).
+- Uno Minda and Lumax suffix pairs stay separate (not proven the same part).

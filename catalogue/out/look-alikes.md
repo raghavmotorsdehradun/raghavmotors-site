@@ -4,51 +4,45 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 503 (4540 products)
-- Groups where the car list is also the same: 154 (2584 products)
+- Groups: 502 (4157 products)
+- Groups where the car list is also the same: 135 (1895 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
-| Optibelt | Timing Belts & Kits | 327 |
-| Gabriel | Brake Pads | 230 |
-| Galio | Floor Mats | 151 |
+| Gabriel | Brake Pads | 199 |
 | Lumax | Headlights | 100 |
-| Gabriel | Shock Absorbers | 95 |
 | Lumax | Tail Lights | 91 |
 | Gabriel | Struts | 90 |
 | ZIP | Air Filters | 85 |
 | TVS Girling | Brake Pads | 82 |
 | Bosch | Air Filters | 79 |
 | TVS Girling | Brake Cylinders & Calipers | 79 |
-| Gabriel | Tie Rod Ends | 76 |
 | Uno Minda | Brake Pads | 69 |
 | Auto Koi | Control Arms | 60 |
 | Bosch | Wiper Blades | 58 |
 | TVS Girling | Brake Parts | 56 |
+| Galio | Floor Mats | 54 |
 | ZIP | Oil Filters | 53 |
 | TVS Girling | Brake Hoses & Cables | 50 |
-| Uno Minda | Floor Mats | 48 |
+| Gabriel | Shock Absorbers | 49 |
 | Uno Minda | Cabin Filters | 47 |
 | Lumax | Indicators & Other Lamps | 41 |
 | Uno Minda | Tail Lights | 39 |
 | Bosch | Cabin Filters | 37 |
-| Gabriel | Control Arms | 37 |
 | Optibelt | Fan & Drive Belts | 36 |
 | Galio | Car Covers | 35 |
 | Bosch | Spark Plugs | 34 |
+| Gabriel | Control Arms | 34 |
 | TVS Girling | Brake Discs | 33 |
 | Uno Minda | Air Filters | 33 |
 | Lumax | Fog Lamps | 30 |
 | Uno Minda | Headlights | 27 |
 | Auto Koi | Bushes | 26 |
-| Gabriel | Stabiliser Links | 26 |
 | Valeo | Brake Pads | 26 |
-| Gabriel | Ball Joints | 24 |
 | Uno Minda | Indicators & Other Lamps | 24 |
 | Uno Minda | Fog Lamps | 21 |
 | Valeo | Clutch Cables & Cylinders | 19 |
 | Auto Koi | Struts | 15 |
-| Gabriel | Suspension Parts | 11 |
 | Bosch | Fuel Filters | 10 |
 | Hella | Horns | 9 |
 | Philips | Bulbs | 8 |
@@ -93,13 +87,8 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Bosch Impact Horn, Set: F 002 H50 961-8F8, F 002 H50 964-8F8
 - Bosch Nickel Spark Plug, Single: 0 242 129 510, 0 242 129 515, 0 242 129 521, 0 242 135 515, 0 242 135 528, 0 242 135 545, 0 242 140 507, 0 242 140 560, 0 242 140 563, 0 242 145 589, 0 242 229 630, 0 242 229 656
 - Bosch Platinum Spark Plug: 0 242 229 652, 0 242 230 557, 0 242 230 572, 0 242 230 599, 0 242 230 601, 0 242 230 602, 0 242 236 562, 0 242 236 614, 0 242 236 616, 0 242 236 618, 0 242 236 647
-- Gabriel Ball Joint: AM-BJ361003P, AM-BJ361005P, AM-BJ361006P, AM-BJ361007P, AM-BJ361009P, AM-BJ361010P, AM-BJ361011P, AM-BJ361018P, AM-BJ361019P, AM-BJ361024P, AM-BJ361025P, AM-BJ361026P
-- Gabriel Front Brake Pads: AM-BP363003F, AM-BP363003F-1, AM-BP363005F, AM-BP363006F, AM-BP363008F, AM-BP363010F, AM-BP363012F, AM-BP363021F, AM-BP363021F-1, AM-BP363022F, AM-BP363023F, AM-BP363024F
-- Gabriel Front Brake Pads, New Model: AM-BP363001F, AM-BP363007F, AM-BP363011F, AM-BP363014F, AM-BP363020F, AM-BP363020F-1, AM-BP363094F, AM-BP363117F, AM-BP363120F
-- Gabriel Front Brake Pads, Old Model: AM-BP363004F, AM-BP363004F-1, AM-BP363015F, AM-BP363019F, AM-BP363042F, AM-BP363090F
-- Gabriel Front Brake Pads, Type II: AM-BP363002F, AM-BP363035F, AM-BP363085F, AM-BP363112F, AM-BP363112F-1
-- Gabriel Front Brake Pads, Type IV: AM-BP363041F, AM-BP363041F-1
-- Gabriel Front Brake Pads, With shim: AM-BP363031F, AM-BP363032F, AM-BP363047F, AM-BP363057F, AM-BP363057F-1, AM-BP363088F, AM-BP363131F, AM-BP363136F, AM-BP363139F, AM-BP363142F, AM-BP363150F, AM-BP363158F
+- Gabriel Front Brake Pads: AM-BP363003F, AM-BP363005F, AM-BP363006F, AM-BP363008F, AM-BP363010F, AM-BP363012F, AM-BP363021F, AM-BP363022F, AM-BP363023F, AM-BP363024F, AM-BP363027F, AM-BP363029F
+- Gabriel Front Brake Pads, With shim: AM-BP363031F, AM-BP363032F, AM-BP363047F, AM-BP363057F, AM-BP363088F, AM-BP363131F, AM-BP363136F, AM-BP363139F, AM-BP363142F, AM-BP363150F, AM-BP363158F, AM-BP363159F
 - Gabriel Front Shock Absorber: AM-G23061, AM-S400066, AM-S600821, AM-S700153, AM-S700343, AM-S700589, AM-SG14457
 - Gabriel Front Strut Assembly, Gas, Petrol: gabriel-amg07637, gabriel-amg07675, gabriel-amg07862, gabriel-amg078621, gabriel-amk07829
 - Gabriel Front Strut Assembly, Gas, Petrol, Type 3: gabriel-amg07876, gabriel-amg078761
@@ -108,28 +97,18 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Gabriel Front Strut Damper, Gas, without Bracket, Type 6: gabriel-amg26131, gabriel-amg261311
 - Gabriel Front Strut Damper, without Bracket: gabriel-am4010031, AM-A14177, AM-A14233, gabriel-ama14434, gabriel-amg01885, gabriel-amg01a1189, gabriel-amg04125, gabriel-amg04196, AM-G07437, AM-G07438, gabriel-amg07904, gabriel-amk07884
 - Gabriel Front Strut Damper, without Bracket, 20 dia: gabriel-amg01250, gabriel-amg0169, gabriel-amg01880
-- Gabriel Rack End: AM-RE360002P, AM-RE360003P, AM-RE360005P, AM-RE360006P, AM-RE360007P, AM-RE360010P, AM-RE360011P, AM-RE360012P, AM-RE360013P, AM-RE360014P, AM-RE360017P, AM-RE360021P
 - Gabriel Rear Brake Pads: AM-BP363009R, AM-BP363013R, AM-BP363028R, AM-BP363040R, AM-BP363046R, AM-BP363062R, AM-BP363068R, AM-BP363089R, AM-BP363093R, AM-BP363114R, AM-BP363119R, AM-BP363146R
 - Gabriel Rear Brake Pads, New Model, With shim: AM-BP363050R, AM-BP363101R, AM-BP363154R, AM-BP363264R, AM-BP363268R
 - Gabriel Rear Brake Pads, With shim: AM-BP363033R, AM-BP363051R, AM-BP363121R, AM-BP363133R, AM-BP363137R, AM-BP363143R, AM-BP363147R, AM-BP363160R, AM-BP363161R, AM-BP363163R, AM-BP363166R, AM-BP363169R
 - Gabriel Rear Shock Absorber: AM-A14101, AM-A14449, AM-G01A1202, AM-G01A1260, AM-G01A1288, AM-G01A1289, AM-G04091, AM-G04198, AM-G07783, AM-G14469, AM-G18160, AM-G23062
-- Gabriel Rear Shock Absorber, Gas: AM-1200144106, AM-1240659601, AM-1245153206, AM-A04106, AM-A0904, AM-A14234, AM-A14376, AM-A18085, AM-A33015, AM-A41073, AM-A41076, AM-A41102
-- Gabriel Rear Shock Absorber, Gas, Type 5: AM-K26069, AM-K26069-1
-- Gabriel Rear Shock Absorber, Type 6: AM-G26130, AM-G26130-1
 - Gabriel Rear Strut Damper, Gas, without Bracket: AM-A17103, AM-A17106, AM-A17109, AM-A17112, AM-A17116, gabriel-amg01887, gabriel-amg04109
-- Gabriel Stabiliser Link: AM-SL359001S, AM-SL359003S, AM-SL359007S, AM-SL359012S, AM-SL359015S, AM-SL359017S, AM-SL359018S, AM-SL359022S, AM-SL359026S, AM-SL359027S, AM-SL359028S, AM-SL359028S-1
-- Gabriel Suspension Kit: AM-G115042K, AM-G115042K-1, AM-G115043K, AM-G115044K, AM-G115044K-1, AM-G115045K, AM-G115045K-1, AM-G115046K, AM-G115046K-1, AM-G115047K, AM-G115047K-1
-- Gabriel Tie Rod End: AM-TR358002S, AM-TR358003S, AM-TR358005S, AM-TR358006S, AM-TR358009S, AM-TR358010S, AM-TR358011S, AM-TR358012S, AM-TR358014S, AM-TR358015S, AM-TR358016S, AM-TR358017S
-- Gabriel Tie Rod End, New Model: AM-TR358013S, AM-TR358029S, AM-TR358029S-1, AM-TR358030S, AM-TR358030S-1
 - Gabriel Track Control Arm: gabriel-amca357003p, gabriel-amca357005p, gabriel-amca357007p, gabriel-amca357011p, gabriel-amca357017p, gabriel-amca357019p, gabriel-amca357021p, gabriel-amca357025p, gabriel-amca357027p, gabriel-amca357029p, gabriel-amca357031p, gabriel-amca357035p
 - Gabriel Track Control Arm, Type 3: AM-CA3570102S, gabriel-amca357082p
 - Galio Dash N Console Air Freshener: GAF-010-L, GAF-014-L, GAF-018-A
 - Galio GFX Car Cover: GFEB-001, GFEB-002, GFEB-003, GFEB-004, GFEB-005, GFEB-006, GFEB-007, GFEB-008, GFEB-009, GFEB-010, GFEB-011, GFEB-012
-- Galio GFX Floor Mats: GLLM-121-A, GLLM-121-M, GLLM-122-A, GLLM-122-M, GLLM-123
-- Galio GFX Life Long Floor Mats: GLLM-001, GLLM-002, GLLM-004, GLLM-005, GLLM-006, GLLM-007, GLLM-008, GLLM-009, GLLM-010, GLLM-011, GLLM-011-M, GLLM-012
-- Galio GFX Life Long Floor Mats, Legender: GLLM-018-A ( L ), GLLM-018-M ( L )
-- Galio GFX Life Long Floor Mats, Thar Roxx: GLLM-092-A, GLLM-092-M
-- Galio GFX Pro Floor Mats: GLCM-001, GLCM-003, GLCM-004, GLCM-005, GLCM-006-A, GLCM-006-M, GLCM-007, GLCM-008, GLCM-009, GLCM-010, GLCM-011, GLCM-012
+- Galio GFX Life Long Floor Mats, Automatic: GLLM-017-A, GLLM-018-A ( F ), GLLM-037-A, GLLM-040-A, GLLM-043-A, GLLM-050-A, GLLM-061-A, GLLM-067, GLLM-072-A, GLLM-076-A, GLLM-080-A, GLLM-081-A
+- Galio GFX Life Long Floor Mats, Manual: GLLM-011-M, GLLM-017-M, GLLM-018-M ( F ), GLLM-037-M, GLLM-038-M, GLLM-040-M, GLLM-043-M, GLLM-050-M, GLLM-061-M, GLLM-072-M, GLLM-076-M, GLLM-080-M
+- Galio GFX Pro Floor Mats: GLCM-001, GLCM-003, GLCM-004, GLCM-005, GLCM-007, GLCM-008, GLCM-009, GLCM-010, GLCM-011, GLCM-012, GLCM-013, GLCM-014
 - Hella Disc Horn, 335 Hz, 1 x 66 W: 002952811, 002952861
 - Hella Disc Horn, Set, 350/420 Hz: 011225881, 011225891
 - Hella Horn, Set, 280/380 Hz: 004811081, 004811091, 004811101
@@ -176,7 +155,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Optibelt Ribbed Belt, 7 ribs, 1360 mm: 7 DPK 1360, 7 PK 1360
 - Optibelt Ribbed Belt, 7 ribs, 1400 mm: 7 DPK 1400, 7 PK 1400
 - Optibelt Ribbed Belt, 8 ribs, 1355 mm: 8 DPK 1355, 8 PK 1355
-- Optibelt Timing Belt: ZRK 1002, ZRK 1003, ZRK 1004, ZRK 1006, ZRK 1007, ZRK 1010, ZRK 1011, ZRK 1012, ZRK 1014, ZRK 1015, ZRK 1016, ZRK 1017
 - Osram Original Bulb, SV8.5-8 base, 10 W, 11.0 mm: 6411, 6461
 - Philips CrystalVision H1 Bulb: 12258CVB1, 12258CVSM
 - Philips CrystalVision H11 Bulb: 12362CVB1, 12362CVSM
@@ -210,9 +188,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7047B, IL-7055, IL-7056, IL-7064B
 - Uno Minda H4 Bulb, 100/90W: H4-5002H, H4-5014H
 - Uno Minda Head Light: HL-5194, HL-55008W, HL-5591MA, HL-5591MM, HL-5592MA, HL-5593, HL-5601AM, HL-5602AM, HL-5629MB, HL-5635AM, HL-5636AM, HL-5653
-- Uno Minda Lifetime 5D Car Mats 3 Piece (2 Row without Boot): UNO-MATS-ALTROZ22, UNO-MATS-AURA20, UNO-MATS-BRZZA16, UNO-MATS-BRZZA22, UNO-MATS-CITY, UNO-MATS-CRETA15, UNO-MATS-CURV, UNO-MATS-DZIRE17, UNO-MATS-FRONX23, UNO-MATS-GLANZA22, UNO-MATS-GRANDVITRA22, UNO-MATS-HARIER19
-- Uno Minda Lifetime 5D Car Mats 4 Piece (3 Row without Boot): UNO-MATS-ERTIGA18, UNO-MATS-FO, UNO-MATS-HYCROSS22-AT-WB, UNO-MATS-RUMION, UNO-MATS-SAFARI21-AT, UNO-MATS-SAFARI21-MT, UNO-MATS-XL6-22, UNO-MATS-XUV700-21
-- Uno Minda Lifetime 5D Car Mats 5 Piece (4 Row with Boot): UNO-MATS-ERTIGA18-WBOOT, UNO-MATS-FRTNR, UNO-MATS-INV-HY, UNO-MATS-RUMION-WBOOT, UNO-MATS-SAFARI21-AT-WB, UNO-MATS-SAFARI21-MT-WB, UNO-MATS-SCORPION23-MT-WB, UNO-MATS-XL6-22-WBOOT
 - Uno Minda Premium LED Headlight Bulb 6000K: H11, H16
 - Uno Minda Tail Light: TL-6128M, TL-65003, TL-65016, TL-6511, TL-6513M, TL-6528, TL-6531BM, TL-6531M, TL-6533CUMB, TL-6533UMA, TL-6534LMB, TL-6538CAM
 - Uno Minda Wedge Bulb: WDG-6001, WDG-6002, WDG-6003

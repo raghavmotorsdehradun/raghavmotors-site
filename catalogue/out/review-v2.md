@@ -1,14 +1,16 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 9871
-- Removed: 1374
+- Removed: 1738
   - two-wheeler: 487
+  - checked: timing belt with no size or car data from Optibelt: 327
   - truck or bus: 204
   - not a car part: 165
   - segment not stated by the source: 85
   - checked: Not a four-wheeler car part: commercial vehicle: 84
   - fits only luxury imports the shop does not serve: 83
   - drum or bulk pack: 76
+  - same part listed twice: 39
   - no product name in the source: 37
   - three-wheeler: 31
   - tractor: 31
@@ -17,7 +19,6 @@
   - checked: Dealer-list code only: 17
   - checked: Industrial hydraulic oil or industrial grease sold in 18-20 litre pails, not a c: 10
   - checked: Public-address system for buses and trucks: 2
-  - same part listed twice: 2
   - checked: Bolero Maxi Pick Up: 1
   - checked: Junk row: name is only "Maruti Suzuki Mahindra & Mahindra" with no part descript: 1
   - checked: Bosch application chart lists Mahindra Maxx/NC 640 pickups only: commercial vehi: 1
@@ -27,10 +28,10 @@
   - checked: Name says Tata 1516, a truck/bus model, not a car.: 1
   - checked: Placeholder row: the part number "Lifetime" is a product-line word, and the row : 1
   - checked: Name says it is for Tata heavy commercial vehicles: 1
-- Sellable items kept: 8534
-- Products after unifying options: 7585 (773 have options, 1610 options in all)
-- Products linked to at least one car model: 5428; marked 'any car' (oils, bulbs by type, horns...): 546; no car link: 1611
-- Car makes: 30; models: 322; models with at least one product: 292
+- Sellable items kept: 8170
+- Products after unifying options: 7221 (773 have options, 1610 options in all)
+- Products linked to at least one car model: 5391; marked 'any car' (oils, bulbs by type, horns...): 546; no car link: 1284
+- Car makes: 30; models: 323; models with at least one product: 293
 
 ## Products per category
 
@@ -46,7 +47,7 @@
 | Filters | Oil Filters | 176 |
 | Filters | Fuel Filters | 171 |
 | Filters | Other Filters | 16 |
-| Brakes | Brake Pads | 663 |
+| Brakes | Brake Pads | 650 |
 | Brakes | Brake Cylinders & Calipers | 121 |
 | Brakes | Brake Parts | 105 |
 | Brakes | Brake Hoses & Cables | 56 |
@@ -54,14 +55,14 @@
 | Brakes | Brake Discs | 44 |
 | Batteries | Car Batteries | 200 |
 | Suspension & Steering | Struts | 442 |
-| Suspension & Steering | Tie Rod Ends | 297 |
-| Suspension & Steering | Control Arms | 222 |
+| Suspension & Steering | Tie Rod Ends | 288 |
+| Suspension & Steering | Control Arms | 219 |
 | Suspension & Steering | Bushes | 206 |
-| Suspension & Steering | Shock Absorbers | 205 |
+| Suspension & Steering | Shock Absorbers | 202 |
 | Suspension & Steering | Mounts | 163 |
-| Suspension & Steering | Ball Joints | 128 |
+| Suspension & Steering | Ball Joints | 127 |
 | Suspension & Steering | Stabiliser Links | 114 |
-| Suspension & Steering | Suspension Parts | 109 |
+| Suspension & Steering | Suspension Parts | 101 |
 | Suspension & Steering | Steering Parts | 67 |
 | Suspension & Steering | Suspension Kits | 18 |
 | Suspension & Steering | Springs | 11 |
@@ -75,7 +76,6 @@
 | Ignition | Spark Plugs | 214 |
 | Clutch | Clutch Cables & Cylinders | 95 |
 | Belts & Pulleys | Fan & Drive Belts | 820 |
-| Belts & Pulleys | Timing Belts & Kits | 327 |
 | Wipers | Wiper Blades | 154 |
 | Electricals | Horns | 58 |
 | Electricals | Sensors | 7 |
@@ -97,8 +97,8 @@
 | brand | products | with car link |
 |---|---|---|
 | Auto Koi | 1157 | 1122 |
-| Optibelt | 1147 | 0 |
-| Gabriel | 1096 | 1064 |
+| Gabriel | 1059 | 1027 |
+| Optibelt | 820 | 0 |
 | ZIP | 707 | 673 |
 | Bosch | 621 | 555 |
 | Lumax | 540 | 479 |

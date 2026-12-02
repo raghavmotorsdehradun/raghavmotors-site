@@ -87,7 +87,7 @@ def apply_specs(specs: dict, r: dict | None) -> dict:
 # --------------------------------------------------------------------------- telling look-alikes apart
 
 # Spec fields that tell two otherwise identical products apart, most useful to a buyer first.
-TELL = ["terminal", "capacity", "model", "position", "side", "engine", "for_engines", "engine_size", "version", "type",
+TELL = ["terminal", "capacity", "model", "position", "side", "engine", "for_engines", "engine_size", "version", "transmission", "seats", "type",
         "size", "length", "teeth", "width", "ribs", "plug_type", "bulb_type", "power", "technology", "colour", "material",
         "pieces", "battery_size", "range", "dimensions", "warranty"]
 
