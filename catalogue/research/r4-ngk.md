@@ -1,0 +1,4 @@
+# r4 NGK
+Sources: ngkntk.in official application charts (PDF, 2020/02 edition): https://www.ngkntk.in/wp-content/uploads/2020/02/Ignition-Coil-Application-Chart.pdf and .../Glow-Plug-Application-Chart.pdf. Extractor: extractors/r4_ngk.py (rows transcribed from the PDF text layer; downloads in inputs/r4/ngk/).
+Records: 13, all new (5 ignition coils U4008, U5228, U5411, U5412, U5413; 8 glow plugs IJ001-IJ008), structured fitment from the chart (engine codes kept in the note). Super Carry (commercial) kept only in fitment_raw.
+Not found: ngkntk.in HTML product pages still show the maintenance notice, so no thread, gap, heat range or photos; spark plugs already covered by research/ngk.jsonl and r3-ngk.jsonl (68 codes), nothing to add. Human check: chart is Feb 2020, newer models may be missing; confirm the shop stocks coils/glow plugs.

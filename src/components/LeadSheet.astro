@@ -1,0 +1,77 @@
+---
+/**
+ * "Get the price on WhatsApp" pop-up: a bottom sheet on phones, a small dialog on laptops.
+ * Rendered once on product pages (ContactBar). Hidden until src/scripts/lead-sheet.ts opens it from a
+ * "Get price on WhatsApp" button. Everything in it is optional, and both buttons open WhatsApp:
+ * the page's WhatsApp link stays a plain link, so with JavaScript off the visitor still reaches WhatsApp.
+ */
+import Icon from './Icon.astro';
+---
+<div class="lead" data-lead-sheet hidden>
+  <div class="lead-back" data-lead-close></div>
+  <div class="lead-panel" role="dialog" aria-modal="true" aria-labelledby="lead-title" tabindex="-1">
+    <button type="button" class="lead-x" data-lead-close aria-label="Close"><Icon name="close" size={22} /></button>
+    <h2 id="lead-title" class="lead-title">Get the price on WhatsApp</h2>
+    <p class="lead-line">Leave your number and we can also call you back. Optional.</p>
+    <form class="lead-form" novalidate data-lead-form>
+      <div class="lead-field">
+        <label class="field-label" for="lead-name">Name</label>
+        <input class="input" id="lead-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" />
+      </div>
+      <div class="lead-field">
+        <label class="field-label" for="lead-phone">Mobile number</label>
+        <input class="input" id="lead-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="98765 43210" enterkeyhint="next" />
+      </div>
+      <div class="lead-field">
+        <label class="field-label" for="lead-email">Email</label>
+        <input class="input" id="lead-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" enterkeyhint="send" />
+      </div>
+      <a class="btn-wa lead-send" data-lead-send href="#" target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} stroke={1.8} /><span>Send and open WhatsApp</span>
+      </a>
+      <a class="lead-skip" data-lead-skip href="#" target="_blank" rel="noopener">Skip, just open WhatsApp</a>
+    </form>
+  </div>
+</div>
+
+<style>
+  .lead { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
+  .lead[hidden] { display: none; }
+  .lead-back { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); animation: lead-fade var(--dur) var(--ease-out); }
+  .lead-panel {
+    position: relative; width: 100%; max-width: 480px; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--grad-raised), var(--surface-2); border-top: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-pop);
+    padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    animation: lead-up var(--dur) var(--ease-out);
+  }
+  .lead-panel:focus { outline: none; }
+  .lead-x {
+    position: absolute; top: 6px; right: 6px; width: var(--target); height: var(--target);
+    display: grid; place-items: center; background: none; border: 0; color: var(--text-2); cursor: pointer;
+  }
+  .lead-x:hover { color: var(--text); }
+  .lead-title { margin: 0 44px 6px 0; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.15; color: var(--text); }
+  .lead-line { margin: 0 0 16px; color: var(--text-2); font-size: var(--t-small); line-height: 1.4; }
+  .lead-form { display: grid; gap: 12px; }
+  .lead-field { min-width: 0; }
+  .lead-send { margin-top: 4px; }
+  .lead-skip {
+    display: flex; align-items: center; justify-content: center; min-height: var(--target);
+    color: var(--text-2); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-input);
+  }
+  .lead-skip:hover { color: var(--text); }
+  :global(html.lead-open) { overflow: hidden; }
+  @media (min-width: 640px) {
+    .lead { align-items: center; }
+    .lead-panel { border: 1px solid var(--line-strong); padding: 24px; max-height: calc(100dvh - 48px); animation-name: lead-pop; }
+  }
+  @keyframes lead-fade { from { opacity: 0; } }
+  @keyframes lead-up { from { transform: translateY(24px); opacity: 0; } }
+  @keyframes lead-pop { from { transform: translateY(8px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lead-back, .lead-panel { animation: none; }
+  }
+</style>
+
+<script>import '../scripts/lead-sheet';</script>

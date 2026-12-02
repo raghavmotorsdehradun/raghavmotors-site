@@ -187,7 +187,7 @@ def run(args) -> int:
         mpath.write_text(json.dumps(manifest, indent=1))
     manifest["generated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     manifest["settings"] = {"bg_color": cfg.bg_color, "sizes": [cfg.size_large, cfg.size_small],
-                            "webp_quality": cfg.webp_quality, "fill": cfg.fill, "model": cfg.model}
+                            "webp_quality": cfg.webp_quality, "model": cfg.model}
     mpath.write_text(json.dumps(manifest, indent=1))
     write_contact_sheet(manifest, out, cfg)
     counts = {}

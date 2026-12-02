@@ -28,6 +28,7 @@ import { CAR_LINES, KNOCKOUT, SPANNER, REAR_WHEEL, FRONT_WHEEL } from './car-geo
 import { routes } from '../../lib/routes';
 import { mapsHref } from '../../lib/format';
 import { delivery } from '../../content/shop';
+import { googleRating } from '../../content/reviews';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings; tree: CategoryNode[] }
@@ -85,6 +86,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   <div class="copy wrap" data-hero-copy>
     <p class="eyebrow"><a class="addr" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${street}, Dehradun, open in Google Maps`}><Icon name="pin" size={14} /> {street}, Dehradun <Icon name="arrow-up-right" size={14} class="addr-go" /></a></p>
     <h1 id="hero-title" class="t-hero">Car parts, <span class="nw">accessories</span> <span class="nw">and batteries.</span></h1>
+    <p class="proof desk">Third-generation family shop on Rajpur Road. <a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google ({googleRating.count} reviews)</a></p>
     <div class="acts desk">
       <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
       <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
@@ -161,7 +163,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
             <li class:list={['lab', { 'no-c': r.xC === null }]} data-lab={r.n} data-x={(r.x / VB.w).toFixed(4)}
                 style={`--xd:${pctX(r.xD)}%;--yd:${pctY(ROW_D)}%;--xc:${pctX(r.xC ?? r.xD)}%;--yc:${pctY(r.rowC)}%;--k:${r.n}`}>
               <a href={routes.category(r.slug)} aria-label={r.name}>
-                <span class="nm">{r.short}</span>
+                <span class="nm"><span class="nm-s">{r.short}</span><span class="nm-f" aria-hidden="true">{r.name}</span></span>
               </a>
             </li>
           ))}
@@ -177,12 +179,13 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
       <a class="link-arrow" href={routes.cars}>Shop by car <Icon name="arrow-right" size={18} /></a>
     </div>
     <p class="hours"><span>{s.hours_text}.</span><span>{s.supply_note}.</span></p>
+    <p class="proof">Third-generation family shop on Rajpur Road. <a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google ({googleRating.count} reviews)</a></p>
   </div>
 
   <!-- Desktop only (1024+): three shop facts along the foot of the hero, over the reflection,
        so the space under the words is not empty. Replaces the hours line in the copy there. -->
   <ul class="facts wrap" aria-label="At the shop">
-    <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text}</span></li>
+    <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text.replace(/^Open\s+/i, '')}</span></li>
     <li><span class="fk">Parts 24x7</span><span class="fv">{s.supply_note}</span></li>
     <li><span class="fk">Delivery</span><span class="fv">{delivery.short.replace(/\.$/, '')}</span></li>
   </ul>
@@ -237,10 +240,15 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .addr :global(.addr-go) { opacity: 0.6; transition: opacity var(--dur-fast), transform var(--dur) var(--ease-out); }
   @media (hover: hover) { .addr:hover { color: var(--text); } .addr:hover :global(.addr-go) { opacity: 1; color: var(--accent); transform: translate(2px, -2px); } }
   .nw { white-space: nowrap; }
+  .proof.desk { display: none; }
+  .foot .proof { margin: 0; font-size: 13px; line-height: 1.35; }
+  .proof { margin: 14px 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); max-width: 36ch; }
+  .proof a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; white-space: nowrap; }
+  @media (hover: hover) { .proof a:hover { text-decoration-color: var(--accent); } }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   .acts.desk, .hours.desk { display: none; }
   .facts { display: none; }
-  .foot { position: absolute; left: 0; right: 0; bottom: calc(var(--bar-h) + 24px); z-index: 3; display: flex; flex-direction: column; gap: 14px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: calc(var(--bar-h) + 16px); z-index: 3; display: flex; flex-direction: column; gap: 10px; }
   .foot .btn-primary { background: rgba(11, 11, 12, 0.72); }
   /* hours and the 24x7 line on one line, split by a lime dot; they wrap at the dot only if a phone is too narrow */
   .hours { font-size: var(--t-small); color: var(--text-2); display: flex; flex-wrap: wrap; column-gap: 10px; }
@@ -334,6 +342,10 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .lab.lit .nm { color: var(--accent); }
   .nm { transition: color 0.3s; }
   .nm { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
+  .nm-f { display: none; }
+  /* tablets and small laptops (two staggered rows) have room for the names the rest of the site uses;
+     phones and the one-row desktop layout keep the short form */
+  @media (min-width: 768px) and (max-width: 1199px) { .nm { max-width: none; } .nm-s { display: none; } .nm-f { display: inline; } }
   .lab a:hover .nm, .lab a:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
   /* the scan line: a lime hairline that crosses the drawing (moved by home-motion.ts) */
@@ -364,7 +376,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* short phones (visible height under ~740px, e.g. 360 x 640): the main actions move up under the
      headline so "Shop by category" is on the first screen, and the car stands lower beneath them */
   @media (max-width: 767px) and (max-height: 740px) {
-    .acts.desk { display: flex; margin-top: 20px; }
+    .acts.desk { display: flex; margin-top: 10px; }
+    .proof.desk { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; }
+    .hero { --t-hero: 34px; }
+    .eyebrow { margin-bottom: 8px; }
+    .acts.desk { gap: 6px 28px; }
     .foot { display: none; }
     /* the ground stays just above the fixed call bar, so the wheels are never under it */
     .hero { --g: max(calc(var(--header-h) + 440px), calc(100svh - var(--bar-h) - 20px)); }
@@ -397,6 +413,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .copy { top: calc(var(--header-h) + 72px); }
     .eyebrow { margin-bottom: 24px; }
     .t-hero { line-height: 0.94; max-width: 11ch; }
+    .proof.desk { display: block; }
     .acts.desk { display: flex; margin-top: 32px; }
     .hours.desk { display: flex; margin-top: 20px; }
     .foot { display: none; }
@@ -411,11 +428,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
      under the copy block (--copy-h is its measured height with a margin) plus half the plate. */
   @media (min-width: 768px) and (max-width: 1023px) {
     .hero {
-      --copy-h: 440px;
+      --copy-h: 400px;
       --pw: min(66vw, 560px); --pl: calc((100% - var(--pw)) / 2);
       --cx: 50%;
       --g: calc(var(--header-h) + 72px + var(--copy-h) + 16px + var(--pw) / 2);
-      height: calc(var(--g) + 150px);
+      height: calc(var(--g) + 130px);
     }
     .light { background:
       linear-gradient(to bottom, rgba(11, 11, 12, 0.55) 0%, transparent 22%, transparent 72%, rgba(11, 11, 12, 0.9) 100%),

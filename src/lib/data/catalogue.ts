@@ -13,6 +13,9 @@ import raw from './catalogue.gen.json?raw';
 import { SAMPLE_SETTINGS } from './sample-data';
 import { carChoices, countCarParts } from './types';
 import { keySpecOf } from '../specs';
+import { getOverlay } from './overlay-fetch';
+import { buildRawProduct, type RawCatalogue, type RawCtx, type RawFit, type RawProduct } from './overlay-merge';
+import type { Overlay } from './overlay-types';
 import type {
   BrandRow,
   CarMakeRow,
@@ -30,16 +33,7 @@ import type {
   ProductSummary,
 } from './types';
 
-type RawModel = [string, string, number | null, number | null, string[], number];
-type RawMake = [string, string, number, RawModel[]];
-type RawCat = [string, string, [string, string, number][]];
-type RawFit = [number, number | null, number | null, string | null];
-type RawProduct = [
-  string, string, string, number, number, string | null, string[], string | null,
-  [string | null, string | null][], string | null, number, number | null, RawFit[], string | null,
-  [string, string, number] | null, Record<string, string> | undefined,
-];
-const data = JSON.parse(raw) as { makes: RawMake[]; cats: RawCat[]; brands: string[]; notes: string[]; products: RawProduct[] };
+const data = JSON.parse(raw) as RawCatalogue;
 
 const T0 = '2026-11-30T00:00:00+00:00';
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -69,6 +63,10 @@ data.cats.forEach(([name, s, kids], i) => {
 });
 const ALL_CATS = [...CATS, ...SUBS];
 const catById = new Map(ALL_CATS.map((c) => [c.id, c]));
+const BASE_CATS = CATS.slice();
+const BASE_SUBS = SUBS.slice();
+const BASE_BRANDS_N = data.brands.length;
+const BASE_NOTES_N = data.notes.length;
 
 const BRANDS: BrandRow[] = data.brands.map((name, i) => ({ id: `b-${slug(name)}`, name, slug: slug(name), is_oem: false, logo_path: null, sort_order: i, created_at: T0, updated_at: T0 }));
 
@@ -95,8 +93,12 @@ interface P {
   /** brand and name words, to rank a name hit above a hit in the fitment text */
   name: string;
   photo: boolean;
+  /** Discontinued by the shop: the page still shows, listings and search skip it. */
+  gone?: boolean;
+  /** Set when the shop changed it. */
+  updatedAt?: string;
 }
-const PRODUCTS: P[] = data.products.map((r, i) => {
+const mkP = (r: RawProduct, i: number): P => {
   const sub = SUBS[r[4]]!;
   const cat = catById.get(sub.parent_id!)!;
   const cars = r[12].map((f) => `${MODELS[f[0]]!.makeName} ${MODELS[f[0]]!.name}`).join(' ');
@@ -111,9 +113,17 @@ const PRODUCTS: P[] = data.products.map((r, i) => {
     name: norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
     photo: !!r[14] && r[14][2] === 0,
   };
-});
-const bySlug = new Map(PRODUCTS.map((p) => [p.r[1], p]));
+};
+const BASE_PRODUCTS: P[] = data.products.map(mkP);
+/** The products listings and search show (the shop's hidden and discontinued ones left out). */
+let PRODUCTS: P[] = BASE_PRODUCTS;
+const BASE_BY_SLUG = new Map(BASE_PRODUCTS.map((p) => [p.r[1], p]));
+const BASE_BY_ID = new Map(BASE_PRODUCTS.map((p) => [p.r[0], p]));
+/** Product page lookup (discontinued included, hidden not): the shop's changes first, then the catalogue. */
+const pageOv = new Map<string, P | null>();
+const bySlug = { get: (s: string) => (pageOv.has(s) ? (pageOv.get(s) ?? undefined) : BASE_BY_SLUG.get(s)) };
 const modelIndexById = new Map(MODELS.map((m, i) => [m.id, i]));
+let subIndexById = new Map(SUBS.map((s, i) => [s.id, i]));
 
 function fitment(f: RawFit): Fitment {
   const m = MODELS[f[0]]!;
@@ -131,7 +141,7 @@ function summary(p: P): ProductSummary {
     name: r[2],
     slug: r[1],
     partNumber: r[5],
-    stock: 'on_order',
+    stock: r[16] === 'in_stock' ? 'in_stock' : 'on_order',
     brand: data.brands[r[3]] ?? null,
     isUniversal: (r[10] & 2) === 2,
     thumb: ph ? { src: ph[1], width: 400, height: 400, alt } : { ...img, alt },
@@ -173,6 +183,8 @@ const KIND_WORDS: [string, string][] = [
   ['brake fluid', 'Brake Fluid'], ['brake oil', 'Brake Fluid'], ['additive', 'Additives & Other Fluids'], ['additives', 'Additives & Other Fluids'],
   ['oil filter', 'Oil Filters'], ['air filter', 'Air Filters'], ['ac filter', 'Cabin Filters'], ['cabin filter', 'Cabin Filters'],
   ['fuel filter', 'Fuel Filters'], ['diesel filter', 'Fuel Filters'], ['filter', 'Filters'], ['filters', 'Filters'],
+  ['gas spring', 'Gas Springs'], ['bonnet strut', 'Gas Springs'], ['dickey strut', 'Gas Springs'], ['tailgate strut', 'Gas Springs'],
+  ['drive shaft', 'Drive Shafts'], ['axle shaft', 'Drive Shafts'], ['cv joint', 'Drive Shafts'], ['glow plug', 'Glow Plugs'], ['ignition coil', 'Ignition Coils'],
   ['brake pad', 'Brake Pads'], ['brake pads', 'Brake Pads'], ['disc pad', 'Brake Pads'], ['brake shoe', 'Brake Shoes'], ['brake shoes', 'Brake Shoes'],
   ['brake disc', 'Brake Discs'], ['disc', 'Brake Discs'], ['rotor', 'Brake Discs'], ['caliper', 'Brake Cylinders & Calipers'], ['brake', 'Brakes'], ['brakes', 'Brakes'],
   ['battery', 'Batteries'], ['batteries', 'Batteries'], ['shocker', 'Shock Absorbers'], ['shockers', 'Shock Absorbers'],
@@ -192,11 +204,15 @@ const KIND_WORDS: [string, string][] = [
   ['shampoo', 'Cleaners & Polish'], ['accessories', 'Car Accessories'], ['accessory', 'Car Accessories'],
 ];
 const KIND = new Map<string, CategoryRow>();
-for (const c of ALL_CATS) KIND.set(norm(c.name), c);
-for (const [w, name] of KIND_WORDS) {
-  const c = ALL_CATS.find((x) => x.name === name);
-  if (c) KIND.set(w, c);
+function buildKind() {
+  KIND.clear();
+  for (const c of ALL_CATS) if (c.is_visible) KIND.set(norm(c.name), c);
+  for (const [w, name] of KIND_WORDS) {
+    const c = ALL_CATS.find((x) => x.name === name && x.is_visible);
+    if (c) KIND.set(w, c);
+  }
 }
+buildKind();
 
 interface Parsed {
   models: number[];
@@ -330,7 +346,7 @@ function runSearch(query: ProductQuery, q: string): P[] {
   const brandSet = brandIds.length ? new Set(brandIds.map((id) => BRANDS.findIndex((b) => b.id === id))) : null;
   const sizeSet = query.sizes?.length ? new Set(query.sizes) : null;
   const modelParam = query.modelId ? modelIndexById.get(query.modelId) : undefined;
-  if (query.categoryId && !cat) return [];
+  if (query.categoryId && (!cat || !cat.is_visible)) return [];
   if (query.modelId && modelParam === undefined) return [];
   const wantModels = modelParam !== undefined ? [modelParam] : pz.models;
   const makeModels = !wantModels.length && pz.makeId ? MODELS.map((m, i) => (m.make_id === pz.makeId ? i : -1)).filter((i) => i >= 0) : [];
@@ -410,7 +426,7 @@ function facets(query: FacetQuery): Facets {
 }
 
 /** Linked-part count per model id. */
-const MODEL_PARTS = (() => {
+const BASE_MODEL_PARTS = (() => {
   const n = new Map<string, number>();
   for (const p of PRODUCTS) for (const mi of p.models) { const id = MODELS[mi]!.id; n.set(id, (n.get(id) ?? 0) + 1); }
   return n;
@@ -424,15 +440,174 @@ function makesWithModels(includeEmpty = false): MakeWithModels[] {
   }));
 }
 
-const CAR_CHOICES = carChoices(makesWithModels(), MODEL_PARTS);
-const CAR_COUNTS = countCarParts(
+let MODEL_PARTS = BASE_MODEL_PARTS;
+let CAR_CHOICES = carChoices(makesWithModels(), MODEL_PARTS);
+const BASE_CAR_COUNTS = countCarParts(
   (function* () { for (const p of PRODUCTS) for (const mi of p.models) yield [p.r[0] as string, MODELS[mi]!.id] as [string, string]; })(),
   new Map(MODELS.map((m) => [m.id, m.make_id])),
 );
 
+let CAR_COUNTS = BASE_CAR_COUNTS;
+
 export const CATALOGUE_SIZE = PRODUCTS.length;
 
+/* ---------- the shop's changes (overlay), applied as a patch ----------
+ * The indexes above are built once from the bundled file. A change from the admin never rebuilds
+ * them: only the products the shop touched are rebuilt (mkP on a patched tuple), hidden and
+ * discontinued ones are skipped by listings and search, new ones are appended, and the car counts
+ * are adjusted by the difference. Runs again only when the overlay's version changes. */
+let appliedVersion = '0';
+let featuredIds: string[] = [];
+/** Ids taken out of the base listing (hidden, discontinued, replaced, in a hidden category). */
+let removed = new Set<string>();
+/** Replacement and new products that are listed. */
+let liveOv = new Map<string, P>();
+let pageList: P[] = BASE_PRODUCTS;
+
+const bump = (m: Map<string, number>, k: string, d: number) => {
+  const n = (m.get(k) ?? 0) + d;
+  if (n > 0) m.set(k, n);
+  else m.delete(k);
+};
+
+function applyOverlay(ov: Overlay): void {
+  const t0 = performance.now();
+  // categories: base rows with the shop's names, order and visibility, then the shop's own
+  const chg = new Map(ov.categories.map((c) => [c.id, c]));
+  const over = (c: CategoryRow): CategoryRow => {
+    const ch = chg.get(c.id);
+    return ch && !ch.isNew ? { ...c, name: ch.name, sort_order: ch.sortOrder ?? c.sort_order, is_visible: !ch.hidden } : c;
+  };
+  CATS.length = 0;
+  CATS.push(...BASE_CATS.map(over));
+  SUBS.length = 0;
+  SUBS.push(...BASE_SUBS.map(over));
+  let order = 1000;
+  for (const ch of ov.categories) {
+    if (!ch.isNew) continue;
+    const row: CategoryRow = { id: ch.id, parent_id: ch.parentId, name: ch.name, slug: ch.slug, description: null, image_path: null, sort_order: ch.sortOrder ?? order++, is_visible: !ch.hidden, created_at: T0, updated_at: T0 };
+    (ch.parentId ? SUBS : CATS).push(row);
+  }
+  const hiddenTops = new Set(CATS.filter((c) => !c.is_visible).map((c) => c.id));
+  if (hiddenTops.size) SUBS.forEach((x, i) => { if (x.parent_id && hiddenTops.has(x.parent_id) && x.is_visible) SUBS[i] = { ...x, is_visible: false }; });
+  CATS.sort((a, b) => a.sort_order - b.sort_order);
+  ALL_CATS.length = 0;
+  ALL_CATS.push(...CATS, ...SUBS);
+  catById.clear();
+  for (const c of ALL_CATS) catById.set(c.id, c);
+  subIndexById = new Map(SUBS.map((x, i) => [x.id, i]));
+
+  // brands and notes the shop added come after the catalogue's
+  data.brands.length = BASE_BRANDS_N;
+  BRANDS.length = BASE_BRANDS_N;
+  data.notes.length = BASE_NOTES_N;
+  const brandIdx = (name: string): number => {
+    let i = data.brands.indexOf(name);
+    if (i < 0) {
+      i = data.brands.push(name) - 1;
+      BRANDS.push({ id: `b-${slug(name)}`, name, slug: slug(name), is_oem: false, logo_path: null, sort_order: i, created_at: T0, updated_at: T0 });
+    }
+    return i;
+  };
+  for (const b of ov.brands) brandIdx(b);
+  const ctx: RawCtx = {
+    brand: (name) => (name ? brandIdx(name) : -1),
+    sub: (id) => subIndexById.get(id),
+    model: (id) => modelIndexById.get(id),
+    note: (text) => {
+      if (!text) return null;
+      let i = data.notes.indexOf(text);
+      if (i < 0) i = data.notes.push(text) - 1;
+      return i;
+    },
+  };
+
+  // products
+  const gone = new Set<string>();
+  const rem = new Set<string>();
+  const live = new Map<string, P>();
+  const pages = new Map<string, P | null>();
+  const changed: P[] = [];
+  const hiddenSub = (p: P) => !SUBS[p.r[4]]!.is_visible;
+  const hiddenCats = SUBS.some((x) => !x.is_visible);
+  let newN = 0;
+  for (const c of ov.products) {
+    const base = c.isNew ? undefined : BASE_BY_ID.get(c.id);
+    if (!c.isNew && !base) continue;
+    const newIdx = BASE_PRODUCTS.length + (c.isNew ? newN++ : 0);
+    if (base) rem.add(c.id);
+    const r = c.status === 'hidden' ? null : buildRawProduct(base?.r ?? null, c, ctx);
+    const p = r ? { ...mkP(r, base ? base.i : newIdx), updatedAt: c.updatedAt, gone: c.status === 'discontinued' } : null;
+    const slug0 = base ? base.r[1] : (c.slug ?? c.id);
+    if (!p || hiddenSub(p)) { pages.set(slug0, null); continue; }
+    pages.set(p.r[1], p);
+    if (p.gone) gone.add(c.id);
+    else live.set(c.id, p);
+    changed.push(p);
+  }
+  if (hiddenCats) {
+    for (const p of BASE_PRODUCTS) {
+      if (!rem.has(p.r[0]) && hiddenSub(p)) { rem.add(p.r[0]); pages.set(p.r[1], null); }
+    }
+  }
+  for (const id of gone) rem.add(id);
+  pageOv.clear();
+  for (const [k, v] of pages) pageOv.set(k, v);
+  removed = rem;
+  liveOv = live;
+  PRODUCTS = rem.size === 0 && live.size === 0 ? BASE_PRODUCTS : [...BASE_PRODUCTS.filter((p) => !rem.has(p.r[0])), ...live.values()].sort((a, b) => a.i - b.i);
+  pageList = [...BASE_PRODUCTS.filter((p) => !pageOv.has(p.r[1])), ...[...pageOv.values()].filter((p): p is P => !!p)];
+
+  // car counts: the base counts, corrected for the products that changed
+  if (rem.size === 0 && live.size === 0) {
+    MODEL_PARTS = BASE_MODEL_PARTS;
+    CAR_COUNTS = BASE_CAR_COUNTS;
+  } else {
+    const mp = new Map(BASE_MODEL_PARTS);
+    const models = new Map(BASE_CAR_COUNTS.models);
+    const makes = new Map(BASE_CAR_COUNTS.makes);
+    const adjust = (p: P, d: number) => {
+      const mk = new Set<string>();
+      for (const mi of p.models) {
+        const m = MODELS[mi]!;
+        bump(mp, m.id, d);
+        bump(models, m.id, d);
+        mk.add(m.make_id);
+      }
+      for (const k of mk) bump(makes, k, d);
+    };
+    for (const id of rem) { const b = BASE_BY_ID.get(id); if (b) adjust(b, -1); }
+    for (const p of live.values()) adjust(p, 1);
+    MODEL_PARTS = mp;
+    CAR_COUNTS = { models, makes };
+  }
+  CAR_CHOICES = carChoices(makesWithModels(), MODEL_PARTS);
+
+  featuredIds = ov.featured;
+  VOCAB = null;
+  buildKind();
+  appliedVersion = ov.version;
+  if (import.meta.env.DEV) console.debug(`[overlay] applied v${ov.version}: ${changed.length} changed/new products in ${(performance.now() - t0).toFixed(1)} ms`);
+}
+
+/** Looks at the overlay (fetched at most every 30 s, see overlay-fetch.ts) and patches when it changed. */
+async function sync(): Promise<void> {
+  const ov = await getOverlay();
+  if (ov.version !== appliedVersion) applyOverlay(ov);
+}
+
+/** Every DataSource method waits for the overlay first (carInQuery only reads the car list, which never changes). */
 export function createCatalogueSource(): DataSource {
+  const src = createBaseSource();
+  const out: Record<string, unknown> = { ...src };
+  for (const [k, v] of Object.entries(src)) {
+    if (typeof v === 'function' && k !== 'carInQuery') out[k] = async (...a: unknown[]) => { await sync(); return (v as (...x: unknown[]) => unknown)(...a); };
+  }
+  return out as unknown as DataSource;
+}
+
+
+function createBaseSource(): DataSource {
   return {
     mode: 'sample',
     async getSettings() {
@@ -440,14 +615,14 @@ export function createCatalogueSource(): DataSource {
       return pub;
     },
     async getCategoryTree(): Promise<CategoryNode[]> {
-      return CATS.map((c) => ({ ...c, children: SUBS.filter((s) => s.parent_id === c.id) }));
+      return CATS.filter((c) => c.is_visible).map((c) => ({ ...c, children: SUBS.filter((s) => s.parent_id === c.id && s.is_visible).sort((a, b) => a.sort_order - b.sort_order) }));
     },
     async getCategoryBySlug(s) {
-      const c = ALL_CATS.find((x) => x.slug === s);
+      const c = ALL_CATS.find((x) => x.slug === s && x.is_visible);
       if (!c) return null;
       const parent = c.parent_id ? (catById.get(c.parent_id) ?? null) : null;
       const top = parent ?? c;
-      return { category: c, parent, children: SUBS.filter((x) => x.parent_id === top.id) };
+      return { category: c, parent, children: SUBS.filter((x) => x.parent_id === top.id && x.is_visible).sort((a, b) => a.sort_order - b.sort_order) };
     },
     async getBrands() {
       return BRANDS;
@@ -472,6 +647,16 @@ export function createCatalogueSource(): DataSource {
       return makesWithModels(opts?.includeEmpty).find((m) => m.slug === s) ?? null;
     },
     async getFeatured(limit = 8) {
+      // The shop's own pick (admin) wins: shown in its order, published ones only.
+      if (featuredIds.length) {
+        const picked: P[] = [];
+        for (const id of featuredIds) {
+          const p = liveOv.get(id) ?? (removed.has(id) ? undefined : BASE_BY_ID.get(id));
+          if (p && !picked.includes(p)) picked.push(p);
+        }
+        if (picked.length) return picked.slice(0, limit).map(summary);
+      }
+      limit = Math.min(limit, 4); // the automatic pick is four products
       // One item from each category, and only items with their own verified photo (never a
       // drawing or a shared family photo), so the home page shows real products. Categories that
       // read well as a photo come first; within one, the item linked to the most cars wins.
@@ -510,9 +695,10 @@ export function createCatalogueSource(): DataSource {
         brandIsOem: (p.r[10] & 4) === 4,
         category: { id: sub.id, name: sub.name, slug: sub.slug },
         parentCategory: { id: parent.id, name: parent.name, slug: parent.slug },
-        images: sm.cover ? [sm.cover] : [],
+        images: sm.cover ? [sm.cover, ...(p.r[17] ?? []).map(([full]) => ({ src: full, width: 800, height: 800, alt: sm.cover!.alt }))] : [],
+        ...(p.gone ? { discontinued: true } : {}),
         modelIds: p.r[12].map((f) => MODELS[f[0]]!.id),
-        updatedAt: T0,
+        updatedAt: p.updatedAt ?? T0,
       };
     },
     async getRelated(product, limit = 6) {
@@ -526,7 +712,7 @@ export function createCatalogueSource(): DataSource {
       return out.slice(0, limit).map(summary);
     },
     async listProductSlugs() {
-      return PRODUCTS.map((p) => ({ slug: p.r[1], updatedAt: T0 }));
+      return pageList.map((p) => ({ slug: p.r[1], updatedAt: p.updatedAt ?? T0 }));
     },
   };
 }

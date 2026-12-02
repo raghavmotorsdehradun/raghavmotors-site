@@ -1,8 +1,6 @@
 /** Small shared UI pieces: icons, switch, segmented control, field, toast host, confirm dialog. */
-import { createContext } from 'preact';
-import { useContext, useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import type { AdminData } from './data/types';
 
 const PATHS = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
@@ -19,6 +17,18 @@ const PATHS = {
   alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
   out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
   site: '<path d="M7 17L17 7M8 7h9v9"/>',
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  box: '<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  drag: '<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M3 3l18 18M10 6.2A9 9 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.3 7.6A17 17 0 0 0 2 12s4 7 10 7c1.5 0 2.900-.4 4.100-1"/>',
 } as const;
 export type IconName = keyof typeof PATHS;
 
@@ -41,17 +51,6 @@ export interface ConfirmOpts {
   ok: string;
   danger?: boolean;
 }
-export interface Ctx {
-  data: AdminData;
-  toast: (t: ToastOpts) => void;
-  confirm: (o: ConfirmOpts) => Promise<boolean>;
-  go: (hash: string, replace?: boolean) => void;
-  /** Called by screens when the data layer reports an expired login. */
-  expired: () => void;
-  storage: { bytes: number } | null;
-}
-export const AppCtx = createContext<Ctx>(null as unknown as Ctx);
-export const useApp = () => useContext(AppCtx);
 
 /* ---------- controls ---------- */
 export function Switch({ on, onChange, label, id, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; id?: string; disabled?: boolean }) {
@@ -193,5 +192,37 @@ export function Thumb({ src, name, size = 56 }: { src: string | null; name: stri
       <span class="sr-only">{src ? `Photo of ${name}` : `${name} has no photo`}</span>
     </div>
   );
+}
+
+
+/* ---------- sheet (bottom sheet on a phone, centred panel on a laptop) ---------- */
+export function Sheet({ title, onClose, children, foot }: { title: string; onClose: () => void; children: ComponentChildren; foot?: ComponentChildren }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null;
+    ref.current?.focus();
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', key);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', key); document.body.style.overflow = ''; prev?.focus?.(); };
+  }, []);
+  return (
+    <div class="a-modal is-sheet" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div class="a-sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
+        <div class="a-sheet-head">
+          <h2>{title}</h2>
+          <button type="button" class="a-iconbtn" aria-label="Close" onClick={onClose}><Icon name="close" /></button>
+        </div>
+        <div class="a-sheet-body">{children}</div>
+        {foot && <div class="a-sheet-foot">{foot}</div>}
+      </div>
+    </div>
+  );
+}
+
+export const STATUS_LABEL = { published: 'Published', hidden: 'Hidden', discontinued: 'Discontinued' } as const;
+
+export function StatusChip({ status }: { status: 'published' | 'hidden' | 'discontinued' }) {
+  return <span class={'a-status-chip is-' + status}>{STATUS_LABEL[status]}</span>;
 }
 

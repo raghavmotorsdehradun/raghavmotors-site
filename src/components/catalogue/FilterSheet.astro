@@ -30,9 +30,9 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   <form method="get" action={action} class="form">
     {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
     <header class="head">
-      <h2 id="sheet-h">Filters</h2>
+      <h2 id="sheet-h">Refine</h2>
       <a class="clear" href={clearHref} data-keep>Clear all</a>
-      <a class="x" href="#" data-sheet-close aria-label="Close filters"><Icon name="close" size={20} /></a>
+      <a class="x" href="#" data-sheet-close aria-label="Close"><Icon name="close" size={20} /></a>
     </header>
     <div class="body">
       <FilterGroups idp="sheet" withYear {...spec} />
@@ -52,10 +52,11 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   }
   :global(html:not(.js)) .sheet:target { display: block; position: fixed; inset: auto 0 0 0; z-index: 90; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.72); }
   .sheet::backdrop { background: rgba(0, 0, 0, 0.72); }
-  .sheet[open] { animation: sheet-up var(--dur) var(--ease-out) both; }
-  .sheet[open]::backdrop { animation: sheet-fade var(--dur) ease-out both; }
-  .sheet.is-closing { animation: sheet-down var(--dur-fast) ease-in both; }
-  .sheet.is-closing::backdrop { opacity: 0; transition: opacity var(--dur-fast); }
+  .sheet[open] { animation: sheet-up 360ms var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both; }
+  .sheet[open]::backdrop { animation: sheet-fade var(--dur) var(--ease-out) both; }
+  .sheet.is-closing { animation: sheet-down 220ms var(--ease-inout) both; }
+  .sheet.is-closing::backdrop { animation: sheet-fade-out 220ms var(--ease-out) both; }
+  @keyframes sheet-fade-out { from { opacity: 1; } to { opacity: 0; } }
   @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
   @keyframes sheet-down { from { transform: none; } to { transform: translateY(100%); } }
   @keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -1,87 +1,154 @@
 /**
- * Demo enquiries: in memory, all SAMPLE. The names, numbers and messages are made up for judging the
- * screen (the 9000000000 numbers are not real). Nothing is saved; a reload puts everything back.
+ * Demo leads: in memory, all SAMPLE. Names are "Sample Customer N", phones are 98000000NN (not real
+ * numbers), emails end in .invalid. Nothing is saved; a reload puts everything back.
  */
 import { AppError } from './errors';
-import { searchParts } from './enquiries-lib';
-import type { AdminData, EnquiryQuery, EnquiryRow, EnquiryStatus, EnquiryType } from './types';
+import {
+  PAGE, personKey, sinceOf, searchParts,
+  type EnquiryStatus, type EnquiryType, type LeadFilters, type LeadRow, type LeadsApi, type PersonRow,
+} from './enquiries-lib';
 
-const PAGE = 50;
-const wait = (ms = 90) => new Promise((r) => setTimeout(r, ms));
+const wait = (ms = 80) => new Promise((r) => setTimeout(r, ms));
 const ago = (mins: number) => new Date(Date.now() - mins * 60_000).toISOString();
-const plus90 = (iso: string) => new Date(new Date(iso).getTime() + 90 * 86_400_000).toISOString();
+const H = 60, D = 1440;
 
-/** A grey SAMPLE placeholder picture standing in for a customer photo. */
 const samplePhoto = (n: number) =>
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#d9d9d6"/><path d="M0 450L170 250l110 110 90-80 230 170z" fill="#bdbdb8"/><text x="300" y="215" font-family="Arial" font-size="40" font-weight="700" text-anchor="middle" fill="#3a3a3a">SAMPLE PHOTO ${n}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#242428"/><path d="M0 450L170 250l110 110 90-80 230 170z" fill="#1b1b1e"/><text x="300" y="225" font-family="Arial" font-size="38" font-weight="700" text-anchor="middle" fill="#a19e96">SAMPLE PHOTO ${n}</text></svg>`,
   );
 
-interface Seed { id: string; type: EnquiryType; status: EnquiryStatus; name: string; phone: string; email?: string; message?: string; car?: [string, string, string]; code?: string; pname?: string; locUrl?: string; locText?: string; battery?: string; photos?: number; mins: number; note?: string; offers?: boolean; src: string }
+interface Seed {
+  t: EnquiryType; st?: EnquiryStatus; who: number; mins: number;
+  name?: boolean; phone?: boolean; email?: boolean;
+  ref?: string; pname?: string; msg?: string; car?: [string, string, string]; loc?: string; locText?: string; battery?: string; photos?: number; note?: string; src?: string; suspect?: boolean;
+}
+const P = (who: number) => `98000000${String(who).padStart(2, '0')}`;
 
+// `who` picks the person (phone 98000000NN, email sample-customer-N@example.invalid). Several people ask more than once.
 const SEEDS: Seed[] = [
-  { id: '1e8a40c2-3b7d-4c1e-9a52-0d6f1b2c3a01', type: 'part_request', status: 'new', name: 'Amit Verma (SAMPLE)', phone: '9000000001', email: 'amit.sample@example.com', message: 'Rear wiper motor for my Swift. The old one makes a grinding noise. Photos attached.', car: ['Maruti Suzuki', 'Swift', '2016'], photos: 2, mins: 12, src: 'part_request_form' },
-  { id: '2b9c51d3-4c8e-4d2f-8b63-1e7a2c3d4b02', type: 'jump_start', status: 'new', name: 'Neha Rawat (SAMPLE)', phone: '9000000002', car: ['Hyundai', 'i20', '2019'], locUrl: 'https://www.google.com/maps?q=30.32440,78.04190', locText: 'Near the clock tower, parked on the left', battery: 'Amaron 35Ah, 3 years old', mins: 55, src: 'jump_start_form' },
-  { id: '3c0d62e4-5d9f-4e30-9c74-2f8b3d4e5c03', type: 'part_request', status: 'contacted', name: 'Rakesh Bisht (SAMPLE)', phone: '9000000003', email: 'rakesh.sample@example.com', message: 'Front brake pads and discs for Innova Crysta 2018, both sides. Need genuine if possible. Also want to know about a good battery for it.', car: ['Toyota', 'Innova Crysta', '2018'], photos: 5, mins: 60 * 20, note: 'Called on the morning. Wants genuine pads, will visit Saturday.', src: 'part_request_form' },
-  { id: '4d1e73f5-6ea0-4f41-8d85-309c4e5f6d04', type: 'workshop', status: 'new', name: 'Sandeep Negi (SAMPLE)', phone: '9000000004', message: 'Looking for a workshop near Rajpur Road for a full service and AC check.', car: ['Honda', 'City', '2014'], mins: 60 * 26, src: 'workshops_form' },
-  { id: '5e2f8406-7fb1-4052-9e96-41ad5f607e05', type: 'product', status: 'closed', name: 'Priya Thapa (SAMPLE)', phone: '9000000005', message: 'Is this fog lamp set available for a Creta?', code: 'RM-SAMPLE-1', pname: 'SAMPLE fog lamp set', car: ['Hyundai', 'Creta', '2020'], mins: 60 * 24 * 6, note: 'Answered on WhatsApp.', src: 'product_page' },
-  { id: '6f309517-80c2-4163-8fa7-52be60718f06', type: 'part_request', status: 'new', name: '=HYPERLINK("http://example.invalid","click") (SAMPLE test of a formula-like name)', phone: '9000000006', message: '+Needs a clutch plate. This row has a name that starts with an equals sign so the CSV escape can be checked.', car: ['Tata', 'Nexon', '2021'], mins: 60 * 24 * 9, src: 'part_request_form' },
-  { id: '7a41a628-91d3-4274-80b8-63cf71829a07', type: 'other', status: 'contacted', name: 'Devendra Singh Rawat Kandari with a very long name to test wrapping (SAMPLE)', phone: '9000000007', email: 'a.very.long.sample.email.address.for.testing@example-sample-domain.invalid', message: 'Do you have seat covers and floor mats? Which brands? '.repeat(6), mins: 60 * 24 * 12, src: 'form' },
-  { id: '8b52b739-a2e4-4385-91c9-74d08293ab08', type: 'part_request', status: 'closed', name: 'Mohit Joshi (SAMPLE)', phone: '9000000008', message: 'Headlight assembly, left side, for a Bolero.', car: ['Mahindra', 'Bolero', '2012'], photos: 1, mins: 60 * 24 * 40, note: 'Bought in the shop.', src: 'part_request_form' },
+  { t: 'product', who: 1, mins: 9, name: true, phone: true, ref: 'sample-front-brake-pad-set', pname: 'SAMPLE Front Brake Pad Set' },
+  { t: 'product', who: 2, mins: 40, phone: true, ref: 'sample-oil-filter', pname: 'SAMPLE Oil Filter' },
+  { t: 'product', who: 3, mins: 95, email: true, ref: 'sample-wiper-blade-set', pname: 'SAMPLE Wiper Blade Set' },
+  { t: 'part_request', who: 4, mins: 3 * H, name: true, phone: true, email: true, msg: 'Rear wiper motor for my Swift. The old one makes a grinding noise.', car: ['Maruti Suzuki', 'Swift', '2016'], photos: 2, src: 'part_request_form' },
+  { t: 'jump_start', who: 5, mins: 5 * H, name: true, phone: true, loc: 'https://www.google.com/maps?q=30.32440,78.04190', locText: 'Near the clock tower, parked on the left', battery: 'Amaron 35Ah, 3 years old', car: ['Hyundai', 'i20', '2019'], src: 'jump_start_form' },
+  { t: 'product', who: 6, st: 'contacted', mins: 20 * H, name: true, email: true, ref: 'sample-car-battery', pname: 'SAMPLE Car Battery 12V', note: 'Mailed the shop address.' },
+  { t: 'product', who: 7, mins: 26 * H, name: true, phone: true, email: true, ref: 'sample-fog-lamp-set', pname: 'SAMPLE Fog Lamp Set' },
+  { t: 'workshop', who: 8, st: 'contacted', mins: 30 * H, name: true, phone: true, msg: 'Looking for a workshop near Rajpur Road for a full service and AC check.', car: ['Honda', 'City', '2014'], note: 'Called. Will visit on Saturday.', src: 'workshops_form' },
+  { t: 'product', who: 4, mins: 2 * D, name: true, phone: true, ref: 'sample-front-brake-pad-set', pname: 'SAMPLE Front Brake Pad Set' },
+  { t: 'product', who: 9, st: 'closed', mins: 2 * D + 4 * H, phone: true, ref: 'sample-oil-filter', pname: 'SAMPLE Oil Filter', note: 'Bought in the shop.' },
+  { t: 'part_request', who: 10, st: 'contacted', mins: 3 * D, name: true, phone: true, msg: 'Front brake pads and discs for Innova Crysta 2018, both sides. Genuine if possible.', car: ['Toyota', 'Innova Crysta', '2018'], photos: 4, note: 'Wants genuine pads.', src: 'part_request_form' },
+  { t: 'product', who: 11, mins: 3 * D + 2 * H, email: true, ref: 'sample-wiper-blade-set', pname: 'SAMPLE Wiper Blade Set' },
+  { t: 'product', who: 12, mins: 4 * D, name: true, phone: true, ref: 'sample-car-battery', pname: 'SAMPLE Car Battery 12V' },
+  { t: 'jump_start', who: 13, st: 'closed', mins: 4 * D + 6 * H, name: true, phone: true, locText: 'Hotel parking, Rajpur Road', car: ['Maruti Suzuki', 'Alto', '2012'], battery: 'Not sure', note: 'Helped at 11 pm.', src: 'jump_start_form' },
+  { t: 'product', who: 14, mins: 5 * D, name: true, phone: true, email: true, ref: 'sample-fog-lamp-set', pname: 'SAMPLE Fog Lamp Set' },
+  { t: 'other', who: 15, mins: 6 * D, name: true, phone: true, msg: 'Do you have seat covers and floor mats? Which brands?', src: 'form' },
+  { t: 'part_request', who: 16, mins: 7 * D, name: true, phone: true, email: true, msg: 'Headlight assembly, left side, for a Bolero.', car: ['Mahindra', 'Bolero', '2012'], photos: 1, src: 'part_request_form' },
+  { t: 'product', who: 17, mins: 8 * D, email: true, ref: 'sample-oil-filter', pname: 'SAMPLE Oil Filter' },
+  { t: 'workshop', who: 18, mins: 9 * D, name: true, phone: true, msg: 'Wheel alignment and balancing.', car: ['Tata', 'Nexon', '2021'], src: 'workshops_form' },
+  { t: 'product', who: 19, st: 'closed', mins: 12 * D, name: true, phone: true, ref: 'sample-wiper-blade-set', pname: 'SAMPLE Wiper Blade Set' },
+  { t: 'product', who: 20, mins: 14 * D, phone: true, email: true, ref: 'sample-car-battery', pname: 'SAMPLE Car Battery 12V' },
+  { t: 'part_request', who: 21, mins: 20 * D, name: true, phone: true, msg: '+Needs a clutch plate. (A sample row whose text starts with a plus sign, to check the CSV.)', car: ['Maruti Suzuki', 'Ertiga', '2018'], src: 'part_request_form' },
+  { t: 'product', who: 22, st: 'contacted', mins: 25 * D, name: true, email: true, ref: 'sample-fog-lamp-set', pname: 'SAMPLE Fog Lamp Set' },
+  { t: 'jump_start', who: 23, mins: 33 * D, name: true, phone: true, locText: 'Near the railway station', car: ['Hyundai', 'Creta', '2020'], src: 'jump_start_form' },
+  { t: 'other', who: 24, mins: 40 * D, name: true, phone: true, email: true, msg: 'Is there a delivery to Mussoorie? ' + 'This is a long sample message to check wrapping. '.repeat(3), src: 'form' },
+  { t: 'product', who: 26, mins: 50 * H, phone: true, ref: 'sample-oil-filter', pname: 'SAMPLE Oil Filter', suspect: true },
+  { t: 'other', who: 27, mins: 70 * H, name: true, phone: true, msg: 'SAMPLE suspected spam row.', src: 'form', suspect: true },
+  { t: 'product', who: 25, mins: 55 * D, name: true, phone: true, ref: 'sample-front-brake-pad-set', pname: 'SAMPLE Front Brake Pad Set' },
 ];
 
-function toRow(s: Seed): EnquiryRow {
-  const created = ago(s.mins);
-  const n = s.photos ?? 0;
-  return {
-    id: s.id, type: s.type, status: s.status, name: s.name, phone: s.phone, email: s.email ?? null, message: s.message ?? null,
-    car_make: s.car?.[0] ?? null, car_model: s.car?.[1] ?? null, car_year: s.car?.[2] ?? null,
-    product_id: null, product_code: s.code ?? null, product_name: s.pname ?? null,
-    location_url: s.locUrl ?? null, location_text: s.locText ?? null, battery_details: s.battery ?? null,
-    offers_ok: true, page_path: s.type === 'jump_start' ? '/jump-start' : '/request', source: s.src, admin_note: s.note ?? null,
-    created_at: created, updated_at: created,
-    photo_paths: Array.from({ length: n }, (_, i) => `sample/${s.id}/${i + 1}.webp`), photo_count: n, photos_expire_at: plus90(created),
-  };
+const uuid = (n: number) => `1e000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+function build(): LeadRow[] {
+  return SEEDS.map((s, i) => {
+    const created = ago(s.mins);
+    const photos = s.photos ?? 0;
+    return {
+      id: uuid(i + 1), type: s.t, status: s.st ?? 'new',
+      name: s.name ? `Sample Customer ${s.who}` : null,
+      phone: s.phone ? P(s.who) : null,
+      email: s.email ? `sample-customer-${s.who}@example.invalid` : null,
+      message: s.msg ?? null,
+      car_make: s.car?.[0] ?? null, car_model: s.car?.[1] ?? null, car_year: s.car?.[2] ?? null,
+      product_id: null, product_code: null, product_name: s.pname ?? null, product_ref: s.ref ?? null,
+      location_url: s.loc ?? null, location_text: s.locText ?? null, battery_details: s.battery ?? null,
+      offers_ok: true, page_path: s.ref ? `/part/${s.ref}` : s.t === 'workshop' ? '/workshops' : s.t === 'jump_start' ? '/jump-start' : '/request',
+      source: s.src ?? 'product_price', admin_note: s.note ?? null, created_at: created, updated_at: created,
+      photo_paths: Array.from({ length: photos }, (_, k) => `demo/${uuid(i + 1)}/${k + 1}.webp`), photo_count: photos, suspect: s.suspect ?? false,
+      photos_expire_at: new Date(new Date(created).getTime() + 90 * 86_400_000).toISOString(),
+    } satisfies LeadRow;
+  });
 }
 
-export function makeDemoEnquiries(): AdminData['enquiries'] {
-  const rows: EnquiryRow[] = SEEDS.map(toRow).sort((a, b) => b.created_at.localeCompare(a.created_at));
+let ROWS: LeadRow[] = build();
 
-  const match = (q: Omit<EnquiryQuery, 'page'>) => {
-    const { text, digits } = searchParts(q.search);
-    return rows.filter((r) =>
-      (!q.status || r.status === q.status) && (!q.type || r.type === q.type) && (!q.offersOnly || r.offers_ok) &&
-      (!text && !digits ? true : (text && r.name.toLowerCase().includes(text.toLowerCase())) || (digits && r.phone.includes(digits))),
-    );
-  };
+const matchText = (hay: (string | null)[], f: LeadFilters) => {
+  const { text, digits } = searchParts(f.search);
+  if (!text && !digits) return true;
+  const h = hay.filter(Boolean).join(' ').toLowerCase();
+  return (!!text && h.includes(text.toLowerCase())) || (!!digits && (hay[1] ?? '').includes(digits));
+};
 
+function people(f: LeadFilters): PersonRow[] {
+  const phoneByEmail = new Map<string, string>();
+  for (const r of ROWS) if (r.email && r.phone) phoneByEmail.set(r.email, r.phone);
+  const groups = new Map<string, LeadRow[]>();
+  for (const r of [...ROWS].sort((a, b) => b.created_at.localeCompare(a.created_at))) {
+    const k = personKey(r, phoneByEmail);
+    (groups.get(k) ?? groups.set(k, []).get(k)!).push(r);
+  }
+  const since = sinceOf(f.range);
+  const out: PersonRow[] = [];
+  for (const [k, rs] of groups) {
+    const first = <K extends keyof LeadRow>(key: K) => rs.find((r) => r[key] != null)?.[key] as LeadRow[K] | undefined;
+    const asked = (r: LeadRow) => r.product_name ?? (r.message ? r.message.slice(0, 120) : null);
+    const p: PersonRow = {
+      person_key: k, name: first('name') ?? null, phone: first('phone') ?? null, email: first('email') ?? null,
+      enquiry_count: rs.length, new_count: rs.filter((r) => r.status === 'new').length,
+      first_seen: rs[rs.length - 1]!.created_at, last_seen: rs[0]!.created_at,
+      last_status: rs[0]!.status, last_type: rs[0]!.type, last_asked: asked(rs[0]!),
+      all_asked: [...new Set(rs.map(asked).filter(Boolean))].join(' | '),
+      types: [...new Set(rs.map((r) => r.type))].sort(), offers_ok: rs.some((r) => r.offers_ok), suspect: rs.every((r) => r.suspect),
+    };
+    if (!f.showSuspect && p.suspect) continue;
+    if (f.status && p.last_status !== f.status) continue;
+    if (f.type && !p.types.includes(f.type)) continue;
+    if (since && p.last_seen < since) continue;
+    if (!matchText([p.name, p.phone, p.email, p.all_asked], f)) continue;
+    out.push(p);
+  }
+  return out.sort((a, b) => b.last_seen.localeCompare(a.last_seen));
+}
+
+function enquiries(f: LeadFilters): LeadRow[] {
+  const since = sinceOf(f.range);
+  return ROWS.filter((r) => {
+    if (!f.showSuspect && r.suspect) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.type && r.type !== f.type) return false;
+    if (since && r.created_at < since) return false;
+    if (f.person && !((f.person.phone && r.phone === f.person.phone) || (f.person.email && r.email === f.person.email))) return false;
+    return matchText([r.name, r.phone, r.email, r.product_name, r.message], f);
+  }).sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+const page = <T,>(all: T[], n: number) => ({ rows: all.slice(n * PAGE, n * PAGE + PAGE), total: all.length, hasMore: (n + 1) * PAGE < all.length });
+
+export function makeDemoLeads(): LeadsApi {
   return {
-    async list(q) {
-      await wait();
-      const all = match(q);
-      const slice = all.slice(q.page * PAGE, q.page * PAGE + PAGE);
-      return { rows: slice.map((r) => ({ ...r })), total: all.length, hasMore: (q.page + 1) * PAGE < all.length };
-    },
+    async people(f, n) { await wait(); return page(people(f), n); },
+    async enquiries(f, n) { await wait(); return page(enquiries(f), n); },
     async get(id) {
-      await wait(60);
-      const r = rows.find((x) => x.id === id);
-      if (!r) throw new AppError('notfound', 'That enquiry no longer exists.', 'PGRST116');
+      await wait();
+      const r = ROWS.find((x) => x.id === id);
+      if (!r) throw new AppError('notfound', 'That lead no longer exists.', 'PGRST116');
       return { ...r };
     },
-    async photoUrls(paths) { await wait(60); return paths.map((p) => samplePhoto(Number(p.match(/(\d+)\.\w+$/)?.[1] ?? 1))); },
-    async update(id, v) {
-      await wait();
-      const r = rows.find((x) => x.id === id);
-      if (!r) throw new AppError('notfound', 'That enquiry no longer exists.', 'PGRST116');
-      r.status = v.status; r.admin_note = v.admin_note; r.updated_at = new Date().toISOString();
-    },
-    async remove(id) {
-      await wait();
-      const i = rows.findIndex((x) => x.id === id);
-      if (i >= 0) rows.splice(i, 1);
-    },
-    async newCount() { return rows.filter((r) => r.status === 'new').length; },
-    async exportRows(q) { await wait(); return match(q).map((r) => ({ ...r })); },
+    async photoUrls(paths) { await wait(); return paths.map((p) => samplePhoto(Number(/(\d)\.webp$/.exec(p)?.[1] ?? 1))); },
+    async update(id, v) { await wait(); ROWS = ROWS.map((r) => (r.id === id ? { ...r, status: v.status, admin_note: v.admin_note, updated_at: new Date().toISOString() } : r)); },
+    async remove(id) { await wait(); ROWS = ROWS.filter((r) => r.id !== id); },
+    async newCount() { return ROWS.filter((r) => r.status === 'new' && !r.suspect).length; },
+    async suspectCount() { return people({ search: '', type: '', status: '', range: 'all', showSuspect: true }).filter((p) => p.suspect).length; },
+    async exportPeople(f) { await wait(); return people(f); },
   };
 }

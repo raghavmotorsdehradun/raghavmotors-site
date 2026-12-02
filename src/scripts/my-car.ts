@@ -36,6 +36,21 @@ function fillStrips() {
       if (name) name.textContent = carLabel(car, true);
       el.querySelector('[data-mc-has]')?.setAttribute('aria-label', ok ? `Fits my car, ${carLabel(car)}. Change` : `Not listed for my car, ${carLabel(car)}. Ask us to check. Change`);
     }
+    // listings: one tap shows the parts for the remembered car (unless the page is already for it)
+    const show = el.querySelector<HTMLAnchorElement>('[data-mc-show]');
+    if (show) {
+      const u = new URL(location.href);
+      const key = car ? carKey(car) : '';
+      const already = !car || !key || u.searchParams.get('model') === key || /^\/cars\//.test(u.pathname);
+      show.hidden = already;
+      if (!already && car) {
+        u.searchParams.set('model', key);
+        u.searchParams.delete('page');
+        u.hash = '';
+        show.href = u.pathname + u.search;
+        show.textContent = `Show parts for my ${car.modelName ?? car.makeName}`;
+      }
+    }
     el.hidden = false;
   });
 }
@@ -70,11 +85,32 @@ function remove() {
 /* ---------- picker ---------- */
 const dlg = document.querySelector<HTMLDialogElement>('[data-car-dialog]');
 let makes: Promise<Make[]> | null = null;
+// Cached in localStorage per site version (<html data-v>): a new deploy changes the version and
+// refetches. No version, private mode or corrupt data: silently use the network.
+const CARS_KEY = 'rm-cars';
+const siteVersion = () => document.documentElement.dataset.v || '';
+const readCachedMakes = (v: string): Make[] | null => {
+  if (!v) return null;
+  try {
+    const raw = localStorage.getItem(CARS_KEY);
+    if (!raw) return null;
+    const c = JSON.parse(raw) as { v?: unknown; makes?: unknown };
+    return c && c.v === v && Array.isArray(c.makes) ? (c.makes as Make[]) : null;
+  } catch { return null; }
+};
+const storeMakes = (v: string, m: Make[]) => {
+  if (!v) return;
+  try { localStorage.setItem(CARS_KEY, JSON.stringify({ v, makes: m })); } catch { /* private mode or full */ }
+};
 const loadMakes = () =>
-  (makes ??= fetch('/api/cars', { headers: { Accept: 'application/json' } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((d: { makes: Make[] }) => d.makes)
-    .catch((e) => { makes = null; throw e; }));
+  (makes ??= (() => {
+    const v = siteVersion();
+    const cached = readCachedMakes(v);
+    if (cached) return Promise.resolve(cached);
+    return fetch('/api/cars', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { makes: Make[] }) => { storeMakes(v, d.makes); return d.makes; });
+  })().catch((e) => { makes = null; throw e; }));
 
 if (dlg && typeof dlg.showModal === 'function') {
   const form = dlg.querySelector<HTMLFormElement>('[data-car-form]')!;

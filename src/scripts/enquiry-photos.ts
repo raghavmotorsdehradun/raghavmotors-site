@@ -33,8 +33,8 @@ export async function shrinkPhoto(file: File | Blob): Promise<Shrunk> {
     dec = await p.decodeFile(file);
   } catch (e) {
     throw new Error(e instanceof p.PhotoError && e.code === 'heic'
-      ? 'We could not open that photo. Pick it from Photos or take it again.'
-      : 'We could not open that file as a photo. Try a JPEG, PNG or HEIC photo.');
+      ? "We couldn't open that photo. Pick it from Photos or take it again."
+      : "We couldn't open that file as a photo. Try a JPEG, PNG or HEIC photo.");
   }
   let working: HTMLCanvasElement | null = null;
   try {
@@ -58,7 +58,7 @@ export async function shrinkPhoto(file: File | Blob): Promise<Shrunk> {
             // This browser cannot encode WebP (it hands back PNG): use JPEG from here on.
             useWebp = false;
             blob = await toBlob(c, 'image/jpeg', q);
-            if (!blob || blob.type !== 'image/jpeg') throw new Error('This phone could not shrink the photo. Try another photo.');
+            if (!blob || blob.type !== 'image/jpeg') throw new Error("This phone couldn't shrink the photo. Try another photo.");
           }
           if (blob && blob.size <= BYTE_CEILING) {
             return { blob, ext: useWebp ? 'webp' : 'jpg', width: w, height: h, fromBytes: file.size };

@@ -61,6 +61,41 @@ def _largest_parts(a: np.ndarray, keep_ratio=0.04) -> np.ndarray:
     return a * keep_mask
 
 
+def _drop_insets(rgb: np.ndarray, a: np.ndarray) -> tuple[np.ndarray, bool]:
+    """Catalogue shots of black floor mats often carry a small colour render of the car in a lower
+    corner. When most of the product is dark and neutral (several mat pieces) and a separate colourful
+    or bright piece sits in the lower part of the picture, that piece is an inset, not the product."""
+    lab, n = ndi.label(a > 0.5)
+    if n < 2:
+        return a, False
+    hsv = np.asarray(Image.fromarray(rgb).convert("HSV"), np.float32) / 255
+    ys, _ = np.where(lab > 0)
+    top, bot = ys.min(), ys.max()
+    neutral, colour = [], []
+    for i, sl in enumerate(ndi.find_objects(lab), start=1):
+        m = lab[sl] == i
+        size = int(m.sum())
+        if size < 0.01 * (lab > 0).sum():
+            continue
+        s = hsv[sl][..., 1][m].mean()
+        bright = (hsv[sl][..., 2][m] > 0.6).mean()
+        (neutral if s < 0.08 and bright < 0.06 else colour).append((i, size, sl))
+    if not neutral or not colour:
+        return a, False
+    if sum(c[1] for c in neutral) < (0.6 if len(neutral) >= 2 else 2.0) * sum(c[1] for c in colour):
+        return a, False
+    lower = [c for c in colour if c[2][0].start >= top + 0.45 * (bot - top)]
+    if len(lower) != len(colour):
+        return a, False
+    if len(neutral) == 1:  # one dark product and one bright picture: only when the picture is clearly a render
+        for i, size, sl in lower:
+            m = lab[sl] == i
+            if hsv[sl][..., 1][m].mean() < 0.25 and (hsv[sl][..., 2][m] > 0.6).mean() < 0.25:
+                return a, False
+    keep = ndi.binary_dilation(np.isin(lab, [c[0] for c in neutral]), iterations=4)
+    return a * keep, True
+
+
 def _white_matte(rgb: np.ndarray, thr: int) -> np.ndarray:
     h, w, _ = rgb.shape
     whiteish = (rgb >= thr).all(axis=2)
@@ -98,6 +133,15 @@ def _edge_flags(alpha: np.ndarray, cfg, clean_source=False) -> list[str]:
 
 
 def cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
+    co = _cut_out(im, cfg, cache_dir)
+    a, dropped = _drop_insets(co.rgb, co.alpha)
+    if dropped:
+        co.alpha = a
+        co.flags.append("inset picture (car render) removed")
+    return co
+
+
+def _cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
     # work size
     long_side = max(im.size)
     if long_side > cfg.work_max_side:

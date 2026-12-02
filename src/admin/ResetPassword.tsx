@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
-import { getAdminData, IS_DEMO } from './data';
-import type { AdminData } from './data/types';
+import { getStore, IS_DEMO } from './store';
+import type { AdminStore } from './store/types';
 import { Field, Notice, Spinner } from './ui';
 
 /** Opened from an invite or "forgot password" email: set a new password, then go to /admin. */
 export default function ResetPassword() {
-  const [data, setData] = useState<AdminData | null>(null);
+  const [data, setData] = useState<AdminStore | null>(null);
   const [state, setState] = useState<'wait' | 'form' | 'expired' | 'done'>('wait');
   const [pw, setPw] = useState('');
   const [pw2, setPw2] = useState('');
@@ -14,7 +14,7 @@ export default function ResetPassword() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    getAdminData().then(async (d) => { setData(d); setState((await d.auth.waitForRecoverySession()) ? 'form' : 'expired'); }).catch(() => setState('expired'));
+    getStore().then(async (d) => { setData(d); setState((await d.auth.waitForRecoverySession()) ? 'form' : 'expired'); }).catch(() => setState('expired'));
   }, []);
 
   async function submit(e: Event) {

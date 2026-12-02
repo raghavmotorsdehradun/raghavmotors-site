@@ -12,15 +12,10 @@ CATALOGUE = Path(__file__).resolve().parent.parent
 @dataclass
 class Config:
     # canvas
-    bg_color: str = "#EDEDEB"        # neutral light studio grey (site tiles are light on a dark site)
-    bg_vignette: float = 0.025       # 0 = flat; slight light falloff to the corners (fraction of lightness)
+    # the look itself (backdrop, framing, shadow) lives in src/lib/photo-style.json, shared with the admin
+    bg_color: str = "#EDEDEB"        # only used for flattening transparent sources before the cut-out
     size_large: int = 1200
     size_small: int = 400
-    fill: float = 0.80               # product occupies this share of the long side
-    lift: float = 0.012              # product raised by this share of canvas so shadow has room
-    # shadow
-    shadow_contact_opacity: float = 0.34
-    shadow_ambient_opacity: float = 0.20
     # encoding
     webp_quality: int = 82
     # fetch
@@ -50,7 +45,11 @@ class Config:
         d = asdict(self)
         for k in ("products", "out_dir", "cache_dir", "request_delay_s", "user_agent", "respect_robots"):
             d.pop(k)
-        return hashlib.sha1(json.dumps(d, sort_keys=True).encode()).hexdigest()[:10]
+        # the shared look (src/lib/photo-style.json) and the processing code also change pixels
+        here = Path(__file__).parent
+        extra = (CATALOGUE.parent / "src" / "lib" / "photo-style.json").read_bytes() \
+            + (here / "compose.py").read_bytes() + (here / "cutout.py").read_bytes()
+        return hashlib.sha1(json.dumps(d, sort_keys=True).encode() + extra).hexdigest()[:10]
 
     def rgb(self) -> tuple[int, int, int]:
         h = self.bg_color.lstrip("#")

@@ -32,6 +32,12 @@ export const delivery = {
   short: 'Across Dehradun, and further on request.',
 } as const;
 
+/** Footer line: where parts go, built from `delivery` (never retyped). */
+export const deliveryLine = `${delivery.localText} Sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`;
+
+/** Genuine company parts and many brands, budget to premium (owner's wording, 1 Dec 2026). */
+export const rangeLine = 'Genuine company parts and many other brands, from budget to premium.';
+
 /**
  * What the shop does besides selling parts. Parts stay the core of the site:
  * show these as a short, quiet list, never as a product section. `text` only where the owner
@@ -39,17 +45,17 @@ export const delivery = {
  * `short` is the home tile line: keep it to two lines on a 360 px phone (about 34 characters).
  */
 export const services = [
-  { name: 'Accessories and car care products', text: 'Mats, rain visors, horns and car care.', short: 'Mats, visors, horns, car care.' },
-  { name: 'Battery change and replacement', text: 'Amaron and Exide batteries, changed for you.', short: 'Amaron and Exide, fitted for you.' },
-  { name: 'Service and maintenance', text: 'Oil and filter changes, brakes and regular servicing.', short: 'Oil, filters, brakes, servicing.' },
-  { name: 'Denting and painting', text: 'Dent repair and paintwork after a scrape or knock.', short: 'Dents and paint after a knock.' },
-  { name: 'Roadside help', text: 'A mechanic and the parts needed when your car is stuck.', short: 'Mechanic and parts on the spot.' },
+  { name: 'Accessories and car care products', slug: 'accessories', text: 'Mats, rain visors, horns and car care.', short: 'Mats, visors, horns, car care.' },
+  { name: 'Battery change and replacement', slug: 'battery-replacement', text: 'Amaron and Exide batteries, changed for you.', short: 'Amaron and Exide, fitted for you.' },
+  { name: 'Service and maintenance', slug: 'car-service', text: 'Oil and filter changes, brakes and regular servicing.', short: 'Oil, filters, brakes, servicing.' },
+  { name: 'Denting and painting', slug: 'denting-painting', text: 'Dent repair and paintwork after a scrape or knock.', short: 'Dents and paint after a knock.' },
+  { name: 'Roadside help', slug: 'roadside-help', text: 'A mechanic and the parts needed when your car is stuck.', short: 'Mechanic and parts on the spot.' },
 ] as const;
 
 /** Jump start (owner, 28 Nov 2026). "Starts at ₹600" is the ONLY price allowed on the site, and only on /jump-start. */
 export const jumpStart = {
   pointer: 'Jump start help, 24x7, anywhere in Dehradun.',
-  availability: 'Available 24x7',
+  availability: '24x7',
   coverage: 'All of Dehradun',
   price: 'Starts at ₹600',
 } as const;

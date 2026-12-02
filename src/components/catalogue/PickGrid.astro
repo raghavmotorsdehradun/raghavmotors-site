@@ -23,7 +23,7 @@ interface Props { items: Pick[]; label: string; size?: 'lg' | 'sm' }
 const { items, label, size = 'lg' } = Astro.props;
 const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
 ---
-<ul class:list={['picks', size]} role="list" aria-label={label}>
+<ul class:list={['picks', size]} role="list" data-enter={size === 'lg' ? '' : undefined} aria-label={label}>
   {items.map((p) => (
     <li>
       <a class:list={['pick', { all: p.all, 'has-img': !!(p.img || p.artSlug) }]} href={p.href}>
@@ -65,13 +65,28 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   .sm .pick { min-height: 56px; flex-direction: row; align-items: center; padding: 8px 36px 8px 12px; background: var(--surface-1) var(--grad-panel); }
   .sm .name { font-size: 15px; padding-right: 0; }
   .sm .meta { margin-left: auto; font-size: 12px; }
+  /* small phones: name above the count, and a make name is never broken in the middle of a word */
+  @media (max-width: 479.98px) {
+    .sm .pick { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+    .sm .name { overflow-wrap: break-word; }
+    .sm .meta { margin-left: 0; }
+  }
   .sm .pick :global(.go) { top: 50%; margin-top: -9px; }
   @media (hover: hover) {
     .pick:hover { border-color: var(--accent-line); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
     .pick:hover :global(.go) { color: var(--accent); transform: translateX(3px); }
     .pick:hover .art { transform: translateY(-3px); }
   }
+  .count { white-space: nowrap; }
   .pick:active { background: var(--surface-3); }
+  /* small phones: the picture is smaller and the tile taller, so the name never runs under it and the count stays on one line */
+  @media (max-width: 479.98px) {
+    .lg .pick.has-img { min-height: 124px; }
+    .pick .art { right: 8px; bottom: 8px; }
+    .pick .art :global(svg) { height: 46px; max-width: 54px; }
+    .pick img { width: 46px; height: 46px; right: 8px; bottom: 8px; }
+    .pick.has-img .meta { padding-right: 54px; }
+  }
   @media (min-width: 768px) {
     .picks.lg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .picks.sm { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

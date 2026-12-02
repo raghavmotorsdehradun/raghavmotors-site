@@ -1,0 +1,11 @@
+Self-hosted files used by the admin photo tool (src/admin/photos/uniform.ts)
+
+isnet-u8.part0..2 + isnet-u8.json
+  IS-Net "isnet-general-use" (DIS, Highly Accurate Dichotomous Image Segmentation, Qin et al.), Apache-2.0,
+  as distributed with rembg (danielgatis/rembg, MIT). Conv weights converted to uint8 with onnxruntime dynamic
+  quantisation; the six side-output convolutions stay float32. The three parts are joined and checked against
+  the sha256 values in isnet-u8.json before use. Rebuild: src/admin/photos/test-harness/uniform/model-tools/.
+
+ort/ort-wasm-simd-threaded.{mjs,wasm}
+  onnxruntime-web 1.31.1 (MIT), copied from node_modules/onnxruntime-web/dist. Update both files together
+  with the npm package.

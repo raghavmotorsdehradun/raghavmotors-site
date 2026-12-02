@@ -1,0 +1,43 @@
+{
+  "_about": "One product-photo look for the whole site. Read by the catalogue pipeline (catalogue/imagepipe) and by the admin upload (src/admin/photos/uniform.ts), so photos built in either place match. Change a number here, then rebuild: python -m imagepipe assets --force && python -m imagepipe publish (in catalogue/). Sizes are shares of the square canvas side.",
+  "version": 2,
+  "canvas": {
+    "full": 1200,
+    "thumb": 400
+  },
+  "backdrop": {
+    "top": "#F1F1EE",
+    "bottom": "#E2E1DD",
+    "spot": 0.045,
+    "spot_y": 0.42,
+    "spot_radius": 0.62,
+    "vignette": 0.05
+  },
+  "frame": {
+    "max_w": 0.82,
+    "max_h": 0.78,
+    "max_area": 0.42,
+    "centre_y": 0.46,
+    "max_upscale": 4.0
+  },
+  "shadow": {
+    "contact_opacity": 0.42,
+    "contact_width": 0.01,
+    "floor_opacity": 0.26,
+    "floor_squash": 0.1,
+    "floor_blur": 0.018,
+    "floor_drop": 0.006,
+    "drop_opacity": 0.1,
+    "drop_offset": 0.022,
+    "drop_blur": 0.03,
+    "max_darkness": 0.62
+  },
+  "edges": {
+    "defringe_px": 3,
+    "alpha_low": 0.1,
+    "alpha_high": 0.9
+  },
+  "encode": {
+    "webp_quality": 82
+  }
+}

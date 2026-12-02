@@ -8,8 +8,8 @@
 import FitTable from './FitTable.astro';
 import type { ProductDetail } from '../../lib/data/types';
 import type { specRows } from '../../lib/specs';
-interface Props { p: ProductDetail; specs: ReturnType<typeof specRows> }
-const { p, specs } = Astro.props;
+interface Props { p: ProductDetail; specs: ReturnType<typeof specRows>; /** "make/model" slugs that have a /cars page with parts */ linkable?: string[] }
+const { p, specs, linkable = [] } = Astro.props;
 
 // Car makers' own numbers arrive as "TOYOTA 90919-01164": grouped by maker; the rest are plain numbers.
 const MAKER_NAMES: Record<string, string> = {
@@ -49,6 +49,7 @@ const first = tabs[0]?.id;
             <span>{t.label}</span>{t.count && <span class="n">{t.count}</span>}
           </button>
         ))}
+        <span class="ink" aria-hidden="true" data-ink></span>
       </div>
     </div>
 
@@ -68,7 +69,7 @@ const first = tabs[0]?.id;
 
     {tabs.some((t) => t.id === 'fits') && (
       <div class="panel" role="tabpanel" id="fits" aria-labelledby="tab-fits" tabindex="0" hidden={first !== 'fits' ? 'until-found' : undefined} data-panel="fits">
-        <FitTable fitments={p.fitments} universal={p.isUniversal} bare />
+        <FitTable fitments={p.fitments} universal={p.isUniversal} linkable={linkable} bare />
       </div>
     )}
 
@@ -93,9 +94,21 @@ const first = tabs[0]?.id;
   /* The tab bar: full width on a phone, sticks under the header while its panel scrolls by. */
   .bar {
     position: sticky; top: var(--header-h); z-index: 3; background: var(--bg);
+    transition: top var(--dur) var(--ease-out);
     margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-bottom: 1px solid var(--line-strong);
   }
-  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  :global(html.hdr-hidden) .bar { top: var(--safe-top); }
+  .tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  /* sliding underline (part-tabs.ts measures it on start / click / resize); without JS each tab keeps its own */
+  .ink { display: none; }
+  .tabs.has-ink .ink {
+    display: block; position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--accent); pointer-events: none;
+    transform-origin: 0 0; transform: translate3d(var(--ix, 0px), 0, 0) scaleX(var(--iw, 0));
+  }
+  .tabs.has-ink.ink-go .ink { transition: transform 380ms var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)); }
+  .tabs.has-ink .tab::after { display: none; }
+  .panel.pn-in { animation: pn-in var(--dur) var(--ease-out) both; }
+  @keyframes pn-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     position: relative; flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -130,14 +143,16 @@ const first = tabs[0]?.id;
   .pnl { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
   .pnl li { font-variant-numeric: var(--num); overflow-wrap: anywhere; }
   @media (max-width: 380px) { .tab { padding: 0 8px; font-size: 15px; } .specs > div { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .tab::after { transition: none; } }
+  /* 320 to 339: all three tabs ("Details", "Fits cars 12", "Part numbers 4") fit the row */
+  @media (max-width: 339px) { .tabs { gap: 0; } .tab { padding: 0 5px; gap: 4px; font-size: 14px; } .n { min-width: 18px; padding: 1px 4px; font-size: 11px; } }
+  @media (prefers-reduced-motion: reduce) { .tab::after, .bar { transition: none; } .tabs.has-ink.ink-go .ink { transition: none; } .panel.pn-in { animation: none; } }
 
   /* Wide screens: the bar sits in the page, the panels get room (text beside the spec table). */
   @media (min-width: 900px) {
     .bar { position: static; margin-inline: 0; padding-inline: 0; }
     .tabs { gap: 36px; }
     .tab { flex: 0 0 auto; padding: 0 2px; font-size: 17px; min-height: 56px; }
-    .panel { padding-top: 28px; min-height: 220px; }
+    .panel { padding-top: 28px; }
     .details .desc { font-size: 17px; margin-bottom: 28px; }
     .details .specs { columns: 2; column-gap: 56px; }
     .details .specs > div { break-inside: avoid; }

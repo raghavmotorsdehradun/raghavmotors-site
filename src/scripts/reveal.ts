@@ -7,6 +7,8 @@
  *  - inside each revealed block, its items (category bins, product cards and rows, children of
  *    [data-stagger]) cascade in one after another (.rv-kid, --si = index, capped), its section
  *    title rises out of a mask and a lime full stop (.accent) lands last. CSS: motion.css.
+ *  - .sec-head hairlines draw in from the left (.hl-in when already on screen, else with their block).
+ *  (The page entrance on non-home pages is pure CSS in motion.css, keyed off html.js and [data-enter].)
  * Content is fully visible without JS (the hidden state only exists once this runs). CSS: motion.css.
  */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,6 +42,14 @@ document
     if (el.getBoundingClientRect().top < vh * 0.92) return; // already in view: leave it alone
     add(el);
   });
+
+// ---- section-head hairlines: heads already on screen draw in now; heads in a revealed block draw with it (CSS) ----
+if (!reduce) {
+  document.querySelectorAll<HTMLElement>('main .sec-head').forEach((h) => {
+    if (pick.some((p) => p.contains(h))) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('hl-in')));
+  });
+}
 
 if (pick.length) {
   if (!('IntersectionObserver' in window) || reduce) {

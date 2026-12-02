@@ -19,6 +19,9 @@ import { getData } from '../lib/data';
 import { altPhone, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
+import { jumpStartSchema } from '../components/seo/schema';
+import Faq from '../components/seo/Faq.astro';
+import { faqPage, type Faq as FaqItem } from '../content/seo-copy';
 
 const data = getData();
 const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
@@ -43,15 +46,22 @@ const submitted = sp.has('make') || sp.has('area') || sp.has('model');
 const FUEL_ICON = { Petrol: 'pump', Diesel: 'drop', CNG: 'cylinder', Hybrid: 'leaf', EV: 'plug' } as const;
 const facts = [
   { label: 'Hours', value: jumpStart.availability, icon: 'clock' },
-  { label: 'Where', value: jumpStart.coverage, icon: 'pin' },
-  { label: 'Charges', value: jumpStart.price, icon: 'bolt' },
+  { label: 'Area', value: jumpStart.coverage, icon: 'pin' },
+  { label: 'Charge', value: jumpStart.price, icon: 'bolt' },
 ] as const;
+const faqs: FaqItem[] = [
+  { q: 'Do you give jump starts at night?', a: `Yes. Jump start help is available 24x7, day and night.` },
+  { q: 'Which areas do you cover?', a: `${jumpStart.coverage}.` },
+  { q: 'How much does a jump start cost?', a: `${jumpStart.price}.` },
+  { q: 'What should I send?', a: `Send your car model and your location on WhatsApp, as the form above asks. You can also call the shop.` },
+];
 ---
 <Base
   showBar={false}
   settings={settings}
-  title="Jump start help in Dehradun"
-  description={`Jump start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  title="Jump start in Dehradun, 24x7"
+  description={`Car won't start? Jump start help anywhere in Dehradun, 24x7, from ₹600. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  jsonLd={[jumpStartSchema(routes.jumpStart), faqPage(faqs)]}
   headerTapSource="jump_start"
 >
   <div class="wrap head">
@@ -68,6 +78,7 @@ const facts = [
       method="get"
       action={`${routes.jumpStart}#send`}
       class="form"
+      data-enter
       data-jump-form
       data-wa={settings.whatsapp}
     >
@@ -77,7 +88,7 @@ const facts = [
             <div class="field">
               <label class="field-label" for="make">Car make</label>
               <select id="make" name="make" class="input sel">
-                <option value="">Choose make</option>
+                <option value="">Make</option>
                 {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
                 <option value="Other" selected={f.make === 'Other'}>Other</option>
               </select>
@@ -145,6 +156,7 @@ const facts = [
       </div>
     </form>
   </div>
+  <Faq items={faqs} />
   <script>import '../scripts/jump-start';</script>
 </Base>
 <style>
@@ -227,9 +239,9 @@ const facts = [
 
   /* Details: name and mobile side by side, email under them. */
   :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
-  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; }
-  /* A wrapped "(optional)" label must not push its box lower than its neighbour's. */
-  :global(.fstep.you) :global(.enq-field) { justify-content: flex-end; }
+  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; align-items: start; }
+  /* Top-aligned: a wrapped label or an error never moves a box relative to its neighbour. */
+  :global(.fstep.you) :global(.enq-field) { justify-content: flex-start; }
   :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
 
   .send-step :global(.fstep-body) { gap: 12px; }
@@ -260,5 +272,6 @@ const facts = [
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 20px; align-items: start; padding-block: 24px 64px;
     }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
   }
 </style>
