@@ -1,0 +1,70 @@
+/*
+ * Scroll-linked imagery, depth and pointer light (premium motion pass, package C).
+ * Script: src/scripts/scroll-fx.ts. Everything here is transform / opacity, plus clip-path on a
+ * few large elements only. Hidden start states exist only after the script has armed an element
+ * (.fx-arm / .fx-t), so nothing is hidden without JS. All of it is off under reduced motion.
+ */
+:root {
+  /* tuning in one place */
+  --fx-clip: 8%;                 /* image unveil: inset it starts from */
+  --fx-zoom: 1.08;               /* image unveil: scale it settles from */
+  --fx-light: color-mix(in srgb, var(--accent, #d4f542) 17%, transparent); /* pointer light */
+  --fx-echo-line: rgba(242, 240, 235, 0.055);                               /* outlined big type */
+}
+
+/* ---- pointer light: soft lime highlight that follows the cursor over tiles (desktop mouse only) ---- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-light] { position: relative; }
+  [data-light]::before {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--fx-light), transparent 72%);
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  [data-light]:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- image unveil: clip-path inset + scale of the photo inside ---- */
+  @keyframes fx-unveil { from { clip-path: inset(var(--fx-clip)); } to { clip-path: inset(0); } }
+  @keyframes fx-zoom { from { scale: var(--fx-zoom); } to { scale: 1; } }
+  @keyframes fx-curtain { from { clip-path: inset(0 6% 0 6%); } to { clip-path: inset(0); } }
+
+  /* armed below the fold by the script, released when it scrolls in */
+  .js [data-img-reveal].fx-arm:not(.fx-in) .stage { clip-path: inset(var(--fx-clip)); }
+  .js [data-img-reveal].fx-arm:not(.fx-in) .stage img { scale: var(--fx-zoom); }
+  .js [data-img-reveal].fx-in .stage { animation: fx-unveil var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) calc(var(--fx-i, 0) * 80ms) backwards; }
+  .js [data-img-reveal].fx-in .stage img { animation: fx-zoom var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) calc(var(--fx-i, 0) * 80ms) backwards; }
+
+  /* the workshop band opens like a curtain */
+  .js [data-fx-panel].fx-arm:not(.fx-in) { clip-path: inset(0 6% 0 6%); }
+  .js [data-fx-panel].fx-in { animation: fx-curtain var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) backwards; }
+
+  /* product page: the main photo unveils on arrival. Not when the card-to-photo morph is
+     playing (that is already the entrance), so the morph target is never clipped. */
+  .js .gallery[data-img-reveal='load'] .track { animation: fx-unveil var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) backwards; }
+  .js .gallery[data-img-reveal='load'] .slide:first-child img { animation: fx-zoom var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) backwards; }
+  :root:active-view-transition .gallery[data-img-reveal='load'] :is(.track, .slide:first-child img) { animation: none; }
+
+  /* ---- listing grids: tiles that start below the fold rise in by column ---- */
+  .js .fx-t:not(.fx-in) { opacity: 0; transform: translate3d(0, 18px, 0); }
+  .js .fx-t { transition: opacity var(--dur-reveal, 600ms) var(--ease-out), transform 700ms var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)); transition-delay: calc(var(--si, 0) * 60ms); }
+  .js .fx-t.fx-in { transition-delay: calc(var(--si, 0) * 60ms); }
+}
+
+/* ---- big outlined type that drifts sideways through the long quiet bands (wide screens) ---- */
+[data-fx-echo] { position: relative; isolation: isolate; }
+.fx-echo {
+  display: none; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.fx-echo > span {
+  position: absolute; left: 0; top: 50%; translate: 0 -50%; white-space: nowrap; will-change: transform;
+  font-family: var(--font-sans); font-stretch: var(--wd-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(180px, 21vw, 320px); line-height: 0.8; letter-spacing: 0.005em;
+  color: transparent; -webkit-text-stroke: 1px var(--fx-echo-line);
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fx-echo { display: block; } }
+
+/* ---- count-up numbers ---- */
+[data-count] { font-variant-numeric: tabular-nums; display: inline-block; }
