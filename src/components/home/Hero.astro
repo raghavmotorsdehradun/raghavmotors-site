@@ -163,7 +163,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
             <li class:list={['lab', { 'no-c': r.xC === null }]} data-lab={r.n} data-x={(r.x / VB.w).toFixed(4)}
                 style={`--xd:${pctX(r.xD)}%;--yd:${pctY(ROW_D)}%;--xc:${pctX(r.xC ?? r.xD)}%;--yc:${pctY(r.rowC)}%;--k:${r.n}`}>
               <a href={routes.category(r.slug)} aria-label={r.name}>
-                <span class="nm">{r.short}</span>
+                <span class="nm"><span class="nm-s">{r.short}</span><span class="nm-f" aria-hidden="true">{r.name}</span></span>
               </a>
             </li>
           ))}
@@ -185,7 +185,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   <!-- Desktop only (1024+): three shop facts along the foot of the hero, over the reflection,
        so the space under the words is not empty. Replaces the hours line in the copy there. -->
   <ul class="facts wrap" aria-label="At the shop">
-    <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text}</span></li>
+    <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text.replace(/^Open\s+/i, '')}</span></li>
     <li><span class="fk">Parts 24x7</span><span class="fv">{s.supply_note}</span></li>
     <li><span class="fk">Delivery</span><span class="fv">{delivery.short.replace(/\.$/, '')}</span></li>
   </ul>
@@ -342,6 +342,10 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .lab.lit .nm { color: var(--accent); }
   .nm { transition: color 0.3s; }
   .nm { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
+  .nm-f { display: none; }
+  /* tablets and small laptops (two staggered rows) have room for the names the rest of the site uses;
+     phones and the one-row desktop layout keep the short form */
+  @media (min-width: 768px) and (max-width: 1199px) { .nm { max-width: none; } .nm-s { display: none; } .nm-f { display: inline; } }
   .lab a:hover .nm, .lab a:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
   /* the scan line: a lime hairline that crosses the drawing (moved by home-motion.ts) */
@@ -424,11 +428,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
      under the copy block (--copy-h is its measured height with a margin) plus half the plate. */
   @media (min-width: 768px) and (max-width: 1023px) {
     .hero {
-      --copy-h: 440px;
+      --copy-h: 400px;
       --pw: min(66vw, 560px); --pl: calc((100% - var(--pw)) / 2);
       --cx: 50%;
       --g: calc(var(--header-h) + 72px + var(--copy-h) + 16px + var(--pw) / 2);
-      height: calc(var(--g) + 150px);
+      height: calc(var(--g) + 130px);
     }
     .light { background:
       linear-gradient(to bottom, rgba(11, 11, 12, 0.55) 0%, transparent 22%, transparent 72%, rgba(11, 11, 12, 0.9) 100%),

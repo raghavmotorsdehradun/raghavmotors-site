@@ -21,6 +21,6 @@ export const NAV = [
   { href: routes.cars, label: 'Shop by car' },
   { href: routes.request, label: 'Request a part' },
   { href: routes.workshops, label: 'Workshops and garages' },
-  { href: routes.jumpStart, label: 'Jump start help' },
+  { href: routes.jumpStart, label: 'Jump start' },
   { href: routes.contact, label: 'About and contact' },
 ] as const;

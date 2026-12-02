@@ -116,7 +116,7 @@ const help = [
     padding-top: 8px; border-top: 1px solid var(--line); min-width: 0;
   }
   .wordmark { display: none; text-decoration: none; }
-  .base-logo { display: inline-flex; margin-right: auto; }
+  .base-logo { display: inline-flex; align-items: center; min-height: var(--target); margin-right: auto; }
   .base-logo :global(.logo) { height: 26px; }
   .wordmark :global(.logo) { height: 32px; }
   .line { display: none; margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; white-space: nowrap; }
@@ -163,7 +163,12 @@ const help = [
     .base { margin-top: 20px; padding-top: 4px; padding-bottom: 12px; }
     .base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
   }
-  @media (min-width: 1024px) {
+  /* 768 to 1199: two rows (brand, Shop, Help / Visit, Call), so no link column is squeezed and wraps */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .brand { grid-column: span 2; }
+    .grid.no-facts .brand { grid-column: auto; }
+  }
+  @media (min-width: 1200px) {
     .grid { grid-template-columns: minmax(290px, 1.35fr) 0.8fr 0.95fr minmax(190px, 1.5fr) 1.1fr; gap: 36px; }
     .grid.no-facts { grid-template-columns: minmax(290px, 2fr) 1fr 1fr; }
     .brand, .visit, .reach { grid-column: auto; }
