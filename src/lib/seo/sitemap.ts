@@ -6,6 +6,7 @@
 import { getData } from '../data';
 import { absoluteUrl } from '../config';
 import { routes } from '../routes';
+import { services } from '../../content/shop';
 
 export const SITEMAPS = ['pages', 'categories', 'cars', 'brands', 'parts'] as const;
 export type SitemapName = (typeof SITEMAPS)[number];
@@ -26,7 +27,7 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
   const data = getData();
   switch (name) {
     case 'pages':
-      return [routes.home, routes.categories, routes.cars, routes.brands, routes.jumpStart, routes.delivery, routes.workshops, routes.request, routes.contact].map((path) => ({ path }));
+      return [routes.home, routes.categories, routes.cars, routes.brands, routes.jumpStart, routes.services, ...services.filter((x) => x.slug !== 'accessories').map((x) => routes.service(x.slug)), routes.delivery, routes.workshops, routes.request, routes.contact].map((path) => ({ path }));
     case 'categories': {
       const tree = await data.getCategoryTree();
       return tree.flatMap((c) => [{ path: routes.category(c.slug) }, ...c.children.map((k) => ({ path: routes.category(k.slug) }))]);

@@ -4,7 +4,7 @@ import { absoluteUrl } from '../lib/config';
 import { routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
-import { story, delivery, rangeLine, jumpStart } from '../content/shop';
+import { story, delivery, rangeLine, jumpStart, services } from '../content/shop';
 import { googleRating, justdial } from '../content/reviews';
 
 export const prerender = false;
@@ -50,7 +50,8 @@ export const GET: APIRoute = async () => {
     `- Phone and WhatsApp: ${displayPhone(s.phone)}${alt ? ` (second number for calls: ${displayPhone(alt)})` : ''}`,
     `- WhatsApp chat: ${waHref(s.whatsapp, GENERAL_MESSAGE)}`,
     `- Hours: ${s.hours_text}. Help 24x7 on call or WhatsApp.`,
-    `- Sells: car spare parts, car accessories, car care products and car batteries (batteries fitted for you). Mainly for cars (four-wheelers).`,
+    `- Sells: car spare parts, car accessories, car care products and car batteries. Mainly for cars (four-wheelers).`,
+    `- Services: ${services.map((x) => `${x.name} (${x.text.replace(/\.$/, '')})`).join('; ')}.`,
     `- Jump start: ${jumpStart.pointer} ${jumpStart.price}.`,
     `- Delivery: ${delivery.localText} Parts sent to ${towns}. ${delivery.otherText}`,
     `- Story: ${story.long}`,
@@ -66,6 +67,8 @@ export const GET: APIRoute = async () => {
     link('All categories', routes.categories, 'every kind of part, with part numbers and the cars each fits'),
     link('Shop by car', routes.cars, 'pick the make and model to see parts that fit'),
     link('Brands', routes.brands),
+    link('Services', routes.services),
+    ...services.filter((x) => x.slug !== 'accessories').map((x) => `  ${link(x.name, routes.service(x.slug), x.text)}`),
     link('Jump start', routes.jumpStart, jumpStart.pointer),
     link('Delivery areas', routes.delivery),
     link('Workshops and garages', routes.workshops, 'parts lists for mechanics and garages'),

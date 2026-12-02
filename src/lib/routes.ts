@@ -18,6 +18,9 @@ export const routes = {
   brand: (slug: string) => `/brands/${slug}`,
   /** Where parts are delivered and sent (SEO package). */
   delivery: '/delivery',
+  /** Service pages (SEO package). */
+  services: '/services',
+  service: (slug: string) => `/services/${slug}`,
   admin: '/admin',
 } as const;
 
@@ -27,6 +30,7 @@ export const NAV = [
   { href: routes.request, label: 'Request a part' },
   { href: routes.workshops, label: 'Workshops and garages' },
   { href: routes.jumpStart, label: 'Jump start' },
+  { href: routes.services, label: 'Car services' },
   { href: '/delivery', label: 'Delivery areas' },
   { href: routes.contact, label: 'About and contact' },
 ] as const;
