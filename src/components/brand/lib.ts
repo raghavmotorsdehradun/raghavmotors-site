@@ -1,8 +1,9 @@
 /** Brand page helpers. routes.brands / routes.brand live in src/lib/routes.ts (lead-owned); these mirror them until merged. */
 import type { BrandRow, DataSource } from '../../lib/data/types';
 
-export const brandsPath = '/brands';
-export const brandPath = (slug: string) => `/brands/${slug}`;
+import { routes } from '../../lib/routes';
+export const brandsPath = routes.brands;
+export const brandPath = routes.brand;
 
 /** Brands with at least one product, with their part count, in the order of the brand list. */
 export async function brandsWithParts(data: DataSource, brands: BrandRow[]): Promise<{ brand: BrandRow; count: number }[]> {

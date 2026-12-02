@@ -58,7 +58,7 @@ const spec = {
     name: 'category', label: 'Category', allLabel: 'All categories', value: cat?.slug ?? '',
     options: [
       ...(cat && cat.parent_id ? [{ value: cat.slug, label: cat.name, count: null }] : []),
-      ...tree.map((c) => ({ value: c.slug, label: c.name, count: countable ? (facets.tops[c.id] ?? 0) : null })),
+      ...tree.map((c) => ({ value: c.slug, label: c.name, count: countable ? ((facets.tops as Record<string, number>)[c.id] ?? 0) : null })),
     ],
   },
   brands: {

@@ -100,7 +100,7 @@ if (p && carCounts) {
       <div class="info">
         <section class="head" aria-labelledby="pname">
           <p class="crumb">
-            {p.brand && (brandSlug ? <a class="brandlink" href={`/brands/${brandSlug}`}>{p.brand}</a> : <span>{p.brand}</span>)}
+            {p.brand && (brandSlug ? <a class="brandlink" href={routes.brand(brandSlug)}>{p.brand}</a> : <span>{p.brand}</span>)}
             {p.brand && <span aria-hidden="true"> · </span>}
             <a href={routes.category(p.category.slug)}>{p.category.name}</a>
           </p>
