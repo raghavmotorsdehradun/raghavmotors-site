@@ -14,7 +14,7 @@
 .ld-chip { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px solid var(--accent-line); background: var(--tint-lime); padding: 2px 4px 2px 12px; font-size: 14px; color: var(--text); }
 .ld-more { display: grid; justify-items: center; }
 
-.ld-list { list-style: none; margin: 0; padding: 0 16px; }
+body.a-app .ld-list { list-style: none; margin: 0; padding: 0 16px; }
 .ld-item { border-bottom: 1px solid var(--line); padding: 4px 0 10px; display: grid; gap: 2px; }
 .ld-main { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 0 4px; color: var(--text); text-decoration: none; text-align: left; min-width: 0; background: transparent; border: 0; width: 100%; cursor: pointer; }
 .ld-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -65,7 +65,7 @@
 .ld-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .ld-lightbox-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); color: var(--text); font-size: 14px; }
 @media (min-width: 900px) {
-  .ld-filters, .ld-list { padding-inline: 0; }
+  .ld-filters, body.a-app .ld-list { padding-inline: 0; }
   .ld-detail { padding-inline: 0; }
   .ld-hdr { padding-inline: 0; }
 }

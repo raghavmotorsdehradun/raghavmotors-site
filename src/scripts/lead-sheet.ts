@@ -45,7 +45,9 @@ if (root && triggers.length) {
   for (const t of triggers) t.removeAttribute('data-tap');
   const fireTap = (t: HTMLAnchorElement) => {
     const s = t.dataset.source as EnquirySource | undefined;
-    trackTap('whatsapp', s ?? 'product', t.dataset.product || null);
+    // enquiry_taps.product_id is a uuid; catalogue and shop-added products have text ids, which the database refuses (400).
+    const pid = t.dataset.product || '';
+    trackTap('whatsapp', s ?? 'product', /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pid) ? pid : null);
   };
 
   const productRef = () => (/^\/part\/([a-z0-9-]+)\/?$/.exec(location.pathname)?.[1] ?? '').slice(0, 120);

@@ -8,7 +8,10 @@ import { PageHead, errText, useTitle } from './common';
 export function CategoriesScreen() {
   useTitle('Categories');
   const { catalogue: cat, store, reload, toast, confirm } = useAdmin();
-  const [open, setOpen] = useState<string | null>(null);
+  // A main category and one of its subcategories can be open together (the subcategory list lives inside the main one).
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
+  const toggleOpen = (id: string) => setOpenIds((cur) => { const n = new Set(cur); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const closeOpen = (id: string) => setOpenIds((cur) => { const n = new Set(cur); n.delete(id); return n; });
   const [adding, setAdding] = useState<string | 'top' | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -43,7 +46,7 @@ export function CategoriesScreen() {
 
   async function remove(c: AdminCategory) {
     if (!(await confirm({ title: `Delete ${c.name}?`, body: 'It has no products. This cannot be undone.', ok: 'Delete', danger: true }))) return;
-    if (await act(() => store.categories.remove(c.id), `${c.name} deleted.`)) setOpen(null);
+    if (await act(() => store.categories.remove(c.id), `${c.name} deleted.`)) closeOpen(c.id);
   }
 
   const panel = (c: AdminCategory, parent: AdminCategory | null) => (
@@ -64,7 +67,7 @@ export function CategoriesScreen() {
               const to = (e.target as HTMLSelectElement).value;
               const target = tops.find((t) => t.id === to);
               if (target && to !== parent.id && await confirm({ title: `Move ${c.name}?`, body: `It will go under ${target.name}, with its ${plural(c.productCount, 'product')}.`, ok: 'Move' })) {
-                if (await act(() => store.categories.update(c.id, { parentId: to }), `Moved to ${target.name}.`)) setOpen(null);
+                if (await act(() => store.categories.update(c.id, { parentId: to }), `Moved to ${target.name}.`)) closeOpen(c.id);
               } else (e.target as HTMLSelectElement).value = parent.id;
             }}>
               {tops.map((t) => <option value={t.id}>{t.name}</option>)}
@@ -86,11 +89,11 @@ export function CategoriesScreen() {
   );
 
   const row = (c: AdminCategory, level: AdminCategory[], i: number, parent: AdminCategory | null) => {
-    const isOpen = open === c.id;
+    const isOpen = openIds.has(c.id);
     return (
       <li class={'a-crow' + (parent ? ' is-sub' : '')}>
         <div class="a-crow-main">
-          <button type="button" class="a-crow-name" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : c.id)}>
+          <button type="button" class="a-crow-name" aria-expanded={isOpen} onClick={() => toggleOpen(c.id)}>
             <span class="a-crow-title">{c.name}</span>
             <span class="a-crow-meta">{plural(c.productCount, 'product')}{c.hidden ? ' · ' : ''}{c.hidden && <b class="a-mark is-warn">Hidden</b>}{c.isNew ? ' · ' : ''}{c.isNew && <b class="a-mark">Added by shop</b>}</span>
             <Icon name="chevron" size={18} />
