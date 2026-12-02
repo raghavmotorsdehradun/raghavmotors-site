@@ -103,14 +103,103 @@ def _white_matte(rgb: np.ndarray, thr: int) -> np.ndarray:
     border_labels = np.unique(lab[_border_mask(h, w)])
     border_labels = border_labels[border_labels > 0]
     bg = np.isin(lab, border_labels)
+    f = rgb.astype(np.float32)
+    lum = f.mean(axis=2)
+    # 1. soft shadows, reflections and light plates under the product: grow the background into
+    #    neighbouring pixels that are light, colourless and smooth (no edge), so a grey floor shadow or a
+    #    white stand is not kept as part of the product. A real edge (the product outline) stops the growth.
+    neutral = (f.max(axis=2) - f.min(axis=2)) <= 12
+    sm = ndi.gaussian_filter(lum, 1.2)
+    grad = np.hypot(ndi.sobel(sm, 0), ndi.sobel(sm, 1)) / 8
+    soft = neutral & (lum >= 205) & (grad < 5)
+    bg = ndi.binary_propagation(bg, mask=bg | (soft & ~whiteish))
+    # 2. background seen through the product (the hole of a seal ring or filter): enclosed, flat,
+    #    pure white areas whose rim is mostly dark
+    holes = whiteish & ~bg
+    hl, hn = ndi.label(holes)
+    if hn:
+        min_area = 0.0008 * h * w
+        for i, sl in enumerate(ndi.find_objects(hl), start=1):
+            m = hl[sl] == i
+            if m.sum() < min_area or lum[sl][m].mean() < 248 or lum[sl][m].std() > 2.5:
+                continue
+            pad = tuple(slice(max(0, q.start - 3), q.stop + 3) for q in sl)
+            mm = hl[pad] == i
+            rim = ndi.binary_dilation(mm, iterations=3) & ~mm
+            if (lum[pad][rim] < 90).mean() >= 0.6:
+                bg[pad] |= mm
     fg = ~bg
     fg = ndi.binary_opening(fg, iterations=1)
-    fg = ndi.binary_fill_holes(fg) if False else fg
     a = fg.astype(np.float32)
     # 1px inward shift removes the white halo, then soften
     a = ndi.minimum_filter(a, size=3)
     a = ndi.gaussian_filter(a, 0.8)
     return np.clip((a - 0.1) / 0.8, 0, 1)
+
+
+def _model_mask(rgb: np.ndarray, cfg, cache_dir) -> np.ndarray:
+    from rembg import remove
+    m = remove(Image.fromarray(rgb), session=get_session(cfg, cache_dir), only_mask=True)
+    return np.asarray(m, np.float32) / 255
+
+
+def _model_clean(rgb: np.ndarray, a: np.ndarray, cfg, cache_dir) -> tuple[np.ndarray, int]:
+    """A white-background photo often keeps a baked-in floor shadow, the white floor between that shadow
+    and the product, or white showing through a seal ring. The white matte cannot tell those from a
+    white product, the model can: drop light, colourless parts of the matte that the model calls
+    background. Parts with colour or dark pixels are never dropped, so the crisp white-matte edge stays."""
+    m = _model_mask(rgb, cfg, cache_dir)
+    # white parts of a white product (cabin filter pleats) vanish in the white matte; the model sees them
+    lost = (m > 0.8) & (a < 0.5)
+    ll, ln = ndi.label(lost)
+    added = 0
+    if ln:
+        near = ndi.binary_dilation(a > 0.5, iterations=4)
+        lum0 = rgb.astype(np.float32).mean(axis=2)
+        for i, sl in enumerate(ndi.find_objects(ll), start=1):
+            mm = ll[sl] == i
+            v = lum0[sl][mm]
+            flat_white = v.mean() >= 248 and v.std() <= 2.5   # background seen through a ring, not product
+            if mm.sum() >= 0.01 * a.size and (mm & near[sl]).any() and not flat_white:
+                a = a.copy()
+                a[sl][mm] = np.maximum(a[sl][mm], np.clip((m[sl][mm] - 0.12) / 0.76, 0, 1))
+                added += 1
+    model_bg = ~ndi.binary_dilation(m > 0.3, iterations=3)
+    cand = (a > 0.5) & model_bg
+    lab, n = ndi.label(cand)
+    if not n:
+        return a, added
+    f = rgb.astype(np.float32)
+    lum, chroma = f.mean(axis=2), f.max(axis=2) - f.min(axis=2)
+    min_area = 0.0005 * a.size
+    max_area = 0.2 * (a > 0.5).sum()   # a white product itself (cabin filter) is never dropped
+    drop = np.zeros(n + 1, bool)
+    for i, sl in enumerate(ndi.find_objects(lab), start=1):
+        mm = lab[sl] == i
+        if mm.sum() < min_area or mm.sum() > max_area:
+            continue
+        if np.median(lum[sl][mm]) >= 150 and np.median(chroma[sl][mm]) <= 14:
+            drop[i] = True
+    if not drop.any():
+        return a, added
+    gone = ndi.binary_dilation(drop[lab], iterations=2) & model_bg
+    return a * ~gone, int(drop.sum()) + added
+
+
+def _drop_lines(a: np.ndarray) -> np.ndarray:
+    """Remove thin straight leftovers (a catalogue page's cell border or rule line beside the product)."""
+    lab, n = ndi.label(a > 0.3)
+    if n < 2:
+        return a
+    big = max(a.shape)
+    drop = np.zeros(n + 1, bool)
+    for i, sl in enumerate(ndi.find_objects(lab), start=1):
+        hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if min(hh, ww) <= max(4, 0.006 * big) and max(hh, ww) >= 0.08 * big:
+            drop[i] = True
+    if not drop.any():
+        return a
+    return a * ~ndi.binary_dilation(drop[lab], iterations=2)
 
 
 def _edge_flags(alpha: np.ndarray, cfg, clean_source=False) -> list[str]:
@@ -134,6 +223,7 @@ def _edge_flags(alpha: np.ndarray, cfg, clean_source=False) -> list[str]:
 
 def cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
     co = _cut_out(im, cfg, cache_dir)
+    co.alpha = _drop_lines(co.alpha)
     a, dropped = _drop_insets(co.rgb, co.alpha)
     if dropped:
         co.alpha = a
@@ -168,6 +258,9 @@ def _cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
         a = _white_matte(rgb, cfg.white_threshold)
         flags = _edge_flags(a, cfg, True)
         if not any(f.startswith("cut-out") for f in flags):
+            a, n = _model_clean(rgb, a, cfg, cache_dir)
+            if n:
+                flags.append("white matte corrected with the model's help")
             return Cutout(rgb, _largest_parts(a), "white", flags)
 
     # 3. rembg
