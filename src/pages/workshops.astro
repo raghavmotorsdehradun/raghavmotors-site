@@ -5,23 +5,27 @@ import Icon from '../components/Icon.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { telHref, displayPhone } from '../lib/format';
+import { telHref, displayPhone, altPhone } from '../lib/format';
 import { waHref } from '../lib/whatsapp';
+import { delivery, story } from '../content/shop';
+import { googleRating, justdial } from '../content/reviews';
 
 const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
-const MESSAGE = `Hi ${settings.shop_name}, I run a workshop and I am sending a parts list.`;
+const INTRO = `Hi ${settings.shop_name}, I run a workshop`;
+const MESSAGE = `${INTRO}. Sending my parts list:`;
+const alt = altPhone(settings);
 const steps = [
-  'WhatsApp your parts list.',
-  'We check the list and pack your parts.',
-  'Collect from the shop, or we send it to you.',
+  'Send your list on WhatsApp: part numbers, part names, or a photo of the old part or your written list.',
+  'We reply on the same chat. Tell us if you want genuine, a particular brand, budget or premium.',
+  'Collect from the shop, or we send the parts to you.',
 ];
 ---
 <Base
   showBar={false}
   settings={settings}
-  title="Workshops and garages"
-  description={`Garages and workshops: send your parts list to ${settings.shop_name} on WhatsApp. We check the list and pack your parts. ${settings.supply_note}.`}
+  title="Car parts for workshops and garages in Dehradun"
+  description={`Garages and workshops in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. We deliver in Dehradun and send to ${delivery.sentTo.slice(0, 4).join(', ')} and the hills. ${settings.supply_note}.`}
 >
   <div class="wrap layout">
     <div class="intro">
@@ -35,7 +39,16 @@ const steps = [
           </li>
         ))}
       </ol>
+      <p class="repeat">Ordering again? Send the next list on the same WhatsApp chat.</p>
       <p class="reach">We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
+      <section class="trust" aria-labelledby="trust-h">
+        <h2 id="trust-h" class="eyebrow">Who you are dealing with</h2>
+        <ul role="list">
+          <li>{story.short} It began about 50 years ago as Das Sons.</li>
+          <li><a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google from {googleRating.count} reviews</a> and <a href={justdial.url} target="_blank" rel="noopener">{justdial.rating} on Justdial from {justdial.count} ratings</a>.</li>
+          <li>{settings.hours_text}. Help on call or WhatsApp 24x7.</li>
+        </ul>
+      </section>
       {tree.length > 0 && (
         <section class="supply" aria-labelledby="sup-h">
           <div class="sup-head">
@@ -54,7 +67,10 @@ const steps = [
       <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} stroke={1.8} /><span data-send-label>Send your list on WhatsApp</span>
       </a>
-      <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
+      <div class="calls">
+        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
+        {alt && <a class="call call-alt" href={telHref(alt)} data-tap="call" data-source="workshops"><span class="mono">{displayPhone(alt)}</span></a>}
+      </div>
       <p class="t-label hrs">{settings.supply_note}.</p>
     </form>
   </div>
@@ -66,6 +82,11 @@ const steps = [
   .steps { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
   .steps li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: var(--rule); font-size: 17px; line-height: 1.4; }
   .n { color: var(--text-muted); padding-top: 3px; font-size: 13px; }
+  .repeat { margin: 0; color: var(--text); line-height: var(--lh-body); }
+  .trust { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: var(--rule); }
+  .trust h2 { margin: 0; }
+  .trust ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); line-height: 1.5; font-size: 15px; }
+  .trust a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; }
   .reach { max-width: 60ch; line-height: var(--lh-body); margin: 0; color: var(--text-2); }
   .cta { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .enq-wrap { display: none; }
@@ -74,11 +95,11 @@ const steps = [
   .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
   .status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
   .status:empty { display: none; }
+  .calls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; }
   .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; color: var(--text-2); gap: 8px; }
   .call .mono { font-size: 15px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
   .hrs { line-height: 1.45; margin: 0; text-align: center; }
-  /* Phone: one page, just the intro and the form. The range lives on Categories. */
-  .supply { display: none; }
+  .supply { display: flex; flex-direction: column; gap: 14px; }
   .sup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .sup-head h2 { margin: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }

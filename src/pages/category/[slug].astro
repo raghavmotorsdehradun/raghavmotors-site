@@ -21,6 +21,7 @@ import MyCar from '../../components/car/MyCar.astro';
 import { getData } from '../../lib/data';
 import { imageUrl } from '../../lib/config';
 import { routes } from '../../lib/routes';
+import { categoryMessage, waHref } from '../../lib/whatsapp';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { PAGE_SIZE, carName, findModel, listingTitle, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, sampleDrawing, withQuery, withoutTrailingSlash } from '../../components/catalogue/lib';
 
@@ -102,7 +103,7 @@ const active = [
 const total = typeof res.total === 'number' ? res.total : null;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 
-const title = listingTitle(category.name, car ? carName(car) : null) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
+const title = (car ? listingTitle(category.name, carName(car)) : `${category.name} for cars in Dehradun`) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
 const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. Check the part number and which cars it fits, then ask on WhatsApp.`;
 const crumbs = [
   { label: 'Home', href: routes.home },
@@ -140,6 +141,9 @@ const ld = [breadcrumbSchema([
   path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
   <PageBand title={category.name} crumbs={crumbs} text={picker ? `Which type of ${top.name.toLowerCase()}?` : category.description} art={art} />
   <Steps label="Category steps" steps={steps} />
+  {!picker && (
+    <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, categoryMessage(category.name))} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>
+  )}
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
       <MyCar class="mc" prompt="to count the parts that fit it" />
@@ -186,6 +190,8 @@ const ld = [breadcrumbSchema([
   )}
 </Base>
 <style>
+  .notsure { padding-top: 14px; font-size: 15px; color: var(--text-2); }
+  .notsure a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .block { padding-top: 24px; }
   .block :global(.mc) { margin-bottom: 24px; }
   .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }

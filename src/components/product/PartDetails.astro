@@ -8,8 +8,8 @@
 import FitTable from './FitTable.astro';
 import type { ProductDetail } from '../../lib/data/types';
 import type { specRows } from '../../lib/specs';
-interface Props { p: ProductDetail; specs: ReturnType<typeof specRows> }
-const { p, specs } = Astro.props;
+interface Props { p: ProductDetail; specs: ReturnType<typeof specRows>; /** "make/model" slugs that have a /cars page with parts */ linkable?: string[] }
+const { p, specs, linkable = [] } = Astro.props;
 
 // Car makers' own numbers arrive as "TOYOTA 90919-01164": grouped by maker; the rest are plain numbers.
 const MAKER_NAMES: Record<string, string> = {
@@ -68,7 +68,7 @@ const first = tabs[0]?.id;
 
     {tabs.some((t) => t.id === 'fits') && (
       <div class="panel" role="tabpanel" id="fits" aria-labelledby="tab-fits" tabindex="0" hidden={first !== 'fits' ? 'until-found' : undefined} data-panel="fits">
-        <FitTable fitments={p.fitments} universal={p.isUniversal} bare />
+        <FitTable fitments={p.fitments} universal={p.isUniversal} linkable={linkable} bare />
       </div>
     )}
 

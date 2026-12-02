@@ -8,6 +8,8 @@ import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/
 import { services } from '../content/shop';
 import GoogleReviews from '../components/home/GoogleReviews.astro';
 import { routes } from '../lib/routes';
+import ContactLink from '../components/ContactLink.astro';
+import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import { justdial } from '../content/reviews';
 
 const settings = await getData().getSettings();
@@ -21,16 +23,20 @@ const alt = altPhone(settings);
 <Base
   footerFacts={false}
   settings={settings}
-  title="About and contact"
+  title="About the shop, Rajpur Road, Dehradun"
   description={`${settings.shop_name}, ${shortAddress(settings)}, Dehradun. ${settings.hours_text}. Call ${displayPhone(settings.phone)}.`}
 >
   <div class="wrap layout">
     <div class="intro">
       <p class="eyebrow">About and contact</p>
       <h1 class="t-page">The shop on Rajpur Road</h1>
+      <div class="actions">
+        <ContactLink channel="call" source="contact" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+        <ContactLink channel="whatsapp" source="contact" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
+      </div>
       <div class="about">
         <p>A third-generation family business. It began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the shop.</p>
-        <p>We keep genuine parts and parts from company-approved makers, from budget to premium. Can't find your part? Ask us.</p>
+        <p>We keep genuine company parts and many other brands, from budget to premium. Can't find your part? Ask us.</p>
         <p>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
       </div>
 
@@ -74,6 +80,8 @@ const alt = altPhone(settings);
   .intro { display: flex; flex-direction: column; gap: 14px; }
   .intro .eyebrow { margin-top: 4px; }
   .about { display: flex; flex-direction: column; gap: 10px; max-width: 60ch; line-height: 1.55; color: var(--text-2); font-size: 15px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 460px; }
+  .actions :global(.btn-call), .actions :global(.btn-wa) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
   .services { margin-top: 6px; }
   /* one compact run of items, not a tall ruled list */
   .services ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
