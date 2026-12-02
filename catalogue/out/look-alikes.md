@@ -4,66 +4,58 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 471 (5022 products)
-- Groups where the car list is also the same: 212 (3698 products)
+- Groups: 478 (4652 products)
+- Groups where the car list is also the same: 162 (2836 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
 | Optibelt | Timing Belts & Kits | 327 |
 | Gabriel | Brake Pads | 230 |
-| Gabriel | Struts | 226 |
-| Auto Koi | Tie Rod Ends | 175 |
-| Gabriel | Shock Absorbers | 174 |
 | Galio | Floor Mats | 164 |
 | Lumax | Tail Lights | 158 |
 | Lumax | Headlights | 148 |
-| Auto Koi | Control Arms | 140 |
-| Auto Koi | Bushes | 123 |
-| Gabriel | Tie Rod Ends | 90 |
+| Gabriel | Shock Absorbers | 95 |
+| Gabriel | Struts | 90 |
 | ZIP | Air Filters | 85 |
 | TVS Girling | Brake Pads | 82 |
 | Bosch | Air Filters | 79 |
 | TVS Girling | Brake Cylinders & Calipers | 79 |
-| Bosch | Wiper Blades | 73 |
+| Gabriel | Tie Rod Ends | 76 |
 | Uno Minda | Brake Pads | 69 |
 | Lumax | Indicators & Other Lamps | 61 |
+| Auto Koi | Control Arms | 60 |
+| Bosch | Wiper Blades | 58 |
 | TVS Girling | Brake Parts | 56 |
-| Auto Koi | Mounts | 55 |
 | Uno Minda | Floor Mats | 53 |
 | ZIP | Oil Filters | 53 |
 | TVS Girling | Brake Hoses & Cables | 50 |
 | Valeo | Clutch Cables & Cylinders | 50 |
 | Uno Minda | Cabin Filters | 47 |
-| Gabriel | Control Arms | 45 |
-| Auto Koi | Stabiliser Links | 44 |
-| Bosch | Spark Plugs | 44 |
-| Gabriel | Ball Joints | 43 |
 | Uno Minda | Tail Lights | 41 |
 | Lumax | Fog Lamps | 39 |
-| Auto Koi | Ball Joints | 37 |
 | Bosch | Cabin Filters | 37 |
+| Gabriel | Control Arms | 37 |
 | Optibelt | Fan & Drive Belts | 36 |
 | Galio | Car Covers | 35 |
+| Bosch | Spark Plugs | 34 |
 | TVS Girling | Brake Discs | 33 |
 | Uno Minda | Air Filters | 33 |
-| Gabriel | Stabiliser Links | 32 |
-| Uno Minda | Car Batteries | 27 |
 | Uno Minda | Headlights | 27 |
+| Auto Koi | Bushes | 26 |
+| Gabriel | Stabiliser Links | 26 |
 | Valeo | Brake Pads | 26 |
+| Gabriel | Ball Joints | 24 |
 | Uno Minda | Indicators & Other Lamps | 24 |
-| Auto Koi | Steering Parts | 22 |
 | Uno Minda | Fog Lamps | 21 |
-| Amaron | Other Parts | 20 |
-| Auto Koi | Suspension Kits | 18 |
-| Auto Koi | Struts | 17 |
-| Exide | Car Batteries | 17 |
-| Amaron | Car Batteries | 14 |
-| Gabriel | Suspension Parts | 14 |
+| Uno Minda | Car Batteries | 20 |
+| Exide | Car Batteries | 19 |
+| Auto Koi | Struts | 15 |
 | Uno Minda | Side Mirrors | 12 |
-| Auto Koi | Suspension Parts | 10 |
+| Gabriel | Suspension Parts | 11 |
 | Bosch | Fuel Filters | 10 |
 | Hella | Horns | 9 |
 | Philips | Bulbs | 8 |
+| Auto Koi | Mounts | 7 |
 | TVS Girling | Sensors | 7 |
 | Bosch | Horns | 6 |
 | Lumax | Bulbs | 6 |
@@ -83,52 +75,13 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 
 ## Groups (same cars)
 
-- Amaron Battery: PZA-IN-JT180PZ48, PZA-IN-ST130PZ48, PZA-IN-ST150PZ48, PZA-IN-ST165PZ48, PZA-IN-T110PZS72, PZA-IN-T160PZS72, PZA-IN-TN150AR54, PZA-IN-TT150AR60, PZA-IN-TT200AR60, PZA-IN-TT54PZ230, PZA-IN-TT54PZ250
-- Amaron Battery, 36-month warranty: APZ-HU-HB000850P, APZ-HU-HB001000P, APZ-HU-HB001200P, APZ-HU-HB001600P, APZ-HU-HB001850P, PZA-HU-HE0000850, PZA-HU-HE0001100, PZA-HU-HE0001300, PZA-HU-HE0001750
-- Amaron Car Battery, 12-month warranty: APZ-12-0NT1200MF, APZ-12-0NT1500MF, APZ-12-0NT1800MF, APZ-12-0PZ300RMF, APZ-12-0PZ600L/RMF
-- Amaron Car Battery, 36-month warranty: APZ-36-NTPZ15000, APZ-36-NTPZ18000
-- Amaron Car Battery, Left or right, 36-month warranty: APZ-36-00NT9000L/R, APZ-36-00PZ4000L/R, APZ-36-00PZ6000L/R, APZ-36-00PZ7000L/R, APZ-36-00PZ8000L/R, APZ-36-00PZ9000L/R, APZ-36-0NT10000L/R
 - Amaron Hi-Life Hydraulic OIL AW 68: AHL-HDF-ZB000000AW68-5000, AHL-HDF-ZC000000AW68-020L
-- Auto Koi Assembly Mounting Engine, Right: KRPF14511, KRPF14512, KRPF14518, KRPF14528, KRPF14539, KRPF14548, KRPF14557, KRPF14558, KRPF14559, KRPF14562, KRPF14583
-- Auto Koi Assembly Mounting Torque Rear: KRPF14561, KRPF14564
-- Auto Koi Assembly Mounting Trans, Left: KRPF14520, KRPF14529, KRPF14560, KRPF14563
-- Auto Koi Assembly Mounting Transmission, Left: KRPF14580, KRPF14581
-- Auto Koi Assembly with Bracket: KMMF3073, KMMF3075
 - Auto Koi Bracket Assembly Mounting Torque Rod Rear: KRPF14572, KRPF14573
 - Auto Koi Bracket Assembly Mounting Transaxle, Left: KRPF14570, KRPF14571
-- Auto Koi Front Lower Arm Metal Bush: KRPF14023, KRPF14030, KRPF14034, KRPF14049, KRPF14061, KRPF14105, KRPF14108, KRPF14111, KRPF14129, KRPF14150, KRPF14155, KRPF14158
-- Auto Koi Front Stabiliser Bar Bush: KRPF14010, KRPF14018, KRPF14021, KRPF14025, KRPF14029, KRPF14033, KRPF14037, KRPF14040, KRPF14054, KRPF14057, KRPF14063, KRPF14067
-- Auto Koi Front Stabiliser Link Assembly, Pair: KGMF8026, KMMF3011, KMMF3018, KMMF3151, KMMF3157, KTAF10004, KTAF10106, KTMF4022, KTMF4033
-- Auto Koi Front Stabiliser Link, Pair: KHMF2010, KHMF2014, KHMF2043, KHMF2062, KHSF5017, KHSF5018, KHSF5022, KHSF5053, KHSF5063, KMMF3005, KMMF3028
-- Auto Koi Front Stabiliser Link, Set: KHMF2003, KHMF2031, KHMF2042, KHMF2049, KHMF2079, KHMF2086, KHMF2093, KHSF5003, KHSF5045, KKIF13007, KMGF13502, KMMF3025
-- Auto Koi Front Strut Mount: KRPF14184, KRPF14186, KRPF14187, KRPF14189, KRPF14195, auto-koi-krpf14197, KRPF14202, KRPF14204, KRPF14205, KRPF14207, KRPF14212, KRPF14214
-- Auto Koi Front Suspension Bush Kit: KRPF14009, KRPF14020, KRPF14022, KRPF14024, KRPF14026, KRPF14027, KRPF14028, KRPF14032, KRPF14039, KRPF14041, KRPF14042, KRPF14050
-- Auto Koi Front Suspension Bushing Kit: KRPF14035, KRPF14058, KRPF14062, KRPF14064, KRPF14086, KRPF14097, KRPF14100, KRPF14113, KRPF14121, KRPF14153, KRPF14156, KRPF14159
-- Auto Koi Front Suspension Kit: KRPF14066, KRPF14074, KRPF14077, KRPF14083, KRPF14118, KRPF14123, KRPF14127, KRPF14140, KRPF14147, KRPF14152, KRPF14281, KRPF14303
-- Auto Koi Lower Ball Joint Assembly: KFOF12027, KFOF12031, KFOF12036, KGMF8000, KTAF10007, KTAF10010
+- Auto Koi Front Suspension Bushing Kit: KRPF14035, KRPF14062, KRPF14064, KRPF14086, KRPF14097, KRPF14100, KRPF14113, KRPF14121, KRPF14153, KRPF14156, KRPF14159, KRPF14263
 - Auto Koi Mounting Torque Rod Rear: KRPF14567, KRPF14578, KRPF14582
-- Auto Koi Power Steering Assembly: KFMF13900, KFTF11008, KMMF3043, KMMF3054, KMMF3059, KMMF3111, KTMF4013, KTMF4043, KTMF4044, KTMF4058
-- Auto Koi Power Steering Pump Assembly: KGMF8009, KGMF8031, KMMF3034, KMMF3035, KMMF3036, KMMF3038, KMMF3040, KMMF3041, KMMF3074, KMMF3099, KMMF3138, KTMF4017
-- Auto Koi Rack End Assembly: KALF11501, KFOF12002, KFOF12009, KFOF12015, KFOF12023, KFOF12035, KFTF11000, KFTF11003, KGMF8029, KHMF2001, KHMF2009, KHMF2012
-- Auto Koi Rack End Assembly, Set: KHMF2027, KHMF2091, KHMF2098, KKIF13001, KKIF13006, KMSF1001, KMSF1005, KMSF1010, KTAF10084
-- Auto Koi Rear Suspension Kit: KRPF14003, KRPF14078, KRPF14081, KRPF14084, KRPF14321
-- Auto Koi Strut Kit Front with Bearing PU: KRPF14093, KRPF14333, KRPF14341, KRPF14342, KRPF14351, KRPF14354, KRPF14356, KRPF14385, KRPF14402, KRPF14406, KRPF14410, KRPF14412
-- Auto Koi Suspension Ball Joint Assembly (OE Type): KHSF5044, KHSF5064
-- Auto Koi Suspension Ball Joint Assembly, Set: KHMF2041, KHMF2048, KHMF2059, KHMF2078, KHMF2085, KHSF5002, KHSF5068, KREF9015, KTAF10081
-- Auto Koi Suspension Ball Joint Assembly, Set (OE Type): KHSF5049, KHSF5050
-- Auto Koi Suspension Ball Joint Assembly, Set with Nut: KHMF2002, KHMF2013, KMMF3030, KMSF1033, KMSF1091, KMSF1127, KMSF1129, KMSF1130, KMSF1134, KMSF1138, KMSF1147, KTMF4008
-- Auto Koi Suspension Kit, 2 Lower and 2 Upper Ball Joints, Set of 4: KFOF12033, KFOF12038, KGMF8002, KMMF3004, KMMF3010, KMMF3024, KMMF3150, KTAF10009, KTAF10011, KTMF4005
-- Auto Koi Tie Rod End Assembly: KFOF12025, KFOF12026, KFOF12029, KFOF12030, auto-koi-kftf11001, auto-koi-kftf11004, KGMF8006, KGMF8014, auto-koi-kmmf3013, KMMF3092, KMMF3134, KMSF1081
-- Auto Koi Tie Rod End Assembly, Pair: KALF11500, KFOF12001, KFOF12008, KFOF12024, KFOF12034, KGMF8028, KHMF2008, KHMF2011, KHMF2018, KHMF2020, KHMF2025, KHMF2032
-- Auto Koi Tie Rod End Assembly, Right: KHSF5037, KTAF10062
-- Auto Koi Tie Rod End Assembly, Set: KFOF12014, KHMF2000, KHMF2060, KHSF5000, KHSF5031, KHSF5042, KHSF5054, KHSF5056, KMMF3020, KMSF1000, KMSF1004, KMSF1009
-- Auto Koi Tie Rod End Kit, Set of 4: KMMF3124, KMMF3125
-- Auto Koi Track Control Arm Assembly: auto-koi-kfof12003, auto-koi-kfof12005, auto-koi-kfof12011, auto-koi-kfof12021, auto-koi-kftf11012, auto-koi-kftf11014, auto-koi-kgmf8021, auto-koi-kgmf8036, auto-koi-khmf2015, auto-koi-khmf2033, auto-koi-khmf2068, auto-koi-khmf2044
-- Auto Koi Track Control Arm Assembly, Left: KGMF8018, KGMF8023, KHMF2022, KHMF2064, KHSF5010, KHSF5019, KHSF5061, KMGF13505, KTAF10052, KTAF10078, KTAF10107
-- Auto Koi Track Control Arm Assembly, Pair: KFOF12007, KFOF12040, KFTF11010, KGMF8020, KHMF2017, KHMF2024, KHMF2035, KHMF2052, KHMF2055, KHMF2070, KHMF2082, KHMF2089
-- Auto Koi Track Control Arm Assembly, Right: KHMF2065, KHMF2087, KTAF10053, KTAF10108
-- Auto Koi Upper Arm Bush: KRPF14070, KRPF14075, KRPF14143, KRPF14473, KRPF14596
-- Auto Koi Upper Ball Joint Assembly: KFOF12028, KFOF12032, KFOF12037, KGMF8001, KTAF10008
+- Auto Koi Strut Kit Front with Bearing PU: KRPF14093, KRPF14333, KRPF14341, KRPF14342, KRPF14351, KRPF14354, KRPF14356, KRPF14385, KRPF14410, KRPF14412, KRPF14416, KRPF14621
+- Auto Koi Track Control Arm Assembly: auto-koi-kfof12003, auto-koi-kfof12005, auto-koi-kfof12011, auto-koi-kfof12021, auto-koi-kftf11012, auto-koi-kftf11014, auto-koi-kgmf8018, auto-koi-kgmf8021, auto-koi-kgmf8023, auto-koi-kgmf8036, auto-koi-khmf2015, auto-koi-khmf2022
 - Blaupunkt CCA Speaker Wire, 12 gauge: BP-12S-100, BP-12S-300
 - Blaupunkt CCA Speaker Wire, 14 gauge: BP-14S-100-CCA, BP-14S-300-CCA
 - Blaupunkt Jamaica 990, 10.33 inch: blaupunkt-blaupunkt-jamaica-990-10-33-a514b3, blaupunkt-blaupunkt-jamaica-990-oe-fit-thar-26-1cm-fa5312
@@ -136,7 +89,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Blaupunkt Tyre Inflator, 12 V: blaupunkt-blaupunkt-tyre-inflator-tif-21da-12v-b6c23a, blaupunkt-blaupunkt-tyre-inflator-tif-da-12v-6890f0
 - Blaupunkt Underseat Amplifier Wiring Kit, OFC: BP-4A-US, BP-8A
 - Bosch Aerotwin Plus Wiper Blade: 3 397 002 010, 3 397 006 832, 3 397 006 835, 3 397 006 838, 3 397 006 839, 3 397 006 840, 3 397 006 941, 3 397 006 953, 3 397 013 061, 3 397 013 062, 3 397 013 063, 3 397 013 066
-- Bosch Aerotwin Wiper Blade, Set: 3 397 007 073, 3 397 007 089, 3 397 007 118, 3 397 007 188, 3 397 007 216, 3 397 007 298, 3 397 007 300, 3 397 007 402, 3 397 007 423, 3 397 007 453, 3 397 007 524, 3 397 007 556
+- Bosch Aerotwin Wiper Blade, Set: 3 397 007 073, 3 397 007 423, 3 397 007 524, 3 397 007 556, 3 397 007 558, 3 397 007 587, 3 397 007 639, 3 397 007 855, 3 397 007 861, 3 397 009 016, 3 397 009 052, 3 397 009 054
 - Bosch Air Filter: 1 457 433 043, 1 457 433 065, 1 457 433 333, 1 457 433 575, 1 457 433 589, 1 457 433 698, 1 457 433 953, 1 987 429 166, 1 987 429 402, 1 987 429 404, 9 951 030 131, F 002 H20 272
 - Bosch Cabin Filter: 1 987 432 051, 1 987 432 070, 1 987 432 072, 1 987 432 081, 1 987 432 085, 1 987 432 097, 1 987 432 312, 1 987 432 357, 1 987 432 570, 1 987 435 001, 1 987 435 058, 1 987 435 505
 - Bosch Europa FC4 Disc Horn, Set, 140 mm: F 002 H50 910-8F8, F 002 H50 911-8F8
@@ -145,7 +98,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Bosch Impact Horn, Set: F 002 H50 961-8F8, F 002 H50 964-8F8
 - Bosch Nickel Spark Plug, Single: 0 242 129 510, 0 242 129 515, 0 242 129 521, 0 242 135 515, 0 242 135 528, 0 242 135 545, 0 242 140 507, 0 242 140 560, 0 242 140 563, 0 242 145 589, 0 242 229 630, 0 242 229 656
 - Bosch Platinum Spark Plug: 0 242 229 652, 0 242 230 557, 0 242 230 572, 0 242 230 599, 0 242 230 601, 0 242 230 602, 0 242 236 562, 0 242 236 614, 0 242 236 616, 0 242 236 618, 0 242 236 647
-- Bosch Standard Spark Plug: 0 242 132 501, 0 242 135 527, 0 242 140 519, 0 242 222 505, 0 242 232 505, 0 242 232 514, 0 242 232 515, 0 242 235 663, 0 242 236 578, 0 242 240 659
+- Exide 4W Series 48 Car Battery 65Ah, Left or right: 48S-70RF/LF, 48S-70R/L
 - Exide Drive Car Battery: DRIVE40LBH, DRIVE45R, DRIVE700R, DRIVE700RF, DRIVE80L, DRIVE80LF, DRIVE80R, DRIVE80RF
 - Exide Eezy Car Battery: EY105D31L, EY105D31R, EY700, EY700F, EY80D23R
 - Exide Ride Car Battery: RIDE700L, RIDE700LF, RIDE700R, RIDE700RF
@@ -156,46 +109,29 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Gabriel Front Brake Pads, Type II: AM-BP363002F, AM-BP363035F, AM-BP363085F, AM-BP363112F, AM-BP363112F-1
 - Gabriel Front Brake Pads, Type IV: AM-BP363041F, AM-BP363041F-1
 - Gabriel Front Brake Pads, With shim: AM-BP363031F, AM-BP363032F, AM-BP363047F, AM-BP363057F, AM-BP363057F-1, AM-BP363088F, AM-BP363131F, AM-BP363136F, AM-BP363139F, AM-BP363142F, AM-BP363150F, AM-BP363158F
-- Gabriel Front Shock Absorber: AM-G23061, AM-S400033, AM-S400053, AM-S400066, AM-S400069, AM-S400070, AM-S400083, AM-S600821, AM-S700059, AM-S700085, AM-S700141, AM-S700153
-- Gabriel Front Strut Assembly: AM-4000047, gabriel-am4000049, AM-4000052, gabriel-ama04131, AM-A14178, gabriel-ama14436, gabriel-amg011144, gabriel-amg01631, gabriel-amg01634, gabriel-amg0171, gabriel-amw01458, gabriel-amg01769
-- Gabriel Front Strut Assembly, Diesel: gabriel-amg14667, gabriel-amg14669, gabriel-amg14673, gabriel-amk07810
-- Gabriel Front Strut Assembly, Gas: gabriel-amg01703, gabriel-amg04226, AM-G07711, gabriel-amg07912, gabriel-amk07886, AM-G14557, gabriel-amg18143, gabriel-amg18156, AM-H01647, AM-H01783, AM-H01784, AM-H14289
-- Gabriel Front Strut Assembly, Gas, Diesel: gabriel-amg07643, gabriel-amg07677, gabriel-amg26112, gabriel-amg26127, gabriel-amh14490
-- Gabriel Front Strut Assembly, Gas, Petrol: gabriel-amg07637, gabriel-amg07675, gabriel-amg07862, gabriel-amg078621, gabriel-amg07a1031, gabriel-amg26101, gabriel-amg26125, gabriel-amk07829
+- Gabriel Front Shock Absorber: AM-G23061, AM-S400066, AM-S600821, AM-S700153, AM-S700343, AM-S700589, AM-SG14457
+- Gabriel Front Strut Assembly, Gas, Petrol: gabriel-amg07637, gabriel-amg07675, gabriel-amg07862, gabriel-amg078621, gabriel-amk07829
 - Gabriel Front Strut Assembly, Gas, Petrol, Type 3: gabriel-amg07876, gabriel-amg078761
-- Gabriel Front Strut Assembly, Gas, with ABS, Petrol: gabriel-am11c0214801, gabriel-am11c0242801, gabriel-amk07384
-- Gabriel Front Strut Assembly, New Model: gabriel-amg01252, gabriel-amg01a1172, gabriel-amw14554, gabriel-amw14556
-- Gabriel Front Strut Assembly, Petrol: gabriel-amg04209, gabriel-amg14671, gabriel-amg14675, AM-G58209, gabriel-amh14488, gabriel-amk07806
-- Gabriel Front Strut Damper, Gas, with ABS, without Bracket, Petrol: gabriel-amk07332, gabriel-amk26081, gabriel-amk26085
-- Gabriel Front Strut Damper, Gas, with Bracket: gabriel-amg07635, AM-G07710, gabriel-amg07908
+- Gabriel Front Strut Assembly, Right: AM-G01630, AM-G07840, AM-K07815
 - Gabriel Front Strut Damper, Gas, without Bracket: AM-1145126606, gabriel-am11c0109207, gabriel-am11c0632006, gabriel-ama04107, AM-A14312, gabriel-ama17101, gabriel-ama17104, gabriel-ama17107, gabriel-ama17110, gabriel-amw17146, gabriel-ama17114, gabriel-ama17158
 - Gabriel Front Strut Damper, Gas, without Bracket, Type 6: gabriel-amg26131, gabriel-amg261311
-- Gabriel Front Strut Damper, with ABS, without Bracket: gabriel-amg07a1138, gabriel-amh01a1119, gabriel-amh01a1121, gabriel-amw01217
-- Gabriel Front Strut Damper, with Bracket: AM-4010055, AM-4010056, AM-4010059, gabriel-amg01669, gabriel-amg01756, gabriel-amg01790, gabriel-amg01682, AM-G04088, gabriel-amg04089, AM-G07250, gabriel-amg07902
-- Gabriel Front Strut Damper, without Bracket: gabriel-am4010031, AM-A14177, AM-A14233, gabriel-ama14434, gabriel-amg01250, gabriel-amg0169, gabriel-amg01880, gabriel-amg01889, gabriel-amg01628, gabriel-amg01885, gabriel-amg01a1189, gabriel-amg04125
-- Gabriel Front Strut Damper, without Bracket, Old Model: gabriel-am11c0102907, gabriel-am11c0109107, AM-H14272, gabriel-amk07317
-- Gabriel Lower Ball Joint: AM-BJ361001P, AM-BJ361012P, AM-BJ361015P, AM-BJ361017P, AM-BJ361021P
-- Gabriel Rack End: AM-RE360002P, AM-RE360003P, AM-RE360005P, AM-RE360006P, AM-RE360007P, AM-RE360008P, AM-RE360009P, AM-RE360010P, AM-RE360011P, AM-RE360012P, AM-RE360013P, AM-RE360014P
+- Gabriel Front Strut Damper, without Bracket: gabriel-am4010031, AM-A14177, AM-A14233, gabriel-ama14434, gabriel-amg01885, gabriel-amg01a1189, gabriel-amg04125, gabriel-amg04196, AM-G07437, AM-G07438, gabriel-amg07904, gabriel-amk07884
+- Gabriel Front Strut Damper, without Bracket, 20 dia: gabriel-amg01250, gabriel-amg0169, gabriel-amg01880
+- Gabriel Rack End: AM-RE360002P, AM-RE360003P, AM-RE360005P, AM-RE360006P, AM-RE360007P, AM-RE360010P, AM-RE360011P, AM-RE360012P, AM-RE360013P, AM-RE360014P, AM-RE360017P, AM-RE360021P
 - Gabriel Rear Brake Pads: AM-BP363009R, AM-BP363013R, AM-BP363028R, AM-BP363040R, AM-BP363046R, AM-BP363062R, AM-BP363068R, AM-BP363089R, AM-BP363093R, AM-BP363114R, AM-BP363119R, AM-BP363146R
 - Gabriel Rear Brake Pads, New Model, With shim: AM-BP363050R, AM-BP363101R, AM-BP363154R, AM-BP363264R, AM-BP363268R
 - Gabriel Rear Brake Pads, With shim: AM-BP363033R, AM-BP363051R, AM-BP363121R, AM-BP363133R, AM-BP363137R, AM-BP363143R, AM-BP363147R, AM-BP363160R, AM-BP363161R, AM-BP363163R, AM-BP363166R, AM-BP363169R
-- Gabriel Rear Shock Absorber: AM-1240259501, gabriel-am12c0229406, gabriel-am12c0272301, AM-A14101, AM-A14449, AM-G01A1202, AM-G01A1260, AM-G01A1288, AM-G01A1289, AM-G04091, AM-G04198, AM-G07783
-- Gabriel Rear Shock Absorber, Gas: AM-1200144106, AM-1240659601, AM-1245153206, AM-A04106, AM-A04171, AM-A0904, AM-A14234, AM-A14376, AM-A18085, AM-A33015, AM-A41073, AM-A41076
+- Gabriel Rear Shock Absorber: AM-A14101, AM-A14449, AM-G01A1202, AM-G01A1260, AM-G01A1288, AM-G01A1289, AM-G04091, AM-G04198, AM-G07783, AM-G14469, AM-G18160, AM-G23062
+- Gabriel Rear Shock Absorber, Gas: AM-1200144106, AM-1240659601, AM-1245153206, AM-A04106, AM-A0904, AM-A14234, AM-A14376, AM-A18085, AM-A33015, AM-A41073, AM-A41076, AM-A41102
 - Gabriel Rear Shock Absorber, Gas, Type 5: AM-K26069, AM-K26069-1
 - Gabriel Rear Shock Absorber, Type 6: AM-G26130, AM-G26130-1
-- Gabriel Rear Strut Assembly: gabriel-amg0177, gabriel-amw01284, AM-W14345, AM-W14349
-- Gabriel Rear Strut Assembly, Diesel: AM-G14677, AM-G14678
-- Gabriel Rear Strut Assembly, New Model: AM-G14549, AM-G14550
-- Gabriel Rear Strut Damper, Gas: AM-12C0429606, AM-12C0666401, AM-H01623
-- Gabriel Rear Strut Damper, Gas, without Bracket: AM-A17103, AM-A17106, AM-A17109, AM-A17112, AM-A17116, AM-G01811, gabriel-amg01887, gabriel-amg04109, AM-H01967
-- Gabriel Rear Strut Damper, without Bracket: AM-4010028, AM-G01884, AM-H01A1116, AM-K0622, AM-W01512, AM-W14344, AM-W14348
-- Gabriel Stabiliser Link: AM-SL359001S, AM-SL359003S, AM-SL359007S, AM-SL359009S, AM-SL359012S, AM-SL359015S, AM-SL359017S, AM-SL359018S, AM-SL359022S, AM-SL359024S, AM-SL359026S, AM-SL359027S
-- Gabriel Suspension Kit: AM-BJ361046S, AM-BJ361047S, AM-BJ361048S, AM-G115042K, AM-G115042K-1, AM-G115043K, AM-G115044K, AM-G115044K-1, AM-G115045K, AM-G115045K-1, AM-G115046K, AM-G115046K-1
-- Gabriel Tie Rod End: AM-TR358002S, AM-TR358003S, AM-TR358005S, AM-TR358006S, AM-TR358007S, AM-TR358008S, AM-TR358009S, AM-TR358010S, AM-TR358011S, AM-TR358012S, AM-TR358014S, AM-TR358015S
+- Gabriel Rear Strut Damper, Gas, without Bracket: AM-A17103, AM-A17106, AM-A17109, AM-A17112, AM-A17116, gabriel-amg01887, gabriel-amg04109
+- Gabriel Stabiliser Link: AM-SL359001S, AM-SL359003S, AM-SL359007S, AM-SL359012S, AM-SL359015S, AM-SL359017S, AM-SL359018S, AM-SL359022S, AM-SL359026S, AM-SL359027S, AM-SL359028S, AM-SL359028S-1
+- Gabriel Suspension Kit: AM-G115042K, AM-G115042K-1, AM-G115043K, AM-G115044K, AM-G115044K-1, AM-G115045K, AM-G115045K-1, AM-G115046K, AM-G115046K-1, AM-G115047K, AM-G115047K-1
+- Gabriel Tie Rod End: AM-TR358002S, AM-TR358003S, AM-TR358005S, AM-TR358006S, AM-TR358009S, AM-TR358010S, AM-TR358011S, AM-TR358012S, AM-TR358014S, AM-TR358015S, AM-TR358016S, AM-TR358017S
 - Gabriel Tie Rod End, New Model: AM-TR358013S, AM-TR358029S, AM-TR358029S-1, AM-TR358030S, AM-TR358030S-1
-- Gabriel Track Control Arm: gabriel-amca357003p, gabriel-amca357005p, gabriel-amca357007p, gabriel-amca357010p, gabriel-amca357085p, gabriel-amca357011p, gabriel-amca357017p, gabriel-amca357019p, gabriel-amca357021p, gabriel-amca357024p, gabriel-amca357098p, gabriel-amca357025p
+- Gabriel Track Control Arm: gabriel-amca357003p, gabriel-amca357005p, gabriel-amca357007p, gabriel-amca357011p, gabriel-amca357017p, gabriel-amca357019p, gabriel-amca357021p, gabriel-amca357025p, gabriel-amca357027p, gabriel-amca357029p, gabriel-amca357031p, gabriel-amca357035p
 - Gabriel Track Control Arm, Type 3: AM-CA3570102S, gabriel-amca357082p
-- Gabriel Upper Ball Joint: AM-BJ361002P, AM-BJ361013P, AM-BJ361014P, AM-BJ361016P, AM-BJ361020P, AM-BJ361022S
 - Galio Dash N Console Air Freshener: GAF-010-L, GAF-014-L, GAF-018-A
 - Galio GFX Car Cover: GFEB-001, GFEB-002, GFEB-003, GFEB-004, GFEB-005, GFEB-006, GFEB-007, GFEB-008, GFEB-009, GFEB-010, GFEB-011, GFEB-012
 - Galio GFX Floor Mats: GLLM-121-A, GLLM-121-M, GLLM-122-A, GLLM-122-M, GLLM-123
@@ -272,7 +208,13 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Air Filter: AF4010PM, AF4011PU, AF4032FO, AF4041EL, AF4043PU, AF4044PM, AF4060PU, AF4062PU, AF4065PU, AF4067PU, AF4070PU, AF4075PM
 - Uno Minda Cabin Air Filter: CF7001, CF7002, CF7003, CF7004, CF7004-P, CF7005, CF7006, CF7007, CF7008, CF7008-P, CF7010, CF7011
 - Uno Minda Car Brake Pad: BR-1001, BR-1003, BR-1004, BR-1006, BR-1007, BR-1009, BR-1010S, BR-1014OS, BR-1016, BR-1102, BR-1103, BR-1105
-- Uno Minda Energie Car Battery: ER-3800L, ER-3800R, ER-4000L-BH, ER-5500LS, ER-8500L, ER-8500R, ER-9000L-BH, ERB-3800L, ERB-3800R, ERB-8000L, ERB-8000R, ERB-9500L
+- Uno Minda Energie Car Battery, 55-month warranty: ER-D5000, ER-D5500
+- Uno Minda Energie Car Battery, Left positive, 12-month warranty: ERK-5500L, ERK-5500L-BH, ERK-8000L
+- Uno Minda Energie Car Battery, Left positive, 18-month warranty: ERK-9500L, ERY-8000L
+- Uno Minda Energie Car Battery, Left positive, 44-month warranty: ERB-3800L, ERB-8000L
+- Uno Minda Energie Car Battery, Left positive, 55-month warranty: ER-3800L, ER-4000L-BH, ER-8500L, ER-9000L-BH, ER-D4500L, ER-D6500L
+- Uno Minda Energie Car Battery, Right positive, 44-month warranty: ERB-3800R, ERB-8000R
+- Uno Minda Energie Car Battery, Right positive, 55-month warranty: ER-3800R, ER-8500R, ER-D4500R
 - Uno Minda Fog Light: FF-5002BKTD, FF-5005B, FF-5006B, FF-5017M, FF-5018M, FF-5023AM, FF-5024AM, FF-5039A, FF-5039M, FF-5045M, FF-5046M, FF-5047M
 - Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7047B, IL-7055, IL-7056, IL-7064B
 - Uno Minda H4 Bulb, 100/90W: H4-5002H, H4-5014H
