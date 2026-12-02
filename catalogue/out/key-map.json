@@ -26521,16 +26521,19 @@
 "variant_key": "motul-115319"
 },
 "motul-115322": {
-"product_id": "motul-115322",
-"variant_key": "motul-115322"
+"note": "same part listed twice (checked)",
+"product_id": "motul-motul-4000-protec-non-coupon-15w-40-engi-c2da34",
+"variant_key": "motul-motul-4000-protec-15w-40-engine-oil-3-5-c8fe5f"
 },
 "motul-115325": {
-"product_id": "motul-115325",
-"variant_key": "motul-115325"
+"note": "same part listed twice (checked)",
+"product_id": "motul-motul-4000-protec-10w-30-engine-oil-3-l-606800",
+"variant_key": "motul-motul-4000-protec-10w-30-engine-oil-3-5-653561"
 },
 "motul-115327": {
-"product_id": "motul-115327",
-"variant_key": "motul-115327"
+"note": "same part listed twice (checked)",
+"product_id": "motul-motul-4000-protec-non-coupon-20w-50-engi-143fcd",
+"variant_key": "motul-motul-4000-protec-non-coupon-20w-50-engi-34ea54"
 },
 "motul-115371": {
 "note": "same size as another listing",
