@@ -11,7 +11,8 @@ const isBuild = process.argv.includes('build');
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || (isBuild ? env.PUBLIC_SITE_URL : '') || 'http://localhost:4321',
   output: 'server',
-  adapter: cloudflare({ imageService: 'passthrough' }),
+  // src/worker.ts: default entry + the bundled catalogue loaded at Worker startup (outside the 10 ms per-request CPU limit).
+  adapter: cloudflare({ imageService: 'passthrough', workerEntryPoint: { path: 'src/worker.ts' } }),
   integrations: [preact()],
   trailingSlash: 'ignore',
   build: { inlineStylesheets: 'auto' },
