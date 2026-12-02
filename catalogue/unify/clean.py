@@ -399,6 +399,7 @@ def _final(t: str) -> str:
     t = re.sub(r"\)\s*-\s*", "), ", t)
     t = re.sub(r"(?<=[A-Za-z])-\s*(?=\()", " ", t)
     t = re.sub(r"\s+[-–—]\s+", ", ", t)
+    t = re.sub(r"\s+,", ",", t)
     t = re.sub(r"\s+-(?=[A-Za-z0-9])", ", ", t)
     t = re.sub(r"(?<=[a-z])-(?=(?:pair|set|front|rear|clutch|chassis|upper|lower|rack|left|right|diesel|petrol|with)\b)", ", ", t)
     t = re.sub(r"\bType-(?=\d)", "Type ", t)
