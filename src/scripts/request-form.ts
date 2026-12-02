@@ -61,13 +61,12 @@ if (form) {
   let sending = false;
   async function go() {
     if (sending) return;
-    if (!part.value.trim()) {
-      err.hidden = false;
-      part.focus();
-      return;
-    }
-    const d = details.validate(true);
-    if (!d.ok) return;
+    // All problems show in one tap; the first one in page order gets the focus.
+    const noPart = !part.value.trim();
+    err.hidden = !noPart;
+    const d = details.validate(true, !noPart);
+    if (noPart) part.focus();
+    if (noPart || !d.ok) return;
     sending = true;
     busy(true, 'Getting your photos ready');
     try {

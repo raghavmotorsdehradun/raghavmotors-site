@@ -61,7 +61,7 @@ const alt = altPhone(settings);
             <div class="field">
               <label class="field-label" for="make">Car make</label>
               <select id="make" name="make" class="input sel">
-                <option value="">Choose make</option>
+                <option value="">Make</option>
                 {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
                 <option value="Other" selected={f.make === 'Other'}>Other</option>
               </select>
@@ -126,8 +126,8 @@ const alt = altPhone(settings);
   }
   /* Your details in two rows: name and mobile, then email. */
   :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
-  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; }
-  :global(.fstep.you) :global(.enq-field) { justify-content: flex-end; }
+  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; align-items: start; }
+  :global(.fstep.you) :global(.enq-field) { justify-content: flex-start; }
   :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
   :global(html:not(.js) .fstep.you) :global(.enq-field:first-child) { grid-column: 1 / -1; }
   .field { display: flex; flex-direction: column; min-width: 0; }
@@ -156,8 +156,8 @@ const alt = altPhone(settings);
 
   @media (min-width: 900px) {
     .head { padding-block: 36px 0; }
-    .form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: stretch; padding-block: 24px 64px; }
-    .steps > :global(.fstep), .side > :global(.fstep) { flex: 1; }
+    .form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 24px 64px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px; }
   }
 </style>

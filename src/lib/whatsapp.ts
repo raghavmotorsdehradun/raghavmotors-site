@@ -73,7 +73,7 @@ export function categoryMessage(name: string): string {
 
 /** "Can't find your part?" message (WirePublic.dc.html, page 5). */
 export function requestPartMessage(v: { make?: string; model?: string; year?: string; part?: string; partNumber?: string }): string {
-  const car = [v.make, v.model, v.year].map((s) => (s || '').trim()).filter(Boolean).join(' ');
+  const car = [v.year, v.make, v.model].map((s) => (s || '').trim()).filter(Boolean).join(' ');
   const part = (v.part || '').trim();
   const pn = (v.partNumber || '').trim();
   let msg = `Hi Raghav Motors, I need ${part ? lowerFirst(part) : 'a part'}`;

@@ -34,7 +34,7 @@ const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValu
     <p class="enq-err" id={`${prefix}-name-err`} role="alert" hidden></p>
   </div>
   <div class="enq-field js-only">
-    <label class="field-label" for={`${prefix}-phone`}>Mobile number{required ? '' : <span class="opt"> (optional)</span>}</label>
+    <label class="field-label" for={`${prefix}-phone`}>{required ? 'Mobile number' : 'Mobile'}{required ? '' : <span class="opt"> (optional)</span>}</label>
     <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" placeholder="10-digit number" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby={`${prefix}-phone-err`} />
     <p class="enq-err" id={`${prefix}-phone-err`} role="alert" hidden></p>
   </div>
@@ -51,6 +51,7 @@ const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValu
   .enq-body { display: flex; flex-direction: column; gap: 18px; }
   .enq-hint { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
   .enq-field { display: flex; flex-direction: column; min-width: 0; }
+  .enq-field .field-label { white-space: nowrap; }
   .opt { color: var(--text-muted); }
   .enq-err { margin: 8px 0 0; font-size: var(--t-small); line-height: 1.4; font-weight: 500; color: var(--danger); }
   .enq-err[hidden] { display: none; }
