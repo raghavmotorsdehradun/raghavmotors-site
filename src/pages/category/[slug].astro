@@ -145,7 +145,7 @@ const ld = [breadcrumbSchema([
       <MyCar class="mc" prompt="to count the parts that fit it" />
       <h2 id="h-types" class="t-eyebrow head">Choose a type{car && <> · counts for your {carName(car)}</>}</h2>
       <PickGrid items={typePicks} label={`${top.name} types`} />
-      <div class="end"><RequestBox category={category.name} /></div>
+      <div class="end" data-reveal><RequestBox category={category.name} /></div>
     </section>
   ) : (
 
@@ -181,7 +181,7 @@ const ld = [breadcrumbSchema([
       </div>
     )}
 
-    {!empty && <div class="end"><RequestBox category={category.name} /></div>}
+    {!empty && <div class="end" data-reveal><RequestBox category={category.name} /></div>}
   </Listing>
   )}
 </Base>

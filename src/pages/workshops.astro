@@ -27,7 +27,7 @@ const steps = [
     <div class="intro">
       <p class="eyebrow">For workshops and garages</p>
       <h1 class="t-page">Send us your list. We'll pack it and deliver.</h1>
-      <ol class="steps" role="list">
+      <ol class="steps" role="list" data-reveal data-stagger>
         {steps.map((s, i) => (
           <li>
             <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
@@ -35,20 +35,20 @@ const steps = [
           </li>
         ))}
       </ol>
-      <p class="reach">We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
+      <p class="reach" data-reveal>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
       {tree.length > 0 && (
         <section class="supply" aria-labelledby="sup-h">
           <div class="sup-head">
             <h2 id="sup-h" class="eyebrow">What we supply</h2>
             <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={16} /></a>
           </div>
-          <ul class="chips" role="list">
+          <ul class="chips" role="list" data-stagger>
             {tree.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
           </ul>
         </section>
       )}
     </div>
-    <form class="cta" novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
+    <form class="cta" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
       <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
       <p class="status" data-send-status role="status" aria-live="polite"></p>
       <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">

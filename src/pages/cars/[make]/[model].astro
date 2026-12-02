@@ -114,7 +114,7 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
           prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
           nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />
         <p class="more"><a class="link-arrow" href={withQuery(routes.search(), { model: key })} data-keep>Search within {car} <Icon name="arrow-right" size={18} /></a></p>
-        <div class="end"><RequestBox part={chosen?.name} /></div>
+        <div class="end" data-reveal><RequestBox part={chosen?.name} /></div>
       </>
     ) : (
       <div class="empty">

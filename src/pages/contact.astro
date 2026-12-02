@@ -28,7 +28,7 @@ const alt = altPhone(settings);
     <div class="intro">
       <p class="eyebrow">About and contact</p>
       <h1 class="t-page">The shop on Rajpur Road</h1>
-      <div class="about">
+      <div class="about" data-reveal data-stagger>
         <p>A third-generation family business. It began about 50 years ago, when our grandfather opened Das Sons in Dehradun. In 2000 our father started Raghav Motors, and today his son runs the shop.</p>
         <p>We keep genuine parts and parts from company-approved makers, from budget to premium. Can't find your part? Ask us.</p>
         <p>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
@@ -36,13 +36,13 @@ const alt = altPhone(settings);
 
       <section class="services" aria-labelledby="svc-h">
         <h2 id="svc-h" class="eyebrow">Also at the shop</h2>
-        <ul role="list">
+        <ul role="list" data-stagger>
           {services.map((x) => <li>{x.name}</li>)}
         </ul>
       </section>
     </div>
 
-    <div class="detail">
+    <div class="detail" data-enter>
       <MapPanel settings={settings} />
       <dl class="facts">
         <div><dt class="eyebrow">Address</dt><dd>{shortAddress(settings)}</dd></div>
@@ -67,7 +67,7 @@ const alt = altPhone(settings);
     </div>
   </div>
 
-  <div class="reviews"><GoogleReviews variant="compact" /></div>
+  <div class="reviews" data-reveal><GoogleReviews variant="compact" /></div>
 </Base>
 <style>
   .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 20px; }
