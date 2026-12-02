@@ -1,7 +1,7 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 11470
-- Removed: 1948
+- Removed: 1951
   - two-wheeler: 487
   - checked: timing belt with no size or car data from Optibelt: 327
   - truck or bus: 225
@@ -11,7 +11,7 @@
   - checked: Not a four-wheeler car part: commercial vehicle: 84
   - fits only luxury imports the shop does not serve: 81
   - drum or bulk pack: 76
-  - same part listed twice: 39
+  - same part listed twice: 42
   - no product name in the source: 37
   - three-wheeler: 31
   - tractor: 31
@@ -29,16 +29,16 @@
   - checked: Name says Tata 1516, a truck/bus model, not a car.: 1
   - checked: Placeholder row: the part number "Lifetime" is a product-line word, and the row : 1
   - checked: Name says it is for Tata heavy commercial vehicles: 1
-- Sellable items kept: 9559
-- Products after unifying options: 8490 (871 have options, 1811 options in all)
-- Products linked to at least one car model: 6572; marked 'any car' (oils, bulbs by type, horns...): 614; no car link: 1304
+- Sellable items kept: 9556
+- Products after unifying options: 8487 (871 have options, 1811 options in all)
+- Products linked to at least one car model: 6572; marked 'any car' (oils, bulbs by type, horns...): 611; no car link: 1304
 - Car makes: 30; models: 323; models with at least one product: 296
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| Engine Oil & Fluids | Engine Oil | 212 |
+| Engine Oil & Fluids | Engine Oil | 209 |
 | Engine Oil & Fluids | Additives & Other Fluids | 103 |
 | Engine Oil & Fluids | Gear Oil | 38 |
 | Engine Oil & Fluids | Coolant | 18 |
@@ -118,7 +118,7 @@
 | Amaron | 84 | 52 |
 | Blaupunkt | 81 | 0 |
 | NGK | 81 | 80 |
-| Motul | 57 | 0 |
+| Motul | 54 | 0 |
 | Bardahl | 48 | 0 |
 | Philips | 43 | 27 |
 | Servo | 37 | 6 |
