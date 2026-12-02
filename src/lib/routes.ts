@@ -18,6 +18,9 @@ export const routes = {
   brand: (slug: string) => `/brands/${slug}`,
   /** Where parts are delivered and sent (SEO package). */
   delivery: '/delivery',
+  /** Service pages (SEO package). */
+  services: '/services',
+  service: (slug: string) => `/services/${slug}`,
   admin: '/admin',
 } as const;
 
