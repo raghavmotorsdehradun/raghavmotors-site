@@ -14,10 +14,10 @@ import ContactBar from '../components/ContactBar.astro';
 import { siteVersion } from '../lib/cache/version';
 import NavLoader from '../components/NavLoader.astro';
 import CarDialog from '../components/car/CarDialog.astro';
-import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
+import { absoluteUrl, isIndexable } from '../lib/config';
 import { shortAddress } from '../lib/format';
 import JsonLd from '../components/seo/JsonLd.astro';
-import { businessSchema } from '../components/seo/schema';
+import { businessSchema, websiteSchema } from '../components/seo/schema';
 import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
 interface Props {
@@ -79,8 +79,10 @@ const og = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
 const isDefaultOg = ogImage === '/og-default.png';
 const ogSize = ogImageSize ?? (isDefaultOg ? { width: 1200, height: 630 } : null);
 const ogAlt = ogImageAlt ?? (isDefaultOg ? `${settings.shop_name}, car parts in Dehradun` : (title ?? settings.shop_name));
-// Sample mode (no Supabase env) is never indexable.
-const hideFromSearch = noindex || SAMPLE_MODE;
+// Only the real domain with PUBLIC_INDEXABLE=true is indexable; the workers.dev preview never is.
+// Filtered or empty pages on the real domain: noindex but follow, so crawlers still reach the parts they link to.
+const indexableHost = isIndexable(Astro.url);
+const robots = !indexableHost ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
 // Site version on <html data-v>: browser-side caches (scripts/my-car.ts car list) are valid only for it.
 const version = await siteVersion();
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -93,7 +95,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!isNotFound && <link rel="canonical" href={canonical} />}
-    {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0B0B0C" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -172,7 +174,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         });
       })(document, window);
     </script>
-    {!noindex && <JsonLd data={[businessSchema(settings), ...extra]} />}
+    {!noindex && <JsonLd data={[businessSchema(settings), ...(Astro.url.pathname === '/' ? [websiteSchema(settings)] : []), ...extra]} />}
     <slot name="head" />
   </head>
   <body class:list={[{ 'no-bar': !showBar }]}>

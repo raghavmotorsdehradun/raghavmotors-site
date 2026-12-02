@@ -20,6 +20,8 @@ import { altPhone, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 import { jumpStartSchema } from '../components/seo/schema';
+import Faq from '../components/seo/Faq.astro';
+import { faqPage, type Faq as FaqItem } from '../content/seo-copy';
 
 const data = getData();
 const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
@@ -47,13 +49,19 @@ const facts = [
   { label: 'Where', value: jumpStart.coverage, icon: 'pin' },
   { label: 'Charges', value: jumpStart.price, icon: 'bolt' },
 ] as const;
+const faqs: FaqItem[] = [
+  { q: 'Do you give jump starts at night?', a: `Yes. Jump start help is available 24x7, day and night.` },
+  { q: 'Which areas do you cover?', a: `${jumpStart.coverage}.` },
+  { q: 'How much does a jump start cost?', a: `${jumpStart.price}.` },
+  { q: 'What should I send?', a: `Send your car model and your location on WhatsApp, as the form above asks. You can also call the shop.` },
+];
 ---
 <Base
   showBar={false}
   settings={settings}
   title="Jump start in Dehradun, 24x7"
   description={`Car won't start? Jump start help anywhere in Dehradun, 24x7, from ₹600. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
-  jsonLd={jumpStartSchema(routes.jumpStart)}
+  jsonLd={[jumpStartSchema(routes.jumpStart), faqPage(faqs)]}
   headerTapSource="jump_start"
 >
   <div class="wrap head">
@@ -148,6 +156,7 @@ const facts = [
       </div>
     </form>
   </div>
+  <Faq items={faqs} />
   <script>import '../scripts/jump-start';</script>
 </Base>
 <style>

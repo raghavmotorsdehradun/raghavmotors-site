@@ -17,6 +17,7 @@
  */
 import { defineMiddleware } from 'astro:middleware';
 import { siteVersion } from './lib/cache/version';
+import { INDEXABLE_FLAG, SITE_HOST, isIndexable } from './lib/config';
 
 const HTML_BROWSER = 'public, max-age=0, must-revalidate';
 const EDGE_TTL = 'public, max-age=86400';
@@ -68,7 +69,7 @@ function notModified(etag: string, cc: string): Response {
 const matchesEtag = (req: Request, etag: string) =>
   (req.headers.get('If-None-Match') || '').split(',').some((t) => t.trim() === etag);
 
-export const onRequest = defineMiddleware(async (ctx, next) => {
+const handle = defineMiddleware(async (ctx, next) => {
   const path = ctx.url.pathname;
   if (path.startsWith('/img/')) return next();
 
@@ -132,6 +133,24 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     const wait = (ctx.locals as unknown as { runtime?: { ctx?: WaitUntil } }).runtime?.ctx;
     if (wait) wait.waitUntil(put);
     else await put;
+  }
+  return res;
+});
+
+/**
+ * Search indexing (SEO plan, 2 Dec 2026). On the real domain (PUBLIC_INDEXABLE=true), www. goes to the
+ * bare domain in one 301 so search engines see one address. Any host that is not the indexable real
+ * domain (the workers.dev preview, localhost) gets X-Robots-Tag noindex on every response, HTML or not.
+ */
+export const onRequest = defineMiddleware(async (ctx, next) => {
+  if (INDEXABLE_FLAG && SITE_HOST && ctx.url.hostname.toLowerCase() === `www.${SITE_HOST}`) {
+    const to = new URL(ctx.url);
+    to.hostname = SITE_HOST;
+    return Response.redirect(to.toString(), 301);
+  }
+  const res = (await handle(ctx, next)) as Response;
+  if (!isIndexable(ctx.url)) {
+    try { res.headers.set('X-Robots-Tag', 'noindex, nofollow'); } catch { /* immutable response: leave it */ }
   }
   return res;
 });

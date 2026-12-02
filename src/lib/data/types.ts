@@ -80,6 +80,8 @@ export interface ProductDetail extends ProductSummary {
   images: ImageRef[];
   /** model ids this product fits, for "related" */
   modelIds: string[];
+  /** The shop stopped selling it: the page shows a notice instead of the usual enquiry blocks. */
+  discontinued?: boolean;
   updatedAt: string;
 }
 

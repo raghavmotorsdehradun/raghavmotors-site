@@ -16,6 +16,7 @@ import { getData } from '../../../lib/data';
 import { routes } from '../../../lib/routes';
 import { carFullName } from '../../../lib/format';
 import { breadcrumbSchema } from '../../../components/seo/schema';
+import { clip } from '../../../components/seo/meta';
 import { PAGE_SIZE, categoriesWithParts, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, withQuery, withoutTrailingSlash } from '../../../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
@@ -80,12 +81,22 @@ if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: ov
 const noParts = items.length === 0 && active.length === 0;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : null;
 const setCar = JSON.stringify({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key });
+// One category, no brand or size filter, at least 3 parts: a page worth indexing ("Brake pads for Swift").
+const categoryOnly = Boolean(chosen) && picked.length === 0 && sizes.length === 0 && !noParts && total !== null && total >= 3;
+const catHere = chosen ? withQuery(here, { category: chosen.slug }) : here;
+const catTitle = chosen ? (`${chosen.name} for ${car} in Dehradun`.length <= 60 ? `${chosen.name} for ${car} in Dehradun` : `${chosen.name} for ${car}`) : '';
+const title = `${categoryOnly ? catTitle : `${car} spare parts in Dehradun`}${page > 1 ? `, page ${page}` : ''}`;
+const canonical = categoryOnly ? (page > 1 ? withQuery(here, { category: chosen!.slug, page }) : catHere) : (page > 1 && active.length === 0 ? withQuery(here, { page }) : here);
+const description = noParts
+  ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we will reply on WhatsApp.`
+  : categoryOnly
+    ? clip(`${chosen!.name} for the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`)
+    : `Car parts that fit the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`;
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
+const noindex = !categoryOnly && (active.length > 0 || noParts);
 ---
-<Base settings={settings} title={`${car} spare parts in Dehradun${page > 1 ? `, page ${page}` : ''}`} noindex={active.length > 0 || noParts}
-  path={page > 1 && active.length === 0 ? withQuery(here, { page }) : here}
-  description={noParts ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we will reply on WhatsApp.` : `Car parts that fit the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`}
-  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }])]}>
+<Base settings={settings} title={title} noindex={noindex} path={canonical} description={description}
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])])]}>
   <div data-set-car={setCar} hidden></div>
   <PageBand title={car} eyebrow="Shop by car" crumbs={crumbs} text={noParts ? `Tell us the part you need for your ${car}.` : `Parts that fit the ${car}.`} />
   <Steps label="Shop by car steps" steps={[

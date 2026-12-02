@@ -14,8 +14,37 @@ export function supabaseKeyHeaders(): Record<string, string> {
   return h;
 }
 
+/**
+ * Search indexing switch (SEO plan, 2 Dec 2026). Pages may be indexed only when BOTH hold:
+ *  - PUBLIC_INDEXABLE is "true" at build time (set it on the real domain's deploy only), and
+ *  - the request's host is the host of PUBLIC_SITE_URL and is not a preview host
+ *    (*.workers.dev, *.pages.dev, localhost).
+ * So the workers.dev preview stays hidden even if the flag is switched on by mistake.
+ */
+export const INDEXABLE_FLAG = import.meta.env.PUBLIC_INDEXABLE === 'true';
+export const SITE_HOST = (() => {
+  try { return new URL(SITE_URL).hostname.toLowerCase(); } catch { return ''; }
+})();
+const PREVIEW_HOST = /(^|\.)(workers\.dev|pages\.dev)$|^localhost$|^127\.|^\[?::1\]?$/;
+export function isPreviewHost(host: string): boolean {
+  return PREVIEW_HOST.test(host.toLowerCase());
+}
+export function isIndexable(url: URL): boolean {
+  const host = url.hostname.toLowerCase();
+  return INDEXABLE_FLAG && !!SITE_HOST && host === SITE_HOST && !isPreviewHost(host);
+}
+
 /** Fixture (SAMPLE) mode whenever Supabase is not configured. */
 export const SAMPLE_MODE = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+
+/** Supabase is configured: the shop's changes (overlay) are read, enquiries are saved. */
+export const DB_ENABLED = !!SUPABASE_URL && !!SUPABASE_ANON_KEY;
+
+/**
+ * Where the public catalogue comes from. Always the bundled catalogue plus the shop's overlay
+ * (when DB_ENABLED), unless PUBLIC_CATALOGUE_SOURCE=supabase (the older all-in-Supabase source).
+ */
+export const CATALOGUE_FROM_SUPABASE = DB_ENABLED && import.meta.env.PUBLIC_CATALOGUE_SOURCE === 'supabase';
 
 export type Bucket = 'product-images' | 'site-images';
 

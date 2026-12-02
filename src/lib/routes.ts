@@ -13,6 +13,11 @@ export const routes = {
   contact: '/contact',
   /** Built by package C (review round 2). */
   jumpStart: '/jump-start',
+  /** Brand pages (SEO package, 2 Dec 2026). */
+  brands: '/brands',
+  brand: (slug: string) => `/brands/${slug}`,
+  /** Where parts are delivered and sent (SEO package). */
+  delivery: '/delivery',
   admin: '/admin',
 } as const;
 
@@ -22,5 +27,6 @@ export const NAV = [
   { href: routes.request, label: 'Request a part' },
   { href: routes.workshops, label: 'Workshops and garages' },
   { href: routes.jumpStart, label: 'Jump start help' },
+  { href: '/delivery', label: 'Delivery areas' },
   { href: routes.contact, label: 'About and contact' },
 ] as const;
