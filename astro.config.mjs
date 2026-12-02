@@ -18,5 +18,9 @@ export default defineConfig({
   prefetch: false,
   devToolbar: { enabled: false },
   // The admin's WASM WebP encoder must not be pre-bundled by Vite in `astro dev`.
-  vite: { optimizeDeps: { exclude: ['@jsquash/webp'] } },
+  // __BUILD_ID__: changes on every build; part of the site version that keys every cached page (src/lib/cache/version.ts).
+  vite: {
+    optimizeDeps: { exclude: ['@jsquash/webp'] },
+    define: { __BUILD_ID__: JSON.stringify((process.env.WORKERS_CI_COMMIT_SHA || '').slice(0, 7) || Date.now().toString(36)) },
+  },
 });

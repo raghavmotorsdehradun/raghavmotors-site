@@ -1,5 +1,5 @@
 /**
- * Search type-ahead: an ARIA combobox over /api/search (debounced 150 ms, max 6).
+ * Search type-ahead: an ARIA combobox over /api/search (debounced 250 ms, max 6).
  * The page works without this: the form submits GET /search.
  */
 import { routes } from '../lib/routes';
@@ -14,6 +14,8 @@ if (input && list) {
   let active = -1;
   let timer = 0;
   let ctl: AbortController | null = null;
+  // answers already fetched on this page (query string -> response), oldest dropped at 50
+  const cache = new Map<string, { items: Item[]; more: boolean }>();
 
   const setOpen = (o: boolean) => { list.hidden = !o; input.setAttribute('aria-expanded', String(o)); if (!o) { active = -1; input.removeAttribute('aria-activedescendant'); } };
   const mark = (i: number) => {
@@ -50,16 +52,24 @@ if (input && list) {
     const model = new FormData(form).get('model');
     if (typeof model === 'string' && model) sp.set('model', model);
     try {
-      const r = await fetch('/api/search?' + sp, { signal: ctl.signal });
-      if (!r.ok) return;
-      const j = (await r.json()) as { items: Item[]; more: boolean };
+      const key = sp.toString();
+      let j = cache.get(key);
+      if (!j) {
+        const r = await fetch('/api/search?' + key, { signal: ctl.signal });
+        if (!r.ok) return;
+        const d = (await r.json()) as { items: Item[]; more: boolean; error?: boolean };
+        if (d.error) return;
+        j = d;
+        cache.set(key, j);
+        if (cache.size > 50) cache.delete(cache.keys().next().value!);
+      }
       items = j.items;
       if (input.value.trim() !== q) return;
       render(q, j.more || j.items.length > 0);
     } catch { /* aborted or offline: the plain form still works */ }
   };
 
-  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 150); });
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 250); });
   input.addEventListener('keydown', (e) => {
     const n = list.children.length;
     if (e.key === 'ArrowDown' && list.hidden && n && input.value.trim().length >= 2) { e.preventDefault(); setOpen(true); mark(0); }
