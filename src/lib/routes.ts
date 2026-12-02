@@ -13,6 +13,16 @@ export const routes = {
   contact: '/contact',
   /** Built by package C (review round 2). */
   jumpStart: '/jump-start',
+  /** Brand pages (SEO package, 2 Dec 2026). */
+  brands: '/brands',
+  brand: (slug: string) => `/brands/${slug}`,
+  /** Where parts are delivered and sent (SEO package). */
+  delivery: '/delivery',
+  /** Short link the shop sends after a sale: Google and Justdial review buttons (noindex). */
+  review: '/review',
+  /** Service pages (SEO package). */
+  services: '/services',
+  service: (slug: string) => `/services/${slug}`,
   admin: '/admin',
 } as const;
 
@@ -21,6 +31,8 @@ export const NAV = [
   { href: routes.cars, label: 'Shop by car' },
   { href: routes.request, label: 'Request a part' },
   { href: routes.workshops, label: 'Workshops and garages' },
-  { href: routes.jumpStart, label: 'Jump start help' },
+  { href: routes.jumpStart, label: 'Jump start' },
+  { href: routes.services, label: 'Car services' },
+  { href: '/delivery', label: 'Delivery areas' },
   { href: routes.contact, label: 'About and contact' },
 ] as const;

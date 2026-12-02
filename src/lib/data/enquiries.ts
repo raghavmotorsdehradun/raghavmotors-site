@@ -17,10 +17,14 @@ export interface EnquiryInput {
   type: EnquiryType;
   /** e.g. part_request_form, jump_start_form, workshops_form (a-z 0-9 _, up to 30). */
   source: string;
+  /** The request, jump start and workshop forms always send it. Product leads may send ''. */
   name: string;
-  /** As typed: normalised here. */
+  /** As typed: normalised here. Product leads may send '' when an email is given. */
   phone: string;
   email?: string;
+  /** Product leads: the page slug (a-z 0-9 -) and the product's name. */
+  product_ref?: string;
+  product_name?: string;
   message?: string;
   car_make?: string;
   car_model?: string;
@@ -79,13 +83,18 @@ export function normalisePhone(raw: string): string | null {
   return /^[6-9]\d{9}$/.test(d) ? d : null;
 }
 
+/** One repeated digit, or a straight run: the database drops these too, so the pop-up never even sends them. */
+export function isJunkPhone(p: string): boolean {
+  return /^(\d)\1{9}$/.test(p) || ['0123456789', '1234567890', '9876543210', '0987654321', '6789012345', '7890123456', '8901234567', '9012345678', '8765432109', '7654321098', '6543210987'].includes(p);
+}
+
 export function isEmail(s: string): boolean {
   return s.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 }
 
 export const PHONE_ERROR = 'Enter a 10-digit mobile number, like 9876543210.';
 export const NAME_ERROR = 'Enter your name.';
-export const EMAIL_ERROR = 'That email does not look right. Check it or leave it empty.';
+export const EMAIL_ERROR = "That email doesn't look right. Check it or leave it empty.";
 
 /** The id is made here so photos and the WhatsApp link can use it before the row could be read back. */
 export const newEnquiryId = (): string =>
@@ -118,9 +127,17 @@ export async function saveEnquiry(input: EnquiryInput, opts: SaveOptions = {}): 
     return { ...base, reason: 'sample' };
   }
 
-  const phone = normalisePhone(input.phone);
+  const typed = normalisePhone(input.phone);
+  const phone = typed && !isJunkPhone(typed) ? typed : null;
+  const email = input.email && isEmail(input.email.trim()) ? input.email.trim().toLowerCase() : null;
   const name = clip(input.name, 60);
-  if (!phone || !name) return { ...base, reason: 'field', constraint: !name ? 'enquiry_name_length' : 'enquiry_phone_format' };
+  // A lead needs a way to reach the person: a usable phone or a usable email. Nothing else is stored.
+  if (!phone && !email) return { ...base, reason: 'field', constraint: 'enquiry_needs_contact' };
+  // The forms always ask for both name and mobile.
+  if (input.type !== 'product' && input.type !== 'other' && (!name || !phone)) {
+    return { ...base, reason: 'field', constraint: !name ? 'enquiry_form_details' : 'enquiry_phone_format' };
+  }
+  const ref = (input.product_ref ?? '').trim().toLowerCase();
 
   const year = (input.car_year ?? '').trim();
   const row = {
@@ -128,7 +145,9 @@ export async function saveEnquiry(input: EnquiryInput, opts: SaveOptions = {}): 
     type: input.type,
     name,
     phone,
-    email: input.email && isEmail(input.email.trim()) ? input.email.trim().toLowerCase() : null,
+    email,
+    product_ref: /^[a-z0-9-]{1,120}$/.test(ref) ? ref : null,
+    product_name: clip(input.product_name, 120),
     message: clip(input.message, 1000),
     car_make: clip(input.car_make, 40),
     car_model: clip(input.car_model, 60),

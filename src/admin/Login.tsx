@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks';
-import type { AdminData } from './data/types';
+import type { AdminStore } from './store/types';
 import { AppError } from './data/errors';
 import { BrandBand, Field, Notice } from './ui';
 
-export function Login({ data, notice, onDone }: { data: AdminData; notice?: string | null; onDone: () => void }) {
+export function Login({ store, notice, onDone }: { store: AdminStore; notice?: string | null; onDone: () => void }) {
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [show, setShow] = useState(false);
@@ -18,7 +18,7 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
     if (mode === 'forgot') {
       setBusy(true);
       try {
-        await data.auth.sendReset(email);
+        await store.auth.sendReset(email);
         setMode('sent');
       } catch (x) {
         setErr({ text: (x as AppError).message });
@@ -28,7 +28,7 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
     if (!pw) return setErr({ field: 'pw', text: 'Type your password.' });
     setBusy(true);
     try {
-      await data.auth.signIn(email, pw);
+      await store.auth.signIn(email, pw);
       onDone();
     } catch (x) {
       setErr({ text: (x as AppError).message });
@@ -47,7 +47,7 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
       {mode === 'sent' ? (
         <div class="a-login-form">
           <Notice>
-            {data.mode === 'demo'
+            {store.mode === 'demo'
               ? 'Demo: no email is sent. In the real panel a reset link goes to your email.'
               : 'If that email has a login, a reset link is on its way. Open it on this phone. It can take a few minutes.'}
           </Notice>
@@ -70,7 +70,7 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
           <button type="button" class="a-textbtn a-center" onClick={() => { setMode(mode === 'login' ? 'forgot' : 'login'); setErr(null); }}>
             {mode === 'login' ? 'Forgot password?' : 'Back to log in'}
           </button>
-          {data.mode === 'demo' && mode === 'login' && <p class="a-hint a-center">Demo: any email and password will do.</p>}
+          {store.mode === 'demo' && mode === 'login' && <p class="a-hint a-center">Demo: any email and password will do.</p>}
         </form>
       )}
     </main>
@@ -78,7 +78,7 @@ export function Login({ data, notice, onDone }: { data: AdminData; notice?: stri
   );
 }
 
-export function NoAdmin({ onOut }: { data: AdminData; onOut: () => void }) {
+export function NoAdmin({ onOut }: { onOut: () => void }) {
   return (
     <>
     <BrandBand />

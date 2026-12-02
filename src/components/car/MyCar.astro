@@ -13,9 +13,11 @@ interface Props {
   prompt?: string;
   /** Only from 1000px up (listings: phones have the car pill in the sticky bar). */
   wideOnly?: boolean;
+  /** Listings: with a remembered car, a visible "Show parts for my <model>" link (my-car.ts) unless the list is already for that car. */
+  showAction?: boolean;
   class?: string;
 }
-const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, class: cls } = Astro.props;
+const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, showAction = false, class: cls } = Astro.props;
 ---
 <div class:list={['mycar', cls, { 'wide-only': wideOnly }]} data-my-car data-fit={fit ? '1' : undefined} hidden>
   <svg class="ico" width="40" height="18" viewBox="0 0 32 14" fill="none" aria-hidden="true" focusable="false">
@@ -31,6 +33,7 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
     <button type="button" class="add" data-car-change>Add your car</button>
     <span class="muted">{prompt}</span>
   </p>
+  {showAction && <a class="show" data-mc-show href="#" data-keep hidden></a>}
   <span class="acts" data-mc-acts hidden>
     <button type="button" class="chg" data-car-change>Change</button>
     <button type="button" class="rm" data-car-remove aria-label="Remove my car"><Icon name="close" size={18} /></button>
@@ -57,6 +60,14 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
   .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: var(--t-small); }
   .acts { display: flex; align-items: center; flex-shrink: 0; }
   button { font: inherit; background: none; border: 0; color: var(--text); cursor: pointer; }
+  .show {
+    flex-shrink: 0; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--accent);
+    color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .show:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) { .show:hover { background: var(--accent); color: var(--accent-ink); } }
+  /* phones (the type picker): the link takes its own full-width row under the car */
+  @media (max-width: 767.98px) { .mycar { flex-wrap: wrap; } .show { order: 5; flex: 1 0 100%; justify-content: center; margin: 0 12px 8px 0; min-height: 44px; } }
   .chg, .add {
     min-height: var(--target); padding: 0 6px; font-size: 14px; text-decoration: underline;
     text-underline-offset: 4px; text-decoration-color: var(--line-strong);

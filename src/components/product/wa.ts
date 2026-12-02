@@ -12,6 +12,15 @@ export const PRICE_LABEL = 'Get price on WhatsApp';
 export const CAR_TOKEN = '@@CAR@@';
 export const CAR_TOKEN_ENCODED = encodeURIComponent(CAR_TOKEN);
 
+/** Last line of a message sent without a car. */
+export const CAR_PROMPT = 'My car (make, model, year):';
+
+/** "Ask for a photo" on a part that has only a drawing. */
+export function photoRequest(settings: ShopSettings, p: ProductDetail): string {
+  const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
+  return waHref(settings.whatsapp, `Hi Raghav Motors, please send a photo of ${p.name}${ids}. ${absoluteUrl(routes.product(p.slug))}`);
+}
+
 /**
  * Products with pack-size options (4 L / 5 L ...) have no single part number. The page does not let
  * the visitor pick one, so the message lists the options, each with its part number when it has
@@ -38,21 +47,33 @@ export function productLinks(settings: ShopSettings, p: ProductDetail) {
   const car = only ? fitmentCar(only) : null;
   // The RM shop code stays out of the message: the customer sees it, and the link already names the part.
   const vars = { name: p.name, code: null, part_number: p.partNumber, link };
-  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p);
+  // No car yet: end with an open line so the customer fills it in and the shop gets the car.
+  // General-fit parts never ask for (or get) a car.
+  const open = !car && !p.isUniversal;
+  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p) + (open ? `\n${CAR_PROMPT}` : '');
+  const noCar = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: null }), p);
   return {
     text,
     href: waHref(settings.whatsapp, text),
     /** Same message with the car token in it (only when the server did not already name a car). */
-    hrefWithCar: car ? null : waHref(settings.whatsapp, withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: CAR_TOKEN }), p)),
+    hrefWithCar: open ? waHref(settings.whatsapp, withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: CAR_TOKEN }), p)) : null,
+    /** A car is saved but the part is not listed for it: the shop still hears the car. */
+    hrefNotListed: open ? waHref(settings.whatsapp, `${noCar}\nPlease check if it fits my ${CAR_TOKEN}.`) : null,
   };
+}
+
+function fitText(p: ProductDetail, carLine: string): string {
+  const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
+  const link = absoluteUrl(routes.product(p.slug));
+  return withOptions(`Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}`, p) + `\n${carLine}`;
 }
 
 /** "Not sure it fits?": names the part (and its pack-size options) and asks for the car's make, model and year. */
 export function fitQuestion(settings: ShopSettings, p: ProductDetail): string {
-  const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
-  const link = absoluteUrl(routes.product(p.slug));
-  return waHref(
-    settings.whatsapp,
-    withOptions(`Hi Raghav Motors, will ${p.name}${ids} fit my car? ${link}`, p) + '\nMy car (make, model, year):',
-  );
+  return waHref(settings.whatsapp, fitText(p, CAR_PROMPT));
+}
+
+/** Same question with the car token, which the browser fills in when a car is saved. */
+export function fitQuestionWithCar(settings: ShopSettings, p: ProductDetail): string {
+  return waHref(settings.whatsapp, fitText(p, `My car: ${CAR_TOKEN}`));
 }

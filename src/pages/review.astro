@@ -1,0 +1,53 @@
+---
+/**
+ * /review: the short link the shop sends after a sale or a jump start, and where the footer's
+ * "Write a review" goes. Two plain buttons, Google first (it counts for Maps), Justdial second.
+ * Same ask for everyone: no "were you happy?" step, nothing offered for a review, no wording
+ * suggested (Google's rules and the owner's "real reviews only"). noindex: it is a utility page.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getData } from '../lib/data';
+import { googleRating, justdial, writeReview } from '../content/reviews';
+
+const settings = await getData().getSettings();
+---
+<Base
+  settings={settings}
+  title="Write a review"
+  description={`Tell other drivers how ${settings.shop_name} did. Write a review on Google or Justdial.`}
+  noindex
+>
+  <div class="wrap page">
+    <p class="eyebrow">Reviews</p>
+    <h1 class="t-page">How did we do?</h1>
+    <p class="lede">Bought a part, a battery or had a jump start from us? Tell other drivers how it went. It takes a minute.</p>
+
+    <ul class="choices" role="list">
+      <li>
+        <a class="btn-primary" href={writeReview.google} target="_blank" rel="noopener">
+          <span class="lbl">Write a review on Google</span>
+          <Icon name="arrow-up-right" size={20} />
+        </a>
+        <p class="meta">{googleRating.rating} from {googleRating.count} reviews</p>
+      </li>
+      <li>
+        <a class="btn-ghost" href={writeReview.justdial} target="_blank" rel="noopener">
+          <span class="lbl">Rate us on Justdial</span>
+          <Icon name="arrow-up-right" size={20} />
+        </a>
+        <p class="meta">{justdial.rating} from {justdial.count} ratings</p>
+      </li>
+    </ul>
+  </div>
+</Base>
+<style>
+  .page { padding-block: 28px 16px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+  h1 { margin: 0; }
+  .lede { margin: 0; color: var(--text-2); line-height: 1.55; font-size: 16px; max-width: 46ch; }
+  .choices { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 18px; }
+  .choices a { width: 100%; }
+  .lbl { overflow-wrap: anywhere; }
+  .meta { margin: 6px 0 0; font-size: var(--t-small); color: var(--text-muted); }
+  @media (min-width: 900px) { .page { padding-top: 48px; } }
+</style>

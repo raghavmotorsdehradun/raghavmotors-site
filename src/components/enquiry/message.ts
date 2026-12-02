@@ -30,8 +30,8 @@ export function withEnquiry(base: string, x: EnquiryExtras): string {
   const p = x.photos;
   if (p && p.tried > 0) {
     if (p.stored >= p.tried) lines.push(`Photos: ${p.stored} sent on the website`);
-    else if (p.stored > 0) lines.push(`Photos: ${p.stored} of ${p.tried} sent on the website. I will attach the rest here.`);
-    else lines.push('Photos: I will attach them here.');
+    else if (p.stored > 0) lines.push(`Photos: ${p.stored} of ${p.tried} sent on the website. I'll attach the rest here.`);
+    else lines.push("Photos: I'll attach them here.");
   }
   if (x.ref) lines.push(`Ref: ${x.ref}`);
   return lines.join('\n');

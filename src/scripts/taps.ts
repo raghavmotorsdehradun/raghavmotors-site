@@ -26,7 +26,8 @@ export function trackTap(channel: EnquiryChannel, source: EnquirySource, product
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       },
-      body: JSON.stringify({ product_id: productId, channel, source, page_path }),
+      // enquiry_taps.product_id is a uuid; catalogue and shop-made products have text ids, so send those as null
+      body: JSON.stringify({ product_id: productId && /^[0-9a-f-]{36}$/i.test(productId) ? productId : null, channel, source, page_path }),
     }).catch(() => {});
   } catch {
     /* never let tracking break the link */

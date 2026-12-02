@@ -1339,6 +1339,410 @@ update public.shop_settings
  );
 
 -- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+-- >>> supabase/migrations/20261202000100_admin_overlay.sql
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+-- =====================================================================
+-- Raghav Motors: the shop's own changes to the catalogue (the "overlay")
+-- The bundled catalogue is the base. Everything the shop edits in the admin
+-- (edited / hidden / discontinued / new products, categories, brands, the
+-- home page Featured row) lives in these shop_* tables. The public site reads
+-- it all in ONE call, public.site_overlay(), and applies it over the base.
+-- Shape of the result: src/lib/data/overlay-types.ts (Overlay).
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- Tables
+-- ---------------------------------------------------------------------
+create table if not exists public.shop_products (
+  id          text primary key constraint shop_products_id_format check (id ~ '^[a-z0-9-]{1,120}$'),
+  is_new      boolean not null,
+  status      text not null constraint shop_products_status check (status in ('published', 'hidden', 'discontinued')),
+  -- Full ProductDoc for a new product, only the edited fields for a catalogue product.
+  doc         jsonb not null default '{}'::jsonb constraint shop_products_doc_object check (jsonb_typeof(doc) = 'object'),
+  slug        text unique constraint shop_products_slug_format check (slug is null or slug ~ '^[a-z0-9-]{1,120}$'),
+  deleted_at  timestamptz,
+  updated_at  timestamptz not null default now(),
+  updated_by  uuid default auth.uid()
+);
+create index if not exists shop_products_deleted on public.shop_products (deleted_at) where deleted_at is not null;
+
+create table if not exists public.shop_categories (
+  id         text primary key constraint shop_categories_id_format check (id ~ '^c-[a-z0-9-]{1,120}$'),
+  parent_id  text,
+  name       text not null constraint shop_categories_name_length check (length(trim(name)) between 1 and 60),
+  slug       text not null unique constraint shop_categories_slug_format check (slug ~ '^[a-z0-9-]{1,120}$'),
+  sort_order int,
+  hidden     boolean not null default false,
+  is_new     boolean not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.shop_brands (
+  name       text primary key constraint shop_brands_name_length check (length(trim(name)) between 1 and 40),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.shop_featured (
+  product_id text primary key,
+  position   int not null
+);
+
+create table if not exists public.shop_history (
+  id        bigserial primary key,
+  at        timestamptz not null default now(),
+  by_user   uuid default auth.uid(),
+  by_name   text,
+  entity    text not null,
+  entity_id text,
+  action    text not null,
+  label     text
+);
+create index if not exists shop_history_at on public.shop_history (at desc);
+
+-- One row: the overlay version. Bumped by every write to a shop_* table (not history),
+-- so the site can ask "did anything change?" with one tiny read.
+create table if not exists public.shop_meta (
+  id      boolean primary key default true constraint shop_meta_one_row check (id),
+  version bigint not null default 0
+);
+insert into public.shop_meta (id, version) values (true, 0) on conflict do nothing;
+
+-- ---------------------------------------------------------------------
+-- Triggers
+-- ---------------------------------------------------------------------
+drop trigger if exists touch on public.shop_products;
+create trigger touch before update on public.shop_products   for each row execute function public.touch_row();
+drop trigger if exists touch on public.shop_categories;
+create trigger touch before update on public.shop_categories for each row execute function public.touch_row();
+
+-- who made the change, by name
+create or replace function public.shop_history_before_insert()
+returns trigger language plpgsql security definer set search_path = ''
+as $$
+begin
+  new.by_user := coalesce(new.by_user, auth.uid());
+  new.by_name := coalesce((select display_name from public.admin_users where user_id = new.by_user), new.by_name);
+  new.at := now();
+  return new;
+end $$;
+drop trigger if exists stamp on public.shop_history;
+create trigger stamp before insert on public.shop_history for each row execute function public.shop_history_before_insert();
+
+-- version bump (statement level: one bump per statement, not per row)
+create or replace function public.shop_bump_version()
+returns trigger language plpgsql security definer set search_path = ''
+as $$
+begin
+  update public.shop_meta set version = version + 1;
+  return null;
+end $$;
+do $$
+declare t text;
+begin
+  foreach t in array array['shop_products', 'shop_categories', 'shop_brands', 'shop_featured'] loop
+    execute format('drop trigger if exists bump_ins on public.%I', t);
+    execute format('drop trigger if exists bump_upd on public.%I', t);
+    execute format('drop trigger if exists bump_del on public.%I', t);
+    execute format('create trigger bump_ins after insert on public.%I for each statement execute function public.shop_bump_version()', t);
+    execute format('create trigger bump_upd after update on public.%I for each statement execute function public.shop_bump_version()', t);
+    execute format('create trigger bump_del after delete on public.%I for each statement execute function public.shop_bump_version()', t);
+  end loop;
+end $$;
+revoke execute on function public.shop_bump_version() from public, anon, authenticated;
+revoke execute on function public.shop_history_before_insert() from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- RLS and grants: admins only, directly. Visitors use site_overlay() / get_site_version().
+-- ---------------------------------------------------------------------
+alter table public.shop_products   enable row level security;
+alter table public.shop_categories enable row level security;
+alter table public.shop_brands     enable row level security;
+alter table public.shop_featured   enable row level security;
+alter table public.shop_history    enable row level security;
+alter table public.shop_meta       enable row level security;
+
+drop policy if exists "admins manage shop_products" on public.shop_products;
+create policy "admins manage shop_products"   on public.shop_products   for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admins manage shop_categories" on public.shop_categories;
+create policy "admins manage shop_categories" on public.shop_categories for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admins manage shop_brands" on public.shop_brands;
+create policy "admins manage shop_brands"     on public.shop_brands     for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admins manage shop_featured" on public.shop_featured;
+create policy "admins manage shop_featured"   on public.shop_featured   for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admins read shop_history" on public.shop_history;
+create policy "admins read shop_history"      on public.shop_history    for select to authenticated using (public.is_admin());
+drop policy if exists "admins add shop_history" on public.shop_history;
+create policy "admins add shop_history"       on public.shop_history    for insert to authenticated with check (public.is_admin());
+drop policy if exists "admins read shop_meta" on public.shop_meta;
+create policy "admins read shop_meta"         on public.shop_meta       for select to authenticated using (public.is_admin());
+
+revoke all on public.shop_products, public.shop_categories, public.shop_brands, public.shop_featured,
+              public.shop_history, public.shop_meta from anon, authenticated;
+revoke all on sequence public.shop_history_id_seq from anon, authenticated;
+grant select, insert, update, delete on public.shop_products, public.shop_categories,
+                                        public.shop_brands, public.shop_featured to authenticated;
+grant select, insert on public.shop_history to authenticated;     -- history is append-only
+grant usage on sequence public.shop_history_id_seq to authenticated;
+grant select on public.shop_meta to authenticated;
+grant all on public.shop_products, public.shop_categories, public.shop_brands, public.shop_featured,
+             public.shop_history, public.shop_meta to service_role;
+grant all on sequence public.shop_history_id_seq to service_role;
+
+-- ---------------------------------------------------------------------
+-- get_site_version(): one scalar, for the site's "anything new?" check
+-- ---------------------------------------------------------------------
+create or replace function public.get_site_version()
+returns text language sql stable security definer set search_path = ''
+as $$ select version::text from public.shop_meta limit 1 $$;
+revoke execute on function public.get_site_version() from public;
+grant  execute on function public.get_site_version() to anon, authenticated, service_role;
+
+-- ---------------------------------------------------------------------
+-- site_overlay(): everything the public site needs, exactly the Overlay JSON
+-- ---------------------------------------------------------------------
+create or replace function public.site_overlay()
+returns jsonb language sql stable security definer set search_path = ''
+as $$
+  select jsonb_build_object(
+    'version', (select version::text from public.shop_meta limit 1),
+    'products', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', p.id, 'isNew', p.is_new, 'status', p.status, 'doc', p.doc,
+               'slug', p.slug, 'updatedAt', p.updated_at) order by p.id)
+        from public.shop_products p where p.deleted_at is null), '[]'::jsonb),
+    'categories', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', c.id, 'parentId', c.parent_id, 'name', c.name, 'slug', c.slug,
+               'sortOrder', c.sort_order, 'hidden', c.hidden, 'isNew', c.is_new) order by c.id)
+        from public.shop_categories c), '[]'::jsonb),
+    'brands', coalesce((select jsonb_agg(b.name order by b.created_at, b.name) from public.shop_brands b), '[]'::jsonb),
+    'featured', coalesce((
+      select jsonb_agg(f.product_id order by f.position, f.product_id)
+        from public.shop_featured f
+       where not exists (select 1 from public.shop_products p
+                          where p.id = f.product_id and (p.deleted_at is not null or p.status = 'hidden'))), '[]'::jsonb)
+  );
+$$;
+revoke execute on function public.site_overlay() from public;
+grant  execute on function public.site_overlay() to anon, authenticated, service_role;
+
+-- ---------------------------------------------------------------------
+-- Weekly job: remove products the shop deleted more than 30 days ago
+-- ---------------------------------------------------------------------
+create or replace function public.purge_deleted_shop_products()
+returns integer language plpgsql security definer set search_path = ''
+as $$
+declare n integer;
+begin
+  if current_user <> 'service_role' and current_user <> 'postgres' then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  delete from public.shop_featured where product_id in
+    (select id from public.shop_products where deleted_at < now() - interval '30 days');
+  delete from public.shop_products where deleted_at < now() - interval '30 days';
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke execute on function public.purge_deleted_shop_products() from public, anon, authenticated;
+grant  execute on function public.purge_deleted_shop_products() to service_role;
+
+-- ---------------------------------------------------------------------
+-- set_shop_featured(ids): replace the Featured list in one transaction (admins only)
+-- ---------------------------------------------------------------------
+create or replace function public.set_shop_featured(ids text[])
+returns void language plpgsql security invoker set search_path = ''
+as $$
+begin
+  if not public.is_admin() then raise exception 'Not allowed' using errcode = '42501'; end if;
+  delete from public.shop_featured where true;
+  insert into public.shop_featured (product_id, position)
+    select x.id, x.ord - 1 from unnest(ids) with ordinality as x(id, ord)
+    on conflict (product_id) do nothing;
+end $$;
+revoke execute on function public.set_shop_featured(text[]) from public, anon;
+grant  execute on function public.set_shop_featured(text[]) to authenticated;
+
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+-- >>> supabase/migrations/20261202000200_leads.sql
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+-- =====================================================================
+-- Raghav Motors: leads (owner request, 2 Dec 2026)
+-- Migration 9. Builds on 20261128000600_enquiries.sql.
+--
+-- The shop wants a marketing list: every person who leaves a way to reach
+-- them, with what they asked. Products have no form, so "Get price on
+-- WhatsApp" opens a small optional pop-up (name, mobile, email). It must
+-- never block WhatsApp and must not fill the table with junk, so:
+--
+--   * name is optional; phone is optional; BUT one of phone or email must
+--     be there, otherwise the row is refused (nothing is stored)
+--   * the request, jump-start and workshop forms still need name + phone
+--   * obviously fake numbers (9999999999, 9876543210 ...) are dropped, and
+--     the row is refused when nothing else reaches the person
+--   * the same person asking about the same product again within 30 minutes
+--     is skipped quietly (no second row)
+--   * product enquiries name the product by its page slug (product_ref) and
+--     name (product_name): catalogue ids are not rows in public.products
+--
+--   admin_enquiry_list   gains product_ref; product_name falls back to the
+--                        name typed into the row
+--   admin_leads          one row per person (phone, else email), admins only
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- Columns and rules
+-- ---------------------------------------------------------------------
+alter table public.enquiries alter column name  drop not null;
+alter table public.enquiries alter column phone drop not null;
+
+-- product_id keeps working for the old design; the catalogue site uses these two.
+alter table public.enquiries
+  add column product_ref  text constraint enquiry_product_ref_format check (product_ref ~ '^[a-z0-9-]{1,120}$'),
+  add column product_name text constraint enquiry_product_name_length check (length(product_name) between 1 and 120);
+
+-- One way to reach the person is the whole point of a lead.
+alter table public.enquiries add constraint enquiry_needs_contact
+  check (phone is not null or email is not null);
+-- The forms always ask for both (they are not optional there).
+alter table public.enquiries add constraint enquiry_form_details
+  check (type not in ('part_request', 'jump_start', 'workshop') or (name is not null and phone is not null));
+
+create index enquiries_email on public.enquiries (email, created_at desc) where email is not null;
+create index enquiries_product_ref on public.enquiries (product_ref, created_at desc) where product_ref is not null;
+
+grant insert (product_ref, product_name) on public.enquiries to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- Before insert: tidy, junk guard, flood guard.
+-- Returning NULL skips the row without an error (the browser still sees 201).
+-- ---------------------------------------------------------------------
+create or replace function public.enquiry_before_insert()
+returns trigger language plpgsql security definer set search_path = ''
+as $$
+declare
+  d text;
+begin
+  new.name            := nullif(btrim(new.name), '');
+  new.email           := lower(nullif(btrim(new.email), ''));
+  new.message         := nullif(btrim(new.message), '');
+  new.car_make        := nullif(btrim(new.car_make), '');
+  new.car_model       := nullif(btrim(new.car_model), '');
+  new.car_year        := nullif(btrim(new.car_year), '');
+  new.location_url    := nullif(btrim(new.location_url), '');
+  new.location_text   := nullif(btrim(new.location_text), '');
+  new.battery_details := nullif(btrim(new.battery_details), '');
+  new.product_ref     := nullif(btrim(new.product_ref), '');
+  new.product_name    := nullif(btrim(new.product_name), '');
+
+  d := regexp_replace(coalesce(new.phone, ''), '[^0-9]', '', 'g');
+  if length(d) = 12 and left(d, 2) = '91' then d := substr(d, 3);
+  elsif length(d) = 11 and left(d, 1) = '0' then d := substr(d, 2);
+  end if;
+  -- Junk numbers: one repeated digit, or a straight run up or down. They are
+  -- dropped (not an error), so a real email in the same row can still count.
+  if d ~ '^([0-9])\1{9}$'
+     or d in ('0123456789', '1234567890', '9876543210', '0987654321', '6789012345', '7890123456',
+              '8901234567', '9012345678', '8765432109', '7654321098', '6543210987') then
+    d := '';
+  end if;
+  new.phone := nullif(d, '');
+
+  -- Browser callers only (inside SECURITY DEFINER current_user is the owner,
+  -- so the Data API role is read from the request's JWT claims). The SQL
+  -- editor and the service role are not limited.
+  if coalesce(auth.role(), '') in ('anon', 'authenticated') then
+    if new.phone is not null and (select count(*) from public.enquiries
+         where phone = new.phone and created_at > now() - interval '10 minutes') >= 5 then
+      raise exception 'Too many enquiries from this number. Please try again in a few minutes.'
+        using errcode = 'PT429';
+    end if;
+    if new.email is not null and (select count(*) from public.enquiries
+         where email = new.email and created_at > now() - interval '10 minutes') >= 5 then
+      raise exception 'Too many enquiries from this email. Please try again in a few minutes.'
+        using errcode = 'PT429';
+    end if;
+    if (select count(*) from public.enquiries
+         where created_at > now() - interval '10 minutes') >= 60 then
+      raise exception 'Too many enquiries right now. Please try again in a few minutes.'
+        using errcode = 'PT429';
+    end if;
+    -- The same person asking about the same product again: one row is enough.
+    if new.type = 'product' and new.product_ref is not null and exists (
+         select 1 from public.enquiries x
+          where x.type = 'product' and x.product_ref = new.product_ref
+            and x.created_at > now() - interval '30 minutes'
+            and ((new.phone is not null and x.phone = new.phone)
+              or (new.email is not null and x.email = new.email))) then
+      return null;
+    end if;
+  end if;
+  return new;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- Admin list: per enquiry (now with product_ref; product_name falls back to
+-- the name the page sent when the row has no product_id).
+-- ---------------------------------------------------------------------
+drop view public.admin_enquiry_list;
+create view public.admin_enquiry_list with (security_invoker = true) as
+select
+  e.id, e.type, e.status, e.name, e.phone, e.email, e.message,
+  e.car_make, e.car_model, e.car_year,
+  e.product_id, p.code as product_code, coalesce(e.product_name, p.name) as product_name,
+  e.location_url, e.location_text, e.battery_details, e.offers_ok,
+  e.page_path, e.source, e.admin_note, e.created_at, e.updated_at,
+  coalesce(ph.paths, '{}'::text[]) as photo_paths,
+  coalesce(cardinality(ph.paths), 0)::int as photo_count,
+  e.created_at + interval '90 days' as photos_expire_at,
+  e.product_ref
+from public.enquiries e
+left join public.products p on p.id = e.product_id
+left join lateral (
+  select array_agg(o.name order by o.name) as paths
+    from storage.objects o
+   where o.bucket_id = 'enquiry-photos' and o.name like e.id::text || '/%'
+) ph on true;
+
+revoke all on public.admin_enquiry_list from public, anon, authenticated;
+grant select on public.admin_enquiry_list to authenticated;
+grant select on public.admin_enquiry_list to service_role;
+
+-- ---------------------------------------------------------------------
+-- Admin people list: one row per person. The person is the phone number;
+-- an email-only enquiry joins that phone when the same email also left a
+-- phone number somewhere, otherwise the email is the person.
+-- security_invoker: only admins see rows (RLS on enquiries).
+-- ---------------------------------------------------------------------
+create view public.admin_leads with (security_invoker = true) as
+with e as (
+  select x.*, coalesce(x.phone, max(x.phone) over (partition by x.email), x.email) as person_key
+    from public.enquiries x
+)
+select
+  e.person_key,
+  (array_agg(e.name  order by e.created_at desc) filter (where e.name  is not null))[1] as name,
+  (array_agg(e.phone order by e.created_at desc) filter (where e.phone is not null))[1] as phone,
+  (array_agg(e.email order by e.created_at desc) filter (where e.email is not null))[1] as email,
+  count(*)::int                                  as enquiry_count,
+  (count(*) filter (where e.status = 'new'))::int as new_count,
+  min(e.created_at)                              as first_seen,
+  max(e.created_at)                              as last_seen,
+  (array_agg(e.status order by e.created_at desc))[1] as last_status,
+  (array_agg(e.type   order by e.created_at desc))[1] as last_type,
+  (array_agg(coalesce(e.product_name, left(e.message, 120)) order by e.created_at desc))[1] as last_asked,
+  array_agg(distinct e.type)                     as types,
+  string_agg(distinct coalesce(e.product_name, left(e.message, 120)), ' | ') as all_asked,
+  bool_or(e.offers_ok)                           as offers_ok
+from e
+group by e.person_key;
+
+revoke all on public.admin_leads from public, anon, authenticated;
+grant select on public.admin_leads to authenticated;
+grant select on public.admin_leads to service_role;
+
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 -- >>> supabase/seed.sql, PART 1 only (real shop facts)
 -- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 

@@ -21,7 +21,10 @@ import MyCar from '../../components/car/MyCar.astro';
 import { getData } from '../../lib/data';
 import { imageUrl } from '../../lib/config';
 import { routes } from '../../lib/routes';
+import { categoryMessage, waHref } from '../../lib/whatsapp';
 import { breadcrumbSchema } from '../../components/seo/schema';
+import Faq from '../../components/seo/Faq.astro';
+import { categoryCopy, faqPage } from '../../content/seo-copy';
 import { PAGE_SIZE, carName, findModel, listingTitle, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, sampleDrawing, withQuery, withoutTrailingSlash } from '../../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
@@ -102,8 +105,8 @@ const active = [
 const total = typeof res.total === 'number' ? res.total : null;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 
-const title = listingTitle(category.name, car ? carName(car) : null) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
-const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. Check the part number and which cars it fits, then ask on WhatsApp.`;
+const title = (car ? listingTitle(category.name, carName(car)) : `${category.name} for cars in Dehradun`) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
+const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`;
 const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Categories', href: routes.categories },
@@ -112,6 +115,8 @@ const crumbs = [
 ];
 const art = category.image_path ? imageUrl(category.image_path, 'site-images') : sampleDrawing(category.slug, parent?.slug);
 const empty = items.length === 0;
+const catLower = category.name.toLowerCase();
+const emptyLine = car && !picked.length && !sizes.length ? `No ${catLower} listed for the ${carName(car)} yet.` : filtered ? `No ${catLower} match those filters.` : `No ${catLower} listed yet.`;
 const siblings = children.filter((c) => c.id !== category.id);
 // Type picker (step 2): every type with parts, most-curated order, after an "All" tile.
 const typeCounted = Object.keys(facets.types).length > 0;
@@ -135,17 +140,24 @@ const ld = [breadcrumbSchema([
   ...(parent ? [{ name: parent.name, path: routes.category(parent.slug) }] : []),
   { name: category.name, path: here },
 ])];
+// Intro and FAQ (src/content/seo-copy.ts): only on the plain, unfiltered first page.
+const copy = !filtered && page === 1 ? categoryCopy[category.slug] : undefined;
+if (copy) ld.push(faqPage(copy.faqs));
 ---
 <Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered}
   path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
   <PageBand title={category.name} crumbs={crumbs} text={picker ? `Which type of ${top.name.toLowerCase()}?` : category.description} art={art} />
   <Steps label="Category steps" steps={steps} />
+  {copy && <p class="wrap intro">{copy.intro}</p>}
+  {!picker && (
+    <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, categoryMessage(category.name))} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>
+  )}
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
-      <MyCar class="mc" prompt="to count the parts that fit it" />
+      <MyCar class="mc" prompt="to count the parts that fit it" showAction />
       <h2 id="h-types" class="t-eyebrow head">Choose a type{car && <> · counts for your {carName(car)}</>}</h2>
       <PickGrid items={typePicks} label={`${top.name} types`} />
-      <div class="end"><RequestBox category={category.name} /></div>
+      <div class="end" data-reveal><RequestBox category={category.name} /></div>
     </section>
   ) : (
 
@@ -170,8 +182,8 @@ const ld = [breadcrumbSchema([
     {empty && (
       <div class="empty">
         <RequestBox variant="empty" category={category.name}
-          heading={filtered ? "Nothing here fits that. Can't find your part? Ask us." : `No ${category.name.toLowerCase()} listed yet. Can't find your part? Ask us.`}
-          text="Send us your car model and the part, and we will reply on WhatsApp." />
+          heading={`${emptyLine} Can't find your part? Ask us.`}
+          text="Send us your car model and the part, and we'll reply on WhatsApp." />
         <ul class="next" role="list">
           {filtered && <li><a class="row-link" href={withQuery(here, { all: isTop ? allFlag : null })} data-keep><span>Show all {category.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
           {siblings.slice(0, 6).map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
@@ -181,11 +193,15 @@ const ld = [breadcrumbSchema([
       </div>
     )}
 
-    {!empty && <div class="end"><RequestBox category={category.name} /></div>}
+    {!empty && <div class="end" data-reveal><RequestBox category={category.name} /></div>}
   </Listing>
   )}
+  {copy && <Faq items={copy.faqs} />}
 </Base>
 <style>
+  .intro { padding-top: 18px; max-width: 760px; font-size: 16px; line-height: 1.55; color: var(--text-2); }
+  .notsure { padding-top: 14px; font-size: 15px; color: var(--text-2); }
+  .notsure a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .block { padding-top: 24px; }
   .block :global(.mc) { margin-bottom: 24px; }
   .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
@@ -197,6 +213,5 @@ const ld = [breadcrumbSchema([
   .next .row-link { font-size: 17px; letter-spacing: -0.3px; }
   @media (min-width: 768px) {
     .end { padding-top: 56px; }
-    .empty { max-width: 760px; }
   }
 </style>

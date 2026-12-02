@@ -59,11 +59,21 @@ export function waHref(whatsapp: string, text?: string): string {
 }
 
 /** Generic message for the sticky bar and header when no product is in view. */
-export const GENERAL_MESSAGE = "Hi Raghav Motors, I'm looking for a car part.";
+export const GENERAL_MESSAGE = "Hi Raghav Motors, I'm looking for a car part.\nMy car (make, model, year):";
+
+/** Search found nothing: the query, then the open car line. */
+export function searchMessage(q: string): string {
+  return `Hi Raghav Motors, I'm looking for: ${q}.\nMy car (make, model, year):`;
+}
+
+/** Category page: names the category, asks for the car. */
+export function categoryMessage(name: string): string {
+  return `Hi Raghav Motors, I'm looking for ${name}.\nMy car (make, model, year):`;
+}
 
 /** "Can't find your part?" message (WirePublic.dc.html, page 5). */
 export function requestPartMessage(v: { make?: string; model?: string; year?: string; part?: string; partNumber?: string }): string {
-  const car = [v.make, v.model, v.year].map((s) => (s || '').trim()).filter(Boolean).join(' ');
+  const car = [v.year, v.make, v.model].map((s) => (s || '').trim()).filter(Boolean).join(' ');
   const part = (v.part || '').trim();
   const pn = (v.partNumber || '').trim();
   let msg = `Hi Raghav Motors, I need ${part ? lowerFirst(part) : 'a part'}`;

@@ -26,16 +26,21 @@ const fits = p.isUniversal ? GENERAL_FIT : summary ? `Fits ${summary}` : null;
 // a brand badge that repeats the start of the name is decoration only (screen readers would say it twice)
 const brandRepeats = !!p.brand && p.name.toLowerCase().startsWith(p.brand.toLowerCase());
 const sizes = p.options && p.options.values.length > 1 && !/^side$/i.test(p.options.name) ? p.options.values.map((v) => v.label).filter(Boolean) : [];
+// "12 inch" stays on one line (never "12" at the end of one line and "inch" alone on the next)
+const glue = (t: string) => t.replace(/(\d+(?:[.,]\d+)?) (inch|inches|mm|cm|ml|L|Ah|V|W|kg|g|ft|litre|litres|liter|liters|months?|years?)\b/gi, '$1\u00a0$2');
+// the key spec is left out when the name already says it ("... Wiper Blade, 12 inch" and "12 inch")
+const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const spec = p.keySpec && !flat(p.name).includes(flat(p.keySpec)) ? p.keySpec : null;
 const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.length > 1;
 ---
-<a class="tile" href={routes.product(p.slug)}>
+<a class="tile" href={routes.product(p.slug)} data-light>
   <span class="media">
     <PartImage image={p.thumb} eager={eager} sizes="(min-width: 1000px) 300px, 50vw" />
     {p.brand && <span class="brand" aria-hidden={brandRepeats ? 'true' : undefined}>{p.brand}</span>}
   </span>
   <span class="body">
-    <span class="name">{p.name}</span>
-    {p.keySpec && <span class="spec">{p.keySpec}</span>}
+    <span class="name">{glue(p.name)}</span>
+    {spec && <span class="spec">{glue(spec)}</span>}
     {fits && <span class="fits">{fits}</span>}
     {!fits && p.fitNote && <span class="fits note">{p.fitNote}</span>}
     {sizes.length > 0 && (

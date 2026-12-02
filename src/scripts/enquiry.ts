@@ -22,7 +22,7 @@ export interface DetailsApi {
   /** Current values, trimmed. */
   read(): Details;
   /** Show errors and focus the first bad field. strict: name and mobile must be valid. Not strict: nothing is required, but anything typed must be valid. */
-  validate(strict: boolean): { ok: boolean; values: Details };
+  validate(strict: boolean, focus?: boolean): { ok: boolean; values: Details };
   /** Quiet check, no messages: are name and mobile both usable? */
   usable(): boolean;
 }
@@ -53,14 +53,14 @@ export function bindDetails(root: HTMLElement): DetailsApi {
       const v = read();
       return !!v.name && !!normalisePhone(v.phone) && (!v.email || isEmail(v.email));
     },
-    validate(strict) {
+    validate(strict, focus = true) {
       const v = read();
       const bad: HTMLInputElement[] = [];
       const check = (el: HTMLInputElement, ok: boolean, msg: string) => { set(el, ok ? '' : msg); if (!ok) bad.push(el); };
       check(name, !strict || !!v.name, NAME_ERROR);
       check(phone, !strict && !v.phone ? true : !!normalisePhone(v.phone), PHONE_ERROR);
       check(email, !v.email || isEmail(v.email), EMAIL_ERROR);
-      bad[0]?.focus();
+      if (focus) bad[0]?.focus();
       return { ok: bad.length === 0, values: v };
     },
   };

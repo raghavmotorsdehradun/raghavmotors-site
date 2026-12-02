@@ -20,8 +20,10 @@ import Icon from '../components/Icon.astro';
 import PartImage from '../components/PartImage.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
+import { waHref } from '../lib/whatsapp';
 import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
-import { delivery, services } from '../content/shop';
+import { delivery, services, story, rangeLine } from '../content/shop';
+import { googleRating } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
 
 const data = getData();
@@ -29,10 +31,11 @@ const [settings, tree, makes, featuredList] = await Promise.all([
   data.getSettings(),
   data.getCategoryTree(),
   data.getHomeMakes(),
-  data.getFeatured(4),
+  data.getFeatured(12),
 ]);
 const s = settings;
 const alt = altPhone(s);
+const WORKSHOP_MESSAGE = 'Hi Raghav Motors, I run a workshop. Sending my parts list:';
 
 // Accessories and batteries are things the shop sells: surface their REAL categories when they
 // exist (top level or subcategory). Nothing shows if the shop has no such category.
@@ -46,8 +49,9 @@ const svcIcon = (name: string) =>
   /batter/i.test(name) ? 'battery' : /dent|paint/i.test(name) ? 'paint' : /roadside/i.test(name) ? 'road' : /accessor|care/i.test(name) ? 'care' : 'wrench';
 const cats = tree.filter((c) => !highlightIds.has(c.id)).slice(0, 8);
 
-// featured: only products with a real photo (never the placeholder drawings)
-const featured = featuredList.filter((p) => p.thumb && !p.thumb.src.startsWith('/sample/')).slice(0, 4);
+// featured: the shop's own pick as chosen (a part without a photo shows its placeholder); the automatic
+// pick (and the all-Supabase source) only has products with a real photo, never the placeholder drawings
+const featured = data.mode === 'sample' ? featuredList : featuredList.filter((p) => p.thumb && !p.thumb.src.startsWith('/sample/')).slice(0, 4);
 const banner = s.banner_title ? { title: s.banner_title, text: s.banner_text, href: s.banner_link } : null;
 // desktop columns so the last row is never a lonely tile: 1-5 in one row, 6 and 9 in threes, else fours
 const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 === 0 && cats.length % 4 !== 0 ? 3 : 4;
@@ -55,25 +59,26 @@ const catCols = cats.length <= 5 ? Math.max(cats.length, 2) : cats.length % 3 ==
 // "Also at the shop" (owner, 1 Dec 2026: merge it with "We fix cars too", they are alike):
 // one grid of tiles. Jump start first and lit; the shop's accessory and battery categories are
 // links and stand in for the matching service lines, so nothing is said twice.
-type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean };
+type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean; plain?: boolean };
 const tiles: Tile[] = [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', js: true }];
 // Roadside help sits next to Jump start (owner, 1 Dec 2026: the two road-help tiles side by side on phones).
 const road = services.find((x) => /roadside/i.test(x.name));
-if (road) tiles.push({ name: road.name, text: road.short, href: null, icon: 'road' });
+if (road) tiles.push({ name: road.name, text: road.short, href: routes.service(road.slug), icon: 'road', plain: true });
 if (accessories) tiles.push({ name: accessories.name, text: 'Mats, visors, horns, car care.', href: routes.category(accessories.slug), icon: 'care' });
-if (batteries) tiles.push({ name: batteries.name, text: 'Amaron and Exide, fitted for you.', href: routes.category(batteries.slug), icon: 'battery' });
+if (batteries) tiles.push({ name: batteries.name, text: 'Amaron and Exide, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' });
 for (const x of services) {
   if (x === road) continue;
   if (accessories && /accessor/i.test(x.name)) continue;
   if (batteries && /batter/i.test(x.name)) continue;
-  tiles.push({ name: x.name, text: x.short, href: null, icon: svcIcon(x.name) });
+  tiles.push({ name: x.name, text: x.short, href: routes.service(x.slug), icon: svcIcon(x.name), plain: true });
 }
 ---
 <Base
   settings={settings}
   headerTone="hero"
   footerFacts={false}
-  description={`Car parts, accessories and batteries in Dehradun. ${shortAddress(s)}. ${s.hours_text}.`}
+  title="Car parts, accessories and batteries in Dehradun"
+  description={`Car parts, accessories and batteries at ${shortAddress(s)}, Dehradun. ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />
 
@@ -97,7 +102,7 @@ for (const x of services) {
   <div class="grv-home"><GoogleReviews variant="compact" large /></div>
 
   {cats.length > 0 && (
-    <section class="wrap hs cv" data-reveal aria-labelledby="h-cat">
+    <section class="wrap hs cv" data-reveal data-fx-echo="rtl" aria-labelledby="h-cat">
       <div class="sec-head">
         <div>
           <h2 id="h-cat" class="t-section">Shop by category</h2>
@@ -107,7 +112,7 @@ for (const x of services) {
       <ul class="cats" role="list" style={`--cols:${catCols}`}>
         {cats.map((c) => (
           <li>
-            <a class="cat" href={routes.category(c.slug)}>
+            <a class="cat" href={routes.category(c.slug)} data-light>
               <span class="cart" aria-hidden="true"><CategoryArt slug={c.slug} /></span>
               <span class="cname">{c.name}</span>
               <Icon name="arrow-up-right" size={16} class="cgo" />
@@ -128,7 +133,7 @@ for (const x of services) {
           </div>
           <ul class="makes" role="list">
             {makes.map((m) => (
-              <li><a class="make" href={routes.make(m.slug)}><span>{m.name}</span> <Icon name="arrow-right" size={16} class="arrow" /></a></li>
+              <li><a class="make" href={routes.make(m.slug)} data-light><span>{m.name}</span> <Icon name="arrow-right" size={16} class="arrow" /></a></li>
             ))}
             <li><a class="make all" href={routes.cars}><span>All cars</span> <Icon name="arrow-right" size={16} class="arrow" /></a></li>
           </ul>
@@ -142,7 +147,7 @@ for (const x of services) {
           <ul class="feats" role="list">
             {featured.map((p) => (
               <li>
-                <a class="feat" href={routes.product(p.slug)}>
+                <a class="feat" href={routes.product(p.slug)} data-img-reveal>
                   <PartImage image={p.thumb} />
                   {p.brand && <span class="brand">{p.brand}</span>}
                   <span class="fname">{p.name}</span>
@@ -159,9 +164,9 @@ for (const x of services) {
 
   <BrandTicker />
 
-  <section class="svcs cv" data-reveal aria-labelledby="h-svc">
+  <section class="svcs cv" data-reveal data-fx-echo aria-labelledby="h-svc">
     <div class="wrap svcs-in">
-      <div class="svcs-head">
+      <div class="svcs-head" data-parallax="0.06">
         <h2 id="h-svc" class="t-section">Also at the shop<span class="accent">.</span></h2>
         <p class="svcs-lede">Accessories and batteries, service and repairs, and help on the road when your car won't move.</p>
       </div>
@@ -185,8 +190,8 @@ for (const x of services) {
             </>
           );
           return (
-            <li class:list={['svc', { 'svc-js': t.js, 'svc-plain': !t.href }]}>
-              {t.href ? <a class="svc-box" href={t.href}>{inner}</a> : <div class="svc-box">{inner}</div>}
+            <li class:list={['svc', { 'svc-js': t.js, 'svc-plain': t.plain }]}>
+              {t.href ? <a class="svc-box" href={t.href} data-light={t.js ? undefined : ''}>{inner}</a> : <div class="svc-box" data-light>{inner}</div>}
             </li>
           );
         })}
@@ -194,15 +199,30 @@ for (const x of services) {
     </div>
   </section>
 
-  <section class="band cv" data-band aria-labelledby="h-band">
+  <section class="wrap hs cv fam" data-reveal aria-labelledby="h-fam">
+    <div class="sec-head">
+      <h2 id="h-fam" class="t-section">Three generations on Rajpur Road</h2>
+    </div>
+    <ol class="fam-list" role="list">
+      {story.timeline.map((t) => (
+        <li><span class="eyebrow">{t.mark}</span><span class="fam-text">{t.text}</span></li>
+      ))}
+    </ol>
+    <p class="fam-range">{rangeLine}</p>
+  </section>
+
+  <section class="band cv" data-band data-fx-panel aria-labelledby="h-band">
     <div class="wrap band-in">
       <h2 id="h-band" class="b-head" data-band-text>For workshops and garages<span class="accent">.</span></h2>
-      <div class="b-row">
+      <div class="b-row" data-parallax="0.06">
         <div class="b-text">
           <p class="b-sub">Send us your list. We'll pack it and deliver.</p>
           <p class="b-copy">WhatsApp your parts list. We check it and pack it. Collect from the shop, or we send it to you.</p>
         </div>
-        <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
+        <div class="b-acts">
+          <a class="btn-wa" href={waHref(s.whatsapp, WORKSHOP_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-workshops">WhatsApp your list</a>
+          <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -374,6 +394,14 @@ for (const x of services) {
   .b-sub { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--text); max-width: 30ch; }
   .b-copy { max-width: 34ch; color: var(--text-2); }
 
+  .b-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  /* family story: three marks in a row, no cards */
+  .fam { padding-bottom: var(--home-gap); }
+  .fam-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .fam-list li { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 1px solid var(--accent-line); }
+  .fam-text { color: var(--text); font-size: 16px; line-height: 1.4; }
+  .fam-range { margin-top: 20px; color: var(--text-2); max-width: 44ch; }
+
   /* ---- request + visit: one compact block ---- */
   /* two separate panels with a clear gap (owner, 1 Dec 2026: they read as one block) */
   .rv-panel { display: grid; gap: 16px; }
@@ -436,6 +464,7 @@ for (const x of services) {
     .lede { font-size: var(--t-lede); }
   }
   @media (min-width: 1024px) {
+    .fam-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
     .cats { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
     .cats li:last-child:nth-child(odd) { grid-column: auto; }
     .svcs-in { padding-top: 72px; padding-bottom: 72px; grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; }

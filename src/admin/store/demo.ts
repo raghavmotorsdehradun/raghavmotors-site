@@ -1,0 +1,117 @@
+/**
+ * Demo store: everything in memory, seeded from the real base catalogue plus a few sample changes so
+ * every state shows (hidden, discontinued, edited, shop-made, featured, recently deleted). Any email
+ * and password logs in. Nothing is saved: reloading the page puts everything back.
+ */
+import type { BaseCatalogue } from '../../lib/data/overlay-merge';
+import type { CategoryChange, ProductDoc } from '../../lib/data/overlay-types';
+import { AppError } from '../data/errors';
+import type { ProductRow, Rows } from './core';
+import { makeStore, type NewHistory, type Persist } from './make';
+import type { AdminStore, HistoryRow } from './types';
+
+const wait = (ms = 150) => new Promise((r) => setTimeout(r, ms));
+const ago = (days: number, hours = 0) => new Date(Date.now() - days * 86_400_000 - hours * 3_600_000).toISOString();
+const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+
+function seed(base: BaseCatalogue): Rows {
+  const sub = (base.categories.find((c) => c.parentId) ?? base.categories[0])!;
+  const mk = (n: number, name: string, extra: Partial<ProductDoc> = {}): ProductDoc => ({
+    name, brand: base.brands[0] ?? null, categoryId: sub.id, partNumber: `DEMO-${n}`, altPartNumbers: [], description: 'Demo product made in the admin. Nothing is saved.',
+    stock: 'in_stock', specs: [['Pack', '1 piece']], options: null, universal: true, fits: [], fitNote: null, packLabel: null, photos: [], ...extra,
+  });
+  const P = base.products;
+  const pick = (i: number) => P[Math.min(i, P.length - 1)]!.id;
+  const withPhoto = P.filter((p) => p.photos.length > 0).map((p) => p.id);
+  const feat = (i: number) => withPhoto[i * 40] ?? pick(20 + i);
+  const products: ProductRow[] = [
+    { id: pick(3), isNew: false, status: 'hidden', doc: {}, slug: null, updatedAt: ago(0, 3), deletedAt: null },
+    { id: pick(7), isNew: false, status: 'discontinued', doc: {}, slug: null, updatedAt: ago(1), deletedAt: null },
+    { id: pick(11), isNew: false, status: 'published', doc: { description: 'Edited by the shop in the demo.' }, slug: null, updatedAt: ago(2), deletedAt: null },
+    { id: 'shop-0d3a11c2', isNew: true, status: 'published', doc: mk(1, 'Demo wiper blade set', { packLabel: 'Pair' }), slug: 'demo-wiper-blade-set', updatedAt: ago(0, 1), deletedAt: null },
+    { id: 'shop-5be2f9a7', isNew: true, status: 'published', doc: mk(2, 'Demo cabin air filter'), slug: 'demo-cabin-air-filter', updatedAt: ago(3), deletedAt: ago(2) },
+  ];
+  return { products, categories: [], brands: [], featured: [feat(0), feat(1), 'shop-0d3a11c2', feat(2)] };
+}
+
+function demoHistory(): HistoryRow[] {
+  return [
+    { id: 3, at: ago(0, 1), by: 'you@demo', entity: 'product', entityId: 'shop-0d3a11c2', action: 'Added', label: 'Demo wiper blade set' },
+    { id: 2, at: ago(0, 3), by: 'you@demo', entity: 'product', entityId: '', action: 'Hidden', label: 'Demo product' },
+    { id: 1, at: ago(2), by: 'you@demo', entity: 'featured', entityId: 'featured', action: 'Reordered', label: 'Featured row' },
+  ];
+}
+
+export function createDemoStore(): AdminStore {
+  let rows: Rows | null = null;
+  let history = demoHistory();
+  let nextId = 100;
+  const objectUrls = new Set<string>();
+  const KEY = 'rm-demo-in';
+  const flag = (v?: boolean) => {
+    try { if (v === undefined) return sessionStorage.getItem(KEY) === '1'; if (v) sessionStorage.setItem(KEY, '1'); else sessionStorage.removeItem(KEY); } catch { /* ignore */ }
+    return !!v;
+  };
+  let signedIn = flag();
+  const listeners = new Set<() => void>();
+
+  const R = () => rows!;
+  const persist: Persist = {
+    async loadRows(base) {
+      if (!rows) rows = seed(base);
+      await wait();
+      return clone(rows);
+    },
+    async putProducts(list) {
+      await wait();
+      for (const r of list) { const i = R().products.findIndex((p) => p.id === r.id); if (i >= 0) R().products[i] = clone(r); else R().products.push(clone(r)); }
+    },
+    async deleteProduct(id) { await wait(); R().products = R().products.filter((p) => p.id !== id); },
+    async putCategories(list) {
+      await wait();
+      for (const r of list as CategoryChange[]) { const i = R().categories.findIndex((c) => c.id === r.id); if (i >= 0) R().categories[i] = clone(r); else R().categories.push(clone(r)); }
+    },
+    async deleteCategory(id) { await wait(); R().categories = R().categories.filter((c) => c.id !== id); },
+    async addBrand(name) { await wait(); R().brands.push(name); },
+    async setFeatured(ids) { await wait(); R().featured = [...ids]; },
+    async addHistory(list: NewHistory[]) {
+      for (const h of list) history.unshift({ id: nextId++, at: new Date().toISOString(), by: 'you@demo', entity: h.entity, entityId: h.entityId, action: h.action, label: h.label });
+    },
+    async listHistory(page, size) {
+      await wait();
+      const from = page * size;
+      return { rows: history.slice(from, from + size), hasMore: history.length > from + size };
+    },
+  };
+
+  return makeStore({
+    mode: 'demo',
+    persist,
+    auth: {
+      async session() { return signedIn ? { email: 'you@demo' } : null; },
+      async signIn(email, password) {
+        await wait(250);
+        if (!email.trim() || !password) throw new AppError('login', 'Wrong email or password. Check them and try again.');
+        signedIn = flag(true);
+      },
+      async signOut() { signedIn = flag(false); listeners.forEach((cb) => cb()); },
+      async isAdmin() { return true; },
+      async sendReset() { await wait(300); },
+      async setPassword() { await wait(300); },
+      async waitForRecoverySession() { return true; },
+      onSignedOut(cb) { listeners.add(cb); return () => listeners.delete(cb); },
+    },
+    photos: {
+      async upload(productId, full, thumb) {
+        await wait(300);
+        const f = URL.createObjectURL(full), t = URL.createObjectURL(thumb);
+        objectUrls.add(f); objectUrls.add(t);
+        void productId;
+        return { full: f, thumb: t };
+      },
+      async remove(photo) {
+        for (const u of [photo.full, photo.thumb]) if (objectUrls.delete(u)) URL.revokeObjectURL(u);
+      },
+    },
+  });
+}

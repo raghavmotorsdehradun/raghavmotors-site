@@ -144,7 +144,10 @@ def site_specs(p: dict, sub: str, option_name: str | None) -> dict:
         put("electrode", re.sub(r"^Laser Iridium\s*-\s*", "", s["laser_iridium_type"]))
 
     if sub == "Car Batteries":
-        put("model", s.get("model_code"))
+        # the maker's battery model (Exide ML38B20L, Uno Minda ER-3800L) tells same-range batteries apart; the
+        # title rule allows the battery model. Amaron's long AAM- codes are shop part numbers, not models.
+        pn = (p.get("part_number") or "").strip()
+        put("model", s.get("model_code") or (pn if brand in ("Exide", "Uno Minda", "SF Sonic") and pn and len(pn) <= 16 else None))
         put("capacity", _unit(s.get("capacity_ah"), "Ah"))
         put("voltage", _unit(s.get("voltage"), "V"))
         put("cold_cranking", _unit(s.get("cca"), "A"))
@@ -414,6 +417,8 @@ WHAT = {
     "Bushes": "Rubber or PU cushion in the suspension that absorbs knocks and noise.",
     "Mounts": "Holds a part to the body and soaks up vibration.",
     "Springs": None,
+    "Gas Springs": "Gas-filled strut that lifts and holds the bonnet or tailgate open.",
+    "Drive Shafts": "Carries drive from the gearbox to the wheel through its CV joints.",
     "Steering Parts": None,
     "Suspension Kits": "A set of suspension parts for one car.",
     "Suspension Parts": None,

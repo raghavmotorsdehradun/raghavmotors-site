@@ -1,23 +1,40 @@
 /**
- * Product page: when the visitor's car (session) fits this part, put it in every product WhatsApp link.
- * The server renders the plain link and a twin with a car token (see components/product/wa.ts).
+ * Product page: put the visitor's saved car into the product WhatsApp links.
+ * The server renders the plain link and twins with a car token (see components/product/wa.ts):
+ *  - price message: "for my <car>" when the part is listed for the car, "Please check if it fits my <car>"
+ *    when it is not (general-fit parts never get a car);
+ *  - "Not sure it fits?": "My car: <car>" whenever a car is saved.
  */
 import { carLabel, fitsCar, getCar, type FitRow } from './car-context';
 
+const TOKEN = '%40%40CAR%40%40';
 const box = document.querySelector<HTMLElement>('[data-wa-car]');
 if (box) {
-  const plain = box.dataset.plain!;
-  const withCar = box.dataset.withCar!;
-  const universal = box.dataset.universal === '1';
-  const fits: FitRow[] = JSON.parse(box.dataset.fits || '[]');
-  const car = getCar();
-  if (car) {
-    const ok = universal || fitsCar(car, fits);
-    if (ok) {
-      const next = withCar.replace('%40%40CAR%40%40', encodeURIComponent(carLabel(car)));
-      document.querySelectorAll<HTMLAnchorElement>('a[data-tap="whatsapp"]').forEach((a) => {
-        if (a.getAttribute('href') === plain) a.setAttribute('href', next);
-      });
+  const d = box.dataset;
+  const fits: FitRow[] = JSON.parse(d.fits || '[]');
+  const universal = d.universal === '1';
+  // Remember which link is which, so a changed car swaps the text again.
+  const kinds: [string | undefined, string][] = [[d.plain, 'price'], [d.askPlain, 'ask']];
+  document.querySelectorAll<HTMLAnchorElement>('a[data-tap="whatsapp"]').forEach((a) => {
+    const k = kinds.find(([h]) => h && h === a.getAttribute('href'));
+    if (k) a.dataset.waKind = k[1];
+  });
+  const apply = () => {
+    const car = getCar();
+    const label = car ? encodeURIComponent(carLabel(car)) : '';
+    let price = d.plain!;
+    let ask = d.askPlain!;
+    if (car) {
+      if (d.askCar) ask = d.askCar.replace(TOKEN, label);
+      if (!universal) {
+        const tpl = fitsCar(car, fits) ? d.withCar : d.notListed;
+        if (tpl) price = tpl.replace(TOKEN, label);
+      }
     }
-  }
+    document.querySelectorAll<HTMLAnchorElement>('a[data-wa-kind]').forEach((a) => {
+      a.setAttribute('href', a.dataset.waKind === 'ask' ? ask : price);
+    });
+  };
+  apply();
+  document.addEventListener('rm:car', apply);
 }

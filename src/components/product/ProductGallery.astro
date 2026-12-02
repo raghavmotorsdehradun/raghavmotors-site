@@ -10,7 +10,7 @@ interface Props { images: ImageRef[]; name: string }
 const { images, name } = Astro.props;
 const many = images.length > 1;
 ---
-<div class="gallery" data-gallery>
+<div class="gallery" data-gallery data-img-reveal="load">
   {images.length === 0 ? (
     <PartImage image={null} />
   ) : (
