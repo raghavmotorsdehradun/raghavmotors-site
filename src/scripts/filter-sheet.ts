@@ -102,7 +102,7 @@ if (dlg && typeof dlg.showModal === 'function') {
     let done = false;
     const fin = () => { if (done) return; done = true; dlg.classList.remove('is-closing'); dlg.close(); };
     dlg.addEventListener('animationend', fin, { once: true });
-    setTimeout(fin, 260);
+    setTimeout(fin, 300);
   };
   document.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('[data-filter-open]');
