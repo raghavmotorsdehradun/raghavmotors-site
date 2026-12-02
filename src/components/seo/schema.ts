@@ -108,3 +108,18 @@ export function jumpStartSchema(path: string): Json {
     },
   };
 }
+
+/**
+ * FAQ markup. Google shows FAQ rich results only for a few authoritative sites now, but AI search
+ * (AI Overviews, ChatGPT, Perplexity) reads question-and-answer pairs well. Every question and answer
+ * must also be visible on the page, word for word.
+ */
+export interface Faq { q: string; a: string }
+export function faqSchema(items: Faq[], path: string): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: absoluteUrl(path),
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}

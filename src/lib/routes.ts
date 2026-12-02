@@ -13,6 +13,11 @@ export const routes = {
   contact: '/contact',
   /** Built by package C (review round 2). */
   jumpStart: '/jump-start',
+  /** Brand pages (SEO package, 2 Dec 2026). */
+  brands: '/brands',
+  brand: (slug: string) => `/brands/${slug}`,
+  /** Where parts are delivered and sent (SEO package). */
+  delivery: '/delivery',
   admin: '/admin',
 } as const;
 
