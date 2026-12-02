@@ -10,8 +10,9 @@ import Logo from './Logo.astro';
 import { routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
-import { story } from '../content/shop';
-import type { ShopSettings } from '../lib/data/types';
+import { story, deliveryLine } from '../content/shop';
+import { getData } from '../lib/data';
+import type { CategoryRow, ShopSettings } from '../lib/data/types';
 
 interface Props {
   settings: ShopSettings;
@@ -29,9 +30,16 @@ const year = new Date().getFullYear();
 // "Third-generation family business." means nothing under an emergency form
 const hideLine = Astro.url.pathname === routes.jumpStart;
 const alt = altPhone(s);
-const shop = [
+// Accessories and batteries: link their real categories when they exist (found as the home page does)
+const flat: CategoryRow[] = (await getData().getCategoryTree()).flatMap((c) => [c, ...c.children]);
+const extra = [/accessor/, /batter/]
+  .map((re) => flat.find((c) => re.test(c.slug)))
+  .filter(Boolean)
+  .map((c) => ({ href: routes.category(c!.slug), label: c!.name }));
+const shop: { href: string; label: string; bolt?: boolean }[] = [
   { href: routes.categories, label: 'All categories' },
   { href: routes.cars, label: 'Shop by car' },
+  ...extra,
   { href: routes.request, label: 'Request a part' },
   { href: routes.jumpStart, label: 'Jump start', bolt: true },
 ];
@@ -46,6 +54,7 @@ const help = [
     <div class="brand">
       <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
       {!hideLine && <p class="line">{story.short}</p>}
+      <p class="deliv">{deliveryLine}</p>
       {socials.length > 0 && (
         <ul role="list" class="socials">
           {socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
@@ -80,7 +89,7 @@ const help = [
       <ul role="list" class="nums">
         <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
         {alt && <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>}
-        <li><a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp</a></li>
+        <li><a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></li>
       </ul>
     </div>}
   </div>
@@ -111,6 +120,7 @@ const help = [
   .base-logo :global(.logo) { height: 26px; }
   .wordmark :global(.logo) { height: 32px; }
   .line { display: none; margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; white-space: nowrap; }
+  .deliv { margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; max-width: 40ch; flex-basis: 100%; }
   .col { min-width: 0; }
   .col h2 { margin: 0 0 4px; }
   ul { padding: 0; margin: 0; list-style: none; }

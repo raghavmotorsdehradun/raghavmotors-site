@@ -19,6 +19,7 @@ import { getData } from '../lib/data';
 import { altPhone, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
+import { jumpStartSchema } from '../components/seo/schema';
 
 const data = getData();
 const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
@@ -50,8 +51,9 @@ const facts = [
 <Base
   showBar={false}
   settings={settings}
-  title="Jump start help in Dehradun"
-  description={`Jump start help anywhere in Dehradun, ${jumpStart.availability.toLowerCase()}. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  title="Jump start in Dehradun, 24x7"
+  description={`Car won't start? Jump start help anywhere in Dehradun, 24x7, from ₹600. Send your location on WhatsApp or call ${displayPhone(settings.phone)}.`}
+  jsonLd={jumpStartSchema(routes.jumpStart)}
   headerTapSource="jump_start"
 >
   <div class="wrap head">

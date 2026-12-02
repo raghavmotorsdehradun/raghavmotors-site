@@ -9,7 +9,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export const GET: APIRoute = async () => {
   const data = getData();
-  const [tree, makes, products] = await Promise.all([data.getCategoryTree(), data.getMakes(), data.listProductSlugs()]);
+  const [tree, makes, products, counts] = await Promise.all([data.getCategoryTree(), data.getMakes(), data.listProductSlugs(), data.getCarPartCounts()]);
 
   const urls: { path: string; lastmod?: string }[] = [
     { path: routes.home },
@@ -26,7 +26,8 @@ export const GET: APIRoute = async () => {
   }
   for (const m of makes) {
     urls.push({ path: routes.make(m.slug) });
-    for (const md of m.models) urls.push({ path: routes.model(m.slug, md.slug) });
+    // model pages with no parts are noindexed, so they stay out of the sitemap
+    for (const md of m.models) if ((counts.models.get(md.id) ?? 0) > 0) urls.push({ path: routes.model(m.slug, md.slug) });
   }
   for (const p of products) urls.push({ path: routes.product(p.slug), lastmod: p.updatedAt });
 

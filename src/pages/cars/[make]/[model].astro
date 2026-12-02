@@ -82,7 +82,7 @@ const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total ===
 const setCar = JSON.stringify({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key });
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
 ---
-<Base settings={settings} title={`Parts for ${car}${page > 1 ? `, page ${page}` : ''}`} noindex={active.length > 0 || noParts}
+<Base settings={settings} title={`${car} spare parts in Dehradun${page > 1 ? `, page ${page}` : ''}`} noindex={active.length > 0 || noParts}
   path={page > 1 && active.length === 0 ? withQuery(here, { page }) : here}
   description={noParts ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we will reply on WhatsApp.` : `Car parts that fit the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }])]}>

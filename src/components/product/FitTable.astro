@@ -5,18 +5,20 @@
  */
 import Icon from '../Icon.astro';
 import { fitmentShort } from '../../lib/format';
+import { routes } from '../../lib/routes';
 import type { Fitment } from '../../lib/data/types';
 /** bare: inside the product page's tabs, which give the heading and the #fits anchor. */
-interface Props { fitments: Fitment[]; universal: boolean; bare?: boolean }
-const { fitments, universal, bare = false } = Astro.props;
+interface Props { fitments: Fitment[]; universal: boolean; bare?: boolean; /** "make/model" slugs whose /cars page has parts: those rows link there */ linkable?: string[] }
+const { fitments, universal, bare = false, linkable = [] } = Astro.props;
 
-const groups = new Map<string, { make: string; rows: { model: string; detail: string }[] }>();
+const groups = new Map<string, { make: string; rows: { model: string; detail: string; href?: string }[] }>();
 for (const f of fitments) {
   const g = groups.get(f.makeSlug) ?? { make: f.make, rows: [] };
   const model = f.model ?? `All ${f.make} cars`;
   const years = f.model ? fitmentShort(f).slice(f.model.length).trim() : '';
   const detail = [years, f.note].filter(Boolean).join(', ');
-  if (!g.rows.some((r) => r.model === model && r.detail === detail)) g.rows.push({ model, detail });
+  const href = f.modelSlug && linkable.includes(`${f.makeSlug}/${f.modelSlug}`) ? routes.model(f.makeSlug, f.modelSlug) : undefined;
+  if (!g.rows.some((r) => r.model === model && r.detail === detail)) g.rows.push({ model, detail, href });
   groups.set(f.makeSlug, g);
 }
 const list = [...groups.entries()].sort((a, b) => a[1].make.localeCompare(b[1].make));
@@ -36,7 +38,7 @@ const models = (n: number) => `${n} ${n === 1 ? 'model' : 'models'}`;
               <Icon name="chevron-down" size={18} class="chev" />
             </summary>
             <ul role="list" class="models">
-              {g.rows.map((r) => <li><span>{r.model}</span>{r.detail && <span class="detail">{r.detail}</span>}</li>)}
+              {g.rows.map((r) => <li>{r.href ? <a href={r.href}>{r.model}</a> : <span>{r.model}</span>}{r.detail && <span class="detail">{r.detail}</span>}</li>)}
             </ul>
           </details>
         </li>
@@ -63,6 +65,7 @@ const models = (n: number) => `${n} ${n === 1 ? 'model' : 'models'}`;
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .models { padding: 0 0 12px 14px; border-left: 1px solid var(--line-strong); margin: 0 0 12px 2px; }
   .models li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 0; font-size: 15px; line-height: 1.3; color: var(--text); }
+  .models a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .detail { font-size: 13px; color: var(--text-muted); }
   /* In the tabs on a wide screen: makers flow in columns, each one opens in place. */
   @media (min-width: 900px) {

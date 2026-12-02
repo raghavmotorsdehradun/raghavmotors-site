@@ -20,8 +20,10 @@ import Icon from '../components/Icon.astro';
 import PartImage from '../components/PartImage.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
+import { waHref } from '../lib/whatsapp';
 import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
-import { delivery, services } from '../content/shop';
+import { delivery, services, story, rangeLine } from '../content/shop';
+import { googleRating } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
 
 const data = getData();
@@ -33,6 +35,7 @@ const [settings, tree, makes, featuredList] = await Promise.all([
 ]);
 const s = settings;
 const alt = altPhone(s);
+const WORKSHOP_MESSAGE = 'Hi Raghav Motors, I run a workshop. Sending my parts list:';
 
 // Accessories and batteries are things the shop sells: surface their REAL categories when they
 // exist (top level or subcategory). Nothing shows if the shop has no such category.
@@ -73,7 +76,8 @@ for (const x of services) {
   settings={settings}
   headerTone="hero"
   footerFacts={false}
-  description={`Car parts, accessories and batteries in Dehradun. ${shortAddress(s)}. ${s.hours_text}.`}
+  title="Car parts, accessories and batteries in Dehradun"
+  description={`Car parts, accessories and batteries at ${shortAddress(s)}, Dehradun. ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />
 
@@ -194,6 +198,18 @@ for (const x of services) {
     </div>
   </section>
 
+  <section class="wrap hs cv fam" data-reveal aria-labelledby="h-fam">
+    <div class="sec-head">
+      <h2 id="h-fam" class="t-section">Three generations on Rajpur Road</h2>
+    </div>
+    <ol class="fam-list" role="list">
+      {story.timeline.map((t) => (
+        <li><span class="eyebrow">{t.mark}</span><span class="fam-text">{t.text}</span></li>
+      ))}
+    </ol>
+    <p class="fam-range">{rangeLine}</p>
+  </section>
+
   <section class="band cv" data-band data-fx-panel aria-labelledby="h-band">
     <div class="wrap band-in">
       <h2 id="h-band" class="b-head" data-band-text>For workshops and garages<span class="accent">.</span></h2>
@@ -202,7 +218,10 @@ for (const x of services) {
           <p class="b-sub">Send us your list. We'll pack it and deliver.</p>
           <p class="b-copy">WhatsApp your parts list. We check it and pack it. Collect from the shop, or we send it to you.</p>
         </div>
-        <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
+        <div class="b-acts">
+          <a class="btn-wa" href={waHref(s.whatsapp, WORKSHOP_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-workshops">WhatsApp your list</a>
+          <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -374,6 +393,14 @@ for (const x of services) {
   .b-sub { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--text); max-width: 30ch; }
   .b-copy { max-width: 34ch; color: var(--text-2); }
 
+  .b-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  /* family story: three marks in a row, no cards */
+  .fam { padding-bottom: var(--home-gap); }
+  .fam-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .fam-list li { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 1px solid var(--accent-line); }
+  .fam-text { color: var(--text); font-size: 16px; line-height: 1.4; }
+  .fam-range { margin-top: 20px; color: var(--text-2); max-width: 44ch; }
+
   /* ---- request + visit: one compact block ---- */
   /* two separate panels with a clear gap (owner, 1 Dec 2026: they read as one block) */
   .rv-panel { display: grid; gap: 16px; }
@@ -436,6 +463,7 @@ for (const x of services) {
     .lede { font-size: var(--t-lede); }
   }
   @media (min-width: 1024px) {
+    .fam-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
     .cats { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
     .cats li:last-child:nth-child(odd) { grid-column: auto; }
     .svcs-in { padding-top: 72px; padding-bottom: 72px; grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; }
