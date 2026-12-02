@@ -13,6 +13,9 @@ import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import { justdial } from '../content/reviews';
 
 const settings = await getData().getSettings();
+const flatCats = (await getData().getCategoryTree()).flatMap((c) => [c, ...c.children]);
+const accCat = flatCats.find((c) => /accessor/.test(c.slug));
+const accessoriesHref = accCat ? routes.category(accCat.slug) : routes.services;
 const socials = [
   settings.instagram_url && { href: settings.instagram_url, label: 'Instagram' },
   settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
@@ -43,7 +46,7 @@ const alt = altPhone(settings);
       <section class="services" aria-labelledby="svc-h">
         <h2 id="svc-h" class="eyebrow">Also at the shop</h2>
         <ul role="list" data-stagger>
-          {services.map((x) => <li>{x.name}</li>)}
+          {services.map((x) => <li><a href={x.slug === 'accessories' ? accessoriesHref : routes.service(x.slug)}>{x.name}</a></li>)}
         </ul>
       </section>
     </div>
@@ -85,6 +88,9 @@ const alt = altPhone(settings);
   .services { margin-top: 6px; }
   /* one compact run of items, not a tall ruled list */
   .services ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .services li a { color: inherit; text-decoration: none; }
+  .services li:has(a:hover) { border-color: var(--accent); }
+  .services li a:hover { color: var(--accent); }
   .services li { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font-size: 14px; line-height: 1.3; }
   .detail { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
   .detail :global(.map) { min-height: 150px; }

@@ -117,6 +117,21 @@ export function jumpStartSchema(path: string): Json {
   };
 }
 
+/** A service the shop does (no offers: the site shows no prices). */
+export function serviceSchema(name: string, slug: string, description: string): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': absoluteUrl(`/services/${slug}#service`),
+    serviceType: name,
+    name: `${name} in Dehradun`,
+    description,
+    url: absoluteUrl(`/services/${slug}`),
+    provider: { '@id': absoluteUrl('/#shop') },
+    areaServed: { '@type': 'City', name: 'Dehradun' },
+  };
+}
+
 /**
  * FAQ markup. Google shows FAQ rich results only for a few authoritative sites now, but AI search
  * (AI Overviews, ChatGPT, Perplexity) reads question-and-answer pairs well. Every question and answer

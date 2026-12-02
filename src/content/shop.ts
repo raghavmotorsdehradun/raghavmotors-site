@@ -45,11 +45,11 @@ export const rangeLine = 'Genuine company parts and many other brands, from budg
  * `short` is the home tile line: keep it to two lines on a 360 px phone (about 34 characters).
  */
 export const services = [
-  { name: 'Accessories and car care products', text: 'Mats, rain visors, horns and car care.', short: 'Mats, visors, horns, car care.' },
-  { name: 'Battery change and replacement', text: 'Amaron and Exide batteries, changed for you.', short: 'Amaron and Exide, fitted for you.' },
-  { name: 'Service and maintenance', text: 'Oil and filter changes, brakes and regular servicing.', short: 'Oil, filters, brakes, servicing.' },
-  { name: 'Denting and painting', text: 'Dent repair and paintwork after a scrape or knock.', short: 'Dents and paint after a knock.' },
-  { name: 'Roadside help', text: 'A mechanic and the parts needed when your car is stuck.', short: 'Mechanic and parts on the spot.' },
+  { name: 'Accessories and car care products', slug: 'accessories', text: 'Mats, rain visors, horns and car care.', short: 'Mats, visors, horns, car care.' },
+  { name: 'Battery change and replacement', slug: 'battery-replacement', text: 'Amaron and Exide batteries, changed for you.', short: 'Amaron and Exide, fitted for you.' },
+  { name: 'Service and maintenance', slug: 'car-service', text: 'Oil and filter changes, brakes and regular servicing.', short: 'Oil, filters, brakes, servicing.' },
+  { name: 'Denting and painting', slug: 'denting-painting', text: 'Dent repair and paintwork after a scrape or knock.', short: 'Dents and paint after a knock.' },
+  { name: 'Roadside help', slug: 'roadside-help', text: 'A mechanic and the parts needed when your car is stuck.', short: 'Mechanic and parts on the spot.' },
 ] as const;
 
 /** Jump start (owner, 28 Nov 2026). "Starts at ₹600" is the ONLY price allowed on the site, and only on /jump-start. */
