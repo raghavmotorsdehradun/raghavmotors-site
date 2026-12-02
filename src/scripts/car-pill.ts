@@ -39,9 +39,9 @@ if (pill && car) {
     const u = new URL(location.href);
     u.searchParams.set('model', carKey(car));
     u.searchParams.delete('page');
-    const label = carLabel(car, true);
+    const label = car.modelName ?? carLabel(car, true); // the model only (no year): it always fits next to "Only for my"
     if (txt) {
-      txt.textContent = 'Show parts for my ';
+      txt.textContent = 'Only for my ';
       const b = document.createElement('b'); b.textContent = label; txt.append(b);
     }
     pill.href = u.pathname + u.search;

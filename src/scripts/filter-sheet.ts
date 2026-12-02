@@ -1,6 +1,7 @@
 /**
  * Listing filters.
- *  - Every filter form (phone sheet, desktop rail): the model list follows the chosen make, and the
+ *  - Every filter form (phone sheet, desktop rail): the model list follows the chosen make (Model stays
+ *    disabled until a make is chosen), and the
  *    chosen car is remembered on submit.
  *  - Sheet: opens the <dialog> with showModal() (focus trap, Escape closes, focus returns) and keeps
  *    the "Show N parts" label live.
@@ -8,7 +9,6 @@
  * Without this script both are plain GET forms (see FilterSheet.astro and FilterRail.astro).
  */
 import { getCar, setCar, type CarContext } from './car-context';
-import { carFullName } from '../lib/format';
 
 function wireCar(form: HTMLFormElement, onChange: () => void) {
   const makeSel = form.querySelector<HTMLSelectElement>('[data-make]');
@@ -23,10 +23,11 @@ function wireCar(form: HTMLFormElement, onChange: () => void) {
   });
   const fillModels = (make: string, keep: string) => {
     modelSel.replaceChildren(new Option('Any model', ''));
-    const makes = make ? [make] : [...groups.keys()];
-    for (const m of makes) {
+    // no make yet: no models to scroll through; the model list opens once a make is chosen
+    modelSel.disabled = !make;
+    for (const m of make ? [make] : []) {
       for (const o of groups.get(m) ?? []) {
-        const c = new Option(make ? o.dataset.name! : carFullName(o.dataset.makeName ?? '', o.dataset.name ?? ''), o.value);
+        const c = new Option(o.dataset.name!, o.value);
         c.dataset.make = o.dataset.make; c.dataset.name = o.dataset.name; c.dataset.makeName = o.dataset.makeName;
         modelSel.append(c);
       }

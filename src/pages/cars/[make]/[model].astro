@@ -84,12 +84,12 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
 ---
 <Base settings={settings} title={`${car} spare parts in Dehradun${page > 1 ? `, page ${page}` : ''}`} noindex={active.length > 0 || noParts}
   path={page > 1 && active.length === 0 ? withQuery(here, { page }) : here}
-  description={noParts ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we will reply on WhatsApp.` : `Car parts that fit the ${car}: check the part number and fit, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`}
+  description={noParts ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we'll reply on WhatsApp.` : `${car} parts at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }])]}>
   <div data-set-car={setCar} hidden></div>
   <PageBand title={car} eyebrow="Shop by car" crumbs={crumbs} text={noParts ? `Tell us the part you need for your ${car}.` : `Parts that fit the ${car}.`} />
   <Steps label="Shop by car steps" steps={[
-    { label: 'Maker', value: make.name, href: routes.cars },
+    { label: 'Make', value: make.name, href: routes.cars },
     { label: 'Model', value: model.name, href: routes.make(make.slug) },
     { label: 'Parts', current: true, value: noParts ? 'Ask us' : countText ?? 'All parts' },
   ]} />
@@ -119,7 +119,7 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
     ) : (
       <div class="empty">
         <RequestBox variant="empty" part={chosen ? chosen.name : undefined} heading={`Nothing listed for the ${car} yet. Can't find your part? Ask us.`}
-          text="Not everything is listed online yet. Tell us the part you need and we will reply on WhatsApp." />
+          text="Not everything is listed online yet. Tell us the part you need and we'll reply on WhatsApp." />
       </div>
     )}
   </Listing>
@@ -127,6 +127,5 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', hr
 <style>
   .more { padding-top: 24px; text-align: center; }
   .end { padding-top: 40px; }
-  .empty { max-width: 760px; }
   @media (min-width: 768px) { .end { padding-top: 56px; } }
 </style>

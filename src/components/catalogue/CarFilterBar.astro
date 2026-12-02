@@ -3,7 +3,7 @@
  * "Your car" pill + Filter button (MockCategory). Server-rendered from the URL only (pages are
  * edge-cached and never vary on the visitor):
  *   - ?model= present: "My car: Swift" (tap to change, my-car.ts) and a close icon that removes it
- *   - otherwise "Add your car" (opens the car picker); car-pill.ts turns it into "Show parts for my
+ *   - otherwise "Add your car" (opens the car picker); car-pill.ts turns it into "Only for my
  *     Swift" when a car is remembered. Without JS both open the filter sheet (#filters).
  */
 import Icon from '../Icon.astro';
@@ -55,7 +55,9 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
     border: 1px solid var(--accent); border-left-color: var(--accent-line); background: rgba(212, 245, 66, 0.06); color: var(--text-2);
   }
   @media (hover: hover) { .pill-x:hover { color: var(--accent); } }
-  .pill .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill .txt { display: flex; gap: 0.3em; min-width: 0; overflow: hidden; white-space: nowrap; }
+  /* the words give way to the car, never the other way round: "Only for my Swift" always names the model */
+  .pill .txt b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .pill b { font-weight: 600; }
   /* the car pill, when a car is chosen: same active rule as the chips */
   .pill.on { border-color: var(--accent); color: var(--text); background: rgba(212, 245, 66, 0.06); }

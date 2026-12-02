@@ -36,6 +36,21 @@ function fillStrips() {
       if (name) name.textContent = carLabel(car, true);
       el.querySelector('[data-mc-has]')?.setAttribute('aria-label', ok ? `Fits my car, ${carLabel(car)}. Change` : `Not listed for my car, ${carLabel(car)}. Ask us to check. Change`);
     }
+    // listings: one tap shows the parts for the remembered car (unless the page is already for it)
+    const show = el.querySelector<HTMLAnchorElement>('[data-mc-show]');
+    if (show) {
+      const u = new URL(location.href);
+      const key = car ? carKey(car) : '';
+      const already = !car || u.searchParams.get('model') === key || /^\/cars\//.test(u.pathname);
+      show.hidden = already;
+      if (!already && car) {
+        u.searchParams.set('model', key);
+        u.searchParams.delete('page');
+        u.hash = '';
+        show.href = u.pathname + u.search;
+        show.textContent = `Show parts for my ${car.modelName ?? car.makeName}`;
+      }
+    }
     el.hidden = false;
   });
 }

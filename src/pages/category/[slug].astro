@@ -104,7 +104,7 @@ const total = typeof res.total === 'number' ? res.total : null;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 
 const title = (car ? listingTitle(category.name, carName(car)) : `${category.name} for cars in Dehradun`) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
-const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. Check the part number and which cars it fits, then ask on WhatsApp.`;
+const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`;
 const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Categories', href: routes.categories },
@@ -113,6 +113,8 @@ const crumbs = [
 ];
 const art = category.image_path ? imageUrl(category.image_path, 'site-images') : sampleDrawing(category.slug, parent?.slug);
 const empty = items.length === 0;
+const catLower = category.name.toLowerCase();
+const emptyLine = car && !picked.length && !sizes.length ? `No ${catLower} listed for the ${carName(car)} yet.` : filtered ? `No ${catLower} match those filters.` : `No ${catLower} listed yet.`;
 const siblings = children.filter((c) => c.id !== category.id);
 // Type picker (step 2): every type with parts, most-curated order, after an "All" tile.
 const typeCounted = Object.keys(facets.types).length > 0;
@@ -146,7 +148,7 @@ const ld = [breadcrumbSchema([
   )}
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
-      <MyCar class="mc" prompt="to count the parts that fit it" />
+      <MyCar class="mc" prompt="to count the parts that fit it" showAction />
       <h2 id="h-types" class="t-eyebrow head">Choose a type{car && <> · counts for your {carName(car)}</>}</h2>
       <PickGrid items={typePicks} label={`${top.name} types`} />
       <div class="end" data-reveal><RequestBox category={category.name} /></div>
@@ -174,8 +176,8 @@ const ld = [breadcrumbSchema([
     {empty && (
       <div class="empty">
         <RequestBox variant="empty" category={category.name}
-          heading={filtered ? "Nothing here fits that. Can't find your part? Ask us." : `No ${category.name.toLowerCase()} listed yet. Can't find your part? Ask us.`}
-          text="Send us your car model and the part, and we will reply on WhatsApp." />
+          heading={`${emptyLine} Can't find your part? Ask us.`}
+          text="Send us your car model and the part, and we'll reply on WhatsApp." />
         <ul class="next" role="list">
           {filtered && <li><a class="row-link" href={withQuery(here, { all: isTop ? allFlag : null })} data-keep><span>Show all {category.name.toLowerCase()}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>}
           {siblings.slice(0, 6).map((c) => <li><a class="row-link" href={routes.category(c.slug)}><span>{c.name}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
@@ -203,6 +205,5 @@ const ld = [breadcrumbSchema([
   .next .row-link { font-size: 17px; letter-spacing: -0.3px; }
   @media (min-width: 768px) {
     .end { padding-top: 56px; }
-    .empty { max-width: 760px; }
   }
 </style>

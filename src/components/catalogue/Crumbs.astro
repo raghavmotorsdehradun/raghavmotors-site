@@ -19,5 +19,7 @@ const { items } = Astro.props;
   .crumbs li + li::before { content: '/'; margin: 0 8px; color: var(--line-input); }
   .crumbs a { color: var(--text-muted); display: inline-flex; align-items: center; min-height: 24px; text-decoration: none; }
   .crumbs [aria-current] { color: var(--text-2); }
+  /* phones: a 44px tap box; the negative margin keeps the trail as tight as before */
+  @media (max-width: 767.98px) { .crumbs a { min-height: 44px; margin-block: -10px; } .crumbs ol { align-items: center; } }
   @media (hover: hover) { .crumbs a:hover { color: var(--accent); } }
 </style>

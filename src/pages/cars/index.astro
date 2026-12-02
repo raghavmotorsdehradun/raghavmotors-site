@@ -1,7 +1,7 @@
 ---
 /**
- * /cars, step 1 of Shop by car: pick the car maker. Only makers with listed parts, most parts first.
- * The main makers are large tiles; the rest sit in a compact list below. Models come on step 2
+ * /cars, step 1 of Shop by car: pick the car make. Only makes with listed parts, most parts first.
+ * The main makes are large tiles; the rest sit in a compact list below. Models come on step 2
  * (/cars/<make>), parts on step 3 (/cars/<make>/<model>). Works without JS.
  */
 import Base from '../../layouts/Base.astro';
@@ -29,22 +29,22 @@ const main = makes.slice(0, MAIN);
 const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 ---
 <Base settings={settings} title="Shop by car"
-  description="Pick your car maker, then your model, to see the parts that fit it at Raghav Motors, Dehradun."
+  description="Pick your car make, then your model, to see the parts that fit it at Raghav Motors, Dehradun."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }])]}>
-  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} text="Which car do you drive? Start with the maker." />
-  <Steps label="Shop by car steps" steps={[{ label: 'Maker', current: true }, { label: 'Model' }, { label: 'Parts' }]} />
+  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} text="Which car do you drive? Start with the make." />
+  <Steps label="Shop by car steps" steps={[{ label: 'Make', current: true }, { label: 'Model' }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-makers">
-    <h2 id="h-makers" class="t-eyebrow head">Choose your car maker</h2>
+    <h2 id="h-makers" class="t-eyebrow head">Choose your car make</h2>
     {makes.length === 0 && <p class="none">No cars are listed yet. Send us your car model and the part you need.</p>}
-    {main.length > 0 && <PickGrid items={main} label="Car makers" />}
+    {main.length > 0 && <PickGrid items={main} label="Car makes" />}
     {more.length > 0 && (
       <>
-        <h3 class="t-eyebrow head more">More makers</h3>
-        <PickGrid items={more} label="More car makers" size="sm" />
+        <h3 class="t-eyebrow head more">More makes</h3>
+        <PickGrid items={more} label="More car makes" size="sm" />
       </>
     )}
   </section>
-  <section class="wrap end"><RequestBox heading="Not your car? Send us your car model." text="Tell us the make, model and the part you need, and we will reply on WhatsApp." /></section>
+  <section class="wrap end"><RequestBox heading="Not your car? Send us your car model." text="Tell us the make, model and the part you need, and we'll reply on WhatsApp." /></section>
   <script>import '../../scripts/car-pill';</script>
 </Base>
 <style>
