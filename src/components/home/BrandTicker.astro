@@ -37,7 +37,7 @@ const logos = brandLogos;
     margin-top: var(--home-gap, 48px); padding-block: 14px 18px;
     border-top: var(--rule); border-bottom: var(--rule);
     background: linear-gradient(180deg, var(--surface-1), var(--bg)); }
-  .bt-head { margin: 0; color: var(--text-muted); }
+  .bt-head { margin-block: 0; color: var(--text-muted); }
   .bt-view { overflow: hidden; padding-block: 34px 16px; /* room for raised emblems (Lumax, Uno Minda) and the shadows */
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -56,7 +56,7 @@ const logos = brandLogos;
   @keyframes bt-loop { to { transform: translate3d(-50%, 0, 0); } }
 
   @media (min-width: 768px) {
-    .bt { --logo-h: 50px; --gap: 80px; --loop: 52s; padding-block: 24px 28px; }
+    .bt { --logo-h: 50px; --gap: 80px; --loop: 52s; padding-block: 24px 10px; }
     .bt-head { margin-bottom: 0; }
     .bt-view { padding-top: 42px; }
   }
