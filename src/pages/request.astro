@@ -51,6 +51,7 @@ const alt = altPhone(settings);
       method="get"
       action={`${routes.request}#send`}
       class="form"
+      data-enter
       data-request-form
       data-wa={settings.whatsapp}
     >
@@ -155,7 +156,8 @@ const alt = altPhone(settings);
 
   @media (min-width: 900px) {
     .head { padding-block: 36px 0; }
-    .form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 24px 64px; }
+    .form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: stretch; padding-block: 24px 64px; }
+    .steps > :global(.fstep), .side > :global(.fstep) { flex: 1; }
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px; }
   }
 </style>

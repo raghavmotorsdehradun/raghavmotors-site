@@ -740,6 +740,8 @@ def run() -> dict:
                 shown = r["title"]
             if shown and r.get("tag"):
                 shown = f"{shown}, {r['tag']}"
+            if shown:
+                shown = re.sub(r"\s+,", ",", shown)
             if not shown:                       # no usable product name (a row that is only a car make)
                 for i in g:
                     keymap[i["p"]["key"]] = {"removed": "no product name in the source"}

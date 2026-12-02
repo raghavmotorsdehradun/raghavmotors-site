@@ -27,8 +27,8 @@ const reviews = mixedReviews;
 const stars = [0, 1, 2, 3, 4];
 const pctOf = (rating: string) => Math.max(0, Math.min(100, (Number(rating) / 5) * 100));
 const scores = [
-  { key: 'google', label: 'Google', rating: googleRating.rating, count: `${googleRating.count} reviews`, url: googleRating.url, linkText: googleRating.linkText },
-  { key: 'justdial', label: 'Justdial', rating: justdial.rating, count: `${justdial.count} ratings`, url: justdial.url, linkText: justdial.linkText },
+  { key: 'google', label: 'Google', rating: googleRating.rating, count: `${googleRating.count} reviews`, n: googleRating.count, unit: ' reviews', url: googleRating.url, linkText: googleRating.linkText },
+  { key: 'justdial', label: 'Justdial', rating: justdial.rating, count: `${justdial.count} ratings`, n: justdial.count, unit: ' ratings', url: justdial.url, linkText: justdial.linkText },
 ] as const;
 const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 ---
@@ -58,7 +58,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                   <span class="st-base">{stars.map(() => <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z"/></svg>)}</span>
                   <span class="st-fill">{stars.map(() => <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z"/></svg>)}</span>
                 </span>
-                <span class="grv-count">{sc.count}</span>
+                <span class="grv-count"><span data-count={sc.n}>{sc.n}</span>{sc.unit}</span>
               </span>
             </span>
             <a class="grv-link" href={sc.url} target="_blank" rel="noopener">

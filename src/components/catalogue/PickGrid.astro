@@ -23,7 +23,7 @@ interface Props { items: Pick[]; label: string; size?: 'lg' | 'sm' }
 const { items, label, size = 'lg' } = Astro.props;
 const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
 ---
-<ul class:list={['picks', size]} role="list" aria-label={label}>
+<ul class:list={['picks', size]} role="list" data-enter={size === 'lg' ? '' : undefined} aria-label={label}>
   {items.map((p) => (
     <li>
       <a class:list={['pick', { all: p.all, 'has-img': !!(p.img || p.artSlug) }]} href={p.href}>

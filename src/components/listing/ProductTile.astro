@@ -28,7 +28,7 @@ const brandRepeats = !!p.brand && p.name.toLowerCase().startsWith(p.brand.toLowe
 const sizes = p.options && p.options.values.length > 1 && !/^side$/i.test(p.options.name) ? p.options.values.map((v) => v.label).filter(Boolean) : [];
 const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.length > 1;
 ---
-<a class="tile" href={routes.product(p.slug)}>
+<a class="tile" href={routes.product(p.slug)} data-light>
   <span class="media">
     <PartImage image={p.thumb} eager={eager} sizes="(min-width: 1000px) 300px, 50vw" />
     {p.brand && <span class="brand" aria-hidden={brandRepeats ? 'true' : undefined}>{p.brand}</span>}
