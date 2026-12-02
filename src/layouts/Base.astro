@@ -11,6 +11,7 @@ import '../styles/scroll-fx.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
+import { siteVersion } from '../lib/cache/version';
 import NavLoader from '../components/NavLoader.astro';
 import CarDialog from '../components/car/CarDialog.astro';
 import { absoluteUrl, SAMPLE_MODE } from '../lib/config';
@@ -80,10 +81,12 @@ const ogSize = ogImageSize ?? (isDefaultOg ? { width: 1200, height: 630 } : null
 const ogAlt = ogImageAlt ?? (isDefaultOg ? `${settings.shop_name}, car parts in Dehradun` : (title ?? settings.shop_name));
 // Sample mode (no Supabase env) is never indexable.
 const hideFromSearch = noindex || SAMPLE_MODE;
+// Site version on <html data-v>: browser-side caches (scripts/my-car.ts car list) are valid only for it.
+const version = await siteVersion();
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-v={version}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

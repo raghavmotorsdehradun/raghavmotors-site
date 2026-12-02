@@ -1,6 +1,6 @@
 /**
  * Header search overlay type-ahead: an ARIA combobox over /api/search (same endpoint and the same
- * 150 ms debounce / 2-letter minimum / 6 results as the /search page, src/scripts/search.ts).
+ * 250 ms debounce / 2-letter minimum / 6 results as the /search page, src/scripts/search.ts).
  * Suggestions show the part name and the makes it fits only: never part numbers or shop codes.
  * No results: "No parts found" with an "Ask us" link. The plain form still works without any of this
  * (Enter with no suggestion highlighted submits GET /search).
@@ -21,6 +21,8 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
   let active = -1;
   let timer = 0;
   let ctl: AbortController | null = null;
+  // answers already fetched on this page (query string -> response), oldest dropped at 50
+  const cache = new Map<string, { items: Item[]; more: boolean }>();
 
   const setOpen = (o: boolean) => {
     list.hidden = !o;
@@ -75,15 +77,23 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
     if (q.length < 2) { ctl?.abort(); setOpen(false); showNone(null); status.textContent = ''; return; }
     ctl?.abort(); ctl = new AbortController();
     try {
-      const r = await fetch('/api/search?' + new URLSearchParams({ q }), { signal: ctl.signal });
-      if (!r.ok) return; // server trouble is not "no parts": the plain form still works
-      const j = (await r.json()) as { items: Item[]; more: boolean; error?: boolean };
-      if (j.error || input.value.trim() !== q) return;
+      const key = new URLSearchParams({ q }).toString();
+      let j = cache.get(key);
+      if (!j) {
+        const r = await fetch('/api/search?' + key, { signal: ctl.signal });
+        if (!r.ok) return; // server trouble is not "no parts": the plain form still works
+        const d = (await r.json()) as { items: Item[]; more: boolean; error?: boolean };
+        if (d.error) return;
+        j = d;
+        cache.set(key, j);
+        if (cache.size > 50) cache.delete(cache.keys().next().value!);
+      }
+      if (input.value.trim() !== q) return;
       render(q, j.items, j.more);
     } catch { /* aborted or offline */ }
   };
 
-  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 150); });
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 250); });
   input.addEventListener('keydown', (e) => {
     if (e.isComposing) return;
     const n = list.children.length;
