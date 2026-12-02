@@ -75,6 +75,18 @@ def grade_mismatch(product: dict, label_text: str) -> str | None:
     return None
 
 
+_exp_cache: dict[int, np.ndarray] = {}
+
+
+def expected_backdrop(S: int) -> np.ndarray:
+    """The plain studio backdrop as the shared look file describes it (no product, no shadow)."""
+    if S not in _exp_cache:
+        sys.path.insert(0, str(CAT))
+        from imagepipe.compose import background
+        _exp_cache[S] = background(None, S).astype(np.int16)
+    return _exp_cache[S]
+
+
 def pixel_checks(full: Path, thumb: Path) -> tuple[list[str], list[str], dict]:
     c = RULES["canvas"]
     reject, notes, m = [], [], {}
@@ -93,16 +105,20 @@ def pixel_checks(full: Path, thumb: Path) -> tuple[list[str], list[str], dict]:
     r = 12
     ring[:r] = ring[-r:] = True
     ring[:, :r] = ring[:, -r:] = True
+    # the studio backdrop is a soft gradient (src/lib/photo-style.json): compare every pixel with the
+    # backdrop it should have, not with one flat grey
+    exp = expected_backdrop(S)
     bg = np.median(a[ring], axis=0)
     m["background"] = [int(x) for x in bg]
-    if np.abs(bg - np.array(c["background"])).max() > c["background_tolerance"]:
-        reject.append(f"background colour {m['background']} is not the studio grey")
-    clean = (np.abs(a[ring] - bg).max(axis=1) <= 12).mean()
+    off_bg = np.abs(np.median(a[ring] - exp[ring], axis=0)).max()
+    if off_bg > c["background_tolerance"]:
+        reject.append(f"background colour {m['background']} is not the studio backdrop")
+    clean = (np.abs(a[ring] - exp[ring]).max(axis=1) <= 12).mean()
     m["border_clean"] = round(float(clean), 3)
     if clean < c["border_clean_share"]:
         reject.append("something touches the frame edge (cropped product or background left in)")
-    diff = np.abs(a - bg).max(axis=2)
-    mask = ndi.binary_opening(diff > 16, iterations=2)
+    diff = np.abs(a - exp).max(axis=2)
+    mask = ndi.binary_opening(diff > c.get("product_diff", 16), iterations=2)
     if mask.mean() < 0.01:
         reject.append("no product visible")
         return reject, notes, m

@@ -5,9 +5,13 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Product photos are named by content hash, but keep a week so a re-run of the image pipeline can still replace one.
+# Product photos: the name holds the source photo and the look it was built with, so pixels never change under a name.
 /catalogue-img/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
+
+# Admin photo cut-out model (downloaded once by the shop's phone, also kept in its Cache API).
+/models/*
+  Cache-Control: public, max-age=2592000
 
 /fonts/*
   Cache-Control: public, max-age=2592000

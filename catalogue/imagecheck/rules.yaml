@@ -2,7 +2,7 @@
 canvas:
   full: 1200
   thumb: 400
-  background: [237, 237, 235]   # expected studio grey
+  background: [237, 237, 235]   # legacy flat grey (the backdrop now comes from src/lib/photo-style.json)
   background_tolerance: 14
   border_clean_share: 0.97      # share of the outer ring that must be plain background
   min_margin: 0.03              # product (with its shadow) must stay this far from every edge

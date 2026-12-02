@@ -1,0 +1,22 @@
+{
+ "name": "isnet-general-use uint8 (dynamic quantisation of the Conv weights), Apache-2.0",
+ "total": 46418127,
+ "sha256": "b58c951460b5f4d71723608b9d4d442b9fe845a88a429af623923cd78f3ecd83",
+ "parts": [
+  {
+   "file": "isnet-u8.part0",
+   "size": 16777216,
+   "sha256": "ef7337c027f7d768b4c7d19bae69b2cad19c633015cb48d2285ae7b3801dedfe"
+  },
+  {
+   "file": "isnet-u8.part1",
+   "size": 16777216,
+   "sha256": "5063df472ba43417b519ef53a7becead988e28a791b1e620082b184711654c84"
+  },
+  {
+   "file": "isnet-u8.part2",
+   "size": 12863695,
+   "sha256": "f6de50b6df5c5fdf44fad3cb5d75e16f5810b4b5abc3d5cc0e10b78d8a7695fe"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from imagepipe.compose import background, style
 from imagepipe.config import Config
 from imagepipe.fetch import open_image
 from imagepipe.run import process_image
@@ -42,33 +43,35 @@ def test_square_sizes_padding_and_bg(tmp_path, mode):
     assert big.size == (1200, 1200) and small.size == (400, 400)
     assert big.format == "WEBP" and not big.getexif()
     a = np.asarray(big.convert("RGB")).astype(int)
-    # corners equal the configured background (vignette is zero at the edges)
+    # corners equal the shared studio backdrop (src/lib/photo-style.json)
+    bg = background(None, 1200)
     for y, x in ((2, 2), (2, 1197), (1197, 2), (1197, 1197)):
-        assert np.abs(a[y, x] - np.array(cfg.rgb())).max() <= 4
-    # product (red) bounding box: long side ~80% of canvas, centred horizontally
+        assert np.abs(a[y, x] - bg[y, x]).max() <= 4
+    # product (red) bounding box: fits the frame box and the area cap, centred horizontally
+    fr = style()["frame"]
     red = (a[:, :, 0] > 150) & (a[:, :, 1] < 90)
     ys, xs = np.where(red)
     w, h = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
-    assert abs(w - 0.80 * 1200) <= 14  # landscape product: width is the long side
+    scale = min(fr["max_w"] * 1200 / 500, fr["max_h"] * 1200 / 400, (fr["max_area"] * 1200 * 1200 / (500 * 400)) ** 0.5)
+    assert abs(w - 500 * scale) <= 14
     assert h < w
     assert abs((xs.min() + xs.max()) / 2 - 600) <= 6
-    # vertically centred, nudged up by the lift so the shadow has room
-    assert 0.40 * 1200 < (ys.min() + ys.max()) / 2 < 0.52 * 1200
-    # shadow: pixels just under the product are darker than the background
+    assert abs((ys.min() + ys.max()) / 2 - fr["centre_y"] * 1200) <= 8
+    # shadow: pixels just under the product are darker than the backdrop there
     below = a[ys.max() + 6 : ys.max() + 20, 600].mean()
-    assert below < np.mean(cfg.rgb()) - 4
+    assert below < bg[ys.max() + 6 : ys.max() + 20, 600].mean() - 4
     # master PNG is transparent square
     m = Image.open(tmp_path / "cache" / "masters" / "RM-T.png")
     assert m.size == (1200, 1200) and m.mode == "RGBA" and np.asarray(m)[0, 0, 3] == 0
 
 
-def test_portrait_product_height_is_80_percent(tmp_path):
+def test_portrait_product_fills_frame_height(tmp_path):
     src = product_on_white(tmp_path / "tall.png", size=(800, 1000), box=(300, 100, 500, 900))
     cfg, out, rec = run_one(tmp_path, src)
     a = np.asarray(Image.open(out / rec["files"]["1200"]).convert("RGB")).astype(int)
     red = (a[:, :, 0] > 150) & (a[:, :, 1] < 90)
     ys, _ = np.where(red)
-    assert abs((ys.max() - ys.min() + 1) - 960) <= 14
+    assert abs((ys.max() - ys.min() + 1) - style()["frame"]["max_h"] * 1200) <= 14
 
 
 def test_second_photo_naming_and_filesize(tmp_path):

@@ -20,6 +20,7 @@
     "@supabase/supabase-js": "^2.119.2",
     "astro": "^5.18.2",
     "heic2any": "^0.0.4",
+    "onnxruntime-web": "^1.31.1",
     "preact": "^10.29.8"
   },
   "devDependencies": {

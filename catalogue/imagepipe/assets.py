@@ -250,6 +250,12 @@ STATIC_FULL = 800
 MIN_PRODUCT_PX = 400   # product must cover at least this many source pixels, otherwise the placeholder stays
 
 
+def pub_id(aid: str, a: dict) -> str:
+    """Published file id: source photo + the look it was built with, so a file name never gets new
+    pixels (files can be cached for a year). <asset 12 hex><look 4 hex>."""
+    return f"{aid}{(a.get('config') or '0000')[:4]}"
+
+
 def publish(args) -> int:
     """Write out/images.json (the contract with the catalogue thread) from the reviewers' verdicts and
     export the verified photos as static files (interim hosting, see public/catalogue-img/README.md).
@@ -294,7 +300,8 @@ def publish(args) -> int:
             if why:
                 img["reason"] = why
             else:
-                img.update(full=f"{STATIC_URL}/{aid}-{STATIC_FULL}.webp", thumb=f"{STATIC_URL}/{aid}-{cfg.size_small}.webp",
+                pid = pub_id(aid, a)
+                img.update(full=f"{STATIC_URL}/{pid}-{STATIC_FULL}.webp", thumb=f"{STATIC_URL}/{pid}-{cfg.size_small}.webp",
                            width=STATIC_FULL, height=STATIC_FULL)
                 wanted.add(aid)
             imgs.append(img)
@@ -303,20 +310,22 @@ def publish(args) -> int:
                      "scope": (good or imgs)[0]["scope"], "images": good or imgs}
     total = 0
     for aid in sorted(wanted):
-        f8, f4 = STATIC_DIR / f"{aid}-{STATIC_FULL}.webp", STATIC_DIR / f"{aid}-{cfg.size_small}.webp"
+        pid = pub_id(aid, assets[aid])
+        f8, f4 = STATIC_DIR / f"{pid}-{STATIC_FULL}.webp", STATIC_DIR / f"{pid}-{cfg.size_small}.webp"
         src = out / assets[aid]["full"]
         if not f8.exists() or f8.stat().st_mtime < src.stat().st_mtime:
             im = Image.open(src).convert("RGB")
             im.resize((STATIC_FULL, STATIC_FULL), Image.LANCZOS).save(f8, "WEBP", quality=76, method=6)
             im.resize((cfg.size_small, cfg.size_small), Image.LANCZOS).save(f4, "WEBP", quality=76, method=6)
         total += f8.stat().st_size + f4.stat().st_size
-    for f in STATIC_DIR.glob("*.webp"):       # photos that are no longer verified leave the site
-        if f.name.split("-")[0] not in wanted:
+    keep = {pub_id(aid, assets[aid]) for aid in wanted}
+    for f in STATIC_DIR.glob("*.webp"):       # photos that are no longer verified (or older looks) leave the site
+        if f.name.split("-")[0] not in keep:
             f.unlink()
     for k in result:
         for i in result[k]["images"]:
             if i["verified"]:
-                i["bytes"] = (STATIC_DIR / f"{i['asset']}-{STATIC_FULL}.webp").stat().st_size
+                i["bytes"] = (STATIC_DIR / Path(i["full"]).name).stat().st_size
     (CATALOGUE / "out" / "images.json").write_text(json.dumps(result, indent=0, sort_keys=True))
     from collections import Counter
     tot, okc, famc, rejc = Counter(), Counter(), Counter(), Counter()
