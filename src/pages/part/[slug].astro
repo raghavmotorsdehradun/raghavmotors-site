@@ -15,7 +15,7 @@ import ProductGallery from '../../components/product/ProductGallery.astro';
 import PartDetails from '../../components/product/PartDetails.astro';
 import MyCar from '../../components/car/MyCar.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
-import { productLinks, fitQuestion, photoRequest, PRICE_LABEL } from '../../components/product/wa';
+import { productLinks, fitQuestion, fitQuestionWithCar, photoRequest, PRICE_LABEL } from '../../components/product/wa';
 import { googleRating } from '../../content/reviews';
 import { delivery } from '../../content/shop';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
@@ -104,13 +104,13 @@ if (p && carCounts) {
             <a href={routes.category(p.category.slug)}>{p.category.name}</a>
           </p>
           <h1 id="pname" class:list={['name', { long }]}>{p.name}</h1>
-          {p.partNumber && <PartNumber variant="chip" value={p.partNumber} />}
+          {p.partNumber && <div class:list={['pn', { longpn: p.partNumber.length > 17 }]}><PartNumber variant="chip" value={p.partNumber} /></div>}
 
           {(p.isUniversal || makers.length > 0) && (
             <div class="fitsrow">
               <span class="t-label">Fits</span>
               <ul class="makers" role="list">
-                {p.isUniversal && <li class="maker">{GENERAL_FIT}</li>}
+                {p.isUniversal && <li class="general">{GENERAL_FIT}</li>}
                 {makers.slice(0, MAKERS_SHOWN).map(([slug, m]) => <li><a class="maker" href="#fits" data-open-make={slug}>{m}</a></li>)}
                 {makers.length > MAKERS_SHOWN && <li><a class="more" href="#fits">+{makers.length - MAKERS_SHOWN} more</a></li>}
               </ul>
@@ -141,7 +141,7 @@ if (p && carCounts) {
             <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
           </div>
           <a class="row-link ask" href={fitQuestion(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}>
-            <span>Not sure it fits? Tell us your car and we'll check</span>
+            <span>Not sure it fits? Tell us your car and we'll check.</span>
             <Icon name="arrow-right" size={18} class="arrow" />
           </a>
           <ul class="trust" role="list">
@@ -172,16 +172,19 @@ if (p && carCounts) {
       data-wa-car
       data-plain={links!.href}
       data-with-car={links!.hrefWithCar ?? ''}
+      data-not-listed={links!.hrefNotListed ?? ''}
+      data-ask-plain={fitQuestion(settings, p)}
+      data-ask-car={fitQuestionWithCar(settings, p)}
       data-universal={p.isUniversal ? '1' : '0'}
       data-fits={fitsData}
     ></div>
-    {links!.hrefWithCar && <script>import '../../scripts/product-car';</script>}
+    <script>import '../../scripts/product-car';</script>
   </Base>
 )}
 <style>
   .product { padding-top: 0; }
   .media { margin-inline: calc(-1 * var(--gutter)); }
-  .info { display: flex; flex-direction: column; gap: 36px; padding-top: 16px; min-width: 0; }
+  .info { display: flex; flex-direction: column; gap: 36px; padding-top: 16px; min-width: 0; container-type: inline-size; }
   .head { display: flex; flex-direction: column; gap: 10px; }
   .crumb { font-size: 14px; color: var(--text-muted); }
   .crumb a { color: var(--text-2); }
@@ -196,14 +199,22 @@ if (p && carCounts) {
   .makers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .maker { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 11px; font-size: 14px; border: 1px solid var(--line-strong); color: var(--text); text-decoration: none; background: rgba(242, 240, 235, 0.03); }
   a.maker:hover { border-color: var(--accent); color: var(--text); }
+  /* "General fit, ask us" is plain text, not a chip: it is not a link */
+  .general { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; color: var(--text-2); }
+  /* long part numbers wrap at their hyphens only */
+  .pn { display: contents; }
+  .head :global(.pn-chip .v) { overflow-wrap: break-word; }
+  .longpn :global(.pn-chip .v) { font-size: 13px; }
+  @media (min-width: 420px) { .longpn :global(.pn-chip .v) { font-size: 15px; } }
   .makers .more { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 4px; font-size: 14px; color: var(--text); }
   .optlist { display: flex; flex-wrap: wrap; gap: 8px; }
   .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); }
   .optpn { font-size: 12px; color: var(--text-muted); }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
   .info :global(.mycar-p) { margin: 4px 0 6px; }
-  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
-  @media (max-width: 359px) { .actions { grid-template-columns: auto minmax(0, 1fr); gap: 6px; } }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 2px; }
+  /* a narrow info column (phones, and 900 to ~1150 px) stacks the buttons so "Get price on WhatsApp" and "Call" show in full */
+  @container (max-width: 479px) { .actions { grid-template-columns: minmax(0, 1fr); } }
   .actions :global(a) { min-height: 54px; }
   .note { line-height: 1.45; }
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
@@ -215,6 +226,8 @@ if (p && carCounts) {
   .trust a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .photoask { margin: 0 var(--gutter); font-size: 15px; }
   @media (min-width: 900px) { .photoask { margin-inline: 0; } }
+  /* portrait tablet: the photo would fill the screen, so cap it and the name and buttons come up the page */
+  @media (min-width: 600px) and (max-width: 899px) { .media { max-width: 440px; margin-inline: 0; } .photonote { padding-inline: 0; } .photoask { margin-inline: 0; } }
   .related { padding-top: var(--section-gap); }
   .related .h2 { margin-bottom: 14px; }
   .scroller {
