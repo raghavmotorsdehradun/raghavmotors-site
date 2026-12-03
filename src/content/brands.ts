@@ -44,3 +44,19 @@ export const brandLogos: readonly BrandLogo[] = [
   { name: 'Blaupunkt', slug: 'blaupunkt', aspect: 8.988, scale: 0.51 },
   { name: 'Bardahl', slug: 'bardahl', aspect: 1.387, scale: 1.7 },
 ];
+
+/**
+ * Brands with a logo file that are not (yet) in the ticker, or that borrow another brand's file
+ * (Amaron Hi-Life, Amaron's fluids line, shows the Amaron logo until it has its own).
+ */
+const extraLogos: readonly BrandLogo[] = [];
+const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
+
+/** Logo for a brand slug (for /brands and schema): file name in public/brands/ plus sizing. */
+export function brandLogoFor(slug: string): (BrandLogo & { file: string }) | null {
+  const own = [...brandLogos, ...extraLogos].find((b) => b.slug === slug);
+  if (own) return { ...own, file: own.slug };
+  const from = borrowed[slug];
+  const b = from ? brandLogos.find((x) => x.slug === from) : undefined;
+  return b ? { ...b, file: b.slug } : null;
+}
