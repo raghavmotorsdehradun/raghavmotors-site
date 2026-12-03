@@ -746,7 +746,7 @@ function createBaseSource(): DataSource {
       if (memo) return memo.map(summary);
       // Hand-picked for crisp official photos (owner, 3 Dec 2026: battery, light, engine oil, a real
       // spare part; "use proper images"). Used when every pick is live with its own photo; else the rule below.
-      const HAND = ['amaron-flo-car-battery-35ah-aam-fl-00040b20l', 'osram-cool-blue-intense-bulb-h4-64193cbn', 'castrol-gtx-5w-30-engine-oil', 'uno-minda-car-brake-pad-br-1014os'];
+      const HAND = ['amaron-black-car-battery-aam-bl-0bl400lmf', 'osram-cool-blue-intense-bulb-h4-64193cbn', 'castrol-gtx-5w-30-engine-oil', 'uno-minda-car-brake-pad-br-1014os'];
       const hand = HAND.map((sl) => bySlug.get(sl)).filter((p): p is P => !!p && !!p.r[14] && p.r[14][2] === 0 && PRODUCTS.includes(p));
       if (hand.length === HAND.length) { autoFeatured.set(limit, hand.slice(0, limit)); return hand.slice(0, limit).map(summary); }
       // One item from each category, and only items with their own verified photo (never a

@@ -3,7 +3,7 @@
  * HOME: "Shop by car" (first after the hero, then Shop by category, then Reviews; owner, 3 Dec 2026).
  * Head: the title, and beside it Make / Model / Show parts for people who know their model (after
  * Boodmo's "Search by vehicle"; no frame, no glow). Then the chrome maker badges with names and the
- * pointer light ([data-light]), each opening that maker's page, and a lime "All cars" tile. Picking a make opens the Model
+ * pointer light ([data-light]), each opening that maker's page, and a lime "All cars" tile (no count; owner). Picking a make opens the Model
  * list (scripts/find-by-car.ts, which also remembers the car as "My car" and pre-fills both fields).
  * Without JS the form is a GET to /cars/go. Nothing varies per visitor (edge-cacheable).
  */
@@ -45,10 +45,7 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
             </a></li>
           );
         })}
-        <li><a class="make all" href={routes.cars} data-light>
-          <span class="all-n">{makes.length}<small>makers</small></span>
-          <span class="mk-name"><span>All cars</span> <Icon name="arrow-right" size={16} class="arrow" /></span>
-        </a></li>
+        <li><a class="make all" href={routes.cars} data-light><span>All cars</span> <Icon name="arrow-right" size={20} class="arrow" /></a></li>
       </ul>
     )}
   </section>
@@ -73,12 +70,9 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
   }
   .make :global(.arrow) { flex-shrink: 0; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
   /* All cars: the lime tile at the end of the row, the maker count in place of a badge */
-  .make.all { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 6px; padding: 8px 10px 10px 12px;
-    border-color: var(--accent); background: var(--tint-lime), var(--surface-1); box-shadow: none; color: var(--accent); font-weight: 600; }
+  .make.all { justify-content: center; gap: 8px; border-color: var(--accent); background: var(--tint-lime), var(--surface-1);
+    box-shadow: none; color: var(--accent); font-weight: 600; font-size: 17px; }
   .make.all .arrow, .make.all :global(.arrow) { color: var(--accent); }
-  .all-n { display: flex; align-items: center; justify-content: center; height: 44px; font-size: 30px; font-weight: 600; line-height: 1;
-    letter-spacing: -0.5px; color: var(--accent); gap: 6px; }
-  .all-n small { font-size: 13px; font-weight: 500; letter-spacing: 0.4px; color: var(--text-2); text-transform: uppercase; }
   .make.has-badge { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 8px 10px 10px 12px; }
   .mk-stage { --box: 30px; position: relative; display: flex; align-items: center; justify-content: center; height: 44px;
     background: radial-gradient(60% 80% at 50% 45%, rgba(242, 240, 235, 0.07), transparent 72%); }
@@ -107,8 +101,7 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
   @media (min-width: 768px) {
     .head { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 32px; margin-bottom: 24px; }
     .makes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .all-n { height: 60px; font-size: 38px; }
-    .make { min-height: 64px; font-size: 17px; padding-inline: 16px 14px; }
+      .make { min-height: 64px; font-size: 17px; padding-inline: 16px 14px; }
     .mk-stage { --box: 40px; height: 60px; }
     .finder { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) auto; justify-content: end; gap: 10px; }
     .finder .go { grid-column: auto; padding-inline: 22px; }
