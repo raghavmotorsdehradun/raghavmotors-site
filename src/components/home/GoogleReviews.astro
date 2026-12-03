@@ -193,6 +193,10 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
   .is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
   .is-compact .c-more { min-height: var(--target); margin-block: auto -10px; }
+  .is-large .grv-card { border: 1px solid transparent;
+    background: linear-gradient(180deg, #202024, #17171a) padding-box,
+      linear-gradient(150deg, rgba(212, 245, 66, 0.45), rgba(242, 240, 235, 0.14) 35%, rgba(242, 240, 235, 0.04) 70%, rgba(212, 245, 66, 0.18)) border-box;
+    box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(242, 240, 235, 0.06); }
   .is-compact:not(.is-large) .grv-title { font-size: 20px; }
   .is-large .grv-title { font-weight: inherit; }
 
@@ -217,11 +221,10 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-large .grv-title { align-self: center; }
     .is-large .grv-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
-      gap: 14px; padding: 22px 24px; border: 1px solid var(--line-strong);
-      background: radial-gradient(90% 120% at 0% 0%, rgba(212, 245, 66, 0.06), transparent 60%), var(--grad-raised); box-shadow: var(--shadow-1), var(--sheen); }
+      gap: 12px; padding: 4px 0 0 24px; border-left: 2px solid var(--accent-line); }
     .is-large .grv-brand { grid-area: brand; }
     .is-large .grv-line { grid-area: line; }
-    .is-large .grv-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .is-large .grv-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 4px 24px; }
     .is-large .grv-link { white-space: nowrap; }
     .is-large .grv-link, .is-large .grv-link.grv-write { margin-top: 0; min-height: 32px; }
     .is-large .grv-num { font-size: 52px; }

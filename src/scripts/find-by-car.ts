@@ -36,6 +36,13 @@ if (root) {
     makeSel.dispatchEvent(new Event('change'));
   }));
 
+  // "All makers": open the Make list right here (focus it on browsers without showPicker)
+  root.querySelector<HTMLAnchorElement>('[data-fbc-all]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    makeSel.focus();
+    try { (makeSel as HTMLSelectElement & { showPicker?: () => void }).showPicker?.(); } catch { /* focus is enough */ }
+  });
+
   makeSel.addEventListener('change', async () => {
     markPick();
     if (!makeSel.value) { fillModels(''); return; }
