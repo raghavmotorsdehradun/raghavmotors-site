@@ -1,0 +1,65 @@
+---
+/**
+ * HOME: "Find parts for your car" (straight after the hero). Pick the make, then the model, then
+ * go to that car's parts. Makes are server-rendered from the data layer (only makes with models);
+ * the models come from /api/cars when a make is picked (scripts/find-by-car.ts, which also remembers
+ * the car as "My car" and shows "Parts for my <model>" when one is remembered). Without JS the form
+ * is a GET to /cars/go, which redirects to the make page. Nothing here varies per visitor, so the
+ * page stays edge-cacheable.
+ */
+import Icon from '../Icon.astro';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+
+const makes = (await getData().getMakes()).filter((m) => m.models.length > 0);
+---
+{makes.length > 0 && (
+  <section class="fbc-wrap wrap" id="find-car" aria-labelledby="fbc-h" data-find-car tabindex="-1">
+    <div class="fbc">
+      <h2 id="fbc-h" class="t-section">Find parts for your car</h2>
+      <form class="row" action="/cars/go" method="get" data-fbc-form>
+        <div class="f">
+          <label class="sr-only" for="fbc-make">Make</label>
+          <select id="fbc-make" name="make" class="input sel" data-fbc-make>
+            <option value="">Choose make</option>
+            {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
+          </select>
+        </div>
+        <div class="f">
+          <label class="sr-only" for="fbc-model">Model</label>
+          <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
+            <option value="">Choose model</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary go">Show parts <Icon name="arrow-right" size={18} /></button>
+      </form>
+      <a class="link-arrow mine" data-fbc-mine href={routes.cars} hidden>Parts for my car <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+)}
+<script>
+  import '../../scripts/find-by-car';
+</script>
+<style>
+  .fbc-wrap { padding-top: 32px; scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
+  .fbc-wrap:focus { outline: none; }
+  .fbc {
+    position: relative; padding: 24px 20px 22px; border: 1px solid var(--line); border-top: 2px solid var(--accent);
+    background: var(--lit), var(--surface-1) var(--grad-panel);
+    box-shadow: var(--shadow-1), 0 -12px 30px -18px rgba(212, 245, 66, 0.35);
+  }
+  .row { display: grid; gap: 10px; margin-top: 18px; }
+  .f { min-width: 0; }
+  .go { width: 100%; justify-content: center; }
+  .mine { margin-top: 10px; font-weight: 500; }
+  .mine[hidden] { display: none; }
+  .mine :global(svg) { flex-shrink: 0; }
+  @media (min-width: 768px) {
+    .fbc-wrap { padding-top: 48px; }
+    .fbc { padding: 32px 36px 30px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; align-items: center; }
+    .fbc .t-section { max-width: 14ch; grid-row: 1 / span 2; }
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; margin-top: 0; gap: 12px; }
+    .go { width: auto; padding-inline: 28px; }
+    .mine { grid-column: 2; margin-top: 4px; }
+  }
+</style>

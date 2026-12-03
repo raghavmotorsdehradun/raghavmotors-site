@@ -7,8 +7,7 @@
  *   - anything else (categories, a product): reloads, so links and fit notes pick up the car.
  */
 import { carKey, carLabel, fitsCar, getCar, markCarRemoved, setCar, type CarContext, type FitRow } from './car-context';
-
-type Make = { slug: string; name: string; models: [key: string, slug: string, name: string][] };
+import { loadMakes, type Make } from './cars-list';
 
 /* ---------- strips ---------- */
 function fillStrips() {
@@ -86,34 +85,6 @@ function remove() {
 
 /* ---------- picker ---------- */
 const dlg = document.querySelector<HTMLDialogElement>('[data-car-dialog]');
-let makes: Promise<Make[]> | null = null;
-// Cached in localStorage per site version (<html data-v>): a new deploy changes the version and
-// refetches. No version, private mode or corrupt data: silently use the network.
-const CARS_KEY = 'rm-cars';
-const siteVersion = () => document.documentElement.dataset.v || '';
-const readCachedMakes = (v: string): Make[] | null => {
-  if (!v) return null;
-  try {
-    const raw = localStorage.getItem(CARS_KEY);
-    if (!raw) return null;
-    const c = JSON.parse(raw) as { v?: unknown; makes?: unknown };
-    return c && c.v === v && Array.isArray(c.makes) ? (c.makes as Make[]) : null;
-  } catch { return null; }
-};
-const storeMakes = (v: string, m: Make[]) => {
-  if (!v) return;
-  try { localStorage.setItem(CARS_KEY, JSON.stringify({ v, makes: m })); } catch { /* private mode or full */ }
-};
-const loadMakes = () =>
-  (makes ??= (() => {
-    const v = siteVersion();
-    const cached = readCachedMakes(v);
-    if (cached) return Promise.resolve(cached);
-    return fetch('/api/cars', { headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { makes: Make[] }) => { storeMakes(v, d.makes); return d.makes; });
-  })().catch((e) => { makes = null; throw e; }));
-
 if (dlg && typeof dlg.showModal === 'function') {
   const form = dlg.querySelector<HTMLFormElement>('[data-car-form]')!;
   const makeSel = dlg.querySelector<HTMLSelectElement>('[data-car-make]')!;

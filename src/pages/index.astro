@@ -12,6 +12,7 @@
  */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
+import FindByCar from '../components/home/FindByCar.astro';
 import DiscFeature from '../components/home/DiscFeature.astro';
 import GoogleReviews from '../components/home/GoogleReviews.astro';
 import BrandTicker from '../components/home/BrandTicker.astro';
@@ -83,6 +84,7 @@ for (const x of services) {
   description={`Car parts, accessories and batteries on Rajpur Road, Dilaram Bazaar, Dehradun. ${story.short} ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />
+  <FindByCar />
 
   {banner && (
     banner.href ? (
