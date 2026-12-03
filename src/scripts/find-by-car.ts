@@ -15,13 +15,11 @@ if (root) {
   const form = root.querySelector<HTMLFormElement>('[data-fbc-form]')!;
   const makeSel = root.querySelector<HTMLSelectElement>('[data-fbc-make]')!;
   const modelSel = root.querySelector<HTMLSelectElement>('[data-fbc-model]')!;
-  const picks = [...root.querySelectorAll<HTMLAnchorElement>('[data-fbc-pick]')];
-  const markPick = () => picks.forEach((a) => a.classList.toggle('is-on', a.dataset.fbcPick === makeSel.value));
   let list: Make[] = [];
 
   const fillModels = (slug: string, keep = '') => {
     const m = list.find((x) => x.slug === slug);
-    modelSel.replaceChildren(new Option('Choose model', ''), ...(m?.models ?? []).map(([key, , name]) => new Option(name, key)));
+    modelSel.replaceChildren(new Option('Model', ''), ...(m?.models ?? []).map(([key, , name]) => new Option(name, key)));
     modelSel.disabled = !m;
     modelSel.value = keep && m?.models.some(([k]) => k === keep) ? keep : '';
   };
@@ -29,20 +27,19 @@ if (root) {
     if (!list.length) list = await loadMakes();
   };
 
-  // popular maker badges: pick that make in the form (plain link to the make page without JS)
-  picks.forEach((a) => a.addEventListener('click', async (e) => {
-    e.preventDefault();
-    makeSel.value = a.dataset.fbcPick ?? '';
-    makeSel.dispatchEvent(new Event('change'));
-  }));
-
   makeSel.addEventListener('change', async () => {
-    markPick();
     if (!makeSel.value) { fillModels(''); return; }
     try { await ready(); } catch { return; }
     fillModels(makeSel.value);
-    modelSel.focus();
+    // straight on to the Model list (owner, 3 Dec 2026); focus alone where showPicker is missing
+    modelSel.focus({ preventScroll: !matchMedia('(max-width: 767px)').matches });
+    try { (modelSel as HTMLSelectElement & { showPicker?: () => void }).showPicker?.(); } catch { /* focus is enough */ }
   });
+
+  // load the car list early (cached per site version), so the Model list can open within the tap
+  const warm = () => { ready().catch(() => { /* picking still works */ }); };
+  if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(warm);
+  else setTimeout(warm, 1500);
 
   form.addEventListener('submit', async (e) => {
     if (!makeSel.value) { e.preventDefault(); makeSel.focus(); return; }
@@ -64,7 +61,6 @@ if (root) {
   const car = getCar();
   if (car && car.modelSlug && [...makeSel.options].some((o) => o.value === car.makeSlug)) {
     makeSel.value = car.makeSlug;
-    markPick();
     ready().then(() => fillModels(car.makeSlug, car.modelKey ?? car.modelSlug ?? '')).catch(() => { /* picking still works */ });
   }
 

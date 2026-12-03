@@ -3,7 +3,7 @@
  * HOME (dark theme). Not search-first: search is the header icon.
  * Order (owner, 1 Dec 2026, "compact the home page"): hero -> Google reviews (compact ticker) ->
  * categories (short tiles; on phones this also replaces the old "Parts for the whole car" band) ->
- * slim category-name ticker (wide screens) -> shop by car (make grid) + featured (4 real products
+ * slim category-name ticker (wide screens) -> featured (4 real products
  * with their own photos, wide screens only) -> the range (brake disc) -> also at the shop
  * (accessories, batteries, jump start and services in one grid) -> workshop band ->
  * request + visit in one compact block. No section numbering.
@@ -25,16 +25,14 @@ import { waHref } from '../lib/whatsapp';
 import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
 import { delivery, services, story } from '../content/shop';
 import { googleRating } from '../content/reviews';
-import { makeBadge, badgeSize } from '../content/make-logos';
 import type { CategoryRow } from '../lib/data/types';
 import ServicePhoto from '../components/services/ServicePhoto.astro';
 import GuidesCarousel from '../components/articles/GuidesCarousel.astro';
 
 const data = getData();
-const [settings, tree, makes, featuredList] = await Promise.all([
+const [settings, tree, featuredList] = await Promise.all([
   data.getSettings(),
   data.getCategoryTree(),
-  data.getHomeMakes(),
   data.getFeatured(12),
 ]);
 const s = settings;
@@ -85,7 +83,6 @@ for (const x of services) {
   description={`Car parts, accessories and batteries on Rajpur Road, Dilaram Bazaar, Dehradun. ${story.short} ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />
-  <FindByCar />
 
   {banner && (
     banner.href ? (
@@ -104,7 +101,8 @@ for (const x of services) {
     )
   )}
 
-  <div class="grv-home"><GoogleReviews variant="compact" large /></div>
+
+  <FindByCar />
 
   {cats.length > 0 && (
     <section class="wrap hs cv" data-reveal data-fx-echo="rtl" aria-labelledby="h-cat">
@@ -129,28 +127,11 @@ for (const x of services) {
     </section>
   )}
 
-  {(makes.length > 0 || featured.length > 0) && (
-    <div class="wrap pair hs cv" data-pair={makes.length > 0 && featured.length > 0 ? 'two' : 'one'}>
-      {makes.length > 0 && (
-        <section data-reveal aria-labelledby="h-car">
-          <div class="sec-head">
-            <h2 id="h-car" class="t-section">Shop by car</h2>
-          </div>
-          <ul class="makes" role="list">
-            {makes.map((m) => {
-              const b = makeBadge(m.slug); const z = b ? badgeSize(b, 2) : null;
-              return (
-                <li><a class:list={['make', { 'has-badge': !!b }]} href={routes.make(m.slug)} data-light>
-                  {b && z && <span class="mk-stage" style={`--bw:${z.w};--bh:${z.h}`}><img src={b.srcSm} alt="" width={b.w} height={b.h} loading="lazy" decoding="async" /></span>}
-                  <span class="mk-name"><span>{m.name}</span> <Icon name="arrow-right" size={16} class="arrow" /></span>
-                </a></li>
-              );
-            })}
-            <li><a class="make all" href={routes.cars}><span>All cars</span> <Icon name="arrow-right" size={16} class="arrow" /></a></li>
-          </ul>
-        </section>
-      )}
-      {featured.length > 0 && (
+  <div class="grv-home"><GoogleReviews variant="compact" large /></div>
+
+  {featured.length > 0 && (
+    <div class="wrap pair hs cv" data-pair="one">
+      {(
         <section class="feat-block" data-reveal aria-labelledby="h-feat">
           <div class="sec-head">
             <h2 id="h-feat" class="t-section">Featured</h2>
@@ -294,7 +275,7 @@ for (const x of services) {
   .b-sub { color: var(--text-2); }
 
   /* ---- Google reviews, straight after the hero, in its compact form ---- */
-  .grv-home { padding-top: 40px; padding-bottom: 8px; }
+  .grv-home { padding-top: var(--home-gap); padding-bottom: 8px; }
 
   /* ---- categories: short tiles, the part drawing left of the name ---- */
   .sec-head { margin-bottom: 20px; }
@@ -319,33 +300,6 @@ for (const x of services) {
   }
   .all-cats { font-weight: 500; margin-top: 8px; }
 
-
-  /* ---- shop by car: a grid of makes, three across ---- */
-  .makes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .make {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    min-height: 56px; padding: 8px 10px 8px 12px; background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line);
-    box-shadow: var(--shadow-1);
-    color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.15;
-    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
-  }
-  .make :global(.arrow) { flex-shrink: 0; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
-  .make.all { color: var(--text-2); background: transparent; box-shadow: none; }
-  /* makes with a chrome badge (src/content/make-logos.ts): badge on a lit stage, name below */
-  .make.has-badge { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 8px 10px 10px 12px; }
-  .mk-stage { --box: 30px; position: relative; display: flex; align-items: center; justify-content: center; height: 44px;
-    background: radial-gradient(60% 80% at 50% 45%, rgba(242, 240, 235, 0.07), transparent 72%); }
-  .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: calc(var(--bw) * var(--box) * 0.9); height: 6px;
-    transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.65), transparent); }
-  .mk-stage img { position: relative; z-index: 1; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: none;
-    object-fit: contain; transition: transform var(--dur) var(--ease-out); }
-  .mk-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .makes li { display: flex; } .makes li > a { flex: 1; }
-  @media (hover: hover) {
-    .make:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
-    .make:hover :global(.arrow) { color: var(--accent); transform: translateX(2px); }
-    .make:hover .mk-stage img { transform: translateY(-3px) scale(1.05); }
-  }
 
   /* featured: four real products with their own photos. Phones: a swipe row (owner, 1 Dec 2026: show it on phones too). */
   .feat-block { margin-top: 32px; }
@@ -449,9 +403,6 @@ for (const x of services) {
     .cname { font-size: 17px; }
 
 
-    .makes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .make { min-height: 64px; font-size: 18px; padding-inline: 16px 14px; }
-    .mk-stage { --box: 38px; height: 56px; }
     .feat-block { margin-top: 40px; }
     .feats { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
 
@@ -482,7 +433,6 @@ for (const x of services) {
     .svcs-head > :global(.sphoto.svcs-photo) { display: block; width: 100%; flex: 1 1 0; min-height: 120px; aspect-ratio: auto; margin-top: 12px; }
     .feat-block { margin-top: 0; }
     .pair[data-pair='two'] { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
-    .makes { gap: 8px; }
     /* request left, visit right (map, address and facts side by side): one row, no empty column */
     .rv-panel { grid-template-columns: 5fr 7fr; gap: 24px; align-items: stretch; }
     .req { padding: 36px 40px; }

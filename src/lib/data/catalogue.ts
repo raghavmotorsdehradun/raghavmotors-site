@@ -744,16 +744,29 @@ function createBaseSource(): DataSource {
       // and the answer only changes with the catalogue: worked out once per isolate and overlay.
       const memo = autoFeatured.get(limit);
       if (memo) return memo.map(summary);
+      // Hand-picked for crisp official photos (owner, 3 Dec 2026: battery, light, engine oil, a real
+      // spare part; "use proper images"). Used when every pick is live with its own photo; else the rule below.
+      const HAND = ['amaron-black-car-battery-aam-bl-0bl400lmf', 'osram-cool-blue-intense-bulb-h4-64193cbn', 'mobil-5w-30-engine-oil', 'uno-minda-car-brake-pad-br-1014os'];
+      const hand = HAND.map((sl) => bySlug.get(sl)).filter((p): p is P => !!p && !!p.r[14] && p.r[14][2] === 0 && PRODUCTS.includes(p));
+      if (hand.length === HAND.length) { autoFeatured.set(limit, hand.slice(0, limit)); return hand.slice(0, limit).map(summary); }
       // One item from each category, and only items with their own verified photo (never a
       // drawing or a shared family photo), so the home page shows real products. Categories that
       // read well as a photo come first; within one, the item linked to the most cars wins.
-      const FIRST = [/batter/, /light/, /electric/, /brake/, /oil/, /wiper/, /ignition/];
+      // owner, 3 Dec 2026: high-value picks: a battery, a light, engine oil and a real spare part
+      // (a clutch plate when one has its own photo; none has yet, so the brake disc stands in)
+      const FIRST = [/batter/, /light/, /oil/, /clutch/, /brake/, /suspension/, /ignition/];
+      const PREFER: [RegExp, RegExp][] = [[/oil/, /engine oil|\b\d+w-?\d+\b/i], [/clutch/, /clutch (plate|disc|kit|set)/i], [/brake/, /brake disc/i], [/light/, /head ?(light|lamp)/i], [/batter/, /battery/i]];
       const rank = (c: CategoryRow) => { const i = FIRST.findIndex((re) => re.test(c.slug)); return i < 0 ? FIRST.length : i; };
       const ownPhoto = (p: P) => !!p.r[14] && p.r[14][2] === 0;
       const out: P[] = [];
       for (const c of [...CATS].sort((a, b) => rank(a) - rank(b) || a.sort_order - b.sort_order)) {
         let hit: P | null = null;
-        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || p.r[12].length > hit.r[12].length)) hit = p;
+        // within a category, the stronger product type first (an engine oil, not an additive; a clutch kit, not a cylinder)
+        const want = PREFER.find(([re]) => re.test(c.slug))?.[1];
+        const score = (p: P) => (want && want.test(p.r[2]) ? 100000 : 0) + p.r[12].length;
+        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || score(p) > score(hit))) hit = p;
+        // the clutch spot only takes a clutch plate or kit (a master cylinder is not the pick)
+        if (hit && /clutch/.test(c.slug) && want && !want.test(hit.r[2])) hit = null;
         if (hit) out.push(hit);
         if (out.length >= limit) break;
       }
