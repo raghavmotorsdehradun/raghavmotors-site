@@ -236,11 +236,27 @@ function initMore(row: HTMLElement) {
   });
 }
 
+/**
+ * Set a row up only when it comes within 200 px of the viewport: the clones and the
+ * "Read more" measuring are a long task on a cheap phone (about 115 ms at 4x CPU throttle on the
+ * home page), and the reviews sit far below the first screen. Without IntersectionObserver: now.
+ */
+let near: IntersectionObserver | null = null;
+function setUp(row: HTMLElement) {
+  initMore(row);
+  init(row);
+}
 function boot() {
-  document.querySelectorAll<HTMLElement>('[data-grv]').forEach((row) => {
-    initMore(row);
-    init(row);
-  });
+  const rows = document.querySelectorAll<HTMLElement>('[data-grv]');
+  if (!('IntersectionObserver' in window)) { rows.forEach(setUp); return; }
+  near ??= new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      near?.unobserve(e.target);
+      setUp(e.target as HTMLElement);
+    }
+  }, { rootMargin: '0px 0px 200px 0px' });
+  rows.forEach((row) => { if (!row.dataset.grvReady) near!.observe(row); });
 }
 boot();
 document.addEventListener('astro:page-load', boot);

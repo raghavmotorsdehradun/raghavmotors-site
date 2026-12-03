@@ -4,6 +4,10 @@
   "main": "./dist/_worker.js/index.js",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
+  // esbuild's keep_names (wrangler's default) wraps every function the Worker creates in a __name()
+  // call to keep its .name; Astro's render creates thousands of closures per page, so this alone was
+  // ~8% of the CPU of a home page render. Nothing on the site reads function names.
+  "keep_names": false,
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist"
