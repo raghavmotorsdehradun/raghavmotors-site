@@ -35,3 +35,7 @@
 # Brand logos (named by brand, rarely replaced)
 /brands/*
   Cache-Control: public, max-age=604800
+
+# Service photos (Pexels licence, free for commercial use; see public/photos/CREDITS.txt). Rename the file to change a photo.
+/photos/*
+  Cache-Control: public, max-age=2592000
