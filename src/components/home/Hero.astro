@@ -330,8 +330,8 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     animation: draw 0.7s var(--ease-out) forwards; animation-delay: calc(2.1s + var(--k) * 0.08s); transition: stroke 0.3s; }
   .ld.d { display: none; }
   .dot { fill: #f2f0eb; opacity: 0; animation: fade-in 0.3s ease-out forwards; animation-delay: calc(2.05s + var(--k) * 0.08s); transition: fill 0.3s; }
-  .halo { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center;
-    transform: scale(0.4); transition: opacity 0.35s, transform 0.5s var(--ease-out); }
+  /* opacity only: a transform on an SVG child is not composited and re-lays out the drawing every frame */
+  .halo { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; transition: opacity 0.35s var(--ease-out); }
   .lead.lit .halo { opacity: 1; transform: none; }
   .lead.lit .dot { fill: var(--accent); }
   .lead.lit .ld { stroke: rgba(212, 245, 66, 0.7); }
@@ -401,7 +401,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .light, .grain { animation: lights-on 0.9s ease-out 0.05s backwards; }
   .floor { animation: lights-on 0.9s ease-out 1.35s backwards; }
   .stage { animation: lights-on 0.4s ease-out 0.1s backwards; }
-  .hero :global(.hero-band) { animation: lights-on 1s ease-out 1.6s backwards; }
+  .hero :global(.hero-band) { animation: lights-on 1s ease-out 0.7s backwards; }
   /* hidden (not painted at all) until the delay ends, then a plain fade */
   @keyframes lights-on { 0% { visibility: hidden; opacity: 0; } 1% { visibility: visible; opacity: 0; } }
 
@@ -487,7 +487,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .facts .fk, .facts .fv { display: flex; align-items: center; gap: 6px; }
     .fk { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
     .fv { font-size: 15px; color: var(--text); line-height: 1.35; }
-    .facts { animation: rise-in 0.7s var(--ease-out) 1.86s backwards; }
+    .facts { animation: rise-in 0.7s var(--ease-out) 0.66s backwards; }
   }
   @media (min-width: 1024px) and (max-width: 1199px) { .facts { gap: 0 24px; } .fv { font-size: 14px; } }
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .facts { animation: none; } }
@@ -511,21 +511,25 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .acts.desk { margin-top: 20px; }
     .hours.desk { margin-top: 12px; }
   }
-  /* Intro order (owner, 1 Dec 2026): the page starts dark and empty, the car drives in first, and
-     only once it has braked do the words, the header and the Call / WhatsApp bar appear. The
-     headline rises in with them. Fill mode backwards only, so the scroll script takes over. */
+  /* Intro order. Owner, 1 Dec 2026: the car drives in first, then the words. Changed 3 Dec 2026 for
+     load speed (phone LCP was ~3 s): the headline and the header now paint at once and rise in
+     while the car is still driving in; only the smaller lines follow in a short stagger and the
+     decorative band, floor and call-outs keep their later timing. Fill mode backwards only, so the
+     scroll script takes over. */
   .t-hero, .eyebrow, .proof, .acts, .hours { animation: rise-in 0.7s var(--ease-out) backwards; }
-  .eyebrow { animation-delay: 1.3s; }
-  .t-hero { animation-delay: 1.38s; }
-  .proof.desk { animation-delay: 1.5s; }
-  .foot .proof { animation-delay: 1.74s; }
-  .acts { animation-delay: 1.62s; }
-  .hours { animation-delay: 1.74s; }
-  .foot .acts { animation-delay: 1.62s; }
-  .foot .hours { animation-delay: 1.86s; }
+  .eyebrow { animation-delay: 0.05s; }
+  .t-hero { animation: rise-in-hero 0.8s var(--ease-expo) 0s backwards; }
+  .proof.desk { animation-delay: 0.42s; }
+  .foot .proof { animation-delay: 0.5s; }
+  .acts { animation-delay: 0.34s; }
+  .hours { animation-delay: 0.5s; }
+  .foot .acts { animation-delay: 0.38s; }
+  .foot .hours { animation-delay: 0.6s; }
   :global(.site-header[data-mode='hero']), :global(body:has([data-hero]) .contact-bar) {
-    animation: chrome-in 0.6s ease-out 1.4s backwards; }
-  @keyframes chrome-in { 0% { visibility: hidden; opacity: 0; } 1% { visibility: visible; opacity: 0; } }
+    animation: chrome-in 0.5s ease-out 0s backwards; }
+  @keyframes chrome-in { from { opacity: 0.001; } }
+  /* headline: starts readable (LCP counts it from the first frame), the rise is the only movement */
+  @keyframes rise-in-hero { from { opacity: 0.35; transform: translateY(18px); } }
   @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
 
   @media (prefers-reduced-motion: reduce) {
