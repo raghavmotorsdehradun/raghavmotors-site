@@ -2,6 +2,7 @@ import type { ComponentType } from 'preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { AppError } from './data/errors';
 import { AdminContext, type AdminCtx } from './ctx';
+import { guardHashChange } from './leave-guard';
 import { getStore, IS_DEMO } from './store';
 import type { AdminCatalogue, AdminStore } from './store/types';
 import { BrandBand, Icon, Notice, Spinner, useConfirm, useToasts, type IconName } from './ui';
@@ -55,10 +56,14 @@ function fixHash(h: string): string {
   return h.replace(/^#\/enquiries/, '#/leads');
 }
 
-export function useHash(): [string, (h: string) => void] {
+function useHash(ask: () => Promise<boolean>): [string, (h: string) => void] {
   const [hash, setHash] = useState(startHash);
   useEffect(() => {
-    const on = () => { setHash(fixHash(location.hash)); window.scrollTo(0, 0); };
+    const on = (e: HashChangeEvent) => {
+      if (guardHashChange(e, ask)) return;
+      setHash(fixHash(location.hash));
+      window.scrollTo(0, 0);
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -94,9 +99,9 @@ export default function App() {
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [newLeads, setNewLeads] = useState(0);
   const quiet = useRef(false);
-  const [hash] = useHash();
   const toasts = useToasts();
   const confirm = useConfirm();
+  const [hash] = useHash(() => confirm.ask({ title: 'Leave without saving?', body: 'Your changes on this page will be lost.', ok: 'Leave', danger: true }));
   const leads = useLazy(leadsMods, phase === 'app');
 
   const signOut = async (s: AdminStore) => { quiet.current = true; await s.auth.signOut(); setCatalogue(null); setTimeout(() => (quiet.current = false), 500); };
