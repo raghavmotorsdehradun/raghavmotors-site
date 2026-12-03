@@ -185,9 +185,10 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
 
   <Listing
     spec={spec}
-    action={routes.category(top.slug)}
+    action={here}
+    hidden={{ all: isTop ? allFlag : null }}
     clearHref={withQuery(here, { all: isTop ? allFlag : null })}
-    countCategory={top.slug}
+    countCategory={category.slug}
     total={total}
     car={car ? { short: car.model.name, data: { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } } : null}
     carClearHref={withQuery(here, { ...keep, model: null })}
