@@ -271,7 +271,10 @@ export function ProductEditor({ id }: { id: string | null }) {
           <h1>{title}</h1>
           <span>{meta.isNew && !meta.id ? 'Not saved yet' : meta.code}</span>
         </div>
-        <span class={'pe-status is-' + draft.status}>{STATUS_TEXT[draft.status]}</span>
+        <button type="button" class={'pe-status is-' + draft.status} aria-label={`Status: ${STATUS_TEXT[draft.status]}. Change status`} onClick={() => {
+          setOpen((o) => ({ ...o, status: true }));
+          setTimeout(() => document.getElementById('pe-status')?.scrollIntoView({ block: 'start' }), 30);
+        }}>{STATUS_TEXT[draft.status]}</button>
       </header>
 
       <form class="pe-form" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}

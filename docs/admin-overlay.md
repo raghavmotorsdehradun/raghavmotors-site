@@ -24,3 +24,11 @@ Apply it like the other migrations (SQL Editor, or `supabase/setup/1-setup.sql` 
 - `PUBLIC_CATALOGUE_SOURCE=supabase` switches the public catalogue to the older all-in-Supabase source (`supabase.ts`); otherwise it is always bundle + overlay.
 - `overlay-merge.ts` (pure, shared with the admin): `decodeBase`, `mergeProducts`, `mergeCategories`, `diffDoc`, `buildRawProduct`, `applyOverlayToRaw`. Test: `node --experimental-strip-types scripts/test-overlay.mjs`.
 - `GET /api/admin/base.json`: the bundle as is, ETag + 5 min cache.
+
+## Admin panel (src/admin)
+
+- One prerendered page, `/admin/` (Preact, hash routes: `#/products`, `#/products/<id>`, `#/featured`, `#/leads`, `#/more` and the More screens). `/admin/enquiries/?id=<uuid>` (the link in the WhatsApp lead message) opens `#/leads/<id>`.
+- Store: `src/admin/store/` (`supabase.ts`, or `demo.ts` in memory when `PUBLIC_SUPABASE_URL` is not set, with the "Demo data, nothing is saved" banner). Leads: `src/admin/data/enquiries-*.ts`.
+- Unsaved work: `src/admin/leave-guard.ts`. A screen with a draft (product editor, Featured order, lead status and note) calls `useLeaveGuard(() => dirty)`; browser Back, the iPhone swipe back and the tab bar then ask "Leave without saving?" (the hash router holds the change back until the answer). Reload or closing the tab gets the browser's own warning.
+- Product photos: `screens/product/Photos.tsx` runs `photos/pipeline.ts` (cut-out, square framing) one photo at a time. On Save, photos that are ready but were not added with "Use this" are added automatically; Save waits while a photo is still being prepared. A new product with photos is saved hidden until its photos are uploaded, then takes the chosen status.
+- Try it in demo mode: `npm run build && npx wrangler dev`, open `/admin/`, any email and password.

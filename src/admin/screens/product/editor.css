@@ -14,6 +14,9 @@
 .pe-status { font-size: 12px; font-weight: 600; padding: 4px 10px; border: 1px solid var(--line-input); color: var(--text-2); white-space: nowrap; }
 .pe-status.is-published { border-color: var(--accent); color: var(--accent); }
 .pe-status.is-discontinued { border-style: dashed; }
+/* The header status is a shortcut to "Status and placement" (hide, publish, discontinue in two taps). */
+button.pe-status { background: none; font-family: inherit; min-height: 36px; cursor: pointer; }
+.pe-card { scroll-margin-top: calc(var(--demo-h, 0px) + 76px); }
 
 /* form column */
 .pe-form { display: grid; gap: 12px; padding: 14px 16px 0; max-width: var(--pe-col); margin-inline: auto; }

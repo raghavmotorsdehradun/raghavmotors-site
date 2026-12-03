@@ -223,7 +223,7 @@ because they touch files B, C and D own.
 
 Owns: `src/pages/categories.astro`, `src/pages/category/**`, `src/pages/search.astro`,
 `src/pages/cars/**`, `src/components/catalogue/**` (CarFilterBar, Chips, Crumbs, FilterSheet,
-PageBand, Pager, ResultList, SearchBox, RequestBox, lib.ts), `src/scripts/filter-sheet.ts`,
+PageBand, Pager, SearchBox, RequestBox, lib.ts), `src/scripts/filter-sheet.ts`,
 `src/scripts/search.ts`, `src/scripts/car-context.ts`, `src/scripts/car-pill.ts`.
 
 - Replace legacy tokens and hard-coded light colours; restyle for the dark system: PageBand as a
@@ -247,7 +247,7 @@ PageBand, Pager, ResultList, SearchBox, RequestBox, lib.ts), `src/scripts/filter
 
 Owns: `src/pages/part/**`, `src/components/product/**`, `src/pages/contact.astro`,
 `src/pages/workshops.astro`, `src/pages/404.astro`, `src/components/enquiry/MapPanel.astro`,
-`src/components/enquiry/Placeholder.astro`, `src/scripts/gallery.ts`, `src/scripts/product-car.ts`,
+`src/scripts/gallery.ts`, `src/scripts/product-car.ts`,
 `src/components/seo/**`.
 
 - Product page: gallery on the graphite stage (indicators: `--line-strong`, active `--accent`;
