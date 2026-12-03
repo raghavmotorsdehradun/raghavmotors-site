@@ -13,6 +13,7 @@ import RequestBox from '../components/catalogue/RequestBox.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
 import { GENERAL_MESSAGE, searchMessage } from '../lib/whatsapp';
+import { contextMessage } from '../components/product/wa';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, dropLookAlikes, resolveFilters, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
@@ -86,8 +87,10 @@ const title = q ? `Results for ${q}` : 'Search parts';
 const noResults = hasQuery && items.length === 0;
 const heading = q ? `Results for “${q}”` : 'Parts';
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
+// Header and bottom-bar WhatsApp carry what was searched (and the car), so the shop need not ask.
+const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, typed: true }) : undefined;
 ---
-<Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number or car." noindex>
+<Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number or car." noindex barText={barText}>
   <section class="wrap top">
     <h1 class="sr-only">{q ? `Results for ${q}` : 'Search parts'}</h1>
     <SearchBox q={q} model={carKey} autofocus={!q && !filtered} />

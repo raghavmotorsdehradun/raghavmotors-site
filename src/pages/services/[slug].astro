@@ -109,7 +109,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
 
   <section class="wrap more" aria-labelledby="h-more">
     <div class="more-head">
-      <h2 id="h-more" class="t-eyebrow">Other services</h2>
+      <h2 id="h-more" class="eyebrow">Other services</h2>
       <a class="link-arrow all" href={routes.services}>All services <Icon name="arrow-right" size={16} /></a>
     </div>
     <ServiceTiles items={others} compact />
@@ -165,7 +165,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
 
   .more { padding-top: 40px; padding-bottom: 48px; }
   .more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-  .more-head h2 { margin: 0; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .more-head h2 { margin: 0; }
   .all { font-size: 15px; }
 
   @media (min-width: 768px) { .more { padding-top: 56px; } }

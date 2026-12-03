@@ -150,6 +150,21 @@ export const refOf = (id: string) => id.slice(0, 8).toUpperCase();
 export const carOf = (e: Pick<LeadRow, 'car_make' | 'car_model' | 'car_year'>) => [e.car_make, e.car_model, e.car_year].filter(Boolean).join(' ');
 export const waLink = (phone: string) => `https://wa.me/91${phone}`;
 
+/**
+ * A visitor-sent location link, only when it is an https Google Maps link (the database allows nothing
+ * else; this is the second lock): anything else, a javascript: link for one, never reaches an href.
+ */
+export function safeMapUrl(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    const host = /^(www\.google\.(com|co\.in)|maps\.google\.(com|co\.in)|maps\.app\.goo\.gl|goo\.gl)$/;
+    return u.protocol === 'https:' && host.test(u.hostname) ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 /** What the person asked, in a line: the product, or the start of the message. */
 export function askedOf(e: Pick<LeadRow, 'type' | 'product_name' | 'message' | 'location_text'>): string {
   if (e.product_name) return e.product_name;
@@ -174,10 +189,13 @@ export function personKey(e: Pick<LeadRow, 'phone' | 'email'>, phoneByEmail: Map
 /* ---------- CSV (the marketing list) ---------- */
 const COLUMNS = ['Name', 'Phone', 'Email', 'First seen (IST)', 'Last seen (IST)', 'Enquiries', 'Last asked'];
 
-/** Quote every field; a customer-typed cell that could run as a formula gets a ' in front. */
+/**
+ * Quote every field; a customer-typed cell that could run as a formula gets a ' in front (also when
+ * the sign follows spaces, or is a full-width one that some spreadsheet apps also accept).
+ */
 const cell = (v: string | number | null | undefined, typed = true) => {
   let s = v == null ? '' : String(v);
-  if (typed && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (typed && /^[\s 　]*[=+\-@\t\r\n|＝＋－＠]/.test(s)) s = "'" + s;
   return '"' + s.replace(/"/g, '""') + '"';
 };
 
