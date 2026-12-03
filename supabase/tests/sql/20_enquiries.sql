@@ -235,7 +235,7 @@ select tests.eq((select string_agg(privilege_type, ',' order by privilege_type) 
                 null, 'anon has no other column rights on enquiries');
 select tests.eq((select string_agg(column_name, ',' order by column_name) from information_schema.column_privileges
                   where table_schema = 'public' and table_name = 'enquiries' and grantee = 'authenticated' and privilege_type = 'UPDATE'),
-                'admin_note,status', 'authenticated may update only status and admin_note (RLS: admins)');
+                'admin_note,follow_up_at,status', 'authenticated may update only status, admin_note and follow_up_at (RLS: admins)');
 select tests.ok(not has_table_privilege('anon', 'public.enquiries', 'SELECT') and not has_table_privilege('anon', 'public.enquiries', 'INSERT')
                 and not has_table_privilege('anon', 'public.enquiries', 'UPDATE') and not has_table_privilege('anon', 'public.enquiries', 'DELETE'),
                 'anon holds no table-wide right on enquiries');
