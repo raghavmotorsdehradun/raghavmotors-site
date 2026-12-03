@@ -99,7 +99,7 @@ const noindex = !categoryOnly && (active.length > 0 || noParts);
 <Base settings={settings} title={title} noindex={noindex} path={canonical} description={description}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])])]}>
   <div data-set-car={setCar} hidden></div>
-  <PageBand title={car} eyebrow="Shop by car" badge={makeBadge(make.slug)} crumbs={crumbs} text={noParts ? `Tell us the part you need for your ${car}.` : `Parts that fit the ${car}.`} />
+  <PageBand title={car} noCrumbs badge={makeBadge(make.slug)} crumbs={crumbs} />
   <Steps label="Shop by car steps" steps={[
     { label: 'Make', value: make.name, href: routes.cars },
     { label: 'Model', value: model.name, href: routes.make(make.slug) },

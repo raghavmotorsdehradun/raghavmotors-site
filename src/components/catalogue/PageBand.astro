@@ -16,19 +16,21 @@ interface Props {
   art?: string | string[] | null;
   /** Small label above the title, e.g. "Shop by car". */
   eyebrow?: string;
+  /** Hide the visible breadcrumb trail (Shop by car, owner 3 Dec 2026); the page keeps its BreadcrumbList data. */
+  noCrumbs?: boolean;
   tall?: boolean;
   /** Car maker: its large chrome badge stands on the right of the band (src/content/make-logos.ts). */
   badge?: MakeBadge | null;
 }
 import { badgeSize, type MakeBadge } from '../../content/make-logos';
-const { title, crumbs, text, art, eyebrow, tall = false, badge } = Astro.props;
+const { title, crumbs, text, art, eyebrow, tall = false, badge, noCrumbs = false } = Astro.props;
 const arts = badge ? [] : (Array.isArray(art) ? art : art ? [art] : []).slice(0, 5);
 const group = arts.length > 1;
 const bz = badge ? badgeSize(badge, 2.4) : null;
 ---
 <section class:list={['band', { tall, 'has-art': arts.length > 0, 'has-group': group, 'has-badge': !!badge }]}>
   <div class="wrap inner">
-    <Crumbs items={crumbs} />
+    {!noCrumbs && <Crumbs items={crumbs} />}
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="t-page">{title}</h1>
     {text && <p class="text">{text}</p>}
@@ -110,7 +112,8 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   @media (max-width: 379.98px) { .stage { width: 100px; height: 100px; right: 8px; } .stage.group { width: 140px; } }
   /* ---- car maker badge: rises and turns in, floats gently, a light glint crosses it now and then ---- */
   /* phones: the badge takes the right half of the header, as large as the band allows */
-  .band.has-badge .inner { min-height: 216px; }
+  .band.has-badge .inner { min-height: 216px; justify-content: center; }
+  .band.has-badge .inner > h1:first-child { margin-top: 0; }
   .band.has-badge h1 { max-width: 54%; }
   .band.has-badge .text { max-width: 52%; }
   .mk {
