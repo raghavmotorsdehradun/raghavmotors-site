@@ -1,39 +1,64 @@
 ---
 /**
- * HOME: "Find parts for your car" (straight after the hero). Pick the make, then the model, then
- * go to that car's parts. Makes are server-rendered from the data layer (only makes with models);
- * the models come from /api/cars when a make is picked (scripts/find-by-car.ts, which also remembers
- * the car as "My car" and shows "Parts for my <model>" when one is remembered). Without JS the form
- * is a GET to /cars/go, which redirects to the make page. Nothing here varies per visitor, so the
- * page stays edge-cacheable.
+ * HOME: "Find parts for your car" (straight after the hero), after Boodmo's "Search by vehicle".
+ * Left: a lime eyebrow, the heading, a real count line and a row of popular maker badges (a tap
+ * picks that make in the form). Right: a raised card with the two numbered steps (Make, Model) and
+ * a full-width Show parts. Makes are server-rendered (only makes with models); models come from
+ * /api/cars when a make is picked (scripts/find-by-car.ts, which also remembers the car as "My car"
+ * and pre-fills both fields for a returning visitor). Without JS the form is a GET to /cars/go and a
+ * badge is a plain link to the make page. Nothing here varies per visitor (edge-cacheable).
  */
 import Icon from '../Icon.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
+import { makeBadge, badgeSize } from '../../content/make-logos';
 
-const makes = (await getData().getMakes()).filter((m) => m.models.length > 0);
+const data = getData();
+const [all, home] = await Promise.all([data.getMakes(), data.getHomeMakes()]);
+const makes = all.filter((m) => m.models.length > 0);
+const modelCount = makes.reduce((n, m) => n + m.models.length, 0);
+const popular = home
+  .filter((m) => makes.some((x) => x.slug === m.slug))
+  .map((m) => ({ ...m, b: makeBadge(m.slug) }))
+  .filter((m) => m.b)
+  .slice(0, 6);
 ---
 {makes.length > 0 && (
   <section class="fbc-wrap wrap" id="find-car" aria-labelledby="fbc-h" data-find-car tabindex="-1">
     <div class="fbc">
-      <h2 id="fbc-h" class="t-section">Find parts for your car</h2>
-      <form class="row" action="/cars/go" method="get" data-fbc-form>
+      <div class="intro">
+        <p class="eyebrow"><Icon name="search" size={14} /> Shop by car</p>
+        <h2 id="fbc-h" class="t-section">Find parts for your car</h2>
+        <p class="lede">{modelCount} models from {makes.length} makers listed.</p>
+        {popular.length > 0 && (
+          <ul class="pop" role="list" aria-label="Popular makers">
+            {popular.map((m) => {
+              const z = badgeSize(m.b!, 1.6);
+              return (
+                <li><a class="mk" href={routes.make(m.slug)} data-fbc-pick={m.slug} aria-label={m.name}>
+                  <span class="mk-in" style={`--bw:${z.w};--bh:${z.h}`}><img src={m.b!.srcSm} alt="" width={m.b!.w} height={m.b!.h} loading="lazy" decoding="async" /></span>
+                </a></li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+      <form class="card" action="/cars/go" method="get" data-fbc-form>
         <div class="f">
-          <label class="sr-only" for="fbc-make">Make</label>
+          <label for="fbc-make"><span class="n">01</span>Make</label>
           <select id="fbc-make" name="make" class="input sel" data-fbc-make>
             <option value="">Choose make</option>
             {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
           </select>
         </div>
         <div class="f">
-          <label class="sr-only" for="fbc-model">Model</label>
+          <label for="fbc-model"><span class="n">02</span>Model</label>
           <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
             <option value="">Choose model</option>
           </select>
         </div>
         <button type="submit" class="btn-primary go">Show parts <Icon name="arrow-right" size={18} /></button>
       </form>
-      <a class="link-arrow mine" data-fbc-mine href={routes.cars} hidden>Parts for my car <Icon name="arrow-right" size={18} /></a>
     </div>
   </section>
 )}
@@ -44,22 +69,51 @@ const makes = (await getData().getMakes()).filter((m) => m.models.length > 0);
   .fbc-wrap { padding-top: 32px; scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
   .fbc-wrap:focus { outline: none; }
   .fbc {
-    position: relative; padding: 24px 20px 22px; border: 1px solid var(--line); border-top: 2px solid var(--accent);
-    background: var(--lit), var(--surface-1) var(--grad-panel);
-    box-shadow: var(--shadow-1), 0 -12px 30px -18px rgba(212, 245, 66, 0.35);
+    position: relative; overflow: hidden; display: grid; gap: 24px;
+    padding: 28px 20px 20px; border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(70% 90% at 0% 0%, rgba(212, 245, 66, 0.10), transparent 60%),
+      radial-gradient(60% 80% at 100% 100%, rgba(242, 240, 235, 0.05), transparent 70%),
+      var(--grad-panel);
+    box-shadow: var(--shadow-pop), var(--sheen);
   }
-  .row { display: grid; gap: 10px; margin-top: 18px; }
-  .f { min-width: 0; }
-  .go { width: 100%; justify-content: center; }
-  .mine { margin-top: 10px; font-weight: 500; }
-  .mine[hidden] { display: none; }
-  .mine :global(svg) { flex-shrink: 0; }
+  /* a faint road grid under the panel, fading out to the right */
+  .fbc::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(80% 100% at 0% 50%, #000, transparent 75%);
+            mask-image: radial-gradient(80% 100% at 0% 50%, #000, transparent 75%);
+  }
+  .intro, .card { position: relative; min-width: 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--accent);
+    font-size: var(--t-label); font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+  .lede { margin: 12px 0 0; color: var(--text-2); font-size: var(--t-small); }
+  .pop { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mk { display: grid; place-items: center; height: 56px; border: 1px solid var(--line-strong); background: var(--stage);
+    transition: border-color 0.2s, transform 0.2s; }
+  .mk:hover, .mk.is-on { border-color: var(--accent); }
+  .mk.is-on { box-shadow: var(--glow-lime); }
+  .mk-in { display: grid; place-items: center; height: 30px; aspect-ratio: 1.6; }
+  .mk-in img { width: calc(var(--bw) / 1.6 * 100%); height: auto; max-height: calc(var(--bh) * 100%); object-fit: contain; }
+  .card { display: grid; gap: 14px; padding: 18px; background: var(--surface-2) var(--grad-raised); border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-1), var(--sheen-strong); }
+  .f { display: grid; gap: 8px; min-width: 0; }
+  .f label { display: flex; align-items: center; gap: 10px; font-size: var(--t-label); font-weight: 600; color: var(--text);
+    letter-spacing: 1.2px; text-transform: uppercase; }
+  .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--accent-line); color: var(--accent);
+    font-size: 11px; letter-spacing: 0; }
+  .go { width: 100%; justify-content: center; margin-top: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mk:hover { transform: translateY(var(--lift)); }
+  }
   @media (min-width: 768px) {
-    .fbc-wrap { padding-top: 48px; }
-    .fbc { padding: 32px 36px 30px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; align-items: center; }
-    .fbc .t-section { max-width: 14ch; grid-row: 1 / span 2; }
-    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; margin-top: 0; gap: 12px; }
-    .go { width: auto; padding-inline: 28px; }
-    .mine { grid-column: 2; margin-top: 4px; }
+    .fbc-wrap { padding-top: 56px; }
+    .fbc { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; padding: 48px; }
+    .fbc .t-section { font-size: clamp(32px, 4vw, 48px); max-width: 12ch; }
+    .lede { font-size: var(--t-body); }
+    .pop { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 28px; }
+    .mk { height: 64px; }
+    .card { padding: 28px; gap: 18px; }
   }
 </style>

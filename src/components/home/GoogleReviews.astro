@@ -61,12 +61,14 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                 <span class="grv-count"><span data-count={sc.n}>{sc.n}</span>{sc.unit}</span>
               </span>
             </span>
+            <span class="grv-links">
             <a class="grv-link" href={sc.url} target="_blank" rel="noopener">
               {sc.linkText} <Icon name="arrow-up-right" size={18} />
             </a>
             {sc.write && <a class="grv-link grv-write" href={sc.write} target="_blank" rel="noopener">
               Write a review <Icon name="arrow-up-right" size={18} />
             </a>}
+            </span>
           </div>
         ))}
       </div>
@@ -134,6 +136,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .st-fill { position: absolute; inset: 0; width: var(--fill); overflow: hidden; white-space: nowrap; }
   .st-fill svg { fill: #fbbc04; }
 
+  .grv-links { display: contents; }
   .grv-link.grv-write { color: var(--text-2); margin-top: -14px; }
   .grv-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); color: var(--text);
     text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 5px; font-size: 14px; line-height: 1.35; margin-top: -6px; }
@@ -208,6 +211,20 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-compact .grv-row { margin-top: 22px; }
     .is-compact .grv-card { width: 340px; padding: 18px 20px; }
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
+    /* home (large): title on the left, the two scores as tiles filling the rest of the row (owner,
+       3 Dec 2026: the scores sat in a small block on the left with the right side empty) */
+    .is-large .grv-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); align-items: stretch; gap: 32px; }
+    .is-large .grv-title { align-self: center; }
+    .is-large .grv-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
+      gap: 14px; padding: 22px 24px; border: 1px solid var(--line-strong);
+      background: radial-gradient(90% 120% at 0% 0%, rgba(212, 245, 66, 0.06), transparent 60%), var(--grad-raised); box-shadow: var(--shadow-1), var(--sheen); }
+    .is-large .grv-brand { grid-area: brand; }
+    .is-large .grv-line { grid-area: line; }
+    .is-large .grv-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .is-large .grv-link { white-space: nowrap; }
+    .is-large .grv-link, .is-large .grv-link.grv-write { margin-top: 0; min-height: 32px; }
+    .is-large .grv-num { font-size: 52px; }
     .grv-row { margin-top: 40px; --grv-fade: 56px; }
     .grv-list { gap: 20px; }
     .grv-card { width: 380px; padding: 26px; }

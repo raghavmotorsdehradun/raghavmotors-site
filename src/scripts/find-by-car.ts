@@ -2,11 +2,11 @@
  * Home "Find parts for your car" (components/home/FindByCar.astro). Picking a make fills the models
  * (from /api/cars, scripts/cars-list.ts); Show parts remembers the car as "My car" (same shape as
  * scripts/my-car.ts) and goes to /cars/<make>/<model>, or /cars/<make> when no model is picked.
- * A remembered car pre-fills both fields and adds a "Parts for my <model>" link. If the car list
+ * A remembered car pre-fills both fields (owner, 3 Dec 2026: no separate "Parts for my car" link, Show parts does it). If the car list
  * cannot load, the form falls back to its plain GET (/cars/go). The hero's "Shop by car" link
  * (href="#find-car") scrolls here and focuses the make field.
  */
-import { carLabel, getCar, markCarRemoved, setCar, type CarContext } from './car-context';
+import { getCar, markCarRemoved, setCar, type CarContext } from './car-context';
 import { loadMakes, type Make } from './cars-list';
 import { routes } from '../lib/routes';
 
@@ -15,7 +15,8 @@ if (root) {
   const form = root.querySelector<HTMLFormElement>('[data-fbc-form]')!;
   const makeSel = root.querySelector<HTMLSelectElement>('[data-fbc-make]')!;
   const modelSel = root.querySelector<HTMLSelectElement>('[data-fbc-model]')!;
-  const mine = root.querySelector<HTMLAnchorElement>('[data-fbc-mine]')!;
+  const picks = [...root.querySelectorAll<HTMLAnchorElement>('[data-fbc-pick]')];
+  const markPick = () => picks.forEach((a) => a.classList.toggle('is-on', a.dataset.fbcPick === makeSel.value));
   let list: Make[] = [];
 
   const fillModels = (slug: string, keep = '') => {
@@ -28,7 +29,15 @@ if (root) {
     if (!list.length) list = await loadMakes();
   };
 
+  // popular maker badges: pick that make in the form (plain link to the make page without JS)
+  picks.forEach((a) => a.addEventListener('click', async (e) => {
+    e.preventDefault();
+    makeSel.value = a.dataset.fbcPick ?? '';
+    makeSel.dispatchEvent(new Event('change'));
+  }));
+
   makeSel.addEventListener('change', async () => {
+    markPick();
     if (!makeSel.value) { fillModels(''); return; }
     try { await ready(); } catch { return; }
     fillModels(makeSel.value);
@@ -51,16 +60,12 @@ if (root) {
     location.assign(routes.model(m.slug, md[1]));
   });
 
-  // a remembered car: both fields filled, and a quiet link straight to its parts
+  // a remembered car: both fields filled in (Show parts then goes straight to it)
   const car = getCar();
-  if (car && car.modelSlug) {
-    mine.href = routes.model(car.makeSlug, car.modelSlug);
-    mine.firstChild!.textContent = `Parts for my ${car.modelName ?? carLabel(car)} `;
-    mine.hidden = false;
-    if ([...makeSel.options].some((o) => o.value === car.makeSlug)) {
-      makeSel.value = car.makeSlug;
-      ready().then(() => fillModels(car.makeSlug, car.modelKey ?? car.modelSlug ?? '')).catch(() => { /* picking still works */ });
-    }
+  if (car && car.modelSlug && [...makeSel.options].some((o) => o.value === car.makeSlug)) {
+    makeSel.value = car.makeSlug;
+    markPick();
+    ready().then(() => fillModels(car.makeSlug, car.modelKey ?? car.modelSlug ?? '')).catch(() => { /* picking still works */ });
   }
 
   // hero "Shop by car": scroll here (CSS handles the header offset) and focus the make field
