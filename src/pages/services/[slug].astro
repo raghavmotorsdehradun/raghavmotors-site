@@ -52,7 +52,7 @@ const others: ServiceTile[] = [
   ...(c.jump ? [] : [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt' as const, lit: true }]),
   ...services
     .filter((s) => s.slug !== c.slug && (s.slug !== 'accessories' || acc))
-    .map((s) => ({ name: s.name, text: s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
+    .map((s) => ({ name: serviceBySlug(s.slug)?.h1 ?? 'Accessories', text: s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
 ].slice(0, 4);
 const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
 ---
@@ -63,7 +63,8 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
     faqPage(faqs),
   ]}>
   <div class="svc-page">
-    <div class="wrap head">
+    <div class="wrap hero">
+    <div class="head">
       <h1 class="t-page">{c.h1}</h1>
       <p class="lead">{c.lead}</p>
       <ul class="facts" role="list">
@@ -76,9 +77,10 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
         ))}
       </ul>
     </div>
+      <ServicePhoto class="top-photo" name={c.photo.name} alt={c.photo.alt} position={c.photo.position} ratio="3 / 2" eager />
+    </div>
 
     <div class="wrap">
-      <ServicePhoto class="top-photo" name={c.photo.name} alt={c.photo.alt} position={c.photo.position} ratio="16 / 10" eager />
       <div class="grid" data-enter>
         <div class="col g-what">
           <FormStep n={1} title="What we do" id="st-what">
@@ -121,9 +123,12 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
       radial-gradient(60% 420px at 100% 0%, rgba(212, 245, 66, 0.07), transparent 70%),
       radial-gradient(50% 360px at 0% 0%, rgba(242, 240, 235, 0.04), transparent 70%);
   }
+  /* Head: title, one line, chips. Phones: the photo follows, full bleed. Desktop: the photo sits
+     to the right of the head in a frame (owner, 3 Dec 2026: no big plain rectangle). */
+  .hero { display: flex; flex-direction: column; }
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
   .head h1 { margin: 0; }
-  .lead { margin: 0; max-width: 44ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+  .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
   .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
   .fact > * {
     display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
@@ -133,8 +138,8 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
   @media (hover: hover) { .fact a:hover { border-color: var(--accent); } }
 
-  /* The photo: full bleed on phones, a wide cinematic strip on desktop, then the two panels. */
-  .wrap > :global(.top-photo) { margin-top: 18px; }
+  /* The photo: full bleed on phones, a framed print beside the head on desktop, then the two panels. */
+  .hero > :global(.top-photo) { margin-top: 18px; }
   .grid { display: grid; gap: 14px; padding-block: 14px 8px; }
   .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
@@ -166,9 +171,10 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
   @media (min-width: 768px) { .more { padding-top: 56px; } }
   @media (min-width: 900px) {
     .head { padding-block: 36px 0; gap: 14px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; }
+    .hero > :global(.top-photo) { margin-top: 36px; aspect-ratio: 16 / 10; }
     .lead { font-size: 18px; }
     .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
-    .wrap > :global(.sphoto.top-photo) { margin-top: 28px; aspect-ratio: 21 / 8; }
     .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 20px 8px; }
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .points li { font-size: 17px; }

@@ -2,7 +2,7 @@
 /**
  * "Ask us" panel on the service pages: the same numbered panel, green WhatsApp button and
  * "or call" pair as Request a part and Jump start, with a faint lime light (the panel with the
- * primary action). Bare: no helper lines.
+ * primary action). One look everywhere: button, "or call" pair, hours. Bare: no helper lines.
  */
 import Icon from '../Icon.astro';
 import ContactLink from '../ContactLink.astro';
@@ -10,11 +10,11 @@ import FormStep from '../enquiry/FormStep.astro';
 import { altPhone, displayPhone } from '../../lib/format';
 import { waHref } from '../../lib/whatsapp';
 import type { ShopSettings } from '../../lib/data/types';
-interface Props { settings: ShopSettings; message: string; n?: number; title?: string; id?: string; /** Desktop: WhatsApp and calls in one row (a full-width panel). */ wide?: boolean }
-const { settings, message, n = 2, title = 'Ask us', id = 'st-ask', wide = false } = Astro.props;
+interface Props { settings: ShopSettings; message: string; n?: number; title?: string; id?: string }
+const { settings, message, n = 2, title = 'Ask us', id = 'st-ask' } = Astro.props;
 const alt = altPhone(settings);
 ---
-<FormStep n={n} title={title} id={id} class={wide ? 'ask wide' : 'ask'}>
+<FormStep n={n} title={title} id={id} class="ask">
   <a class="btn-wa send" href={waHref(settings.whatsapp, message)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">
     <Icon name="whatsapp" size={22} stroke={1.8} /><span>Ask on WhatsApp</span>
   </a>
@@ -36,11 +36,4 @@ const alt = altPhone(settings);
   @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
   .hours { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; font-size: var(--t-small); color: var(--text-2); }
   .hours :global(.hi) { color: var(--accent); flex-shrink: 0; }
-  @media (min-width: 900px) {
-    :global(.fstep.ask.wide) :global(.fstep-body) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); align-items: center; gap: 12px 20px; }
-    :global(.fstep.ask.wide) .or { margin: 0; flex-direction: column; }
-    :global(.fstep.ask.wide) .or::before, :global(.fstep.ask.wide) .or::after { display: none; }
-    :global(.fstep.ask.wide) .send, :global(.fstep.ask.wide) .call-list :global(.btn-call) { min-height: 58px; }
-    :global(.fstep.ask.wide) .hours { grid-column: 1 / -1; margin: 0; }
-  }
 </style>

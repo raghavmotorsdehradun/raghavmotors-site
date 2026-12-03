@@ -1,8 +1,8 @@
 ---
 /**
  * /services: what the shop does besides selling parts. Owner, 3 Dec 2026: the same clean head as
- * Request a part and Jump start, tiles like the home "Also at the shop" grid, then one Ask panel.
- * Facts from src/content/shop.ts.
+ * Request a part and Jump start, short one-line tiles like the home "Also at the shop" grid, then
+ * the photo beside the same Ask us panel every service page uses. Facts from src/content/shop.ts.
  */
 import Base from '../../layouts/Base.astro';
 import AskPanel from '../../components/services/AskPanel.astro';
@@ -13,6 +13,7 @@ import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { GENERAL_MESSAGE } from '../../lib/whatsapp';
 import { services } from '../../content/shop';
+import { serviceBySlug } from '../../content/service-copy';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { clip } from '../../components/seo/meta';
 
@@ -21,11 +22,11 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 const acc = tree.flatMap((t) => [t, ...t.children]).find((x) => /accessor/.test(x.slug));
 const order = ['car-service', 'denting-painting', 'battery-replacement', 'roadside-help', 'accessories'];
 const tiles: ServiceTile[] = [
-  { name: 'Jump start', text: 'Car won’t start? Day or night, anywhere in Dehradun.', href: routes.jumpStart, icon: 'bolt', lit: true },
+  { name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', lit: true },
   ...[...services]
     .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
     .filter((s) => s.slug !== 'accessories' || acc)
-    .map((s) => ({ name: s.name, text: s.text, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
+    .map((s) => ({ name: serviceBySlug(s.slug)?.h1 ?? 'Accessories', text: s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
 ];
 const description = clip(`Car service, denting and painting, battery change, roadside help and jump start in Dehradun. ${settings.hours_text}.`);
 ---
@@ -34,14 +35,14 @@ const description = clip(`Car service, denting and painting, battery change, roa
   <div class="svc-page">
     <div class="wrap head">
       <h1 class="t-page">Services</h1>
-      <p class="lead">Besides parts, we look after your car in Dehradun: servicing, dents and paint, batteries and help on the road.</p>
+      <p class="lead">Servicing, dents and paint, batteries and help on the road.</p>
     </div>
 
     <div class="wrap body" data-enter>
-      <ServicePhoto class="band-photo" name="workshop" alt="A mechanic rebuilding a car engine in a workshop" ratio="16 / 10" position="50% 25%" eager />
       <ServiceTiles items={tiles} />
-      <div class="ask">
-        <AskPanel settings={settings} message={GENERAL_MESSAGE} n={0} title="Ask us about your car" wide />
+      <div class="pair">
+        <ServicePhoto class="band-photo" name="workshop" alt="A mechanic with a tyre beside an SUV in a clean, modern workshop" ratio="3 / 2" />
+        <div class="ask"><AskPanel settings={settings} message={GENERAL_MESSAGE} n={0} /></div>
       </div>
     </div>
   </div>
@@ -56,10 +57,11 @@ const description = clip(`Car service, denting and painting, battery change, roa
   .head h1 { margin: 0; }
   .lead { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
   .body { display: flex; flex-direction: column; gap: 24px; padding-block: 20px 48px; }
+  .pair { display: flex; flex-direction: column; gap: 14px; }
   @media (min-width: 900px) {
     .head { padding-block: 36px 0; gap: 14px; }
     .lead { font-size: 18px; }
     .body { padding-block: 28px 72px; gap: 32px; }
-    .body > :global(.sphoto.band-photo) { aspect-ratio: 21 / 8; }
+    .pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center; }
   }
 </style>

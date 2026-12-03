@@ -1,8 +1,8 @@
 Service page photos. All from Pexels (https://www.pexels.com/license/): free for commercial use, no attribution required.
 Cropped and resized to WebP for the site.
 
-car-service-*.webp          https://www.pexels.com/photo/man-in-blue-uniform-fixing-the-car-s-brake-system-6870307/
-denting-painting-*.webp     https://www.pexels.com/photo/auto-body-repair-in-garage-with-tools-35149611/
+car-service-*.webp          https://www.pexels.com/photo/33814733/
+denting-painting-*.webp     https://www.pexels.com/photo/14615263/
 battery-replacement-*.webp  https://www.pexels.com/photo/close-up-of-car-battery-in-engine-bay-37177070/
-roadside-help-*.webp        https://www.pexels.com/photo/scenic-road-in-anaikatti-india-lined-with-greenery-39589977/
-workshop-*.webp             https://www.pexels.com/photo/mechanic-fixing-an-engine-8477256/ (number plate blurred)
+roadside-help-*.webp        https://www.pexels.com/photo/8815801/
+workshop-*.webp             https://www.pexels.com/photo/man-in-blue-long-sleeve-suit-holding-black-tire-6870325/ (number plate blurred)
