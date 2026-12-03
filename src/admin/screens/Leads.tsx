@@ -12,8 +12,8 @@ import {
   RANGES, RANGE_LABEL, STATUSES, STATUS_LABEL, TYPES, TYPE_LABEL, askedOf, carOf, csvName, downloadCsv, ist, refOf, showPhone, waLink,
   type EnquiryStatus, type EnquiryType, type LeadFilters, type LeadRow, type PersonRow, type Range,
 } from '../data/enquiries-lib';
-import { Field, Icon, Notice, Segmented, Spinner, plural, useDebounced } from '../ui';
-import { store, timeAgo } from '../lib';
+import { Field, Icon, Notice, Segmented, Sheet, Spinner, plural, useDebounced } from '../ui';
+import { store } from '../lib';
 import { PageHead, errText, useTitle } from './common';
 import './leads.css';
 
@@ -35,6 +35,13 @@ const Glyph = ({ name }: { name: keyof typeof GLYPH }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: GLYPH[name] }} />
 );
 
+/** "2 Dec, 9:14 pm" in shop time. */
+function shortDate(iso: string): string {
+  const p = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(new Date(iso));
+  const g = (t: string) => p.find((x) => x.type === t)?.value ?? '';
+  return `${g('day')} ${g('month')}, ${g('hour')}:${g('minute')} ${g('dayPeriod').toLowerCase()}`;
+}
+
 const StatusBadge = ({ s }: { s: EnquiryStatus }) => <span class={'a-badge is-enq-' + s}>{STATUS_LABEL[s]}</span>;
 
 /** WhatsApp (green), Call and Email: only the ones the person can be reached on. */
@@ -48,13 +55,6 @@ function Reach({ phone, email, name }: { phone: string | null; email: string | n
     </div>
   );
 }
-
-const Contact = ({ phone, email }: { phone: string | null; email: string | null }) => (
-  <span class="ld-contact">
-    {phone && <span class="mono">{showPhone(phone)}</span>}
-    {email && <span class="ld-email">{email}</span>}
-  </span>
-);
 
 /* ================================================================== list */
 export function LeadsScreen() {
@@ -73,6 +73,7 @@ export function LeadsScreen() {
   const [busyMore, setBusyMore] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [showSuspect, setShowSuspect] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const [suspects, setSuspects] = useState(0);
   const search = useDebounced(f.search);
   const seq = useRef(0);
@@ -143,60 +144,84 @@ export function LeadsScreen() {
 
   const noun = showingPeople ? ['person', 'people'] as const : ['enquiry', 'enquiries'] as const;
 
+  const activeFilters = (f.type ? 1 : 0) + (f.status ? 1 : 0) + (f.range !== 'all' ? 1 : 0) + (showSuspect ? 1 : 0);
+  const countText = state === 'ready' ? (filtered || person ? `${total} ${total === 1 ? noun[0] : noun[1]} found` : plural(total, noun[0], noun[1])) : ' ';
+  const typeSel = (id: string) => (
+    <div class="a-select-wrap">
+      <label class="sr-only" for={id}>Type</label>
+      <select id={id} value={f.type} onChange={(e) => set('type', (e.target as HTMLSelectElement).value as EnquiryType | '')}>
+        <option value="">All types</option>
+        {TYPES.map((t) => <option value={t}>{TYPE_LABEL[t]}</option>)}
+      </select>
+      <Icon name="chevron" size={16} />
+    </div>
+  );
+  const statusSel = (id: string) => (
+    <div class="a-select-wrap">
+      <label class="sr-only" for={id}>Status</label>
+      <select id={id} value={f.status} onChange={(e) => set('status', (e.target as HTMLSelectElement).value as EnquiryStatus | '')}>
+        <option value="">Any status</option>
+        {STATUSES.map((v) => <option value={v}>{STATUS_LABEL[v]}</option>)}
+      </select>
+      <Icon name="chevron" size={16} />
+    </div>
+  );
+  const rangeSel = (id: string) => (
+    <div class="a-select-wrap">
+      <label class="sr-only" for={id}>When</label>
+      <select id={id} value={f.range} onChange={(e) => set('range', (e.target as HTMLSelectElement).value as Range)}>
+        {RANGES.map((v) => <option value={v}>{RANGE_LABEL[v]}</option>)}
+      </select>
+      <Icon name="chevron" size={16} />
+    </div>
+  );
+  const spamBox = (suspects > 0 || showSuspect) && (
+    <label class="ld-suspect">
+      <input type="checkbox" checked={showSuspect} onChange={(e) => setShowSuspect((e.target as HTMLInputElement).checked)} />
+      <span>Show suspected spam ({suspects})</span>
+    </label>
+  );
+
   return (
-    <>
+    <div class="ld-screen">
       <PageHead
         title="Leads"
         actions={<button type="button" class="a-btn is-sm" disabled={exporting || state !== 'ready'} onClick={exportCsv}>{exporting ? 'Preparing…' : 'Download CSV'}</button>}
       />
 
-      <section class="ld-filters" aria-label="Search and filter">
-        <Segmented<View> label="View" value={f.view} options={[{ value: 'people', label: 'People' }, { value: 'enquiries', label: 'Enquiries' }]} onChange={(v) => { setPerson(null); setState('loading'); setF({ ...f, view: v }); }} />
+      <section class="ld-bar" aria-label="Search and filter">
+        <div class="ld-view"><Segmented<View> label="View" value={f.view} options={[{ value: 'people', label: 'People' }, { value: 'enquiries', label: 'Enquiries' }]} onChange={(v) => { setPerson(null); setState('loading'); setF({ ...f, view: v }); }} /></div>
         <div class="ld-search">
           <Icon name="search" size={18} />
           <label class="sr-only" for="ld-q">Search name, phone, email or product</label>
           <input id="ld-q" type="search" enterKeyHint="search" placeholder="Name, phone, email or product" autoComplete="off" value={f.search} onInput={(e) => set('search', (e.target as HTMLInputElement).value)} />
           {f.search && <button type="button" class="a-iconbtn is-sm" aria-label="Clear search" onClick={() => set('search', '')}><Icon name="close" size={16} /></button>}
         </div>
-        <div class="ld-row2">
-          <div class="a-select-wrap">
-            <label class="sr-only" for="ld-t">Type</label>
-            <select id="ld-t" value={f.type} onChange={(e) => set('type', (e.target as HTMLSelectElement).value as EnquiryType | '')}>
-              <option value="">All types</option>
-              {TYPES.map((t) => <option value={t}>{TYPE_LABEL[t]}</option>)}
-            </select>
-            <Icon name="chevron" size={16} />
-          </div>
-          <div class="a-select-wrap">
-            <label class="sr-only" for="ld-s">Status</label>
-            <select id="ld-s" value={f.status} onChange={(e) => set('status', (e.target as HTMLSelectElement).value as EnquiryStatus | '')}>
-              <option value="">Any status</option>
-              {STATUSES.map((v) => <option value={v}>{STATUS_LABEL[v]}</option>)}
-            </select>
-            <Icon name="chevron" size={16} />
-          </div>
-        </div>
-        <div class="ld-pills" role="group" aria-label="When">
-          {RANGES.map((v) => (
-            <button type="button" aria-pressed={f.range === v} class={f.range === v ? 'is-on' : ''} onClick={() => set('range', v)}>{RANGE_LABEL[v]}</button>
-          ))}
-        </div>
-        <div class="ld-count" aria-live="polite">
-          {state === 'ready' ? (filtered || person ? `${total} ${total === 1 ? noun[0] : noun[1]} found` : plural(total, noun[0], noun[1])) : ' '}
-        </div>
-        {(suspects > 0 || showSuspect) && (
-          <label class="ld-suspect">
-            <input type="checkbox" checked={showSuspect} onChange={(e) => setShowSuspect((e.target as HTMLInputElement).checked)} />
-            <span>Show suspected spam ({suspects})</span>
-          </label>
-        )}
-        {person && (
-          <div class="ld-chip">
-            <span>Showing <strong>{person.name || (person.phone ? showPhone(person.phone) : person.email)}</strong></span>
-            <button type="button" class="a-textbtn" onClick={() => { setPerson(null); setState('loading'); }}>Show everyone</button>
-          </div>
-        )}
+        <div class="ld-dt-only ld-inline">{typeSel('ld-t')}{statusSel('ld-s')}{rangeSel('ld-r')}</div>
+        <button type="button" class="a-btn ld-fbtn ld-ph-only" onClick={() => setSheet(true)}>Filters{activeFilters > 0 ? ` (${activeFilters})` : ''}</button>
+        <div class="ld-dt-only">{spamBox}</div>
+        <div class="ld-count" aria-live="polite">{countText}</div>
       </section>
+      {person && (
+        <div class="ld-chip">
+          <span>Showing <strong>{person.name || (person.phone ? showPhone(person.phone) : person.email)}</strong></span>
+          <button type="button" class="a-textbtn" onClick={() => { setPerson(null); setState('loading'); }}>Show everyone</button>
+        </div>
+      )}
+
+      {sheet && (
+        <Sheet title="Filters" onClose={() => setSheet(false)} foot={<button type="button" class="a-btn is-primary" onClick={() => setSheet(false)}>Show results</button>}>
+          {typeSel('ld-t2')}
+          {statusSel('ld-s2')}
+          <div class="ld-pills" role="group" aria-label="When">
+            {RANGES.map((v) => (
+              <button type="button" aria-pressed={f.range === v} class={f.range === v ? 'is-on' : ''} onClick={() => set('range', v)}>{RANGE_LABEL[v]}</button>
+            ))}
+          </div>
+          {spamBox}
+          {filtered && <button type="button" class="a-textbtn" onClick={() => { setPerson(null); clear(); }}>Clear search and filters</button>}
+        </Sheet>
+      )}
 
       {state === 'loading' && <Spinner />}
       {state === 'error' && <div class="a-pad"><Notice tone="error" action={{ label: 'Retry', run: () => { setState('loading'); void load(0); } }}>{err}</Notice></div>}
@@ -215,64 +240,128 @@ export function LeadsScreen() {
       )}
 
       {state === 'ready' && showingPeople && people.length > 0 && (
-        <ul class="ld-list" role="list">
-          {people.map((p) => <PersonItem key={p.person_key} p={p} onOpen={() => openPerson(p)} />)}
-        </ul>
+        <>
+          <table class="ld-table ld-dt-only is-people">
+            <colgroup><col class="c-name" /><col class="c-phone" /><col class="c-email" /><col class="c-ask" /><col class="c-type" /><col class="c-n" /><col class="c-date" /><col class="c-status" /><col class="c-acts" /></colgroup>
+            <thead><tr><th>Name</th><th>Phone</th><th class="h-email">Email</th><th>Last asked</th><th class="h-type">Type</th><th class="num">Asks</th><th>Last seen</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>{people.map((p) => <PersonTr key={p.person_key} p={p} onOpen={() => openPerson(p)} />)}</tbody>
+          </table>
+          <ul class="ld-list ld-ph-only" role="list">{people.map((p) => <PersonItem key={p.person_key} p={p} onOpen={() => openPerson(p)} />)}</ul>
+        </>
       )}
       {state === 'ready' && !showingPeople && enqs.length > 0 && (
-        <ul class="ld-list" role="list">
-          {enqs.map((r) => <EnquiryItem key={r.id} r={r} onContacted={() => markContacted(r)} />)}
-        </ul>
+        <>
+          <table class="ld-table ld-dt-only is-enqs">
+            <colgroup><col class="c-date" /><col class="c-name" /><col class="c-phone" /><col class="c-email" /><col class="c-type" /><col class="c-ask" /><col class="c-car" /><col class="c-status" /><col class="c-acts" /></colgroup>
+            <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th class="h-email">Email</th><th class="h-type">Type</th><th>What they asked</th><th class="h-car">Car</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>{enqs.map((r) => <EnquiryTr key={r.id} r={r} onContacted={() => markContacted(r)} />)}</tbody>
+          </table>
+          <ul class="ld-list ld-ph-only" role="list">{enqs.map((r) => <EnquiryItem key={r.id} r={r} />)}</ul>
+        </>
       )}
 
       {state === 'ready' && more && (
         <div class="a-pad ld-more"><button type="button" class="a-btn" disabled={busyMore} onClick={loadMore}>{busyMore ? 'Loading…' : 'Show more'}</button></div>
       )}
-    </>
+    </div>
+  );
+}
+
+const stop = (e: Event) => e.stopPropagation();
+
+/** Icon-only quick actions for a row (desktop table and phone list). */
+function Quick({ phone, email, name, extra }: { phone: string | null; email: string | null; name: string | null; extra?: ComponentChildren }) {
+  const who = name || 'this lead';
+  return (
+    <span class="ld-q" onClick={stop}>
+      {phone && <a class="ld-ib ld-wa" href={waLink(phone)} target="_blank" rel="noopener" aria-label={`WhatsApp ${who}`} title="WhatsApp"><Glyph name="whatsapp" /></a>}
+      {phone && <a class="ld-ib" href={`tel:+91${phone}`} aria-label={`Call ${who}`} title="Call"><Glyph name="phone" /></a>}
+      {email && <a class="ld-ib ld-dt-only" href={`mailto:${email}`} aria-label={`Email ${who}`} title="Email"><Glyph name="mail" /></a>}
+      {extra}
+    </span>
+  );
+}
+
+const nameOrPhone = (name: string | null, phone: string | null, email: string | null) => name || (phone ? showPhone(phone) : email) || 'No name';
+
+function PersonTr({ p, onOpen }: { p: PersonRow; onOpen: () => void }) {
+  const ask = p.last_asked || '';
+  return (
+    <tr class="ld-tr" onClick={onOpen}>
+      <td class="c-name"><button type="button" class="ld-link" onClick={(e) => { e.stopPropagation(); onOpen(); }} aria-label={`Show the enquiries of ${nameOrPhone(p.name, p.phone, p.email)}`}>{p.name || <span class="ld-noname">No name</span>}</button></td>
+      <td class="mono">{p.phone ? showPhone(p.phone) : <span class="ld-noname">-</span>}</td>
+      <td class="h-email" title={p.email || ''}>{p.email || <span class="ld-noname">-</span>}</td>
+      <td title={ask}>{ask || <span class="ld-noname">-</span>}</td>
+      <td class="h-type">{TYPE_LABEL[p.last_type]}</td>
+      <td class="num">{p.enquiry_count}</td>
+      <td class="nowrap">{shortDate(p.last_seen)}</td>
+      <td>{p.new_count > 0 ? <span class="a-badge is-enq-new">{p.new_count} new</span> : <StatusBadge s={p.last_status} />}</td>
+      <td class="c-acts"><Quick phone={p.phone} email={p.email} name={p.name} /></td>
+    </tr>
+  );
+}
+
+function EnquiryTr({ r, onContacted }: { r: LeadRow; onContacted: () => void }) {
+  const asked = askedOf(r);
+  const car = carOf(r);
+  const open = () => { location.hash = `#/leads/${r.id}`; };
+  return (
+    <tr class="ld-tr" onClick={open}>
+      <td class="nowrap">{shortDate(r.created_at)}</td>
+      <td class="c-name"><a class="ld-link" href={`#/leads/${r.id}`} onClick={stop}>{r.name || <span class="ld-noname">No name</span>}</a></td>
+      <td class="mono">{r.phone ? showPhone(r.phone) : <span class="ld-noname">-</span>}</td>
+      <td class="h-email" title={r.email || ''}>{r.email || <span class="ld-noname">-</span>}</td>
+      <td class="h-type">{TYPE_LABEL[r.type]}</td>
+      <td title={r.message || asked}>
+        {r.product_ref && r.product_name
+          ? <a class="ld-prod" href={`/part/${r.product_ref}`} target="_blank" rel="noopener" onClick={stop}>{r.product_name}</a>
+          : (asked || <span class="ld-noname">-</span>)}
+      </td>
+      <td class="h-car" title={car}>{car || <span class="ld-noname">-</span>}</td>
+      <td><StatusBadge s={r.status} /></td>
+      <td class="c-acts">
+        <Quick phone={r.phone} email={r.email} name={r.name}
+          extra={r.status === 'new' && <button type="button" class="ld-ib" aria-label={`Mark ${r.name || 'this lead'} as contacted`} title="Mark contacted" onClick={onContacted}><Icon name="check" size={18} /></button>} />
+      </td>
+    </tr>
   );
 }
 
 function PersonItem({ p, onOpen }: { p: PersonRow; onOpen: () => void }) {
+  const title = nameOrPhone(p.name, p.phone, p.email);
   return (
     <li class="ld-item">
-      <button type="button" class="ld-main" onClick={onOpen} aria-label={`Show the enquiries of ${p.name || p.phone || p.email}`}>
-        <span class="ld-top">
-          <span class="ld-badges">
-            <span class="a-badge">{plural(p.enquiry_count, 'enquiry', 'enquiries')}</span>
-            {p.new_count > 0 && <span class="a-badge is-enq-new">{p.new_count} new</span>}
-          </span>
-          <span class="ld-date">{timeAgo(p.last_seen)}</span>
+      <button type="button" class="ld-main" onClick={onOpen} aria-label={`Show the enquiries of ${title}`}>
+        <span class="ld-l1">
+          <span class="ld-name">{p.new_count > 0 && <span class="ld-dot" role="img" aria-label={`${p.new_count} new`} />}<span class="ld-nm">{title}</span></span>
+          <span class="ld-date">{shortDate(p.last_seen)}</span>
         </span>
-        <span class="ld-name">{p.name || <span class="ld-noname">No name</span>}</span>
-        <Contact phone={p.phone} email={p.email} />
-        {p.last_asked && <span class="ld-ask"><span class="ld-ask-l">{TYPE_LABEL[p.last_type]}:</span> {p.last_asked}</span>}
+        <span class="ld-l2">
+          {p.name && p.phone && <span class="mono">{showPhone(p.phone)}</span>}
+          <span class="ld-ask">{p.last_asked ? `${TYPE_LABEL[p.last_type]}: ${p.last_asked}` : TYPE_LABEL[p.last_type]}{p.enquiry_count > 1 ? ` · ${p.enquiry_count} asks` : ''}</span>
+        </span>
       </button>
-      <Reach phone={p.phone} email={p.email} name={p.name} />
+      <Quick phone={p.phone} email={null} name={p.name} />
     </li>
   );
 }
 
-function EnquiryItem({ r, onContacted }: { r: LeadRow; onContacted: () => void }) {
-  const t = ist(r.created_at);
-  const car = carOf(r);
+function EnquiryItem({ r }: { r: LeadRow }) {
   const asked = askedOf(r);
+  const title = nameOrPhone(r.name, r.phone, r.email);
   return (
     <li class="ld-item">
       <a class="ld-main" href={`#/leads/${r.id}`}>
-        <span class="ld-top">
-          <span class="ld-badges"><span class="a-badge">{TYPE_LABEL[r.type]}</span><StatusBadge s={r.status} /></span>
-          <span class="ld-date">{t.day} · {t.time}</span>
+        <span class="ld-l1">
+          <span class="ld-name">{r.status === 'new' && <span class="ld-dot" role="img" aria-label="New" />}<span class="ld-nm">{title}</span></span>
+          <span class="ld-date">{shortDate(r.created_at)}</span>
         </span>
-        <span class="ld-name">{r.name || <span class="ld-noname">No name</span>}</span>
-        <Contact phone={r.phone} email={r.email} />
-        {asked && <span class="ld-ask">{asked}</span>}
-        {car && <span class="ld-car">{car}</span>}
-        {r.photo_count > 0 && <span class="ld-car">{plural(r.photo_count, 'photo')}</span>}
+        <span class="ld-l2">
+          {r.name && r.phone && <span class="mono">{showPhone(r.phone)}</span>}
+          <span class="ld-ask">{asked || TYPE_LABEL[r.type]}</span>
+        </span>
       </a>
-      <div class="ld-foot">
-        <Reach phone={r.phone} email={r.email} name={r.name} />
-        {r.status === 'new' && <button type="button" class="ld-act ld-mark" onClick={onContacted}><Icon name="check" size={16} />Mark contacted</button>}
-      </div>
+      <Quick phone={r.phone} email={null} name={r.name} />
     </li>
   );
 }
