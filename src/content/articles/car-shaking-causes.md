@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Note when the shake happens. At idle it is usually the engine or its mounts. At steady highway speed it is most often wheels and tyres. Under acceleration look at the drive shafts, CV joints and mounts, and when braking suspect the brake discs. Shaking while braking, or with a loose-feeling wheel, should be checked straight away."
 hero:
   src: /articles/img/car-shaking-causes-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://example.com/placeholder"
+  alt: "Open engine bay of an older car showing the engine, battery and front suspension spring"
+  credit: "bradleyolin"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/30863942@N00/533720157"
 tags: ["car shaking", "vibration", "wheel balance", "engine mounts", "brake discs"]
 shopCategories: ["mounts", "brake-discs", "spark-plugs", "drive-shafts"]
 related: ["steering-wheel-vibration", "wheel-alignment-balancing", "engine-mounts-worn", "knocking-noise-from-wheels"]
@@ -76,7 +76,7 @@ A worn timing belt or stretched chain can cause shaking and serious engine damag
 At steady speed, wheels and tyres are the first place to look.
 
 ### Out-of-balance wheels
-Sources say these often shake the car in the range of about 50 to 70 mph, which is roughly 80 to 110 km/h, and the problem often fades above or below it. Front wheels show in the steering wheel, rear wheels in the seat.
+Sources say these often shake the car in the range of about 50 to 70 mph, which is roughly 80 to 110 km/h. Front wheels show in the steering wheel, rear wheels in the seat.
 
 ### Tyre damage or uneven wear
 A bulge, flat spot, worn tread or tread separation can all shake the car. Low tyre pressure can add to it.

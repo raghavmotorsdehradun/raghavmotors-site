@@ -9,16 +9,16 @@ difficulty: "Basic tools"
 quickAnswer: "A steering wheel that shakes at certain speeds is most often an unbalanced or damaged front tyre. If it shakes only when you brake, suspect the brake discs. A shake while turning, or with a clunk, points to worn steering or suspension parts or a wheel bearing. Do not ignore it, because some causes affect steering and stopping."
 hero:
   src: /articles/img/steering-wheel-vibration-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://example.com/placeholder"
+  alt: "Driver side of a car interior showing the steering wheel, dashboard and gear lever"
+  credit: "Rob Ellis'"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/45597153@N05/5849265010"
 tags: ["steering wheel shaking", "wheel balancing", "tie rod end", "wheel bearing"]
 shopCategories: ["tie-rod-ends", "steering-parts", "ball-joints", "bushes"]
 related: ["car-shaking-causes", "wheel-alignment-balancing", "steering-pulls-one-side", "knocking-noise-from-wheels"]
 faq:
   - q: "Why does my steering wheel shake at 80 to 100 km/h?"
-    a: "An out-of-balance front wheel is the most common reason. The shake often appears in a speed band and may ease above it. Balancing the wheels and checking tyre condition usually fixes it."
+    a: "An out-of-balance front wheel is the most common reason. The shake often appears in a speed band. Balancing the wheels and checking tyre condition usually fixes it."
   - q: "Why does my steering wheel shake only when I brake?"
     a: "The brake discs are usually at fault, because uneven thickness or run-out makes the pads grab unevenly. Worn pads and sticking calipers can also do it. Have the brakes inspected soon."
   - q: "Can wheel alignment fix a shaking steering wheel?"
