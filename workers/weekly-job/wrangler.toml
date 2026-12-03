@@ -1,6 +1,8 @@
 name = "raghavmotors-weekly-job"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
+# Cron only: no public *.workers.dev address (its fetch handler answers 404 anyway).
+workers_dev = false
 
 # Sunday 03:00 IST = Saturday 21:30 UTC.
 [triggers]

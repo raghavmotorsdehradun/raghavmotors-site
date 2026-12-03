@@ -9,7 +9,7 @@ import { useAdmin } from '../ctx';
 import { AppError } from '../data/errors';
 import { leadsApi } from '../data/enquiries-api';
 import {
-  RANGES, RANGE_LABEL, STATUSES, STATUS_LABEL, TYPES, TYPE_LABEL, addDays, askedOf, carOf, csvName, daysLate, dayShort, downloadCsv, fillReply, ist, refOf, showPhone, todayIst, waLink, waText,
+  RANGES, RANGE_LABEL, safeMapUrl, STATUSES, STATUS_LABEL, TYPES, TYPE_LABEL, addDays, askedOf, carOf, csvName, daysLate, dayShort, downloadCsv, fillReply, ist, refOf, showPhone, todayIst, waLink, waText,
   type EnquiryStatus, type EnquiryType, type LeadFilters, type LeadRow, type PersonRow, type Range, type SavedReply,
 } from '../data/enquiries-lib';
 import { Field, Icon, Notice, Segmented, Sheet, Spinner, plural, useDebounced } from '../ui';
@@ -479,7 +479,7 @@ export function LeadDetail({ id }: { id: string }) {
             {carLine && <><dt>Car</dt><dd>{carLine}</dd></>}
             {e.message && <><dt>Message</dt><dd class="ld-pre">{e.message}</dd></>}
             {e.location_text && <><dt>Place</dt><dd class="ld-pre">{e.location_text}</dd></>}
-            {e.location_url && <><dt>Location</dt><dd><a class="a-link" href={e.location_url} target="_blank" rel="noopener noreferrer">Open in Maps</a></dd></>}
+            {safeMapUrl(e.location_url) && <><dt>Location</dt><dd><a class="a-link" href={safeMapUrl(e.location_url)!} target="_blank" rel="noopener noreferrer">Open in Maps</a></dd></>}
             {e.battery_details && <><dt>Battery</dt><dd>{e.battery_details}</dd></>}
             <dt>Sent from</dt><dd><span class="mono">{e.page_path}</span></dd>
           </dl>
