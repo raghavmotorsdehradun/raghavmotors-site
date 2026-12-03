@@ -5573,23 +5573,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-0242230611": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "ad149567674b",
-"bytes": 8224,
-"full": "/catalogue-img/ad149567674b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/ad149567674b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-0242232505": {
 "brand": "Bosch",
 "images": [
@@ -6144,23 +6127,6 @@
 "height": 800,
 "scope": "family",
 "thumb": "/catalogue-img/fa9b322d552e4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-0242236683": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "ad149567674b",
-"bytes": 8224,
-"full": "/catalogue-img/ad149567674b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/ad149567674b4860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -6981,23 +6947,6 @@
 "verified": true
 },
 "bosch-0986ab44018f8": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "c8bb24a03cef",
-"bytes": 8024,
-"full": "/catalogue-img/c8bb24a03cef4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/c8bb24a03cef4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-0986ab44028f8": {
 "brand": "Bosch",
 "images": [
 {
@@ -9208,19 +9157,6 @@
 "scope": "family",
 "verified": false
 },
-"bosch-3397006840": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "70380fb55644",
-"reason": "visual review: NOT_CLEAN: leftover background, plate or callout lines (round 2, 2026-12-02, new look)",
-"scope": "family",
-"verified": false
-}
-],
-"scope": "family",
-"verified": false
-},
 "bosch-3397006941": {
 "brand": "Bosch",
 "images": [
@@ -9377,23 +9313,6 @@
 "scope": "family",
 "verified": false
 },
-"bosch-3397007073": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-3397007089": {
 "brand": "Bosch",
 "images": [
@@ -9513,57 +9432,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-3397007423": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397007453": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397007524": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-3397007556": {
 "brand": "Bosch",
 "images": [
@@ -9632,23 +9500,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-3397007698": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-3397007855": {
 "brand": "Bosch",
 "images": [
@@ -9667,23 +9518,6 @@
 "verified": true
 },
 "bosch-3397007860": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397007861": {
 "brand": "Bosch",
 "images": [
 {
@@ -9752,57 +9586,6 @@
 "verified": true
 },
 "bosch-3397009052": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397009054": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397009087": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397009826": {
 "brand": "Bosch",
 "images": [
 {
@@ -10278,45 +10061,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-3397013061": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "70380fb55644",
-"reason": "visual review: NOT_CLEAN: leftover background, plate or callout lines (round 2, 2026-12-02, new look)",
-"scope": "family",
-"verified": false
-}
-],
-"scope": "family",
-"verified": false
-},
-"bosch-3397013062": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "70380fb55644",
-"reason": "visual review: NOT_CLEAN: leftover background, plate or callout lines (round 2, 2026-12-02, new look)",
-"scope": "family",
-"verified": false
-}
-],
-"scope": "family",
-"verified": false
-},
-"bosch-3397013063": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "70380fb55644",
-"reason": "visual review: NOT_CLEAN: leftover background, plate or callout lines (round 2, 2026-12-02, new look)",
-"scope": "family",
-"verified": false
-}
-],
-"scope": "family",
-"verified": false
-},
 "bosch-3397013066": {
 "brand": "Bosch",
 "images": [
@@ -10344,23 +10088,6 @@
 "verified": false
 },
 "bosch-339701401r": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014094": {
 "brand": "Bosch",
 "images": [
 {
@@ -10428,23 +10155,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-3397014243": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-3397014246": {
 "brand": "Bosch",
 "images": [
@@ -10463,40 +10173,6 @@
 "verified": true
 },
 "bosch-3397014261": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014314": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014316": {
 "brand": "Bosch",
 "images": [
 {
@@ -10564,74 +10240,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-3397014530": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014531": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014544": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014622": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-3397014726": {
 "brand": "Bosch",
 "images": [
@@ -10650,40 +10258,6 @@
 "verified": true
 },
 "bosch-3397014728": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014775": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397014819": {
 "brand": "Bosch",
 "images": [
 {
@@ -10939,57 +10513,6 @@
 "verified": true
 },
 "bosch-3397118937": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397118947": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397118949": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "4b5aa5ff16f8",
-"bytes": 8570,
-"full": "/catalogue-img/4b5aa5ff16f84860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/4b5aa5ff16f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-3397118955": {
 "brand": "Bosch",
 "images": [
 {
@@ -12076,23 +11599,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-f002h236418f8": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "c8bb24a03cef",
-"bytes": 8024,
-"full": "/catalogue-img/c8bb24a03cef4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/c8bb24a03cef4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-f002h236428f8": {
 "brand": "Bosch",
 "images": [
@@ -12450,23 +11956,6 @@
 "scope": "family",
 "verified": true
 },
-"bosch-f002h236838f8": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "c8bb24a03cef",
-"bytes": 8024,
-"full": "/catalogue-img/c8bb24a03cef4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/c8bb24a03cef4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "bosch-f002h236848f8": {
 "brand": "Bosch",
 "images": [
@@ -12502,23 +11991,6 @@
 "verified": true
 },
 "bosch-f002h238218f8": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "cfe5f305735f",
-"bytes": 8520,
-"full": "/catalogue-img/cfe5f305735f4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/cfe5f305735f4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-f002h238228f8": {
 "brand": "Bosch",
 "images": [
 {
@@ -13497,23 +12969,6 @@
 "height": 800,
 "scope": "family",
 "thumb": "/catalogue-img/cfe5f305735f4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"bosch-f002h241978f8": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "c8bb24a03cef",
-"bytes": 8024,
-"full": "/catalogue-img/c8bb24a03cef4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/c8bb24a03cef4860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -15793,19 +15248,6 @@
 "scope": "family",
 "verified": false
 },
-"bosch-f026400501": {
-"brand": "Bosch",
-"images": [
-{
-"asset": "84f4e85ea5ab",
-"reason": "visual review: NOT_CLEAN: white base under filter",
-"scope": "family",
-"verified": false
-}
-],
-"scope": "family",
-"verified": false
-},
 "bosch-f026400503": {
 "brand": "Bosch",
 "images": [
@@ -17288,17 +16730,13 @@
 "images": [
 {
 "asset": "4da4592cfc45",
-"bytes": 12662,
-"full": "/catalogue-img/4da4592cfc454860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Castrol GTX diesel bottle cut off at the top (damaged cut-out)",
 "scope": "exact",
-"thumb": "/catalogue-img/4da4592cfc454860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "castrol-castrol-gtx-15w-40-engine-oil-4da834": {
 "brand": "Castrol",
@@ -18398,19 +17836,6 @@
 "scope": "exact",
 "verified": false
 },
-"exide-eko50l": {
-"brand": "Exide",
-"images": [
-{
-"asset": "f486053213a6",
-"reason": "low resolution source (product is 278 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
 "exide-epiq35l": {
 "brand": "Exide",
 "images": [
@@ -18937,58 +18362,6 @@
 {
 "asset": "5063edcdef3b",
 "reason": "low resolution source (product is 258 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"exide-xp1200": {
-"brand": "Exide",
-"images": [
-{
-"asset": "ccdf7d46adf3",
-"reason": "visual review: NOT_CLEAN: tiny battery with cord, speck",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"exide-xp1200lrh": {
-"brand": "Exide",
-"images": [
-{
-"asset": "89b250f4ee8e",
-"reason": "visual review: NOT_CLEAN: tiny speck of battery",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"exide-xp800": {
-"brand": "Exide",
-"images": [
-{
-"asset": "90146817fd88",
-"reason": "low resolution source (product is 268 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"exide-xp800f": {
-"brand": "Exide",
-"images": [
-{
-"asset": "f25cbde12131",
-"reason": "low resolution source (product is 277 px)",
 "scope": "exact",
 "verified": false
 }
@@ -20232,57 +19605,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ama14101": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ama14177": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ama14178": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ama14233": {
 "brand": "Gabriel",
 "images": [
@@ -20352,74 +19674,6 @@
 "verified": true
 },
 "gabriel-ama14385": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ama14434": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ama14435": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ama14436": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ama14437": {
 "brand": "Gabriel",
 "images": [
 {
@@ -23237,23 +22491,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ambp363066f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ambp363067f": {
 "brand": "Gabriel",
 "images": [
@@ -23339,41 +22576,7 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ambp363072f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ambp363073f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363074f": {
 "brand": "Gabriel",
 "images": [
 {
@@ -23544,23 +22747,6 @@
 "verified": true
 },
 "gabriel-ambp363084f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363085f": {
 "brand": "Gabriel",
 "images": [
 {
@@ -24155,23 +23341,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ambp363116f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ambp363117f": {
 "brand": "Gabriel",
 "images": [
@@ -24224,74 +23393,6 @@
 "verified": true
 },
 "gabriel-ambp363120f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363121r": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363131f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363133r": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363134f": {
 "brand": "Gabriel",
 "images": [
 {
@@ -25277,58 +24378,7 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ambp363199r": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ambp363212f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363215f": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "31b688c423a4",
-"bytes": 13150,
-"full": "/catalogue-img/31b688c423a44860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/31b688c423a44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ambp363216r": {
 "brand": "Gabriel",
 "images": [
 {
@@ -27369,23 +26419,6 @@
 "verified": true
 },
 "gabriel-amca357044p": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "cbbd15bd8e37",
-"bytes": 7992,
-"full": "/catalogue-img/cbbd15bd8e374860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/cbbd15bd8e374860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amca357046p": {
 "brand": "Gabriel",
 "images": [
 {
@@ -30490,50 +29523,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amds362113": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "57dd461be042",
-"bytes": 6694,
-"full": "/catalogue-img/57dd461be0424860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/57dd461be0424860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amds362115": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "e67654e889d6",
-"bytes": 6312,
-"full": "/catalogue-img/e67654e889d64860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/e67654e889d64860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "57dd461be042",
-"bytes": 6694,
-"full": "/catalogue-img/57dd461be0424860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/57dd461be0424860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "gabriel-amds362116": {
 "brand": "Gabriel",
 "images": [
@@ -31049,23 +30038,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg011143": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg01250": {
 "brand": "Gabriel",
 "images": [
@@ -31118,91 +30090,6 @@
 "verified": true
 },
 "gabriel-amg01253": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01629": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01630": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01631": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01633": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01635": {
 "brand": "Gabriel",
 "images": [
 {
@@ -31525,74 +30412,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg01766": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01767": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01768": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01769": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg0177": {
 "brand": "Gabriel",
 "images": [
@@ -31866,108 +30685,6 @@
 "verified": true
 },
 "gabriel-amg01a1151": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01a1170": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01a1171": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01a1172": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01a1173": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01a1174": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg01a1175": {
 "brand": "Gabriel",
 "images": [
 {
@@ -34500,23 +33217,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg07840": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg07844": {
 "brand": "Gabriel",
 "images": [
@@ -35618,40 +34318,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg100056": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg101065": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg1010701": {
 "brand": "Gabriel",
 "images": [
@@ -36014,75 +34680,7 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg1011671": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg1011681": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg1011721": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg101173": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg101174": {
 "brand": "Gabriel",
 "images": [
 {
@@ -36718,23 +35316,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg105110": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg105112": {
 "brand": "Gabriel",
 "images": [
@@ -36760,40 +35341,6 @@
 }
 ],
 "scope": "exact",
-"verified": true
-},
-"gabriel-amg105128": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg105129": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
 "verified": true
 },
 "gabriel-amg105133": {
@@ -36828,87 +35375,6 @@
 }
 ],
 "scope": "family",
-"verified": true
-},
-"gabriel-amg105137": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "45a5700beafd",
-"bytes": 21738,
-"full": "/catalogue-img/45a5700beafd4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/45a5700beafd4860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"gabriel-amg105138": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "99b80b72857b",
-"bytes": 10508,
-"full": "/catalogue-img/99b80b72857b4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/99b80b72857b4860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"gabriel-amg105139": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "029c0f52919e",
-"bytes": 27388,
-"full": "/catalogue-img/029c0f52919e4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/029c0f52919e4860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
 "verified": true
 },
 "gabriel-amg105142": {
@@ -37290,23 +35756,6 @@
 "scope": "exact",
 "verified": true
 },
-"gabriel-amg105159": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "f2d70525343c",
-"bytes": 14992,
-"full": "/catalogue-img/f2d70525343c4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/f2d70525343c4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg105161": {
 "brand": "Gabriel",
 "images": [
@@ -37359,23 +35808,6 @@
 "verified": true
 },
 "gabriel-amg105164": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "f2d70525343c",
-"bytes": 14992,
-"full": "/catalogue-img/f2d70525343c4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/f2d70525343c4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg105172": {
 "brand": "Gabriel",
 "images": [
 {
@@ -38145,33 +36577,6 @@
 }
 ],
 "scope": "family",
-"verified": true
-},
-"gabriel-amg1052211": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "a565d30b045c",
-"bytes": 14540,
-"full": "/catalogue-img/a565d30b045c4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/a565d30b045c4860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
 "verified": true
 },
 "gabriel-amg1052221": {
@@ -40761,40 +39166,6 @@
 "scope": "exact",
 "verified": true
 },
-"gabriel-amg105382": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg105383": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "6a47b561b66b",
-"bytes": 10426,
-"full": "/catalogue-img/6a47b561b66b4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/6a47b561b66b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg105384": {
 "brand": "Gabriel",
 "images": [
@@ -41060,16 +39431,6 @@
 "brand": "Gabriel",
 "images": [
 {
-"asset": "fece05112b50",
-"bytes": 16828,
-"full": "/catalogue-img/fece05112b504860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/fece05112b504860-400.webp",
-"verified": true,
-"width": 800
-},
-{
 "asset": "f2d70525343c",
 "bytes": 14992,
 "full": "/catalogue-img/f2d70525343c4860-800.webp",
@@ -41080,7 +39441,7 @@
 "width": 800
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": true
 },
 "gabriel-amg115008": {
@@ -41558,16 +39919,6 @@
 "brand": "Gabriel",
 "images": [
 {
-"asset": "7d0a9a390592",
-"bytes": 11984,
-"full": "/catalogue-img/7d0a9a3905924860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/7d0a9a3905924860-400.webp",
-"verified": true,
-"width": 800
-},
-{
 "asset": "f2d70525343c",
 "bytes": 14992,
 "full": "/catalogue-img/f2d70525343c4860-800.webp",
@@ -41578,7 +39929,7 @@
 "width": 800
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": true
 },
 "gabriel-amg115037": {
@@ -41879,50 +40230,6 @@
 "scope": "exact",
 "verified": true
 },
-"gabriel-amg115061": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "1c87faa5fb5e",
-"bytes": 12948,
-"full": "/catalogue-img/1c87faa5fb5e4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/1c87faa5fb5e4860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "f2d70525343c",
-"bytes": 14992,
-"full": "/catalogue-img/f2d70525343c4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/f2d70525343c4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"gabriel-amg115062": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "f2d70525343c",
-"bytes": 14992,
-"full": "/catalogue-img/f2d70525343c4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/f2d70525343c4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg115063": {
 "brand": "Gabriel",
 "images": [
@@ -42028,33 +40335,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/c9a6ad96ef294860-400.webp",
-"verified": true,
-"width": 800
-},
-{
-"asset": "f2d70525343c",
-"bytes": 14992,
-"full": "/catalogue-img/f2d70525343c4860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/f2d70525343c4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"gabriel-amg115072": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "088f5d9d508e",
-"bytes": 15642,
-"full": "/catalogue-img/088f5d9d508e4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/088f5d9d508e4860-400.webp",
 "verified": true,
 "width": 800
 },
@@ -42360,40 +40640,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amg14575": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg14576": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amg14658": {
 "brand": "Gabriel",
 "images": [
@@ -42404,23 +40650,6 @@
 "height": 800,
 "scope": "family",
 "thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg14659": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -45634,7 +43863,7 @@
 "bytes": 3470,
 "full": "/catalogue-img/12161beba2cf4860-800.webp",
 "height": 800,
-"scope": "exact",
+"scope": "family",
 "thumb": "/catalogue-img/12161beba2cf4860-400.webp",
 "verified": true,
 "width": 800
@@ -45650,12 +43879,22 @@
 "width": 800
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": true
 },
 "gabriel-amg815762": {
 "brand": "Gabriel",
 "images": [
+{
+"asset": "12161beba2cf",
+"bytes": 3470,
+"full": "/catalogue-img/12161beba2cf4860-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/12161beba2cf4860-400.webp",
+"verified": true,
+"width": 800
+},
 {
 "asset": "0a3242432775",
 "bytes": 5074,
@@ -46088,23 +44327,6 @@
 "verified": true
 },
 "gabriel-amg81605": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "0a3242432775",
-"bytes": 5074,
-"full": "/catalogue-img/0a32424327754860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/0a32424327754860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amg81606": {
 "brand": "Gabriel",
 "images": [
 {
@@ -47003,41 +45225,7 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amh14288": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amh14289": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amh14301": {
 "brand": "Gabriel",
 "images": [
 {
@@ -48407,23 +46595,6 @@
 "height": 800,
 "scope": "family",
 "thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amk07815": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -50457,23 +48628,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ams400066": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ams400069": {
 "brand": "Gabriel",
 "images": [
@@ -50627,40 +48781,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-ams700059": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ams700060": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-ams700072": {
 "brand": "Gabriel",
 "images": [
@@ -50747,40 +48867,6 @@
 "verified": true
 },
 "gabriel-ams700141": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ams700153": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-ams700157": {
 "brand": "Gabriel",
 "images": [
 {
@@ -51647,23 +49733,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amsg14453": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "067951747cb9",
-"bytes": 8460,
-"full": "/catalogue-img/067951747cb94860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/067951747cb94860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amsg14456": {
 "brand": "Gabriel",
 "images": [
@@ -52447,23 +50516,6 @@
 "verified": true
 },
 "gabriel-amsl359040s": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "0d3f414d7db6",
-"bytes": 4714,
-"full": "/catalogue-img/0d3f414d7db64860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/0d3f414d7db64860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amsl359041s": {
 "brand": "Gabriel",
 "images": [
 {
@@ -53279,23 +51331,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amtr358035s": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "49f8a5894a33",
-"bytes": 6058,
-"full": "/catalogue-img/49f8a5894a334860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/49f8a5894a334860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amtr358036s": {
 "brand": "Gabriel",
 "images": [
@@ -53857,23 +51892,6 @@
 "scope": "family",
 "verified": true
 },
-"gabriel-amw01709": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "gabriel-amw01813": {
 "brand": "Gabriel",
 "images": [
@@ -53926,40 +51944,6 @@
 "verified": true
 },
 "gabriel-amw01816": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amw01963": {
-"brand": "Gabriel",
-"images": [
-{
-"asset": "840660e02663",
-"bytes": 10610,
-"full": "/catalogue-img/840660e026634860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/840660e026634860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"gabriel-amw01964": {
 "brand": "Gabriel",
 "images": [
 {
@@ -66975,19 +64959,6 @@
 "scope": "exact",
 "verified": false
 },
-"lumax-008hlar": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "4de7a896153b",
-"reason": "low resolution source (product is 171 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
 "lumax-008hlgl": {
 "brand": "Lumax",
 "images": [
@@ -67764,162 +65735,6 @@
 {
 "asset": "974ccbde56b2",
 "reason": "low resolution source (product is 134 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017blall": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "38fc6e406c12",
-"reason": "low resolution source (product is 194 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017blarr": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "dfa5e1bdbb4c",
-"reason": "low resolution source (product is 207 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017hlamwl": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "391b73bb9f7e",
-"reason": "low resolution source (product is 186 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017hlamwr": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "a6e9c4b0bdd3",
-"reason": "low resolution source (product is 185 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017hlut2wml": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "5a68a3c02e5c",
-"reason": "low resolution source (product is 151 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017hlut2wmr": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "b9df6a8776d8",
-"reason": "low resolution source (product is 151 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017rcat2l": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "10471701bfad",
-"reason": "visual review: BAD_QUALITY: tiny/edge-on sliver view of lamp",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017rcat2r": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "cb9202223673",
-"reason": "low resolution source (product is 132 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017rcul": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "72bb3058263b",
-"reason": "visual review: NOT_CLEAN: white strip under",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017rcur": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "6528bf322635",
-"reason": "script review: product too small in the frame (41% of the side)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017sladl": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "47f7d258bcac",
-"reason": "script review: product too small in the frame (42% of the side)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-017sladr": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "03644a67395b",
-"reason": "script review: product too small in the frame (40% of the side)",
 "scope": "exact",
 "verified": false
 }
@@ -72871,235 +70686,6 @@
 "scope": "exact",
 "verified": false
 },
-"lumax-073barledrb": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "d55757e26d29",
-"reason": "low resolution source (product is 150 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073barlwoprb": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "754ab886a0d1",
-"reason": "low resolution source (product is 208 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073barlwoprb24": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "2fae8797bfdb",
-"reason": "low resolution source (product is 208 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revga": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "862b90ce4102",
-"reason": "low resolution source (product is 134 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revgb": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "220168cb2491",
-"reason": "low resolution source (product is 126 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revgp": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "168299661e25",
-"reason": "low resolution source (product is 130 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revled2f": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "e1645b2ccd86",
-"bytes": 12286,
-"full": "/catalogue-img/e1645b2ccd864860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/e1645b2ccd864860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"lumax-073revma": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "965b3dff476f",
-"reason": "low resolution source (product is 154 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revma24v": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "d7b8458c0ac0",
-"reason": "low resolution source (product is 154 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revmb": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "8bb7a51111d9",
-"reason": "visual review: NOT_CLEAN: white halo/scrap around base",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revmr": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "08ff6866c2f4",
-"reason": "low resolution source (product is 161 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revmua": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "2ea861e4da5d",
-"reason": "low resolution source (product is 155 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revmub": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "30f33cf7b886",
-"reason": "visual review: WRONG_TYPE: COMING SOON text banner, no product",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-073revmur": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "26e09052b461",
-"bytes": 11996,
-"full": "/catalogue-img/26e09052b4614860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/26e09052b4614860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"lumax-074relmua": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "9ce99c6e10ae",
-"reason": "low resolution source (product is 154 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-074relmub": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "29744f62fd68",
-"reason": "script review: product too small in the frame (39% of the side)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
-"lumax-075dlar": {
-"brand": "Lumax",
-"images": [
-{
-"asset": "afd9c0e7b9e7",
-"reason": "low resolution source (product is 132 px)",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
 "lumax-077hlasnyt2l": {
 "brand": "Lumax",
 "images": [
@@ -76193,23 +73779,6 @@
 "scope": "exact",
 "verified": true
 },
-"motul-115153": {
-"brand": "Motul",
-"images": [
-{
-"asset": "975b7bf3e04e",
-"bytes": 19554,
-"full": "/catalogue-img/975b7bf3e04e4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/975b7bf3e04e4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "motul-115181": {
 "brand": "Motul",
 "images": [
@@ -77214,23 +74783,6 @@
 "verified": true
 },
 "ngk-ilzkr7d8": {
-"brand": "NGK",
-"images": [
-{
-"asset": "0addc7cb00f3",
-"bytes": 14830,
-"full": "/catalogue-img/0addc7cb00f34860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/0addc7cb00f34860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"ngk-izfr6h11": {
 "brand": "NGK",
 "images": [
 {
@@ -92028,13 +89580,13 @@
 "bytes": 17572,
 "full": "/catalogue-img/dc7c5fb2d3ea4860-800.webp",
 "height": 800,
-"scope": "exact",
+"scope": "family",
 "thumb": "/catalogue-img/dc7c5fb2d3ea4860-400.webp",
 "verified": true,
 "width": 800
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": true
 },
 "osram-64132": {
@@ -92281,23 +89833,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/8d5ea6263f114860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"osram-64183": {
-"brand": "Osram",
-"images": [
-{
-"asset": "e811ee1dbf3b",
-"bytes": 30064,
-"full": "/catalogue-img/e811ee1dbf3b4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/e811ee1dbf3b4860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -92779,6 +90314,23 @@
 }
 ],
 "scope": "exact",
+"verified": true
+},
+"osram-6461": {
+"brand": "Osram",
+"images": [
+{
+"asset": "dc7c5fb2d3ea",
+"bytes": 17572,
+"full": "/catalogue-img/dc7c5fb2d3ea4860-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/dc7c5fb2d3ea4860-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "family",
 "verified": true
 },
 "osram-6851": {
@@ -95742,17 +93294,13 @@
 "images": [
 {
 "asset": "8f502172486a",
-"bytes": 29472,
-"full": "/catalogue-img/8f502172486a4860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): CAD-style black render of a brake caliper, not a product photo",
 "scope": "exact",
-"thumb": "/catalogue-img/8f502172486a4860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "tvs-girling-29033495": {
 "brand": "TVS Girling",
@@ -97675,19 +95223,6 @@
 "scope": "exact",
 "verified": false
 },
-"tvs-girling-29066868": {
-"brand": "TVS Girling",
-"images": [
-{
-"asset": "53c2a92cf52d",
-"reason": "visual review: NOT_CLEAN: drawing/photo plates/collage",
-"scope": "exact",
-"verified": false
-}
-],
-"scope": "exact",
-"verified": false
-},
 "tvs-girling-29066882": {
 "brand": "TVS Girling",
 "images": [
@@ -98022,34 +95557,26 @@
 "images": [
 {
 "asset": "79d04a7a9d1f",
-"bytes": 14310,
-"full": "/catalogue-img/79d04a7a9d1f4860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): 3D CGI render of a clutch master cylinder, not a product photo",
 "scope": "exact",
-"thumb": "/catalogue-img/79d04a7a9d1f4860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "tvs-girling-29068131": {
 "brand": "TVS Girling",
 "images": [
 {
 "asset": "66d537317ac9",
-"bytes": 8400,
-"full": "/catalogue-img/66d537317ac94860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): 3D CGI render of a clutch master cylinder, not a product photo",
 "scope": "exact",
-"thumb": "/catalogue-img/66d537317ac94860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "tvs-girling-29196794": {
 "brand": "TVS Girling",
@@ -98969,23 +96496,6 @@
 "verified": true
 },
 "tvs-girling-29390233": {
-"brand": "TVS Girling",
-"images": [
-{
-"asset": "1902431fc201",
-"bytes": 13118,
-"full": "/catalogue-img/1902431fc2014860-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/1902431fc2014860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"tvs-girling-29390249": {
 "brand": "TVS Girling",
 "images": [
 {
@@ -101782,17 +99292,13 @@
 "images": [
 {
 "asset": "c89ba608bb1d",
-"bytes": 67366,
-"full": "/catalogue-img/c89ba608bb1d4860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Large heavy-duty round air filter pair (truck/tractor type), not a car air filter",
 "scope": "exact",
-"thumb": "/catalogue-img/c89ba608bb1d4860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-af4065pu": {
 "brand": "Uno Minda",
@@ -102025,17 +99531,13 @@
 "images": [
 {
 "asset": "ce4130e9b177",
-"bytes": 62706,
-"full": "/catalogue-img/ce4130e9b1774860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Large heavy-duty industrial air filter pair with safety element (truck/tractor type), not a car air ",
 "scope": "exact",
-"thumb": "/catalogue-img/ce4130e9b1774860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-af4186pu": {
 "brand": "Uno Minda",
@@ -102366,23 +99868,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/7d3e57a36f3a4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-br1202": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "af5bf4e859e2",
-"bytes": 16690,
-"full": "/catalogue-img/af5bf4e859e24860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/af5bf4e859e24860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -105196,17 +102681,13 @@
 "images": [
 {
 "asset": "7c5fe14a4311",
-"bytes": 39118,
-"full": "/catalogue-img/7c5fe14a43114860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Round motorcycle-style headlamp unit, not a car headlight",
 "scope": "exact",
-"thumb": "/catalogue-img/7c5fe14a43114860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-hl55001": {
 "brand": "Uno Minda",
@@ -106187,40 +103668,6 @@
 "scope": "exact",
 "verified": true
 },
-"uno-minda-hl5655m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "8b25193dd5df",
-"bytes": 29688,
-"full": "/catalogue-img/8b25193dd5df4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/8b25193dd5df4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-hl5656m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "37bcc53ee07b",
-"bytes": 51904,
-"full": "/catalogue-img/37bcc53ee07b4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/37bcc53ee07b4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "uno-minda-hl5657m": {
 "brand": "Uno Minda",
 "images": [
@@ -106646,23 +104093,6 @@
 "scope": "exact",
 "verified": true
 },
-"uno-minda-hl5698m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "3f47d492b392",
-"bytes": 25262,
-"full": "/catalogue-img/3f47d492b3924860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/3f47d492b3924860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "uno-minda-hl57001m": {
 "brand": "Uno Minda",
 "images": [
@@ -106965,23 +104395,6 @@
 "scope": "exact",
 "verified": true
 },
-"uno-minda-il70011": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "cea9aac67ad3",
-"bytes": 20814,
-"full": "/catalogue-img/cea9aac67ad34860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/cea9aac67ad34860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "uno-minda-il7047": {
 "brand": "Uno Minda",
 "images": [
@@ -106992,23 +104405,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/b045842481f84860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-il7047b": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "096a70f19fee",
-"bytes": 25664,
-"full": "/catalogue-img/096a70f19fee4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/096a70f19fee4860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -107250,23 +104646,6 @@
 "scope": "family",
 "verified": true
 },
-"uno-minda-rl324hlal": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "8c2fe27379ca",
-"bytes": 24990,
-"full": "/catalogue-img/8c2fe27379ca4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/8c2fe27379ca4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "uno-minda-rv11002r": {
 "brand": "Uno Minda",
 "images": [
@@ -107294,57 +104673,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/0a8c2eab28cd4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-rv14001r": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "940481dc2f08",
-"bytes": 24054,
-"full": "/catalogue-img/940481dc2f084860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/940481dc2f084860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-rv9004l": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "486a26aea0d1",
-"bytes": 6534,
-"full": "/catalogue-img/486a26aea0d14860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/486a26aea0d14860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-rv9004r": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "1cc21550fa1b",
-"bytes": 6672,
-"full": "/catalogue-img/1cc21550fa1b4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/1cc21550fa1b4860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -107452,40 +104780,6 @@
 }
 ],
 "scope": "family",
-"verified": true
-},
-"uno-minda-tl6127m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "33beda32a30e",
-"bytes": 30848,
-"full": "/catalogue-img/33beda32a30e4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/33beda32a30e4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-tl6128m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "3f1271980888",
-"bytes": 30104,
-"full": "/catalogue-img/3f12719808884860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/3f12719808884860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
 "verified": true
 },
 "uno-minda-tl65001": {
@@ -107872,40 +105166,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/8ce4f23fd06e4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-tl6513m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "7316ac94ebdf",
-"bytes": 22600,
-"full": "/catalogue-img/7316ac94ebdf4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/7316ac94ebdf4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-tl6514m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "75d7a067df51",
-"bytes": 23880,
-"full": "/catalogue-img/75d7a067df514860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/75d7a067df514860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -108666,51 +105926,39 @@
 "images": [
 {
 "asset": "121fd6199605",
-"bytes": 26214,
-"full": "/catalogue-img/121fd61996054860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Truck-style rectangular lamp in rubber housing; not a passenger-car tail light",
 "scope": "exact",
-"thumb": "/catalogue-img/121fd61996054860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-tl6561em": {
 "brand": "Uno Minda",
 "images": [
 {
 "asset": "650bf9bbc298",
-"bytes": 21420,
-"full": "/catalogue-img/650bf9bbc2984860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Truck-style rectangular lamp in rubber housing; not a passenger-car tail light",
 "scope": "exact",
-"thumb": "/catalogue-img/650bf9bbc2984860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-tl6562em": {
 "brand": "Uno Minda",
 "images": [
 {
 "asset": "819de2d45081",
-"bytes": 30922,
-"full": "/catalogue-img/819de2d450814860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Truck-style rectangular lamp in rubber housing; not a passenger-car tail light",
 "scope": "exact",
-"thumb": "/catalogue-img/819de2d450814860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-tl6581ma": {
 "brand": "Uno Minda",
@@ -110311,17 +107559,13 @@
 "images": [
 {
 "asset": "efc16ebbe44e",
-"bytes": 17228,
-"full": "/catalogue-img/efc16ebbe44e4860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Truck-style LED combination lamp; not a passenger-car tail light",
 "scope": "exact",
-"thumb": "/catalogue-img/efc16ebbe44e4860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-tl6701m": {
 "brand": "Uno Minda",
@@ -110367,40 +107611,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/7713499242dd4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-tl67025m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "3ee323cba6ee",
-"bytes": 19440,
-"full": "/catalogue-img/3ee323cba6ee4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/3ee323cba6ee4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"uno-minda-tl67026m": {
-"brand": "Uno Minda",
-"images": [
-{
-"asset": "f13c946343d7",
-"bytes": 33704,
-"full": "/catalogue-img/f13c946343d74860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/f13c946343d74860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -110554,17 +107764,13 @@
 "images": [
 {
 "asset": "0dcf52239e4d",
-"bytes": 16532,
-"full": "/catalogue-img/0dcf52239e4d4860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Truck-style long combination tail lamp; not a passenger-car tail light",
 "scope": "exact",
-"thumb": "/catalogue-img/0dcf52239e4d4860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-tl6721m": {
 "brand": "Uno Minda",
@@ -110584,17 +107790,13 @@
 "images": [
 {
 "asset": "91732081a1f5",
-"bytes": 15310,
-"full": "/catalogue-img/91732081a1f54860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Truck-style long combination tail lamp; not a passenger-car tail light",
 "scope": "exact",
-"thumb": "/catalogue-img/91732081a1f54860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-tl6722m": {
 "brand": "Uno Minda",
@@ -111784,17 +108986,13 @@
 "images": [
 {
 "asset": "c68128d2d588",
-"bytes": 10940,
-"full": "/catalogue-img/c68128d2d5884860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Badly cut-out wedge bulb: only wire remnants visible, product barely shown",
 "scope": "exact",
-"thumb": "/catalogue-img/c68128d2d5884860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-wdg6005": {
 "brand": "Uno Minda",
@@ -111844,17 +109042,13 @@
 "images": [
 {
 "asset": "153c3a09dbd1",
-"bytes": 19634,
-"full": "/catalogue-img/153c3a09dbd14860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Bulb badly cut out and shown inside a ghosted bag with a leftover label; unclear product",
 "scope": "exact",
-"thumb": "/catalogue-img/153c3a09dbd14860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-wdg6009": {
 "brand": "Uno Minda",
@@ -111878,17 +109072,13 @@
 "images": [
 {
 "asset": "ae4c73864cad",
-"bytes": 6652,
-"full": "/catalogue-img/ae4c73864cad4860-800.webp",
-"height": 800,
+"reason": "visual review: WRONG_TYPE (data clean-up check 2026-12-03): Badly cut-out bulb: only wire remnants visible, product barely shown",
 "scope": "exact",
-"thumb": "/catalogue-img/ae4c73864cad4860-400.webp",
-"verified": true,
-"width": 800
+"verified": false
 }
 ],
 "scope": "exact",
-"verified": true
+"verified": false
 },
 "uno-minda-wdg6015": {
 "brand": "Uno Minda",
@@ -116196,23 +113386,6 @@
 "scope": "exact",
 "verified": true
 },
-"zip-za4063": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "942bd9131096",
-"bytes": 21876,
-"full": "/catalogue-img/942bd91310964860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/942bd91310964860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "zip-za4064": {
 "brand": "ZIP",
 "images": [
@@ -116230,23 +113403,6 @@
 "scope": "exact",
 "verified": true
 },
-"zip-za4066": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "eaa05b414e48",
-"bytes": 11394,
-"full": "/catalogue-img/eaa05b414e484860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/eaa05b414e484860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "zip-za4067": {
 "brand": "ZIP",
 "images": [
@@ -116257,23 +113413,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/31c9b2598f9f4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-za4072": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "49ff96013262",
-"bytes": 15386,
-"full": "/catalogue-img/49ff960132624860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/49ff960132624860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -117841,23 +114980,6 @@
 "scope": "exact",
 "verified": true
 },
-"zip-za4452": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "1b91c5d57156",
-"bytes": 16446,
-"full": "/catalogue-img/1b91c5d571564860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/1b91c5d571564860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "zip-za4502": {
 "brand": "ZIP",
 "images": [
@@ -119244,40 +116366,6 @@
 "scope": "exact",
 "verified": true
 },
-"zip-zc6028": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "ee9f45f85de1",
-"bytes": 4656,
-"full": "/catalogue-img/ee9f45f85de14860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/ee9f45f85de14860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zc6029": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "9745e42b381a",
-"bytes": 7508,
-"full": "/catalogue-img/9745e42b381a4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/9745e42b381a4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "zip-zc6030": {
 "brand": "ZIP",
 "images": [
@@ -119407,23 +116495,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/65fe8213b6c24860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zc6038": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "2c0b26752165",
-"bytes": 8926,
-"full": "/catalogue-img/2c0b267521654860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/2c0b267521654860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -120417,23 +117488,6 @@
 "scope": "exact",
 "verified": true
 },
-"zip-zc6135": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "d4459e771373",
-"bytes": 11170,
-"full": "/catalogue-img/d4459e7713734860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/d4459e7713734860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "zip-zc6136": {
 "brand": "ZIP",
 "images": [
@@ -121226,23 +118280,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/dba991f5a1f14860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zc6601": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "4195edd2d841",
-"bytes": 41788,
-"full": "/catalogue-img/4195edd2d8414860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/4195edd2d8414860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -122610,23 +119647,6 @@
 "scope": "exact",
 "verified": true
 },
-"zip-zk8001": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "56123a9146a6",
-"bytes": 17632,
-"full": "/catalogue-img/56123a9146a64860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/56123a9146a64860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
 "zip-zk8004": {
 "brand": "ZIP",
 "images": [
@@ -122705,23 +119725,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/2fba2dfbde744860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zo0701": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "f0158d8870cf",
-"bytes": 14618,
-"full": "/catalogue-img/f0158d8870cf4860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/f0158d8870cf4860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -123658,40 +120661,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/5f69bae8ff7a4860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zo1303": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "13a4cce686c4",
-"bytes": 12514,
-"full": "/catalogue-img/13a4cce686c44860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/13a4cce686c44860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zo1304": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "56b2514214d0",
-"bytes": 16594,
-"full": "/catalogue-img/56b2514214d04860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/56b2514214d04860-400.webp",
 "verified": true,
 "width": 800
 }
@@ -125010,23 +121979,6 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/0670b3566fe14860-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "exact",
-"verified": true
-},
-"zip-zt8121": {
-"brand": "ZIP",
-"images": [
-{
-"asset": "660983176fa1",
-"bytes": 10104,
-"full": "/catalogue-img/660983176fa14860-800.webp",
-"height": 800,
-"scope": "exact",
-"thumb": "/catalogue-img/660983176fa14860-400.webp",
 "verified": true,
 "width": 800
 }
