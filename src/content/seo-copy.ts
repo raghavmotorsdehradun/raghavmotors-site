@@ -34,7 +34,7 @@ const fits = (part: string, extra = ''): Faq => ({
 
 export const categoryCopy: Record<string, CategoryCopy> = {
   batteries: {
-    intro: 'Car batteries in Dehradun from Amaron, Exide and Uno Minda, at our shop on Rajpur Road. Tell us your car and we will help you pick the right one.',
+    intro: 'Car batteries in Dehradun at our shop on Rajpur Road: mostly Amaron, Exide and Bosch, with Uno Minda and other brands on request. Tell us your car and we will help you pick the right one.',
     faqs: [
       fits('battery', ' The right battery depends on the car and its engine.'),
       { q: 'Can you change the battery for me?', a: `Yes. ${batteryService.text}` },
@@ -43,7 +43,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   'car-batteries': {
-    intro: 'Amaron, Exide and Uno Minda car batteries for cars in Dehradun. Send your car model and we will tell you which battery suits it.',
+    intro: 'Car batteries for cars in Dehradun: mostly Amaron, Exide and Bosch, with Uno Minda and other brands on request. Send your car model and we will tell you which battery suits it.',
     faqs: [
       fits('car battery', ' The right battery depends on the car and its engine.'),
       { q: 'Do you fit the new battery?', a: `Yes. ${batteryService.text}` },

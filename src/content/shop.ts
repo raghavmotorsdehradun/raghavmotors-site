@@ -46,7 +46,7 @@ export const rangeLine = 'Genuine company parts and many other brands, from budg
  */
 export const services = [
   { name: 'Accessories and car care products', slug: 'accessories', text: 'Mats, rain visors, horns and car care.', short: 'Mats, visors, horns, car care.' },
-  { name: 'Battery change and replacement', slug: 'battery-replacement', text: 'Amaron and Exide batteries, changed for you.', short: 'Amaron and Exide, fitted for you.' },
+  { name: 'Battery change and replacement', slug: 'battery-replacement', text: 'We change it for you, mostly with Amaron, Exide or Bosch, and other brands on request.', short: 'Amaron, Exide, Bosch and more, fitted for you.' },
   { name: 'Service and maintenance', slug: 'car-service', text: 'Oil and filter changes, brakes and regular servicing.', short: 'Oil, filters, brakes, servicing.' },
   { name: 'Denting and painting', slug: 'denting-painting', text: 'Dent repair and paintwork after a scrape or knock.', short: 'Dents and paint after a knock.' },
   { name: 'Roadside help', slug: 'roadside-help', text: 'A mechanic and the parts needed when your car is stuck.', short: 'Mechanic and parts on the spot.' },

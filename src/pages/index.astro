@@ -67,7 +67,7 @@ const tiles: Tile[] = [{ name: 'Jump start', text: 'Day or night, all of Dehradu
 const road = services.find((x) => /roadside/i.test(x.name));
 if (road) tiles.push({ name: road.name, text: road.short, href: routes.service(road.slug), icon: 'road', plain: true });
 if (accessories) tiles.push({ name: accessories.name, text: 'Mats, visors, horns, car care.', href: routes.category(accessories.slug), icon: 'care' });
-if (batteries) tiles.push({ name: batteries.name, text: 'Amaron and Exide, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' });
+if (batteries) tiles.push({ name: batteries.name, text: 'Amaron, Exide, Bosch and more, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' });
 for (const x of services) {
   if (x === road) continue;
   if (accessories && /accessor/i.test(x.name)) continue;
