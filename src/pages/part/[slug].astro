@@ -10,6 +10,7 @@ import ContactLink from '../../components/ContactLink.astro';
 import PartNumber from '../../components/PartNumber.astro';
 import StockLabel from '../../components/StockLabel.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import GuideLinks from '../../components/articles/GuideLinks.astro';
 import Icon from '../../components/Icon.astro';
 import ProductGallery from '../../components/product/ProductGallery.astro';
 import PartDetails from '../../components/product/PartDetails.astro';
@@ -168,6 +169,7 @@ if (p && carCounts) {
 
     <div class="wrap lower">
       <PartDetails p={p} specs={specs} linkable={linkableModels} />
+      <GuideLinks inline categories={[p.category.slug, p.parentCategory?.slug]} />
     </div>
 
     {alternatives.length > 0 && (

@@ -19,6 +19,7 @@ import ResultGrid from '../../components/listing/ResultGrid.astro';
 import Pager from '../../components/catalogue/Pager.astro';
 import RequestBox from '../../components/catalogue/RequestBox.astro';
 import Icon from '../../components/Icon.astro';
+import GuideLinks from '../../components/articles/GuideLinks.astro';
 import MyCar from '../../components/car/MyCar.astro';
 import { getData } from '../../lib/data';
 import { imageUrl } from '../../lib/config';
@@ -229,6 +230,7 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
   )}
   {copy && <p class="wrap intro">{copy.intro}</p>}
   {copy && <Faq items={copy.faqs} />}
+  <div class="wrap"><GuideLinks title={`Guides for ${category.name}`} categories={[category.slug, parent?.slug]} /></div>
 </Base>
 <style>
   .intro { padding-top: 48px; font-size: 16px; line-height: 1.55; color: var(--text-2); }

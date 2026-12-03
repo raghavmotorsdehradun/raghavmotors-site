@@ -9,9 +9,12 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
 import '../styles/type.css';
+import '../styles/scroll-fx.css';
 import '../styles/articles.css';
 import ArticlesHeader from '../components/articles/ArticlesHeader.astro';
 import ArticlesFooter from '../components/articles/ArticlesFooter.astro';
+import NavLoader from '../components/NavLoader.astro';
+import ContactLink from '../components/ContactLink.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { clip } from '../components/seo/meta';
 import { businessSchema } from '../components/seo/schema';
@@ -35,11 +38,13 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Topic key of the page, to mark it in the topics menu. */
   topic?: string;
+  /** Article pages: slim sticky WhatsApp / Call bar on phones. */
+  bar?: string;
   /** Article pages only: article:published_time / modified_time for previews. */
   published?: string;
   modified?: string;
 }
-const { settings, title, description: rawDescription, sub = '', ogImage = '/og-default.png', ogImageAlt, ogType = 'website', noindex = false, jsonLd, topic, published, modified } = Astro.props;
+const { settings, title, description: rawDescription, sub = '', ogImage = '/og-default.png', ogImageAlt, ogType = 'website', noindex = false, jsonLd, topic, bar, published, modified } = Astro.props;
 const fullTitle = title ? (`${title} | Car guides | ${settings.shop_name}`.length > 72 ? `${title} | ${settings.shop_name}` : `${title} | Car guides | ${settings.shop_name}`) : `Car guides from ${settings.shop_name}, Dehradun`;
 const description = clip(rawDescription, 158);
 const isNotFound = Astro.response.status === 404;
@@ -83,16 +88,25 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {!noindex && !isNotFound && <JsonLd data={[businessSchema(settings), ...extra]} />}
     <slot name="head" />
   </head>
-  <body class="ag">
+  <body class:list={['ag', { 'ag-has-bar': !!bar }]}>
     <a class="skip-link" href="#main">Skip to content</a>
     <ArticlesHeader settings={settings} topic={topic} />
     <main id="main">
       <slot />
     </main>
     <ArticlesFooter settings={settings} />
+    {bar && (
+      <nav class="ag-cta-bar" aria-label="Contact the shop">
+        <ContactLink channel="whatsapp" source="other" whatsapp={settings.whatsapp} text={bar} label="Need this part? Ask on WhatsApp" />
+        <ContactLink channel="call" source="other" phone={settings.phone} label="Call" />
+      </nav>
+    )}
+    <NavLoader />
     <script>
       import '../scripts/taps';
+      import '../scripts/reveal';
       import '../scripts/parallax';
+      import '../scripts/scroll-fx';
     </script>
   </body>
 </html>

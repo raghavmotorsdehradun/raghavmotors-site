@@ -21,7 +21,7 @@ const lead = feat[0];
 const side = feat.slice(1);
 const topics = TOPIC_ORDER.map((t) => ({ key: t, ...ARTICLE_TOPICS[t], count: byTopic(all, t).length })).filter((t) => t.count > 0);
 const symptoms = all.filter((a) => a.data.type === 'troubleshooting').sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 8);
-const latest = all.slice(0, 10);
+const latest = all.slice(0, 24);
 ---
 <ArticlesLayout
   settings={settings}
@@ -30,17 +30,15 @@ const latest = all.slice(0, 10);
 >
   <section class="ag-hero" data-ag-hero>
     <div class="wrap ag-hero-in">
-      <div class="ag-hero-art" aria-hidden="true" data-parallax="0.1"><CategoryArt slug="brake-disc" size={520} /></div>
       <p class="eyebrow">Car guides</p>
-      <h1>Car guides from Raghav Motors<span class="accent">,</span> Dehradun</h1>
-      <p class="ag-hero-lede">Straight answers on brakes, batteries, engine oil, cooling, tyres and the noises your car makes, written for Indian roads and the hills around Dehradun. {story.short}</p>
-      <div class="ag-hero-acts">
-        <button type="button" class="ag-search-cta" data-ag-search-open aria-haspopup="dialog"><Icon name="search" size={20} /> Search the guides</button>
-        <ul class="ag-stats" role="list">
-          <li><b>{all.length}</b> guides</li>
-          <li><b>{topics.length}</b> topics</li>
-        </ul>
-      </div>
+      <h1>Plain-English car guides<span class="accent">.</span></h1>
+      <p class="ag-hero-lede">Brakes, battery, engine oil, cooling, tyres and the noises your car makes, written for Indian roads and the hills around Dehradun. {story.short}</p>
+      <button type="button" class="ag-search-bar" data-ag-search-open aria-haspopup="dialog">
+        <Icon name="search" size={20} /><span>Search {all.length} guides: brake noise, battery, warning lights</span>
+      </button>
+      <ul class="ag-chiprow" role="list" aria-label="Topics">
+        {topics.map((t) => <li><a href={routes.articles.topic(t.key)}>{t.name}</a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -92,11 +90,27 @@ const latest = all.slice(0, 10);
   {latest.length > 0 && (
     <section class="wrap ag-section" aria-labelledby="h-latest">
       <div class="ag-head"><h2 id="h-latest" class="ag-h2">Latest guides<span class="accent">.</span></h2></div>
-      <div class="ag-list">
-        {latest.map((a) => <ArticleCard article={a} variant="row" />)}
-      </div>
+      <ul class="ag-grid" role="list" data-ag-grid data-collapsed data-stagger>
+        {latest.map((a) => <li><ArticleCard article={a} variant="mini" /></li>)}
+      </ul>
+      {latest.length > 12 && <button type="button" class="ag-showmore" data-ag-more>Show more guides ({latest.length - 12} more)</button>}
     </section>
   )}
+
+  <section class="wrap ag-section" aria-labelledby="h-shop">
+    <div class="ag-shopband">
+      <div>
+        <p class="eyebrow">At the shop</p>
+        <h2 id="h-shop">Know the part you need? Find it for your car.</h2>
+        <p>Genuine parts and parts from company-approved makers, budget to premium. We deliver in Dehradun.</p>
+      </div>
+      <div class="ag-shopband-acts">
+        <a class="btn-primary" href={routes.shop(routes.cars)}>Shop by car <Icon name="arrow-right" size={18} /></a>
+        <a class="link-arrow" href={routes.shop(routes.categories)}>Browse categories <Icon name="arrow-right" size={18} /></a>
+        <a class="link-arrow" href={routes.shop(routes.request)}>Can't find your part? Ask us <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
 
   {all.length === 0 && (
     <section class="wrap ag-section"><p class="ag-empty">The first guides are on their way. Meanwhile, ask us anything about your car on WhatsApp.</p></section>
@@ -112,3 +126,10 @@ const latest = all.slice(0, 10);
     </div>
   </section>
 </ArticlesLayout>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-ag-more]')?.addEventListener('click', (e) => {
+    document.querySelector('[data-ag-grid]')?.removeAttribute('data-collapsed');
+    (e.currentTarget as HTMLElement).remove();
+  });
+</script>

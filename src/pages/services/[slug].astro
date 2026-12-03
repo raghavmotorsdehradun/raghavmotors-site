@@ -22,6 +22,7 @@ import { serviceBySlug, faqsFor } from '../../content/service-copy';
 import { faqPage } from '../../content/seo-copy';
 import { breadcrumbSchema, serviceSchema } from '../../components/seo/schema';
 import { clip } from '../../components/seo/meta';
+import GuideLinks from '../../components/articles/GuideLinks.astro';
 
 const c = serviceBySlug(Astro.params.slug);
 if (!c) return Astro.rewrite('/404');
@@ -114,6 +115,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
     </div>
     <ServiceTiles items={others} compact />
   </section>
+  <div class="wrap"><GuideLinks shopLink={here} /></div>
 </Base>
 <style>
   /* A faint lime light from the top right, the same as the home "Also at the shop" band,

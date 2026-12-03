@@ -10,7 +10,7 @@ import { routes } from '../../lib/routes';
 
 interface Props {
   article: Article;
-  variant?: 'lead' | 'tile' | 'row';
+  variant?: 'lead' | 'tile' | 'row' | 'mini';
   /** First image on the page: load it at once. */
   eager?: boolean;
   class?: string;
@@ -18,7 +18,7 @@ interface Props {
 const { article: a, variant = 'tile', eager = false, class: cls } = Astro.props;
 const d = a.data;
 const img = heroSet(d.hero.src);
-const sizes = variant === 'lead' ? '(min-width: 1024px) 640px, 100vw' : variant === 'row' ? '(min-width: 768px) 240px, 120px' : '(min-width: 1024px) 300px, (min-width: 600px) 45vw, 80vw';
+const sizes = variant === 'lead' ? '(min-width: 1024px) 640px, 100vw' : variant === 'row' ? '(min-width: 768px) 240px, 120px' : variant === 'mini' ? '(min-width: 1024px) 260px, 50vw' : '(min-width: 1024px) 300px, (min-width: 600px) 45vw, 80vw';
 ---
 <a class:list={['ag-card', `ag-card-${variant}`, cls]} href={routes.articles.article(a.id)} data-light>
   <span class="ag-card-img">
@@ -28,9 +28,9 @@ const sizes = variant === 'lead' ? '(min-width: 1024px) 640px, 100vw' : variant 
     />
   </span>
   <span class="ag-card-body">
-    <span class="ag-card-k">{ARTICLE_TOPICS[d.topic].name}<span class="ag-dot" aria-hidden="true"></span>{TYPE_LABEL[d.type]}</span>
+    <span class="ag-card-k">{ARTICLE_TOPICS[d.topic].name}{TYPE_LABEL[d.type] !== ARTICLE_TOPICS[d.topic].name && <><span class="ag-dot" aria-hidden="true"></span>{TYPE_LABEL[d.type]}</>}</span>
     <span class="ag-card-t">{d.title}</span>
-    {variant !== 'tile' && <span class="ag-card-d">{d.description}</span>}
+    {(variant === 'lead' || variant === 'row') && <span class="ag-card-d">{d.description}</span>}
     <span class="ag-card-m">{readingMinutes(a)} min read</span>
   </span>
 </a>

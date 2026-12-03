@@ -1,0 +1,45 @@
+---
+/**
+ * Small, quiet "Guides" pointer on shop pages (category, product, services, jump start, request).
+ * Links open in a new tab and never compete with the WhatsApp / Call actions. Renders nothing when no guide fits.
+ */
+import Icon from '../Icon.astro';
+import { getArticles, guidesFor } from '../../lib/articles';
+import { routes } from '../../lib/routes';
+
+interface Props {
+  title?: string;
+  slugs?: string[];
+  shopLink?: string;
+  categories?: (string | null | undefined)[];
+  n?: number;
+  /** One line "Read: <title>" instead of a row. */
+  inline?: boolean;
+  class?: string;
+}
+const { title = 'Car guides', slugs, shopLink, categories, n = 3, inline = false, class: cls } = Astro.props;
+const list = guidesFor(await getArticles(), { slugs, shopLink, categories, n: inline ? 1 : n });
+---
+{list[0] && (inline ? (
+  <p class:list={['guide-line', cls]}>
+    <span>Read:</span>
+    <a href={routes.articles.article(list[0].id)} target="_blank" rel="noopener">{list[0].data.title}<Icon name="arrow-up-right" size={14} /></a>
+  </p>
+) : (
+  <nav class:list={['guide-row', cls]} aria-label={title}>
+    <span class="guide-k">{title}</span>
+    <ul role="list">
+      {list.map((a) => <li><a href={routes.articles.article(a.id)} target="_blank" rel="noopener"><span>{a.data.title}</span><Icon name="arrow-up-right" size={14} /></a></li>)}
+    </ul>
+  </nav>
+))}
+
+<style>
+  .guide-row { display: grid; gap: 6px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .guide-k { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .guide-row ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+  .guide-row a, .guide-line a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--text-2); font-size: 15px; text-decoration: none; }
+  .guide-row a svg, .guide-line a svg { flex-shrink: 0; color: var(--accent); }
+  .guide-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 14px 0 0; font-size: 15px; color: var(--text-muted); }
+  @media (hover: hover) { .guide-row a:hover, .guide-line a:hover { color: var(--accent); } }
+</style>

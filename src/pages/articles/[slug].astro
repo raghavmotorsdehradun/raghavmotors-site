@@ -1,16 +1,18 @@
 ---
 /**
  * One car guide. Frontmatter schema: src/content.config.ts. The layout renders the quick answer, contents,
- * "Parts for this job", the ask box, FAQ, sources and photo credit from frontmatter (never from the body).
+ * "Parts for this job", the ask box, FAQ, and photo credit (sources stay in frontmatter, never rendered) from frontmatter (never from the body).
  */
+import type { ProductSummary } from '../../lib/data/types';
 import { render } from 'astro:content';
 import ArticlesLayout from '../../layouts/ArticlesLayout.astro';
 import ArticleCard from '../../components/articles/ArticleCard.astro';
 import CategoryArt from '../../components/home/CategoryArt.astro';
 import ContactLink from '../../components/ContactLink.astro';
 import Icon from '../../components/Icon.astro';
+import PartImage from '../../components/PartImage.astro';
 import {
-  ARTICLE_TOPICS, SHOP_LINK_LABEL, TYPE_LABEL, fmtDate, getArticles, guidesAbsolute, guidesFile, heroSet, isoDate, readingMinutes, relatedTo,
+  ARTICLE_TOPICS, DIY_LEVEL, SHOP_LINK_LABEL, TYPE_LABEL, fmtDate, getArticles, guidesAbsolute, guidesFile, heroSet, isoDate, readingMinutes, relatedTo,
 } from '../../lib/articles';
 import { absoluteUrl } from '../../lib/config';
 import { getData } from '../../lib/data';
@@ -35,6 +37,12 @@ const rel = relatedTo(all, article, 4);
 const flat = tree.flatMap((c) => [{ ...c, parent: null as string | null }, ...c.children.map((k) => ({ ...k, children: [], parent: c.slug as string | null }))]);
 const parts = d.shopCategories.map((s) => flat.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
 const shopLink = d.shopLink ? { href: routes.shop(d.shopLink), label: SHOP_LINK_LABEL[d.shopLink] ?? 'More at the shop' } : null;
+// "Shop this part": 2 to 4 real products from the article's categories, taken in turn so each category shows
+const found = await Promise.all(parts.map((c) => getData().listProducts({ categoryId: c.id, limit: 4 }).then((r) => r.items).catch((): ProductSummary[] => [])));
+const shopCards: ProductSummary[] = [];
+for (let i = 0; i < 4; i++) for (const list of found) { const x = list[i]; if (x && shopCards.length < 4 && !shopCards.some((y) => y.id === x.id)) shopCards.push(x); }
+const shopMore = parts.filter((_, i) => (found[i]?.length ?? 0) > 0).slice(0, 2);
+const WA_BAR = `Hi, I'm reading your guide '${d.title}' and need the right part for my car: `;
 const WA = `Hi, I read your guide '${d.title}' and have a question: `;
 
 const sub = `/${article.id}`;
@@ -74,28 +82,28 @@ const ld = [
   published={d.published.toISOString()}
   modified={(d.updated ?? d.published).toISOString()}
   jsonLd={ld}
+  bar={WA_BAR}
 >
   <article>
-    <header class="wrap ag-art-head">
-      <nav aria-label="Breadcrumb"><ol class="ag-crumbs"><li><a href={routes.articles.home()}>Car guides</a></li><li><a href={routes.articles.topic(d.topic)}>{topic.name}</a></li></ol></nav>
-      <p class="ag-kicker"><a href={routes.articles.topic(d.topic)}>{topic.name}</a><span class="ag-dot" aria-hidden="true"></span><span>{TYPE_LABEL[d.type]}</span></p>
-      <h1>{d.title}</h1>
-      <ul class="ag-meta" role="list">
-        {d.difficulty && <li><b>{d.difficulty}</b></li>}
-        <li>{minutes} min read</li>
-        <li>Published <time datetime={isoDate(d.published)}>{fmtDate(d.published)}</time></li>
-        {d.updated && <li>Updated <time datetime={isoDate(d.updated)}>{fmtDate(d.updated)}</time></li>}
-      </ul>
-    </header>
-
-    <div class="wrap">
+    <header class="wrap ag-art-head" data-ag-head>
+      <div class="ag-art-text">
+        <nav aria-label="Breadcrumb"><ol class="ag-crumbs"><li><a href={routes.articles.home()}>Car guides</a></li><li><a href={routes.articles.topic(d.topic)}>{topic.name}</a></li></ol></nav>
+        <p class="ag-kicker"><a href={routes.articles.topic(d.topic)}>{topic.name}</a>{TYPE_LABEL[d.type] !== topic.name && <><span class="ag-dot" aria-hidden="true"></span><span>{TYPE_LABEL[d.type]}</span></>}</p>
+        <h1>{d.title}</h1>
+        <ul class="ag-meta" role="list">
+          {d.difficulty && <li><b>DIY level: {DIY_LEVEL[d.difficulty] ?? d.difficulty}</b></li>}
+          <li>{minutes} min read</li>
+          <li>Published <time datetime={isoDate(d.published)}>{fmtDate(d.published)}</time></li>
+          {d.updated && <li>Updated <time datetime={isoDate(d.updated)}>{fmtDate(d.updated)}</time></li>}
+        </ul>
+      </div>
       <figure class="ag-hero-fig">
         <div class="ag-hero-frame">
-          <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 1296px) 1240px, 100vw" width="1200" height="800" alt={d.hero.alt} fetchpriority="high" decoding="async" />
+          <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 1000px) 440px, calc(100vw - 32px)" width="1200" height="800" alt={d.hero.alt} fetchpriority="high" decoding="async" />
         </div>
         {d.hero.caption && <figcaption class="ag-credit">{d.hero.caption}</figcaption>}
       </figure>
-    </div>
+    </header>
 
     <div class="wrap ag-layout">
       <div class="ag-main">
@@ -105,13 +113,37 @@ const ld = [
         </section>
 
         {toc.length >= 3 && (
-          <details class="ag-toc-m ag-toc">
+          <details class="ag-toc-m ag-toc" open>
             <summary>In this guide <Icon name="chevron-down" size={18} /></summary>
             <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </details>
         )}
 
         <div class="ag-prose" data-ag-prose><Content /></div>
+
+        {shopCards.length > 0 && (
+          <aside class="ag-buy" data-ag-shop aria-labelledby="h-shop">
+            <div class="ag-shop-head">
+              <h2 id="h-shop">Shop this part</h2>
+              <span>Real parts from the shop</span>
+            </div>
+            <ul class="ag-shop-grid" role="list">
+              {shopCards.map((p) => (
+                <li>
+                  <a href={routes.shop(routes.product(p.slug))}>
+                    <PartImage image={p.thumb} sizes="(min-width: 700px) 160px, 45vw" />
+                    <span class="ag-shop-n">{p.name}</span>
+                    {p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase()) && <span class="ag-shop-b">{p.brand}</span>}
+                    <span class="ag-shop-v">View part <Icon name="arrow-right" size={14} /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="ag-shop-all">
+              {shopMore.map((c) => <a class="link-arrow" href={routes.shop(routes.category(c.slug))}>See all {c.name.toLowerCase()} <Icon name="arrow-right" size={16} /></a>)}
+            </p>
+          </aside>
+        )}
 
         {parts.length > 0 && (
           <section class="ag-block" aria-labelledby="h-parts">
@@ -127,14 +159,21 @@ const ld = [
                 </li>
               ))}
             </ul>
-            {shopLink && <a class="ag-shoplink" href={shopLink.href}><span>{shopLink.label}</span><Icon name="arrow-right" size={18} /></a>}
           </section>
         )}
-        {parts.length === 0 && shopLink && (
-          <section class="ag-block" aria-label="At the shop">
-            <a class="ag-shoplink" href={shopLink.href}><span>{shopLink.label}</span><Icon name="arrow-right" size={18} /></a>
-          </section>
+        {shopLink && (
+          <a class="ag-shoplink" href={shopLink.href}>
+            <span class="ag-shoplink-t"><b>{shopLink.label}</b><small>At the shop on Rajpur Road, Dehradun</small></span>
+            <Icon name="arrow-right" size={20} />
+          </a>
         )}
+
+        <section class="ag-block" aria-labelledby="h-faq">
+          <h2 id="h-faq">Common questions</h2>
+          <div class="ag-faq">
+            {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </div>
+        </section>
 
         <section class="ag-block ag-ask" aria-labelledby="h-ask">
           <h2 id="h-ask">Still not sure? Ask us.</h2>
@@ -145,20 +184,7 @@ const ld = [
           </div>
         </section>
 
-        <section class="ag-block" aria-labelledby="h-faq">
-          <h2 id="h-faq">Common questions</h2>
-          <div class="ag-faq">
-            {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-          </div>
-        </section>
-
-        <section class="ag-block" aria-labelledby="h-src">
-          <h2 id="h-src">Sources</h2>
-          <ol class="ag-sources">
-            {d.sources.map((s) => <li><span><a href={s.url} target="_blank" rel="nofollow noopener">{s.title}</a>, {s.publisher}</span></li>)}
-          </ol>
-          <p class="ag-credit">Photo: {d.hero.credit}, {d.hero.license}, <a href={d.hero.sourceUrl} target="_blank" rel="nofollow noopener">source</a>.</p>
-        </section>
+        <p class="ag-credit">Photo: {d.hero.credit}, {d.hero.license}, <a href={d.hero.sourceUrl} target="_blank" rel="nofollow noopener">source</a>.</p>
       </div>
 
       {toc.length >= 3 && (
@@ -181,6 +207,26 @@ const ld = [
 </ArticlesLayout>
 
 <script>
+  // "Shop this part" sits after the second section of the text (it stays after the text without JS).
+  const shop = document.querySelector<HTMLElement>('[data-ag-shop]');
+  const proseEl = document.querySelector<HTMLElement>('[data-ag-prose]');
+  if (shop && proseEl) {
+    const h2s = proseEl.querySelectorAll<HTMLElement>(':scope > h2');
+    const third = h2s[2];
+    if (third) third.before(shop); else if (h2s.length === 2) proseEl.append(shop);
+  }
+  // Gentle reveal: blocks of the text that start below the fold rise in as they arrive (opacity/transform only).
+  if (proseEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vh = innerHeight;
+    const io2 = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('ag-in'); io2.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    proseEl.querySelectorAll<HTMLElement>(':scope > :is(p, ul, ol, table, figure, blockquote, h3, h2)').forEach((el) => {
+      if (el.getBoundingClientRect().top < vh) { el.classList.add('ag-in'); return; }
+      if (el.tagName !== 'H2') el.classList.add('ag-pre');
+      io2.observe(el);
+    });
+  }
   // Contents: mark the section being read. Images with a title get it as a caption (credit line).
   const prose = document.querySelector<HTMLElement>('[data-ag-prose]');
   if (prose) {

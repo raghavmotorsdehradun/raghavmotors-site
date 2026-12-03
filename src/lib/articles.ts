@@ -93,3 +93,35 @@ export function searchRows(all: Article[], href: (slug: string) => string) {
     u: href(a.id),
   }));
 }
+
+/** Plain DIY label for the frontmatter difficulty. */
+export const DIY_LEVEL: Record<string, string> = {
+  'Anyone can check': 'Easy',
+  'Basic tools': 'Basic tools',
+  'Workshop job': 'Workshop job',
+};
+
+/**
+ * Guides that fit a main-site page, for the small "Guides" pointers on shop pages.
+ * Order: explicit slugs, then articles whose shopLink is `shopLink`, then articles sharing a shopCategory,
+ * then (when a category slug is the drawing of a guides topic) that topic's newest guides.
+ */
+export function guidesFor(
+  all: Article[],
+  opts: { slugs?: string[]; shopLink?: string; categories?: (string | null | undefined)[]; n?: number },
+): Article[] {
+  const n = opts.n ?? 3;
+  const out: Article[] = [];
+  const add = (a?: Article) => { if (a && !out.includes(a)) out.push(a); };
+  for (const s of opts.slugs ?? []) add(all.find((a) => a.id === s));
+  if (opts.shopLink) all.filter((a) => a.data.shopLink === opts.shopLink).forEach(add);
+  const cats = (opts.categories ?? []).filter((c): c is string => !!c);
+  if (cats.length) {
+    for (const c of cats) all.filter((a) => a.data.shopCategories.includes(c)).forEach(add);
+    for (const c of cats) {
+      const t = (Object.keys(ARTICLE_TOPICS) as ArticleTopic[]).find((k) => ARTICLE_TOPICS[k].art === c);
+      if (t) all.filter((a) => a.data.topic === t).forEach(add);
+    }
+  }
+  return out.slice(0, n);
+}

@@ -21,6 +21,7 @@ import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 import { jumpStartSchema } from '../components/seo/schema';
 import Faq from '../components/seo/Faq.astro';
+import GuideLinks from '../components/articles/GuideLinks.astro';
 import { faqPage, type Faq as FaqItem } from '../content/seo-copy';
 
 const data = getData();
@@ -159,6 +160,7 @@ const faqs: FaqItem[] = [
     </form>
   </div>
   <Faq items={faqs} split="1.15fr 1fr" />
+  <div class="wrap"><GuideLinks slugs={['how-to-jump-start-car', 'car-wont-start']} shopLink="/jump-start" n={2} /></div>
   <script>import '../scripts/jump-start';</script>
 </Base>
 <style>

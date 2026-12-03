@@ -16,6 +16,7 @@ import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { getData } from '../lib/data';
 import { altPhone, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
+import GuideLinks from '../components/articles/GuideLinks.astro';
 import { waHref } from '../lib/whatsapp';
 
 const data = getData();
@@ -107,6 +108,7 @@ const alt = altPhone(settings);
       </div>
     </form>
   </div>
+  <div class="wrap"><GuideLinks slugs={['find-right-part-number']} shopLink="/request" n={2} /></div>
   <script>import '../scripts/request-form';</script>
 </Base>
 <style>
