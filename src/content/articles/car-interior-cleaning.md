@@ -93,6 +93,28 @@ Most smells have a cause. Mask the cause and it comes back.
 
 After cleaning, a light interior spray or one small freshener is enough. See our guide on air fresheners for how to choose.
 
+## How do you clean the steering wheel, seatbelts and headliner?
+
+Wipe the steering wheel with a barely damp microfibre cloth and a mild cleaner. Hands leave oil and sweat, so the rim gets slick if it is not cleaned, and a rinse with a clean damp cloth removes the residue. Do not use polish that leaves a slippery finish.
+
+Seatbelts can be cleaned with mild soapy water and a soft brush. Pull the belt fully out, clip it so it does not retract, scrub lightly and let it dry completely before it goes back in. Avoid bleach and strong solvents, because they can weaken the webbing.
+
+The headliner, the fabric ceiling, is usually stuck on with glue that fails when soaked. Dab marks with a barely damp cloth or a little foam from the cleaner, never soak it or scrub hard.
+
+## What should you be careful about with modern seats and screens?
+
+- Some front seats have sensors that tell the airbag system whether someone is sitting there. Do not soak those seats, and keep liquids away from seat-mounted switches and wiring under the seat.
+- Touchscreens and instrument clusters often have coatings. Many makers advise a dry or slightly damp microfibre cloth and no strong or alcohol-heavy cleaners. Check your owner's manual.
+- Hand sanitiser and alcohol wipes can dull or discolour some plastics and leather. If your hands are wet with sanitiser, let it dry before touching the dashboard.
+
+## How do you clean the AC vents and cabin filter?
+
+Vents collect dust that blows back into the cabin. Use a soft brush and the crevice tool of the vacuum to clean the louvres. A dirty cabin filter makes the airflow weak and brings a musty smell. It is usually behind the glovebox, and your manual shows how to reach it. Replace it at the interval your manual gives, and sooner if you drive in dusty or polluted traffic. See our guide on air filters if you want to know the difference between cabin and engine air filters.
+
+## How do you handle children, pets and food spills?
+
+Child seats leave marks and crumbs, and spilled milk turns sour fast in a warm car, so tackle it quickly. Blot, then clean with upholstery cleaner and dry fully, with the doors open if possible. A waterproof seat protector under a child seat saves the upholstery, but check it does not block the seatbelt path or the child seat's fitting instructions. Pet hair weaves into carpet. A rubber glove or a damp rubber squeegee pulled across the fabric gathers it, followed by the vacuum.
+
 ## How is interior care different in India?
 
 Dust is constant, so wipe and vacuum more often than the books assume. In the monsoon, wet shoes and umbrellas bring water into the cabin. Rubber or deep-tray mats keep carpet dry, and a spare towel in the boot helps. Plastic dashboards also take a beating from the sun in summer, so a sunshade and a quick wipe to remove dust helps prevent cracks. In Dehradun, mud from hill trips gets into footwells, so shake out and vacuum before it dries and hardens. If you are in Dehradun, we can help you pick floor mats and cleaners that suit your car.

@@ -43,7 +43,7 @@ sources:
 
 The music system that came with the car is often the least impressive part of it. Speakers are small and thin, the head unit is basic, and the sound goes flat and harsh as soon as you turn it up. Many owners reach the same decision after a long drive: it is time to upgrade.
 
-The trouble is where to start. A better head unit does not fix poor speakers, an amplifier does not help if the speakers are cheap, and a big subwoofer in a car with weak wiring can cause electrical trouble.
+The trouble is where to start. A better head unit does not fix poor speakers, an amplifier does not help if the speakers are poor, and a big subwoofer in a car with weak wiring can cause electrical trouble.
 
 This guide explains what to upgrade first, how to match the parts, what fits your car, and which jobs should go to a professional installer.
 
@@ -66,7 +66,7 @@ If your car has an integrated stereo that also handles the climate controls, tri
 | Speakers | Turn the signal into sound | Fit, power handling and type matter |
 | Amplifier | Boosts the signal to drive speakers properly | Needs correct wiring, fuse and a good ground |
 | Subwoofer | Produces low bass | Needs a box and its own amplifier |
-| Wiring and adapters | Link everything to the car | Cheap wiring is a common source of trouble |
+| Wiring and adapters | Link everything to the car | Thin or poor-quality wiring is a common source of trouble |
 | Sound-deadening | Reduces rattles from doors and panels | Often makes a big difference |
 
 ## How do you choose speakers?
@@ -100,7 +100,35 @@ A pair of coaxial speakers that fit the existing openings is a reasonable aftern
 
 ## What suits Indian conditions?
 
-Heat, dust and rough roads are hard on car electronics. Look for a head unit with a display that stays readable in bright sunlight. Door panels may rattle on bad roads, so sound-deadening helps. If you are in Dehradun, we can check what speakers and units are available for your car's make and model, and which sizes your doors and dashboard take.
+Heat, dust and rough roads are hard on car electronics. Look for a head unit with a display that stays readable in bright sunlight. Door panels may rattle on bad roads, so sound-deadening helps. If you are in Dehradun, we can help you work out which speaker sizes and dashboard slot your car's make and model take.
+
+## How do phones connect to a new head unit?
+
+Most units offer Bluetooth for calls and music, and a USB port for charging and wired phone mirroring. Some support wired or wireless Android Auto or Apple CarPlay. Check which your phone supports, and whether the unit needs a separate microphone, since a poor microphone position makes calls hard to hear on a noisy road. Wired mirroring is generally more reliable than wireless, and wireless connections drain the phone faster.
+
+## Will a new head unit work with the car's own features?
+
+On many modern cars the stereo is wired into the car's electronics through a data network, and removing it can disturb the steering wheel controls, parking sensors, reverse camera, climate display or warning chimes. An installer can use adapters to keep some of these, but not always all. Ask the installer exactly which features will survive before you agree to the swap. If your car is under warranty, ask the carmaker's service centre how an aftermarket stereo or wiring affects the warranty on the electrical system, and keep a record of the answer.
+
+## How does the speaker size vary between cars?
+
+Speaker sizes differ between models, and sometimes between front and rear doors on the same car. Common front sizes are round units of roughly 5 to 6.5 inches, with smaller tweeters in some dashboards. Do not buy on a guess. Measure the opening, the mounting hole spacing and the depth available behind the grille, or look at the existing speaker's markings. An installer or parts seller who knows your car can usually confirm the size, but check yourself with the door panel off.
+
+## What can you do about rattles and road noise?
+
+Better speakers often reveal rattles that the old ones masked. A few layers of sound-deadening material on the door skin behind the speaker, a foam ring around the speaker frame and tight door panel clips cure most of it. This is a simple fix for a lot of annoying noise. Do not stuff material where it can block the window mechanism, drain holes or the airbag wiring inside the door.
+
+## How do you set up the sound afterwards?
+
+- Start with the bass and treble controls flat and the loudness setting off.
+- Use a song you know well, played from a good quality source rather than a low quality stream.
+- Adjust the balance and fade so the sound is centred on the driver's seat, not on one door.
+- If your head unit has an equaliser, raise or cut one band at a time and leave the changes small.
+- Set the volume so that you can still hear horns, sirens and the engine. Loud music for long hours also tires you on a long drive.
+
+## What should you remember about safety and rules?
+
+A screen that plays video is for use when the car is stationary. Do not watch video while driving, and set your route and playlist before you move off. Loud systems can cause problems with traffic rules and with neighbours, so check what your RTO or local police allow for noise and modifications. Ask your insurer whether they need to be told about a major accessory fitted to the car.
 
 ## What mistakes should you avoid?
 
@@ -113,7 +141,7 @@ Heat, dust and rough roads are hard on car electronics. Look for a head unit wit
 
 ## Quick checklist
 
-- Decide the upgrade order and budget in steps.
+- Decide the upgrade order and do it in steps.
 - Measure the speaker openings and the dashboard slot.
 - Match power ratings.
 - Plan for adapters and steering-wheel controls.

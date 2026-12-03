@@ -76,7 +76,7 @@ Also check:
 | Genuine leather | Premium feel, long-lasting if looked after | Needs conditioning, hot in summer, special care |
 | Neoprene or similar | Water-resistant, grippy | Can be warm, check fit |
 | Cooling or ventilated covers (mesh, bead, gel) | Allow airflow | Fit and durability vary |
-| Towel or cloth wraps | Cheap and washable | Slide and may block safety features, not for airbag seats |
+| Towel or cloth wraps | Washable | Slide and may block safety features, not for airbag seats |
 
 Heat matters in India. In strong sun, dark leatherette can become uncomfortably hot, while breathable fabrics stay cooler. A sunshade and shade parking make a bigger difference than the material.
 
@@ -103,6 +103,49 @@ Seat covers and protective mats under a child seat can make it slide. Some child
 - Condition real leather as recommended.
 - Check stitching and fixings every few months.
 - Remove covers and look at the original seats now and then for damp or mould, especially after the monsoon.
+
+## Which seat features can covers interfere with?
+
+Seats are more than cushions. Depending on the car, they may contain:
+
+- **Side airbags** in the outer edge of the seatback.
+- **Occupant sensors** in the cushion, which tell the airbag system whether the seat is occupied or whether a small passenger is sitting there. A thick or tight cover, or a pad underneath, can change what the sensor reads.
+- **Seat belt reminder sensors** with the same sensitivity to padding.
+- **Heating elements and ventilation** in some higher models.
+- **Memory seat and power seat wiring** under the seat, which must not be pinched.
+- **ISOFIX anchor points** at the base of the rear seat, which must stay accessible for a child seat.
+
+Ask the cover maker or fitter in writing whether the cover is designed for your car's seat type, and keep that answer. If a warning light comes on after fitting, remove the cover and have the car checked.
+
+## What should you ask the seller about airbag compatibility?
+
+"Airbag compatible" on a box does not tell you how the claim was tested. Questions worth asking:
+
+1. Which exact car model and years is the cover made for?
+2. Is there a tear-away seam or a special stitching panel at the airbag point, and where is it?
+3. Has the maker tested the cover with the airbag deploying, and can they say so in writing?
+4. Does the cover use any stitching or material that could resist the airbag?
+5. Will the seller fit the cover, and is there a return option if a warning light comes on?
+
+Be cautious of covers that say "universal" and "airbag safe" together. A seat cover cannot be compatible with an airbag seat unless it was designed for that seat. Do not ask a tailor to stitch over the airbag seam, and never cut or re-sew the factory upholstery.
+
+## How are covers fitted, and what should a good fitting look like?
+
+1. Remove the headrests, and any plastic trim that holds the seat upholstery edge.
+2. Fit the cover over the seatback and the cushion, smooth out wrinkles and pull the straps under the seat without trapping wiring.
+3. Hook the elastic fixings carefully. Do not force them through the seat belt buckle channel.
+4. Refit the headrests and check they lock at each height.
+5. Sit in the seat, adjust it fully, fasten the belt, and make sure the belt buckle, the seat controls and the rear seat release all work.
+
+A cover that bunches, wrinkles or slides when you get in and out is not fitted correctly or is the wrong size. Refit it or replace it.
+
+## How do heat and the Indian climate affect covers?
+
+Direct sun can make dark leatherette very hot, and stitching and surfaces age faster outdoors. A windscreen sunshade and shade parking help the covers last. In humid weather, a damp seat under a non-breathable cover can grow mould, so dry the seat after a wet drive and lift the cover now and then. Wash fabric covers on a dry day so they dry completely. In the monsoon, a muddy shoe or a wet umbrella can leave the cover and the seat damp, so keep a towel in the car and wipe the surface after a wet journey.
+
+## Will seat covers affect the car's resale?
+
+A clean, unmarked original seat under a cover helps resale, while a stained one is a negative. Removable covers that preserve the seat are usually a plus. If the cover has been stitched over or glued to the original seat, a buyer may think something has been hidden. Keep any receipt for covers designed for your seats, and keep the original fixings.
 
 ## Should you use seat covers at all?
 

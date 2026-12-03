@@ -104,6 +104,49 @@ If you cover a car daily, the cover itself gets dusty, and putting it on and tak
 
 Strong sun, dust and heavy monsoon rain are the main reasons to cover a car in India. In summer, a reflective, breathable cover reduces heat and protects the dashboard and paint from UV. In the monsoon, a water-resistant breathable cover helps, but check regularly for damp, because the humid weather means moisture gets trapped. Under trees, bird droppings and sap are a danger to paint and a cover helps there. In windy hill areas, a loose cover will flap, so straps matter. If you are in Dehradun, we can help you choose a cover that fits your car's size and shape.
 
+## How do cover fabrics compare?
+
+Makers use many materials, and names differ between sellers, so judge a cover by how it behaves rather than the label.
+
+| Feature | What to look for | Why it matters |
+|---|---|---|
+| Breathability | Fabric that lets moisture escape, not a plastic-coated sheet | Stops condensation sitting on the paint |
+| Water resistance | Sheds rain without being fully sealed | Keeps the car dry in showers without trapping damp |
+| UV resistance | Stated as UV-treated, with a lighter colour or reflective face | Slows fabric breakdown and keeps the cabin cooler |
+| Lining | Soft, brushed or fleece-like inside | Avoids scratching the paint |
+| Seams and hems | Stitched and finished neatly, with elastic at the front and rear | Better fit and fewer tears |
+| Fixings | Straps under the car, gust ties or buckles | Prevents flapping in wind |
+| Pockets | Mirror pockets, and an antenna slot if your car has one | A closer fit and less pressure on the mirrors |
+
+Ask the seller to show the cover rather than relying on a description, and ask for the care instructions in writing. A cover that smells strongly of chemicals when new needs to be aired outside first.
+
+## How do you fit a cover correctly?
+
+1. Wash and dry the car, or at least wipe off loose dust. Wait until the car is cool.
+2. Fold back the aerial or remove it if it is removable.
+3. Unfold the cover next to the car with the inside facing the paint, and lift it over the roof from the front or back.
+4. Pull it down on all sides, seat the mirror pockets, and tuck the hem under the bumpers.
+5. Fasten the straps under the car, and check there are no loose flaps.
+6. To remove it, fold it from the sides into the middle, then roll it, so the dirty outer face stays on the outside and does not touch the paint.
+
+Two people make this easier and safer for a larger car. Do not drag the cover across the paint, and avoid pulling it over sharp roof rails or roof antennas.
+
+## Is a cover a theft deterrent?
+
+Not really. A cover hides the car from a casual look, but it does not stop a determined thief and can be removed quickly. Some covers have grommets to run a lock cable through, which stops the cover being whipped off by wind or passers-by. For security, use proper locks and parking in a safe place.
+
+## What are the alternatives?
+
+- Covered or basement parking is better than any cover.
+- A windscreen sunshade and a dashboard cover reduce interior heat and fading only.
+- A car shade net or a shed roof gives shade while allowing airflow.
+- A wax or sealant coat and regular washing protect paint without any need to take anything on and off.
+- Parking away from trees avoids sap and droppings but not UV, so a mixed approach works best.
+
+## What if the cover and the car do not get along?
+
+If you see dull marks or fine scratches after using a cover, the cause is usually dirt under it, a rough lining or too loose a fit. Wash the car, wash or replace the cover, and try again with a snugger fit. If the paint has a new coating or film, check the care instructions of your installer before you use a cover. If you see rust spots where the cover touches, or the paint feels tacky or damp, stop using it, dry the car properly and look for the cause, which is usually trapped moisture.
+
 ## Do you really need one?
 
 If you have covered parking, you may not. If your car sits outdoors for days at a time, especially under trees or in strong sun, a good cover is worth considering. Shade, careful washing and a coat of wax or sealant also help. See our guide on wax, polish and ceramic coating.

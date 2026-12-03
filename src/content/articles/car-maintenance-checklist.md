@@ -44,7 +44,7 @@ sources:
 
 Most car trouble does not arrive without warning. A tyre looks a little flat, the coolant level creeps down, or a wiper starts to smear in the first rain. These signs show up days or weeks before a breakdown, and most owners only notice them when they stop looking.
 
-A routine does not need to be long. Checking the same few things at fixed intervals, weekly, monthly and at every service, is the cheapest way to catch faults while they are still small and cheap to fix.
+A routine does not need to be long. Checking the same few things at fixed intervals, weekly, monthly and at every service, is the simplest way to catch faults while they are still small and easy to fix.
 
 This guide explains what to look at each week and each month, what to leave to the workshop at every service, and how Indian and hill driving changes the routine.
 
@@ -95,6 +95,36 @@ Brake fluid and coolant are changed on a time basis as well as by distance. Some
 Your car probably works harder than the manual's "normal" case. Stop-start traffic, dust, potholes, speed breakers, heat in summer and heavy rain make most Indian driving fall under the "severe" conditions that many makers describe in their manuals. If you drive up to Mussoorie or on the Rishikesh and Uttarkashi roads, long climbs and descents add heat to the engine, coolant, brakes and clutch.
 
 In practice this means checking the air filter and tyres more often than the minimum, keeping an eye on brake pad thickness before the hills, and not stretching an oil change to the last kilometre. If you are in Dehradun, we can check the part number for your car when you are ready to replace any of the items above.
+
+## What should you check before each season?
+
+Dehradun and the hills push a car through three quite different seasons, and a short seasonal check on top of the routine saves surprises.
+
+| Season | Extra checks |
+|---|---|
+| Before the monsoon | Wiper blades, tyre tread, all lights, brakes, door and sunroof seals, cabin drain holes |
+| Before summer | Battery test, coolant level, radiator and hoses, AC cooling, tyre pressure |
+| Before winter | Battery load test, coolant condition, wipers and washer fluid, demister, jump starter in the boot |
+| Before a hill or highway trip | Brake pads and fluid, tyres including the spare, fuel, documents |
+
+## Why should you keep a simple log?
+
+A small notebook or a note in your phone does more than most owners expect. Write down the date and odometer reading of each service, each tyre change, each battery replacement and any repair. Note the oil grade used. When something goes wrong you can say when it was last done, and a record of regular care helps when you sell the car. It also stops you from repeating work that was done recently.
+
+## What do the dashboard lights mean for your routine?
+
+Treat the dashboard as a free inspection. All the lights should come on briefly when you switch on the ignition and then go out. A light that stays on, or comes on while driving, needs attention. Red lights, such as oil pressure, brake system, battery charging and engine temperature, mean stop safely and get help. Amber lights, such as the engine management light or ABS, mean the car needs a check soon, and you should not ignore them for weeks. Your manual has a page that explains each symbol for your car.
+
+## Does tyre rotation belong in the routine?
+
+Many makers suggest rotating or at least checking wheel alignment and balance at intervals in the service book, because front and rear tyres wear differently. Pothole damage and hitting kerbs can knock the alignment out, which shows up as a steering wheel that is off-centre or a car that pulls to one side. If you notice either, have the alignment checked rather than waiting for the tyres to wear unevenly. Follow your manual on whether rotation suits your car, since some cars have different sizes front and rear.
+
+## How do you keep the battery healthy between services?
+
+- Keep the terminals clean and tight, and check that the battery sits firmly in its tray.
+- Avoid running the music and AC for long periods with the engine off.
+- Note slow cranking, dim lights at idle or a clicking sound when you turn the key. These are early signs, and a test at a workshop gives a clear answer.
+- If the car is parked for long stretches, a drive of at least 15 to 20 minutes every week or two keeps the battery topped up.
 
 ## What mistakes do owners make?
 

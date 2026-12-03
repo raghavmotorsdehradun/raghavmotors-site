@@ -66,7 +66,7 @@ This guide explains what goes wrong when a car sits, how to prepare it for weeks
 
 ## How long can a car stand without preparation?
 
-A car will usually cope with about a month, and some sources say up to three months, without special preparation. Beyond that, and for older cars, follow the steps below. If you will be away for more than six months, think of paid storage or a thorough preparation, including changing the oil, filter and coolant.
+A car will usually cope with about a month, and some sources say up to three months, without special preparation. Beyond that, and for older cars, follow the steps below. If you will be away for more than six months, think of a proper storage facility or a thorough preparation, including changing the oil, filter and coolant.
 
 ## How do you prepare a car for storage?
 
@@ -101,6 +101,36 @@ Not really. A few minutes of idling does not fully recharge the battery or burn 
 ## What does this mean in Dehradun and the hills?
 
 The monsoon is the main enemy of a parked car in this region. Damp builds up in the cabin, mould appears on seats, and rats move into engine bays in the cooler months. If the car will be left through the rains, a dry covered parking spot and a moisture absorber matter more than a shiny cover. In cold winter nights at higher places, the battery drains faster, so a maintainer or a periodic drive helps. Ask a neighbour or a family member to run the car on a drive now and then if you will be away. If you are in Dehradun, we can check the part number for a new battery or a cover for your car.
+
+## What should you do for different lengths of time?
+
+| How long | What to do |
+|---|---|
+| Up to 2 weeks | Usually nothing special. Lock it, make sure no lights are left on, and park it clean and dry |
+| 2 to 6 weeks | Fill the tank, check tyre pressures, and have someone start and drive it for at least 15 minutes if possible |
+| 6 weeks to 3 months | Add a battery maintainer (or follow the battery steps above), cover it, protect against rodents and damp |
+| Over 3 months | Full preparation, a fresh oil change if due, a thorough pest check, and a proper inspection before it returns to the road |
+
+## What else is easy to forget?
+
+- **Wipers.** Rubber blades stick to the glass and tear. Wipe them clean and, if you will be away for months, lift them off the glass or put a thin cloth under them.
+- **Key fob battery and immobiliser.** If the car has not been unlocked for a long time, the remote battery may be flat too. Know where the mechanical key is.
+- **Air conditioning.** Run the AC for a few minutes during the occasional drive. This circulates the oil in the system and keeps seals supple. If the AC smells after a long rest, see our guide on AC smells.
+- **Documents.** A parked car still needs a valid insurance policy and a valid pollution certificate for the day you take it out again. Check the dates before you leave, and ask your insurer how your policy treats a car that is not being driven, as the terms differ.
+- **Fuel type.** Petrol left for many months can go stale and form gum. Diesel can pick up water and grow microbes in the tank, which clog filters. Fresh fuel and a full tank help either way, and a workshop can advise if the car has stood for a very long time.
+- **Parking brake.** In a parked automatic, select P and use wheel chocks if the ground slopes, rather than relying on P alone.
+
+## Can someone else look after the car while you are away?
+
+Yes, and it is the best protection. Give a trusted person the keys, show them how to start and drive it, and ask them to take it on a proper 15 to 20 minute drive every two weeks. Ask them to check the tyre pressures and look for pests at the same time. A written note with the key points helps: the fuel type, the tyre pressures, where the jump starter or the battery maintainer is kept and the number to call if something goes wrong. If nobody is available, put in the preparation steps above and plan on a longer check when you return.
+
+## What is different for petrol, diesel and CNG cars?
+
+All three suffer from battery drain and tyre flat spots. A CNG car also has a cylinder with its own periodic inspection and a regulator that may behave differently after a long stand, so tell the workshop that the car stood for months before you restart it. A diesel car may need priming or longer cranking, and it relies more on a healthy battery for glow plugs and starting. If your car is a hybrid, the small 12 V battery that runs the electronics can be flat even when the main battery is fine, so check its health first. Always read your owner's manual for the correct jump start points on these models.
+
+## What should you do after the first drive?
+
+Do not stop thinking about it after the car has started and moved. Over the next few days, watch the oil pressure and battery lights, any temperature climbing, any noise from the wheels or the AC and any change in the brake pedal. Look under the car after it has been parked overnight. If everything is quiet, book a service, which is a good idea whenever a car has stood for a long time, since fluids and filters age even when you do not drive.
 
 ## What mistakes should you avoid?
 

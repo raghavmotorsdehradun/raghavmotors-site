@@ -124,6 +124,10 @@ Tinted film does reduce heat and glare, but dark films on glass are restricted i
 
 A summer drive from Dehradun up to Mussoorie works the engine, brakes and AC together. Use a lower gear on steep climbs to keep revs up and reduce strain on the clutch and the engine, and switch the AC off for a steep stretch if the gauge climbs. On the way down, use engine braking so the brakes do not overheat.
 
+## How hot does it get, and what does that mean for the car?
+
+Dehradun is a valley city, and in the weeks before the monsoon the afternoons are hot and dry. Roads towards Rishikesh, Haridwar and the plains are hotter still. The exact temperatures vary from year to year, so rather than relying on a number, watch what the car tells you: a temperature needle that creeps higher in slow traffic, an AC that struggles at idle, or a battery that cranks slowly after a hot day. These are the first signs that the system is near its limit, and a check before the season is far easier than a repair by the roadside.
+
 ## When should you go to a workshop?
 
 If you are in Dehradun, we can check the part number for your battery, coolant or cabin filter. For anything involving the AC gas, a leak or a compressor, leave the job to a workshop with proper equipment.

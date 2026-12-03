@@ -100,7 +100,7 @@ A mild cleaner on a microfibre cloth does most interior jobs. Avoid very greasy 
 ## What can you skip?
 
 - Many "all-in-one" miracle products that promise to clean, polish and protect in one go.
-- Expensive tools you will only use once.
+- Specialist tools you will only use once.
 - Very strong cleaners for general use.
 - Separate products for every plastic surface. A general interior cleaner will do.
 - Anything you do not have a use for yet.
@@ -116,6 +116,45 @@ A mild cleaner on a microfibre cloth does most interior jobs. Avoid very greasy 
 - **Mixing products** unless the label says so.
 
 > **Safety:** Keep chemicals in their original bottles, away from children and pets. Use gloves and ventilation with strong cleaners, and never mix products. Do not use petrol, thinners or other solvents to clean the car.
+
+## Which products need extra care?
+
+Some products are fine in the right place and harmful in the wrong one.
+
+- **Glass cleaner and tinted film.** Ammonia can damage window film and its adhesive, so use an ammonia-free cleaner on any tinted glass, and on the inside of film especially. Wipe, don't scrub.
+- **Wheel cleaners.** Some strong wheel cleaners attack certain alloy finishes and polished or lacquered wheels. Read the label for your wheel type, use them on cool wheels, keep them off paint and rinse well.
+- **Tar and sap removers.** They dissolve sticky deposits, but they also soften wax and can dull trim. Use a small amount on a cloth, wipe once and rinse, then re-wax the spot.
+- **Tyre and trim dressings.** Choose a water-based one for a natural look, keep it off the tread and wipe off the extra so it does not sling onto the paint.
+- **Degreasers.** Strong ones belong on a workshop floor, not on paint or plastic trim. Test and dilute as instructed.
+- **Fragranced sprays.** Spray the cloth, not the dashboard.
+
+## What do the words on the label mean?
+
+| Wording | What to understand |
+|---|---|
+| "pH-neutral" | Gentle on wax and coatings, the best choice for routine washing |
+| "Concentrate" | Needs dilution. Follow the label, because stronger is not cleaner and can leave residue |
+| "Wash and wax" | Adds a little gloss as you wash, not a substitute for a proper wax |
+| "Ceramic" or "graphene" on a spray | Marketing names for a spray-on topper with short-term protection, not a professional coating |
+| "Safe on all surfaces" | Treat with caution and test first |
+| "Waterless" | Needs a lightly dusty car and many clean cloths |
+
+## How do you judge the quality of microfibre towels?
+
+Towels differ more than their packaging suggests. Soft, dense towels pick up grit without dragging it. Thin, rough or very thin towels can scratch. Look for a soft, thick pile, stitched or edgeless borders and a label that says what the fibre is made of. Wash new towels before the first use, because loose fibres and finishing oils come off. Avoid towels that shed lint or feel stiff after washing.
+
+## How do you store and handle products safely?
+
+- Keep them in the original bottle with the label, so you know what is in it and how to use it.
+- Store away from heat, direct sun and flames, and out of reach of children and pets.
+- Never mix products. Some combinations release harmful fumes.
+- Wear gloves for stronger cleaners, work in the open air, and wash your hands afterwards.
+- Do not pour leftovers down a storm drain. Rinse the car on a patch of ground, not into a drain that leads to a stream, when you can.
+- Check the date or batch on products that say they expire, and discard anything that has separated or smells wrong.
+
+## How can you tell if a product is genuine?
+
+Counterfeit car care products exist, as they do for parts and oils. Look for neat printing, a maker's name and contact details, batch details and a sealed cap. Compare the bottle with ones you know. If the contents look or smell different from what you expect, do not use them on your car, and keep the bill and the bottle in case you want to raise a complaint.
 
 ## How do you choose a product?
 

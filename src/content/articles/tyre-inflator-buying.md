@@ -67,7 +67,7 @@ Pump gauges and hoses are often damaged or inaccurate, and warm tyres give highe
 
 - **Maximum pressure (PSI or bar):** how much pressure the unit can deliver. Car tyres need far less than the maximum rating, but a unit with a margin is under less strain.
 - **Airflow (CFM or litres per minute):** how fast it moves air. More airflow fills a tyre quicker. The conversion is 1 CFM to about 28 litres per minute.
-- **Duty cycle:** how long it can run before it needs to cool. If a unit has a 25 percent duty cycle, it can run for about 15 minutes in an hour. Cheap units may have a short duty cycle and may overheat.
+- **Duty cycle:** how long it can run before it needs to cool. If a unit has a 25 percent duty cycle, it can run for about 15 minutes in an hour. Low-grade units may have a short duty cycle and may overheat.
 - **Thermal cut-out:** an automatic safety switch that stops the compressor overheating.
 - **Power source:** 12V units run from the car's socket or battery clips. Socket models are low current and slower. Clip-on models draw more current and are usually faster and more robust.
 - **Gauge:** an accurate, readable gauge matters most. Digital ones are easy to read, and you can compare it with a separate gauge.
@@ -82,7 +82,7 @@ Pump gauges and hoses are often damaged or inaccurate, and warm tyres give highe
 4. **Choose a locking valve connector,** which keeps both hands free and avoids leaks.
 5. **Check noise, weight and storage.** It should live in the boot in a bag.
 6. **Check the gauge against another one** when you first use it.
-7. **Buy from a seller who gives a bill and a warranty,** since cheap electrical goods vary a lot in quality.
+7. **Buy from a seller who gives a bill and a warranty,** since low-grade electrical goods vary a lot in quality.
 
 ## How do you use an inflator safely?
 
@@ -97,6 +97,39 @@ Pump gauges and hoses are often damaged or inaccurate, and warm tyres give highe
 7. Switch off and let the unit cool before packing it away.
 
 Remember that tyres inflated when warm will read higher, and that the correct pressure for a fully loaded car may differ from the usual one, as the manual says.
+
+## How do you read pressure units and the tyre sticker?
+
+Inflators and gauges show pressure in psi, bar or kPa, and your car's sticker may use any of them. As a rough guide, 1 bar is about 14.5 psi and about 100 kPa, so a figure of 2.2 bar is about 32 psi. Many inflators have a switch for units. Read the sticker carefully, because it often lists different figures for front and rear tyres, for normal and fully loaded use, and for the spare. A compact temporary spare usually needs a much higher pressure than the road tyres, and the figure is printed on the spare's own sidewall or sticker.
+
+Where the pressure sticker is depends on the car. It is often on the driver's door pillar, inside the fuel flap or in the owner's manual. Do not use the maximum pressure moulded on the tyre sidewall, which is the limit for the tyre, not the figure for your car.
+
+## What types of inflators are there?
+
+| Type | How it works | Good for | Watch-outs |
+|---|---|---|---|
+| 12V plug-in (socket or battery clips) | Runs from the car's electrics | Keeping in the boot, regular top-ups | Needs the engine running for long fills, cable length matters |
+| Cordless rechargeable | Own battery pack | Quick top-ups, bikes and balls too | Battery must be charged, and capacity may not fill a large tyre from flat |
+| Foot or hand pump | Manual effort | Emergency back-up with no power | Slow and tiring, gauge accuracy varies |
+| Garage or workshop compressor | Mains powered | Home garages | Not portable |
+| Sealant and inflator kit | Injects sealant and air | Small tread punctures as a get-you-home fix | Not for sidewall damage, and the tyre shop needs to know sealant was used |
+
+## What about nitrogen in tyres?
+
+Some tyre shops offer to fill tyres with nitrogen. Nitrogen leaks out of a tyre more slowly than ordinary air in some tests, but ordinary air is already about 78 percent nitrogen, and the benefit is usually small for everyday use. A nitrogen-filled tyre still needs its pressure checked, and you can top it up with ordinary air in an emergency without damage. Do not skip monthly checks because of a nitrogen fill.
+
+## How do you maintain an inflator and the valves?
+
+- Wipe the unit and the hose after use, and coil the cable loosely.
+- Keep the connector clean, and check the rubber seal in the valve clip for cracks.
+- Store it in a bag in the boot, but not in direct sun. Heat damages the hose and the plastic.
+- Replace dust caps that go missing. They keep grit and water out of the valve, and some also act as a second seal.
+- If a valve hisses or loses pressure when the connector is removed, have a tyre shop look at the valve core.
+- Run the unit once every few months to check it still works, rather than discovering a dead motor on the roadside.
+
+## What should you do after a slow puncture?
+
+Inflate the tyre to the right pressure, then check it again after an hour and the next morning. If it has dropped, the tyre is leaking and needs a repair. Find the cause by looking for a nail or screw in the tread, and by spraying soapy water on the tread and valve to look for bubbles. Do not drive on a tyre that keeps losing air for more than the short trip to a tyre shop, and do not repair a sidewall puncture, which is not a safe repair. A tyre shop can tell whether a tread puncture can be repaired from inside the tyre. See our guide on what to do with a flat tyre.
 
 ## How does this suit Indian conditions?
 

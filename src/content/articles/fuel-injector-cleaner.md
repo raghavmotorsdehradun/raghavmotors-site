@@ -102,6 +102,36 @@ Injector cleaners often say a government agency has registered the product. In t
 
 Stop-start city traffic and short trips can let deposits build up, but a regular service with the right oil, plugs and filters usually matters more than a bottle. For hill drives in winter, a diesel anti-gel additive is the clearest benefit. If you leave the car for months, a stabiliser makes sense. If you are in Dehradun, we can help you choose a suitable additive for your engine, or tell you if a service is the better route.
 
+## What about ethanol-blended petrol and water in the fuel?
+
+Petrol sold in India is blended with ethanol, and the blend level has been rising. Ethanol attracts water, so fuel that sits for months in a humid climate or in a tank with a lot of air can take on moisture. Check your owner's manual or ask the carmaker which ethanol blends your car is designed for, because older cars and some parts may not be suited to higher blends. This is another reason not to leave a tank part-empty for long periods.
+
+If the car stutters, stalls or runs badly right after refuelling, especially after heavy rain or flooding, water in the fuel is possible. Stop driving, note the pump and the time, and ask the workshop to drain and check the fuel rather than trying an additive. Keep the receipt, which helps if you want to raise the issue with the outlet.
+
+## What about direct-injection and BS6 diesel engines?
+
+Direct-injection petrol engines spray fuel straight into the cylinder, so fuel does not wash the back of the intake valves the way it does in port injection. Deposits can build up on those valves over time. Fuel-tank additives have limited reach there, and a workshop with the right tools may be a better answer if a maker's service bulletin or a mechanic's inspection shows heavy build-up. Modern diesel cars have particulate filters and tight emission systems, so use only additives that your maker or the product label states are safe for them, and do not add anything just in case.
+
+## What does cleaning at a workshop involve?
+
+A workshop injector service may involve connecting a cleaning fluid to the fuel rail, running the engine on it, or removing the injectors and testing them on a bench. Ask what is being done, what test result shows the injector is dirty or clogged, and whether the filter and plugs will be checked at the same time. A before-and-after check of how the engine idles and what the scan tool reports tells you more than a promise. If a workshop recommends cleaning an engine that runs perfectly, ask why.
+
+## What are the red flags when buying an additive?
+
+- Promises of a large, specific fuel saving or power gain, with no named independent test.
+- Claims that one bottle "fixes" a warning light, a misfire or a failed part.
+- A label that does not say which fuel it is for, or the dose.
+- A reference to "registered with" or "approved by" an agency, without saying what that means. Registration is not the same as proof that the product works.
+- A bottle with poor printing, no batch code or no maker's contact details.
+
+## How can you reduce deposits without an additive?
+
+- Use fuel from busy, reputable outlets, and avoid running the tank very low often.
+- Keep to the service schedule for oil, spark plugs and filters.
+- Take the car on a longer drive now and then, since many short trips do not bring the engine to full temperature.
+- Do not let the car stand for months with a part-empty tank.
+- Fix a leaking injector seal, a misfire or a rich-running fault promptly, since these make deposits worse.
+
 ## What is the short version?
 
 Use stabilisers for storage, anti-gel for deep cold, and treat injector cleaners as an occasional, optional extra for older engines. Fix the cause of a problem instead of adding a bottle on top of it.

@@ -42,7 +42,7 @@ sources:
 
 Most breakdowns are not dramatic. A puncture on a quiet stretch, a dead battery in a parking lot at night, an overheated engine on a climb. The difference between a ten-minute delay and a miserable evening is usually whether you had a few basic things in the car.
 
-A kit does not need to be large or expensive. It needs to be complete enough for the common problems, checked now and then, and stored where you can reach it.
+A kit does not need to be large or elaborate. It needs to be complete enough for the common problems, checked now and then, and stored where you can reach it.
 
 This guide explains what to keep in the car, what to add for the monsoon, winter and hill trips, and how to look after the kit.
 
@@ -106,6 +106,55 @@ Check the spare regularly. A flat spare is no use, and many people never check i
 ## What is different in India?
 
 Mobile coverage can drop on hill roads and some highway stretches, so keep a printed list of numbers and tell someone your route. Help can take time on quiet stretches. A portable jump starter helps when you are alone, and a tyre inflator helps with the many slow punctures caused by potholes. A small car fire extinguisher is something many owners choose to carry, but check its type and expiry date and secure it so it cannot roll. If you are in Dehradun, we can help you find suitable bulbs, fuses and a jump starter for your car.
+
+## What should you look for in a portable jump starter?
+
+A jump starter is the item that most often rescues a stranded owner who is alone. When you compare models, look at:
+
+- **Engine size and fuel type.** A larger engine, and a diesel in particular, needs more starting current than a small petrol one. The maker states which engines a unit supports. Choose one rated above what your car needs.
+- **Safety features.** Reverse polarity protection, short-circuit protection and over-heating protection are valuable, because a wrong clamp connection with a basic unit can damage electronics.
+- **Charge level and storage.** Lithium units lose charge slowly while stored, but not never, so top them up every few months. Keep them out of a hot boot where possible.
+- **Extras.** A torch and a USB port are handy, but the starter performance matters most.
+- **Instructions.** Learn how to use it before you need it, and keep the manual in the bag.
+
+Follow your car's manual for the connection points. Our guide on jump starting covers the order of connections.
+
+## Whom do you call in an emergency?
+
+Save these numbers where you can find them when your battery is low, and also write them down:
+
+- The national emergency number in India, 112, for danger to life or an accident.
+- The highway helpline, 1033, run by the National Highways Authority of India for stretches of national highways.
+- Your insurer's or carmaker's roadside assistance number.
+- A trusted local workshop or tow service near where you usually drive.
+
+Confirm that these numbers work in your area, since services and coverage vary.
+
+## How do you use a warning triangle safely?
+
+A triangle warns following traffic that something is ahead. Use it only when it is safe to walk back, and never at the cost of your own safety.
+
+1. Switch on the hazard lights first, and get everyone out of the car and away from traffic.
+2. Carry the triangle in front of you, facing traffic, if you must walk along the road.
+3. Place it well behind the car. On a fast road or before a bend, put it further back, enough to give a driver time to react.
+4. If you cannot place it safely, stay behind the barrier with your hazard lights on, and let the car's lights do the work.
+
+## What belongs in a small first aid kit?
+
+A basic kit is enough for minor cuts and burns, and it does not replace medical help.
+
+- Adhesive plasters of several sizes, and sterile gauze pads
+- A roll of bandage and a pair of scissors
+- Antiseptic wipes or solution
+- Disposable gloves
+- A burn dressing or cooling gel
+- Any personal medicines a driver or passenger needs, labelled and within date
+
+Check expiry dates every year and replace what you used. If anyone is seriously injured, call for help first and do not move them unless they are in danger. A first aid course teaches far more than a kit can.
+
+## How should you secure and store everything?
+
+A loose jack or toolbox becomes a projectile in a collision. Keep heavy items low in the boot, wedged or strapped down. Put small items in one bag with a bright colour so you find it quickly in the dark. Keep the jump starter and the power bank where they are not baked by the sun, and out of the passenger area. If your boot is small, a soft foldable organiser works better than a hard box.
 
 ## How do you look after the kit?
 

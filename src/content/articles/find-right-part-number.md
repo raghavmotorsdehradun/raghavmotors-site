@@ -65,7 +65,7 @@ Collect these before you ask for any part:
 
 ## What is the VIN and where is it?
 
-The VIN, also called the chassis number, is a unique 17-character code used to identify an individual vehicle. It is marked in several places. It is normally found in the lower corner of the windscreen on the driver's side, under the bonnet near the latch, on the front of the frame and inside the door pillar on the driver's side. It is also printed on your registration certificate and often on your insurance papers.
+The VIN, also called the chassis number, is a unique 17-character code used to identify an individual vehicle. It is marked in several places. Depending on the car, it can be on a plate in the lower corner of the windscreen on the driver's side, under the bonnet near the latch, stamped on the chassis or body, or on a sticker inside the driver's door pillar. It is also printed on your registration certificate and often on your insurance papers.
 
 The VIN carries coded information. Part of it describes the model, engine type, body style and equipment, another part shows the model year and plant, and the last digits are the serial number. This is why the VIN is more reliable than the model name when a maker's catalogue is used.
 
@@ -93,6 +93,46 @@ A carmaker's number is its own. Independent makers give their own numbers to equ
 3. Check the box and the part for the maker's name, spellings and printing quality.
 4. Get a proper bill with the part and brand written on it.
 5. Do not fit it until you have compared it, and keep the packaging until the car runs properly.
+
+## What does an Indian registration certificate tell you?
+
+Your registration certificate (RC) is the quickest record of your car's identity. It normally shows the registration number, the chassis number, the engine number, the make and model name, the fuel type, the cubic capacity and the month and year of manufacture. These are the details a parts seller needs. A digital copy of the RC held in a government app is usually accepted for this purpose, but check that the chassis and engine numbers match the plates on the car itself, since mistakes in paperwork do occur.
+
+Note that the chassis number and engine number are different things. The chassis number identifies the car. The engine number identifies the engine fitted, which matters if the engine was ever replaced.
+
+## What other details commonly decide whether a part fits?
+
+A short list of variations that catch buyers out:
+
+- **With or without ABS.** Wheel speed sensors, brake lines and some hubs differ.
+- **AC or non-AC.** Belts and pulleys can differ, and so can some wiring.
+- **Petrol, diesel and CNG.** Filters, plugs, injectors and fuel lines differ, and CNG kits add their own components.
+- **Manual or automatic.** Clutch parts, flywheels, mounts and some sensors differ.
+- **Facelift or earlier model.** A refreshed model may keep the same name with different headlamps, bumpers, sensors or electronics.
+- **Alloy or steel wheels.** Wheel nuts and some trims depend on it.
+- **Front, rear, left and right.** Left and right are normally taken from the driver's seat looking forward. Always say which side you mean.
+- **Bulb and wiper details.** Bulb type, cap and wattage vary by lamp, and wiper lengths often differ between the driver's and passenger's sides.
+
+## What if the number on the old part has changed or does not match?
+
+Part numbers are sometimes replaced. A maker may update a design and issue a new number, with the old number marked as superseded and the new one listed as the replacement. That is why a catalogue search by your car's details is more dependable than a number on a worn label. If the old part number does not match the one the catalogue gives for your car, ask which is correct and why. It may be a genuine update or a previous owner's replacement with a different type.
+
+## How do you describe what you need in a message?
+
+A clear message gets a faster and more accurate answer. Include:
+
+1. Make, model, variant and fuel type.
+2. Year of manufacture and whether the car is a manual or an automatic.
+3. Chassis number and engine number, shared privately.
+4. The part name in plain words, and which side or axle it is for.
+5. A photo of the old part from two or three angles, with any number visible, and a photo of the place where it fits.
+6. Anything unusual: a replaced engine, a modified part, a CNG kit or aftermarket accessories.
+
+For example: "Swift Dzire, 2017, diesel, manual. Need front brake pads. Photos of the old pads and the RC attached." You do not need to write more than that.
+
+## When is a visit to a workshop better than a message?
+
+If the part is hard to identify, hidden or part of an assembly, a mechanic can open the area and read numbers directly. Do this for wheel hubs, steering and suspension parts, sensors, and anything that goes under the dashboard. A workshop can also tell you whether the problem is really the part you think it is, which saves buying something that does not fix the fault.
 
 ## What is different for Indian cars?
 

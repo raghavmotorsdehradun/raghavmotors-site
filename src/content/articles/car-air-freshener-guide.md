@@ -73,14 +73,14 @@ Then add a light scent, not a heavy one. As one guide puts it, make the car smel
 
 | Type | How it works | Good for | Watch-outs |
 |---|---|---|---|
-| Hanging card | Scented card on the mirror | Cheap, simple, widely available | Strong at first. Unwrap it gradually. Do not let it block your view |
+| Hanging card | Scented card on the mirror | Simple and widely used | Strong at first. Unwrap it gradually. Do not let it block your view |
 | Vent clip | Clips to an AC vent, scent spreads with airflow | Daily commuters who use the AC | Weak when the fan is off |
 | Spray | Mist you spray on fabric or air | Quick freshening | Short-lived, and can mark surfaces |
 | Gel or canister | Solid or gel in a small tin under a seat or in a holder | Long-lasting steady scent | Can get weak or melt in heat |
 | Diffuser | Liquid in a pot, sometimes with a plug-in | Adjustable scent | Spills and more fuss |
 | Odour absorber | Absorbs smell without perfume | People who dislike scent | Does not fix the cause |
 
-Your choice depends on how you use the car, how much scent you like and how the cabin gets used. A vent clip suits people who run the AC daily. A hanging card suits a simple, cheap fix.
+Your choice depends on how you use the car, how much scent you like and how the cabin gets used. A vent clip suits people who run the AC daily. A hanging card suits a simple fix.
 
 ## How do you use one sensibly?
 
@@ -94,6 +94,31 @@ Your choice depends on how you use the car, how much scent you like and how the 
 ## What suits Indian conditions?
 
 Heat makes fresheners fade faster, and humidity in the monsoon brings damp smells. Dry the mats after every wet spell, keep a spare cloth in the car, and clear the drain holes. A dirty cabin filter is a common cause of musty AC smells in dusty cities, so replace it at the service interval or sooner. In Dehradun, mud and wet leaves from hill trips can bring smells in on shoes, so shake out the mats. If you are in Dehradun, we can check the part number for your car's cabin filter and suggest a suitable freshener.
+
+## Are there unscented ways to keep the cabin fresh?
+
+Yes, and for some people they work better than perfume.
+
+- **Ventilation.** Open the windows for a few minutes at the start of a drive, and when parked in a safe place with the doors open, let the cabin air out.
+- **Dryness.** Most cabin smells in humid weather come from damp. A small moisture absorber under a seat, changed as the maker advises, helps with that. Charcoal bags absorb odour without adding scent, and they can be dried in sunlight and reused as the instructions say.
+- **Clean surfaces.** Wipe the touch points and the dashboard regularly, since oils and dust trap smells.
+- **A good cabin filter.** Some filters have an activated carbon layer that helps with traffic fumes and some odours. Check your owner's manual for the type that fits.
+
+## What should you know about the AC and smells?
+
+The AC cools by passing air over a cold evaporator, which collects moisture. If the system stays damp after you switch off, microbes can grow and the air smells musty. A habit that helps is to switch off the AC compressor a few minutes before you stop, and leave the fan on, so the evaporator dries. If the smell still returns, a workshop can clean the system and check the drain. A freshener on the vent only masks the musty air that is passing through it. Our guide on AC smells goes through the causes in more detail.
+
+## Can a freshener harm the car or the people in it?
+
+Liquid fresheners can leak and mark plastic, leather and paint. A bottle that tips over on the dashboard can leave a permanent stain, so use a holder and place it where it will not tip in a corner. Gels can melt in a hot car and leave a sticky patch. Strong scents can make some people feel sick or give them a headache, and children, pets and people with asthma or allergies are more sensitive. Keep gels, oils and refills out of reach of children and pets, since swallowing them can be harmful. If someone in the car complains of a headache or a sore throat, take the freshener out and air the car.
+
+## How do you deal with smoke and pet smells?
+
+Smoke clings to fabric, the headliner and the vents. Remove ash and dust, vacuum, clean the hard surfaces with a mild cleaner, treat fabric with an upholstery cleaner, replace the cabin filter and air the car for several days. Pets leave oils and hair. A rubber glove run across the seats lifts hair, and a pet seat cover made to wash in the machine helps. For a lasting smell, the source has to be cleaned, not perfumed.
+
+## How long should a freshener last, and when should you replace it?
+
+Hanging cards often fade in a few weeks, and gels and canisters can last longer, but heat shortens all of them. The real sign is when you cannot smell it any more, which can happen because you have got used to it, so ask a passenger. If the scent seems to have vanished, clean first, wait a day and see if the car smells neutral before replacing it. This also stops you from layering scent over a problem.
 
 ## What mistakes should you avoid?
 

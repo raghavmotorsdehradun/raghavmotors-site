@@ -108,6 +108,38 @@ Cabins in an Indian summer get very hot, so check the operating temperature rang
 
 Rules on where a camera may be mounted and how recordings may be used vary, so keep the camera out of the driver's field of view and do not obstruct the windscreen. Keep footage private and share it with the police or your insurer, not on social media. Check current local rules if you plan to use it commercially.
 
+## Where should you place it so that it does not cause trouble?
+
+On an Indian windscreen, the area behind the mirror is often shared with other things, so look before you stick anything on. Leave clear the FASTag, the insurance and pollution stickers if they sit there, any rain or light sensor housing and the camera used by driver-assistance features. Put the camera where it does not hide any of these and does not block your view of the road. If you are unsure, ask a workshop or the carmaker to point out the sensor areas for your model.
+
+## What is the difference between a capacitor and a battery in a dash cam?
+
+Many dash cams use a supercapacitor instead of a small lithium battery, because capacitors tolerate heat better. Some units with a battery are fine in mild weather but can swell or fail in a hot parked car. If your car sits in the sun most of the day, check what the maker says about the operating temperature and whether the unit uses a capacitor or a battery. A camera that loses its date and time after every drive may have a weakened battery.
+
+## How do you look after a dash cam?
+
+- Format the card in the camera every month or so, or as the maker advises, to keep it healthy, after saving any clips you want.
+- Clean the lens and the windscreen patch in front of it, since dust and a film of grime cause glare at night.
+- Check the time and date, because clips with the wrong timestamp are less useful.
+- Replace the card when the camera reports errors, or after the period the card maker suggests for heavy recording.
+- Watch a test clip every few months to confirm that it is still recording clearly, particularly after a hot spell.
+
+## What should you do with footage after an incident?
+
+1. Make sure everyone is safe first and move the car out of traffic if that is possible and permitted.
+2. Press the camera's lock or emergency button if it has one, so the clip is not overwritten, and note the time.
+3. Copy the clip to your phone or a computer at once, and keep the original card or file untouched.
+4. Do not edit the clip. Keep the full unedited file, and make copies if you want to trim a version for sharing.
+5. Tell your insurer you have footage, and offer it if they ask. Do the same for the police if a report is filed. Whether footage is accepted as supporting evidence is for the insurer and the authorities to decide.
+
+## Is a rear camera worth it?
+
+A rear camera records the vehicle behind you, which is often where the other party in a collision comes from. It adds a second cable to run down the pillars or the headliner to the rear glass, and the install is more work. If you are choosing between extra screen features and a rear camera, many owners find the rear view more useful. A rear camera is also needed to capture a tailgater or a rear-end bump while you wait in traffic. The rear glass on some cars is heated or tinted, so check how the camera will stick to it.
+
+## Does a dash cam record sound, and should you let it?
+
+Most dash cams record audio by default. Conversations in the car are then on the clip. You can turn this off in the settings. If you carry passengers, consider telling them or switching the audio off, particularly when the clip may be shared with others.
+
 ## What should you check before buying?
 
 - Resolution and field of view suit your needs.

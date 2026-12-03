@@ -57,7 +57,7 @@ Many owners wax a car that actually needs polishing first, and the wax simply se
 
 Wax, usually carnauba-based, adds a warm gloss and makes water bead up and run off. It acts as a sacrificial layer on top of the clear coat. It does not stop stone chips, and claims that wax adds strong UV protection are overstated, because the clear coat does that job.
 
-It is cheap and easy to apply at home, but it is the shortest-lived option, around six to eight weeks for a car that is parked outside. Strong detergents and degreasers, and washing with harsh shampoo, strip wax faster.
+It is easy to apply at home, but it is the shortest-lived option, around six to eight weeks for a car that is parked outside. Strong detergents and degreasers, and washing with harsh shampoo, strip wax faster.
 
 ## What is a paint sealant?
 
@@ -94,10 +94,43 @@ Strong sun, dust, bird droppings, monsoon rain and, on hill roads, flying gravel
 
 If you are in Dehradun, we can help you choose polish and wax products for your car's paint.
 
+## How should you prepare paint before any protection goes on?
+
+Protection only sticks well to clean paint, so the order matters.
+
+1. Wash the car thoroughly, including the door jambs and panel gaps.
+2. Check whether the paint feels rough after washing. Run your fingertips over a clean panel inside a thin plastic bag. Gritty spots are bonded contamination such as rail dust, tar and industrial fallout, and they will be trapped under the wax or coating if left.
+3. Remove it with a detailing clay bar or clay mitt and lubricant, or an iron remover, following the product instructions. Clay can leave fine marks, so many people polish lightly afterwards.
+4. Wipe the panel with a panel-prep or isopropyl alcohol mix if the product asks for it, so no oil or polish residue is left.
+5. Apply the protection in shade on a cool panel.
+
+## What should you ask a detailer before you book?
+
+- Which exact product will go on, and can you see the bottle or the maker's name?
+- How many layers, and how is the paint prepared first?
+- How long should the car stay dry and indoors while it cures?
+- What does the aftercare involve, and does the warranty need you to return for inspections?
+- Does the warranty exclude stone chips, scratches and bird droppings, as most do?
+- Who does the work, and can they show a car they have finished?
+
+Be cautious about big claims of hardness, "lifetime" protection or scratch-proof paint. Coatings are tested to different scales by different makers, and a number printed on a bottle does not tell you how long it will last on an outdoor Indian car.
+
+## What about paint colour wraps and body film?
+
+A clear PPF does not change the look of the car. A coloured wrap does, and in India a change in the colour of a registered vehicle can require an update to the registration certificate. Ask your RTO what applies before you change the colour of your car. Also tell your insurer about permanent changes, since they may matter in a claim.
+
+## How do you look after a protected car?
+
+- Wash gently with a pH-neutral car shampoo and a clean mitt. Avoid automatic brush washes.
+- Do not use polish or abrasive products on a coating or film unless the maker approves.
+- Clean bird droppings and tree sap promptly, since even coatings can be marked by them.
+- Keep the car in shade or under a clean breathable cover when you can.
+- Ask the applicator how often the coating should be topped up and with what.
+
 ## What mistakes should you avoid?
 
 - Skipping the wash. Applying anything over a dirty surface traps grit.
 - Waxing in direct sun or on a hot panel.
 - Using strong degreasers or alkaline shampoo on a protected finish.
-- Paying for an expensive coating without asking about preparation and aftercare.
+- Agreeing to a coating without asking about preparation and aftercare.
 - Expecting any liquid product to stop chips or deep scratches.
