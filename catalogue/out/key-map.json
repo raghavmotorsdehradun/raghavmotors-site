@@ -10610,8 +10610,9 @@
 "variant_key": "castrol-castrol-gtx-15w-40-engine-oil-4da834"
 },
 "castrol-castrol-gtx-15w-40-engine-oil-b2f2bb": {
-"product_id": "castrol-castrol-gtx-15w-40-engine-oil-b2f2bb",
-"variant_key": "castrol-castrol-gtx-15w-40-engine-oil-b2f2bb"
+"note": "same part listed twice (checked)",
+"product_id": "castrol-castrol-gtx-15w-40-engine-oil-4da834",
+"variant_key": null
 },
 "castrol-castrol-gtx-15w-40-engine-oil-e340e9": {
 "product_id": "castrol-castrol-gtx-15w-40-engine-oil-e340e9",
@@ -26244,8 +26245,9 @@
 "removed": "not a car part (trucks)"
 },
 "mobil-mobil-super-1000-tm-15w-40-engine-oil-815517": {
-"product_id": "mobil-mobil-super-1000-tm-15w-40-engine-oil-815517",
-"variant_key": "mobil-mobil-super-1000-tm-15w-40-engine-oil-815517"
+"note": "same part listed twice (checked)",
+"product_id": "mobil-mobil-super-1000-tm-15w-40-engine-oil-9fae3f",
+"variant_key": null
 },
 "mobil-mobil-super-1000-tm-15w-40-engine-oil-9fae3f": {
 "product_id": "mobil-mobil-super-1000-tm-15w-40-engine-oil-9fae3f",
