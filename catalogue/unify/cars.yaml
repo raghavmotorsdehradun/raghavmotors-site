@@ -4,7 +4,8 @@
 #
 # Model line:  Name|alias|alias ; years ; segment
 #   years    "2005-" (still on sale), "2005-2011", or empty when not sure
-#   segment  car (default) | lcv (pick-ups, small vans and light carriers)
+#   segment  car (default) | lcv (lifestyle pick-ups, people carriers kept on the site)
+#            | goods (mini trucks, goods pick-ups, commercial vans: their links are removed, parts that fit only them are dropped)
 #   a leading "!" on a name or alias: too generic to match on its own in free text;
 #   it only matches right after the make (e.g. "Datsun Go", "Honda City" is fine).
 # Aliases include the short codes parts catalogues print (SWFT, BALNO, SCRP...).
@@ -50,7 +51,7 @@ makes:
       - Invicto ; 2023-
       - Victoris ; 2025-
       - e Vitara|eVitara|e-Vitara ; 2025-
-      - Super Carry|Supercarry|Carry ; 2016- ; lcv
+      - Super Carry|Supercarry|Carry ; 2016- ; goods
   Hyundai:
     home: true
     aliases: [Hyundai Motor, Hyundai Motors, Hyundia, Hundai, Hyundi, HY, HMIL, HYN]
@@ -100,13 +101,13 @@ makes:
       - Altroz|Altrz|Altroz Racer ; 2020-
       - Punch|Punch EV ; 2021-
       - Curvv|Curv|Curvv EV ; 2024-
-      - Xenon|Xenon XT|Xenon Yodha ; 2007-2018 ; lcv
-      - Yodha ; 2017- ; lcv
-      - Ace|Tata Ace|Ace Gold|Super Ace|Ace Mega|Ace Zip|Ace HT|Ace EX|Zip|ZP|Sup Ace ; 2005- ; lcv
-      - Intra|Intra V10|Intra V30 ; 2019- ; lcv
-      - Magic|Magic Iris|Ace Magic|Iris ; 2007- ; lcv
-      - Winger|Wngr ; 2007- ; lcv
-      - 207 DI|Tata 207|TL 4x4|Tata Mobile|Tatamobile ; 1988-2020 ; lcv
+      - Xenon|Xenon XT|Xenon Yodha ; 2007-2018 ; goods
+      - Yodha ; 2017- ; goods
+      - Ace|Tata Ace|Ace Gold|Super Ace|Ace Mega|Ace Zip|Ace HT|Ace EX|Zip|ZP|Sup Ace ; 2005- ; goods
+      - Intra|Intra V10|Intra V30 ; 2019- ; goods
+      - Magic|Magic Iris|Ace Magic|Iris ; 2007- ; goods
+      - Winger|Wngr ; 2007- ; goods
+      - 207 DI|Tata 207|TL 4x4|Tata Mobile|Tatamobile ; 1988-2020 ; goods
   Mahindra:
     home: true
     aliases: [Mhnd, Mahindra and Mahindra, M and M, M&M, Mahindra Mahindra, Mahendra, MM, Mahindra & Mahindra, Mahindra Renault]
@@ -139,15 +140,15 @@ makes:
       - BE 6|BE6|BE 6e ; 2025-
       - Rexton|Ssangyong Rexton ; 2012-2018
       - e2o|Reva|e2o Plus ; 2001-2019
-      - Bolero Pik-Up|Bolero Pickup|Bolero Pick Up|Bolero Pick-Up|Bolero Camper|Camper|Bolero Maxi Truck|Maxi Truck|Bolero Maxitruck|Big Bolero|Pik-Up|Pik Up ; 2003- ; lcv
-      - Veero ; 2024- ; lcv
-      - Supro|Supro Mini Truck|Supro Maxi Truck|Supro Profit Truck ; 2015- ; lcv
-      - Jeeto|Jeet|Jeeto Plus|Jito ; 2015- ; lcv
-      - Maxximo|Maximmo|Maxximo Plus ; 2010-2016 ; lcv
-      - Gio ; 2009-2015 ; lcv
-      - Imperio ; 2016-2020 ; lcv
-      - Genio ; 2011-2016 ; lcv
-      - Max|Maxx|Maxx Pick Up|Max Pick Up|Savari|Maxx Festara ; 2002-2015 ; lcv
+      - Bolero Pik-Up|Bolero Pickup|Bolero Pick Up|Bolero Pick-Up|Bolero Camper|Camper|Bolero Maxi Truck|Maxi Truck|Bolero Maxitruck|Big Bolero|Pik-Up|Pik Up ; 2003- ; goods
+      - Veero ; 2024- ; goods
+      - Supro|Supro Mini Truck|Supro Maxi Truck|Supro Profit Truck ; 2015- ; goods
+      - Jeeto|Jeet|Jeeto Plus|Jito ; 2015- ; goods
+      - Maxximo|Maximmo|Maxximo Plus ; 2010-2016 ; goods
+      - Gio ; 2009-2015 ; goods
+      - Imperio ; 2016-2020 ; goods
+      - Genio ; 2011-2016 ; goods
+      - Max|Maxx|Maxx Pick Up|Max Pick Up|Savari|Maxx Festara ; 2002-2015 ; goods
   Toyota:
     home: true
     aliases: [Toyota Kirloskar, Toyota Motors, TKM, TK]
@@ -368,7 +369,7 @@ makes:
       - Gurkha ; 2008-
       - Force One ; 2011-2016
       - Trax|Trax Cruiser|Trax Toofan|Toofan|Cruiser|Judo ; 1995- ; lcv
-      - Traveller|Tempo Traveller|Urbania ; 1987- ; lcv
+      - Traveller|Tempo Traveller|Urbania ; 1987- ; goods
   BYD:
     aliases: [BYD India]
     models:
@@ -391,7 +392,7 @@ makes:
   Ashok Leyland:
     aliases: [Leyland, Ask Lynd, Ask Lyd, AL]
     models:
-      - Dost|Dost Plus|Dost Strong|Dost Lite|Bada Dost ; 2011- ; lcv
+      - Dost|Dost Plus|Dost Strong|Dost Lite|Bada Dost ; 2011- ; goods
       - Stile ; 2013-2015
   Mercedes-Benz:
     aliases: [Mercedes, Benz, Merc, Mercedes Benz, MB]

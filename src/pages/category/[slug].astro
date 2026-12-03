@@ -11,7 +11,9 @@
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/catalogue/PageBand.astro';
 import Steps, { type Step } from '../../components/catalogue/Steps.astro';
-import PickGrid from '../../components/catalogue/PickGrid.astro';
+import RangeGrid, { type RangeItem } from '../../components/catalogue/RangeGrid.astro';
+import Chips from '../../components/catalogue/Chips.astro';
+import type { TypeStop } from '../../components/catalogue/TypeRail.astro';
 import Listing from '../../components/listing/Listing.astro';
 import ResultGrid from '../../components/listing/ResultGrid.astro';
 import Pager from '../../components/catalogue/Pager.astro';
@@ -21,7 +23,7 @@ import MyCar from '../../components/car/MyCar.astro';
 import { getData } from '../../lib/data';
 import { imageUrl } from '../../lib/config';
 import { routes } from '../../lib/routes';
-import { categoryMessage, waHref } from '../../lib/whatsapp';
+import { contextMessage } from '../../components/product/wa';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import Faq from '../../components/seo/Faq.astro';
 import { categoryCopy, faqPage } from '../../content/seo-copy';
@@ -78,18 +80,13 @@ const filtered = !!(car || picked.length || sizes.length);
 const overflow = pageOverflow(page, items.length, typeof res.total === 'number' ? res.total : null, PAGE_SIZE);
 if (overflow !== null && !picker) return Astro.redirect(withQuery(here, { ...stay, page: overflow > 1 ? overflow : null }), 302);
 
-const tabs = children.length ? [{ label: 'All', href: withQuery(routes.category(top.slug), { ...keep, all: allFlag }), active: category.id === top.id }, ...children.map((c) => ({
-  label: c.name, href: withQuery(routes.category(c.slug), keep), active: c.id === category.id,
-}))] : [];
 
 const brandById = new Map(brands.map((b) => [b.id, b]));
 const spec = {
   makes,
   model: carKey,
-  types: children.length ? {
-    name: 'sub', label: 'Type', allLabel: `All ${top.name.toLowerCase()}`, value: category.id === top.id ? '' : category.slug,
-    options: children.map((c) => ({ value: c.slug, label: c.name, count: facets.types[c.id] ?? (Object.keys(facets.types).length ? 0 : null) })),
-  } : null,
+  // The type rail above the listing switches types, so the filters leave Type out.
+  types: null,
   brands: {
     selected: picked.map((b) => b.slug),
     options: facets.brands.flatMap((f) => { const b = brandById.get(f.id); return b ? [{ value: b.slug, label: b.name, count: f.count, note: b.is_oem ? 'Genuine' : null }] : []; }),
@@ -106,7 +103,6 @@ const total = typeof res.total === 'number' ? res.total : null;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 
 const title = (car ? listingTitle(category.name, carName(car)) : `${category.name} for cars in Dehradun`) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
-const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`;
 const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Categories', href: routes.categories },
@@ -121,12 +117,28 @@ const siblings = children.filter((c) => c.id !== category.id);
 // Type picker (step 2): every type with parts, most-curated order, after an "All" tile.
 const typeCounted = Object.keys(facets.types).length > 0;
 const allCount = typeCounted ? children.reduce((n, c) => n + (facets.types[c.id] ?? 0), 0) : (total ?? null);
-const typePicks = [
-  { name: `All ${top.name.toLowerCase()}`, href: withQuery(here, { model: carKey, all: '1' }), count: allCount, all: true },
+const shownTypes = children.filter((c) => !typeCounted || (facets.types[c.id] ?? 0) > 0);
+const allHref = withQuery(here, { model: carKey, all: '1' });
+const typeTiles: RangeItem[] = shownTypes.map((c) => ({
+  name: c.name,
+  href: withQuery(routes.category(c.slug), { model: carKey }),
+  count: typeCounted ? (facets.types[c.id] ?? 0) : null,
+  artSlug: c.slug,
+  artParent: top.slug,
+  img: c.image_path ? imageUrl(c.image_path, 'site-images') : null,
+}));
+// The brands in this category, most parts first: a quick way into the full listing for one brand.
+const brandLinks = facets.brands.slice(0, 12).flatMap((f) => {
+  const b = brandById.get(f.id);
+  return b ? [{ label: b.name, href: withQuery(here, { model: carKey, all: '1', brand: b.slug }) }] : [];
+});
+// Type switcher above the listing: All, then each type with parts, with its graphic.
+const typeRail: TypeStop[] = multi ? [
+  { label: 'All', href: withQuery(routes.category(top.slug), { ...keep, all: allFlag }), active: category.id === top.id, artSlug: top.slug },
   ...children
-    .filter((c) => !typeCounted || (facets.types[c.id] ?? 0) > 0)
-    .map((c) => ({ name: c.name, href: withQuery(routes.category(c.slug), { model: carKey }), count: typeCounted ? (facets.types[c.id] ?? 0) : null })),
-];
+    .filter((c) => !typeCounted || (facets.types[c.id] ?? 0) > 0 || c.id === category.id)
+    .map((c) => ({ label: c.name, href: withQuery(routes.category(c.slug), keep), active: c.id === category.id, count: typeCounted ? (facets.types[c.id] ?? 0) : null, artSlug: c.slug, artParent: top.slug, img: c.image_path ? imageUrl(c.image_path, 'site-images') : null })),
+] : [];
 const steps: Step[] = picker
   ? [{ label: 'Category', value: top.name, href: routes.categories }, { label: 'Type', current: true }, { label: 'Parts' }]
   : [
@@ -143,33 +155,52 @@ const ld = [breadcrumbSchema([
 // Intro and FAQ (src/content/seo-copy.ts): only on the plain, unfiltered first page.
 const copy = !filtered && page === 1 ? categoryCopy[category.slug] : undefined;
 if (copy) ld.push(faqPage(copy.faqs));
+// Description: the written intro where there is one; otherwise the part type with its best-stocked brands and
+// count, so no two category pages share a description.
+const topBrands = facets.brands.slice(0, 3).flatMap((f) => { const b = brandById.get(f.id); return b ? [b.name] : []; });
+const brandText = topBrands.length > 1 ? ` from ${topBrands.slice(0, -1).join(', ')} and ${topBrands[topBrands.length - 1]}` : topBrands.length ? ` from ${topBrands[0]}` : '';
+const countPart = !filtered && total ? ` ${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'} listed.` : '';
+const desc = (page > 1 ? `Page ${page}. ` : '') + (copy
+  ? copy.intro
+  : `${category.name}${parent ? ` (${parent.name})` : ''}${brandText} at Raghav Motors, Rajpur Road, Dehradun.${countPart} See which cars each part fits, then ask on WhatsApp.`);
+// Header and bottom-bar WhatsApp: the shop hears which category (and car) the visitor was looking at.
+const barText = contextMessage({ what: category.name, car: car ? carName(car) : null });
 ---
-<Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered}
+<Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered} barText={barText}
   path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
-  <PageBand title={category.name} crumbs={crumbs} text={picker ? `Which type of ${top.name.toLowerCase()}?` : category.description} art={art} />
+  <PageBand title={category.name} crumbs={crumbs} art={art} />
   <Steps label="Category steps" steps={steps} />
-  {copy && <p class="wrap intro">{copy.intro}</p>}
-  {!picker && (
-    <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, categoryMessage(category.name))} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>
-  )}
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
       <MyCar class="mc" prompt="to count the parts that fit it" showAction />
-      <h2 id="h-types" class="t-eyebrow head">Choose a type{car && <> · counts for your {carName(car)}</>}</h2>
-      <PickGrid items={typePicks} label={`${top.name} types`} />
+      <h2 id="h-types" class="sr-only">Choose a type of {top.name.toLowerCase()}</h2>
+      <a class="all" href={allHref}>
+        <span class="all-k">All {top.name.toLowerCase()}</span>
+        {typeof allCount === 'number' && <span class="all-n">{allCount.toLocaleString('en-IN')} {allCount === 1 ? 'part' : 'parts'}{car && <> for your {car.model.name}</>}</span>}
+        <Icon name="arrow-right" size={20} class="all-go" />
+      </a>
+      <RangeGrid items={typeTiles} label={`${top.name} types`} />
+      {brandLinks.length > 1 && (
+        <div class="brands">
+          <h3 class="eyebrow bh">Brands</h3>
+          <Chips chips={brandLinks} label={`${top.name} brands`} />
+        </div>
+      )}
       <div class="end" data-reveal><RequestBox category={category.name} /></div>
     </section>
   ) : (
 
   <Listing
     spec={spec}
-    action={routes.category(top.slug)}
+    action={here}
+    hidden={{ all: isTop ? allFlag : null }}
     clearHref={withQuery(here, { all: isTop ? allFlag : null })}
-    countCategory={top.slug}
+    countCategory={category.slug}
     total={total}
     car={car ? { short: car.model.name, data: { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } } : null}
     carClearHref={withQuery(here, { ...keep, model: null })}
-    tabs={tabs}
+    typeRail={typeRail}
+    typeTitle={top.name}
     heading={parent ? category.name : `All ${category.name.toLowerCase()}`}
     count={countText}
     active={active}
@@ -196,17 +227,34 @@ if (copy) ld.push(faqPage(copy.faqs));
     {!empty && <div class="end" data-reveal><RequestBox category={category.name} /></div>}
   </Listing>
   )}
+  {copy && <p class="wrap intro">{copy.intro}</p>}
   {copy && <Faq items={copy.faqs} />}
 </Base>
 <style>
-  .intro { padding-top: 18px; max-width: 760px; font-size: 16px; line-height: 1.55; color: var(--text-2); }
-  .notsure { padding-top: 14px; font-size: 15px; color: var(--text-2); }
-  .notsure a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .block { padding-top: 24px; }
-  .block :global(.mc) { margin-bottom: 24px; }
-  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .intro { padding-top: 48px; font-size: 16px; line-height: 1.55; color: var(--text-2); }
+  .intro { max-width: calc(760px + 2 * var(--gutter)); margin-inline: 0; }
+  @media (min-width: 1000px) { .intro { margin-inline: max(0px, (100% - var(--max-w) - 2 * var(--gutter)) / 2); } }
+  .block { padding-top: 16px; }
+  .block :global(.mc) { margin-bottom: 16px; }
+  .all {
+    display: flex; align-items: center; gap: 12px; min-height: 60px; margin-bottom: 10px; padding: 10px 16px;
+    border: 1px solid var(--line-strong); background: var(--surface-1) var(--grad-panel); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+  }
+  .all-k { font-size: 17px; font-weight: 600; font-stretch: 88%; text-transform: none; }
+  .all-n { margin-left: auto; font-size: 14px; color: var(--accent); font-variant-numeric: var(--num); text-align: right; }
+  .all :global(.all-go) { flex: none; color: var(--accent); transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) { .all:hover { border-color: var(--accent-line); box-shadow: var(--shadow-2); } .all:hover :global(.all-go) { transform: translateX(4px); } }
+  .all:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .brands { padding-top: 32px; }
+  .bh { margin: 0 0 10px; color: var(--text-muted); }
   .block .end { padding-top: 40px; }
-  @media (min-width: 768px) { .block { padding-top: 32px; } .head { margin-bottom: 16px; } }
+  @media (min-width: 768px) {
+    .block { padding-top: 24px; }
+    .all { min-height: 68px; padding: 12px 20px; margin-bottom: 16px; }
+    .all-k { font-size: 20px; }
+    .brands { padding-top: 40px; }
+  }
   .end { padding-top: 40px; padding-bottom: 8px; }
   .empty { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
   .next { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }

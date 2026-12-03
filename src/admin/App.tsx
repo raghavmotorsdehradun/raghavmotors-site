@@ -2,6 +2,7 @@ import type { ComponentType } from 'preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { AppError } from './data/errors';
 import { AdminContext, type AdminCtx } from './ctx';
+import { guardHashChange } from './leave-guard';
 import { getStore, IS_DEMO } from './store';
 import type { AdminCatalogue, AdminStore } from './store/types';
 import { BrandBand, Icon, Notice, Spinner, useConfirm, useToasts, type IconName } from './ui';
@@ -20,6 +21,13 @@ type Phase = 'boot' | 'offline' | 'login' | 'noadmin' | 'app';
 type Mod = Record<string, unknown>;
 const editorMods = import.meta.glob('./screens/product/ProductEditor.tsx') as Record<string, () => Promise<Mod>>;
 const leadsMods = import.meta.glob('./screens/Leads.tsx') as Record<string, () => Promise<Mod>>;
+/** Shop tools (2026-12-03): each screen loads only when opened. */
+const toolMods: Record<string, { mods: Record<string, () => Promise<Mod>>; name: string }> = {
+  low: { mods: import.meta.glob('./screens/LowStock.tsx') as Record<string, () => Promise<Mod>>, name: 'LowStockScreen' },
+  asked: { mods: import.meta.glob('./screens/Asked.tsx') as Record<string, () => Promise<Mod>>, name: 'AskedScreen' },
+  photos: { mods: import.meta.glob('./screens/PhotoQueue.tsx') as Record<string, () => Promise<Mod>>, name: 'PhotoQueueScreen' },
+  replies: { mods: import.meta.glob('./screens/Replies.tsx') as Record<string, () => Promise<Mod>>, name: 'RepliesScreen' },
+};
 
 function useLazy(mods: Record<string, () => Promise<Mod>>, want = true): Mod | null | 'missing' {
   const [m, setM] = useState<Mod | null | 'missing'>(null);
@@ -48,10 +56,14 @@ function fixHash(h: string): string {
   return h.replace(/^#\/enquiries/, '#/leads');
 }
 
-export function useHash(): [string, (h: string) => void] {
+function useHash(ask: () => Promise<boolean>): [string, (h: string) => void] {
   const [hash, setHash] = useState(startHash);
   useEffect(() => {
-    const on = () => { setHash(fixHash(location.hash)); window.scrollTo(0, 0); };
+    const on = (e: HashChangeEvent) => {
+      if (guardHashChange(e, ask)) return;
+      setHash(fixHash(location.hash));
+      window.scrollTo(0, 0);
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -65,9 +77,13 @@ const TABS: NavItem[] = [
   { href: '#/products', label: 'Products', icon: 'box', test: (r) => r === 'products' },
   { href: '#/featured', label: 'Featured', icon: 'star', test: (r) => r === 'featured' },
   { href: '#/leads', label: 'Leads', icon: 'chat', test: (r) => r === 'leads' },
-  { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted'].includes(r) },
+  { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted', 'low', 'asked', 'photos', 'replies'].includes(r) },
 ];
 const RAIL_MORE: NavItem[] = [
+  { href: '#/low', label: 'Running low', icon: 'low', test: (r) => r === 'low' },
+  { href: '#/asked', label: 'Most asked', icon: 'trend', test: (r) => r === 'asked' },
+  { href: '#/photos', label: 'Photo queue', icon: 'camera', test: (r) => r === 'photos' },
+  { href: '#/replies', label: 'Saved replies', icon: 'reply', test: (r) => r === 'replies' },
   { href: '#/categories', label: 'Categories', icon: 'grid', test: (r) => r === 'categories' },
   { href: '#/history', label: 'History', icon: 'clock', test: (r) => r === 'history' },
   { href: '#/deleted', label: 'Recently deleted', icon: 'bin', test: (r) => r === 'deleted' },
@@ -83,9 +99,9 @@ export default function App() {
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [newLeads, setNewLeads] = useState(0);
   const quiet = useRef(false);
-  const [hash] = useHash();
   const toasts = useToasts();
   const confirm = useConfirm();
+  const [hash] = useHash(() => confirm.ask({ title: 'Leave without saving?', body: 'Your changes on this page will be lost.', ok: 'Leave', danger: true }));
   const leads = useLazy(leadsMods, phase === 'app');
 
   const signOut = async (s: AdminStore) => { quiet.current = true; await s.auth.signOut(); setCatalogue(null); setTimeout(() => (quiet.current = false), 500); };
@@ -195,6 +211,7 @@ export default function App() {
   else if (route === 'categories') screen = <CategoriesScreen />;
   else if (route === 'featured') screen = <FeaturedScreen />;
   else if (route === 'leads') screen = <LeadsHost mod={leads} id={parts[1] ?? null} />;
+  else if (toolMods[route]) screen = <ToolHost key={route} route={route} />;
   else if (route === 'history') screen = <HistoryScreen />;
   else if (route === 'deleted') screen = <DeletedScreen />;
   else if (route === 'more') screen = <MoreScreen email={email} onSignOut={doSignOut} />;
@@ -251,6 +268,15 @@ function LeadsHost({ mod, id }: { mod: Mod | null | 'missing'; id: string | null
   if (id && Detail) return <Detail key={id} id={id} />;
   if (!id && List) return <List />;
   return <div class="a-pad"><Notice>Leads are not part of this build yet.</Notice></div>;
+}
+
+function ToolHost({ route }: { route: string }) {
+  const t = toolMods[route]!;
+  const m = useLazy(t.mods);
+  if (m === null) return <Spinner />;
+  const Screen = m === 'missing' ? undefined : pick<ComponentType<Record<string, never>>>(m, t.name);
+  if (!Screen) return <div class="a-pad"><Notice>This screen is not part of this build yet.</Notice></div>;
+  return <Screen />;
 }
 
 function EditorHost({ id }: { id: string | null }) {

@@ -7,8 +7,7 @@
  *   - anything else (categories, a product): reloads, so links and fit notes pick up the car.
  */
 import { carKey, carLabel, fitsCar, getCar, markCarRemoved, setCar, type CarContext, type FitRow } from './car-context';
-
-type Make = { slug: string; name: string; models: [key: string, slug: string, name: string][] };
+import { loadMakes, type Make } from './cars-list';
 
 /* ---------- strips ---------- */
 function fillStrips() {
@@ -22,6 +21,8 @@ function fillStrips() {
     if (none) none.hidden = !!car;
     const name = el.querySelector<HTMLElement>('[data-mc-name]');
     if (name && car) name.textContent = carLabel(car);
+    // the accessible name starts with the words on the button (WCAG 2.5.3 label in name)
+    if (car) has?.setAttribute('aria-label', `My car ${carLabel(car)}. Change`);
     // product page: the label says whether the part is listed for the car ("Fits" / "Not listed for")
     const k = el.querySelector<HTMLElement>('[data-mc-k]');
     const box = document.querySelector<HTMLElement>('[data-wa-car]');
@@ -34,7 +35,7 @@ function fillStrips() {
       k.classList.add('fitk');
       // the fit word takes room on the line, so the name is the model only ("Fits Swift")
       if (name) name.textContent = carLabel(car, true);
-      el.querySelector('[data-mc-has]')?.setAttribute('aria-label', ok ? `Fits my car, ${carLabel(car)}. Change` : `Not listed for my car, ${carLabel(car)}. Ask us to check. Change`);
+      has?.setAttribute('aria-label', ok ? `Fits ${carLabel(car, true)}, my car. Change` : `Not listed for ${carLabel(car, true)}, my car. Ask us to check. Change`);
     }
     // listings: one tap shows the parts for the remembered car (unless the page is already for it)
     const show = el.querySelector<HTMLAnchorElement>('[data-mc-show]');
@@ -84,34 +85,6 @@ function remove() {
 
 /* ---------- picker ---------- */
 const dlg = document.querySelector<HTMLDialogElement>('[data-car-dialog]');
-let makes: Promise<Make[]> | null = null;
-// Cached in localStorage per site version (<html data-v>): a new deploy changes the version and
-// refetches. No version, private mode or corrupt data: silently use the network.
-const CARS_KEY = 'rm-cars';
-const siteVersion = () => document.documentElement.dataset.v || '';
-const readCachedMakes = (v: string): Make[] | null => {
-  if (!v) return null;
-  try {
-    const raw = localStorage.getItem(CARS_KEY);
-    if (!raw) return null;
-    const c = JSON.parse(raw) as { v?: unknown; makes?: unknown };
-    return c && c.v === v && Array.isArray(c.makes) ? (c.makes as Make[]) : null;
-  } catch { return null; }
-};
-const storeMakes = (v: string, m: Make[]) => {
-  if (!v) return;
-  try { localStorage.setItem(CARS_KEY, JSON.stringify({ v, makes: m })); } catch { /* private mode or full */ }
-};
-const loadMakes = () =>
-  (makes ??= (() => {
-    const v = siteVersion();
-    const cached = readCachedMakes(v);
-    if (cached) return Promise.resolve(cached);
-    return fetch('/api/cars', { headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { makes: Make[] }) => { storeMakes(v, d.makes); return d.makes; });
-  })().catch((e) => { makes = null; throw e; }));
-
 if (dlg && typeof dlg.showModal === 'function') {
   const form = dlg.querySelector<HTMLFormElement>('[data-car-form]')!;
   const makeSel = dlg.querySelector<HTMLSelectElement>('[data-car-make]')!;

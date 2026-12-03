@@ -11,6 +11,7 @@ import { routes } from '../lib/routes';
 import ContactLink from '../components/ContactLink.astro';
 import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import { justdial } from '../content/reviews';
+import { breadcrumbSchema, contactPageSchema } from '../components/seo/schema';
 
 const settings = await getData().getSettings();
 const flatCats = (await getData().getCategoryTree()).flatMap((c) => [c, ...c.children]);
@@ -28,6 +29,10 @@ const alt = altPhone(settings);
   settings={settings}
   title="About the shop, Rajpur Road, Dehradun"
   description={`${settings.shop_name}, ${shortAddress(settings)}, Dehradun. ${settings.hours_text}. Call ${displayPhone(settings.phone)}.`}
+  jsonLd={[
+    contactPageSchema(routes.contact, `About ${settings.shop_name}, Rajpur Road, Dehradun`),
+    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'About and contact', path: routes.contact }]),
+  ]}
 >
   <div class="wrap layout">
     <div class="intro">
@@ -82,6 +87,9 @@ const alt = altPhone(settings);
   .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 20px; }
   .intro { display: flex; flex-direction: column; gap: 14px; }
   .intro .eyebrow { margin-top: 4px; }
+  /* rhythm: title, then a clear step to the actions, then a larger one to the story (UI review 3 Dec 2026) */
+  .intro .t-page { margin-bottom: 6px; }
+  .actions + .about { margin-top: 12px; }
   .about { display: flex; flex-direction: column; gap: 10px; max-width: 60ch; line-height: 1.55; color: var(--text-2); font-size: 15px; }
   .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 460px; }
   @media (max-width: 359px) { .actions { grid-template-columns: minmax(0, 1fr); } }
@@ -89,10 +97,11 @@ const alt = altPhone(settings);
   .services { margin-top: 6px; }
   /* one compact run of items, not a tall ruled list */
   .services ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .services li a { color: inherit; text-decoration: none; }
+  /* the whole chip is the link (it was only the 22px-high words; WCAG 2.5.8) */
+  .services li a { display: block; padding: 6px 12px; color: inherit; text-decoration: none; }
   .services li:has(a:hover) { border-color: var(--accent); }
   .services li a:hover { color: var(--accent); }
-  .services li { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font-size: 14px; line-height: 1.3; }
+  .services li { padding: 0; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font-size: 14px; line-height: 1.3; }
   .detail { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
   .detail :global(.map) { min-height: 150px; }
   .facts { border-top: 1px solid var(--line-strong); margin: 0; }

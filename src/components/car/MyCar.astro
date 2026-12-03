@@ -20,13 +20,12 @@ interface Props {
 const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, showAction = false, class: cls } = Astro.props;
 ---
 <div class:list={['mycar', cls, { 'wide-only': wideOnly }]} data-my-car data-fit={fit ? '1' : undefined} hidden>
-  <svg class="ico" width="40" height="18" viewBox="0 0 32 14" fill="none" aria-hidden="true" focusable="false">
+  <svg class="ico" width="40" height="18" viewBox="0 1 32 14" fill="none" aria-hidden="true" focusable="false">
     <path class="body" d="M4.6 11H2a1 1 0 0 1-1-1V8.7c0-.8.6-1.4 1.3-1.5L7.2 6.4l3.5-2.9c.7-.6 1.6-.9 2.5-.9h5c1 0 1.9.4 2.6 1.1l2.8 2.8 4.6.7c1.4.2 2.5 1.3 2.5 2.7V10a1 1 0 0 1-1 1h-2.3M10 11h12.1M7.2 6.4h16.4"/>
     <circle class="wheel" cx="7.3" cy="11" r="2.3"/><circle class="wheel" cx="24.6" cy="11" r="2.3"/>
   </svg>
   <button type="button" class="txt pick" data-mc-has data-car-change hidden aria-label="My car. Change">
-    <span class="k" data-mc-k>My car</span>
-    <b data-mc-name></b>
+    <span class="kn"><span class="k" data-mc-k>My car</span>{' '}<b data-mc-name></b></span>
     <Icon name="chevron-down" size={16} class="chev" />
   </button>
   <p class="txt" data-mc-none hidden>
@@ -51,7 +50,11 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
   .ico .wheel { stroke: var(--accent); stroke-width: 1.6; }
   /* one line, always: the car name gives way (ellipsis) before anything wraps */
   .txt { flex: 1 1 auto; min-width: 0; margin: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font-size: 15px; line-height: 1.3; }
+  /* label and name share one baseline (not centred boxes, which left the small caps riding high) */
   .pick { padding: 0; min-height: var(--target); text-align: left; align-items: center; }
+  .kn { min-width: 0; display: flex; align-items: baseline; gap: inherit; }
+  /* phones: the chevron centres the row, which leaves the name's capitals ~1.5px high */
+  @media (max-width: 767.98px) { .kn { padding-top: 3px; } }
   .pick :global(.chev) { flex-shrink: 0; color: var(--accent); margin-left: -2px; }
   .pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .k { flex-shrink: 0; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }

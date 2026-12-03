@@ -58,7 +58,7 @@ const first = tabs[0]?.id;
         {p.description && <p class="desc">{p.description}</p>}
         {specs.length > 0 && (
           <div class="specbox">
-            <h3 class="t-label sub">Specifications</h3>
+            <h2 class="t-label sub">Specifications</h2>
             <dl class="specs">
               {specs.map((r) => <div data-spec={r.key}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
             </dl>
@@ -97,7 +97,6 @@ const first = tabs[0]?.id;
     transition: top var(--dur) var(--ease-out);
     margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-bottom: 1px solid var(--line-strong);
   }
-  :global(html.hdr-hidden) .bar { top: var(--safe-top); }
   .tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   /* sliding underline (part-tabs.ts measures it on start / click / resize); without JS each tab keeps its own */
   .ink { display: none; }
@@ -129,7 +128,8 @@ const first = tabs[0]?.id;
   }
   .tab[aria-selected='true'] .n { border-color: var(--accent-line); color: var(--text); }
 
-  .panel { padding-top: 20px; }
+  /* tab panels sit on the page: undo the global .panel depth utility (base.css), which shares the name */
+  .panel { padding-top: 20px; background: none; box-shadow: none; }
   .panel[hidden] { padding: 0; min-height: 0; }
   .panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .desc { line-height: var(--lh-body); color: var(--text-2); max-width: 62ch; overflow-wrap: anywhere; margin: 0 0 24px; }

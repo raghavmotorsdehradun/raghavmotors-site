@@ -44,3 +44,37 @@ export const brandLogos: readonly BrandLogo[] = [
   { name: 'Blaupunkt', slug: 'blaupunkt', aspect: 8.988, scale: 0.51 },
   { name: 'Bardahl', slug: 'bardahl', aspect: 1.387, scale: 1.7 },
 ];
+
+/**
+ * Brands with a logo file that are not (yet) in the ticker, or that borrow another brand's file
+ * (Amaron Hi-Life, Amaron's fluids line, shows the Amaron logo until it has its own).
+ */
+const extraLogos: readonly BrandLogo[] = [
+  // 3 Dec 2026, from each brand's own site. Auto Koi's navy and TVS Girling's navy tagline are
+  // swapped to off-white so they read on black; Galio's black lettering likewise.
+  { name: 'ZIP', slug: 'zip', aspect: 1.175, scale: 1.45 },
+  { name: 'TVS Girling', slug: 'tvs-girling', aspect: 4.156, scale: 1.1 },
+  { name: 'Auto Koi', slug: 'auto-koi', aspect: 2.031, scale: 1.35 },
+  { name: 'Galio', slug: 'galio', aspect: 1.556, scale: 1.6 },
+  { name: 'Optibelt', slug: 'optibelt', aspect: 1.812, scale: 1.6 },
+  { name: 'Servo', slug: 'servo', aspect: 3.188, scale: 1.0 },
+];
+const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
+
+/** Logo for a brand slug (for /brands and schema): file name in public/brands/ plus sizing. */
+export function brandLogoFor(slug: string): (BrandLogo & { file: string }) | null {
+  const own = [...brandLogos, ...extraLogos].find((b) => b.slug === slug);
+  if (own) return { ...own, file: own.slug };
+  const from = borrowed[slug];
+  const b = from ? brandLogos.find((x) => x.slug === from) : undefined;
+  return b ? { ...b, file: b.slug } : null;
+}
+
+/** Brand fame order for lists (the ticker's curated best-known-first order, then the extra logos); unknown brands last. */
+export function brandRank(slug: string): number {
+  const i = [...brandLogos, ...extraLogos].findIndex((b) => b.slug === slug);
+  if (i >= 0) return i;
+  const from = borrowed[slug];
+  const j = from ? brandLogos.findIndex((b) => b.slug === from) : -1;
+  return j >= 0 ? j + 0.5 : 999;
+}

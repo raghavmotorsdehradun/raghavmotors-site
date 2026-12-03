@@ -72,8 +72,9 @@ const BRANDS: BrandRow[] = data.brands.map((name, i) => ({ id: `b-${slug(name)}`
 
 /* ---------- placeholder drawing until the product has a photo ---------- */
 const DRAWING: [RegExp, string][] = [
-  [/brake pad|brake shoe/i, 'brake-pads'], [/brake/i, 'brake-disc'], [/oil filter|fuel filter|other filter/i, 'oil-filter'],
-  [/air filter/i, 'air-filter'], [/cabin filter/i, 'cabin-filter'], [/headlight|tail light|lamp/i, 'headlamp'], [/fog/i, 'fog-lamp'],
+  // Only a drawing of the same kind of part: a caliper, hose or brake fluid gets the plain drawing, never a disc.
+  [/brake pad|brake shoe/i, 'brake-pads'], [/brake disc/i, 'brake-disc'], [/oil filter|fuel filter|other filter/i, 'oil-filter'],
+  [/air filter/i, 'air-filter'], [/cabin filter/i, 'cabin-filter'], [/fog/i, 'fog-lamp'], [/headlight|tail light|lamp/i, 'headlamp'],
   [/bulb/i, 'bulb'], [/shock|strut|spring/i, 'shock'], [/link|bush|joint|arm|rod|mount|steering|suspension/i, 'link'],
   [/batter/i, 'battery'], [/spark/i, 'spark-plug'], [/mat/i, 'floor-mat'], [/cover/i, 'body-cover'],
 ];
@@ -86,7 +87,10 @@ function drawing(sub: string): ImageRef {
 interface P {
   i: number;
   r: RawProduct;
+  /** Normalised words, with a space in front of each, so a typed word matches from the start of a word only. */
   text: string;
+  /** The same words run together, for typed words with digits ("5w30" finds "5W-30", "16inch" finds "16 inch"). */
+  squash: string;
   parts: string;
   models: Set<number>;
   anyCar: boolean;
@@ -103,14 +107,16 @@ const mkP = (r: RawProduct, i: number): P => {
   const cat = catById.get(sub.parent_id!)!;
   const cars = r[12].map((f) => `${MODELS[f[0]]!.makeName} ${MODELS[f[0]]!.name}`).join(' ');
   const pns = [r[5] ?? '', ...r[6], ...r[8].map((v) => v[1] ?? '')];
+  const words = ' ' + norm([r[2], data.brands[r[3]], sub.name, cat.name, cars, r[8].map((v) => v[0] ?? '').join(' '), pns.join(' '), `rm${1001 + i}`].join(' '));
   return {
     i,
     r,
-    text: norm([r[2], data.brands[r[3]], sub.name, cat.name, cars, r[8].map((v) => v[0] ?? '').join(' '), pns.join(' '), `rm${1001 + i}`].join(' ')),
+    text: words,
+    squash: words.replace(/ /g, ''),
     parts: normPart(pns.join(' ')),
     models: new Set(r[12].map((f) => f[0])),
     anyCar: (r[10] & 1) === 1,
-    name: norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
+    name: ' ' + norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
     photo: !!r[14] && r[14][2] === 0,
   };
 };
@@ -202,6 +208,24 @@ const KIND_WORDS: [string, string][] = [
   ['fan belt', 'Fan & Drive Belts'], ['belt', 'Belts & Pulleys'], ['timing belt', 'Timing Belts & Kits'], ['clutch', 'Clutch'],
   ['silencer', 'Silencers'], ['speaker', 'Speakers'], ['stereo', 'Music Systems'], ['music system', 'Music Systems'], ['polish', 'Cleaners & Polish'],
   ['shampoo', 'Cleaners & Polish'], ['accessories', 'Car Accessories'], ['accessory', 'Car Accessories'],
+  // How people in Dehradun type it: misspellings, run-together words and Hindi-English shop words.
+  ['break', 'Brakes'], ['break pad', 'Brake Pads'], ['break pads', 'Brake Pads'], ['brakepad', 'Brake Pads'], ['brakepads', 'Brake Pads'],
+  ['breakpad', 'Brake Pads'], ['breakpads', 'Brake Pads'], ['brake patti', 'Brake Pads'], ['break patti', 'Brake Pads'], ['break shoe', 'Brake Shoes'],
+  ['break disc', 'Brake Discs'], ['break oil', 'Brake Fluid'], ['brake liner', 'Brake Shoes'], ['disc brake', 'Brake Pads'],
+  ['headlight bulb', 'Bulbs'], ['headlamp bulb', 'Bulbs'], ['head light bulb', 'Bulbs'], ['head lamp bulb', 'Bulbs'],
+  ['dikki', 'Gas Springs'], ['diggi', 'Gas Springs'], ['dicky', 'Gas Springs'], ['dickey', 'Gas Springs'], ['dikki strut', 'Gas Springs'],
+  ['dicky strut', 'Gas Springs'], ['boot strut', 'Gas Springs'], ['hood strut', 'Gas Springs'], ['bonnet shocker', 'Gas Springs'], ['dikki shocker', 'Gas Springs'],
+  ['shockup', 'Shock Absorbers'], ['shock', 'Shock Absorbers'],
+  ['batri', 'Batteries'], ['battry', 'Batteries'], ['battary', 'Batteries'], ['bettery', 'Batteries'],
+  ['oil', 'Engine Oil'], ['mobil oil', 'Engine Oil'], ['coolent', 'Coolant'], ['antifreeze', 'Coolant'],
+  ['perfume', 'Air Fresheners'], ['air freshener', 'Air Fresheners'], ['freshener', 'Air Fresheners'], ['fragrance', 'Air Fresheners'],
+  ['sheesha', 'Side Mirrors'], ['shisha', 'Side Mirrors'], ['side glass', 'Side Mirrors'], ['rear view mirror', 'Side Mirrors'],
+  ['wiper blades', 'Wiper Blades'], ['vipar', 'Wiper Blades'], ['viper', 'Wiper Blades'], ['wipar', 'Wiper Blades'],
+  ['hooter', 'Horns'], ['pipe horn', 'Horns'], ['speakers', 'Speakers'], ['woofer', 'Amplifiers & Subwoofers'], ['subwoofer', 'Amplifiers & Subwoofers'],
+  ['amplifier', 'Amplifiers & Subwoofers'], ['car stereo', 'Music Systems'], ['android player', 'Music Systems'],
+  ['ac belt', 'Fan & Drive Belts'], ['clutch cable', 'Clutch Cables & Cylinders'],
+  ['link', 'Stabiliser Links'], ['links', 'Stabiliser Links'], ['tie rod end', 'Tie Rod Ends'], ['axle', 'Drive Shafts'],
+  ['relay', 'Relays, Switches & Fuses'], ['fuse', 'Relays, Switches & Fuses'], ['sensor', 'Sensors'], ['sensors', 'Sensors'],
 ];
 const KIND = new Map<string, CategoryRow>();
 function buildKind() {
@@ -214,16 +238,37 @@ function buildKind() {
 }
 buildKind();
 
+/** Brand names as typed ("bosch", "zip"), so a brand that is also a car nickname is read as the brand. */
+let BRAND_WORDS: Set<string> | null = null;
+let brandWordsFor = -1;
+function brandWords(): Set<string> {
+  if (!BRAND_WORDS || brandWordsFor !== data.brands.length) { BRAND_WORDS = new Set(data.brands.map(norm)); brandWordsFor = data.brands.length; }
+  return BRAND_WORDS;
+}
+
 interface Parsed {
   models: number[];
   makeId: string | null;
   kind: CategoryRow | null;
   rest: string[];
 }
-const STOP = new Set(['for', 'of', 'the', 'and', 'in', 'car', 'my', 'a', 'with', 'new', 'ka', 'ki', 'ke', 'liye', 'part', 'parts']);
+const STOP = new Set([
+  'for', 'of', 'the', 'and', 'in', 'car', 'cars', 'my', 'a', 'an', 'with', 'new', 'ka', 'ki', 'ke', 'liye', 'part', 'parts',
+  // what people add around the part: "swift brake pad price", "creta battery near me", "i20 wiper chahiye"
+  'price', 'prices', 'rate', 'rates', 'cost', 'buy', 'online', 'near', 'me', 'shop', 'store', 'dehradun', 'best', 'cheap',
+  'genuine', 'original', 'spare', 'spares', 'wala', 'wali', 'wale', 'chahiye', 'kya', 'hai', 'se',
+]);
+/** Units typed apart from their number ("45 ah", "1 ltr") are joined to it, as product names write them ("45Ah"). */
+const UNIT_WORDS = new Set(['ah', 'l', 'ltr', 'litre', 'liter', 'ml', 'w', 'v', 'mm', 'inch', 'kg', 'g']);
+const joinUnits = (toks: string[]) => toks.reduce<string[]>((out, t) => {
+  const prev = out[out.length - 1];
+  if (prev && /^\d+$/.test(prev) && UNIT_WORDS.has(t)) out[out.length - 1] = prev + t;
+  else out.push(t);
+  return out;
+}, []);
 
 function parse(q: string): Parsed {
-  const toks = norm(q).split(' ').filter(Boolean);
+  const toks = joinUnits(norm(q).split(' ').filter(Boolean));
   const used = toks.map(() => false);
   let makeId: string | null = null;
   toks.forEach((t, i) => {
@@ -242,6 +287,8 @@ function parse(q: string): Parsed {
       const inMake = makeId ? hit.filter((m) => MODELS[m]!.make_id === makeId) : hit;
       if (n === 1 && WEAK_ALONE.has(w[0]!) && inMake.length === hit.length && !makeId) continue;
       if (n === 1 && KIND.has(w[0]!)) continue;
+      // "zip" is the ZIP brand (692 filters) before it is a Tata Ace nickname, unless the make is typed too
+      if (n === 1 && !makeId && brandWords().has(w[0]!)) continue;
       const pick = inMake.length ? inMake : hit;
       for (const m of pick) if (!models.includes(m)) models.push(m);
       for (let k = i; k < i + n; k++) used[k] = true;
@@ -259,8 +306,20 @@ function parse(q: string): Parsed {
       }
     }
   }
-  const rest = toks.filter((t, i) => !used[i] && !STOP.has(t));
+  // A model year next to a car ("creta 2019 battery") says which car, not which part: it is not looked for in the part.
+  const rest = toks.filter((t, i) => !used[i] && !STOP.has(t) && !((models.length || makeId) && /^(19[89]\d|20[0-4]\d)$/.test(t)));
   return { models, makeId, kind, rest };
+}
+
+/**
+ * A typed word found in the product's words. Letters only: from the start of a word ("pad" finds "pads",
+ * "gas" no longer finds "Vegas"), and a plural also finds the singular ("pads" finds "pad").
+ * With digits: anywhere in the words run together, so "5w30", "16inch" and part-number pieces still find.
+ */
+function hasWord(text: string, squash: string | null, w: string): boolean {
+  if (/\d/.test(w)) return (squash ?? text.replace(/ /g, '')).includes(w);
+  if (text.includes(' ' + w)) return true;
+  return w.length > 3 && w.endsWith('s') && text.includes(' ' + w.slice(0, -1));
 }
 
 const inCat = (p: P, c: CategoryRow) => {
@@ -327,14 +386,36 @@ function correctQuery(q: string): string | null {
 /** True when the text has a letter or digit; "%", emoji, "\\" and the like search for nothing. */
 const searchable = (q: string) => norm(q) !== '';
 
+/* Recent results, per isolate. A listing page asks for the same set several times (the list itself,
+ * then the facets with one filter left out each, which are often the same query), and popular pages
+ * are asked again by the next visitor; each fresh search scans and sorts every product. Results are
+ * shared, read-only arrays; the cache is emptied whenever the shop's changes are applied. */
+const SEARCH_MEMO_MAX = 48;
+/** The home page's automatic featured pick, by limit (see getFeatured). Emptied with searchMemo. */
+const autoFeatured = new Map<number, P[]>();
+const searchMemo = new Map<string, P[]>();
+const memoKey = (query: ProductQuery, q: string): string => {
+  const brands = query.brandIds?.length ? query.brandIds : query.brandId ? [query.brandId] : [];
+  return JSON.stringify([q, query.categoryId ?? '', query.modelId ?? '', [...brands].sort(), [...(query.sizes ?? [])].sort()]);
+};
+
 function search(query: ProductQuery): P[] {
   const q = (query.q ?? '').trim();
   if (q && !searchable(q)) return [];
-  const rows = runSearch(query, q);
+  const key = memoKey(query, q);
+  const hit = searchMemo.get(key);
+  if (hit) {
+    searchMemo.delete(key); // keep recently used entries last
+    searchMemo.set(key, hit);
+    return hit;
+  }
+  let rows = runSearch(query, q);
   if (rows.length === 0 && q) {
     const fixed = correctQuery(q);
-    if (fixed) return runSearch(query, fixed);
+    if (fixed) rows = runSearch(query, fixed);
   }
+  if (searchMemo.size >= SEARCH_MEMO_MAX) searchMemo.delete(searchMemo.keys().next().value!);
+  searchMemo.set(key, rows);
   return rows;
 }
 
@@ -362,8 +443,8 @@ function runSearch(query: ProductQuery, q: string): P[] {
     if (exactPart) s += 100;
     else {
       if (pz.kind && !inCat(p, pz.kind)) continue;
-      if (!pz.rest.every((w) => p.text.includes(w))) continue;
-      if (pz.rest.length && pz.rest.every((w) => p.name.includes(w))) s += 3;
+      if (!pz.rest.every((w) => hasWord(p.text, p.squash, w))) continue;
+      if (pz.rest.length && pz.rest.every((w) => hasWord(p.name, null, w))) s += 3;
     }
     if (modelParam !== undefined) {
       // a car page: only parts linked to that car
@@ -585,6 +666,8 @@ function applyOverlay(ov: Overlay): void {
 
   featuredIds = ov.featured;
   VOCAB = null;
+  searchMemo.clear();
+  autoFeatured.clear();
   buildKind();
   appliedVersion = ov.version;
   if (import.meta.env.DEV) console.debug(`[overlay] applied v${ov.version}: ${changed.length} changed/new products in ${(performance.now() - t0).toFixed(1)} ms`);
@@ -657,19 +740,32 @@ function createBaseSource(): DataSource {
         if (picked.length) return picked.slice(0, limit).map(summary);
       }
       limit = Math.min(limit, 4); // the automatic pick is four products
+      // Scanning every product per category is the costliest step of a home render (~3 ms of CPU),
+      // and the answer only changes with the catalogue: worked out once per isolate and overlay.
+      const memo = autoFeatured.get(limit);
+      if (memo) return memo.map(summary);
       // One item from each category, and only items with their own verified photo (never a
       // drawing or a shared family photo), so the home page shows real products. Categories that
       // read well as a photo come first; within one, the item linked to the most cars wins.
-      const FIRST = [/batter/, /light/, /electric/, /brake/, /oil/, /wiper/, /ignition/];
+      // owner, 3 Dec 2026: high-value picks: a battery, a light, engine oil and a real spare part
+      // (a clutch plate when one has its own photo; none has yet, so the brake disc stands in)
+      const FIRST = [/batter/, /light/, /oil/, /clutch/, /brake/, /suspension/, /ignition/];
+      const PREFER: [RegExp, RegExp][] = [[/oil/, /engine oil|\b\d+w-?\d+\b/i], [/clutch/, /clutch (plate|disc|kit|set)/i], [/brake/, /brake disc/i], [/light/, /head ?(light|lamp)/i], [/batter/, /battery/i]];
       const rank = (c: CategoryRow) => { const i = FIRST.findIndex((re) => re.test(c.slug)); return i < 0 ? FIRST.length : i; };
       const ownPhoto = (p: P) => !!p.r[14] && p.r[14][2] === 0;
       const out: P[] = [];
       for (const c of [...CATS].sort((a, b) => rank(a) - rank(b) || a.sort_order - b.sort_order)) {
         let hit: P | null = null;
-        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || p.r[12].length > hit.r[12].length)) hit = p;
+        // within a category, the stronger product type first (an engine oil, not an additive; a clutch kit, not a cylinder)
+        const want = PREFER.find(([re]) => re.test(c.slug))?.[1];
+        const score = (p: P) => (want && want.test(p.r[2]) ? 100000 : 0) + p.r[12].length;
+        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || score(p) > score(hit))) hit = p;
+        // the clutch spot only takes a clutch plate or kit (a master cylinder is not the pick)
+        if (hit && /clutch/.test(c.slug) && want && !want.test(hit.r[2])) hit = null;
         if (hit) out.push(hit);
         if (out.length >= limit) break;
       }
+      autoFeatured.set(limit, out);
       return out.map(summary);
     },
     async listProducts(query: ProductQuery) {
@@ -710,6 +806,26 @@ function createBaseSource(): DataSource {
       const sameCar = mine.size ? same.filter((p) => [...mine].some((m) => p.models.has(m))) : [];
       const out = [...sameCar, ...same.filter((p) => !sameCar.includes(p) && p.r[3] === me.r[3]), ...same.filter((p) => !sameCar.includes(p) && p.r[3] !== me.r[3])];
       return out.slice(0, limit).map(summary);
+    },
+    async getAlternatives(product, limit = 6) {
+      const me = bySlug.get(product.slug);
+      if (!me) return [];
+      const mine = me.models;
+      const shared = (p: P) => (mine.size ? [...mine].filter((m) => p.models.has(m)).length : 1);
+      // Best first: fits more of the same cars, then has a real photo, then position (front/rear) and name match.
+      const scored = PRODUCTS
+        .filter((p) => p !== me && p.r[4] === me.r[4] && p.r[3] !== me.r[3])
+        .map((p) => ({ p, s: shared(p) }))
+        .filter((x) => x.s > 0)
+        .sort((a, b) => b.s - a.s || Number(!!b.p.r[14]) - Number(!!a.p.r[14]));
+      // Mix brands (Boodmo's "Replacements" shows a spread): one per brand per round, best first.
+      const byBrand = new Map<number, P[]>();
+      for (const { p } of scored) { const k = p.r[3] as number; byBrand.set(k, [...(byBrand.get(k) ?? []), p]); }
+      const out: P[] = [];
+      for (let round = 0; out.length < limit && [...byBrand.values()].some((l) => l.length > round); round++) {
+        for (const l of byBrand.values()) if (l[round] && out.length < limit) out.push(l[round]!);
+      }
+      return out.map(summary);
     },
     async listProductSlugs() {
       return pageList.map((p) => ({ slug: p.r[1], updatedAt: p.updatedAt ?? T0 }));

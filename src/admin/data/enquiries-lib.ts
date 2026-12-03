@@ -36,6 +36,8 @@ export interface LeadRow {
   photos_expire_at: string;
   /** Spam check could not vouch for it (docs/spam-protection.md). Hidden by default. */
   suspect: boolean;
+  /** The day (India time, 'YYYY-MM-DD') the shop wants to follow up, or null. */
+  follow_up_at: string | null;
 }
 
 /** One person (a row of admin_leads): all their enquiries together. */
@@ -56,6 +58,8 @@ export interface PersonRow {
   offers_ok: boolean;
   /** True only when every enquiry from this person is suspect. */
   suspect: boolean;
+  /** The earliest follow-up day among their open enquiries, or null. */
+  next_follow_up: string | null;
 }
 
 export type Range = 'all' | 'today' | '7d' | '30d';
@@ -66,6 +70,8 @@ export interface LeadFilters {
   range: Range;
   /** Include suspected spam (hidden by default). */
   showSuspect?: boolean;
+  /** Only enquiries (or people) with a follow-up due today or earlier that are not closed. */
+  dueOnly?: boolean;
   /** Only this person's enquiries (their phone and/or email). */
   person?: { phone: string | null; email: string | null } | null;
 }
@@ -77,7 +83,17 @@ export interface LeadsApi {
   enquiries(f: LeadFilters, page: number): Promise<Page<LeadRow>>;
   get(id: string): Promise<LeadRow>;
   photoUrls(paths: string[]): Promise<(string | null)[]>;
-  update(id: string, v: { status: EnquiryStatus; admin_note: string | null }): Promise<void>;
+  /** Status and note are always sent; follow_up_at only when given (null clears it). */
+  update(id: string, v: { status: EnquiryStatus; admin_note: string | null; follow_up_at?: string | null }): Promise<void>;
+  /** Open, non-suspect enquiries whose follow-up day is today (India time) or earlier, oldest first, 50 at most. */
+  followUps(): Promise<LeadRow[]>;
+  replies: RepliesApi;
+  /** Products customers asked about since the given time (ISO), most asked first. */
+  mostAsked(since: string): Promise<MostAskedRow[]>;
+  /** Demo only: gives the sample "most asked" rows real catalogue products to point at. A no-op with Supabase. */
+  demoSeed?(products: { slug: string; name: string }[]): void;
+  /** Part requests (type part_request, not suspect) since the given time, newest first, 100 at most. */
+  partRequests(since: string): Promise<LeadRow[]>;
   remove(id: string, photoPaths: string[]): Promise<void>;
   newCount(): Promise<number>;
   /** How many people are hidden as suspected spam. */
@@ -85,6 +101,14 @@ export interface LeadsApi {
   /** Every person matching the filters (for the CSV). */
   exportPeople(f: LeadFilters): Promise<PersonRow[]>;
 }
+
+export interface SavedReply { id: string; title: string; body: string; sort_order: number }
+export interface RepliesApi {
+  list(): Promise<SavedReply[]>;
+  save(r: { id?: string; title: string; body: string; sort_order: number }): Promise<SavedReply>;
+  remove(id: string): Promise<void>;
+}
+export interface MostAskedRow { product_ref: string; product_name: string | null; asks: number; people: number; last_at: string }
 
 export const PAGE = 50;
 
@@ -126,6 +150,21 @@ export const refOf = (id: string) => id.slice(0, 8).toUpperCase();
 export const carOf = (e: Pick<LeadRow, 'car_make' | 'car_model' | 'car_year'>) => [e.car_make, e.car_model, e.car_year].filter(Boolean).join(' ');
 export const waLink = (phone: string) => `https://wa.me/91${phone}`;
 
+/**
+ * A visitor-sent location link, only when it is an https Google Maps link (the database allows nothing
+ * else; this is the second lock): anything else, a javascript: link for one, never reaches an href.
+ */
+export function safeMapUrl(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    const host = /^(www\.google\.(com|co\.in)|maps\.google\.(com|co\.in)|maps\.app\.goo\.gl|goo\.gl)$/;
+    return u.protocol === 'https:' && host.test(u.hostname) ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 /** What the person asked, in a line: the product, or the start of the message. */
 export function askedOf(e: Pick<LeadRow, 'type' | 'product_name' | 'message' | 'location_text'>): string {
   if (e.product_name) return e.product_name;
@@ -150,10 +189,13 @@ export function personKey(e: Pick<LeadRow, 'phone' | 'email'>, phoneByEmail: Map
 /* ---------- CSV (the marketing list) ---------- */
 const COLUMNS = ['Name', 'Phone', 'Email', 'First seen (IST)', 'Last seen (IST)', 'Enquiries', 'Last asked'];
 
-/** Quote every field; a customer-typed cell that could run as a formula gets a ' in front. */
+/**
+ * Quote every field; a customer-typed cell that could run as a formula gets a ' in front (also when
+ * the sign follows spaces, or is a full-width one that some spreadsheet apps also accept).
+ */
 const cell = (v: string | number | null | undefined, typed = true) => {
   let s = v == null ? '' : String(v);
-  if (typed && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (typed && /^[\s 　]*[=+\-@\t\r\n|＝＋－＠]/.test(s)) s = "'" + s;
   return '"' + s.replace(/"/g, '""') + '"';
 };
 
@@ -185,3 +227,46 @@ export function downloadCsv(rows: PersonRow[], name: string) {
 }
 
 export const csvName = () => `customers-${ist(new Date().toISOString()).date}.csv`;
+
+/* ---------- follow-up days (India time) ---------- */
+/** Today as 'YYYY-MM-DD' in India. */
+export const todayIst = () => ist(new Date().toISOString()).date;
+
+/** A day plus n days, as 'YYYY-MM-DD' (plain calendar arithmetic, no time zone involved). */
+export function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
+/** Whole days from `day` to today: positive = overdue by that many days. */
+export function daysLate(day: string, today = todayIst()): number {
+  const a = Date.parse(day + 'T00:00:00Z'), b = Date.parse(today + 'T00:00:00Z');
+  return Math.round((b - a) / 86_400_000);
+}
+
+/** "5 Dec" */
+export function dayShort(day: string): string {
+  return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(new Date(day + 'T00:00:00Z'));
+}
+
+/** "Follow up 5 Dec", "Follow up today", "Follow up tomorrow". */
+export function followText(day: string): string {
+  const late = daysLate(day);
+  if (late === 0) return 'Follow up today';
+  if (late === -1) return 'Follow up tomorrow';
+  return `Follow up ${dayShort(day)}`;
+}
+
+/** "2 days late", "1 day late", or '' when due today or later. */
+export const lateText = (day: string) => { const n = daysLate(day); return n > 0 ? `${n} ${n === 1 ? 'day' : 'days'} late` : ''; };
+
+/** Fill {name} and {part} in a saved reply. No name: "Hi {name}," becomes "Hi,". */
+export function fillReply(body: string, name: string | null, part: string | null): string {
+  const who = (name ?? '').trim();
+  return body
+    .replace(/ ?\{name\}/g, who ? ' ' + who : '')
+    .replace(/\{part\}/g, part?.trim() || 'the part');
+}
+
+/** wa.me link with a ready message. */
+export const waText = (phone: string, text: string) => `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;

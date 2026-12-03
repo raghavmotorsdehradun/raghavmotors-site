@@ -1,6 +1,23 @@
 # Cloudflare Workers static assets: cache headers for files served straight from dist/.
 # Worker-rendered pages set their own Cache-Control in the page code.
 
+# Security headers for files served straight from dist/ (the prerendered /admin pages, scripts, fonts, photos).
+# Worker-rendered pages get the same set from src/lib/security/headers.ts: keep the two identical.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# Admin: never indexed (the Worker's noindex does not reach these prerendered files).
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+/admin.webmanifest
+  X-Robots-Tag: noindex, nofollow
+
 # Content-hashed build output: safe to cache for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
@@ -35,3 +52,7 @@
 # Brand logos (named by brand, rarely replaced)
 /brands/*
   Cache-Control: public, max-age=604800
+
+# Service photos (Pexels licence, free for commercial use; see public/photos/CREDITS.txt). Rename the file to change a photo.
+/photos/*
+  Cache-Control: public, max-age=2592000

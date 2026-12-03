@@ -15,6 +15,9 @@ export const CAR_TOKEN_ENCODED = encodeURIComponent(CAR_TOKEN);
 /** Last line of a message sent without a car. */
 export const CAR_PROMPT = 'My car (make, model, year):';
 
+/** Last line when the part lists one car: the year tells the shop which generation it is. */
+export const YEAR_PROMPT = 'Year of my car:';
+
 /** "Ask for a photo" on a part that has only a drawing. */
 export function photoRequest(settings: ShopSettings, p: ProductDetail): string {
   const ids = p.partNumber ? ` (Part no. ${p.partNumber})` : '';
@@ -50,15 +53,21 @@ export function productLinks(settings: ShopSettings, p: ProductDetail) {
   // No car yet: end with an open line so the customer fills it in and the shop gets the car.
   // General-fit parts never ask for (or get) a car.
   const open = !car && !p.isUniversal;
-  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p) + (open ? `\n${CAR_PROMPT}` : '');
+  // One listed car named by the server: the shop still needs the year (generations differ), so the
+  // message ends with an open year line for the customer to fill in.
+  const tail = open ? `\n${CAR_PROMPT}` : car && !p.isUniversal ? `\n${YEAR_PROMPT}` : '';
+  const text = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car }), p) + tail;
   const noCar = withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: null }), p);
+  // A saved car (it carries its year) replaces the server's guess, and a saved car the part is not
+  // listed for is never sent as "for my <listed car>" (the browser swaps these in: product-car.ts).
+  const carSwap = !p.isUniversal;
   return {
     text,
     href: waHref(settings.whatsapp, text),
-    /** Same message with the car token in it (only when the server did not already name a car). */
-    hrefWithCar: open ? waHref(settings.whatsapp, withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: CAR_TOKEN }), p)) : null,
+    /** Same message with the car token in it (the browser puts the visitor's saved car there). */
+    hrefWithCar: carSwap ? waHref(settings.whatsapp, withOptions(buildMessage(settings.whatsapp_template, { ...vars, car: CAR_TOKEN }), p)) : null,
     /** A car is saved but the part is not listed for it: the shop still hears the car. */
-    hrefNotListed: open ? waHref(settings.whatsapp, `${noCar}\nPlease check if it fits my ${CAR_TOKEN}.`) : null,
+    hrefNotListed: carSwap ? waHref(settings.whatsapp, `${noCar}\nPlease check if it fits my ${CAR_TOKEN}.`) : null,
   };
 }
 
@@ -76,4 +85,20 @@ export function fitQuestion(settings: ShopSettings, p: ProductDetail): string {
 /** Same question with the car token, which the browser fills in when a car is saved. */
 export function fitQuestionWithCar(settings: ShopSettings, p: ProductDetail): string {
   return waHref(settings.whatsapp, fitText(p, `My car: ${CAR_TOKEN}`));
+}
+
+/**
+ * Header and bottom-bar message on a listing page (category, search, car), so the shop hears what
+ * the visitor was looking at and only has to ask what is missing. The last line is always open:
+ *   Hi Raghav Motors, I'm looking for brakes.
+ *   My car (make, model, year):
+ *   Hi Raghav Motors, I'm looking for: swift brake pad.
+ *   My car: Maruti Suzuki Swift
+ *   Year of my car:
+ * `typed`: `what` is the visitor's own search words (kept as typed, after a colon).
+ */
+export function contextMessage(o: { what: string; car?: string | null; typed?: boolean }): string {
+  const what = o.what.replace(/\s+/g, ' ').trim().slice(0, 80);
+  const first = o.typed ? `Hi Raghav Motors, I'm looking for: ${what}.` : `Hi Raghav Motors, I'm looking for ${what.toLowerCase()}.`;
+  return o.car ? `${first}\nMy car: ${o.car}\n${YEAR_PROMPT}` : `${first}\n${CAR_PROMPT}`;
 }

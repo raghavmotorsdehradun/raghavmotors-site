@@ -9,6 +9,8 @@ import type { CategoryChange, Overlay, ProductChange, ProductDoc, ShopStatus } f
 import { AppError } from '../data/errors';
 import type { AdminCatalogue, AdminCategory, AdminProduct, ProductForEdit } from './types';
 
+export interface StockRow { productId: string; shelf: string | null; qty: number | null; lowAt: number | null; costPrice: number | null; sellPrice: number | null }
+
 export type ProductRow = ProductChange & { deletedAt: string | null };
 
 /** Everything the shop changed, as kept in the database. */
@@ -17,6 +19,7 @@ export interface Rows {
   categories: CategoryChange[];
   brands: string[];
   featured: string[];
+  stock: StockRow[];
 }
 
 export interface State {
@@ -74,6 +77,7 @@ function build(s: State): { merged: MergedProduct[]; catalogue: AdminCatalogue }
   const merged = mergeProducts(s.base, ov);
   const cats = mergeCategories(s.base, ov);
 
+  const stockBy = new Map(s.rows.stock.map((r) => [r.productId, r]));
   const products: AdminProduct[] = merged.map((m) => ({
     id: m.id,
     code: codeOf(m),
@@ -90,7 +94,13 @@ function build(s: State): { merged: MergedProduct[]; catalogue: AdminCatalogue }
     universal: m.universal,
     changed: m.changed,
     updatedAt: m.updatedAt,
-    haystack: [m.name, m.brand, m.partNumber, ...(m.altPartNumbers ?? []), codeOf(m)].filter(Boolean).join(' ').toLowerCase(),
+    haystack: [m.name, m.brand, m.partNumber, ...(m.altPartNumbers ?? []), codeOf(m), stockBy.get(m.id)?.shelf].filter(Boolean).join(' ').toLowerCase(),
+    stock: m.stock,
+    shelf: stockBy.get(m.id)?.shelf ?? null,
+    qty: stockBy.get(m.id)?.qty ?? null,
+    lowAt: stockBy.get(m.id)?.lowAt ?? null,
+    costPrice: stockBy.get(m.id)?.costPrice ?? null,
+    sellPrice: stockBy.get(m.id)?.sellPrice ?? null,
   }));
 
   const perCat = new Map<string, number>();
@@ -129,6 +139,34 @@ const baseOf = (s: State, id: string): BaseProduct | undefined => s.base.product
 const rowOf = (s: State, id: string) => s.rows.products.find((p) => p.id === id);
 const notFound = () => new AppError('notfound', 'That product no longer exists.', 'P0002');
 
+export const invOf = (s: State, id: string) => {
+  const r = s.rows.stock.find((x) => x.productId === id);
+  return { shelf: r?.shelf ?? null, qty: r?.qty ?? null, lowAt: r?.lowAt ?? null, costPrice: r?.costPrice ?? null, sellPrice: r?.sellPrice ?? null };
+};
+
+/** The cleaned private stock values; throws plain-English errors. */
+export function cleanInv(v: { shelf: string | null; qty: number | null; lowAt: number | null; costPrice?: number | null; sellPrice?: number | null }) {
+  const num = (n: number | null, what: string) => {
+    if (n === null || n === undefined || Number.isNaN(n)) return null;
+    if (!Number.isFinite(n) || n < 0 || n > 1_000_000) throw new AppError('invalid', `${what} must be a whole number from 0 up.`, '23514');
+    return Math.floor(n);
+  };
+  const shelf = v.shelf?.trim().replace(/\s+/g, ' ') || null;
+  if (shelf && shelf.length > 40) throw new AppError('invalid', 'Shelf must be 40 characters or fewer.', '23514');
+  const money = (n: number | null | undefined, what: string) => {
+    if (n === null || n === undefined || Number.isNaN(n)) return null;
+    if (!Number.isFinite(n) || n < 0 || n > 99_999_999) throw new AppError('invalid', `${what} must be an amount from 0 up.`, '23514');
+    return Math.round(n * 100) / 100;
+  };
+  return { shelf, qty: num(v.qty, 'The count'), lowAt: num(v.lowAt, '"Running low at"'), costPrice: money(v.costPrice, 'Cost price'), sellPrice: money(v.sellPrice, 'Selling price') };
+}
+
+/** Change fields of the merged doc (stock label, category) and keep the status. */
+export function planDocPatch(s: State, id: string, patch: Partial<ProductDoc>, now: string) {
+  const e = productForEdit(s, id);
+  return planSave(s, id, { ...e.doc, ...patch }, e.status, now);
+}
+
 export function productForEdit(s: State, id: string): ProductForEdit {
   const m = mergedProducts(s).find((p) => p.id === id);
   if (!m) throw notFound();
@@ -136,6 +174,7 @@ export function productForEdit(s: State, id: string): ProductForEdit {
   return {
     id: m.id, slug: m.slug, isNew: m.isNew, status: m.status, doc: pickDoc(m), base: b ? pickDoc(b) : null,
     featured: s.rows.featured.includes(id), code: codeOf(m),
+    inv: invOf(s, id),
   };
 }
 

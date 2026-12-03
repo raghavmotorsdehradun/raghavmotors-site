@@ -14,7 +14,11 @@ import { CATALOGUE_SIZE } from './lib/data/catalogue';
 (globalThis as { __rmCatalogueSize?: number }).__rmCatalogueSize = CATALOGUE_SIZE;
 
 export function createExports(manifest: SSRManifest) {
-  const app = new App(manifest);
+  // streaming = false: each page is rendered to one string instead of a stream of thousands of tiny
+  // chunks (every text node, attribute and component boundary was its own TextEncoder call and
+  // stream enqueue, then teed again for the edge cache). Pages render in a few ms, so streaming
+  // bought nothing; measured locally, a full home response went from ~300-400 ms to ~11 ms.
+  const app = new App(manifest, false);
   return {
     default: {
       async fetch(request: Request, env: unknown, ctx: unknown) {

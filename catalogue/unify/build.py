@@ -658,6 +658,10 @@ def run() -> dict:
             removed[why.split(" (")[0]] += 1
             continue
         cat, sub = categorise(p)
+        if r.get("category"):
+            cat, sub = r["category"][0], r["category"][1]
+        if r.get("side"):
+            p["specs"] = {**(p.get("specs") or {}), "side": r["side"]}
         # items that come only from the round-4 web sources must name a car we list, unless they suit any car
         if (not fits and sub not in ANY_CAR_SUBS and sub != "Car Batteries"
                 and all(str(s_.get("source") or "").startswith("r4-") for s_ in p.get("sources") or [])):
@@ -681,6 +685,13 @@ def run() -> dict:
             removed[why] += 1
             continue
         fits = [f for f in fits if not cars.dropped(f.make)]
+        # pick-ups, mini trucks and goods/passenger carriers are not cars (garv 2026-12-03); lifestyle pick-ups stay
+        if fits and all(cars.commercial(f.make, f.model) for f in fits):
+            why = "fits only pick-ups, mini trucks or vans"
+            keymap[p["key"]] = {"removed": why}
+            removed[why] += 1
+            continue
+        fits = [f for f in fits if not cars.commercial(f.make, f.model)]
         name, label = base_name(p, sub, fits, cars)
         items.append(dict(p=p, cat=cat, sub=sub, fits=fits, name=name, label=label))
 

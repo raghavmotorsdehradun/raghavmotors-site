@@ -222,6 +222,12 @@ export interface DataSource {
   getFacets(query: FacetQuery): Promise<Facets>;
   getProductBySlug(slug: string): Promise<ProductDetail | null>;
   getRelated(product: ProductDetail, limit?: number): Promise<ProductSummary[]>;
+  /**
+   * "Same part, other brands": products of the same subcategory from a different brand that fit at
+   * least one of the same car models (a part with no car links: same subcategory and a different
+   * brand is enough). Never the product itself, never the same brand.
+   */
+  getAlternatives(product: ProductDetail, limit?: number): Promise<ProductSummary[]>;
   /** Live product slugs and update times, for the sitemap. */
   listProductSlugs(): Promise<{ slug: string; updatedAt: string }[]>;
 }

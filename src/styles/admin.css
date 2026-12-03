@@ -433,3 +433,29 @@ body.a-app textarea.a-name { min-height: 66px; resize: none; }
 .a-lightbox { position: fixed; inset: 0; z-index: 110; background: rgba(0, 0, 0, 0.94); display: flex; align-items: center; justify-content: center; padding: 12px 12px 76px; }
 .a-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .a-lightbox-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); color: var(--text); font-size: 14px; }
+
+/* ===== Stock and inventory (package A) ===== */
+.a-mark.is-low { color: var(--warn, #f0b429); }
+.a-mark.is-low::before { color: currentColor; }
+.a-actionlist { display: grid; gap: 10px; }
+.a-actionlist .a-btn { min-height: 52px; justify-content: flex-start; }
+.a-selbar-btns { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .a-selbar-btns { grid-template-columns: repeat(4, 1fr); max-width: 640px; } }
+.a-spacer { height: 190px; }
+@media (min-width: 900px) { .a-spacer { height: 130px; } }
+.a-lowrow { border-bottom: 1px solid var(--line); padding: 0 16px; display: grid; gap: 4px; }
+.a-lowrow-main { display: flex; align-items: center; gap: 12px; min-height: 82px; padding: 10px 0 2px; text-decoration: none; color: var(--text); min-width: 0; }
+.a-lowrow-act { display: flex; align-items: center; gap: 8px; padding: 0 0 10px 68px; flex-wrap: wrap; }
+.a-lowrow-act .a-iconbtn { width: 48px; height: 48px; }
+.a-glyph { font-size: 22px; line-height: 1; }
+@media (min-width: 900px) { .a-lowrow { padding-inline: 8px; } }
+.a-lowfoot { padding: 28px 16px 12px; display: grid; gap: 4px; justify-items: start; }
+.a-lowfoot .a-h2 { padding: 0; }
+.pe-stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; }
+.pe-stepper .pe-btn { padding: 0; font-size: 22px; min-height: 48px; }
+.pe-stepper input { text-align: center; }
+.pe-money { display: flex; align-items: center; border: 1px solid var(--line-input); background: var(--surface-2); box-shadow: var(--shadow-inset); }
+.pe-money > span { padding: 0 0 0 12px; color: var(--text-muted); }
+.pe-money input, .pe .pe-money input[type=text] { border: 0 !important; box-shadow: none !important; background: transparent !important; min-width: 0; }
+.a-prow .a-row-meta { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.a-listbar-r .a-fchip.is-more { margin-left: 0; min-height: 44px; }

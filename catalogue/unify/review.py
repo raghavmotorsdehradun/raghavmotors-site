@@ -8,6 +8,8 @@ Corrections live in catalogue/unify/review/*.jsonl, one file per product family,
      "tag": "Right positive",                     # short qualifier added to the title: "<title>, <tag>"
      "fits": [["Maruti Suzuki", "Swift", 2012, null, "Petrol"]],   # replace the car links
      "merge_into": "<other key>",                 # same part listed twice: drop this one, its link goes to the other
+     "side": "Left",                              # Left/Right from the maker's text: pairs it with its other side as one product
+     "category": ["Lighting", "Fog Lamps"],       # move to another category/subcategory (names from taxonomy.yaml)
      "drop": "reason",                            # not a car part / not sold / bad row
      "source": "https://maker.example/page",      # where the fact was checked (required for specs, fits, merge)
      "note": "free text"}
@@ -31,7 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REVIEW_DIR = HERE / "review"
 
-FIELDS = {"key", "specs", "title", "tag", "fits", "merge_into", "drop", "source", "note", "confidence"}
+FIELDS = {"key", "specs", "title", "tag", "fits", "merge_into", "drop", "source", "note", "confidence", "side", "category"}
 
 
 def load() -> dict[str, dict]:
@@ -41,6 +43,8 @@ def load() -> dict[str, dict]:
         return out
     only = {x.strip() for x in os.environ.get("REVIEW_FILES", "").split(",") if x.strip()}
     for f in sorted(REVIEW_DIR.glob("*.jsonl")):
+        if f.stem == "image-holds":          # photo holds, read by export_site.py
+            continue
         if only and f.stem not in only:      # REVIEW_FILES=brakes,belts builds with those files only
             continue
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):

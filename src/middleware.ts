@@ -18,6 +18,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { siteVersion } from './lib/cache/version';
 import { INDEXABLE_FLAG, SITE_HOST, isIndexable } from './lib/config';
+import { securityHeaders } from './lib/security/headers';
 
 const HTML_BROWSER = 'public, max-age=0, must-revalidate';
 const EDGE_TTL = 'public, max-age=86400';
@@ -55,10 +56,6 @@ function browserCacheControl(res: Response): string {
   return kept.join(', ') || HTML_BROWSER;
 }
 
-function securityHeaders(h: Headers) {
-  h.set('X-Content-Type-Options', 'nosniff');
-  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-}
 
 function notModified(etag: string, cc: string): Response {
   const h = new Headers({ ETag: etag, 'Cache-Control': cc, 'X-Edge-Cache': 'REVALIDATED' });
@@ -88,7 +85,8 @@ const handle = defineMiddleware(async (ctx, next) => {
     return res;
   }
 
-  const version = await siteVersion();
+  const waiter = (ctx.locals as unknown as { runtime?: { ctx?: WaitUntil } }).runtime?.ctx;
+  const version = await siteVersion(waiter ? (p) => waiter.waitUntil(p) : undefined);
   const etag = `W/"${version}"`;
   const cache = edgeCache();
   const key = cacheKey(ctx.url, version);
@@ -130,8 +128,7 @@ const handle = defineMiddleware(async (ctx, next) => {
     copy.headers.set('Cache-Control', EDGE_TTL);
     copy.headers.delete('X-Edge-Cache');
     const put = cache.put(key, copy).catch(() => {});
-    const wait = (ctx.locals as unknown as { runtime?: { ctx?: WaitUntil } }).runtime?.ctx;
-    if (wait) wait.waitUntil(put);
+    if (waiter) waiter.waitUntil(put);
     else await put;
   }
   return res;
@@ -147,6 +144,16 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     const to = new URL(ctx.url);
     to.hostname = SITE_HOST;
     return Response.redirect(to.toString(), 301);
+  }
+  // One address per page: /cars/kia/ -> /cars/kia (301). Read the raw request URL, since Astro's
+  // trailingSlash 'ignore' may hand pages a normalised path. Leading slashes are collapsed so a
+  // path like //evil.com/ can never turn into an off-site redirect.
+  const raw = new URL(ctx.request.url);
+  const m = ctx.request.method;
+  if ((m === 'GET' || m === 'HEAD') && raw.pathname.length > 1 && raw.pathname.endsWith('/')
+      && !/^\/+(admin|api)(\/|$)/.test(raw.pathname)) {
+    const clean = '/' + raw.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
+    return new Response(null, { status: 301, headers: { Location: clean + raw.search } });
   }
   const res = (await handle(ctx, next)) as Response;
   if (!isIndexable(ctx.url)) {

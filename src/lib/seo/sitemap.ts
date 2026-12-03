@@ -7,6 +7,7 @@ import { getData } from '../data';
 import { absoluteUrl } from '../config';
 import { routes } from '../routes';
 import { services } from '../../content/shop';
+import { brandGroups, brandsWithParts } from '../../components/brand/lib';
 
 export const SITEMAPS = ['pages', 'categories', 'cars', 'brands', 'parts'] as const;
 export type SitemapName = (typeof SITEMAPS)[number];
@@ -34,18 +35,21 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
     }
     case 'cars': {
       const [makes, counts] = await Promise.all([data.getMakes(), data.getCarPartCounts()]);
-      // model pages with no parts are noindexed, so they stay out
-      return makes.flatMap((m) => [
-        { path: routes.make(m.slug) },
-        ...m.models.filter((md) => (counts.models.get(md.id) ?? 0) > 0).map((md) => ({ path: routes.model(m.slug, md.slug) })),
-      ]);
+      // model pages with no parts are noindexed, so they stay out; so does a make with no such model
+      return makes.flatMap((m) => {
+        const live = m.models.filter((md) => (counts.models.get(md.id) ?? 0) > 0);
+        return live.length ? [{ path: routes.make(m.slug) }, ...live.map((md) => ({ path: routes.model(m.slug, md.slug) }))] : [];
+      });
     }
     case 'brands': {
-      const brands = await data.getBrands();
-      const live = await Promise.all(
-        brands.map(async (b) => ((await data.listProducts({ brandIds: [b.id], limit: 1 })).items.length > 0 ? b : null)),
-      );
-      return live.filter((b) => b !== null).map((b) => ({ path: routes.brand(b!.slug) }));
+      // Each brand's page, plus the brand x category pages the /brands groups link to.
+      const [brands, tree] = await Promise.all([data.getBrands(), data.getCategoryTree()]);
+      const list = await brandsWithParts(data, brands);
+      const groups = await brandGroups(data, tree, list);
+      return [
+        ...list.map(({ brand }) => ({ path: routes.brand(brand.slug) })),
+        ...groups.flatMap((g) => g.brands.filter((b) => b.href.includes('?')).map((b) => ({ path: b.href }))),
+      ];
     }
     case 'parts': {
       const products = await data.listProductSlugs();

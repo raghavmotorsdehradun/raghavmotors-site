@@ -7,14 +7,18 @@
 import Base from '../../../layouts/Base.astro';
 import PageBand from '../../../components/catalogue/PageBand.astro';
 import Steps from '../../../components/catalogue/Steps.astro';
+import RangeGrid from '../../../components/catalogue/RangeGrid.astro';
+import { imageUrl } from '../../../lib/config';
 import Listing from '../../../components/listing/Listing.astro';
 import ResultGrid from '../../../components/listing/ResultGrid.astro';
 import Pager from '../../../components/catalogue/Pager.astro';
 import RequestBox from '../../../components/catalogue/RequestBox.astro';
 import Icon from '../../../components/Icon.astro';
 import { getData } from '../../../lib/data';
+import { makeBadge } from '../../../content/make-logos';
 import { routes } from '../../../lib/routes';
 import { carFullName } from '../../../lib/format';
+import { contextMessage } from '../../../components/product/wa';
 import { breadcrumbSchema } from '../../../components/seo/schema';
 import { clip } from '../../../components/seo/meta';
 import { PAGE_SIZE, categoriesWithParts, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, withQuery, withoutTrailingSlash } from '../../../components/catalogue/lib';
@@ -83,6 +87,15 @@ const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total ===
 const setCar = JSON.stringify({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key });
 // One category, no brand or size filter, at least 3 parts: a page worth indexing ("Brake pads for Swift").
 const categoryOnly = Boolean(chosen) && picked.length === 0 && sizes.length === 0 && !noParts && total !== null && total >= 3;
+// The category step: with no category, filter or page chosen, the car's parts are first offered by category.
+const showTiles = !chosen && active.length === 0 && page === 1 && !noParts && withParts.length > 1;
+const catTiles = withParts.map((c) => ({
+  name: c.name,
+  href: withQuery(here, { category: c.slug }),
+  count: countable ? (facets.tops[c.id] ?? 0) : null,
+  img: c.image_path ? imageUrl(c.image_path, 'site-images') : null,
+  artSlug: c.slug,
+}));
 const catHere = chosen ? withQuery(here, { category: chosen.slug }) : here;
 const catTitle = chosen ? (`${chosen.name} for ${car} in Dehradun`.length <= 60 ? `${chosen.name} for ${car} in Dehradun` : `${chosen.name} for ${car}`) : '';
 const title = `${categoryOnly ? catTitle : `${car} spare parts in Dehradun`}${page > 1 ? `, page ${page}` : ''}`;
@@ -90,21 +103,29 @@ const canonical = categoryOnly ? (page > 1 ? withQuery(here, { category: chosen!
 const description = noParts
   ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we'll reply on WhatsApp.`
   : categoryOnly
-    ? clip(`${chosen!.name} for the ${car}: see which cars each part fits, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`)
-    : `Car parts that fit the ${car}: see which cars each part fits, then ask on WhatsApp. Raghav Motors, Rajpur Road, Dehradun.`;
+    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${chosen!.name} for the ${car}${countText ? `, ${countText} listed,` : ''} at Raghav Motors, Rajpur Road, Dehradun. Get the price on WhatsApp or call the shop.`)
+    : clip(`${page > 1 ? `Page ${page}. ` : ''}Spare parts for the ${car}${countText ? `, ${countText} listed,` : ''} at Raghav Motors, Rajpur Road, Dehradun. Pick the part, then get the price on WhatsApp or call the shop.`);
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
 const noindex = !categoryOnly && (active.length > 0 || noParts);
+// Header and bottom-bar WhatsApp: the shop hears the car (and the part type, when one is picked).
+const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
 ---
-<Base settings={settings} title={title} noindex={noindex} path={canonical} description={description}
+<Base settings={settings} title={title} noindex={noindex} path={canonical} description={description} barText={barText}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])])]}>
   <div data-set-car={setCar} hidden></div>
-  <PageBand title={car} eyebrow="Shop by car" crumbs={crumbs} text={noParts ? `Tell us the part you need for your ${car}.` : `Parts that fit the ${car}.`} />
+  <PageBand title={car} noCrumbs badge={makeBadge(make.slug)} crumbs={crumbs} />
   <Steps label="Shop by car steps" steps={[
     { label: 'Make', value: make.name, href: routes.cars },
     { label: 'Model', value: model.name, href: routes.make(make.slug) },
     { label: 'Parts', current: true, value: noParts ? 'Ask us' : countText ?? 'All parts' },
   ]} />
 
+  {showTiles && (
+    <section class="wrap cats" aria-labelledby="h-cars-cats">
+      <h2 id="h-cars-cats" class="t-sub">Shop by category for the {model.name}</h2>
+      <RangeGrid items={catTiles} label={`Categories for the ${car}`} compact />
+    </section>
+  )}
   <Listing
     spec={spec}
     action={here}
@@ -113,8 +134,8 @@ const noindex = !categoryOnly && (active.length > 0 || noParts);
     total={total}
     car={{ short: model.name, data: { makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key } }}
     carClearHref={routes.cars}
-    tabs={tabs}
-    heading={chosen ? `${chosen.name} for the ${car}` : `Parts for the ${car}`}
+    tabs={showTiles ? [] : tabs}
+    heading={chosen ? `${chosen.name} for the ${car}` : showTiles ? `All parts for the ${car}` : `Parts for the ${car}`}
     count={noParts ? null : countText}
     active={active}
   >
@@ -136,6 +157,8 @@ const noindex = !categoryOnly && (active.length > 0 || noParts);
   </Listing>
 </Base>
 <style>
+  .cats { padding-top: 16px; }
+  .cats h2 { margin: 0 0 12px; }
   .more { padding-top: 24px; text-align: center; }
   .end { padding-top: 40px; }
   @media (min-width: 768px) { .end { padding-top: 56px; } }
