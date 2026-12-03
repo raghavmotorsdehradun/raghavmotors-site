@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Use the oil type your owner's manual specifies, because some engines need fully synthetic and others are happy on semi-synthetic or mineral. Synthetic resists heat and cold better and suits turbo engines, hard use and hill driving. It does not let you ignore the maker's change interval."
 hero:
   src: /articles/img/synthetic-vs-mineral-oil-1200.webp
-  alt: "Engine oil being poured into an engine"
-  credit: "Santeri Viinamäki"
-  license: "CC BY-SA 4.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pouring_engine_oil_to_motor.jpg"
+  alt: "Illustration of a engine oil bottle lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["synthetic oil", "mineral oil", "semi-synthetic", "engine oil"]
 shopCategories: ["engine-oil", "oil-filters"]
 related: ["engine-oil-grades-explained", "engine-oil-change-interval", "fake-car-parts-spot", "check-engine-oil-level"]

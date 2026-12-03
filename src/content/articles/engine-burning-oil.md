@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Some oil use between changes is normal, and makers differ on how much they accept. A level that keeps dropping, blue-white smoke from the exhaust, or fresh oil under the car points to burning or leaking. Check the level regularly, confirm you are using the right grade, and have a workshop find the cause."
 hero:
   src: /articles/img/engine-burning-oil-1200.webp
-  alt: "Tailpipe of a parked passenger car sitting just above the ground"
-  credit: "Matthew Paul Argall"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/79157069@N03/13893295548"
+  alt: "Illustration of a engine oil bottle lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["oil consumption", "blue smoke", "piston rings", "valve seals", "PCV"]
 shopCategories: ["engine-oil", "oil-filters"]
 related: ["check-engine-oil-level", "oil-leak-under-car", "engine-oil-grades-explained", "check-engine-light"]

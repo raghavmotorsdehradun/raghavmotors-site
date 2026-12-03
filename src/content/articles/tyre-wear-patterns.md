@@ -100,7 +100,21 @@ Cupping appears as a regular series of dips or scoops around the tread, and may 
 - **Wear that has reached the indicators on any part of the tread:** replace the tyre.
 - **Bulges, cords showing, deep cracks, or vibration and noise that are getting worse:** do not drive on it, even if the tread depth looks acceptable.
 
-Many countries set 1.6 mm as the legal minimum tread depth. Apollo Tyres suggests treating 3 mm as a safer margin.
+Many countries, including the UK and most of Europe, set 1.6 mm as the legal minimum tread depth, and the wear indicators in the grooves mark that point. Apollo Tyres suggests treating 3 mm as a safer margin, especially if you drive in the rain.
+
+## How do you read the age of a tyre?
+
+On the sidewall, look for the letters DOT followed by a code. The last four digits give the week and year of manufacture. For example, 2422 means the 24th week of 2022. A tyre can be unused in a spare wheel and still age, so check the spare as well. Rubber hardens and cracks with time and heat, and hill trips with a tired tyre are a poor bet.
+
+## What to tell the mechanic or tyre shop
+
+- Which tyre, which edge, and where on the tread the wear is.
+- How long the tyres have been on the car, and when they were last rotated.
+- Whether the car pulls, vibrates or makes a drone at speed.
+- Any recent pothole hit, accident or suspension work.
+- The pressures you normally run.
+
+Ask the workshop to find the cause as well as replace the tyre, otherwise the new tyre will wear the same way.
 
 ## Should you repair or replace?
 
@@ -124,6 +138,7 @@ Hill roads add continuous cornering and steep descents with heavy braking, which
 ## How can you prevent uneven tyre wear?
 
 - Check pressures at least monthly, and before long trips, when the tyres are cold.
+- Look at the inner edges as well as the outer, because inner-edge wear hides behind the wheel arch.
 - Use the pressure from the door sticker or owner's manual, not a guess.
 - Do not overload the car beyond its rating.
 - Have the alignment checked when you fit new tyres and after a hard knock.

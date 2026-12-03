@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Choose mats made for your car model, with raised edges for monsoon mud and dust, and make sure the driver's mat is held by the floor anchors and never stacked on another mat. Rubber or TPE suits wet and muddy use, carpet is quieter and softer, and 3D to 7D mats trade easy cleaning against thicker, softer layers."
 hero:
   src: /articles/img/car-floor-mats-buying-1200.webp
-  alt: "Close view of a grey rubber car floor mat with a raised diamond grip pattern"
-  credit: "Mr Thinktank"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/34621580@N00/4047826289"
+  alt: "Illustration of a rubber floor mat lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["floor mats", "rubber mats", "7D mats", "car accessories"]
 shopCategories: ["floor-mats", "cleaners-polish"]
 related: ["car-interior-cleaning", "car-seat-covers-buying", "monsoon-car-care", "car-covers-buying"]

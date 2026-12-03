@@ -8,11 +8,11 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Fill the tank, charge the battery or connect a maintainer, inflate the tyres, wash the car, park it somewhere dry and covered, and keep rodents out. Before restarting, check for pests and leaks, tyres, fluids, brakes and the battery, then drive gently and let the brakes clean themselves."
 hero:
-  src: /articles/img/car-covers-buying-1200.webp
-  alt: "A grey fitted cover over a parked car in a covered car park"
-  credit: "Mathious Ier"
-  license: "CC0 1.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Covered_car_in_foch.jpg"
+  src: /articles/img/car-not-used-for-long-1200.webp
+  alt: "Illustration of a car battery and fitted car cover lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car storage", "parked car", "flat battery", "restarting"]
 shopCategories: ["car-batteries", "car-covers", "gadgets-tools", "engine-oil"]
 shopLink: "/jump-start"

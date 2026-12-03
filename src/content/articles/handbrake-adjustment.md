@@ -6,19 +6,19 @@ type: how-to
 published: 2026-12-03
 featured: false
 difficulty: "Basic tools"
-quickAnswer: "A handbrake that travels too far or lets the car roll usually has a stretched or seized cable, worn rear shoes or pads, or needs adjusting. Count the clicks and compare them with your manual. Many healthy handbrakes grip within roughly 4 to 7 clicks. If adjusting does not fix it, or the car still moves when pushed, take it to a workshop."
+quickAnswer: "A handbrake that travels too far or lets the car roll usually has a stretched or seized cable, worn rear shoes or pads, or needs adjusting. Count the clicks and compare them with your manual. The right number of clicks differs from car to car. If adjusting does not fix it, or the car still moves when pushed, take it to a workshop."
 hero:
   src: /articles/img/handbrake-adjustment-1200.webp
-  alt: "Parking brake lever and warning light on a car"
-  credit: "Ivan Radic"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/26344495@N05/49007068062"
+  alt: "Illustration of a brake hose and cable lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["handbrake", "parking brake", "handbrake cable", "rear brakes"]
 shopCategories: ["brake-hoses-cables", "brake-shoes", "brake-pads"]
 related: ["drum-brakes-shoes", "brake-pads-wear-signs", "brake-pedal-soft-spongy", "brake-noise-causes"]
 faq:
   - q: "How many clicks should a handbrake have?"
-    a: "It varies by car, so check the owner's manual. As a rough guide, a healthy handbrake often grips firmly within about 4 to 7 clicks. Far more than that means it needs attention."
+    a: "It varies by car, so check the owner's manual. The lever should grip well before the end of its travel, and a lever that keeps rising far beyond what it used to means attention is needed. Use the manual's figure as the reference."
   - q: "Why does my handbrake feel loose after changing rear brakes?"
     a: "New shoes or pads change the gap, and the cable often needs setting again after brake work. If it still feels loose after adjustment, the cable may be stretched."
   - q: "Can I park on a slope using only the gear?"
@@ -116,6 +116,20 @@ Adjustment often sits under a boot at the base of the lever, but layouts differ,
 
 > **Safety:** Do not crawl under a car held only by a jack. Do not over-tighten, because a handbrake that is too tight can leave the rear brakes dragging and overheating, and it stretches the cable. If the wheels do not turn freely when the lever is released, back the adjuster off.
 
+## What to tell the mechanic
+
+- How the lever feels: too high, stuck, or a lever that clicks but does not hold.
+- Whether the problem began after rear brake, tyre or suspension work.
+- Whether the rear wheels smell hot or feel hotter than the front after a drive.
+- Whether the car has rear drums or rear discs, if you know.
+- Whether there is a warning light on the dashboard when the lever is up.
+
+Ask for the rear brakes to be opened and checked, not just the cable tightened. Tightening a cable on worn shoes only hides the wear.
+
+## Electronic parking brakes
+
+Many newer cars have a switch instead of a lever. These cannot be adjusted by hand. If the switch gives a warning message, will not release, or the car rolls when parked, it needs a scan tool and a workshop. Never try to force it.
+
 ## Common mistakes
 
 - Over-tightening, which causes drag and stretches the cable
@@ -137,7 +151,7 @@ A workshop can adjust the system, replace the cable, renew rear shoes or pads, a
 
 Parking on a slope is a daily event in Dehradun's hill roads and old lanes, and also on ramps and flyover slopes in town. The handbrake holds the car there. Monsoon water and mud get into cable casings, and winter cold can freeze damp cables on the hill routes.
 
-Many people leave the handbrake off in traffic out of habit, so the cable and adjuster rarely move, and that is when they seize. Use it every time you park, and release it fully before driving.
+A handbrake that is never used is the one most likely to seize, because the cable and adjuster never move. Use it every time you park, and release it fully before driving. On a steep road, also leave the car in first gear (or reverse facing downhill), or in P on an automatic. Facing downhill, turn the front wheels towards the kerb. Facing uphill, turn them away from the kerb so the car rolls back against it.
 
 If you are in Dehradun, we can check cable and brake part numbers for your car.
 

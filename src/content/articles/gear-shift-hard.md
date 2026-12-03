@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A manual gearbox that is hard to shift most often has a clutch that is not fully releasing (a hydraulic or pedal fault, or a worn clutch). Next come low or wrong gearbox oil, worn synchronisers and sloppy shift linkage. If every gear grinds, suspect the clutch. If only one gear grinds, suspect its synchroniser."
 hero:
   src: /articles/img/gear-shift-hard-1200.webp
-  alt: "Close-up of a five-speed gear lever knob inside a car"
-  credit: "willjackson.uk"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/8190867@N08/3480609060"
+  alt: "Illustration of a gear oil bottle lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["hard to shift", "gearbox", "synchromesh", "gear oil", "manual transmission"]
 shopCategories: ["gear-oil", "clutch-cables-cylinders"]
 related: ["clutch-problems", "car-jerking-acceleration", "car-pulling-low-power", "hill-driving-tips"]

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Heat attacks the battery, coolant, tyres and AC first. Before summer, get the battery tested, check the coolant level when cold, set tyre pressure to the manual figure, have the AC checked, and park in shade with a windscreen sunshade. Watch the temperature gauge on long climbs."
 hero:
   src: /articles/img/summer-car-care-heat-1200.webp
-  alt: "A red parked car with a reflective sunshade covering the windscreen"
-  credit: "Riley from Christchurch, New Zealand"
-  license: "CC BY 2.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:1980_Toyota_Corona_(6007632485).jpg"
+  alt: "Illustration of a fitted car cover lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["summer", "heat", "overheating", "AC"]
 shopCategories: ["coolant", "car-batteries", "cabin-filters", "car-covers"]
 shopLink: "/services/car-service"

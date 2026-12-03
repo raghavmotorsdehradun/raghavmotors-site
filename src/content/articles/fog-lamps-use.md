@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Fog lamps are for seriously reduced visibility, such as dense fog, heavy rain or dust, not for ordinary night driving. A low, wide front beam lights the road surface, and a bright rear lamp helps drivers behind see you. Switch them off as soon as visibility improves, because they dazzle others and the rear one can hide your brake lights. Choose lamps made for your car and keep them aimed low."
 hero:
   src: /articles/img/fog-lamps-use-1200.webp
-  alt: "A car and street lights glowing in thick fog on a dark road"
-  credit: "dejankrsmanovic"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/155403590@N07/29451703718"
+  alt: "Illustration of a fog lamp lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["fog lamps", "fog lights", "winter fog", "visibility"]
 shopCategories: ["fog-lamps", "bulbs", "indicators-other-lamps"]
 related: ["headlight-bulb-types", "night-driving-tips", "headlight-alignment", "windscreen-fogging"]

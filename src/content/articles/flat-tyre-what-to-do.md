@@ -9,17 +9,17 @@ difficulty: "Basic tools"
 quickAnswer: "Slow down gently, stop on flat, firm ground away from traffic, switch on hazard lights and apply the handbrake. Loosen the wheel nuts before jacking, lift only at the jacking points, fit the spare, tighten the nuts in a star pattern and re-check them once the car is on the ground. Call for help if the ground slopes, traffic is close or you are unsure."
 hero:
   src: /articles/img/flat-tyre-what-to-do-1200.webp
-  alt: "Front tyre of a parked van sagging flat on its alloy wheel on rough ground"
-  credit: ".Larry Page"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/96029422@N00/3843617175"
+  alt: "Illustration of a portable air pump and a coil spring lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["flat tyre", "spare wheel", "changing a tyre", "puncture", "jack"]
 shopCategories: ["gadgets-tools"]
 shopLink: "/services/roadside-help"
 related: ["tyre-pressure-guide", "emergency-kit-for-car", "tyre-inflator-buying", "car-shaking-causes"]
 faq:
   - q: "How fast can I drive on a spare wheel?"
-    a: "A compact space-saver spare is meant for short distances only. AAA and RAC both give 50 mph, about 80 km/h, as the usual limit, but check the sticker on your own spare and the owner's manual."
+    a: "A compact space-saver spare is meant for short distances only. The motoring clubs AAA (US) and RAC (UK) both give a limit of about 80 km/h, but check the sticker on your own spare and the owner's manual."
   - q: "In what order should I tighten wheel nuts?"
     a: "In a star or diagonal pattern, not round the wheel in sequence. This seats the wheel evenly. Do a final tightening once the car is back on the ground."
   - q: "Should I loosen the nuts before or after lifting the car?"
@@ -50,11 +50,11 @@ This guide explains how to stop safely, change to the spare step by step, what t
 
 1. Hold the steering firmly and ease off the accelerator. Do not brake hard.
 2. Switch on the hazard lights and steer to a safe place.
-3. Drive a short distance if you must to reach level, firm ground, but do not drive on a flat tyre for long. AAA warns it can damage the wheel, suspension, brakes and steering.
+3. If you are on a bend, slope or busy road, creep a short distance at walking pace to level, firm ground, accepting some damage to the tyre. Do not drive on a flat tyre for long. AAA warns it can damage the wheel, suspension, brakes and steering.
 4. Park, apply the handbrake, switch off the engine and take the key.
 5. Get everyone out of the car and well away from traffic.
 
-NRMA suggests moving a few hundred metres to a flat, hard surface if that is what it takes to be safe.
+NRMA (Australia) suggests moving to a flat, hard surface if that is what it takes to be safe, even if it means a short crawl on the flat.
 
 ## Where should you stop?
 
@@ -75,7 +75,7 @@ NRMA suggests moving a few hundred metres to a flat, hard surface if that is wha
 - Warning triangle
 - Owner's manual, to find the jacking points
 
-RAC suggests placing the warning triangle at least 45 metres behind the car on the same side of the road.
+The RAC suggests placing the warning triangle at least 45 metres behind the car. That is a UK figure for ordinary roads. On a bend or a hill road, put it further back, where approaching drivers can see it in time.
 
 > **Safety:** Never go under a car that is on a jack. Never kick the wheel while the car is raised. If the ground slopes, the jack seems unstable or you cannot stop the car from moving, do not lift it. Call for help.
 
@@ -94,12 +94,27 @@ RAC suggests placing the warning triangle at least 45 metres behind the car on t
 
 RAC says that once the car is down, the nuts should be tightened to the torque the maker specifies, using a torque wrench. If you only used the brace, have the nuts checked with a torque wrench at the next workshop.
 
+## How do you know a tyre is going flat?
+
+| What you notice | Likely meaning | What to do |
+|---|---|---|
+| Steering pulls to one side, rhythmic thump | Tyre has lost most of its air | Slow down gently, stop at a safe place |
+| Sudden bang, then the car pulls hard | Burst or sidewall failure | Hold the wheel firmly, ease off, do not brake hard |
+| One tyre needs air every few days | Slow puncture or leaking valve | Check and repair soon |
+| Tyre pressure warning light | One or more tyres low | Check all four with a gauge at the next safe stop |
+| Tyre looks flatter than the others | Low pressure | Do not drive far, inflate and inspect |
+
+## Can you keep driving on a flat tyre?
+
+No. Even a short drive can destroy the tyre sidewall and damage the wheel rim. The only exception is a few metres at walking pace to reach a safe place. A tyre that is only a little low can be taken gently to the nearest air pump or tyre shop. If it loses air again quickly, change to the spare.
+
 ## What should you know about a space-saver spare?
 
 - It is smaller and meant for short distances only.
-- AAA and RAC give 50 mph, about 80 km/h, as a common limit. Check your own spare's label.
+- AAA and RAC give about 80 km/h as a common limit. Check your own spare's label, and drive slower on hill roads.
 - Check its pressure regularly, because it is easy to forget. AAA notes that most compact spares need a higher pressure than normal tyres, so use the figure printed on the spare or in the manual.
 - Get the original tyre repaired or replaced as soon as you can.
+- A puncture in the tread of a tubeless tyre can often be repaired properly from the inside by a tyre shop. Damage to the sidewall, a large cut or a bulge means the tyre should be replaced, not repaired.
 - Some new cars have no spare, only a repair kit or inflator.
 
 ## When should you call for help instead?

@@ -72,7 +72,7 @@ This is the most common cause. Each wheel has a sensor that reports its speed. D
 
 ### Low brake fluid
 
-If the fluid is low, the system can raise the ABS light, and often the red brake light too. Your owner's manual shows whether the car has one reservoir or a separate one for the ABS, and which fluid to use.
+If the fluid is low, the system can raise the ABS light, and often the red brake light too. Your owner's manual gives the correct fluid grade.
 
 ### ABS control unit or relay
 
@@ -82,7 +82,9 @@ A failed control unit, or a faulty power relay that cuts the electricity to the 
 
 If only the ABS light is on, you can drive carefully to a workshop, but it is not advisable to carry on for weeks. The anti-lock function may not work, so you may not be able to brake as well as you expect, especially on slippery surfaces.
 
-A useful first step is to park safely, switch the engine off and restart it. If the light goes out and no other brake warning stays on, it is generally fine to continue, though you should still watch it. If it returns, get it checked.
+A useful first step is to park safely, switch the engine off and restart it. If the light goes out and no other brake warning stays on, you can continue with care, but watch it. If it returns, get it checked.
+
+Until it is fixed, drive as if the car had no ABS: brake earlier, keep a bigger gap, and avoid long hill descents or fast highway runs.
 
 If the red brake light is on as well, do not drive on. The whole braking system may be affected.
 
@@ -110,6 +112,16 @@ The usual sequence is simple.
 
 A mechanic can then tell you whether it is a sensor, wiring, fluid, relay or control unit.
 
+## What to tell the mechanic
+
+A clear description saves time. Say:
+
+- When the light came on: at start-up, after a puddle, after a hard stop, or by itself.
+- Whether it stays on all the time or comes and goes.
+- Whether the traction control or stability control light is on too. Many cars share the same wheel sensors, so these lights often appear together.
+- Whether the brake pedal feels different, or you have topped up or changed brake fluid recently.
+- Any recent wheel, tyre, suspension or brake work, because a disturbed sensor wire or a wrong-size tyre can trigger the light.
+
 ## ABS light on Indian and hill roads
 
 Dehradun roads show why ABS matters. A wet morning on the Mussoorie road, a monsoon downpour on Rajpur Road, or gravel at the edge of a hill bend are exactly where wheels lock. Without working ABS, a hard stop on a wet or loose surface can send the car straight on rather than round the bend.
@@ -120,7 +132,11 @@ If you are in Dehradun, we can help you find the right sensor for your car's mak
 
 ## Preventing ABS problems
 
-- Have the ABS system and wheel speed sensors checked at regular service, at least once a year.
+- Ask for the ABS sensors and wiring to be looked at during regular service.
 - Keep the brake fluid at the right level and change it as the manual says.
 - Get a fault code read as soon as the light stays on, instead of waiting.
 - Wash the wheel area after muddy trips so dirt does not pack around sensors.
+- Fit tyres of the same size and similar wear on all four wheels, as the system compares wheel speeds.
+- Do not ignore the light after a wheel or tyre change: if it appears straight afterwards, tell the workshop that did the job.
+
+An ABS light is a prompt to act within days, not weeks. Left alone, a minor wiring fault can hide a second problem until the day you brake hard on a wet road.

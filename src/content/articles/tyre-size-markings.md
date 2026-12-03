@@ -99,7 +99,8 @@ Tyre age matters because rubber ages with time. Kia's manual says to replace tyr
 
 - **Maximum load and maximum pressure:** The highest pressure the tyre can take. It is not the pressure to run. Use the pressure on your car's label or in the manual.
 - **TWI:** Marks where the tread wear indicators are, so you can see when the tread is level with them.
-- **Treadwear, traction and temperature grades:** Used on some tyres. Treadwear is a comparison number, so a tyre graded 200 is expected to outlast one graded 100 under the same test, not a mileage promise. Traction runs AA to C for wet braking in a straight line, and temperature runs A to C for heat resistance.
+- **Treadwear, traction and temperature grades:** A US grading scheme (UTQG), seen on some tyres sold in India. Treadwear is a comparison number, so a tyre graded 200 is expected to outlast one graded 100 under the same test, not a mileage promise. Traction runs AA to C for wet braking in a straight line, and temperature runs A to C for heat resistance.
+- **ISI or BIS mark:** On tyres made or sold in India, this shows the tyre meets Indian standards. Look for it on the sidewall, and check the maker's name.
 - **ECE mark:** Shows the tyre meets the United Nations standard for pneumatic tyres.
 - **Winter symbol:** A snowflake inside a mountain outline marks winter-rated tyres.
 
@@ -116,6 +117,16 @@ Tyre age matters because rubber ages with time. Kia's manual says to replace tyr
 
 If you are in Dehradun, we can help you match the tyre and wheel part numbers for your car.
 
+## What to tell the tyre shop
+
+- The full size from your current tyre, for example 205/55 R16 91V, or the size from the door label if they differ.
+- Make, model, variant and year of the car.
+- Whether you carry heavy loads, travel on highways or hill roads, or drive mostly in the city.
+- Whether you want the same size as now or are thinking of changing the wheels. Say so before the tyres are chosen.
+- The date code of the tyres you are offered, which you can ask them to show.
+
+If the size on the tyre differs from the size on the door label, ask why before you buy.
+
 ## What should you think about on Indian and hill roads?
 
 Potholes, broken edges and speed breakers punish low-profile tyres more. A short sidewall leaves little cushion between the rim and the road, so a deep pothole can bend a rim or damage the tyre. Fitting a bigger rim with a lower aspect ratio makes the ride firmer. If your roads are rough, stay close to the factory size.
@@ -129,3 +140,4 @@ Hill trips load the car with passengers and luggage and run the tyres hot on lon
 - Read the DOT code and avoid old stock.
 - Check the label on the door pillar for the correct pressure.
 - Replace tyres more than about 6 years old, whatever the tread.
+- Look for the maker's name and the ISI or BIS mark on tyres made for the Indian market.

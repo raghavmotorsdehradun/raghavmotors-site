@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Listen when you turn the key. Total silence or rapid clicking usually means a flat battery or loose terminals. Slow cranking points to a weak battery. A single click or a grinding noise points to the starter. If the engine cranks normally but will not fire, the problem is fuel, spark or a sensor, and needs a mechanic."
 hero:
   src: /articles/img/car-wont-start-1200.webp
-  alt: "Top of a car battery under the bonnet with fuse holders, red cables and a battery terminal clamp"
-  credit: "Keith Williamson"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/34673186@N03/6084921434"
+  alt: "Illustration of a car battery and ignition part lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car won't start", "clicking noise", "slow cranking", "starter motor"]
 shopCategories: ["car-batteries", "relays-switches-fuses", "spark-plugs"]
 shopLink: "/jump-start"

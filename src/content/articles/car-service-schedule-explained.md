@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A service combines inspection, replacement of oils, filters and fluids, and adjustment of worn parts, at distance or time limits set by the maker. Early services are simple checks, the yearly service changes oil and filter, and larger services at around 20,000 to 40,000 km add brake fluid, coolant, spark plugs and filters. Your own car's service book is the final word."
 hero:
   src: /articles/img/car-service-schedule-explained-1200.webp
-  alt: "A mechanic in work gloves adjusting a stand under a lifted car in a garage"
-  credit: "Shixart1985"
-  license: "CC BY 2.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_mechanic_worker_repairing_suspension_of_lifted_automobile_at_auto_repair_garage_shop.jpg"
+  alt: "Illustration of a engine oil bottle and air filter lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car service", "service schedule", "periodic maintenance"]
 shopCategories: ["engine-oil", "oil-filters", "air-filters", "cabin-filters"]
 shopLink: "/services/car-service"

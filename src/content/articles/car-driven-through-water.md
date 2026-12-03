@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "If the engine stalled in water, do not try to restart it, because water drawn into the engine can wreck it. Get the car out of the water by pushing or towing, check the oil dipstick for milky or high oil, and have a workshop inspect it before it runs. Take photos for your insurer."
 hero:
   src: /articles/img/car-driven-through-water-1200.webp
-  alt: "A car throwing up spray as it drives through water on a flooded road with traffic cones"
-  credit: "Dwayne Reilander"
-  license: "CC BY-SA 4.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:A_car_splashes_up_water_as_it_drives_down_a_flooded_street_in_Calgary,_Alberta,_Canada.jpg"
+  alt: "Illustration of a air filter lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["flood", "hydrolock", "waterlogged", "stalled"]
 shopCategories: ["air-filters", "engine-oil", "car-batteries"]
 shopLink: "/services/roadside-help"

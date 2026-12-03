@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A steering wheel that shakes at certain speeds is most often an unbalanced or damaged front tyre. If it shakes only when you brake, suspect the brake discs. A shake while turning, or with a clunk, points to worn steering or suspension parts or a wheel bearing. Do not ignore it, because some causes affect steering and stopping."
 hero:
   src: /articles/img/steering-wheel-vibration-1200.webp
-  alt: "Driver side of a car interior showing the steering wheel, dashboard and gear lever"
-  credit: "Rob Ellis'"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/45597153@N05/5849265010"
+  alt: "Illustration of a steering part lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["steering wheel shaking", "wheel balancing", "tie rod end", "wheel bearing"]
 shopCategories: ["tie-rod-ends", "steering-parts", "ball-joints", "bushes"]
 related: ["car-shaking-causes", "wheel-alignment-balancing", "steering-pulls-one-side", "knocking-noise-from-wheels"]
@@ -59,7 +59,7 @@ This guide explains what causes steering wheel vibration at different speeds and
 ## What causes steering wheel vibration at speed?
 
 ### Unbalanced wheels
-Delphi lists tyre balance first for shaking at higher speeds, with the vibration growing as you go faster. Wheel weights fall off, tyres wear and rims bend, and any of these upsets the balance. RepairPal says out-of-balance tyres commonly shake between about 50 and 70 mph, roughly 80 to 110 km/h.
+Delphi lists tyre balance first for shaking at higher speeds, with the vibration growing as you go faster. Wheel weights fall off, tyres wear and rims bend, and any of these upsets the balance. RepairPal says out-of-balance tyres commonly shake in a band of speed, which in km/h is roughly 80 to 110, and the shake may fade above or below it.
 
 ### Damaged or worn tyres
 A bulge, a flat spot or uneven wear makes the tyre run out of round. O'Reilly notes that flat spots can come from locked brakes or a car standing unused for a long time.
@@ -123,7 +123,17 @@ If you are in Dehradun, we can check the part numbers for your car once the caus
 
 Potholes, broken road edges and fast speed breakers are the main reason wheels go out of balance and alignment on Indian roads. A single hard hit can bend a rim or knock off a wheel weight. After the monsoon, many cars come in with a shake that began at one pothole.
 
-Hill driving adds heat to the brake discs on long descents toward Rishikesh or Dehradun, and uneven cooling can lead to the braking shake described above. Mountain roads also have many sharp turns where worn steering joints and bearings show up first.
+Hill driving adds heat to the brake discs on long descents toward Rishikesh or Dehradun, and heavy braking heat can contribute to the braking shake described above. Mountain roads also have many sharp turns where worn steering joints and bearings show up first.
+
+## What to tell the mechanic
+
+- The speed or speeds where the shake starts and stops.
+- Whether it is worse when braking, turning, accelerating or on a rough road.
+- Whether you feel it in the steering wheel only, or in the seat and floor too.
+- Any recent tyre change, wheel refit, pothole hit or brake work.
+- Any noise that comes with it: hum, grind, click or clunk.
+
+A shake that appeared right after a tyre change or wheel refit is worth a call to the workshop that did it, since a missing balance weight or a loose nut is a quick fix.
 
 ## How can you prevent steering wheel vibration?
 
@@ -132,3 +142,5 @@ Hill driving adds heat to the brake discs on long descents toward Rishikesh or D
 - Get alignment checked if the car pulls or tyres wear on one edge.
 - Slow down for potholes and speed breakers.
 - Have steering and suspension parts looked at at each service.
+- Do not mix tyres of very different wear or type on the same axle.
+- If a wheel was refitted, ask for the nuts to be checked again after the first short drive.

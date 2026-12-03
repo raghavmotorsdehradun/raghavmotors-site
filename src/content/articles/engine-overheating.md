@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "If the gauge goes into the red or steam appears, pull over as soon as it is safe, switch off, put on the hazard lights and let the engine cool for at least 30 minutes. Never open the radiator or coolant cap while hot. Once cool, check the coolant level and look for leaks, and do not continue driving if it overheats again."
 hero:
   src: /articles/img/engine-overheating-1200.webp
-  alt: "Engine coolant temperature gauge on a car dashboard"
-  credit: "IainCameron"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/67872859@N00/48745929353"
+  alt: "Illustration of a coolant bottle and drive belt lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["overheating", "coolant", "temperature gauge", "steam"]
 shopCategories: ["coolant", "fan-drive-belts", "sensors"]
 related: ["radiator-problems", "thermostat-stuck", "water-pump-failure", "coolant-guide"]

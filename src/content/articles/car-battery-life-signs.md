@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Most car batteries last roughly 3 to 5 years, and less where summers are very hot or trips are short. Slow cranking, dim lights at idle, a battery warning light, a swollen case or white crust on the terminals all point to a battery near the end. If yours is more than three years old and any of these show up, get it tested before the next cold morning or long trip."
 hero:
   src: /articles/img/car-battery-life-signs-1200.webp
-  alt: "Hand holding a red battery cable cover beside a car battery under the open bonnet at night"
-  credit: "Qfamily"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/98545783@N00/2198064975"
+  alt: "Illustration of a car battery lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["battery life", "slow cranking", "battery test", "weak battery"]
 shopCategories: ["car-batteries"]
 shopLink: "/services/battery-replacement"

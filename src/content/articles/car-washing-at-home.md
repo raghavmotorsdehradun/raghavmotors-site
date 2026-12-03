@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Wash in shade on a cool panel. Rinse off loose dirt first, wash from the roof down with a soft mitt and proper car shampoo, use two buckets so grit stays out of the clean water, rinse well and dry with a microfibre towel. Never use dish soap or a dry cloth on dusty paint."
 hero:
   src: /articles/img/car-washing-at-home-1200.webp
-  alt: "Thick wash foam covering a car windscreen during a wash"
-  credit: "3268zauber"
-  license: "CC BY-SA 3.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Aktivschaum.JPG"
+  alt: "Illustration of a car polish and wax lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car wash", "two bucket method", "swirl marks", "microfibre"]
 shopCategories: ["cleaners-polish", "gadgets-tools", "car-covers"]
 related: ["car-paint-protection", "car-cleaning-products", "car-interior-cleaning", "car-covers-buying"]

@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Park the car on level ground facing a plain wall, mark the centre of each low beam with tape, reverse to about 7.5 metres (25 feet) and use the adjusting screws so the brightest part of each beam sits just at or below the height of the headlight centre, with the beam straight ahead. If you are unsure, or the car has automatic levelling, have a workshop set it with a beam setter."
 hero:
   src: /articles/img/headlight-alignment-1200.webp
-  alt: "Front of a car with its headlights switched on at dusk"
-  credit: "Steve A Johnson"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/14529257@N03/6999075132"
+  alt: "Illustration of a headlight lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["headlight aim", "headlight alignment", "glare", "night driving"]
 shopCategories: ["headlights", "bulbs"]
 related: ["headlight-bulb-types", "headlight-not-working", "foggy-headlights-restore", "night-driving-tips"]

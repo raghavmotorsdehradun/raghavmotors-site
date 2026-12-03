@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A healthy car draws only a trickle of current when parked, roughly 20 to 50 milliamps. Anything over about 100 milliamps can flatten a battery in a week or two, and sooner if the battery is weak. The usual causes are a light or module that never switches off, badly wired accessories such as dash cams and alarms, a failing battery, or a diode fault in the alternator."
 hero:
   src: /articles/img/what-drains-car-battery-1200.webp
-  alt: "A car battery charger with red and black clamps lying on a rug"
-  credit: "MIKI Yoshihito. (#mikiyoshihito)"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/7940758@N07/8605092201"
+  alt: "Illustration of a car battery and wiring connector lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["battery drain", "parasitic draw", "flat battery", "dash cam"]
 shopCategories: ["car-batteries", "relays-switches-fuses"]
 related: ["car-battery-life-signs", "car-battery-maintenance", "alternator-problems", "how-to-jump-start-car"]

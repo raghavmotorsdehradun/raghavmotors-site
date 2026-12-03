@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A clunk over speed breakers most often comes from worn anti-roll bar (sway bar) links or bushes, followed by worn strut mounts, shocks, control arm bushes and ball joints. Ball joints and loose steering are the serious ones. Note where the sound comes from, check for play, and have it inspected soon, especially if the steering feels vague."
 hero:
   src: /articles/img/suspension-noise-speed-breakers-1200.webp
-  alt: "Two rubber speed bumps with yellow markings across a paved road"
-  credit: "joshua_putnam"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/97437961@N00/9078451876"
+  alt: "Illustration of a strut lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["suspension noise", "clunking noise", "sway bar link", "ball joint"]
 shopCategories: ["stabiliser-links", "bushes", "ball-joints", "mounts"]
 related: ["shock-absorbers-worn-signs", "steering-pulls-one-side", "wheel-alignment-balancing", "knocking-noise-from-wheels"]
@@ -81,6 +81,18 @@ These are the pivot points of steering and suspension. Excess play can cause kno
 
 Not every clunk is the suspension. Loose exhaust mounts, a spare wheel or tool that has come loose, and brake pads or calipers can also knock.
 
+## What do different sounds usually mean?
+
+| Sound | When | Likely part |
+|---|---|---|
+| Short, sharp clunk | Hitting a speed breaker | Anti-roll bar link, strut mount |
+| Rattle over small bumps | Rough, broken roads | Loose link, worn bush, loose heat shield |
+| Creak | Slow over a hump, or turning | Dry bush, ball joint, strut top mount |
+| Dull thud, then a bounce | Large dips | Worn shock or strut |
+| Knock when turning the wheel | Parking, tight turns | Strut mount, tie rod end, CV joint |
+
+A sound that seems to come from one place can travel through the body, so a mechanic will confirm it with the car lifted.
+
 ## Can you keep driving?
 
 Do not ignore the noise, especially if it gets louder or the steering feels different. The problem may not fail at once, but worn parts can affect steering and braking, and ball joints are the most serious. If the car pulls, wanders or the steering has free play, stop driving and have it inspected.
@@ -93,7 +105,18 @@ Do not ignore the noise, especially if it gets louder or the steering feels diff
 4. **Check for play.** A mechanic rocks the wheel top and bottom to test ball joints, and side to side to test tie rod ends, then uses a pry bar on links and bushes.
 5. **Road test.** Drive over the same speed breaker slowly and note which corner it comes from.
 
-> **Safety:** Support a car only on proper stands, never a jack alone, and chock the wheels that stay on the ground. A floor jack lifting the suspension can also hide wear in links and bushes, so checks are best on level ground. Wheel and joint checks are best left to a workshop.
+> **Safety:** Support a car only on proper stands, never a jack alone, and chock the wheels that stay on the ground. Checks that need a wheel off the ground, such as testing joints for play, are best left to a workshop.
+
+## What to tell the mechanic
+
+- Where the sound comes from: front, rear, left or right, as best you can tell.
+- What triggers it: sharp edges, slow humps, turning on a hump, or braking over a bump.
+- Whether the sound is a dull thud, a sharp knock, a creak or a rattle.
+- Whether it is worse when the car is loaded, hot or cold, or after rain.
+- Whether the steering feels loose, the car wanders, or the tyres wear unevenly.
+- When it started, and whether a recent hit on a pothole or speed breaker came before it.
+
+A recording of the noise on your phone, taken by a passenger, can help the mechanic find it faster.
 
 ## Fix it yourself or see a mechanic
 
@@ -106,12 +129,22 @@ Do not ignore the noise, especially if it gets louder or the steering feels diff
 
 Speed breakers in India come in all heights, many unmarked, and potholes appear after every monsoon. Crossing them quickly, with a full load, hammers links, bushes and mounts. Hill roads add broken edges and loose stones.
 
-Slow down to a crawl, brake before the speed breaker instead of on it, and take diagonal breakers one wheel at a time only if the road allows. After a particularly hard hit, listen for new noises. If you are in Dehradun, we can check the part numbers for the links, bushes and mounts your car uses.
+Slow down to a crawl, take the breaker straight, and release the brake just before the front wheels climb on, not while they are on it. Hard braking on the slope loads the front suspension at its worst moment. After a particularly hard hit, listen for new noises and look for a bent wheel or a tyre bulge. If you are in Dehradun, we can check the part numbers for the links, bushes and mounts your car uses.
 
-## Preventing suspension noises
+## What can you do before the visit?
+
+- Empty the boot of loose items, as tools and a spare wheel jack can rattle and mimic a suspension fault.
+- Check that the wheel nuts are tight and the tyre pressures are right.
+- Check the exhaust and its hangers by eye for loose pieces.
+- Drive the same bump slowly and at a normal pace, and note any difference.
+
+Eliminating these first saves workshop time, and sometimes the noise is simply a loose item.
 
 - Take speed breakers and potholes slowly and straight.
 - Do not overload the car.
 - Have the suspension, boots and bushes looked at at every service.
 - Replace worn parts promptly, because one worn part loads the others.
+- Check tyre pressures often. A tyre that is too hard transmits more shock into the suspension.
+- Keep heavy items out of the boot when you do not need them.
+- After monsoon season, ask for an underbody check, as water, mud and loose stones can damage boots and rubber parts.
 - Get the alignment checked after suspension work.

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Glance at tyres, lights and the windscreen every week. Once a month, with the engine cold, check tyre pressure (spare included), engine oil, coolant, brake fluid and washer fluid. At every service, let the workshop handle filters, brakes, belts and battery, and keep the service book stamped."
 hero:
   src: /articles/img/car-maintenance-checklist-1200.webp
-  alt: "A hand pulling the engine oil dipstick from a car engine with the bonnet open"
-  credit: "Shixart1985"
-  license: "CC BY 2.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Person_checking_engine_oil_level_in_a_car_hood_at_home_in_daylight.jpg"
+  alt: "Illustration of a oil filter and engine oil bottle lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["maintenance", "checklist", "fluids", "tyres"]
 shopCategories: ["engine-oil", "coolant", "wiper-blades", "car-batteries"]
 shopLink: "/services/car-service"

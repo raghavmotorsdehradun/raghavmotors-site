@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Start with the pad type your car's maker specified, then choose within what fits. Ceramic suits quiet everyday driving, semi-metallic handles heavy loads and heat better but is noisier and dustier, and organic is soft and quiet but wears fastest. Always have the discs checked when pads are changed."
 hero:
   src: /articles/img/brake-pads-buying-guide-1200.webp
-  alt: "Front wheel hub with the wheel removed showing a drilled brake disc and a red caliper holding the brake pads"
-  credit: "aresauburn"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/9993075@N06/6367413171"
+  alt: "Illustration of a set of brake pads lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["brake pads", "ceramic pads", "semi-metallic pads", "buying guide"]
 shopCategories: ["brake-pads", "brake-discs", "brake-parts"]
 related: ["brake-pads-wear-signs", "brake-discs-replace-or-skim", "brake-noise-causes", "brakes-hill-descents"]
@@ -66,7 +66,7 @@ Soft and quiet, and suited to light vehicles and gentle driving. They wear out f
 
 ### Semi-metallic pads
 
-Strong stopping power and good heat handling, which is why they suit mountain driving, towing and heavy loads. The cost is noise, dark dust that dirties alloy wheels quickly, and faster disc wear.
+Strong stopping power and good heat handling, which is why they suit mountain driving, towing and heavy loads. The trade-off is noise, dark dust that dirties alloy wheels quickly, and faster disc wear.
 
 ### Ceramic pads
 
@@ -84,13 +84,38 @@ Work through this order.
 
 ## When should brake pads be replaced?
 
-Replace them when the friction material is down to about 3 mm, or when you notice squealing, grinding, reduced braking power or vibration. Do not drive on fully worn pads. Our guide to wear signs explains the checks in detail.
+Replace them when the friction material is down to about 3 mm (some makers give their own limit, so check the manual), or when you notice squealing, grinding, reduced braking power or vibration. Do not drive on fully worn pads. Our guide to wear signs explains the checks in detail.
 
 ## Genuine pads or approved aftermarket?
 
 Genuine pads are the ones made to the car maker's specification. Good aftermarket pads are made to the same fitment and meet the car's requirements, and there is a wide range from budget to premium. What matters is that the pad is made for your car, comes from a maker with a track record, and is packed with its fitting hardware where needed.
 
-Be careful with unmarked or unbranded pads that offer no part number or specification. Friction rating codes, where printed on the pad, tell you about cold and warm performance.
+Be careful with unmarked or unbranded pads that offer no part number or specification. Some pads carry a two-letter friction code, where the first letter relates to cold performance and the second to warm. A pad with no markings at all, no maker name and no part number is hard to trust.
+
+## What to tell the workshop or shop
+
+Give the details that decide the fit:
+
+- Make, model, variant and year, and whether it is petrol or diesel.
+- Front or rear pads, and whether the rear brakes are discs or drums (drums use shoes, not pads).
+- The part number on the old pad, or a photo of it, if you have it.
+- How you drive: mostly city, regular hill trips, or often fully loaded.
+- Any noise, vibration or pulling you have noticed, which may point to discs or calipers as well.
+
+## How to compare two pads that look the same
+
+Do not choose on appearance. Look at:
+
+- The pad shape and the number and position of holes against the old pad. They should match exactly.
+- Whether the box states the car it fits and carries the maker's name and a batch or part number.
+- Whether a wear sensor, shims and clips are supplied if your car uses them.
+- Whether the friction surface is evenly finished and the backing plate is flat, without rust or bends.
+
+If a deal looks very different from the usual range for the same brand, be careful. Our guide on spotting fake parts covers this in more detail.
+
+## How long do brake pads last?
+
+There is no single figure. Pad life depends on the car, the pad material, your braking style, and how much of your driving is stop-start city traffic or hill descents. Check the thickness at each service rather than counting kilometres, and ask the workshop for the reading.
 
 ## Fitting and care
 
@@ -98,7 +123,8 @@ Be careful with unmarked or unbranded pads that offer no part number or specific
 - Clean and lubricate the caliper slides and check the clips and shims.
 - Follow the workshop's advice on bedding in, usually gentle driving for the first part of use.
 - Have the brake fluid level and condition checked at the same time.
-- Expect a little noise for the first few days.
+- Expect a little noise for the first few days, but ask the workshop to check anything that persists.
+- Test the brakes gently in a safe place before you drive on the highway or the hills.
 
 > **Safety:** Brakes are safety critical. Do not mix different pad types on the same axle, and do not use pads that are not made for your car.
 

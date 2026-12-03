@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A whine or groan when you turn, a damp pump or a puddle of reddish fluid points to a hydraulic system short of fluid, with a leak or a slipping belt. Sudden heavy steering with a warning light on a newer car points to the electric system, which needs a diagnostic check. Heavy steering is a control risk, so slow down and get it checked."
 hero:
   src: /articles/img/power-steering-problems-1200.webp
-  alt: "Close view of a black power steering fluid reservoir cap marked with a yellow steering wheel symbol"
-  credit: "exfordy"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/32659528@N00/408207048"
+  alt: "Illustration of a steering part lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["power steering", "steering fluid", "electric power steering", "EPS warning light", "heavy steering"]
 shopCategories: ["steering-parts", "fan-drive-belts", "additives-other-fluids"]
 related: ["drive-belt-squeal", "steering-pulls-one-side", "dashboard-warning-lights", "battery-warning-light"]
@@ -43,7 +43,7 @@ sources:
 
 You turn the wheel at a parking spot and it is suddenly much heavier than yesterday. Or you hear a whine whenever you turn, or an amber steering light comes on the dashboard. Steering that fights you is more than an annoyance, because it affects how quickly you can react.
 
-Power steering uses a pump and fluid, or an electric motor, to make the wheels easy to turn. Older and many budget cars use hydraulic systems. A growing number of newer cars use electric ones. Spinny says more than 75% of new cars in India use electric power steering. Each type fails in its own way.
+Power steering uses a pump and fluid, or an electric motor, to make the wheels easy to turn. Older and many budget cars use hydraulic systems. A growing number of newer cars use electric ones. Spinny reports that most new cars sold in India now use electric power steering. Each type fails in its own way.
 
 This guide explains how to tell which system your car has, what each sign means, what you can check yourself, and when you should stop driving.
 
@@ -124,9 +124,20 @@ Loss of assist does not mean loss of steering, but a heavy wheel can slow your r
 | New steering rack | Worn gears, internal leaks |
 | Diagnostic scan, then fuse, sensor, motor or wiring repair | Electric steering faults |
 
-Leaking parts usually need replacing rather than patching. Fluid change intervals vary widely between sources, so follow your owner's manual. Spinny suggests checking the fluid every 5,000 to 10,000 km on hydraulic systems.
+Leaking parts usually need replacing rather than patching. Fluid change intervals vary widely between sources, so follow your owner's manual. Spinny suggests checking the fluid regularly on hydraulic systems, for example at every oil change.
 
 Electric steering faults need diagnostic tools, and after a battery disconnection or alignment the sensors may need calibration. Leave them to a workshop. If you are in Dehradun, we can check the belt and steering part numbers for your car.
+
+## What to tell the mechanic
+
+- Whether the steering is heavy all the time, only at low speed, or only at times.
+- The type of noise and when it happens: start-up, turning, or lock to lock.
+- Whether any warning light came on, and whether it stays on.
+- Any leak, smell or fluid you have topped up, and which fluid you used.
+- Recent battery, belt or suspension work, or a jump start.
+- Whether the car is hydraulic or electric steering, if you know.
+
+Do not top up with a random fluid. The wrong type can damage seals, so use the type the manual specifies.
 
 ## What affects power steering on Indian and hill roads?
 
@@ -143,4 +154,4 @@ Hill driving asks a lot of power steering. Hairpin bends on the roads towards Mu
 - Do not hold the wheel at full lock.
 - Slow down for potholes and speed breakers.
 - Never ignore a steering warning light.
-- Have wheel alignment and tyres checked about every 6 months, as Spinny suggests.
+- Have wheel alignment and tyres checked regularly, and always after a hard knock.

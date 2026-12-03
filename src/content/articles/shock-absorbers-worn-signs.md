@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Worn shock absorbers let the car keep bouncing after a bump, dip the nose when braking, lean in corners, wear tyres unevenly and sometimes leak oily fluid. A push-down check at each corner and a look for leaks give a first idea, but a mechanic should confirm. Life varies with the car and the roads, and rough roads shorten it."
 hero:
   src: /articles/img/shock-absorbers-worn-signs-1200.webp
-  alt: "Close view of a car alloy wheel and tyre sitting in the wheel arch"
-  credit: "JohnSeb"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/69875617@N00/3445356918"
+  alt: "Illustration of a shock absorber lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["shock absorbers", "worn shocks", "suspension", "ride quality"]
 shopCategories: ["shock-absorbers", "struts", "bushes", "springs"]
 related: ["suspension-noise-speed-breakers", "wheel-alignment-balancing", "steering-pulls-one-side", "brake-noise-causes"]
@@ -65,6 +65,18 @@ When the shock is worn, damping weakens, which hurts ride control, stability and
 | Cupped, uneven tyre wear | Seen over time | Wheel bouncing on the road |
 | Damp patch behind the wheel | Seen when parked | Leaking shock |
 
+## How does the car behave on bumps when the shocks are worn?
+
+A good set of shocks lets a speed breaker pass with one clean movement. With worn shocks, you may notice:
+
+- The body keeps rising and falling after the bump, like a boat.
+- The steering wheel jolts in your hands over rough patches.
+- The car feels light and floaty on a highway, or drifts in a crosswind.
+- On a wavy road, the tyres seem to skip over the surface.
+- The rear squats and the nose lifts when you accelerate hard.
+
+None of these alone proves the shocks are worn, but two or three together make it likely.
+
 ## Why does it matter?
 
 - **Stopping and steering:** Dive under braking and body roll reduce control.
@@ -72,7 +84,7 @@ When the shock is worn, damping weakens, which hurts ride control, stability and
 - **Other parts:** Constant bouncing stresses mounts, bushes and other suspension parts.
 - **Stability:** The car is less stable and harder to control, particularly on a loaded car or at higher speed.
 
-Worn shocks reduce handling on a heavy car and can make it dangerous to drive.
+Shocks wear slowly, so most drivers adapt without noticing. That is why a comparison with how the car felt when new, or a second opinion, is useful.
 
 ## What wears shock absorbers out?
 
@@ -108,6 +120,20 @@ You can drive in the short term, but the car will brake and handle worse than it
 
 > **Safety:** Do not get under a car supported only by a jack. Spring units hold stored energy, so removing a strut or shock is a workshop job.
 
+## What to tell the mechanic
+
+- Which symptom you notice and on what road: bouncing, dive, sway, or a clunk.
+- Whether the noise is from the front or rear, and whether it happens on every bump or only sharp ones.
+- How the car is used: city only, regular hill trips, or often fully loaded.
+- When the shocks were last changed, if you know.
+- Any uneven tyre wear you have seen.
+
+Ask the workshop to show you the leak or the damage on the old part. A good mechanic will happily point it out.
+
+## Shock absorber or strut?
+
+Many hatchbacks and sedans use struts at the front. A strut is a shock absorber that also holds the wheel in line and carries a spring, so it is part of the steering geometry as well. Changing one usually needs the spring to be compressed, and an alignment check afterwards. Rear shocks are often simpler. Either way, a workshop with the right spring compressor should do it.
+
 ## Repair or replace
 
 - **Shock or strut only:** The usual fix when seals or damping are worn.
@@ -129,3 +155,6 @@ A car that is regularly loaded for trips, or driven on broken roads, may need it
 - Look at the shocks and tyres every few months.
 - Have the suspension checked at every service.
 - Follow the schedule in the owner's manual.
+- Check the tyre pressure regularly, because wrong pressure changes how the car feels and can hide or mimic shock problems.
+- After a hard hit on a pothole or a high speed breaker, listen for new clunks and look for a bent wheel or a leak.
+- Keep the car's load sensible on hill trips. Heavy luggage on the roof also changes the handling.

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Fakes copy the box well, so check several things together: the brand's printing, spelling and security features, a part number that matches your old part, a sealed pack and batch details, a proper bill, and an asking price that is not suspiciously low. If the part or oil looks or behaves differently from the old one, do not fit it."
 hero:
   src: /articles/img/fake-car-parts-spot-1200.webp
-  alt: "Engine oil being poured from a plastic container into an engine oil filler"
-  credit: "Santeri Viinamäki"
-  license: "CC BY-SA 4.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pouring_engine_oil_to_motor.jpg"
+  alt: "Illustration of a gear, bolt and washers lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["fake parts", "spurious parts", "counterfeit oil", "genuine parts"]
 shopCategories: ["engine-oil", "oil-filters", "brake-pads", "spark-plugs"]
 shopLink: "/request"

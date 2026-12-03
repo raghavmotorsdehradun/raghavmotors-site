@@ -28,7 +28,7 @@ faq:
   - q: "When is wheel balancing needed?"
     a: "After new tyres are fitted, after a tyre is rotated, after a puncture repair, and whenever you feel vibration in the steering wheel or seat at speed. Tyres can also be checked for balance at scheduled services."
   - q: "How long does a wheel alignment take?"
-    a: "A front or four-wheel alignment typically takes about 45 to 60 minutes, and longer if rusted or worn suspension parts need attention first."
+    a: "Usually around an hour, but it varies with the workshop and the car, and longer if rusted or worn suspension parts need attention first."
 sources:
   - title: "Wheel Alignment"
     publisher: "Continental Tires"
@@ -100,14 +100,12 @@ On Indian roads the second cause is everywhere. Potholes after the monsoon, unma
 
 ## How often should you align and balance?
 
-Continental suggests checking alignment at least once a year, and Toyota gives no fixed distance, only a list of reasons to act. In practice:
+Continental suggests checking alignment at least once a year, and Toyota gives no fixed distance, only a list of reasons to act. Your owner's manual may give its own advice. In practice:
 
 1. Align when you fit new tyres, if the old ones showed uneven wear.
 2. Align after a hard impact, or when the car starts pulling or the steering wheel sits crooked.
-3. Check alignment at least once a year, and more often on rough roads.
+3. Check alignment about once a year, and more often on rough roads.
 4. Balance when you fit new tyres, after a tyre is rotated or a puncture is repaired, and when vibration appears.
-
-An alignment takes about 45 to 60 minutes, and longer if rusted or worn parts need replacing first.
 
 ## Can you keep driving with bad alignment or balance?
 
@@ -119,11 +117,23 @@ Yes, for a short time, but not for long. Poor alignment makes tyres drag and scr
 
 For alignment, the car is placed on a flat lift and sensors are clamped to the wheels. The machine reads the angles and compares them to the maker's figures for your model. The mechanic then adjusts tie rods and, where the car allows, other suspension links to bring the angles into range. For balancing, each wheel is taken off, spun on the machine and fitted with weights.
 
+Ask for the printout or screen reading of the angles before and after. It shows what was out of range and what was changed. Ask that the steering wheel be centred at the end, and test the car on a straight road before you pay.
+
 If you are in Dehradun, we can check the steering and suspension part numbers for your car.
 
 ## How do hill and monsoon roads affect alignment?
 
 The roads towards Mussoorie, Chakrata and Uttarkashi mix tight bends, broken edges and loose stones. Hitting a rock or a broken edge while cornering is exactly the kind of knock that moves the alignment. After a trip on a rough hill road, notice whether the steering wheel is still straight on the flat. After the monsoon, when potholes open across Dehradun and the Rishikesh road, do the same check.
+
+## What to tell the mechanic
+
+- Whether the car pulls left or right, and whether it does so when braking or only when coasting.
+- Where the steering wheel sits when driving straight.
+- Any vibration, with the speed it starts and stops.
+- Any recent pothole hit, kerb strike, accident, tyre change or suspension repair.
+- Which tyres show uneven wear, and where on the tread.
+
+If the tyres are already badly worn on one edge, tell the workshop. The alignment will fix the cause, but the worn tyre may still pull or hum.
 
 ## How do you keep alignment and balance good?
 

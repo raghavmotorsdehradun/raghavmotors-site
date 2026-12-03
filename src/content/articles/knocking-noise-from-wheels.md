@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A hum or growl that rises with speed and changes when you steer is usually a wheel bearing. Clicking on turns often points to a CV joint, a knock over bumps to suspension parts, and a noise only when braking to the brakes. A failing bearing should not be driven on for long, because in bad cases the wheel can come loose."
 hero:
   src: /articles/img/knocking-noise-from-wheels-1200.webp
-  alt: "Low view of a front wheel with the steering and suspension parts visible behind the tyre"
-  credit: "wbaiv"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/9998127@N06/4192631259"
+  alt: "Illustration of a ball joint and tie rod end lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["wheel bearing", "humming noise", "knocking noise", "CV joint", "wheel noise"]
 shopCategories: ["drive-shafts", "ball-joints", "bushes", "brake-parts"]
 related: ["cv-joint-clicking", "brake-noise-causes", "suspension-noise-speed-breakers", "car-shaking-causes"]
@@ -118,6 +118,16 @@ Uneven wear, or a tyre with a flat spot or bulge, hums and thumps.
 
 KBB says failing bearings should not be driven on, and that in advanced cases the tyre and wheel can detach. Waiting also risks damage to the hub and CV joint.
 
+## What to tell the mechanic
+
+- The type of sound: hum, growl, click, knock, squeal or grind.
+- The speed at which it starts, and whether it rises with speed or stays the same.
+- Whether it changes when you steer left or right, or only on one kind of road.
+- Whether the ABS light, vibration, pull or loose steering comes with it.
+- Any recent pothole hit, wheel or tyre change, brake work or wading through deep water.
+
+Ask the workshop to show you the play at the wheel, or the torn boot or worn part, before you agree to a repair.
+
 ## Repair or replace: what are the options?
 
 | Option | When it fits |
@@ -135,7 +145,7 @@ If you are in Dehradun, we can check the bearing or hub part number for your car
 
 ## What wheel noises are common on Indian and hill roads?
 
-Potholes, broken edges and fast speed breakers are the main hazards for bearings here. After the monsoon, water and silt can get past tired seals, so noise that appears in September or October is common.
+Potholes, broken edges and fast speed breakers are the main hazards for bearings here. Water and silt from flooded roads can get past tired seals, so a hum that starts after a monsoon drive through standing water is worth taking seriously.
 
 On the hill roads toward Mussoorie, the bearing on the outside of a long left or right bend carries more load, and the noise will change as the road curves. A hum that you can hear only on winding roads is a useful clue to give your mechanic.
 
@@ -147,3 +157,5 @@ On the hill roads toward Mussoorie, the bearing on the outside of a long left or
 - Fix torn CV boots early.
 - Wash mud from underneath after monsoon drives.
 - Mention any new hum or click at the next service.
+- Do not wash the underbody with a strong jet directly at the hub seals.
+- After deep water, drive gently for a few minutes with light braking to dry the brakes, then listen for new noises.

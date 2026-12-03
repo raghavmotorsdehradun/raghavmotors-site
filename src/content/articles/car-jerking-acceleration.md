@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A car that jerks when accelerating usually has a misfire from worn spark plugs or a weak coil, a fuel delivery problem such as a clogged fuel filter or dirty injectors, or an air metering fault such as a clogged air filter or dirty MAF sensor. On a manual car, a worn clutch can cause judder as you pull away. Note whether the check engine light is on and have it scanned."
 hero:
   src: /articles/img/car-jerking-acceleration-1200.webp
-  alt: "A single spark plug lying on its side, showing the threaded body, ceramic insulator and electrode"
-  credit: "Razor512"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/13144581@N00/2819656917"
+  alt: "Illustration of a ignition coil and spark plug lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car jerking", "hesitation", "misfire", "spark plugs", "fuel filter"]
 shopCategories: ["spark-plugs", "ignition-coils", "air-filters", "fuel-filters"]
 related: ["car-pulling-low-power", "car-starts-then-dies", "clutch-problems", "dashboard-warning-lights"]

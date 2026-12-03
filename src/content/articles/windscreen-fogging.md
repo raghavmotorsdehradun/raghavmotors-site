@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Switch on the demister, turn the air conditioning on, turn recirculation off so drier outside air comes in, aim the vents at the glass and, if you can, crack a window. Do not wipe the inside with your hand or sleeve. Do not move off until the glass is fully clear. To stop it returning, keep the glass clean inside and out and keep the cabin dry."
 hero:
   src: /articles/img/windscreen-fogging-1200.webp
-  alt: "A car and street lights glowing in thick fog on a dark road"
-  credit: "dejankrsmanovic"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/155403590@N07/29451703718"
+  alt: "Illustration of a cabin filter lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["windscreen fogging", "demister", "rain", "winter driving"]
 shopCategories: ["wiper-blades", "cleaners-polish"]
 related: ["wiper-blades-replace", "night-driving-tips", "fog-lamps-use", "winter-car-care-hills"]

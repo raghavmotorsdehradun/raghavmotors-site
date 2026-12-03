@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Follow the distance and the time limit in your owner's manual, whichever comes first. Many cars sold in India list 10,000 km or one year, while some list more. If your driving is mostly short trips, heavy traffic, dust or hill climbs, the manual's severe-use schedule, or an earlier change, is the safer choice."
 hero:
   src: /articles/img/engine-oil-change-interval-1200.webp
-  alt: "Engine oil change in progress on a car"
-  credit: "REM Photo"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/12463666@N03/17163374647"
+  alt: "Illustration of a engine oil bottle and oil filter lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["oil change", "service interval", "engine oil", "severe use"]
 shopCategories: ["engine-oil", "oil-filters"]
 shopLink: "/services/car-service"

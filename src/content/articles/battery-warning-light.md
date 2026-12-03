@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "The battery light means the charging system is not keeping up, so the car is running on stored battery power. Pull over safely, switch off non-essential electrics, check the drive belt and connections, and avoid long drives. If the temperature rises or the steering gets heavy, stop and call for help."
 hero:
   src: /articles/img/battery-warning-light-1200.webp
-  alt: "Open engine bay of an old project car with the battery at the left and the engine in the middle"
-  credit: "bradleyolin"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/30863942@N00/533720157"
+  alt: "Illustration of a car battery lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["battery light", "charging system", "alternator belt", "warning light"]
 shopCategories: ["car-batteries", "fan-drive-belts"]
 related: ["alternator-problems", "car-battery-life-signs", "dashboard-warning-lights", "how-to-jump-start-car"]

@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Before the rains, check tyre tread and pressure, wiper blades, all lights, the brakes, the battery and its wiring, door and sunroof seals, and the cabin drain holes. On the road, slow down before puddles, never enter water you cannot judge, and if the engine stalls in water do not restart it."
 hero:
   src: /articles/img/monsoon-car-care-1200.webp
-  alt: "A car with headlights on driving through heavy rain on a wet city road"
-  credit: "Benlisquare"
-  license: "CC BY-SA 4.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Cars_crossing_intersection_on_Nathan_Road_during_heavy_rain.jpg"
+  alt: "Illustration of a wiper blade lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["monsoon", "rain", "wipers", "waterlogging"]
 shopCategories: ["wiper-blades", "bulbs", "car-batteries", "floor-mats"]
 shopLink: "/services/car-service"

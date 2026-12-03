@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "At night you see far less than you think, so slow down until you can stop within the distance your headlights show. Keep the glass and lenses clean, check that every light works, avoid staring at oncoming beams, and take breaks before you feel sleepy. On unlit highways and hill roads, leave a bigger gap, dip for oncoming traffic and take bends slowly."
 hero:
   src: /articles/img/night-driving-tips-1200.webp
-  alt: "Car headlights glowing on a street at night"
-  credit: "dp792"
-  license: "CC0 1.0"
-  sourceUrl: "https://www.flickr.com/photos/125358124@N04/33454229700"
+  alt: "Illustration of a LED bulb lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["night driving", "highway driving", "hill roads", "glare"]
 shopCategories: ["headlights", "bulbs", "wiper-blades"]
 related: ["headlight-alignment", "foggy-headlights-restore", "fog-lamps-use", "windscreen-fogging"]

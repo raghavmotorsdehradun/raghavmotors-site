@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Climb and descend in the same low gear, let the engine hold you back on descents, brake early and gently before bends, give way to uphill traffic and larger vehicles, and never overtake near a bend or crest. Check brakes, tyres, coolant and fuel before you start the climb."
 hero:
   src: /articles/img/hill-driving-tips-1200.webp
-  alt: "A tight hairpin bend on a hill road with a planted central island"
-  credit: "Chinchu.c"
-  license: "CC BY 4.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:34th_Hairpin_Kolli_Hill_road.jpg"
+  alt: "Illustration of a brake disc and caliper lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["hill driving", "mountain roads", "gears", "Mussoorie"]
 shopCategories: ["brake-pads", "brake-fluid", "coolant", "clutch-cables-cylinders"]
 shopLink: "/services/car-service"

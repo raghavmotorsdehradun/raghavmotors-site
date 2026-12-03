@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A diesel engine ignites fuel by compression heat, and in the cold it needs help from glow plugs that pre-heat each cylinder. Failing plugs cause hard cold starts, rough idle, white smoke and a flashing glow plug light. Replace them as a set, and have it done carefully, since a seized plug can snap off in the engine."
 hero:
   src: /articles/img/diesel-glow-plugs-1200.webp
-  alt: "A set of diesel glow plugs"
-  credit: "Dana60Cummins"
-  license: "CC BY-SA 3.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Glow_plugs.jpg"
+  alt: "Illustration of a glow plug lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["glow plugs", "diesel", "cold start", "white smoke"]
 shopCategories: ["glow-plugs", "car-batteries", "fuel-filters"]
 related: ["fuel-filter-symptoms", "car-wont-start", "car-battery-life-signs", "winter-car-care-hills"]

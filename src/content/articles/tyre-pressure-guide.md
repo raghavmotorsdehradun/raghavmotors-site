@@ -28,7 +28,7 @@ faq:
   - q: "What is the number printed on the tyre sidewall?"
     a: "It is the maximum pressure the tyre can take, not the pressure to use. Never exceed it, and use the figure for your car from the door label or manual."
   - q: "Does low tyre pressure affect fuel use?"
-    a: "Yes. An under-inflated tyre has higher rolling resistance, so the engine works harder. Michelin says tyres 1 bar low can cost about one extra tank of fuel a year."
+    a: "Yes. An under-inflated tyre has higher rolling resistance, so the engine works harder. Michelin says tyres 1 bar low can use about one extra tank of fuel a year."
 sources:
   - title: "What should my tyre pressure be?"
     publisher: "Michelin Malaysia"
@@ -79,19 +79,29 @@ If you must check a hot tyre, do not let air out. A hot tyre reads higher than i
 | Too high | Centre of the tread wears faster, ride is harsher, less tread touches the road |
 | Right | Even wear, good grip and braking, lower fuel use, longer tyre life |
 
-Michelin says a tyre 1 bar (14 psi) off the recommendation can add about 11 m to the braking distance on a wet road, and that tyres 1 bar under-inflated can cost about one extra tank of fuel a year. Kia's manual warns that over- or under-inflated tyres wear unevenly and can cause poor handling, loss of control and sudden tyre failure.
+Michelin says a tyre 1 bar (14 psi) off the recommendation can add about 11 m to the braking distance on a wet road, and that tyres 1 bar under-inflated can use about one extra tank of fuel a year. Kia's manual warns that over- or under-inflated tyres wear unevenly and can cause poor handling, loss of control and sudden tyre failure.
 
 ## How often should you check tyre pressure?
 
 At least once a month, and before every long trip. Tyres lose about 0.07 bar a month naturally, according to Michelin, so a car that is never checked drifts low. NHTSA suggests keeping a gauge in the car and checking the spare too.
 
-Michelin says vehicles made after 2014 should have a tyre pressure monitoring system (TPMS) that warns of under-inflation, but you should not wait for the warning. Check whether your car has one, and still check with a gauge every month.
+Michelin notes that newer cars in many markets carry a tyre pressure monitoring system (TPMS) that warns of under-inflation. Not every car sold in India has one, so check your manual. Even if yours does, the light usually comes on only after pressure has dropped well below the right figure, so keep checking with a gauge every month.
 
 ## How do heat and load affect tyre pressure?
 
 Michelin gives a rule of thumb: every 10°C rise in temperature raises tyre pressure by about 0.1 bar. So a tyre that reads right on a cool Dehradun morning will read higher after a hot afternoon drive, and one set in the afternoon heat will read lower on a cold winter morning. That is why the cold check matters.
 
 For load, use the loaded pressure from your sticker or manual when you carry a full family and luggage. If your car has only one figure, check the manual for loaded guidance.
+
+## How do you use the air pump at a petrol station?
+
+1. Check the unit on the machine (psi or bar) and set the target from your sticker.
+2. Add a little at a time, and recheck with your own gauge. Pump gauges can be inaccurate.
+3. Do the four tyres and the spare in one go, ideally with tyres cold.
+4. If a tyre needs air again within a few days, it has a slow leak. Have it checked.
+5. Refit all valve caps.
+
+Do not follow the figure the attendant remembers for "a normal car". Pressure depends on your car and your tyres.
 
 ## What are the signs of wrong tyre pressure?
 
@@ -112,11 +122,19 @@ Our guide on tyre wear patterns shows how to read the wear on the tread.
 
 If you are in Dehradun, we can check the tyre size and wheel part numbers for your car.
 
+## What to tell the tyre shop or mechanic
+
+- The pressures you found at each tyre when cold, and the sticker figures.
+- Whether one tyre loses air faster than the rest, and over how many days.
+- Any recent puncture repair, pothole hit or valve change.
+- Whether the pressure warning light is on and whether it goes out after inflating.
+- How the car is usually loaded.
+
 ## What should you remember on Indian and hill roads?
 
 Heat is the main thing in the plains. Hot tarmac and a long summer drive raise tyre pressure, so check before you leave, when the tyres are cold, and not at the petrol pump after an hour of driving.
 
-Hill trips load the car with passengers and luggage, so use the loaded pressure if your car gives one. Long descents add heavy braking and heat to the wheels. Michelin notes that under-inflation damages tyres and reduces grip, which you do not want on a wet hill road. Keep your own accurate gauge in the car rather than trusting a pump you have not checked.
+Hill trips load the car with passengers and luggage, so use the loaded pressure if your car gives one. Long descents add heavy braking and heat to the wheels. Michelin notes that under-inflation damages tyres and reduces grip, which you do not want on a wet hill road. Keep your own accurate gauge in the car rather than trusting a pump you have not checked. On a hill trip, recheck the pressures at the top as well: air cools in the winter mountain cold, and a tyre that was right in Dehradun can read low by Mussoorie in the early morning.
 
 ## Quick checklist
 

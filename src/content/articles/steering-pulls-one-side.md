@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A car that pulls to one side most often has wheels out of alignment, but uneven tyre pressure, uneven tyre wear and a sticking brake caliper can cause the same thing. Check the tyre pressures first, then see whether the pull happens only when braking. If it began after a hard knock or is getting worse, have it inspected soon."
 hero:
   src: /articles/img/steering-pulls-one-side-1200.webp
-  alt: "A hill road with a guardrail and double yellow centre line curving along a forested slope"
-  credit: "Nicholas_T"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/14922165@N00/4872692737"
+  alt: "Illustration of a tie rod end lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car pulls to one side", "wheel alignment", "tyre pressure", "sticking caliper"]
 shopCategories: ["steering-parts", "brake-cylinders-calipers", "tie-rod-ends"]
 related: ["wheel-alignment-balancing", "tyre-pressure-guide", "tyre-wear-patterns", "brake-pads-wear-signs"]
@@ -106,16 +106,26 @@ Roads slope to drain water, so every car drifts a little towards the edge. That 
 
 Alignment on a car with worn bushes, ball joints or tie rod ends will not hold, so a good workshop checks those parts first. If you are in Dehradun, we can check the part numbers for your car.
 
+## What to tell the mechanic
+
+- Which way it pulls, and whether it is the same when coasting, accelerating and braking.
+- Whether the steering wheel sits straight when the car is going straight.
+- When it started: after new tyres, a pothole hit, brake work, or gradually.
+- Any heat, smell or noise from one wheel after a drive.
+- The tyre pressures you found when you checked, and which tyre is lowest.
+
+Ask the workshop to check tyre condition and brakes before the alignment machine. If the cause is a dragging brake or a tyre fault, an alignment alone will not cure it.
+
 ## Why do cars pull on Indian and hill roads?
 
 Rough roads are the main reason. Potholes after the monsoon, broken road edges and high speed breakers push the front wheels out of line, and worn suspension parts let them stay there. A pull that began right after a hard hit on a bad patch is a strong sign the alignment has moved.
 
-Hill roads add a second effect. Many roads slope towards the drain, and on a winding hill road the slope changes from bend to bend, so a car can seem to drift even when it is fine. Test on a flat, straight stretch before you decide there is a fault. On long drives from Dehradun towards Mussoorie or Rishikesh, check the tyre pressures before you leave, since a slow puncture in one tyre gives exactly this pull.
+Hill roads add a second effect. Many roads slope towards the drain, and on a winding hill road the slope changes from bend to bend, so a car can seem to drift even when it is fine. Indian roads are often crowned, with the middle higher, so in left-hand traffic a car tends to drift gently to the left even when it is healthy. Test on a flat, straight stretch before you decide there is a fault. On long drives from Dehradun towards Mussoorie or Rishikesh, check the tyre pressures before you leave, since a slow puncture in one tyre gives exactly this pull.
 
 ## How can you prevent a car pulling?
 
 - Check tyre pressures regularly and before long trips.
 - Slow down for potholes and speed breakers.
-- Have the alignment checked at least once a year and whenever new tyres go on.
+- Have the alignment checked about once a year, after any hard knock, and whenever new tyres go on.
 - Rotate tyres as your service schedule says, to keep wear even.
 - Have brakes inspected at every service, including the calipers and guide pins.

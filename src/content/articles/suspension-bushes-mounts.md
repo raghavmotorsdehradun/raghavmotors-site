@@ -6,7 +6,7 @@ type: explainer
 published: 2026-12-03
 featured: false
 difficulty: "Workshop job"
-quickAnswer: "Bushes and mounts are rubber or polyurethane cushions that let suspension and engine parts move without metal touching metal. When they crack or soften you get knocks over bumps, vague steering, uneven tyre wear and extra vibration. They are cheap parts to look at but the job is best done in a workshop, followed by a wheel alignment."
+quickAnswer: "Bushes and mounts are rubber or polyurethane cushions that let suspension and engine parts move without metal touching metal. When they crack or soften you get knocks over bumps, vague steering, uneven tyre wear and extra vibration. Replacement is best done in a workshop, followed by a wheel alignment."
 hero:
   src: /articles/img/suspension-bushes-mounts-1200.webp
   alt: "A removed rubber and metal suspension bush standing beside the wishbone arm it came from"
@@ -77,6 +77,14 @@ Delphi also notes that bushes come in different rubber hardness. Harder ones kee
 - Tyres wearing on one edge
 - More vibration, often an engine or gearbox mount, usually worst when you accelerate
 
+| Symptom | When it happens | Likely part |
+|---|---|---|
+| Knock or thump | Over speed breakers and potholes | Anti-roll bar link or bush, strut mount |
+| Creak or groan | Turning, or going over a hump slowly | Control arm bush, strut top mount |
+| Wandering, vague steering | On straight roads, in crosswinds | Control arm or steering rack bushes |
+| Pulling or edge wear on tyres | Gradually | Control arm bush letting the angles drift |
+| Shake or clunk | Pulling away, changing gear | Engine or gearbox mount |
+
 A worn control arm bush no longer holds the arm firmly, so the arm moves around and the wheel angles drift. That is where the tyre wear and the wandering come from.
 
 ## What can you check yourself?
@@ -95,6 +103,16 @@ A workshop will lift the car by its body so the suspension hangs free, then rock
 ## Can you keep driving with worn bushes?
 
 Mildly worn bushes can be driven on for a short time, but they do not repair themselves. Sources warn that metal parts can end up touching, and failed suspension parts can lead to loss of control. If the steering feels loose or the car wanders, or if a clunk is getting louder, book a check this week and avoid long trips or hill roads.
+
+## What to tell the mechanic
+
+- Where and when you hear the sound, and whether it is worse when the car is loaded or cold.
+- Whether the steering feels looser than before, or the car pulls.
+- Whether any oil leak has been seen near the engine or suspension.
+- Any recent accident, pothole hit or repair work.
+- What the old part looked like if you have it: cracked, split or squashed.
+
+Ask which bushes are loose rather than saying "the suspension". It helps you compare what is said with what you can see.
 
 ## Repair or replace: what are the options?
 
@@ -122,4 +140,6 @@ On the climb to Mussoorie or the road to Uttarkashi, the suspension works hard o
 - Keep oil leaks fixed so oil does not reach the rubber.
 - Wash mud from underneath after monsoon drives.
 - Ask for the bushes and mounts to be looked at during each service.
+- Do not let a loose exhaust or an oil-soaked engine bay go unfixed, as both shorten rubber life.
+- Avoid parking with the wheels turned hard against a kerb for long periods, which keeps the steering bushes under strain.
 - Replace parts in pairs where advised, and get an alignment afterwards.

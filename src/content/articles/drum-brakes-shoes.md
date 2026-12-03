@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A drum brake presses two curved brake shoes outward against the inside of a spinning drum. Many cars use discs at the front and drums at the rear, because the front wheels do most of the braking. The shoes should be changed when the lining is nearly down to the rivets or the metal."
 hero:
   src: /articles/img/drum-brakes-shoes-1200.webp
-  alt: "Rear drum brake assembly with the drum removed showing the brake shoes and springs"
-  credit: "chuckoutrearseats"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/48625620@N00/414796099"
+  alt: "Illustration of a brake drum and brake shoes lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["drum brakes", "brake shoes", "rear brakes", "wheel cylinder"]
 shopCategories: ["brake-shoes", "brake-cylinders-calipers", "brake-parts"]
 related: ["handbrake-adjustment", "brake-pads-wear-signs", "brake-fluid-change", "brake-noise-causes"]
@@ -20,7 +20,7 @@ faq:
   - q: "Are drum brakes worse than disc brakes?"
     a: "They are different, not simply worse. Drums are robust and easy to fit with a handbrake, and the rear wheels do less of the stopping. Discs shed heat better, which matters most at the front."
   - q: "Why do small Indian cars have drum brakes at the back?"
-    a: "The front wheels carry most of the braking load when you stop, so rear drums are adequate. They also take a handbrake cable easily, and they are cheaper to build, which helps small cars."
+    a: "The front wheels carry most of the braking load when you stop, so rear drums are adequate. They also take a handbrake cable easily, and they are simple to build, which suits small cars."
   - q: "How do I know my brake shoes are worn?"
     a: "Common signs are a low or soft pedal, scraping or grinding from the rear, and a handbrake that needs to be pulled up very high. The only sure check is for a mechanic to open the drum and measure the lining."
   - q: "Do drum brakes need adjusting?"
@@ -71,7 +71,7 @@ Drum brakes are partly self-energising. Friction drags the shoe further into the
 
 When you stop, weight shifts forward, so the front wheels do most of the work. That is why most cars have discs at the front and drums at the back. The rear brakes only need to do their smaller share.
 
-Drums have advantages. They are robust and usually inexpensive to maintain, they are easy to fit with a handbrake, and they keep the friction parts enclosed against dirt. The trade-offs are more parts inside and a more fiddly job when something needs servicing.
+Drums have advantages. They are robust, they are easy to fit with a handbrake, and they keep the friction parts enclosed against dirt. The trade-offs are more parts inside and a more fiddly job when something needs servicing.
 
 ## What does the automatic adjuster do?
 
@@ -89,7 +89,34 @@ If the adjuster works through the handbrake and you never use it, it can drift o
 
 The wear limit is measured on the lining. As a general rule, shoes are replaced when the lining is close to the rivets, or when only a thin layer remains on bonded shoes. Only a mechanic who removes the drum can measure it properly, so ask for the rear brakes to be opened at service time.
 
+## What will a workshop check?
+
+When the rear drums are opened for inspection, the mechanic looks at:
+
+- **Lining thickness** on both shoes, on both sides of the axle.
+- **Drum surface** for scoring, a ridge at the edge, or cracks.
+- **Wheel cylinder** for fluid leaks, which show as a wet or dark patch on the shoes or the backing plate.
+- **Springs and adjuster** for rust, stretched springs or a seized adjuster.
+- **Handbrake cable and lever** for free movement.
+
+Ask to see the old shoes and drum. Oil or fluid on the lining, or uneven wear between the two sides, tells you a second problem needs fixing as well.
+
+## What to tell the mechanic
+
+- Whether the pedal feels lower, softer or pulses.
+- Whether the handbrake travel has increased, or the car rolls when parked.
+- Any scraping, squealing or rumbling from the rear, and whether it changes with speed or braking.
+- Whether the noise or the pull is worse after rain or after the car has stood.
+- When the rear brakes were last opened.
+
 ## Can you keep driving with worn shoes?
+
+| What you notice | What it usually means | What to do |
+|---|---|---|
+| Pedal slightly lower, handbrake a little loose | Early wear or adjuster lag | Book an inspection soon |
+| Scraping from the rear | Lining nearly gone | Get it checked within days |
+| Grinding, car pulls to one side | Metal on metal, or a seized cylinder | Stop driving, get it looked at |
+| Soft pedal, fluid loss | Leak at a wheel cylinder | Do not drive on |
 
 Not for long. Worn shoes lengthen the stopping distance and a squealing or scraping rear brake means the lining is nearly gone. When the lining is gone, the metal of the shoe scores the drum, and the drum may no longer be usable.
 

@@ -43,7 +43,7 @@ sources:
 
 You turn into a parking space or round a tight hill bend and hear a rhythmic click, click, click from the front of the car. It speeds up as the wheels turn faster, and goes quiet when you straighten up.
 
-Most Indian cars are front-wheel drive. Each front wheel is driven by a shaft with a flexible joint at each end, called a constant velocity (CV) joint. The joints keep power flowing to the wheel while the suspension moves and the wheel steers. Each joint is packed with grease and sealed inside a rubber boot.
+Most hatchbacks and sedans sold in India are front-wheel drive. Each front wheel is driven by a shaft with a flexible joint at each end, called a constant velocity (CV) joint. The joints keep power flowing to the wheel while the suspension moves and the wheel steers. Each joint is packed with grease and sealed inside a rubber boot.
 
 This guide explains what causes the clicking, how to check the boots, whether you can keep driving, and what the repair options are.
 
@@ -101,9 +101,19 @@ Avoid pulling away on full lock while the noise is present, and avoid hard accel
 | Replace the complete drive shaft | Joint is worn, has play or clicks, or a torn boot has been ignored for a while |
 | Replace one shaft only | The other shaft and its boots are in good condition |
 
-A new boot means taking the shaft off, so much of the work is labour. Because of that, fitting a complete shaft, which arrives with new joints and boots, is often preferred once the joint itself has been damaged. A split boot is cheaper and quicker, but it is a temporary measure.
+A new boot means taking the shaft off, so much of the work is labour. Because of that, fitting a complete shaft, which arrives with new joints and boots, is often preferred once the joint itself has been damaged. A split boot is quicker to fit, but it is a temporary measure.
 
 This job involves the steering, hub and gearbox, so it is a workshop job. Poor work can damage the gearbox or suspension. If you are in Dehradun, we can check the shaft and boot part numbers for your car. Ask for a part from the maker or an equal-quality approved make.
+
+## What to tell the mechanic
+
+- When the click happens: left or right turns, low speed, full lock, or only under power.
+- Whether it is the same on both sides, and whether it changes when you accelerate through the turn.
+- Whether you have seen grease on the tyre, wheel arch or ground.
+- Any vibration at speed, and any clunk when pulling away or lifting off.
+- Recent work in the area: tyre change, suspension repair or an accident.
+
+Ask to see the boot and the joint. A clean, intact boot with a clicking joint points to wear. A torn boot with fresh grease and a smooth joint may be a boot-only job.
 
 ## Why do CV joints fail on Indian and hill roads?
 
@@ -117,5 +127,5 @@ Hill driving adds many tight bends, which keep the outer joint flexed at large a
 - Have any split boot fixed as soon as you see it, before the joint is damaged.
 - Avoid full-lock turns while accelerating hard.
 - Slow down for potholes and speed breakers.
-- Have drive shafts checked at the intervals in your owner's manual, or at least once a year.
+- Have drive shafts and boots checked at the service intervals in your owner's manual.
 - Fit a good-quality part from the maker or an equal-quality make when you replace a shaft.

@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Note when the shake happens. At idle it is usually the engine or its mounts. At steady highway speed it is most often wheels and tyres. Under acceleration look at the drive shafts, CV joints and mounts, and when braking suspect the brake discs. Shaking while braking, or with a loose-feeling wheel, should be checked straight away."
 hero:
   src: /articles/img/car-shaking-causes-1200.webp
-  alt: "Open engine bay of an older car showing the engine, battery and front suspension spring"
-  credit: "bradleyolin"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/30863942@N00/533720157"
+  alt: "Illustration of a engine mount lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["car shaking", "vibration", "wheel balance", "engine mounts", "brake discs"]
 shopCategories: ["mounts", "brake-discs", "spark-plugs", "drive-shafts"]
 related: ["steering-wheel-vibration", "wheel-alignment-balancing", "engine-mounts-worn", "knocking-noise-from-wheels"]
@@ -76,7 +76,7 @@ A worn timing belt or stretched chain can cause shaking and serious engine damag
 At steady speed, wheels and tyres are the first place to look.
 
 ### Out-of-balance wheels
-Sources say these often shake the car in the range of about 50 to 70 mph, which is roughly 80 to 110 km/h. Front wheels show in the steering wheel, rear wheels in the seat.
+Sources say these often shake the car in a band of speed, roughly 80 to 110 km/h, and the shake can ease off above or below it. Front wheels show in the steering wheel, rear wheels in the seat.
 
 ### Tyre damage or uneven wear
 A bulge, flat spot, worn tread or tread separation can all shake the car. Low tyre pressure can add to it.
@@ -145,7 +145,17 @@ If you are in Dehradun, we can look up the right part number for your car once t
 
 Potholes and broken road edges knock wheels out of balance and bend rims. Speed breakers hit hard if taken fast, and after the monsoon many cars come in with shaking that began with one bad pothole.
 
-On the way to Mussoorie or down from Chakrata, long descents heat the brake discs, and discs that cool unevenly can develop the pulse you feel under braking. In winter, cold mornings in the hills can make worn engine mounts and rough idle more noticeable until the engine warms up.
+On the way to Mussoorie or down from Chakrata, long descents heat the brake discs, and heavy braking heat is one thing that can lead to the pulse you feel under braking. In winter, cold mornings in the hills can make worn engine mounts and rough idle more noticeable until the engine warms up.
+
+## What to tell the mechanic
+
+- The situation: idle, a range of speed, accelerating or braking.
+- Where you feel it: steering wheel, seat, floor or pedal.
+- When it started, and whether a pothole hit, tyre change or repair came just before.
+- Any noise, warning light, smell or pull that goes with it.
+- Whether it is worse when the engine is cold or after the car has been driven for a while.
+
+Ask for the simple things first: a wheel balance and a look at the tyres and wheel nuts are quick checks, and they often find the cause.
 
 ## How can you prevent shaking?
 
@@ -155,3 +165,4 @@ On the way to Mussoorie or down from Chakrata, long descents heat the brake disc
 - Replace spark plugs and air filter on schedule.
 - Brake gently on long descents so the discs do not overheat.
 - Have the mounts and suspension looked at at every service.
+- Tighten wheel nuts in a cross pattern to the torque in the manual after any wheel is refitted, and ask for a re-check after the first few days of driving.

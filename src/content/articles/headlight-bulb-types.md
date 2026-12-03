@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Halogen is the standard bulb in most Indian cars and is the safest replacement. HID and LED can be brighter and longer lasting, but fitting them as bulbs in a housing designed for halogen often scatters light into oncoming eyes. Indian motor vehicle law restricts altering a car away from the maker's specification, and no clear rule welcomes plug-in LED or HID bulbs in halogen lamps. The sensible route is the same type of bulb, or a complete approved lamp assembly fitted properly."
 hero:
   src: /articles/img/headlight-bulb-types-1200.webp
-  alt: "Front of a car with its headlights switched on at dusk"
-  credit: "Steve A Johnson"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/14529257@N03/6999075132"
+  alt: "Illustration of a headlight bulb and LED bulb lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["halogen", "LED headlights", "HID", "headlight legality"]
 shopCategories: ["headlights", "bulbs", "led-bulbs"]
 related: ["headlight-not-working", "headlight-alignment", "foggy-headlights-restore", "night-driving-tips"]

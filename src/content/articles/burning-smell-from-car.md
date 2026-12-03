@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Match the smell to the cause. Burning rubber points to tyres, brakes or a belt, hot oil to a leak on the exhaust, sweet steam to coolant, sharp plastic or wiring to an electrical fault. Plastic or electrical smells and thick oil smoke are the most urgent: stop, switch off, and do not keep driving."
 hero:
   src: /articles/img/burning-smell-from-car-1200.webp
-  alt: "A car with its bonnet open in a car park while firefighters attend after an engine fire"
-  credit: "cyanocorax"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/20462444@N00/1455551205"
+  alt: "Illustration of a drive belt lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["burning smell", "burning rubber", "burning oil", "clutch smell", "electrical smell"]
 shopCategories: ["fan-drive-belts", "brake-pads", "relays-switches-fuses", "engine-oil"]
 related: ["brake-noise-causes", "oil-leak-under-car", "clutch-problems", "engine-overheating"]
@@ -55,7 +55,6 @@ This guide explains what each burning smell usually means, how urgent it is, wha
 | Sharp burning plastic | Electrical fault, plastic on a hot part | Immediate, fire risk |
 | Hot brake smell | Heavy braking, sticking brake or caliper | Medium to high |
 | Acrid, paper-like | Clutch slipping | Medium |
-| Metallic | Overheating brakes, low oil | High |
 | Rotten eggs | Catalytic converter or rich running | Within days |
 
 ## What causes a burning rubber smell?
@@ -80,7 +79,7 @@ A thick, acrid smell usually means oil is leaking or burning somewhere it should
 
 Melting plastic can come from a wire that has shorted, an overloaded component, or a loose piece of under-bonnet sound insulation that has sagged onto a hot part. Other signs AAA lists include flickering lights, accessories that stop working and a dead battery.
 
-AARP's advice for this smell is to pull over, switch off, and not restart the engine. Carbuyer adds that if wires are still smouldering and it is safe, you can disconnect the battery.
+AARP's advice for this smell is to pull over, switch off, and not restart the engine.
 
 > **Safety:** If you see smoke or flame, get everyone out, move away from the car and call for help. Do not open the bonnet fully if there is fire, and never pour water on an oil or electrical fire.
 
@@ -130,7 +129,17 @@ If you are in Dehradun, we can look up the right belt, hose or pad part number f
 
 Long climbs and descents on the Mussoorie, Chakrata and Uttarkashi roads heat the brakes and clutch more than city driving does. A short brake or clutch smell after a steep drop or a hairpin start is usual, but one that stays after the car has cooled is not.
 
-Dust, heat and monsoon moisture age rubber belts and hoses faster, and a pothole can flatten a tyre slowly without you noticing. In winter, a car left outdoors in the hills can gather rodent damage to wiring, which is a cause of electrical smells. Do not ignore a smell that comes with flickering lights.
+Dust, heat and monsoon moisture age rubber belts and hoses faster, and a pothole can flatten a tyre slowly without you noticing. Rodents can chew wiring in a car left parked for long, and that is another route to electrical smells. Do not ignore a smell that comes with flickering lights.
+
+## What to tell the mechanic
+
+- What the smell was like: rubber, oil, sweet, plastic, clutch or brake.
+- When it happened: after a hill descent, at a traffic stop, after switching on the heater or AC, or at start-up.
+- Whether you saw smoke, steam, leaks or a warning light, and which.
+- Whether the temperature gauge moved, or the engine lost power.
+- When the belts, oil and coolant were last checked.
+
+Do not wash the engine bay before the visit. Fresh oil or coolant traces help the mechanic find the leak.
 
 ## How can you prevent burning smells?
 
@@ -139,4 +148,5 @@ Dust, heat and monsoon moisture age rubber belts and hoses faster, and a pothole
 - Fix oil and coolant leaks early, before they reach hot parts.
 - On long descents, use a lower gear so the brakes do not overheat.
 - Avoid holding the clutch half pressed on slopes.
-- Carry a torch and a basic fire extinguisher if you drive long routes.
+- Carry a torch and a small car fire extinguisher if you drive long routes, and check its pressure gauge or date from time to time.
+- Have any aftermarket lights, music systems or chargers fitted by a competent installer, using proper fuses, because poor wiring is a common cause of electrical smells.

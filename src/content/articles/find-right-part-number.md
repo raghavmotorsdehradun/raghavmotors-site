@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Note your car's make, model, variant, fuel type, year and chassis (VIN) number, which is printed on the registration certificate and on the car itself. Then match the number printed on the old part, or the number in the maker's parts catalogue. Photographs of the old part and the car's details help a seller confirm the fit."
 hero:
   src: /articles/img/find-right-part-number-1200.webp
-  alt: "Vehicle identification number plate visible through a car windscreen at the base of the dashboard"
-  credit: "Hans Haase"
-  license: "CC BY-SA 3.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:VIN_-_IMG_0467.JPG"
+  alt: "Illustration of a bolt, nut and washer lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["part number", "VIN", "chassis number", "compatibility"]
 shopCategories: ["oil-filters", "air-filters", "brake-pads", "bulbs"]
 shopLink: "/request"

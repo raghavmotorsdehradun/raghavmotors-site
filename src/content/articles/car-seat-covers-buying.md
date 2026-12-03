@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Check first whether your front seats contain side airbags. If they do, use only covers made and tested to be airbag compatible, or skip covers. Then choose a material for heat and cleaning, and a model-specific, snug fit that does not slide or block seat controls, sensors or seat belt buckles."
 hero:
   src: /articles/img/car-seat-covers-buying-1200.webp
-  alt: "Colourful bamboo and plastic car seat cushions hanging on a roadside rail"
-  credit: "Fumikas Sagisavas"
-  license: "CC0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Colorful_bamboo_car_seat_cushions.jpg"
+  alt: "Illustration of a car seat cover lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["seat covers", "airbag", "leatherette", "upholstery"]
 shopCategories: ["cleaners-polish", "floor-mats", "car-covers"]
 related: ["car-interior-cleaning", "car-floor-mats-buying", "summer-car-care-heat", "car-air-freshener-guide"]

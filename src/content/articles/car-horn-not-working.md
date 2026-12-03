@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A silent horn is most often a blown fuse, then a bad relay, a failed horn unit, or a wiring fault. Check the horn fuse first, then swap the relay with an identical one, and listen for a click when you press the horn. If the airbag light is on or steering wheel buttons also fail, the clock spring or switch needs a workshop."
 hero:
   src: /articles/img/car-horn-not-working-1200.webp
-  alt: "Car horns on display at a market stall in Mumbai"
-  credit: "gruntzooki"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/37996580417@N01/2889349491"
+  alt: "Illustration of a car horn lit on a dark stage"
+  credit: "Raghav Motors"
+  license: "Raghav Motors illustration"
+  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
 tags: ["horn not working", "horn relay", "horn fuse", "clock spring"]
 shopCategories: ["horns", "relays-switches-fuses"]
 related: ["fuses-and-relays", "headlight-not-working", "power-window-not-working", "dashboard-warning-lights"]
