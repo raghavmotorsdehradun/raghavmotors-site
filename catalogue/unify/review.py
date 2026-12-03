@@ -43,6 +43,8 @@ def load() -> dict[str, dict]:
         return out
     only = {x.strip() for x in os.environ.get("REVIEW_FILES", "").split(",") if x.strip()}
     for f in sorted(REVIEW_DIR.glob("*.jsonl")):
+        if f.stem == "image-holds":          # photo holds, read by export_site.py
+            continue
         if only and f.stem not in only:      # REVIEW_FILES=brakes,belts builds with those files only
             continue
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):

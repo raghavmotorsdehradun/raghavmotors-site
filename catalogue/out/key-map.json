@@ -834,8 +834,7 @@
 "removed": "drum or bulk pack"
 },
 "amaron-hi-life-ahlilglzcgl0vsp320020l": {
-"product_id": "amaron-hi-life-ahlilglzcgl0vsp320020l",
-"variant_key": "amaron-hi-life-ahlilglzcgl0vsp320020l"
+"removed": "checked: Industrial gear oil (SP320, 20 L), not a car oil"
 },
 "amaron-hi-life-ahlilglzdgl00ep140210l": {
 "removed": "drum or bulk pack"
@@ -1032,17 +1031,13 @@
 "removed": "drum or bulk pack"
 },
 "amaron-hi-life-ahltsutzbwet00080w5000": {
-"product_id": "amaron-hi-life-ahltsutzbwet00080w5000",
-"variant_key": "amaron-hi-life-ahltsutzbwet00080w5000"
+"removed": "checked: UTTO tractor transmission oil, not a car oil"
 },
 "amaron-hi-life-ahltsutzcwet00080w020l": {
-"product_id": "amaron-hi-life-ahltsutzbwet00080w5000",
-"variant_key": "amaron-hi-life-ahltsutzcwet00080w020l"
+"removed": "checked: UTTO tractor transmission oil, not a car oil"
 },
 "amaron-hi-life-ahltsutzcwetv0080w020l": {
-"note": "same size as another listing",
-"product_id": "amaron-hi-life-ahltsutzbwet00080w5000",
-"variant_key": "amaron-hi-life-ahltsutzcwet00080w020l"
+"removed": "checked: UTTO tractor transmission oil, not a car oil"
 },
 "amaron-pzaert2200er12": {
 "removed": "three-wheeler"
@@ -5479,16 +5474,18 @@
 "variant_key": "auto-koi-krpf14570"
 },
 "auto-koi-krpf14571": {
-"product_id": "auto-koi-krpf14571",
-"variant_key": "auto-koi-krpf14571"
+"note": "same part listed twice (checked)",
+"product_id": "auto-koi-krpf14570",
+"variant_key": null
 },
 "auto-koi-krpf14572": {
 "product_id": "auto-koi-krpf14572",
 "variant_key": "auto-koi-krpf14572"
 },
 "auto-koi-krpf14573": {
-"product_id": "auto-koi-krpf14573",
-"variant_key": "auto-koi-krpf14573"
+"note": "same part listed twice (checked)",
+"product_id": "auto-koi-krpf14572",
+"variant_key": null
 },
 "auto-koi-krpf14574": {
 "product_id": "auto-koi-krpf14574",
@@ -5507,8 +5504,9 @@
 "variant_key": "auto-koi-krpf14577"
 },
 "auto-koi-krpf14578": {
-"product_id": "auto-koi-krpf14578",
-"variant_key": "auto-koi-krpf14578"
+"note": "same part listed twice (checked)",
+"product_id": "auto-koi-krpf14567",
+"variant_key": null
 },
 "auto-koi-krpf14579": {
 "product_id": "auto-koi-krpf14579",
@@ -5679,8 +5677,9 @@
 "variant_key": "auto-koi-krpf14622"
 },
 "auto-koi-krpf14623": {
-"product_id": "auto-koi-krpf14623",
-"variant_key": "auto-koi-krpf14623"
+"note": "same part listed twice (checked)",
+"product_id": "auto-koi-krpf14622",
+"variant_key": null
 },
 "auto-koi-krpf14624": {
 "product_id": "auto-koi-krpf14624",
@@ -6474,8 +6473,9 @@
 "variant_key": "bardahl-1511"
 },
 "bardahl-1532": {
-"product_id": "bardahl-1532",
-"variant_key": "bardahl-1532"
+"note": "same part listed twice (checked)",
+"product_id": "bardahl-lv01023011",
+"variant_key": null
 },
 "bardahl-1560": {
 "product_id": "bardahl-1560",
@@ -7370,8 +7370,7 @@
 "variant_key": "bosch-0242230607"
 },
 "bosch-0242230611": {
-"product_id": "bosch-0242230611",
-"variant_key": "bosch-0242230611"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-0242232501": {
 "removed": "not a car part (mcv)"
@@ -7532,8 +7531,7 @@
 "variant_key": "bosch-0242236653"
 },
 "bosch-0242236683": {
-"product_id": "bosch-0242236683",
-"variant_key": "bosch-0242236683"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-0242236694": {
 "product_id": "bosch-0242236694",
@@ -8418,8 +8416,7 @@
 "variant_key": "bosch-3397006839"
 },
 "bosch-3397006840": {
-"product_id": "bosch-3397006840",
-"variant_key": "bosch-3397006840"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397006941": {
 "product_id": "bosch-3397006941",
@@ -8476,8 +8473,7 @@
 "removed": "fits only luxury imports the shop does not serve"
 },
 "bosch-3397007073": {
-"product_id": "bosch-3397007073",
-"variant_key": "bosch-3397007073"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397007089": {
 "product_id": "bosch-3397007089",
@@ -8514,16 +8510,13 @@
 "variant_key": "bosch-3397007402"
 },
 "bosch-3397007423": {
-"product_id": "bosch-3397007423",
-"variant_key": "bosch-3397007423"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397007453": {
-"product_id": "bosch-3397007453",
-"variant_key": "bosch-3397007453"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397007524": {
-"product_id": "bosch-3397007524",
-"variant_key": "bosch-3397007524"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397007556": {
 "product_id": "bosch-3397007556",
@@ -8542,8 +8535,7 @@
 "variant_key": "bosch-3397007639"
 },
 "bosch-3397007698": {
-"product_id": "bosch-3397007698",
-"variant_key": "bosch-3397007698"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397007855": {
 "product_id": "bosch-3397007855",
@@ -8554,8 +8546,7 @@
 "variant_key": "bosch-3397007860"
 },
 "bosch-3397007861": {
-"product_id": "bosch-3397007861",
-"variant_key": "bosch-3397007861"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397007864": {
 "product_id": "bosch-3397007864",
@@ -8577,16 +8568,13 @@
 "variant_key": "bosch-3397009052"
 },
 "bosch-3397009054": {
-"product_id": "bosch-3397009054",
-"variant_key": "bosch-3397009054"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397009087": {
-"product_id": "bosch-3397009087",
-"variant_key": "bosch-3397009087"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397009826": {
-"product_id": "bosch-3397009826",
-"variant_key": "bosch-3397009826"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397009844": {
 "product_id": "bosch-3397009844",
@@ -8706,16 +8694,13 @@
 "variant_key": "bosch-3397011652"
 },
 "bosch-3397013061": {
-"product_id": "bosch-3397013061",
-"variant_key": "bosch-3397013061"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397013062": {
-"product_id": "bosch-3397013062",
-"variant_key": "bosch-3397013062"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397013063": {
-"product_id": "bosch-3397013063",
-"variant_key": "bosch-3397013063"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397013064": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -8739,8 +8724,7 @@
 "variant_key": "bosch-339701401r"
 },
 "bosch-3397014094": {
-"product_id": "bosch-3397014094",
-"variant_key": "bosch-3397014094"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014142": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -8761,8 +8745,7 @@
 "variant_key": "bosch-3397014207"
 },
 "bosch-3397014243": {
-"product_id": "bosch-3397014243",
-"variant_key": "bosch-3397014243"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014246": {
 "product_id": "bosch-3397014246",
@@ -8773,12 +8756,10 @@
 "variant_key": "bosch-3397014261"
 },
 "bosch-3397014314": {
-"product_id": "bosch-3397014314",
-"variant_key": "bosch-3397014314"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014316": {
-"product_id": "bosch-3397014316",
-"variant_key": "bosch-3397014316"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014350": {
 "product_id": "bosch-3397014350",
@@ -8793,23 +8774,19 @@
 "variant_key": "bosch-3397014423"
 },
 "bosch-3397014530": {
-"product_id": "bosch-3397014530",
-"variant_key": "bosch-3397014530"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014531": {
-"product_id": "bosch-3397014531",
-"variant_key": "bosch-3397014531"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014532": {
 "removed": "fits only luxury imports the shop does not serve"
 },
 "bosch-3397014544": {
-"product_id": "bosch-3397014544",
-"variant_key": "bosch-3397014544"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014622": {
-"product_id": "bosch-3397014622",
-"variant_key": "bosch-3397014622"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014726": {
 "product_id": "bosch-3397014726",
@@ -8820,12 +8797,10 @@
 "variant_key": "bosch-3397014728"
 },
 "bosch-3397014775": {
-"product_id": "bosch-3397014775",
-"variant_key": "bosch-3397014775"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014819": {
-"product_id": "bosch-3397014819",
-"variant_key": "bosch-3397014819"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397014833": {
 "product_id": "bosch-3397014833",
@@ -8903,16 +8878,13 @@
 "removed": "fits only luxury imports the shop does not serve"
 },
 "bosch-3397118947": {
-"product_id": "bosch-3397118947",
-"variant_key": "bosch-3397118947"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397118949": {
-"product_id": "bosch-3397118949",
-"variant_key": "bosch-3397118949"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397118955": {
-"product_id": "bosch-3397118955",
-"variant_key": "bosch-3397118955"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "bosch-3397118980": {
 "product_id": "bosch-3397118980",
@@ -8978,8 +8950,9 @@
 "variant_key": "bosch-f002h101878f8"
 },
 "bosch-f002h101888f8": {
-"product_id": "bosch-f002h101888f8",
-"variant_key": "bosch-f002h101888f8"
+"note": "same part listed twice (checked)",
+"product_id": "bosch-f002h101878f8",
+"variant_key": null
 },
 "bosch-f002h102558f8": {
 "product_id": "bosch-f002h102558f8",
@@ -9945,8 +9918,9 @@
 "variant_key": "bosch-f002h509108f8"
 },
 "bosch-f002h509118f8": {
-"product_id": "bosch-f002h509118f8",
-"variant_key": "bosch-f002h509118f8"
+"note": "same part listed twice (checked)",
+"product_id": "bosch-f002h509108f8",
+"variant_key": null
 },
 "bosch-f002h509408f8": {
 "product_id": "bosch-f002h509408f8",
@@ -9967,8 +9941,9 @@
 "variant_key": "bosch-f002h509618f8"
 },
 "bosch-f002h509648f8": {
-"product_id": "bosch-f002h509648f8",
-"variant_key": "bosch-f002h509648f8"
+"note": "same part listed twice (checked)",
+"product_id": "bosch-f002h509618f8",
+"variant_key": null
 },
 "bosch-f002h60001": {
 "product_id": "bosch-f002h60001",
@@ -10180,8 +10155,7 @@
 "variant_key": "bosch-f026400480"
 },
 "bosch-f026400501": {
-"product_id": "bosch-f026400501",
-"variant_key": "bosch-f026400501"
+"removed": "checked: Fits only the Volvo V40, an import the shop does not serve."
 },
 "bosch-f026400503": {
 "product_id": "bosch-f026400503",
@@ -10300,8 +10274,9 @@
 "variant_key": "bosch-f026402358"
 },
 "bosch-f026402360": {
-"product_id": "bosch-f026402360",
-"variant_key": "bosch-f026402360"
+"note": "same part listed twice (checked)",
+"product_id": "bosch-f026402353",
+"variant_key": null
 },
 "bosch-f026402362": {
 "product_id": "bosch-f026402362",
@@ -10869,8 +10844,7 @@
 "removed": "three-wheeler"
 },
 "exide-12s600l": {
-"product_id": "exide-12s600l",
-"variant_key": "exide-12s600l"
+"removed": "checked: Exide Autorider series is a light-commercial-vehicle battery, not a car battery"
 },
 "exide-131115102001": {
 "removed": "three-wheeler"
@@ -10879,16 +10853,13 @@
 "removed": "three-wheeler"
 },
 "exide-24s32r": {
-"product_id": "exide-24s32r",
-"variant_key": "exide-24s32r"
+"removed": "checked: Exide Autorider series is a light-commercial-vehicle battery, not a car battery"
 },
 "exide-24s40l": {
-"product_id": "exide-24s40l",
-"variant_key": "exide-24s40l"
+"removed": "checked: Exide Autorider series is a light-commercial-vehicle battery, not a car battery"
 },
 "exide-24s60lr": {
-"product_id": "exide-24s60lr",
-"variant_key": "exide-24s60lr"
+"removed": "checked: Exide Autorider series is a light-commercial-vehicle battery, not a car battery"
 },
 "exide-36ews100rl": {
 "removed": "truck or bus"
@@ -11164,8 +11135,7 @@
 "variant_key": "exide-drive80rf"
 },
 "exide-eko50l": {
-"product_id": "exide-eko50l",
-"variant_key": "exide-eko50l"
+"removed": "checked: Exide Eko is a three-wheeler battery, not a car battery"
 },
 "exide-epiq35l": {
 "product_id": "exide-epiq35l",
@@ -11390,20 +11360,16 @@
 "variant_key": "exide-ride700rf"
 },
 "exide-xp1200": {
-"product_id": "exide-xp1200",
-"variant_key": "exide-xp1200"
+"removed": "checked: Exide Xpress is a light/heavy commercial vehicle battery, not a car battery"
 },
 "exide-xp1200lrh": {
-"product_id": "exide-xp1200lrh",
-"variant_key": "exide-xp1200lrh"
+"removed": "checked: Exide Xpress is a light/heavy commercial vehicle battery, not a car battery"
 },
 "exide-xp800": {
-"product_id": "exide-xp800",
-"variant_key": "exide-xp800"
+"removed": "checked: Exide Xpress is a light/heavy commercial vehicle battery, not a car battery"
 },
 "exide-xp800f": {
-"product_id": "exide-xp800f",
-"variant_key": "exide-xp800f"
+"removed": "checked: Exide Xpress is a light/heavy commercial vehicle battery, not a car battery"
 },
 "gabriel-am1145126606": {
 "product_id": "gabriel-am1145126606",
@@ -12610,8 +12576,7 @@
 "variant_key": "gabriel-ambp363120f"
 },
 "gabriel-ambp363121r": {
-"product_id": "gabriel-ambp363121r",
-"variant_key": "gabriel-ambp363121r"
+"removed": "checked: Fits only Volvo or Land Rover, imports the shop does not serve (Volvo and Land R"
 },
 "gabriel-ambp363122f": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -12641,19 +12606,16 @@
 "removed": "fits only luxury imports the shop does not serve"
 },
 "gabriel-ambp363131f": {
-"product_id": "gabriel-ambp363131f",
-"variant_key": "gabriel-ambp363131f"
+"removed": "checked: Fits only Volvo or Land Rover, imports the shop does not serve (Volvo and Land R"
 },
 "gabriel-ambp363132f": {
 "removed": "fits only luxury imports the shop does not serve"
 },
 "gabriel-ambp363133r": {
-"product_id": "gabriel-ambp363133r",
-"variant_key": "gabriel-ambp363133r"
+"removed": "checked: Fits only Volvo or Land Rover, imports the shop does not serve (Volvo and Land R"
 },
 "gabriel-ambp363134f": {
-"product_id": "gabriel-ambp363134f",
-"variant_key": "gabriel-ambp363134f"
+"removed": "checked: Fits only Volvo or Land Rover, imports the shop does not serve (Volvo and Land R"
 },
 "gabriel-ambp363135f": {
 "product_id": "gabriel-ambp363135f",
@@ -12846,8 +12808,9 @@
 "variant_key": "gabriel-ambp363183f"
 },
 "gabriel-ambp363184f": {
-"product_id": "gabriel-ambp363184f",
-"variant_key": "gabriel-ambp363184f"
+"note": "same part listed twice (checked)",
+"product_id": "gabriel-ambp363173f",
+"variant_key": null
 },
 "gabriel-ambp363185f": {
 "product_id": "gabriel-ambp363185f",
@@ -12902,8 +12865,7 @@
 "variant_key": "gabriel-ambp363197f"
 },
 "gabriel-ambp363199r": {
-"product_id": "gabriel-ambp363199r",
-"variant_key": "gabriel-ambp363199r"
+"removed": "checked: Fits only Volvo or Land Rover, imports the shop does not serve (Volvo and Land R"
 },
 "gabriel-ambp363200r": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -13062,8 +13024,9 @@
 "variant_key": "gabriel-ambp363245f"
 },
 "gabriel-ambp363246r": {
-"product_id": "gabriel-ambp363246r",
-"variant_key": "gabriel-ambp363246r"
+"note": "same part listed twice (checked)",
+"product_id": "gabriel-ambp363242r",
+"variant_key": null
 },
 "gabriel-ambp363247r": {
 "product_id": "gabriel-ambp363247r",
@@ -14137,8 +14100,7 @@
 "removed": "new source item with no car we list"
 },
 "gabriel-amds362115": {
-"product_id": "gabriel-amds362115",
-"variant_key": "gabriel-amds362115"
+"removed": "checked: \"TM WNGR\" is the Tata Winger, a commercial passenger van that the cars list trea"
 },
 "gabriel-amds362116": {
 "product_id": "gabriel-amds362116",
@@ -17285,8 +17247,9 @@
 "variant_key": "gabriel-amg81576"
 },
 "gabriel-amg815762": {
-"product_id": "gabriel-amg815762",
-"variant_key": "gabriel-amg815762"
+"note": "same part listed twice (checked)",
+"product_id": "gabriel-amg81576",
+"variant_key": null
 },
 "gabriel-amg81578": {
 "product_id": "gabriel-amg81578",
@@ -18537,8 +18500,9 @@
 "variant_key": "gabriel-ams700195"
 },
 "gabriel-ams700196": {
-"product_id": "gabriel-ams700196",
-"variant_key": "gabriel-ams700196"
+"note": "same part listed twice (checked)",
+"product_id": "gabriel-ams700192",
+"variant_key": null
 },
 "gabriel-ams700301": {
 "product_id": "gabriel-ams700301",
@@ -18726,8 +18690,9 @@
 "variant_key": "gabriel-amsg14457"
 },
 "gabriel-amsg14458": {
-"product_id": "gabriel-amsg14458",
-"variant_key": "gabriel-amsg14458"
+"note": "same part listed twice (checked)",
+"product_id": "gabriel-ams700636",
+"variant_key": null
 },
 "gabriel-amsg14459": {
 "product_id": "gabriel-amsg14459",
@@ -20564,20 +20529,23 @@
 "variant_key": "galio-gllm084"
 },
 "galio-gllm086a": {
-"product_id": "galio-gllm086a",
-"variant_key": "galio-gllm086a"
+"note": "same part listed twice (checked)",
+"product_id": "galio-gllm081a",
+"variant_key": null
 },
 "galio-gllm086m": {
-"product_id": "galio-gllm086m",
-"variant_key": "galio-gllm086m"
+"note": "same part listed twice (checked)",
+"product_id": "galio-gllm081m",
+"variant_key": null
 },
 "galio-gllm087": {
 "product_id": "galio-gllm087",
 "variant_key": "galio-gllm087"
 },
 "galio-gllm088m": {
-"product_id": "galio-gllm088m",
-"variant_key": "galio-gllm088m"
+"note": "same part listed twice (checked)",
+"product_id": "galio-gllm081m",
+"variant_key": null
 },
 "galio-gllm089": {
 "product_id": "galio-gllm089",
@@ -20797,8 +20765,9 @@
 "variant_key": "hella-002952811"
 },
 "hella-002952861": {
-"product_id": "hella-002952861",
-"variant_key": "hella-002952861"
+"note": "same part listed twice (checked)",
+"product_id": "hella-002952811",
+"variant_key": null
 },
 "hella-003399061": {
 "removed": "truck or bus"
@@ -20814,8 +20783,9 @@
 "variant_key": "hella-003399801"
 },
 "hella-003399911": {
-"product_id": "hella-003399911",
-"variant_key": "hella-003399911"
+"note": "same part listed twice (checked)",
+"product_id": "hella-003399801",
+"variant_key": null
 },
 "hella-004811001": {
 "product_id": "hella-004811001",
@@ -20843,12 +20813,14 @@
 "variant_key": "hella-004811081"
 },
 "hella-004811091": {
-"product_id": "hella-004811091",
-"variant_key": "hella-004811091"
+"note": "same part listed twice (checked)",
+"product_id": "hella-004811081",
+"variant_key": null
 },
 "hella-004811101": {
-"product_id": "hella-004811101",
-"variant_key": "hella-004811101"
+"note": "same part listed twice (checked)",
+"product_id": "hella-004811081",
+"variant_key": null
 },
 "hella-004811132": {
 "removed": "truck or bus"
@@ -22557,7 +22529,7 @@
 "variant_key": "lumax-027hlaewml"
 },
 "lumax-027hlaewmr": {
-"product_id": "lumax-027hlaewmr",
+"product_id": "lumax-027hlaewml",
 "variant_key": "lumax-027hlaewmr"
 },
 "lumax-027hlat3ml": {
@@ -22565,7 +22537,7 @@
 "variant_key": "lumax-027hlat3ml"
 },
 "lumax-027hlat3mr": {
-"product_id": "lumax-027hlat3mr",
+"product_id": "lumax-027hlat3ml",
 "variant_key": "lumax-027hlat3mr"
 },
 "lumax-027hlat4ml": {
@@ -22793,7 +22765,7 @@
 "variant_key": "lumax-029hlunwmr"
 },
 "lumax-029hlur": {
-"product_id": "lumax-029hlur",
+"product_id": "lumax-029hlul",
 "variant_key": "lumax-029hlur"
 },
 "lumax-029lla": {
@@ -23545,7 +23517,7 @@
 "variant_key": "lumax-046rfltharl"
 },
 "lumax-046rfltharr": {
-"product_id": "lumax-046rfltharr",
+"product_id": "lumax-046rfltharl",
 "variant_key": "lumax-046rfltharr"
 },
 "lumax-046sfrs": {
@@ -23661,7 +23633,7 @@
 "variant_key": "lumax-047hlabrwmr"
 },
 "lumax-047hlabrwmrdrl": {
-"product_id": "lumax-047hlabrwmrdrl",
+"product_id": "lumax-047hlabrwmldrl",
 "variant_key": "lumax-047hlabrwmrdrl"
 },
 "lumax-047hlaml": {
@@ -23725,7 +23697,7 @@
 "variant_key": "lumax-047rcadbr"
 },
 "lumax-047rcadbra": {
-"product_id": "lumax-047rcadbra",
+"product_id": "lumax-047rcadbla",
 "variant_key": "lumax-047rcadbra"
 },
 "lumax-047rcublr20l": {
@@ -23781,7 +23753,7 @@
 "variant_key": "lumax-048hlaml"
 },
 "lumax-048hlamr": {
-"product_id": "lumax-048hlamr",
+"product_id": "lumax-048hlaml",
 "variant_key": "lumax-048hlamr"
 },
 "lumax-048rcaml": {
@@ -23817,7 +23789,7 @@
 "variant_key": "lumax-072ffletosl"
 },
 "lumax-072ffletosr": {
-"product_id": "lumax-072ffletosr",
+"product_id": "lumax-072ffletosl",
 "variant_key": "lumax-072ffletosr"
 },
 "lumax-072ffletosset": {
@@ -24005,16 +23977,13 @@
 "variant_key": "lumax-072rcuinrt3r"
 },
 "lumax-073barledrb": {
-"product_id": "lumax-073barledrb",
-"variant_key": "lumax-073barledrb"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073barlwoprb": {
-"product_id": "lumax-073barlwoprb",
-"variant_key": "lumax-073barlwoprb"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073barlwoprb24": {
-"product_id": "lumax-073barlwoprb24",
-"variant_key": "lumax-073barlwoprb24"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073pas": {
 "removed": "checked: Public-address system for buses and trucks (24 V), not a car part."
@@ -24023,66 +23992,52 @@
 "removed": "checked: Public-address system for buses and trucks (24 V), not a car part."
 },
 "lumax-073revga": {
-"product_id": "lumax-073revga",
-"variant_key": "lumax-073revga"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revgaa": {
 "removed": "not a car part (24v)"
 },
 "lumax-073revgb": {
-"product_id": "lumax-073revgb",
-"variant_key": "lumax-073revgb"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revgp": {
-"product_id": "lumax-073revgp",
-"variant_key": "lumax-073revgp"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revgrr": {
 "removed": "not a car part (24v)"
 },
 "lumax-073revled2f": {
-"product_id": "lumax-073revled2f",
-"variant_key": "lumax-073revled2f"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revma": {
-"product_id": "lumax-073revma",
-"variant_key": "lumax-073revma"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revma24v": {
-"product_id": "lumax-073revma24v",
-"variant_key": "lumax-073revma24v"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revmb": {
-"product_id": "lumax-073revmb",
-"variant_key": "lumax-073revmb"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revmr": {
-"product_id": "lumax-073revmr",
-"variant_key": "lumax-073revmr"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revmua": {
-"product_id": "lumax-073revmua",
-"variant_key": "lumax-073revmua"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revmub": {
-"product_id": "lumax-073revmub",
-"variant_key": "lumax-073revmub"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-073revmur": {
-"product_id": "lumax-073revmur",
-"variant_key": "lumax-073revmur"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-074relmua": {
-"product_id": "lumax-074relmua",
-"variant_key": "lumax-074relmua"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-074relmub": {
-"product_id": "lumax-074relmub",
-"variant_key": "lumax-074relmub"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-075dlar": {
-"product_id": "lumax-075dlar",
-"variant_key": "lumax-075dlar"
+"removed": "checked: Commercial-vehicle warning light (bar light, revolving or magnetic beacon, dange"
 },
 "lumax-077hlasnyt2l": {
 "product_id": "lumax-077hlasnyt2l",
@@ -24237,7 +24192,7 @@
 "variant_key": "lumax-115hlutigrwml"
 },
 "lumax-115hlutigrwmr": {
-"product_id": "lumax-115hlutigrwmr",
+"product_id": "lumax-115hlutigrwml",
 "variant_key": "lumax-115hlutigrwmr"
 },
 "lumax-115hluwml": {
@@ -24365,7 +24320,7 @@
 "variant_key": "lumax-128hlanwmr"
 },
 "lumax-128hlanwmra": {
-"product_id": "lumax-128hlanwmra",
+"product_id": "lumax-128hlanwmla",
 "variant_key": "lumax-128hlanwmra"
 },
 "lumax-128rcunml": {
@@ -24808,7 +24763,7 @@
 "variant_key": "lumax-134hlabrzml"
 },
 "lumax-134hlabrzmr": {
-"product_id": "lumax-134hlabrzmr",
+"product_id": "lumax-134hlabrzml",
 "variant_key": "lumax-134hlabrzmr"
 },
 "lumax-135hlaprjm18l": {
@@ -24840,7 +24795,7 @@
 "variant_key": "lumax-147ffll"
 },
 "lumax-147fflr": {
-"product_id": "lumax-147fflr",
+"product_id": "lumax-147ffll",
 "variant_key": "lumax-147fflr"
 },
 "lumax-147ffltyp2l": {
@@ -24912,7 +24867,7 @@
 "variant_key": "lumax-148hluamzl"
 },
 "lumax-148hluamzr": {
-"product_id": "lumax-148hluamzr",
+"product_id": "lumax-148hluamzl",
 "variant_key": "lumax-148hluamzr"
 },
 "lumax-148rcabml": {
@@ -25605,8 +25560,9 @@
 "variant_key": "mahle-lx3564"
 },
 "mahle-lx3621": {
-"product_id": "mahle-lx3621",
-"variant_key": "mahle-lx3621"
+"note": "same part listed twice (checked)",
+"product_id": "mahle-lx2677",
+"variant_key": null
 },
 "mahle-lx3622": {
 "product_id": "mahle-lx3622",
@@ -25748,8 +25704,9 @@
 "variant_key": "mahle-lx3925"
 },
 "mahle-lx3926": {
-"product_id": "mahle-lx3926",
-"variant_key": "mahle-lx3926"
+"note": "same part listed twice (checked)",
+"product_id": "mahle-lx2666",
+"variant_key": null
 },
 "mahle-lx4015": {
 "product_id": "mahle-lx4015",
@@ -26376,8 +26333,7 @@
 "variant_key": "motul-101186"
 },
 "motul-115153": {
-"product_id": "motul-115153",
-"variant_key": "motul-115153"
+"removed": "checked: Motul CNG Expert is a three-wheeler (auto-rickshaw) engine oil"
 },
 "motul-115181": {
 "product_id": "motul-115181",
@@ -26452,8 +26408,7 @@
 "variant_key": "motul-115380"
 },
 "motul-115428": {
-"product_id": "motul-115428",
-"variant_key": "motul-115428"
+"removed": "checked: Motul CNG Expert is a three-wheeler (auto-rickshaw) engine oil"
 },
 "motul-115443": {
 "product_id": "motul-115443",
@@ -27494,8 +27449,7 @@
 "variant_key": "ngk-ilzkr7d8"
 },
 "ngk-izfr6h11": {
-"product_id": "ngk-izfr6h11",
-"variant_key": "ngk-izfr6h11"
+"removed": "checked: Fits only luxury or imported models the shop does not serve (no car in the site "
 },
 "ngk-izfr6k11": {
 "product_id": "ngk-izfr6k11",
@@ -32223,8 +32177,9 @@
 "variant_key": "osram-6438"
 },
 "osram-6461": {
-"product_id": "osram-6461",
-"variant_key": "osram-6461"
+"note": "same part listed twice (checked)",
+"product_id": "osram-6411",
+"variant_key": null
 },
 "osram-6486x": {
 "product_id": "osram-6486x",
@@ -33384,8 +33339,9 @@
 "variant_key": "tvs-girling-29046215"
 },
 "tvs-girling-29046217": {
-"product_id": "tvs-girling-29046217",
-"variant_key": "tvs-girling-29046217"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046147",
+"variant_key": null
 },
 "tvs-girling-29046218": {
 "product_id": "tvs-girling-29046218",
@@ -33404,8 +33360,9 @@
 "variant_key": "tvs-girling-29046382"
 },
 "tvs-girling-29046390": {
-"product_id": "tvs-girling-29046390",
-"variant_key": "tvs-girling-29046390"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046210",
+"variant_key": null
 },
 "tvs-girling-29046393": {
 "product_id": "tvs-girling-29046393",
@@ -33468,8 +33425,9 @@
 "variant_key": "tvs-girling-29046584"
 },
 "tvs-girling-29046588": {
-"product_id": "tvs-girling-29046588",
-"variant_key": "tvs-girling-29046588"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046584",
+"variant_key": null
 },
 "tvs-girling-29046590": {
 "product_id": "tvs-girling-29046590",
@@ -33492,8 +33450,9 @@
 "variant_key": "tvs-girling-29046643"
 },
 "tvs-girling-29046649": {
-"product_id": "tvs-girling-29046649",
-"variant_key": "tvs-girling-29046649"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046461",
+"variant_key": null
 },
 "tvs-girling-29046652": {
 "product_id": "tvs-girling-29046652",
@@ -33504,8 +33463,9 @@
 "variant_key": "tvs-girling-29046653"
 },
 "tvs-girling-29046665": {
-"product_id": "tvs-girling-29046665",
-"variant_key": "tvs-girling-29046665"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046560",
+"variant_key": null
 },
 "tvs-girling-29046666": {
 "product_id": "tvs-girling-29046666",
@@ -33520,16 +33480,18 @@
 "variant_key": "tvs-girling-29046668"
 },
 "tvs-girling-29046671": {
-"product_id": "tvs-girling-29046671",
-"variant_key": "tvs-girling-29046671"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046197",
+"variant_key": null
 },
 "tvs-girling-29046694": {
 "product_id": "tvs-girling-29046694",
 "variant_key": "tvs-girling-29046694"
 },
 "tvs-girling-29046733": {
-"product_id": "tvs-girling-29046733",
-"variant_key": "tvs-girling-29046733"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29046652",
+"variant_key": null
 },
 "tvs-girling-29046755": {
 "product_id": "tvs-girling-29046755",
@@ -33608,8 +33570,9 @@
 "variant_key": "tvs-girling-29049040"
 },
 "tvs-girling-29049042": {
-"product_id": "tvs-girling-29049042",
-"variant_key": "tvs-girling-29049042"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29049040",
+"variant_key": null
 },
 "tvs-girling-29049048": {
 "product_id": "tvs-girling-29049048",
@@ -33652,12 +33615,14 @@
 "variant_key": "tvs-girling-29049126"
 },
 "tvs-girling-29049139": {
-"product_id": "tvs-girling-29049139",
-"variant_key": "tvs-girling-29049139"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29049100",
+"variant_key": null
 },
 "tvs-girling-29049160": {
-"product_id": "tvs-girling-29049160",
-"variant_key": "tvs-girling-29049160"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29049039",
+"variant_key": null
 },
 "tvs-girling-29049168": {
 "product_id": "tvs-girling-29049168",
@@ -33692,16 +33657,18 @@
 "variant_key": "tvs-girling-29049225"
 },
 "tvs-girling-29049226": {
-"product_id": "tvs-girling-29049226",
-"variant_key": "tvs-girling-29049226"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29049214",
+"variant_key": null
 },
 "tvs-girling-29049228": {
 "product_id": "tvs-girling-29049228",
 "variant_key": "tvs-girling-29049228"
 },
 "tvs-girling-29049233": {
-"product_id": "tvs-girling-29049233",
-"variant_key": "tvs-girling-29049233"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29049214",
+"variant_key": null
 },
 "tvs-girling-29049242": {
 "product_id": "tvs-girling-29049242",
@@ -33740,8 +33707,9 @@
 "variant_key": "tvs-girling-29049326"
 },
 "tvs-girling-29049327": {
-"product_id": "tvs-girling-29049327",
-"variant_key": "tvs-girling-29049327"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29049326",
+"variant_key": null
 },
 "tvs-girling-29049331": {
 "product_id": "tvs-girling-29049331",
@@ -33912,8 +33880,9 @@
 "variant_key": "tvs-girling-29066596"
 },
 "tvs-girling-29066616": {
-"product_id": "tvs-girling-29066616",
-"variant_key": "tvs-girling-29066616"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29066507",
+"variant_key": null
 },
 "tvs-girling-29066660": {
 "product_id": "tvs-girling-29066660",
@@ -33928,8 +33897,9 @@
 "variant_key": "tvs-girling-29066698"
 },
 "tvs-girling-29066702": {
-"product_id": "tvs-girling-29066702",
-"variant_key": "tvs-girling-29066702"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29066278",
+"variant_key": null
 },
 "tvs-girling-29066743": {
 "product_id": "tvs-girling-29066743",
@@ -33948,16 +33918,16 @@
 "variant_key": "tvs-girling-29066848"
 },
 "tvs-girling-29066868": {
-"product_id": "tvs-girling-29066868",
-"variant_key": "tvs-girling-29066868"
+"removed": "checked: Load-sensing valve for the pick-up version (\"VALVE (LSPV) - PICKUP\"); a goods pi"
 },
 "tvs-girling-29066882": {
 "product_id": "tvs-girling-29066882",
 "variant_key": "tvs-girling-29066882"
 },
 "tvs-girling-29066884": {
-"product_id": "tvs-girling-29066884",
-"variant_key": "tvs-girling-29066884"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29066772",
+"variant_key": null
 },
 "tvs-girling-29066887": {
 "product_id": "tvs-girling-29066887",
@@ -34016,8 +33986,9 @@
 "variant_key": "tvs-girling-29067250"
 },
 "tvs-girling-29067329": {
-"product_id": "tvs-girling-29067329",
-"variant_key": "tvs-girling-29067329"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29067066",
+"variant_key": null
 },
 "tvs-girling-29067332": {
 "product_id": "tvs-girling-29067332",
@@ -34040,8 +34011,9 @@
 "variant_key": "tvs-girling-29067548"
 },
 "tvs-girling-29067549": {
-"product_id": "tvs-girling-29067549",
-"variant_key": "tvs-girling-29067549"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29067547",
+"variant_key": null
 },
 "tvs-girling-29067717": {
 "product_id": "tvs-girling-29067717",
@@ -34369,12 +34341,14 @@
 "variant_key": "tvs-girling-29610005"
 },
 "tvs-girling-29610114": {
-"product_id": "tvs-girling-29610114",
-"variant_key": "tvs-girling-29610114"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29610005",
+"variant_key": null
 },
 "tvs-girling-29610115": {
-"product_id": "tvs-girling-29610115",
-"variant_key": "tvs-girling-29610115"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29610004",
+"variant_key": null
 },
 "tvs-girling-29610264": {
 "product_id": "tvs-girling-29610264",
@@ -34385,8 +34359,9 @@
 "variant_key": "tvs-girling-29610265"
 },
 "tvs-girling-29610266": {
-"product_id": "tvs-girling-29610266",
-"variant_key": "tvs-girling-29610266"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29610264",
+"variant_key": null
 },
 "tvs-girling-29665515": {
 "product_id": "tvs-girling-29665515",
@@ -34556,8 +34531,9 @@
 "variant_key": "tvs-girling-29932547"
 },
 "tvs-girling-29932569": {
-"product_id": "tvs-girling-29932569",
-"variant_key": "tvs-girling-29932569"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932395",
+"variant_key": null
 },
 "tvs-girling-29932581": {
 "product_id": "tvs-girling-29932581",
@@ -34572,8 +34548,9 @@
 "variant_key": "tvs-girling-29932588"
 },
 "tvs-girling-29932596": {
-"product_id": "tvs-girling-29932596",
-"variant_key": "tvs-girling-29932596"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932288",
+"variant_key": null
 },
 "tvs-girling-29932631": {
 "product_id": "tvs-girling-29932631",
@@ -34584,8 +34561,9 @@
 "variant_key": "tvs-girling-29932635"
 },
 "tvs-girling-29932636": {
-"product_id": "tvs-girling-29932636",
-"variant_key": "tvs-girling-29932636"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932635",
+"variant_key": null
 },
 "tvs-girling-29932676": {
 "product_id": "tvs-girling-29932676",
@@ -34883,8 +34861,9 @@
 "removed": "new source item with no car we list"
 },
 "tvs-girling-29933361": {
-"product_id": "tvs-girling-29933361",
-"variant_key": "tvs-girling-29933361"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932288",
+"variant_key": null
 },
 "tvs-girling-29933363": {
 "product_id": "tvs-girling-29933363",
@@ -34931,8 +34910,9 @@
 "removed": "new source item with no car we list"
 },
 "tvs-girling-29933456": {
-"product_id": "tvs-girling-29933456",
-"variant_key": "tvs-girling-29933456"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932703",
+"variant_key": null
 },
 "tvs-girling-29933457": {
 "product_id": "tvs-girling-29933457",
@@ -34948,8 +34928,9 @@
 "removed": "new source item with no car we list"
 },
 "tvs-girling-29933496": {
-"product_id": "tvs-girling-29933496",
-"variant_key": "tvs-girling-29933496"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932703",
+"variant_key": null
 },
 "tvs-girling-29933498": {
 "removed": "new source item with no car we list"
@@ -34994,8 +34975,9 @@
 "variant_key": "tvs-girling-29933565"
 },
 "tvs-girling-29933578": {
-"product_id": "tvs-girling-29933578",
-"variant_key": "tvs-girling-29933578"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932702",
+"variant_key": null
 },
 "tvs-girling-29933579": {
 "product_id": "tvs-girling-29933579",
@@ -35022,8 +35004,9 @@
 "variant_key": "tvs-girling-29933587"
 },
 "tvs-girling-29933588": {
-"product_id": "tvs-girling-29933588",
-"variant_key": "tvs-girling-29933588"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932897",
+"variant_key": null
 },
 "tvs-girling-29933591": {
 "removed": "fits only pick-ups, mini trucks or vans"
@@ -35032,8 +35015,9 @@
 "removed": "new source item with no car we list"
 },
 "tvs-girling-29933625": {
-"product_id": "tvs-girling-29933625",
-"variant_key": "tvs-girling-29933625"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29932966",
+"variant_key": null
 },
 "tvs-girling-29933626": {
 "product_id": "tvs-girling-29933626",
@@ -35052,24 +35036,27 @@
 "variant_key": "tvs-girling-29933724"
 },
 "tvs-girling-29933725": {
-"product_id": "tvs-girling-29933725",
-"variant_key": "tvs-girling-29933725"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29933724",
+"variant_key": null
 },
 "tvs-girling-29933726": {
 "product_id": "tvs-girling-29933726",
 "variant_key": "tvs-girling-29933726"
 },
 "tvs-girling-29933727": {
-"product_id": "tvs-girling-29933727",
-"variant_key": "tvs-girling-29933727"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29933726",
+"variant_key": null
 },
 "tvs-girling-29933728": {
 "product_id": "tvs-girling-29933728",
 "variant_key": "tvs-girling-29933728"
 },
 "tvs-girling-29933729": {
-"product_id": "tvs-girling-29933729",
-"variant_key": "tvs-girling-29933729"
+"note": "same part listed twice (checked)",
+"product_id": "tvs-girling-29933728",
+"variant_key": null
 },
 "tvs-girling-29933730": {
 "product_id": "tvs-girling-29933730",
@@ -35622,8 +35609,9 @@
 "variant_key": "uno-minda-br1007"
 },
 "uno-minda-br1009": {
-"product_id": "uno-minda-br1009",
-"variant_key": "uno-minda-br1009"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-br1007",
+"variant_key": null
 },
 "uno-minda-br1010s": {
 "product_id": "uno-minda-br1010s",
@@ -35662,8 +35650,9 @@
 "variant_key": "uno-minda-br1107"
 },
 "uno-minda-br1108": {
-"product_id": "uno-minda-br1108",
-"variant_key": "uno-minda-br1108"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-br1107",
+"variant_key": null
 },
 "uno-minda-br1113": {
 "product_id": "uno-minda-br1113",
@@ -35777,12 +35766,14 @@
 "variant_key": "uno-minda-br1501"
 },
 "uno-minda-br1503": {
-"product_id": "uno-minda-br1503",
-"variant_key": "uno-minda-br1503"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-br1501",
+"variant_key": null
 },
 "uno-minda-br1504": {
-"product_id": "uno-minda-br1504",
-"variant_key": "uno-minda-br1504"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-br1501",
+"variant_key": null
 },
 "uno-minda-br1506": {
 "product_id": "uno-minda-br1506",
@@ -35849,16 +35840,18 @@
 "variant_key": "uno-minda-br1805"
 },
 "uno-minda-br1806": {
-"product_id": "uno-minda-br1806",
-"variant_key": "uno-minda-br1806"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-br1805",
+"variant_key": null
 },
 "uno-minda-br1807": {
 "product_id": "uno-minda-br1807",
 "variant_key": "uno-minda-br1807"
 },
 "uno-minda-br1808": {
-"product_id": "uno-minda-br1808",
-"variant_key": "uno-minda-br1808"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-br1807",
+"variant_key": null
 },
 "uno-minda-br1901": {
 "product_id": "uno-minda-br1901",
@@ -35933,8 +35926,9 @@
 "variant_key": "uno-minda-cf7010"
 },
 "uno-minda-cf7011": {
-"product_id": "uno-minda-cf7011",
-"variant_key": "uno-minda-cf7011"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-cf7010",
+"variant_key": null
 },
 "uno-minda-cf7012": {
 "product_id": "uno-minda-cf7012",
@@ -35949,8 +35943,9 @@
 "variant_key": "uno-minda-cf7014"
 },
 "uno-minda-cf7015": {
-"product_id": "uno-minda-cf7015",
-"variant_key": "uno-minda-cf7015"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-cf7014",
+"variant_key": null
 },
 "uno-minda-cf7016": {
 "product_id": "uno-minda-cf7016",
@@ -35981,8 +35976,9 @@
 "variant_key": "uno-minda-cf7022"
 },
 "uno-minda-cf7025": {
-"product_id": "uno-minda-cf7025",
-"variant_key": "uno-minda-cf7025"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-cf7020",
+"variant_key": null
 },
 "uno-minda-cf7027": {
 "product_id": "uno-minda-cf7027",
@@ -36001,8 +35997,9 @@
 "variant_key": "uno-minda-cf7030"
 },
 "uno-minda-cf7031": {
-"product_id": "uno-minda-cf7031",
-"variant_key": "uno-minda-cf7031"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-cf7030",
+"variant_key": null
 },
 "uno-minda-cf7032": {
 "product_id": "uno-minda-cf7032",
@@ -36263,8 +36260,9 @@
 "variant_key": "uno-minda-ff5005b"
 },
 "uno-minda-ff5006b": {
-"product_id": "uno-minda-ff5006b",
-"variant_key": "uno-minda-ff5006b"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-ff5005b",
+"variant_key": null
 },
 "uno-minda-ff5009m": {
 "product_id": "uno-minda-ff5009m",
@@ -36279,16 +36277,18 @@
 "variant_key": "uno-minda-ff5017m"
 },
 "uno-minda-ff5018m": {
-"product_id": "uno-minda-ff5018m",
-"variant_key": "uno-minda-ff5018m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-ff5017m",
+"variant_key": null
 },
 "uno-minda-ff5023am": {
 "product_id": "uno-minda-ff5023am",
 "variant_key": "uno-minda-ff5023am"
 },
 "uno-minda-ff5024am": {
-"product_id": "uno-minda-ff5024am",
-"variant_key": "uno-minda-ff5024am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-ff5023am",
+"variant_key": null
 },
 "uno-minda-ff5033m": {
 "product_id": "uno-minda-ff5033m",
@@ -36315,8 +36315,9 @@
 "variant_key": "uno-minda-ff5045m"
 },
 "uno-minda-ff5046m": {
-"product_id": "uno-minda-ff5046m",
-"variant_key": "uno-minda-ff5046m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-ff5045m",
+"variant_key": null
 },
 "uno-minda-ff5047m": {
 "product_id": "uno-minda-ff5047m",
@@ -36331,8 +36332,9 @@
 "variant_key": "uno-minda-ff5053m"
 },
 "uno-minda-ff5054m": {
-"product_id": "uno-minda-ff5054m",
-"variant_key": "uno-minda-ff5054m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-ff5053m",
+"variant_key": null
 },
 "uno-minda-ff5055am": {
 "product_id": "uno-minda-ff5055am",
@@ -36375,8 +36377,9 @@
 "variant_key": "uno-minda-ff5063m"
 },
 "uno-minda-ff5064am": {
-"product_id": "uno-minda-ff5064am",
-"variant_key": "uno-minda-ff5064am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-ff5063am",
+"variant_key": null
 },
 "uno-minda-ff5071m": {
 "product_id": "uno-minda-ff5071m",
@@ -36839,8 +36842,9 @@
 "variant_key": "uno-minda-hl55001"
 },
 "uno-minda-hl55002": {
-"product_id": "uno-minda-hl55002",
-"variant_key": "uno-minda-hl55002"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55001",
+"variant_key": null
 },
 "uno-minda-hl55003": {
 "product_id": "uno-minda-hl55003",
@@ -36882,28 +36886,34 @@
 "variant_key": "uno-minda-hl55007y"
 },
 "uno-minda-hl55008aw": {
-"product_id": "uno-minda-hl55008aw",
-"variant_key": "uno-minda-hl55008aw"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55007aw",
+"variant_key": null
 },
 "uno-minda-hl55008ay": {
-"product_id": "uno-minda-hl55008ay",
-"variant_key": "uno-minda-hl55008ay"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55007ay",
+"variant_key": null
 },
 "uno-minda-hl55008by": {
-"product_id": "uno-minda-hl55008by",
-"variant_key": "uno-minda-hl55008by"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55007by",
+"variant_key": null
 },
 "uno-minda-hl55008cy": {
-"product_id": "uno-minda-hl55008cy",
-"variant_key": "uno-minda-hl55008cy"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55007cy",
+"variant_key": null
 },
 "uno-minda-hl55008w": {
-"product_id": "uno-minda-hl55008w",
-"variant_key": "uno-minda-hl55008w"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55007w",
+"variant_key": null
 },
 "uno-minda-hl55008y": {
-"product_id": "uno-minda-hl55008y",
-"variant_key": "uno-minda-hl55008y"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55007y",
+"variant_key": null
 },
 "uno-minda-hl55009": {
 "product_id": "uno-minda-hl55009",
@@ -36914,8 +36924,9 @@
 "variant_key": "uno-minda-hl55013"
 },
 "uno-minda-hl55014": {
-"product_id": "uno-minda-hl55014",
-"variant_key": "uno-minda-hl55014"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55013",
+"variant_key": null
 },
 "uno-minda-hl55015": {
 "removed": "new source item with no car we list"
@@ -36931,8 +36942,9 @@
 "removed": "new source item with no car we list"
 },
 "uno-minda-hl55017": {
-"product_id": "uno-minda-hl55017",
-"variant_key": "uno-minda-hl55017"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl55001",
+"variant_key": null
 },
 "uno-minda-hl5502": {
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
@@ -37039,12 +37051,14 @@
 "variant_key": "uno-minda-hl5548am"
 },
 "uno-minda-hl5548amd": {
-"product_id": "uno-minda-hl5548amd",
-"variant_key": "uno-minda-hl5548amd"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5547amd",
+"variant_key": null
 },
 "uno-minda-hl5548amdi": {
-"product_id": "uno-minda-hl5548amdi",
-"variant_key": "uno-minda-hl5548amdi"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5547amdi",
+"variant_key": null
 },
 "uno-minda-hl5548m": {
 "product_id": "uno-minda-hl5548m",
@@ -37080,20 +37094,23 @@
 "variant_key": "uno-minda-hl5591mm"
 },
 "uno-minda-hl5592ma": {
-"product_id": "uno-minda-hl5592ma",
-"variant_key": "uno-minda-hl5592ma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5591ma",
+"variant_key": null
 },
 "uno-minda-hl5592mm": {
-"product_id": "uno-minda-hl5592mm",
-"variant_key": "uno-minda-hl5592mm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5591mm",
+"variant_key": null
 },
 "uno-minda-hl5593": {
 "product_id": "uno-minda-hl5593",
 "variant_key": "uno-minda-hl5593"
 },
 "uno-minda-hl5594": {
-"product_id": "uno-minda-hl5594",
-"variant_key": "uno-minda-hl5594"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5593",
+"variant_key": null
 },
 "uno-minda-hl5594a": {
 "product_id": "uno-minda-hl5594a",
@@ -37115,8 +37132,9 @@
 "variant_key": "uno-minda-hl5601am"
 },
 "uno-minda-hl5602am": {
-"product_id": "uno-minda-hl5602am",
-"variant_key": "uno-minda-hl5602am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5601am",
+"variant_key": null
 },
 "uno-minda-hl5603m": {
 "removed": "not a car part (swaraj)"
@@ -37158,16 +37176,18 @@
 "variant_key": "uno-minda-hl5614m"
 },
 "uno-minda-hl5614mm": {
-"product_id": "uno-minda-hl5614mm",
-"variant_key": "uno-minda-hl5614mm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5613mm",
+"variant_key": null
 },
 "uno-minda-hl5615m": {
 "product_id": "uno-minda-hl5615m",
 "variant_key": "uno-minda-hl5615m"
 },
 "uno-minda-hl5616m": {
-"product_id": "uno-minda-hl5616m",
-"variant_key": "uno-minda-hl5616m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5615m",
+"variant_key": null
 },
 "uno-minda-hl5629mb": {
 "removed": "fits only pick-ups, mini trucks or vans"
@@ -37187,12 +37207,14 @@
 "variant_key": "uno-minda-hl5635m"
 },
 "uno-minda-hl5636am": {
-"product_id": "uno-minda-hl5636am",
-"variant_key": "uno-minda-hl5636am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5635am",
+"variant_key": null
 },
 "uno-minda-hl5636m": {
-"product_id": "uno-minda-hl5636m",
-"variant_key": "uno-minda-hl5636m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5635m",
+"variant_key": null
 },
 "uno-minda-hl5641am": {
 "product_id": "uno-minda-hl5641am",
@@ -37203,8 +37225,9 @@
 "variant_key": "uno-minda-hl5641m"
 },
 "uno-minda-hl5642am": {
-"product_id": "uno-minda-hl5642am",
-"variant_key": "uno-minda-hl5642am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5641am",
+"variant_key": null
 },
 "uno-minda-hl5642m": {
 "product_id": "uno-minda-hl5642m",
@@ -37246,12 +37269,14 @@
 "variant_key": "uno-minda-hl5653a"
 },
 "uno-minda-hl5654": {
-"product_id": "uno-minda-hl5654",
-"variant_key": "uno-minda-hl5654"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5653",
+"variant_key": null
 },
 "uno-minda-hl5654a": {
-"product_id": "uno-minda-hl5654a",
-"variant_key": "uno-minda-hl5654a"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5653a",
+"variant_key": null
 },
 "uno-minda-hl5655m": {
 "removed": "fits only pick-ups, mini trucks or vans"
@@ -37284,8 +37309,9 @@
 "variant_key": "uno-minda-hl5661m"
 },
 "uno-minda-hl5662m": {
-"product_id": "uno-minda-hl5662m",
-"variant_key": "uno-minda-hl5662m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5661m",
+"variant_key": null
 },
 "uno-minda-hl5663m": {
 "product_id": "uno-minda-hl5663m",
@@ -37325,24 +37351,29 @@
 "variant_key": "uno-minda-hl5673m"
 },
 "uno-minda-hl5674m": {
-"product_id": "uno-minda-hl5674m",
-"variant_key": "uno-minda-hl5674m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5673m",
+"variant_key": null
 },
 "uno-minda-hl5677m": {
-"product_id": "uno-minda-hl5677m",
-"variant_key": "uno-minda-hl5677m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5635m",
+"variant_key": null
 },
 "uno-minda-hl5678m": {
-"product_id": "uno-minda-hl5678m",
-"variant_key": "uno-minda-hl5678m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5635m",
+"variant_key": null
 },
 "uno-minda-hl5679m": {
-"product_id": "uno-minda-hl5679m",
-"variant_key": "uno-minda-hl5679m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5614m",
+"variant_key": null
 },
 "uno-minda-hl5680m": {
-"product_id": "uno-minda-hl5680m",
-"variant_key": "uno-minda-hl5680m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5614m",
+"variant_key": null
 },
 "uno-minda-hl5682am": {
 "removed": "truck or bus"
@@ -37352,24 +37383,27 @@
 "variant_key": "uno-minda-hl5683m"
 },
 "uno-minda-hl5684m": {
-"product_id": "uno-minda-hl5684m",
-"variant_key": "uno-minda-hl5684m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5683m",
+"variant_key": null
 },
 "uno-minda-hl5685m": {
 "product_id": "uno-minda-hl5685m",
 "variant_key": "uno-minda-hl5685m"
 },
 "uno-minda-hl5686m": {
-"product_id": "uno-minda-hl5686m",
-"variant_key": "uno-minda-hl5686m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5685m",
+"variant_key": null
 },
 "uno-minda-hl5687m": {
 "product_id": "uno-minda-hl5687m",
 "variant_key": "uno-minda-hl5687m"
 },
 "uno-minda-hl5688m": {
-"product_id": "uno-minda-hl5688m",
-"variant_key": "uno-minda-hl5688m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5687m",
+"variant_key": null
 },
 "uno-minda-hl5691am": {
 "removed": "not a car part (eicher)"
@@ -37382,16 +37416,18 @@
 "variant_key": "uno-minda-hl5693m"
 },
 "uno-minda-hl5694m": {
-"product_id": "uno-minda-hl5694m",
-"variant_key": "uno-minda-hl5694m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5693m",
+"variant_key": null
 },
 "uno-minda-hl5695m": {
 "product_id": "uno-minda-hl5695m",
 "variant_key": "uno-minda-hl5695m"
 },
 "uno-minda-hl5696m": {
-"product_id": "uno-minda-hl5696m",
-"variant_key": "uno-minda-hl5696m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5695m",
+"variant_key": null
 },
 "uno-minda-hl5697m": {
 "removed": "fits only pick-ups, mini trucks or vans"
@@ -37404,32 +37440,37 @@
 "variant_key": "uno-minda-hl57001m"
 },
 "uno-minda-hl57002m": {
-"product_id": "uno-minda-hl57002m",
-"variant_key": "uno-minda-hl57002m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57001m",
+"variant_key": null
 },
 "uno-minda-hl57003m": {
-"product_id": "uno-minda-hl57003m",
-"variant_key": "uno-minda-hl57003m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5548m",
+"variant_key": null
 },
 "uno-minda-hl57003mn": {
 "product_id": "uno-minda-hl57003mn",
 "variant_key": "uno-minda-hl57003mn"
 },
 "uno-minda-hl57004m": {
-"product_id": "uno-minda-hl57004m",
-"variant_key": "uno-minda-hl57004m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl5548m",
+"variant_key": null
 },
 "uno-minda-hl57004mn": {
-"product_id": "uno-minda-hl57004mn",
-"variant_key": "uno-minda-hl57004mn"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57003mn",
+"variant_key": null
 },
 "uno-minda-hl57005m": {
 "product_id": "uno-minda-hl57005m",
 "variant_key": "uno-minda-hl57005m"
 },
 "uno-minda-hl57006m": {
-"product_id": "uno-minda-hl57006m",
-"variant_key": "uno-minda-hl57006m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57005m",
+"variant_key": null
 },
 "uno-minda-hl5700m": {
 "product_id": "uno-minda-hl5700m",
@@ -37440,8 +37481,9 @@
 "variant_key": "uno-minda-hl57017m"
 },
 "uno-minda-hl57018m": {
-"product_id": "uno-minda-hl57018m",
-"variant_key": "uno-minda-hl57018m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57017m",
+"variant_key": null
 },
 "uno-minda-hl57021m": {
 "product_id": "uno-minda-hl57021m",
@@ -37452,28 +37494,32 @@
 "variant_key": "uno-minda-hl57021mm"
 },
 "uno-minda-hl57022m": {
-"product_id": "uno-minda-hl57022m",
-"variant_key": "uno-minda-hl57022m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57021m",
+"variant_key": null
 },
 "uno-minda-hl57022mm": {
-"product_id": "uno-minda-hl57022mm",
-"variant_key": "uno-minda-hl57022mm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57021mm",
+"variant_key": null
 },
 "uno-minda-hl57025m": {
 "product_id": "uno-minda-hl57025m",
 "variant_key": "uno-minda-hl57025m"
 },
 "uno-minda-hl57026m": {
-"product_id": "uno-minda-hl57026m",
-"variant_key": "uno-minda-hl57026m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57025m",
+"variant_key": null
 },
 "uno-minda-hl57029m": {
 "product_id": "uno-minda-hl57029m",
 "variant_key": "uno-minda-hl57029m"
 },
 "uno-minda-hl57030m": {
-"product_id": "uno-minda-hl57030m",
-"variant_key": "uno-minda-hl57030m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-hl57029m",
+"variant_key": null
 },
 "uno-minda-hn8202m": {
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
@@ -37527,12 +37573,14 @@
 "variant_key": "uno-minda-il70004"
 },
 "uno-minda-il70005": {
-"product_id": "uno-minda-il70005",
-"variant_key": "uno-minda-il70005"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-il7047",
+"variant_key": null
 },
 "uno-minda-il70006": {
-"product_id": "uno-minda-il70006",
-"variant_key": "uno-minda-il70006"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-il7047",
+"variant_key": null
 },
 "uno-minda-il70007": {
 "product_id": "uno-minda-il70007",
@@ -37580,12 +37628,14 @@
 "removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-il7055": {
-"product_id": "uno-minda-il7055",
-"variant_key": "uno-minda-il7055"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-il7047",
+"variant_key": null
 },
 "uno-minda-il7056": {
-"product_id": "uno-minda-il7056",
-"variant_key": "uno-minda-il7056"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-il7047",
+"variant_key": null
 },
 "uno-minda-il7064b": {
 "removed": "fits only pick-ups, mini trucks or vans"
@@ -37622,8 +37672,9 @@
 "variant_key": "uno-minda-il7087"
 },
 "uno-minda-il7088": {
-"product_id": "uno-minda-il7088",
-"variant_key": "uno-minda-il7088"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-il7087",
+"variant_key": null
 },
 "uno-minda-il7089m": {
 "removed": "checked: Name says Tata 1516, a truck/bus model, not a car."
@@ -38108,40 +38159,48 @@
 "variant_key": "uno-minda-tl65001"
 },
 "uno-minda-tl65002": {
-"product_id": "uno-minda-tl65002",
-"variant_key": "uno-minda-tl65002"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl65001",
+"variant_key": null
 },
 "uno-minda-tl65003": {
-"product_id": "uno-minda-tl65003",
-"variant_key": "uno-minda-tl65003"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553",
+"variant_key": null
 },
 "uno-minda-tl65004": {
-"product_id": "uno-minda-tl65004",
-"variant_key": "uno-minda-tl65004"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553",
+"variant_key": null
 },
 "uno-minda-tl65005": {
-"product_id": "uno-minda-tl65005",
-"variant_key": "uno-minda-tl65005"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553",
+"variant_key": null
 },
 "uno-minda-tl65006": {
-"product_id": "uno-minda-tl65006",
-"variant_key": "uno-minda-tl65006"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553",
+"variant_key": null
 },
 "uno-minda-tl65007": {
 "product_id": "uno-minda-tl65007",
 "variant_key": "uno-minda-tl65007"
 },
 "uno-minda-tl65008": {
-"product_id": "uno-minda-tl65008",
-"variant_key": "uno-minda-tl65008"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl65007",
+"variant_key": null
 },
 "uno-minda-tl65009": {
-"product_id": "uno-minda-tl65009",
-"variant_key": "uno-minda-tl65009"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl65007",
+"variant_key": null
 },
 "uno-minda-tl65010": {
-"product_id": "uno-minda-tl65010",
-"variant_key": "uno-minda-tl65010"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl65007",
+"variant_key": null
 },
 "uno-minda-tl65011": {
 "product_id": "uno-minda-tl65011",
@@ -38152,28 +38211,33 @@
 "variant_key": "uno-minda-tl65012"
 },
 "uno-minda-tl65013": {
-"product_id": "uno-minda-tl65013",
-"variant_key": "uno-minda-tl65013"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527",
+"variant_key": null
 },
 "uno-minda-tl65014": {
-"product_id": "uno-minda-tl65014",
-"variant_key": "uno-minda-tl65014"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527",
+"variant_key": null
 },
 "uno-minda-tl65015": {
-"product_id": "uno-minda-tl65015",
-"variant_key": "uno-minda-tl65015"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527",
+"variant_key": null
 },
 "uno-minda-tl65016": {
-"product_id": "uno-minda-tl65016",
-"variant_key": "uno-minda-tl65016"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527",
+"variant_key": null
 },
 "uno-minda-tl65017": {
 "product_id": "uno-minda-tl65017",
 "variant_key": "uno-minda-tl65017"
 },
 "uno-minda-tl65018": {
-"product_id": "uno-minda-tl65018",
-"variant_key": "uno-minda-tl65018"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl65017",
+"variant_key": null
 },
 "uno-minda-tl65019": {
 "product_id": "uno-minda-tl65019",
@@ -38184,16 +38248,19 @@
 "variant_key": "uno-minda-tl65019a"
 },
 "uno-minda-tl65020": {
-"product_id": "uno-minda-tl65020",
-"variant_key": "uno-minda-tl65020"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl65019",
+"variant_key": null
 },
 "uno-minda-tl65021a": {
-"product_id": "uno-minda-tl65021a",
-"variant_key": "uno-minda-tl65021a"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553a",
+"variant_key": null
 },
 "uno-minda-tl65022a": {
-"product_id": "uno-minda-tl65022a",
-"variant_key": "uno-minda-tl65022a"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553a",
+"variant_key": null
 },
 "uno-minda-tl6511": {
 "product_id": "uno-minda-tl6511",
@@ -38219,8 +38286,9 @@
 "variant_key": "uno-minda-tl6515a"
 },
 "uno-minda-tl6516a": {
-"product_id": "uno-minda-tl6516a",
-"variant_key": "uno-minda-tl6516a"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6515a",
+"variant_key": null
 },
 "uno-minda-tl6527": {
 "product_id": "uno-minda-tl6527",
@@ -38231,12 +38299,14 @@
 "variant_key": "uno-minda-tl6527mb"
 },
 "uno-minda-tl6528": {
-"product_id": "uno-minda-tl6528",
-"variant_key": "uno-minda-tl6528"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527",
+"variant_key": null
 },
 "uno-minda-tl6528mb": {
-"product_id": "uno-minda-tl6528mb",
-"variant_key": "uno-minda-tl6528mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527mb",
+"variant_key": null
 },
 "uno-minda-tl6529m": {
 "product_id": "uno-minda-tl6529m",
@@ -38247,12 +38317,14 @@
 "variant_key": "uno-minda-tl6529mb"
 },
 "uno-minda-tl6530m": {
-"product_id": "uno-minda-tl6530m",
-"variant_key": "uno-minda-tl6530m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6529m",
+"variant_key": null
 },
 "uno-minda-tl6530mb": {
-"product_id": "uno-minda-tl6530mb",
-"variant_key": "uno-minda-tl6530mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6529mb",
+"variant_key": null
 },
 "uno-minda-tl6531aam": {
 "product_id": "uno-minda-tl6531aam",
@@ -38271,20 +38343,24 @@
 "variant_key": "uno-minda-tl6531m"
 },
 "uno-minda-tl6532aam": {
-"product_id": "uno-minda-tl6532aam",
-"variant_key": "uno-minda-tl6532aam"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531aam",
+"variant_key": null
 },
 "uno-minda-tl6532am": {
-"product_id": "uno-minda-tl6532am",
-"variant_key": "uno-minda-tl6532am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531am",
+"variant_key": null
 },
 "uno-minda-tl6532bm": {
-"product_id": "uno-minda-tl6532bm",
-"variant_key": "uno-minda-tl6532bm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531bm",
+"variant_key": null
 },
 "uno-minda-tl6532m": {
-"product_id": "uno-minda-tl6532m",
-"variant_key": "uno-minda-tl6532m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531m",
+"variant_key": null
 },
 "uno-minda-tl6533clma": {
 "product_id": "uno-minda-tl6533clma",
@@ -38319,36 +38395,44 @@
 "variant_key": "uno-minda-tl6533umb"
 },
 "uno-minda-tl6534clma": {
-"product_id": "uno-minda-tl6534clma",
-"variant_key": "uno-minda-tl6534clma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533clma",
+"variant_key": null
 },
 "uno-minda-tl6534clmb": {
-"product_id": "uno-minda-tl6534clmb",
-"variant_key": "uno-minda-tl6534clmb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533clmb",
+"variant_key": null
 },
 "uno-minda-tl6534cuma": {
-"product_id": "uno-minda-tl6534cuma",
-"variant_key": "uno-minda-tl6534cuma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533cuma",
+"variant_key": null
 },
 "uno-minda-tl6534cumb": {
-"product_id": "uno-minda-tl6534cumb",
-"variant_key": "uno-minda-tl6534cumb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533cumb",
+"variant_key": null
 },
 "uno-minda-tl6534lma": {
-"product_id": "uno-minda-tl6534lma",
-"variant_key": "uno-minda-tl6534lma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533lma",
+"variant_key": null
 },
 "uno-minda-tl6534lmb": {
-"product_id": "uno-minda-tl6534lmb",
-"variant_key": "uno-minda-tl6534lmb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533lmb",
+"variant_key": null
 },
 "uno-minda-tl6534uma": {
-"product_id": "uno-minda-tl6534uma",
-"variant_key": "uno-minda-tl6534uma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533uma",
+"variant_key": null
 },
 "uno-minda-tl6534umb": {
-"product_id": "uno-minda-tl6534umb",
-"variant_key": "uno-minda-tl6534umb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6533umb",
+"variant_key": null
 },
 "uno-minda-tl6537am": {
 "product_id": "uno-minda-tl6537am",
@@ -38367,16 +38451,19 @@
 "variant_key": "uno-minda-tl6537m"
 },
 "uno-minda-tl6538am": {
-"product_id": "uno-minda-tl6538am",
-"variant_key": "uno-minda-tl6538am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6537am",
+"variant_key": null
 },
 "uno-minda-tl6538cam": {
-"product_id": "uno-minda-tl6538cam",
-"variant_key": "uno-minda-tl6538cam"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6537cam",
+"variant_key": null
 },
 "uno-minda-tl6538cm": {
-"product_id": "uno-minda-tl6538cm",
-"variant_key": "uno-minda-tl6538cm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6537cm",
+"variant_key": null
 },
 "uno-minda-tl6553": {
 "product_id": "uno-minda-tl6553",
@@ -38387,12 +38474,14 @@
 "variant_key": "uno-minda-tl6553a"
 },
 "uno-minda-tl6554": {
-"product_id": "uno-minda-tl6554",
-"variant_key": "uno-minda-tl6554"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553",
+"variant_key": null
 },
 "uno-minda-tl6554a": {
-"product_id": "uno-minda-tl6554a",
-"variant_key": "uno-minda-tl6554a"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6553a",
+"variant_key": null
 },
 "uno-minda-tl6555": {
 "product_id": "uno-minda-tl6556",
@@ -38420,8 +38509,9 @@
 "variant_key": "uno-minda-tl6561em"
 },
 "uno-minda-tl6562am": {
-"product_id": "uno-minda-tl6562am",
-"variant_key": "uno-minda-tl6562am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6561am",
+"variant_key": null
 },
 "uno-minda-tl6562cm": {
 "removed": "not a car part (commercial vehicles)"
@@ -38430,8 +38520,9 @@
 "removed": "new source item with no car we list"
 },
 "uno-minda-tl6562em": {
-"product_id": "uno-minda-tl6562em",
-"variant_key": "uno-minda-tl6562em"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6561em",
+"variant_key": null
 },
 "uno-minda-tl6562mh": {
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
@@ -38454,12 +38545,14 @@
 "variant_key": "uno-minda-tl6581mb"
 },
 "uno-minda-tl6582ma": {
-"product_id": "uno-minda-tl6582ma",
-"variant_key": "uno-minda-tl6582ma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6581ma",
+"variant_key": null
 },
 "uno-minda-tl6582mb": {
-"product_id": "uno-minda-tl6582mb",
-"variant_key": "uno-minda-tl6582mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6581mb",
+"variant_key": null
 },
 "uno-minda-tl6585": {
 "product_id": "uno-minda-tl6585",
@@ -38470,28 +38563,33 @@
 "variant_key": "uno-minda-tl6585am"
 },
 "uno-minda-tl6586": {
-"product_id": "uno-minda-tl6586",
-"variant_key": "uno-minda-tl6586"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6585",
+"variant_key": null
 },
 "uno-minda-tl6586am": {
-"product_id": "uno-minda-tl6586am",
-"variant_key": "uno-minda-tl6586am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6585am",
+"variant_key": null
 },
 "uno-minda-tl6587ma": {
 "product_id": "uno-minda-tl6587ma",
 "variant_key": "uno-minda-tl6587ma"
 },
 "uno-minda-tl6587mb": {
-"product_id": "uno-minda-tl6587mb",
-"variant_key": "uno-minda-tl6587mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527mb",
+"variant_key": null
 },
 "uno-minda-tl6588ma": {
-"product_id": "uno-minda-tl6588ma",
-"variant_key": "uno-minda-tl6588ma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6587ma",
+"variant_key": null
 },
 "uno-minda-tl6588mb": {
-"product_id": "uno-minda-tl6588mb",
-"variant_key": "uno-minda-tl6588mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527mb",
+"variant_key": null
 },
 "uno-minda-tl6589am": {
 "product_id": "uno-minda-tl6589am",
@@ -38518,20 +38616,23 @@
 "variant_key": "uno-minda-tl6591mb"
 },
 "uno-minda-tl6592ma": {
-"product_id": "uno-minda-tl6592ma",
-"variant_key": "uno-minda-tl6592ma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6591ma",
+"variant_key": null
 },
 "uno-minda-tl6592mb": {
-"product_id": "uno-minda-tl6592mb",
-"variant_key": "uno-minda-tl6592mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6591mb",
+"variant_key": null
 },
 "uno-minda-tl6597s": {
 "product_id": "uno-minda-tl6597s",
 "variant_key": "uno-minda-tl6597s"
 },
 "uno-minda-tl6598s": {
-"product_id": "uno-minda-tl6598s",
-"variant_key": "uno-minda-tl6598s"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6597s",
+"variant_key": null
 },
 "uno-minda-tl6601am": {
 "product_id": "uno-minda-tl6601am",
@@ -38542,12 +38643,14 @@
 "variant_key": "uno-minda-tl6601m"
 },
 "uno-minda-tl6602am": {
-"product_id": "uno-minda-tl6602am",
-"variant_key": "uno-minda-tl6602am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6601am",
+"variant_key": null
 },
 "uno-minda-tl6602m": {
-"product_id": "uno-minda-tl6602m",
-"variant_key": "uno-minda-tl6602m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6601m",
+"variant_key": null
 },
 "uno-minda-tl6613m": {
 "product_id": "uno-minda-tl6613m",
@@ -38590,28 +38693,33 @@
 "variant_key": "uno-minda-tl6625memam"
 },
 "uno-minda-tl6626fm": {
-"product_id": "uno-minda-tl6626fm",
-"variant_key": "uno-minda-tl6626fm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6625fm",
+"variant_key": null
 },
 "uno-minda-tl6626fmem": {
-"product_id": "uno-minda-tl6626fmem",
-"variant_key": "uno-minda-tl6626fmem"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6625fmem",
+"variant_key": null
 },
 "uno-minda-tl6626hm": {
-"product_id": "uno-minda-tl6626hm",
-"variant_key": "uno-minda-tl6626hm"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6625hm",
+"variant_key": null
 },
 "uno-minda-tl6626m": {
 "product_id": "uno-minda-tl6625m",
 "variant_key": "uno-minda-tl6626m"
 },
 "uno-minda-tl6626mem": {
-"product_id": "uno-minda-tl6626mem",
-"variant_key": "uno-minda-tl6626mem"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6625mem",
+"variant_key": null
 },
 "uno-minda-tl6626memam": {
-"product_id": "uno-minda-tl6626memam",
-"variant_key": "uno-minda-tl6626memam"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6625memam",
+"variant_key": null
 },
 "uno-minda-tl6627ma": {
 "product_id": "uno-minda-tl6627ma",
@@ -38622,8 +38730,9 @@
 "variant_key": "uno-minda-tl6627mb"
 },
 "uno-minda-tl6628ma": {
-"product_id": "uno-minda-tl6628ma",
-"variant_key": "uno-minda-tl6628ma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6627ma",
+"variant_key": null
 },
 "uno-minda-tl6628mb": {
 "product_id": "uno-minda-tl6627mb",
@@ -38646,8 +38755,9 @@
 "variant_key": "uno-minda-tl6632dm"
 },
 "uno-minda-tl6632m": {
-"product_id": "uno-minda-tl6632m",
-"variant_key": "uno-minda-tl6632m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6631m",
+"variant_key": null
 },
 "uno-minda-tl6633ama": {
 "product_id": "uno-minda-tl6633ama",
@@ -38658,12 +38768,14 @@
 "variant_key": "uno-minda-tl6633ma"
 },
 "uno-minda-tl6634ama": {
-"product_id": "uno-minda-tl6634ama",
-"variant_key": "uno-minda-tl6634ama"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6633ama",
+"variant_key": null
 },
 "uno-minda-tl6634ma": {
-"product_id": "uno-minda-tl6634ma",
-"variant_key": "uno-minda-tl6634ma"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6633ma",
+"variant_key": null
 },
 "uno-minda-tl6635am": {
 "product_id": "uno-minda-tl6635am",
@@ -38674,12 +38786,14 @@
 "variant_key": "uno-minda-tl6635m"
 },
 "uno-minda-tl6636am": {
-"product_id": "uno-minda-tl6636am",
-"variant_key": "uno-minda-tl6636am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6635am",
+"variant_key": null
 },
 "uno-minda-tl6636m": {
-"product_id": "uno-minda-tl6636m",
-"variant_key": "uno-minda-tl6636m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6635m",
+"variant_key": null
 },
 "uno-minda-tl6637am": {
 "product_id": "uno-minda-tl6637am",
@@ -38690,12 +38804,14 @@
 "variant_key": "uno-minda-tl6637m"
 },
 "uno-minda-tl6638am": {
-"product_id": "uno-minda-tl6638am",
-"variant_key": "uno-minda-tl6638am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6637am",
+"variant_key": null
 },
 "uno-minda-tl6638m": {
-"product_id": "uno-minda-tl6638m",
-"variant_key": "uno-minda-tl6638m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6637m",
+"variant_key": null
 },
 "uno-minda-tl6639mb": {
 "product_id": "uno-minda-tl6639mb",
@@ -38714,28 +38830,33 @@
 "variant_key": "uno-minda-tl6641m"
 },
 "uno-minda-tl6642am": {
-"product_id": "uno-minda-tl6642am",
-"variant_key": "uno-minda-tl6642am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6641am",
+"variant_key": null
 },
 "uno-minda-tl6642m": {
-"product_id": "uno-minda-tl6642m",
-"variant_key": "uno-minda-tl6642m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6641m",
+"variant_key": null
 },
 "uno-minda-tl6643m": {
 "product_id": "uno-minda-tl6643m",
 "variant_key": "uno-minda-tl6643m"
 },
 "uno-minda-tl6644m": {
-"product_id": "uno-minda-tl6644m",
-"variant_key": "uno-minda-tl6644m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6643m",
+"variant_key": null
 },
 "uno-minda-tl6649mb": {
-"product_id": "uno-minda-tl6649mb",
-"variant_key": "uno-minda-tl6649mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527mb",
+"variant_key": null
 },
 "uno-minda-tl6650mb": {
-"product_id": "uno-minda-tl6650mb",
-"variant_key": "uno-minda-tl6650mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6527mb",
+"variant_key": null
 },
 "uno-minda-tl6651ama": {
 "product_id": "uno-minda-tl6651ama",
@@ -38750,16 +38871,18 @@
 "variant_key": "uno-minda-tl6652ama"
 },
 "uno-minda-tl6652mb": {
-"product_id": "uno-minda-tl6652mb",
-"variant_key": "uno-minda-tl6652mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6651mb",
+"variant_key": null
 },
 "uno-minda-tl6655m": {
 "product_id": "uno-minda-tl6655m",
 "variant_key": "uno-minda-tl6655m"
 },
 "uno-minda-tl6656m": {
-"product_id": "uno-minda-tl6656m",
-"variant_key": "uno-minda-tl6656m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6655m",
+"variant_key": null
 },
 "uno-minda-tl6657m": {
 "product_id": "uno-minda-tl6657m",
@@ -38785,8 +38908,9 @@
 "variant_key": "uno-minda-tl6681mb"
 },
 "uno-minda-tl6682mb": {
-"product_id": "uno-minda-tl6682mb",
-"variant_key": "uno-minda-tl6682mb"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6681mb",
+"variant_key": null
 },
 "uno-minda-tl6683m": {
 "removed": "new source item with no car we list"
@@ -38803,32 +38927,36 @@
 "variant_key": "uno-minda-tl6687m"
 },
 "uno-minda-tl6688m": {
-"product_id": "uno-minda-tl6688m",
-"variant_key": "uno-minda-tl6688m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6687m",
+"variant_key": null
 },
 "uno-minda-tl6693m": {
 "product_id": "uno-minda-tl6693m",
 "variant_key": "uno-minda-tl6693m"
 },
 "uno-minda-tl6694m": {
-"product_id": "uno-minda-tl6694m",
-"variant_key": "uno-minda-tl6694m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6693m",
+"variant_key": null
 },
 "uno-minda-tl6695m": {
 "product_id": "uno-minda-tl6695m",
 "variant_key": "uno-minda-tl6695m"
 },
 "uno-minda-tl6696m": {
-"product_id": "uno-minda-tl6696m",
-"variant_key": "uno-minda-tl6696m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6695m",
+"variant_key": null
 },
 "uno-minda-tl6697m": {
 "product_id": "uno-minda-tl6697m",
 "variant_key": "uno-minda-tl6697m"
 },
 "uno-minda-tl6698m": {
-"product_id": "uno-minda-tl6698m",
-"variant_key": "uno-minda-tl6698m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6697m",
+"variant_key": null
 },
 "uno-minda-tl6699m": {
 "product_id": "uno-minda-tl6699m",
@@ -38839,36 +38967,42 @@
 "variant_key": "uno-minda-tl67001m"
 },
 "uno-minda-tl67002m": {
-"product_id": "uno-minda-tl67002m",
-"variant_key": "uno-minda-tl67002m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl67001m",
+"variant_key": null
 },
 "uno-minda-tl67003m": {
 "product_id": "uno-minda-tl67003m",
 "variant_key": "uno-minda-tl67003m"
 },
 "uno-minda-tl67004m": {
-"product_id": "uno-minda-tl67004m",
-"variant_key": "uno-minda-tl67004m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl67003m",
+"variant_key": null
 },
 "uno-minda-tl67007m": {
 "product_id": "uno-minda-tl67007m",
 "variant_key": "uno-minda-tl67007m"
 },
 "uno-minda-tl67008m": {
-"product_id": "uno-minda-tl67008m",
-"variant_key": "uno-minda-tl67008m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl67007m",
+"variant_key": null
 },
 "uno-minda-tl67009m": {
-"product_id": "uno-minda-tl67009m",
-"variant_key": "uno-minda-tl67009m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl67007m",
+"variant_key": null
 },
 "uno-minda-tl6700m": {
-"product_id": "uno-minda-tl6700m",
-"variant_key": "uno-minda-tl6700m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6699m",
+"variant_key": null
 },
 "uno-minda-tl67010m": {
-"product_id": "uno-minda-tl67010m",
-"variant_key": "uno-minda-tl67010m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl67007m",
+"variant_key": null
 },
 "uno-minda-tl67011m": {
 "removed": "not a car part (Mahindra Alfa is a three-wheeler)"
@@ -38881,8 +39015,9 @@
 "variant_key": "uno-minda-tl67019ml"
 },
 "uno-minda-tl6701m": {
-"product_id": "uno-minda-tl6701m",
-"variant_key": "uno-minda-tl6701m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6655m",
+"variant_key": null
 },
 "uno-minda-tl67020ml": {
 "removed": "new source item with no car we list"
@@ -38892,8 +39027,9 @@
 "variant_key": "uno-minda-tl67021m"
 },
 "uno-minda-tl67022m": {
-"product_id": "uno-minda-tl67022m",
-"variant_key": "uno-minda-tl67022m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl67021m",
+"variant_key": null
 },
 "uno-minda-tl67025m": {
 "removed": "fits only pick-ups, mini trucks or vans"
@@ -38902,24 +39038,28 @@
 "removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6702m": {
-"product_id": "uno-minda-tl6702m",
-"variant_key": "uno-minda-tl6702m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6655m",
+"variant_key": null
 },
 "uno-minda-tl6703m": {
 "product_id": "uno-minda-tl6703m",
 "variant_key": "uno-minda-tl6703m"
 },
 "uno-minda-tl6704m": {
-"product_id": "uno-minda-tl6704m",
-"variant_key": "uno-minda-tl6704m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6703m",
+"variant_key": null
 },
 "uno-minda-tl6705m": {
-"product_id": "uno-minda-tl6705m",
-"variant_key": "uno-minda-tl6705m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6703m",
+"variant_key": null
 },
 "uno-minda-tl6706m": {
-"product_id": "uno-minda-tl6706m",
-"variant_key": "uno-minda-tl6706m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6703m",
+"variant_key": null
 },
 "uno-minda-tl6709m": {
 "removed": "not a car part (Mahindra Sarpanch is a tractor)"
@@ -38929,16 +39069,18 @@
 "variant_key": "uno-minda-tl6713m"
 },
 "uno-minda-tl6714m": {
-"product_id": "uno-minda-tl6714m",
-"variant_key": "uno-minda-tl6714m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6713m",
+"variant_key": null
 },
 "uno-minda-tl6715m": {
 "product_id": "uno-minda-tl6715m",
 "variant_key": "uno-minda-tl6715m"
 },
 "uno-minda-tl6716m": {
-"product_id": "uno-minda-tl6716m",
-"variant_key": "uno-minda-tl6716m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6715m",
+"variant_key": null
 },
 "uno-minda-tl6721am": {
 "removed": "new source item with no car we list"
@@ -38955,56 +39097,66 @@
 "removed": "new source item with no car we list"
 },
 "uno-minda-tl6722aml": {
-"product_id": "uno-minda-tl6722aml",
-"variant_key": "uno-minda-tl6722aml"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6721aml",
+"variant_key": null
 },
 "uno-minda-tl6722m": {
-"product_id": "uno-minda-tl6722m",
-"variant_key": "uno-minda-tl6722m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6721m",
+"variant_key": null
 },
 "uno-minda-tl6723am": {
-"product_id": "uno-minda-tl6723am",
-"variant_key": "uno-minda-tl6723am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531am",
+"variant_key": null
 },
 "uno-minda-tl6723amem": {
 "product_id": "uno-minda-tl6723amem",
 "variant_key": "uno-minda-tl6723amem"
 },
 "uno-minda-tl6723m": {
-"product_id": "uno-minda-tl6723m",
-"variant_key": "uno-minda-tl6723m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531m",
+"variant_key": null
 },
 "uno-minda-tl6723mem": {
 "product_id": "uno-minda-tl6723mem",
 "variant_key": "uno-minda-tl6723mem"
 },
 "uno-minda-tl6724am": {
-"product_id": "uno-minda-tl6724am",
-"variant_key": "uno-minda-tl6724am"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6531am",
+"variant_key": null
 },
 "uno-minda-tl6724amem": {
-"product_id": "uno-minda-tl6724amem",
-"variant_key": "uno-minda-tl6724amem"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6723amem",
+"variant_key": null
 },
 "uno-minda-tl6724mem": {
-"product_id": "uno-minda-tl6724mem",
-"variant_key": "uno-minda-tl6724mem"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6723mem",
+"variant_key": null
 },
 "uno-minda-tl6725m": {
-"product_id": "uno-minda-tl6725m",
-"variant_key": "uno-minda-tl6725m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6655m",
+"variant_key": null
 },
 "uno-minda-tl6726m": {
-"product_id": "uno-minda-tl6726m",
-"variant_key": "uno-minda-tl6726m"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tl6655m",
+"variant_key": null
 },
 "uno-minda-tp7103": {
 "product_id": "uno-minda-tp7103",
 "variant_key": "uno-minda-tp7103"
 },
 "uno-minda-tp7104": {
-"product_id": "uno-minda-tp7104",
-"variant_key": "uno-minda-tp7104"
+"note": "same part listed twice (checked)",
+"product_id": "uno-minda-tp7103",
+"variant_key": null
 },
 "uno-minda-tp7105": {
 "product_id": "uno-minda-tp7105",
@@ -40038,8 +40190,9 @@
 "variant_key": "valeo-3104519"
 },
 "valeo-3104619": {
-"product_id": "valeo-3104619",
-"variant_key": "valeo-3104619"
+"note": "same part listed twice (checked)",
+"product_id": "valeo-3101419",
+"variant_key": null
 },
 "valeo-404951": {
 "product_id": "valeo-404951",
@@ -40613,8 +40766,7 @@
 "removed": "three-wheeler"
 },
 "zip-za0805": {
-"product_id": "zip-za0805",
-"variant_key": "zip-za0805"
+"removed": "checked: ZIP catalogue marks the row as an LCV part (\"GC MAX CNG (STEEL CAP)\"); no car is"
 },
 "zip-za0806": {
 "removed": "three-wheeler"
@@ -41572,8 +41724,9 @@
 "removed": "truck or bus"
 },
 "zip-za4801": {
-"product_id": "zip-za4801",
-"variant_key": "zip-za4801"
+"note": "same part listed twice (checked)",
+"product_id": "zip-za4702",
+"variant_key": null
 },
 "zip-za4802": {
 "product_id": "zip-za4802",
@@ -41786,8 +41939,9 @@
 "variant_key": "zip-zc6002"
 },
 "zip-zc6003": {
-"product_id": "zip-zc6003",
-"variant_key": "zip-zc6003"
+"note": "same part listed twice (checked)",
+"product_id": "zip-zc6002",
+"variant_key": null
 },
 "zip-zc6004": {
 "product_id": "zip-zc6004",
@@ -42268,8 +42422,9 @@
 "variant_key": "zip-zc6305"
 },
 "zip-zc6306": {
-"product_id": "zip-zc6306",
-"variant_key": "zip-zc6306"
+"note": "same part listed twice (checked)",
+"product_id": "zip-zc6303",
+"variant_key": null
 },
 "zip-zc6307c": {
 "product_id": "zip-zc6307c",
@@ -42400,8 +42555,7 @@
 "variant_key": "zip-zc6574c"
 },
 "zip-zc6601": {
-"product_id": "zip-zc6601",
-"variant_key": "zip-zc6601"
+"removed": "checked: Fits only Land Rover, an import the shop does not serve."
 },
 "zip-zc6626": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -42545,8 +42699,7 @@
 "removed": "truck or bus"
 },
 "zip-zd0751": {
-"product_id": "zip-zd0751",
-"variant_key": "zip-zd0751"
+"removed": "checked: ZIP catalogue marks the row as an LCV part (\"DIESEL FILTER MINI DOOR\"); no car i"
 },
 "zip-zd0752": {
 "removed": "truck or bus"
@@ -43006,16 +43159,14 @@
 "variant_key": "zip-zk8000"
 },
 "zip-zk8001": {
-"product_id": "zip-zk8001",
-"variant_key": "zip-zk8001"
+"removed": "checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator (\"TC "
 },
 "zip-zk8002": {
 "product_id": "zip-zk8002",
 "variant_key": "zip-zk8002"
 },
 "zip-zk8003": {
-"product_id": "zip-zk8003",
-"variant_key": "zip-zk8003"
+"removed": "checked: Filter kit (\"MAZDA (4 PCS)\") of 9000-series oil filters and diesel filters, the "
 },
 "zip-zk8004": {
 "product_id": "zip-zk8004",
@@ -43102,8 +43253,7 @@
 "removed": "two-wheeler"
 },
 "zip-zo0701": {
-"product_id": "zip-zo0701",
-"variant_key": "zip-zo0701"
+"removed": "checked: ZIP catalogue marks the row as an LCV part (\"GC 1000 / FIAT\"); no car we list is"
 },
 "zip-zo0702": {
 "removed": "three-wheeler"
