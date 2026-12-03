@@ -1,2181 +1,213 @@
 [
 {
-"asset": "84f4e85ea5ab",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pc_air-filter_res_1280x720.webp",
-"reason": "NOT_CLEAN: white scrap under filters"
-},
-{
-"asset": "a794eba6f1d1",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/cabin-filter-standard_res_1280x720.webp",
-"reason": "NOT_CLEAN: white leftover patch, product barely visible"
-},
-{
-"asset": "b2054eda3053",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pc_diesel_filter_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white patches"
-},
-{
-"asset": "6d5b0d6d670a",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/fc4_disc_horn_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white plate"
-},
-{
-"asset": "5e1e695ae811",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/impact_horns_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white patches"
-},
-{
-"asset": "a505277d4014",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/mini_horn_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white plate"
-},
-{
-"asset": "3c092475d03c",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/off-roader_horn_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white stands"
-},
-{
-"asset": "e6ceda4ff336",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/scarlet_horn_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white patches"
-},
-{
-"asset": "eae93d36b5f5",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/sharptone_horn_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white plate"
-},
-{
-"asset": "7af8de11cba8",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/symphony_horn_res_1280x720.webp",
-"reason": "NOT_CLEAN: leftover white patches"
-},
-{
-"asset": "0f423766ff1a",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-nickel-spark-plug_res_1280x720.webp",
-"reason": "NOT_CLEAN: stray ring beside plug"
-},
-{
-"asset": "2a7f81e30155",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-platinum-spark-plug_res_1280x720.webp",
-"reason": "NOT_CLEAN: stray ring beside plug"
-},
-{
-"asset": "0165a3195262",
-"brand": "Bosch",
-"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-iridium-spark-plug_res_1280x720.webp",
-"reason": "NOT_CLEAN: stray ring beside plug"
-},
-{
-"asset": "2da191a7a601",
-"brand": "Gabriel",
-"source": "imagepipe/raw/gabriel/pad_bp363041f1.png",
-"reason": "NOT_CLEAN: white leftover background, low contrast"
-},
-{
-"asset": "9ae8b4b5bce1",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/015-FFL.png",
-"reason": "NOT_CLEAN: white leftover patch; fog lamp unit not a bulb"
-},
-{
-"asset": "81c0eb0ea76e",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-FFL-L.png",
-"reason": "NOT_CLEAN: white leftover patch under lamp"
-},
-{
-"asset": "fa8f31727240",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-FFL-R.png",
-"reason": "NOT_CLEAN: white leftover patch under lamp"
-},
-{
-"asset": "974ccbde56b2",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/015-FFL-NXON-SET.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "086e17af8b69",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-FFL-ECO-LED-SET.png",
-"reason": "BAD_CUT: odd black arms, ragged"
-},
-{
-"asset": "617796e76572",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-FFL-ECO-SET.png",
-"reason": "BAD_CUT: odd black arms, ragged"
-},
-{
-"asset": "371779dfe8e8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-FFL-KR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "cdc1ce1864e7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-FFL-B-BZL-SRR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "6c1136189f68",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-FFL-SRL.png",
-"reason": "NOT_CLEAN: stray line and white scrap"
-},
-{
-"asset": "af171ee72587",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-FFL-SRR.png",
-"reason": "NOT_CLEAN: stray line and white scrap"
-},
-{
-"asset": "a6ed1fa4a46d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-FFL-THR-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "af1c47dda092",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-FFL-BR-C.png",
-"reason": "NOT_CLEAN: stray line and white patch"
-},
-{
-"asset": "64025493619b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-FFL-BR-WOC.png",
-"reason": "NOT_CLEAN: white leftover plate"
-},
-{
-"asset": "ddf4747237f1",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-FFL-CRST-L.png",
-"reason": "BAD_CUT: ragged edges, dark leftover"
-},
-{
-"asset": "03bb59d1af78",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-FFL-CRST-R.png",
-"reason": "BAD_CUT: ragged edges, dark leftover"
-},
-{
-"asset": "709522e4a050",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-FFL-IT3-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "b548ea4aa606",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-FFL-HXA-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "0e07f825ec4c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-FFL-SWT-18.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "e16f76e9733d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/147-FFL-L.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "eac7c4c629f3",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/147-FFL-TYP-2-R.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "2522879641f8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/007-HLAR.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "4de7a896153b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/008-HLA-R.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "769bb67f24b4",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-HLA-CSR.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "3d1f1e5db6ea",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-HLA-CS-YL-BK.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "e128862c8f61",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-HLU-CS-YL-BK.png",
-"reason": "NOT_CLEAN: stray vertical line"
-},
-{
-"asset": "1266339446c6",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/018-HLA-LXR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "83d5e65d459f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-HLA-K-DWML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "e93a4bb5696a",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-HLA-KNR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "ddfbcde5ddf8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/029-HLU-NWM-BK-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "3955da64f264",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/029-HLU-NWM-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "e45027256409",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/031-HLA-MN.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "aaa55effc1fe",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/033-HLU-A.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "372c936c9609",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/034-HLA-MR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8e0fbaff8f66",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/039-HLA-D-WML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "02c0fe68c4c2",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-510-T3-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "c0cae29ee874",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-LB-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "7194fe85ea99",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-LC-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "dccd96232579",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-THR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "51ac0449b914",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-VB-WML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "6ddf7d2ef0bd",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-VC-WMR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "144fa52a6f58",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-HLA-XR-WML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "f3992a186b1c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLA-B-DRL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "70f415611de1",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLA-BMW.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "a596fe2368e0",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLA-BR-MR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "658f25a0f5d7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLA-BR-NDA-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "ce5986f48dec",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLA-BR-WML-DRL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2cbb94457656",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLA-MR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "04f6032fc244",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-HLU-BR-WML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "273ef9d89206",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/070-HLA-CDN.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "917cdd25dd90",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-HLA-CRST-M-LH.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "3f0ecb8c40e5",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-HLA-IR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "df6021d21e04",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-HLA-QR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "b77338a91d4d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-HLU-ETOS-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "44bd099c55c5",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-HLU-IN-T3-ML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "084c1cb7c365",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/077-HLA-SNY-T2R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "97735c984735",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/081-HLA-NR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "b62159c2c62f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/127-HLA-CLR-ML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "fa6f39d55235",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/127-HLA-CLR-WOMR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "4bed81e6ff80",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/130-HLA-NML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "ae1a3dc0f7b6",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/130-HLA-NWMR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "f045b3c58558",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/133-HLA-BLN-ML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "cd6c7a3e3351",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/133-HLU-CRS-PRO-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2a357d75f4fd",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-HLA-WRV-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "f4ba33ee7bb6",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/149-HLA-PJRO-RH.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "483324879599",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/447-HLA-K-MT1-BK-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "a4436436fc26",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/447-HLA-KV-D-MT1-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "f558e733131d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/47-HLU-T2-WML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8582a6aebb91",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/011-BLA-CR_-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "5781bf617e51",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/030-HLU-PNA.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "fb09971b7e09",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/032-HLU.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8b942eb8ff92",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/034-PLA-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "9ee1a0722e8f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-BLA-BR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "c93486e8dd9c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCA-TRNK-FRN-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2dedf98ea09f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-FFL-AMZE-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "0c003237a8e5",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/OT1-LLA-L_R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "3b602571a518",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/007-RCA-TL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "73f00ddb47ec",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/011-TLA-MR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "d092c2acff8f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/012-RCA-DR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "519048c34786",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/039-SIA.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp"
-},
-{
-"asset": "4252a1c95413",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/012-RCU-DL.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp"
-},
-{
-"asset": "bac4c828b6be",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCA-CSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "cb9202223673",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/017-RCA-T2-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2abcedfae006",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/018-RCA-LXR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "a6541d7e76ba",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-RCU-NMR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "6a481f47eb32",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-RCU-T4-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "13782abf4813",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-RCA-K-DL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "dfaabfa0a6f1",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-RCU-K-DR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "cb143d33dadf",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCA-NL.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "5abfe604b1b3",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCA-NR.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "4c69ef831cf7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCU-IR.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "9b128bb89144",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCU-NL.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "995387dbecbc",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCU-NR.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "72bb3058263b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/017-RCU-L.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "4d2ac3bfc430",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-RCU-EL.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "2b0cfbb012b2",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-RCU-ER.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "3224930e135f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/013-RCU-IL.png",
-"reason": "NOT_CLEAN: white leftover scrap around lamp (and/or stray line)"
-},
-{
-"asset": "c859bf7e0033",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/032-RCA-ML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "30eb6f1f4010",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/033-RCA-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "4ef25e81b34e",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/039-RCU-DZ-T1L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "88ad6cb032f7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/039-RCU-DZ-T2R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "e704cac1d81e",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/039-RCU-MR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "5cc393850b61",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCA-S6-RB-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "e18cacac8ab3",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCA-SWLL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "214cdd65b01c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/029-RCU-L.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp (and/or stray line)"
-},
-{
-"asset": "12c72352978b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/029-RCU-NR.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp (and/or stray line)"
-},
-{
-"asset": "80221efdff3a",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/029-RCU-R.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp (and/or stray line)"
-},
-{
-"asset": "bbdc2c851613",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/031-RCU-L.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp (and/or stray line)"
-},
-{
-"asset": "d6810fbaa48a",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/034-RCU-L.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp (and/or stray line)"
-},
-{
-"asset": "ce8dbf4c6467",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/034-RCU-R.png",
-"reason": "NOT_CLEAN: white leftover scrap under lamp (and/or stray line)"
-},
-{
-"asset": "4c5ba9ae2259",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCA-XL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "c5c64ae23e4b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-LO-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "15cf0110c8a4",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-S11-RD-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "db67e2e85d14",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-S6-CLR-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "6e3225124d6b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-S6-RB-_.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "24ce9729e709",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-SWLR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "817ab324226e",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-VOL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8b8747411a4f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-XR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "f8701dfad4ab",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/046-RCU-XR-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "43324834db34",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-RCA-BLR-20-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "d31cfd968706",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-RCA-DBR-A.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "7e52b175d6bd",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-RCU-BLR-20-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "1decaebfd8a0",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-RCU-DBL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "0dbbab4db577",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-TLAR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "efd762a5d4a6",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/048-RCA-ML.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "a6dfba3f3696",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/048-RCU.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2535ce3fcd98",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCA-YRS-B-BSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "70edc797ca05",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCA-YRS-L-BSL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "9eeb6981cd81",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCA-YRS-L-TSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "045db271e770",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCU-ER.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8a188a9b709f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/080-RCU-C-LR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "3fdff6a4d7eb",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/080-RCU-LL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "1b6d75b75377",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/081-RCA-GNDI10-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8b527087c532",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/081-RCA-XCNT-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "09bc4c378777",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/081-RCU-XCNT-RH.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2ec95a0d21e0",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/088-RCU-KWD-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8ec0312d3a54",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-RCA-ALTZ-BSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "907303140f9f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-RCA-HXA-BSL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "58e24445805e",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-RCA-HXA-TSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "0347114f433d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-RCA-TGR-BS20-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "610b5201a396",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-RCA-TIGR-TSL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "8b79e0ca9a48",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-RCA-DZR-17-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "bec560d0a703",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-RCU-SWT18-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "314575874873",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/132-RCA-XL6-19-BSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "e737b5c208c8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/132-RCA-XL6-NM-BSL.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "b282ed1ebf7a",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/132-RCA-XL6-NM-TSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "5d7e3c47c009",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/132-RCU-ER.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "36d0c174e90b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/146-RCU-QR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "23e2accbbd12",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/147-RCU-XV-500T1-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "c2fd3cffd2f8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCA-JAZ-UPR-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2faaa47e21f7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCA-JBR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "5dba4186ca8d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCA-WRV-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "973244bd29a7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCA-WRV-TSR.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2165220b9ae5",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCU-CT-15-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "cb542cd18859",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCU-JZ-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "52a1e6d24dc3",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCU-T2-R.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "2ce495700530",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/149-BLA-RR-PJ-RH.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "02cd9be69813",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/149-RCA-PJ-TS-LH.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "cc7f5781ec07",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/O11-TLA-L.png",
-"reason": "NOT_CLEAN: stray vertical line artifact"
-},
-{
-"asset": "68a8ad94c890",
-"brand": "Osram",
-"source": "https://look.ams-osram.com/transform/52e75229-43b2-4f38-997d-eeacb79032bf/LEDriving-HL-BRIGHT-H1-64150DWBRT",
-"reason": "NOT_CLEAN: white leftover scraps under box"
-},
-{
-"asset": "449bec50da31",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/ccfb5b56fdd64981bc69afa900689494",
-"reason": "BAD_CUT: ragged white leftover, edges eaten"
-},
-{
-"asset": "50e5fe0f65fd",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/9e261a71020742cb8b50afac009efaed",
-"reason": "NOT_CLEAN: leftover white plate/scrap under product"
-},
-{
-"asset": "acf89459778e",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/194225b426674dac96f0afab005ff8cb?fmt=jpg&scl=1",
-"reason": "NOT_CLEAN: leftover white plate/scrap under product"
-},
-{
-"asset": "ab06b36e1d01",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/2b931017fceb4b4992f3afab00f2ab64?fmt=jpg&scl=1",
-"reason": "NOT_CLEAN: leftover white plate/scrap under product"
-},
-{
-"asset": "26abe843c260",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/024ebe3c624e495b868cafab0061de9c?fmt=jpg&scl=1",
-"reason": "NOT_CLEAN: leftover white plate/scrap under product"
-},
-{
-"asset": "266894956a1b",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/55fbc2ee138a467bb713afaa00ce30c0?fmt=jpg&scl=1",
-"reason": "NOT_CLEAN: leftover white plate/scrap under product"
-},
-{
-"asset": "3dff9f8c1702",
-"brand": "Philips",
-"source": "https://images.philips.com/is/image/philipsconsumer/f1544cde6054458696c1afa9008ed5aa?fmt=jpg&scl=1",
-"reason": "NOT_CLEAN: leftover white plate/scrap under product"
-},
-{
-"asset": "bbf0c17abb5f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4653.JPG",
-"reason": "BAD_CUT: white holes in filter frame"
-},
-{
-"asset": "35036f40f405",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4060-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "eb9364e72fdd",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4061-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "eaa05b414e48",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4066-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "ebdea4186b5c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4207-1.JPG",
-"reason": "NOT_CLEAN: white leftover patch filling the filter opening"
-},
-{
-"asset": "51a189842876",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4226.JPG",
-"reason": "NOT_CLEAN: white leftover patch inside filter loop"
-},
-{
-"asset": "2c5e393bcc5f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4391.JPG",
-"reason": "NOT_CLEAN: white leftover patch inside filter loop"
-},
-{
-"asset": "4d9f87f95d09",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4658.JPG",
-"reason": "NOT_CLEAN: white leftover patch in filter frame"
-},
-{
-"asset": "d4ab416b93d1",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4802-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scrap on filter"
-},
-{
-"asset": "3179b14d4cec",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4805-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scrap on filter"
-},
-{
-"asset": "3ede6367585a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-5007-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scrap on filter"
-},
-{
-"asset": "1910d61f2c34",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/2026/09/4421.jpeg",
-"reason": "NOT_CLEAN: white leftover patch in filter slot"
-},
-{
-"asset": "aed30d29c6ac",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZC-6060-1.JPG",
-"reason": "BAD_CUT: logo FILTERS partly eaten, product top missing"
-},
-{
-"asset": "06b731a44929",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZC-6106-1.JPG",
-"reason": "BAD_CUT: detached top edge line, edge-on sliver"
-},
-{
-"asset": "fa4b7cdb884d",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4447.JPG",
-"reason": "BAD_CUT: ragged torn edges, white-on-white low contrast"
-},
-{
-"asset": "517c76b0503f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4445.JPG",
-"reason": "BAD_CUT: ragged/torn or chopped edges"
-},
-{
-"asset": "32ca95e0ea95",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZC-6301-1.JPG",
-"reason": "BAD_CUT: ragged/torn or chopped edges"
-},
-{
-"asset": "575ed494d031",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZC-6501-1.JPG",
-"reason": "BAD_CUT: ragged/torn or chopped edges"
-},
-{
-"asset": "55a09a19e6e5",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZC-7052-1.JPG",
-"reason": "BAD_CUT: left side of filter eaten, ragged"
-},
-{
-"asset": "323bc72af63c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3003-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "deadf39e53d8",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3031-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "10e82003965e",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3044-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "cd71b7a426db",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3071-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "f665e3d9799b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3073-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "2c9fe74a614d",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3101-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "4c2a12d34110",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3103-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "b2866c123be1",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3104-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "26fcdceca28e",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3105-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "6fe381282105",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3131-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "b9b4f2561dec",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3134-1.jpg",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "f2c6f8796c73",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3136-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "ae02736068f6",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3139-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "2e8004c78796",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3140-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a008f9c260a9",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3161-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "99e23d9e1e09",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3163-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "3ea04abc44b2",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3166-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "6a3fd9ee99e7",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3201-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "21d8b67078d5",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3204-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "0a0212c2091c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3221-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "faa9849f8b41",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3361-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "5f4137cb4dcd",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3463-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "982177b3ab1b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3464-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "d7922175b627",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3466-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a7faf320c5fe",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3502-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a22e4d7bf46c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3532-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "45d40c9544c1",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3533-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a14fb0ba646a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_3960.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "5887a5e658eb",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3575-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "5bc8a88c84b7",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3901-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "4bb619a0e71b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2002-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "1d5c607ddd3b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2003-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "f88af308d3da",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2004-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "5627e4d412b9",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2005-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "abc0a7ec2d46",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2006-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "2989eeac446b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2010-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "2ed37dee72cb",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2012-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "a8db1e5fe2b0",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2013-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "401f31626eee",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2021-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "3cbfdf8d503f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2031-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "bbe68d39f341",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2033-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "f084fe06bf48",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2072-1.jpg",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "dd646c9e1a78",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2131-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "5039998bc5a8",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2132-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "1d3b3785ec5b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2161-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/scraps under filter"
-},
-{
-"asset": "48d408f43b83",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4086.JPG",
-"reason": "BAD_CUT: ragged eaten bottom edge"
-},
-{
-"asset": "f3c7fc9b6b59",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2202-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "f33927d4f154",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2204-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "a30f1861c8cd",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZP-2262-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "1c8936806941",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3034-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "72758866847a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3035-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "5d62563e9bf9",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3036-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "b6ed64c9e49a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4477.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "418b873029a3",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZK-8004-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "88c4d9a9c180",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1003-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "27a38aebed7a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1007-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "10807aaba95c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1008-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "42f9eb18711f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1032-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "bc003bdad474",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_9014.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "10c11290bbea",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1036-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate/white-filled seal rings"
-},
-{
-"asset": "bdf74ad6eea3",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1037-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "8c7632dffac1",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1038-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a08b2ac17368",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1040-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "5c92b01e7c16",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1049-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "53448f4ffabe",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1071-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "2a4a1ae427fb",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1072-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "93373a88398e",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1073-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "21c96726b759",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1076-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a280c47c1809",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1077-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "28d5271e10cb",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1079-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "ec9929d88669",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1101-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "00714e8c0c0d",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1102-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "47e5350c59c4",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1103-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "98e6a81b9e71",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1104-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "2db55dd58dec",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1105-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "ac063f4fc625",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1106-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "ad1c52014f5a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1108-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "7fa971371fd3",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1109-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "62bbcc2fe633",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1110-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "3b18d3d911b4",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1131-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a980258cc612",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1133-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "fbfd47baebb9",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1135-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "0606ccca0d6b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1139-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "880a2750777d",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1140-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "a12a21e58936",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1161-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "1ed27be09703",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1162-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter"
-},
-{
-"asset": "2b2644e4b8c5",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1164-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "76ba08f17146",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1165-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "cdcc9cf02a0c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4587.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "890c00cf0f3d",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1168-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "bed98c3c9d2b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1169-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "c6724bef2ac4",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1202-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "4c98c906cd29",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1203-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "a42b414203b9",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_5000.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "f4f97485a850",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1207-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "051a4bcfa7ed",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1209-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "9b81dfa25402",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1231-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "ebd9e032dc7c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1232-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "6976707032e7",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1233-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "d21cc3abb41d",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1261-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "d04911916892",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4979.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "5f69bae8ff7a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1302-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "13a4cce686c4",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1303-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "56b2514214d0",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1304-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "4d0c39d1e749",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1331-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "2323eb14221f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1332-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "598def3cb8c4",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1333-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "be082c0105be",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1334-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "0cce7843fe2b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1351-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "cba1c7941ad5",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1352-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "867b7f92a0fc",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1401-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "d4126ab37cca",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1402-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "3fcae347e62a",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1403-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate under filter / white-filled seal ring"
-},
-{
-"asset": "20a50c33529e",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1075-1.JPG",
-"reason": "NOT_CLEAN: white-filled seal ring left from background removal"
-},
-{
-"asset": "78202218cc63",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4123.JPG",
-"reason": "NOT_CLEAN: white-filled seal ring left from background removal"
-},
-{
-"asset": "46ae3e7b46c7",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1465-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "e413671c04be",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1532-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "8a5085ff6d6c",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4174.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "a9c2ad93d007",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1534-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "c4c12030c015",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1535-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "54c6ae994a84",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1536-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "3cfdd47c5ecb",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4988.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "916bef66754e",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4575.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "7c5b0fd3efdf",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4565.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "78f368d6752e",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4578.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "18f9d053c4f5",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1936-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "96fcb5a840a2",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1937-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "ff1d693e4aa0",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_5012.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "2fba2dfbde74",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZL-0402-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "f12146b6d604",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZS-1041-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "61ae79d4a17f",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZS-1048-1.jpg",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
-"asset": "9e97c714ba9b",
-"brand": "ZIP",
-"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZK-8005-1.JPG",
-"reason": "NOT_CLEAN: white leftover plate / white-filled seal ring"
-},
-{
 "asset": "20a7221c45be",
 "brand": "Auto Koi",
 "source": "https://www.autokoi.com/wp-content/uploads/2021/12/KHSF5007.jpg",
-"reason": "BAD_CUT: tie rod ends detached/floating"
+"reason": "BAD_CUT: tie rods floating, tiny"
 },
 {
 "asset": "d0fdc8926ba1",
 "brand": "Auto Koi",
 "source": "https://www.autokoi.com/wp-content/uploads/2021/12/KMMF3075.jpg",
-"reason": "BAD_CUT: ragged cut with black patch under pump"
+"reason": "BAD_CUT: ragged, drip lines"
 },
 {
-"asset": "b94a64386711",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/apatite-car-bumper-corner-protector-four-pieces-red.jpg?v=1746098323",
-"reason": "NOT_CLEAN: thin stray vertical line artefact"
+"asset": "84f4e85ea5ab",
+"brand": "Bosch",
+"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pc_air-filter_res_1280x720.webp",
+"reason": "NOT_CLEAN: white base under filter"
+},
+{
+"asset": "6d5b0d6d670a",
+"brand": "Bosch",
+"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/fc4_disc_horn_res_1280x720.webp",
+"reason": "NOT_CLEAN: washed-out ghost horns"
+},
+{
+"asset": "7af8de11cba8",
+"brand": "Bosch",
+"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/symphony_horn_res_1280x720.webp",
+"reason": "NOT_CLEAN: white patch under horns"
+},
+{
+"asset": "0f423766ff1a",
+"brand": "Bosch",
+"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-nickel-spark-plug_res_1280x720.webp",
+"reason": "NOT_CLEAN: stray ring and clear scrap"
+},
+{
+"asset": "2a7f81e30155",
+"brand": "Bosch",
+"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-platinum-spark-plug_res_1280x720.webp",
+"reason": "NOT_CLEAN: stray ring and clear scrap"
+},
+{
+"asset": "0165a3195262",
+"brand": "Bosch",
+"source": "https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-iridium-spark-plug_res_1280x720.webp",
+"reason": "NOT_CLEAN: stray ring and clear scrap"
+},
+{
+"asset": "2da191a7a601",
+"brand": "Gabriel",
+"source": "imagepipe/raw/gabriel/pad_bp363041f1.png",
+"reason": "NOT_CLEAN: white low-contrast pad"
 },
 {
 "asset": "e43cb3036011",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/pearl-car-bumper-corner-protector-two-piece-set-black.jpg?v=1746098432",
-"reason": "NOT_CLEAN: thin stray vertical line artefact"
+"reason": "NOT_CLEAN: stray vertical line"
 },
 {
 "asset": "1f224c4e96d3",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/pearl-car-bumper-corner-protector-four-piece-set-black.jpg?v=1746098432",
-"reason": "NOT_CLEAN: thin stray vertical line artefact"
+"reason": "NOT_CLEAN: stray vertical line"
 },
 {
 "asset": "4965b2fe5896",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/citrine-car-bumper-corner-protector-two-piece-ribbed.jpg?v=1746098278",
-"reason": "NOT_CLEAN: thin stray vertical line artefact"
+"reason": "NOT_CLEAN: stray line right"
 },
 {
 "asset": "b55b7e72fe9b",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/citrine-car-bumper-corner-protector-four-piece-ribbed.jpg?v=1746098278",
-"reason": "NOT_CLEAN: thin stray vertical line artefact"
+"reason": "NOT_CLEAN: stray line right"
 },
 {
 "asset": "45ff233c8b7c",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-earth-car-door-edge-guard-pair-white-orange.jpg?v=1746093336",
-"reason": "NOT_CLEAN: stray lines/white patch scraps"
+"reason": "NOT_CLEAN: hatch lines/scraps"
 },
 {
 "asset": "ef82bd089914",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-earth-car-door-edge-guard-single-white-orange.png?v=1746093336",
-"reason": "NOT_CLEAN: stray lines/white patch scraps"
+"reason": "NOT_CLEAN: hatch lines/white patch"
 },
 {
 "asset": "4c4a4a88ff18",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-mars-car-door-edge-guard-single-piece-white.jpg?v=1746093736",
-"reason": "NOT_CLEAN: white scraps/plate left under product"
+"reason": "NOT_CLEAN: white blob"
 },
 {
 "asset": "b57dabf20f0b",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-mars-car-door-edge-guard-two-pieces-white.jpg?v=1746093736",
-"reason": "NOT_CLEAN: white scraps/plate left under product"
+"reason": "NOT_CLEAN: white drips"
 },
 {
 "asset": "312ce0c20508",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-mars-car-door-edge-guard-dual-chrome.jpg?v=1746093778",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: white drips/line"
 },
 {
 "asset": "5055640a199c",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-saturn-car-door-edge-guard-two-piece-set-black.jpg?v=1746093835",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line under"
 },
 {
 "asset": "a01ea4724f10",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-saturn-car-door-edge-guard-two-pieces-set.jpg?v=1746093909",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: hatch lines/stray line"
 },
 {
 "asset": "4471970c70de",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-mercury-car-door-edge-guard-two-pieces.jpg?v=1746093986",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line between pieces"
 },
 {
 "asset": "bf5d89c4bb7c",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/002_966da621-4fc3-46d0-8f22-9ec0e08aba86.jpg?v=1745918353",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "a7d21fb33841",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-mercury-car-door-edge-guard-two-pack.jpg?v=1746094089",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "38a732faa4c4",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-uranus-car-door-edge-guard-double-pack.jpg?v=1746094146",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "d70a3960656e",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-uranus-car-door-edge-guard-two-pieces.jpg?v=1746094185",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "c6ce8d09bfe6",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-neptune-car-door-edge-guard-pair-black.jpg?v=1746094214",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "b0d6f31389c9",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-neptune-car-door-edge-guard-two-piece-chrome.jpg?v=1746094264",
-"reason": "NOT_CLEAN: thin stray vertical line under product"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "ac89e399b2f2",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-opal-car-door-edge-guard-set-of-four.jpg?v=1746094295",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
-},
-{
-"asset": "c079765536ec",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-opal-car-door-edge-guard-set-of-two.jpg?v=1746094295",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
-},
-{
-"asset": "779fa780865a",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-opal-car-door-edge-guard-2-piece-set.jpg?v=1746094354",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray lines"
 },
 {
 "asset": "3f1a301b56e6",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-opal-car-door-edge-guard-4-piece-set.jpg?v=1746094354",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray lines"
 },
 {
 "asset": "b451a93f0e9e",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-pluto-car-door-edge-guard-two-pieces-black.jpg?v=1746094410",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "aef175c6d188",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-pluto-car-door-edge-guard-four-pieces-black.jpg?v=1746094410",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray lines"
 },
 {
 "asset": "80b757ea9c4e",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-pluto-car-door-edge-guard-two-pieces.jpg?v=1746094456",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
-},
-{
-"asset": "47792706eb45",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-pluto-car-door-edge-guard-four-pieces.jpg?v=1746094456",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "603887df420e",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-venus-car-door-edge-guard-set-of-two-black-silver.jpg?v=1746094491",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "ed1d86138594",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-venus-car-door-edge-guard-two-pieces.jpg?v=1746094534",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "60ab685be2b2",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-venus-car-door-edge-guard-set-of-two-smooth.jpg?v=1746094604",
-"reason": "NOT_CLEAN: thin stray vertical line between pieces"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "d3467567099c",
@@ -2184,1191 +216,1101 @@
 "reason": "NOT_CLEAN: white scrap above product"
 },
 {
-"asset": "cc95bb800838",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-ashtrey-black-blue-top-design.jpg?v=1746096973",
-"reason": "NOT_CLEAN: white scalloped plate left under product"
-},
-{
-"asset": "3330fa827ab1",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-ashtrey-black-red-top-design.jpg?v=1746096973",
-"reason": "NOT_CLEAN: white scalloped plate left under product"
-},
-{
-"asset": "5bfdd74b1f6a",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-ashtrey-black-yellow-top-design.jpg?v=1746096973",
-"reason": "NOT_CLEAN: white scalloped plate left under product"
-},
-{
-"asset": "4b91bee71db3",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-soothing-black-memory-foam-pillow.jpg?v=1746099641",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "2f061714fc6e",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-soothing-headrest-seat-accessory.jpg?v=1746099642",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "7f298f2cf1e5",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-soothing-adjustable-buckle-strap.jpg?v=1746099642",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "9249bace2e7e",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-soothing-white-black-supportive.jpg?v=1746099724",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "5b2a02072c09",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-soothing-black-sides-comfortable.jpg?v=1746099724",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "2a0696d0a197",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-soothing-contoured-black-white.jpg?v=1746099724",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "e268b2f5f49b",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-dazzling-black-back-view.jpg?v=1746100085",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "498d3d5dbeb7",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-dazzling-side-angle-black.jpg?v=1746100085",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
 "asset": "fb94c553589f",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-dazzling-profile-view-black.jpg?v=1746100085",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white plate under cushion"
 },
 {
 "asset": "de1299fbda9b",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-dazzling-white-black-cushion-front-view.jpg?v=1746100161",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "33c12b130b13",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-dazzling-white-black-cushion-side-view.jpg?v=1746100161",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white plate under cushion"
 },
 {
 "asset": "bc943edec40f",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-dazzling-white-black-cushion-back-side-view.jpg?v=1746100161",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "41b2c9a50d61",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-radiant-car-side-vent-pair-chrome-black.jpg?v=1746092682",
-"reason": "NOT_CLEAN: white scraps/stray line"
+"reason": "NOT_CLEAN: white plate under cushion"
 },
 {
 "asset": "6497f5207024",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-vector-car-side-vent-black-silver-trim-set.jpg?v=1746092723",
-"reason": "NOT_CLEAN: white scraps/stray line"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "af0a9af1113e",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-ambient-black-curved-design.jpg?v=1746100016",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white plate under cushion"
 },
 {
 "asset": "4fa3563beefd",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-ambient-black-supportive-foam.jpg?v=1746100016",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white plate under cushion"
 },
 {
 "asset": "35bfb1d42059",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-ambient-black-multifunctional-support.jpg?v=1746100016",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white plate under cushion"
 },
 {
 "asset": "f3d3248af341",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-ambient-white-back-support.jpg?v=1746099567",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "372fa9ce6b37",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-ambient-white-sleek-design.jpg?v=1746099567",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "1fd33ed70158",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-neck-cushion-ambient-black-white-ergonomic.jpg?v=1746099567",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "64ea97567f41",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-back-cushion-relaxing-black-smooth-back.jpg?v=1746099494",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
-},
-{
-"asset": "ea7d349bc0bc",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-back-cushion-relaxing-black-curved-design.jpg?v=1746099494",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white sliver under cushion"
 },
 {
 "asset": "98cf6b93031b",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-back-cushion-relaxing-black-contoured-shape.jpg?v=1746099494",
-"reason": "NOT_CLEAN: white scrap/patch beneath cushion"
+"reason": "NOT_CLEAN: white scrap under cushion"
 },
 {
 "asset": "8f9a0da8b006",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-fury-car-side-vent-chrome-black-pair.jpg?v=1746092771",
-"reason": "NOT_CLEAN: thin stray line between pieces"
-},
-{
-"asset": "766e77cc87ab",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-dynamic-car-side-vent-chrome-pair.jpg?v=1746092847",
-"reason": "NOT_CLEAN: thin stray line between pieces"
-},
-{
-"asset": "772e01c6cc7b",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-rapid-car-side-vent-stainless-steel-finish-pair.jpg?v=1746093058",
-"reason": "NOT_CLEAN: thin stray line between pieces"
-},
-{
-"asset": "008f4ab68965",
-"brand": "Galio",
-"source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-stark-car-side-vent-pair-black-vents.jpg?v=1746093105",
-"reason": "NOT_CLEAN: thin stray line between pieces"
+"reason": "NOT_CLEAN: stray line"
 },
 {
 "asset": "5275b8b8fe85",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-dynamic-car-side-vent-installed-red-car.jpg?v=1746092847",
-"reason": "BAD_QUALITY: tiny product with long stray red line"
+"reason": "BAD_QUALITY: tiny with long stray line"
 },
 {
 "asset": "64800eacc47a",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-robust-car-side-vent-installed-red-car.jpg?v=1746092894",
-"reason": "BAD_QUALITY: tiny product with long stray red line"
+"reason": "BAD_QUALITY: tiny with long stray line"
 },
 {
 "asset": "0749b03190df",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-energetic-car-side-vent-installed-red-car.jpg?v=1746092973",
-"reason": "BAD_QUALITY: tiny product with long stray red line"
+"reason": "BAD_QUALITY: tiny with long stray line"
 },
 {
 "asset": "1e46bd568850",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/1_301b4eb8-9ff1-486d-b0d6-f947c31e1883.jpg?v=1745919256",
-"reason": "NOT_CLEAN: red background plate remains"
+"reason": "NOT_CLEAN: red plate remains"
 },
 {
 "asset": "4cbea96664ad",
 "brand": "Galio",
 "source": "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/3.jpg?v=1745914123",
-"reason": "BAD_QUALITY: unrecognisable white texture patch"
+"reason": "BAD_QUALITY: unrecognisable texture"
+},
+{
+"asset": "9ae8b4b5bce1",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/015-FFL.png",
+"reason": "NOT_CLEAN: white scrap under lamp"
+},
+{
+"asset": "81c0eb0ea76e",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-FFL-L.png",
+"reason": "NOT_CLEAN: white patch"
+},
+{
+"asset": "fa8f31727240",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-FFL-R.png",
+"reason": "NOT_CLEAN: white patch"
+},
+{
+"asset": "086e17af8b69",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/027-FFL-ECO-LED-SET.png",
+"reason": "BAD_CUT: black arms ragged"
+},
+{
+"asset": "617796e76572",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/027-FFL-ECO-SET.png",
+"reason": "BAD_CUT: black arms ragged"
+},
+{
+"asset": "64025493619b",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/047-FFL-BR-WOC.png",
+"reason": "NOT_CLEAN: washed-out white ring, low contrast"
+},
+{
+"asset": "ddf4747237f1",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/072-FFL-CRST-L.png",
+"reason": "BAD_CUT: ragged edges"
+},
+{
+"asset": "03bb59d1af78",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/072-FFL-CRST-R.png",
+"reason": "BAD_CUT: ragged edges"
+},
+{
+"asset": "e16f76e9733d",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/147-FFL-L.png",
+"reason": "BAD_CUT: faded/missing edge"
+},
+{
+"asset": "8582a6aebb91",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/011-BLA-CR_-R.png",
+"reason": "BAD_CUT: faded white lamp, parts missing"
+},
+{
+"asset": "8b942eb8ff92",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/034-PLA-L.png",
+"reason": "NOT_CLEAN: white scrap at bottom"
+},
+{
+"asset": "519048c34786",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/039-SIA.png",
+"reason": "NOT_CLEAN: white scrap under lamp"
 },
 {
 "asset": "843205fd0c5c",
 "brand": "Lumax",
 "source": "cache/groupa/lumax/011-TLL-MR.png",
-"reason": "NOT_CLEAN: stray horizontal line above lens"
-},
-{
-"asset": "a24f66b03a4c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/0131-HLA-SW18-MR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "a6e9c4b0bdd3",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/017-HLA-MWR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "7ce2207c86c4",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-HLA-19-MR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "930daf3f44d6",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-HLA-T-3-M-R.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "854fc5f1c309",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-HLA-T4-WML.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "9c474d8c6de4",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/027-HLU-NWM-L.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "b8777fe1f7f3",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-HLA-NML.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "1bb4f92385c8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-HLA-NWMR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "5b3607f1944c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-HLA-R.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "640f116485c1",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-RCAR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "d7dd049dc78d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-RCU-NL.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "297cf66bf0a8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/028-RCU-NRA.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "57cfdcf8081a",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/030-HLU-MN.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "73ad2750189f",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/033-RCL-R.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "d99bab4c7e7c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/034-HLA-LLA.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
+"reason": "BAD_CUT: white-filled lens panels"
 },
 {
 "asset": "04b7f2ccef07",
 "brand": "Lumax",
 "source": "cache/groupa/lumax/035-FTL-L.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "51e340a285b8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/035-HLA-NWML.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "9fcce3af7cc5",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/039-HLA-MR.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "0a5c56516f40",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-FFL-BR-WOCY.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "373445f438d9",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/047-TLL-R.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "4009fde2997b",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-FFL-ETOS-R.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "b50d6096d9d7",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCA-INR-T3-R.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "cdfe50fc11cf",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/072-RCU-CRSTA-L.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
+"reason": "NOT_CLEAN: white scrap under lamp"
 },
 {
 "asset": "8bb7a51111d9",
 "brand": "Lumax",
 "source": "cache/groupa/lumax/073-REV-MB.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "1bd6046bd1c6",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/073-REV-MUR.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "29744f62fd68",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/074-REL-MUB.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "0c1b12beb8b2",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/081-HLU--10_T-2R.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "68ef40e94d86",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-HLA-TGR-P-ML.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "5ee5511dba43",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-HLA-TIGO-20-MR.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "7ee0f5e739fa",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/115-HLU-WML.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "70507dd885d8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/128-HLA-NML-A.png",
-"reason": "NOT_CLEAN: thin stray line beside/above product"
-},
-{
-"asset": "488714e6b1f8",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/128-HLA-NMR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "bd483bed460a",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/128-HLA-NWMR-A.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "1f4edd9474ad",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-HLA-BML.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "939c5d87ff4c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-HLA-SW18PRJ-L.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "2b1dddd63890",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-HLA-WML.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "774b6a4a7359",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/131-HLA-WMR-D.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "67ae4eb75f8d",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/132-HLA-ERTG-MR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "8abc58a40950",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/133-HLU-BLN-WMR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "ad79b51184a2",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-HLA-CT17-R.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "13938edd23eb",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-HLA-NML.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "ed5cd563ba7c",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-HLU-AMZ-R.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "39bb8d701823",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCA-R.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "bd560b8e7e02",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/148-RCA-T2-L.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
-},
-{
-"asset": "73ceeaa505c1",
-"brand": "Lumax",
-"source": "cache/groupa/lumax/O1-HLA-MR.png",
-"reason": "NOT_CLEAN: thin stray vertical line beside product"
+"reason": "NOT_CLEAN: white halo/scrap around base"
 },
 {
 "asset": "b85c1c917754",
 "brand": "Lumax",
 "source": "imagepipe/raw/lumax/lumax_lumax-082hlut2l.png",
-"reason": "NOT_CLEAN: white scraps left under ragged cut"
+"reason": "NOT_CLEAN: ragged white scraps"
 },
 {
 "asset": "0c423e3045eb",
 "brand": "Lumax",
 "source": "imagepipe/raw/lumax/lumax_lumax-082hlut2r.png",
-"reason": "NOT_CLEAN: white scraps left under ragged cut"
+"reason": "NOT_CLEAN: ragged white scraps"
+},
+{
+"asset": "d092c2acff8f",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/012-RCA-DR.png",
+"reason": "NOT_CLEAN: white scrap under lamp"
+},
+{
+"asset": "4252a1c95413",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/012-RCU-DL.png",
+"reason": "NOT_CLEAN: white scrap under lamp"
+},
+{
+"asset": "2abcedfae006",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/018-RCA-LXR.png",
+"reason": "BAD_QUALITY: sliver"
+},
+{
+"asset": "cb143d33dadf",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-RCA-NL.png",
+"reason": "NOT_CLEAN: white scrap"
+},
+{
+"asset": "5abfe604b1b3",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-RCA-NR.png",
+"reason": "NOT_CLEAN: white scrap"
+},
+{
+"asset": "9b128bb89144",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-RCU-NL.png",
+"reason": "NOT_CLEAN: white scrap"
+},
+{
+"asset": "995387dbecbc",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-RCU-NR.png",
+"reason": "NOT_CLEAN: white scrap"
+},
+{
+"asset": "72bb3058263b",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/017-RCU-L.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "4d2ac3bfc430",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/027-RCU-EL.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "2b0cfbb012b2",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/027-RCU-ER.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "3224930e135f",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/013-RCU-IL.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "88ad6cb032f7",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/039-RCU-DZ-T2R.png",
+"reason": "BAD_CUT: teal fringe, cut errors"
+},
+{
+"asset": "214cdd65b01c",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/029-RCU-L.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "12c72352978b",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/029-RCU-NR.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "80221efdff3a",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/029-RCU-R.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "bbdc2c851613",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/031-RCU-L.png",
+"reason": "NOT_CLEAN: white strip under"
+},
+{
+"asset": "e737b5c208c8",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/132-RCA-XL6-NM-BSL.png",
+"reason": "BAD_CUT: ragged grey parts, unclear shape"
+},
+{
+"asset": "c2fd3cffd2f8",
+"brand": "Lumax",
+"source": "cache/groupa/lumax/148-RCA-JAZ-UPR-R.png",
+"reason": "BAD_CUT: parts missing/faded"
+},
+{
+"asset": "68a8ad94c890",
+"brand": "Osram",
+"source": "https://look.ams-osram.com/transform/52e75229-43b2-4f38-997d-eeacb79032bf/LEDriving-HL-BRIGHT-H1-64150DWBRT",
+"reason": "NOT_CLEAN: white scraps/ghosting on pack"
+},
+{
+"asset": "449bec50da31",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/ccfb5b56fdd64981bc69afa900689494",
+"reason": "NOT_CLEAN: render/collage, ragged"
+},
+{
+"asset": "50e5fe0f65fd",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/9e261a71020742cb8b50afac009efaed",
+"reason": "BAD_CUT: ghosted base, parts missing"
+},
+{
+"asset": "acf89459778e",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/194225b426674dac96f0afab005ff8cb?fmt=jpg&scl=1",
+"reason": "NOT_CLEAN: white scraps/ghosting on pack"
+},
+{
+"asset": "ab06b36e1d01",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/2b931017fceb4b4992f3afab00f2ab64?fmt=jpg&scl=1",
+"reason": "NOT_CLEAN: white scraps/ghosting on pack"
+},
+{
+"asset": "26abe843c260",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/024ebe3c624e495b868cafab0061de9c?fmt=jpg&scl=1",
+"reason": "NOT_CLEAN: white scraps/ghosting on pack"
+},
+{
+"asset": "266894956a1b",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/55fbc2ee138a467bb713afaa00ce30c0?fmt=jpg&scl=1",
+"reason": "NOT_CLEAN: white scraps/ghosting on pack"
+},
+{
+"asset": "3dff9f8c1702",
+"brand": "Philips",
+"source": "https://images.philips.com/is/image/philipsconsumer/f1544cde6054458696c1afa9008ed5aa?fmt=jpg&scl=1",
+"reason": "NOT_CLEAN: white scraps/ghosting on pack"
 },
 {
 "asset": "5e03afe42ae2",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019138.jpg",
-"reason": "NOT_CLEAN: technical line drawing with watermark"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "fe9a9666839a",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019139.jpg",
-"reason": "NOT_CLEAN: technical line drawing with watermark"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "3660539df4ae",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019255.jpg",
-"reason": "NOT_CLEAN: technical line drawing with watermark"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "6ea467e380f1",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019256.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "0cad716bf91f",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019507.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "d24a09ddc3bd",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019508.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "5a724e92e9bd",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019525.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "f38c6817eac4",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019526.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "da2b5e70eb87",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019691.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "af3c106e7e47",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019692.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "52013c47d347",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019731.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "6fe963d86626",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29019732.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "e32b8cdf220e",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29020443.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "412f3ec41b38",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29020444.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "2316b7a9b318",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29020473.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "5f844bae7e42",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29020474.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "e41ce56c9ef6",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29020556.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "854f389556e0",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29020557.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "0eaf99b3253d",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021136.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "1d78cf2552e5",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021137.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "f0eaf46303e9",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021214.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "dde588412704",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021215.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "7cd9c0d64cf9",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021260.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "6752c760afe9",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021261.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "b0064a1a246d",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021499.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "2d1658a29c0d",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021500.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "07fec33c8444",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021601.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "28c80aaecf31",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021602.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "dcb0365de56e",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021637.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "053f9ec80689",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021638.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "805f839e8e19",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021732.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "1603752a694c",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29021733.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "8bfa59b6137a",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022027.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "3bd5a8392ecc",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022028.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "895065a377f6",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022156.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "f79125fa09b0",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022157.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "8bfc9a1629bc",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022158.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "45d148804c0c",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022159.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "b0783d81a643",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022160.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "ef5e2d4f610e",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022161.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "d64ce7c26ced",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022162.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "343b7056bca1",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022163.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "4979d2fa0289",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022439.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "5fa1b7290ba0",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022440.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "8b7ee475e0f8",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022460.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "d54f88085167",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022461.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "f2eb64b1abff",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022646.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "e6b3c0c45a68",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29022647.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "9cbab17ecdfe",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29023527.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "e6d635a83f90",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29023528.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: line drawing with watermark"
 },
 {
 "asset": "a74e8a555b37",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024354.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "ca5660f80aa0",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024355.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "603b83cfcd5c",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024681.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "62892b01891b",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024682.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "498cd70f4637",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024791.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "c1abc15f0398",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024792.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "228b3a586b6b",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024987.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "83da75bea875",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29024988.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "0c7580d6f9a2",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29025040.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "260e26c420c6",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29025041.jpg",
-"reason": "NOT_CLEAN: exploded line drawing with watermark and callout numbers"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "5781f30b4ebc",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29061001.jpg",
-"reason": "NOT_CLEAN: line drawing/technical illustration"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "f4edea6aa320",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29061024.jpg",
-"reason": "NOT_CLEAN: line drawing/technical illustration"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "f4d86f4066eb",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29046382.jpg",
-"reason": "NOT_CLEAN: photo background plate not removed"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "60c6442a34e0",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29061037.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "8ad108a945e3",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29061086.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "7fa478b3d90f",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066301.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "312643aed541",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066417.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "96497e3e8613",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066431.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "e2b4495985a6",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066458.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "1b42858415be",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066488.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "df2c2a7217ed",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066504.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "c072d1b3684d",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066546.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "84355cd2c0c8",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066595.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "28565a55f71f",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066596.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "f159c03fa8c3",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066660.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "b1097b215675",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066693.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "bebdefe60ad5",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066743.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "03491e6d15fc",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066772.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "3f1fc9942bee",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066825.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "bf0046cecb4a",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066848.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/background plate/collage"
 },
 {
 "asset": "53c2a92cf52d",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066868.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "743b1956aaa6",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066884.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "aa3e51bf29aa",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066887.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "35428fbe4b62",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066890.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "f82c3ffc67be",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066932.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "e530b3240198",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066934.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "e5d95e31893b",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066957.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "d44dff8436d7",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066958.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "fff29d8a44d3",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29066967.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "624c3612ca0f",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067021.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "5f654b3db585",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067061.jpg",
-"reason": "NOT_CLEAN: line drawings/exploded diagrams/photo plates left on collage"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "70219a89a336",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067066.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "78d0f1e1b1bf",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067104.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "3fba0f833f37",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067250.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "4f8b6d291984",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067329.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "570a27a614a0",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067484.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "23283b39c945",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067547.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "bbe9540b810a",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067548.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "8e782a5a28d8",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067549.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "5d77fca6a688",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29920268.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "717adeff7e8f",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29920270.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "af7cabd5df21",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29920271.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "3905b5c5bf97",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29932676.jpg",
-"reason": "NOT_CLEAN: photo plates/collage/exploded drawing leftovers"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "8b6f14c4d5ab",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29067510.jpg",
-"reason": "NOT_CLEAN: line drawing with watermark"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "074c8176e1bf",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29320119.jpg",
-"reason": "NOT_CLEAN: line drawing with watermark"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "2fb655e76d1c",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29320420.jpg",
-"reason": "NOT_CLEAN: line drawing with watermark"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "2edc1b9bbdc9",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29320925.jpg",
-"reason": "NOT_CLEAN: line drawing with watermark"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "2df367787a10",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29919188.jpg",
-"reason": "NOT_CLEAN: line drawing with watermark"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "0448b524f596",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29919189.jpg",
-"reason": "NOT_CLEAN: line drawing with watermark"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "4a2e0a1c83f1",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29920267.jpg",
-"reason": "BAD_CUT: product on yellow-filled plate remnants"
+"reason": "NOT_CLEAN: drawing/photo plates/collage"
 },
 {
 "asset": "a163e607272f",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29933724.jpg",
-"reason": "NOT_CLEAN: line drawing/exploded diagram"
+"reason": "NOT_CLEAN: line drawing"
 },
 {
 "asset": "eb88cc3ce240",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29933725.jpg",
-"reason": "NOT_CLEAN: line drawing/exploded diagram"
+"reason": "NOT_CLEAN: line drawing"
 },
 {
 "asset": "f645e3af74cc",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29933730.jpg",
-"reason": "NOT_CLEAN: line drawing/exploded diagram"
+"reason": "NOT_CLEAN: line drawing"
 },
 {
 "asset": "a69750942c9d",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29933731.jpg",
-"reason": "NOT_CLEAN: line drawing/exploded diagram"
+"reason": "NOT_CLEAN: line drawing"
 },
 {
 "asset": "6798698782ea",
 "brand": "TVS Girling",
 "source": "https://partscatalogue.brakesindia.com/catalog/29933732.jpg",
-"reason": "NOT_CLEAN: line drawing/exploded diagram"
+"reason": "NOT_CLEAN: line drawing"
+},
+{
+"asset": "bbf0c17abb5f",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4653.JPG",
+"reason": "BAD_CUT: white-filled holes in frame"
+},
+{
+"asset": "ebdea4186b5c",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZA-4207-1.JPG",
+"reason": "BAD_CUT: white-filled centre"
+},
+{
+"asset": "2c5e393bcc5f",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4391.JPG",
+"reason": "BAD_CUT: white-filled panel"
+},
+{
+"asset": "4d9f87f95d09",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4658.JPG",
+"reason": "BAD_CUT: white-filled hole"
+},
+{
+"asset": "62bbcc2fe633",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1110-1.JPG",
+"reason": "NOT_CLEAN: white stand under filter"
+},
+{
+"asset": "3b18d3d911b4",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1131-1.JPG",
+"reason": "NOT_CLEAN: white stand under filter"
+},
+{
+"asset": "a980258cc612",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1133-1.JPG",
+"reason": "NOT_CLEAN: white stand under filter"
+},
+{
+"asset": "f4f97485a850",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZO-1207-1.JPG",
+"reason": "NOT_CLEAN: white stand under filter"
+},
+{
+"asset": "f12146b6d604",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZS-1041-1.JPG",
+"reason": "BAD_CUT: white-filled centre hole"
+},
+{
+"asset": "61ae79d4a17f",
+"brand": "ZIP",
+"source": "https://zipfilters.com/wp-content/uploads/imported_products/ZS-1048-1.jpg",
+"reason": "BAD_CUT: white-filled centre hole"
 }
 ]
