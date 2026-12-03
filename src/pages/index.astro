@@ -28,6 +28,7 @@ import { googleRating } from '../content/reviews';
 import { makeBadge, badgeSize } from '../content/make-logos';
 import type { CategoryRow } from '../lib/data/types';
 import ServicePhoto from '../components/services/ServicePhoto.astro';
+import GuidesCarousel from '../components/articles/GuidesCarousel.astro';
 
 const data = getData();
 const [settings, tree, makes, featuredList] = await Promise.all([
@@ -226,6 +227,8 @@ for (const x of services) {
       </div>
     </div>
   </section>
+
+  <GuidesCarousel />
 
   <div class="wrap hs last cv">
     <div class="rv-panel">

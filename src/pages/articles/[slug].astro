@@ -1,0 +1,209 @@
+---
+/**
+ * One car guide. Frontmatter schema: src/content.config.ts. The layout renders the quick answer, contents,
+ * "Parts for this job", the ask box, FAQ, sources and photo credit from frontmatter (never from the body).
+ */
+import { render } from 'astro:content';
+import ArticlesLayout from '../../layouts/ArticlesLayout.astro';
+import ArticleCard from '../../components/articles/ArticleCard.astro';
+import CategoryArt from '../../components/home/CategoryArt.astro';
+import ContactLink from '../../components/ContactLink.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  ARTICLE_TOPICS, SHOP_LINK_LABEL, TYPE_LABEL, fmtDate, getArticles, guidesAbsolute, guidesFile, heroSet, isoDate, readingMinutes, relatedTo,
+} from '../../lib/articles';
+import { absoluteUrl } from '../../lib/config';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+
+export const prerender = false;
+const slug = Astro.params.slug ?? '';
+const [settings, all, tree] = await Promise.all([getData().getSettings(), getArticles(), getData().getCategoryTree()]);
+const article = all.find((a) => a.id === slug);
+if (!article) return Astro.rewrite('/404');
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+
+const d = article.data;
+const { Content, headings } = await render(article);
+const toc = headings.filter((h) => h.depth === 2);
+const topic = ARTICLE_TOPICS[d.topic];
+const hero = heroSet(d.hero.src);
+const minutes = readingMinutes(article);
+const rel = relatedTo(all, article, 4);
+
+// "Parts for this job": the main shop's own category names (skip any slug the shop does not have)
+const flat = tree.flatMap((c) => [{ ...c, parent: null as string | null }, ...c.children.map((k) => ({ ...k, children: [], parent: c.slug as string | null }))]);
+const parts = d.shopCategories.map((s) => flat.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
+const shopLink = d.shopLink ? { href: routes.shop(d.shopLink), label: SHOP_LINK_LABEL[d.shopLink] ?? 'More at the shop' } : null;
+const WA = `Hi, I read your guide '${d.title}' and have a question: `;
+
+const sub = `/${article.id}`;
+const url = guidesAbsolute(sub);
+const org = { '@type': 'Organization', name: settings.shop_name, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') } };
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: d.title, description: d.description, image: [guidesFile(d.hero.src)],
+    datePublished: isoDate(d.published), dateModified: isoDate(d.updated ?? d.published),
+    author: org, publisher: org, inLanguage: 'en-IN',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Car guides', item: guidesAbsolute('') },
+      { name: topic.name, item: guidesAbsolute(`/topic/${d.topic}`) },
+      { name: d.title, item: url },
+    ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+  },
+];
+---
+<ArticlesLayout
+  settings={settings}
+  title={d.title}
+  description={d.description}
+  sub={sub}
+  topic={d.topic}
+  ogType="article"
+  ogImage={guidesFile(d.hero.src)}
+  ogImageAlt={d.hero.alt}
+  published={d.published.toISOString()}
+  modified={(d.updated ?? d.published).toISOString()}
+  jsonLd={ld}
+>
+  <article>
+    <header class="wrap ag-art-head">
+      <nav aria-label="Breadcrumb"><ol class="ag-crumbs"><li><a href={routes.articles.home()}>Car guides</a></li><li><a href={routes.articles.topic(d.topic)}>{topic.name}</a></li></ol></nav>
+      <p class="ag-kicker"><a href={routes.articles.topic(d.topic)}>{topic.name}</a><span class="ag-dot" aria-hidden="true"></span><span>{TYPE_LABEL[d.type]}</span></p>
+      <h1>{d.title}</h1>
+      <ul class="ag-meta" role="list">
+        {d.difficulty && <li><b>{d.difficulty}</b></li>}
+        <li>{minutes} min read</li>
+        <li>Published <time datetime={isoDate(d.published)}>{fmtDate(d.published)}</time></li>
+        {d.updated && <li>Updated <time datetime={isoDate(d.updated)}>{fmtDate(d.updated)}</time></li>}
+      </ul>
+    </header>
+
+    <div class="wrap">
+      <figure class="ag-hero-fig">
+        <div class="ag-hero-frame">
+          <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 1296px) 1240px, 100vw" width="1200" height="800" alt={d.hero.alt} fetchpriority="high" decoding="async" />
+        </div>
+        {d.hero.caption && <figcaption class="ag-credit">{d.hero.caption}</figcaption>}
+      </figure>
+    </div>
+
+    <div class="wrap ag-layout">
+      <div class="ag-main">
+        <section class="ag-quick" aria-labelledby="h-quick">
+          <h2 id="h-quick">Quick answer</h2>
+          <p>{d.quickAnswer}</p>
+        </section>
+
+        {toc.length >= 3 && (
+          <details class="ag-toc-m ag-toc">
+            <summary>In this guide <Icon name="chevron-down" size={18} /></summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+
+        <div class="ag-prose" data-ag-prose><Content /></div>
+
+        {parts.length > 0 && (
+          <section class="ag-block" aria-labelledby="h-parts">
+            <h2 id="h-parts">Parts for this job</h2>
+            <ul class="ag-parts" role="list">
+              {parts.map((c) => (
+                <li>
+                  <a href={routes.shop(routes.category(c.slug))}>
+                    <CategoryArt slug={c.slug} parent={c.parent} size={56} />
+                    <span>{c.name}</span>
+                    <Icon name="arrow-right" size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {shopLink && <a class="ag-shoplink" href={shopLink.href}><span>{shopLink.label}</span><Icon name="arrow-right" size={18} /></a>}
+          </section>
+        )}
+        {parts.length === 0 && shopLink && (
+          <section class="ag-block" aria-label="At the shop">
+            <a class="ag-shoplink" href={shopLink.href}><span>{shopLink.label}</span><Icon name="arrow-right" size={18} /></a>
+          </section>
+        )}
+
+        <section class="ag-block ag-ask" aria-labelledby="h-ask">
+          <h2 id="h-ask">Still not sure? Ask us.</h2>
+          <p>Send your car and the problem. We can help with the right part for your car.</p>
+          <div class="ag-ask-btns">
+            <ContactLink channel="whatsapp" source="other" whatsapp={settings.whatsapp} text={WA} />
+            <ContactLink channel="call" source="other" phone={settings.phone} />
+          </div>
+        </section>
+
+        <section class="ag-block" aria-labelledby="h-faq">
+          <h2 id="h-faq">Common questions</h2>
+          <div class="ag-faq">
+            {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </div>
+        </section>
+
+        <section class="ag-block" aria-labelledby="h-src">
+          <h2 id="h-src">Sources</h2>
+          <ol class="ag-sources">
+            {d.sources.map((s) => <li><span><a href={s.url} target="_blank" rel="nofollow noopener">{s.title}</a>, {s.publisher}</span></li>)}
+          </ol>
+          <p class="ag-credit">Photo: {d.hero.credit}, {d.hero.license}, <a href={d.hero.sourceUrl} target="_blank" rel="nofollow noopener">source</a>.</p>
+        </section>
+      </div>
+
+      {toc.length >= 3 && (
+        <aside class="ag-aside" aria-label="Contents">
+          <nav class="ag-toc ag-toc-d">
+            <h2>In this guide</h2>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        </aside>
+      )}
+    </div>
+
+    {rel.length > 0 && (
+      <section class="wrap ag-more" aria-labelledby="h-rel">
+        <div class="ag-head"><h2 id="h-rel" class="ag-h2">Read next<span class="accent">.</span></h2></div>
+        <ul class="ag-related" role="list">{rel.map((a) => <li><ArticleCard article={a} variant="tile" /></li>)}</ul>
+      </section>
+    )}
+  </article>
+</ArticlesLayout>
+
+<script>
+  // Contents: mark the section being read. Images with a title get it as a caption (credit line).
+  const prose = document.querySelector<HTMLElement>('[data-ag-prose]');
+  if (prose) {
+    prose.querySelectorAll<HTMLImageElement>('img[title]').forEach((img) => {
+      if (img.closest('figure') || !img.title) return;
+      const fig = document.createElement('figure');
+      const cap = document.createElement('figcaption');
+      cap.textContent = img.title;
+      const host = img.parentElement && img.parentElement.tagName === 'P' && img.parentElement.childNodes.length === 1 ? img.parentElement : img;
+      host.replaceWith(fig);
+      fig.append(img, cap);
+    });
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.ag-toc a')];
+    const heads = [...prose.querySelectorAll<HTMLElement>('h2[id]')];
+    if (links.length && heads.length && 'IntersectionObserver' in window) {
+      const on = (id: string) => links.forEach((a) => {
+        if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const io = new IntersectionObserver((entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) on(hit.target.id);
+      }, { rootMargin: '-90px 0px -65% 0px', threshold: 0 });
+      heads.forEach((h) => io.observe(h));
+    }
+  }
+</script>

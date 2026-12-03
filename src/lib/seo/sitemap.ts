@@ -7,12 +7,14 @@ import { getData } from '../data';
 import { absoluteUrl } from '../config';
 import { routes } from '../routes';
 import { services } from '../../content/shop';
+import { getArticles, guidesAbsolute, isoDate, TOPIC_ORDER, byTopic } from '../articles';
 import { brandGroups, brandsWithParts } from '../../components/brand/lib';
 
-export const SITEMAPS = ['pages', 'categories', 'cars', 'brands', 'parts'] as const;
+export const SITEMAPS = ['pages', 'categories', 'cars', 'brands', 'parts', 'articles'] as const;
 export type SitemapName = (typeof SITEMAPS)[number];
 
-interface Url { path: string; lastmod?: string }
+/** `abs`: full address when the page is not on the main host (car guides on their own sub-domain). */
+interface Url { path: string; lastmod?: string; abs?: string }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -51,6 +53,17 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
         ...groups.flatMap((g) => g.brands.filter((b) => b.href.includes('?')).map((b) => ({ path: b.href }))),
       ];
     }
+    case 'articles': {
+      const all = await getArticles();
+      const newest = all[0];
+      if (!newest) return [];
+      const row = (sub: string, a: (typeof all)[number]): Url => ({ path: '/articles' + sub, abs: guidesAbsolute(sub), lastmod: isoDate(a.data.updated ?? a.data.published) });
+      return [
+        row('', newest),
+        ...TOPIC_ORDER.flatMap((t) => { const l = byTopic(all, t)[0]; return l ? [row(`/topic/${t}`, l)] : []; }),
+        ...all.map((a) => row(`/${a.id}`, a)),
+      ];
+    }
     case 'parts': {
       const products = await data.listProductSlugs();
       // A lastmod that is the same for every part says nothing (search engines then ignore it):
@@ -67,7 +80,7 @@ export async function sitemap(name: SitemapName): Promise<Response> {
     .filter((u) => (seen.has(u.path) ? false : (seen.add(u.path), true)))
     .map((u) => {
       const lm = u.lastmod && !Number.isNaN(Date.parse(u.lastmod)) ? `<lastmod>${new Date(u.lastmod).toISOString()}</lastmod>` : '';
-      return `  <url><loc>${esc(absoluteUrl(u.path))}</loc>${lm}</url>`;
+      return `  <url><loc>${esc(u.abs ?? absoluteUrl(u.path))}</loc>${lm}</url>`;
     });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;
   return new Response(xml, { headers: HEADERS });

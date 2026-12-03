@@ -1,0 +1,46 @@
+---
+/** Slim footer of the car guides: topics, the way back to the shop, address and phones (real shop facts). */
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import { ARTICLE_TOPICS, TOPIC_ORDER } from '../../lib/articles';
+import { routes } from '../../lib/routes';
+import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../../lib/format';
+import { waHref } from '../../lib/whatsapp';
+import { story } from '../../content/shop';
+import type { ShopSettings } from '../../lib/data/types';
+
+interface Props { settings: ShopSettings }
+const { settings: s } = Astro.props;
+const alt = altPhone(s);
+const year = new Date().getFullYear();
+---
+<footer class="ag-footer">
+  <div class="wrap ag-foot-grid">
+    <div class="ag-foot-brand">
+      <a href={routes.articles.home()} class="ag-foot-logo" aria-label={`${s.shop_name} car guides`}><Logo variant="horizontal" name={s.shop_name} /></a>
+      <p>Car guides from a {story.short.replace(/\.$/, '').toLowerCase()} in Dehradun.</p>
+      <a class="ag-foot-shop" href={routes.shop('/')}>Visit the shop website <Icon name="arrow-up-right" size={16} /></a>
+    </div>
+    <nav aria-labelledby="ag-ft-topics">
+      <h2 id="ag-ft-topics" class="eyebrow">Topics</h2>
+      <ul role="list" class="ag-foot-topics">
+        {TOPIC_ORDER.map((t) => <li><a href={routes.articles.topic(t)}>{ARTICLE_TOPICS[t].name}</a></li>)}
+      </ul>
+    </nav>
+    <div class="ag-foot-visit">
+      <h2 class="eyebrow">Visit or call</h2>
+      <a class="ag-foot-addr" href={mapsHref(s)} target="_blank" rel="noopener">{shortAddress(s)}<Icon name="arrow-up-right" size={15} /></a>
+      <p>{s.hours_text}</p>
+      <ul role="list" class="ag-foot-nums">
+        <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
+        {alt && <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>}
+        <li><a href={waHref(s.whatsapp, 'Hi Raghav Motors, I was reading your car guides and have a question: ')} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ag-foot-base">
+    <span>© {year} {s.shop_name}, Dehradun</span>
+    <a href={routes.shop('/')}>Shop home</a>
+    <a href={routes.shop('/contact')}>About and contact</a>
+  </div>
+</footer>

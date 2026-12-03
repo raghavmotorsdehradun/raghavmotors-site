@@ -5,6 +5,7 @@ import { routes } from '../lib/routes';
 import { altPhone, displayPhone, mapsHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
 import { story, delivery, rangeLine, jumpStart, services } from '../content/shop';
+import { getArticles, guidesAbsolute, ARTICLE_TOPICS, TOPIC_ORDER, byTopic } from '../lib/articles';
 import { googleRating, justdial } from '../content/reviews';
 
 export const prerender = false;
@@ -25,6 +26,7 @@ export const GET: APIRoute = async () => {
   ]);
   const link = (label: string, path: string, note?: string) => `- [${label}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`;
   const alt = altPhone(s);
+  const guides = await getArticles();
   const towns = delivery.sentTo.join(', ');
 
   const topModels = makes
@@ -100,6 +102,19 @@ export const GET: APIRoute = async () => {
     '',
     ...topModels.map((x) => link(`${x.m.name} ${x.md.name}`, routes.model(x.m.slug, x.md.slug), `${x.n} parts`)),
     '',
+    ...(guides.length
+      ? [
+          '## Car guides',
+          '',
+          `Plain-English car guides for Indian conditions: ${guidesAbsolute('')}`,
+          '',
+          ...TOPIC_ORDER.filter((t) => byTopic(guides, t).length > 0).flatMap((t) => [
+            `- [${ARTICLE_TOPICS[t].name}](${guidesAbsolute(`/topic/${t}`)})`,
+            ...byTopic(guides, t).map((a) => `  - [${a.data.title}](${guidesAbsolute(`/${a.id}`)}): ${a.data.description}`),
+          ]),
+          '',
+        ]
+      : []),
     '## Optional',
     '',
     link('Sitemap', '/sitemap.xml'),
