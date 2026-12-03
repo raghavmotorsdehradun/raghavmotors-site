@@ -1,10 +1,10 @@
 # Image review (independent check)
 
-Assets reviewed: 3585. Pass 3447, held for a second look 1, rejected 137.
+Assets reviewed: 3865. Pass 3727, held for a second look 1, rejected 137.
 
 | Brand | Live products | With a verified photo | Photo held or rejected | No photo |
 |---|---|---|---|---|
-| Gabriel | 1916 | 1318 | 0 | 598 |
+| Gabriel | 1916 | 1916 | 0 | 0 |
 | Auto Koi | 1074 | 63 | 0 | 1011 |
 | Optibelt | 820 | 820 | 0 | 0 |
 | Bosch | 789 | 777 | 0 | 12 |
@@ -33,7 +33,7 @@ Assets reviewed: 3585. Pass 3447, held for a second look 1, rejected 137.
 | Champion | 16 | 16 | 0 | 0 |
 | Delphi | 12 | 0 | 10 | 2 |
 
-Total: 8668 live products, 6002 with a verified photo.
+Total: 8668 live products, 6600 with a verified photo.
 
 ## Rejected and held photos
 
