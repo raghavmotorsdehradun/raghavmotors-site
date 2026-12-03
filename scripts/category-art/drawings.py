@@ -205,8 +205,8 @@ def other_filters():
         if 30 < x < 170:
             y = 140 + 26 * math.sin(math.radians(a))
             out.append(f'<path d="M{f(x)} {f(y-48)} V{f(y-4)}" stroke="#9A7838" stroke-width="1.6" opacity=".7"/>')
-    out.append('<path d="M30 132 L30 140 A70 26 0 0 0 170 140 L170 132 A70 26 0 0 1 30 132 Z" fill="#E87A1E"/>')
-    out.append('<ellipse cx="100" cy="92" rx="70" ry="26" fill="#EE8A2C"/>')
+    out.append('<path d="M30 132 L30 140 A70 26 0 0 0 170 140 L170 132 A70 26 0 0 1 30 132 Z" fill="#B5621F"/>')
+    out.append('<ellipse cx="100" cy="92" rx="70" ry="26" fill="#C0702A"/>')
     out.append('<ellipse cx="100" cy="92" rx="70" ry="26" fill="none" stroke="#FFB25E" stroke-width="1.5" opacity=".7"/>')
     out.append('<ellipse cx="100" cy="92" rx="42" ry="15" fill="#3A2F22"/>')
     out.append('<ellipse cx="100" cy="96" rx="36" ry="12" fill="#B58E4E"/>')
@@ -235,7 +235,7 @@ def disc(cx, cy, r, vented=True, drilled=True, hat='#2A2C30'):
             if -40 < a < 140 or a > 320:
                 out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="1.6" fill="#141517"/>')
     out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="url(#discFace)"/>')
-    for rr, o in ((r * .93, .5), (r * .82, .25), (r * .7, .3)):
+    for rr, o in [(r * (.56 + k * .022), .12 + (k % 3) * .06) for k in range(20)]:
         out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(rr)}" fill="none" stroke="#FFFFFF" stroke-width=".6" opacity="{o}"/>')
     if drilled:
         for ring_r in (r * .66, r * .8):
@@ -279,7 +279,7 @@ def caliper(cx, cy, r0, r1, a0, a1):
         f'<path d="{d2}" fill="none" stroke="#FF8D7A" stroke-width="1.4" opacity=".55"/>'
         f'<circle cx="{f(bx)}" cy="{f(by)}" r="4" fill="url(#steel)"/><circle cx="{f(bx2)}" cy="{f(by2)}" r="4" fill="url(#steel)"/>'
         f'<circle cx="{f(nx)}" cy="{f(ny)}" r="3" fill="#C9CCD0"/><circle cx="{f(nx)}" cy="{f(ny)}" r="1.2" fill="#3A3D42"/>'
-        f'<path d="M{f(tx-14)} {f(ty)} h28" stroke="#FFFFFF" stroke-width="2.4" opacity=".75" stroke-linecap="round" transform="rotate({f(am+90)} {f(tx)} {f(ty)})"/>')
+        f'<path d="M{f(tx-14)} {f(ty)} h28" stroke="#E8D9D6" stroke-width="2" opacity=".45" stroke-linecap="round" transform="rotate({f(am+90)} {f(tx)} {f(ty)})"/>')
 
 @drawing('brakes')
 def brakes():
@@ -298,7 +298,7 @@ def brake_calipers():
         + '<ellipse cx="74" cy="98" rx="30" ry="22" fill="url(#cylR)" opacity=".55"/>'
         + '<ellipse cx="126" cy="98" rx="30" ry="22" fill="url(#cylR)" opacity=".55"/>'
         + '<path d="M40 86 Q60 70 100 70 Q140 70 160 86" stroke="#FF9A88" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"/>'
-        + '<path d="M72 106 h56" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>'
+        + '<path d="M72 106 h56" stroke="#E8D9D6" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>'
         # bridge bolts and bleed nipple
         + '<circle cx="42" cy="108" r="6" fill="url(#steel)"/><circle cx="42" cy="108" r="2.4" fill="#3A3D42"/>'
         + '<circle cx="158" cy="108" r="6" fill="url(#steel)"/><circle cx="158" cy="108" r="2.4" fill="#3A3D42"/>'
@@ -354,8 +354,8 @@ def brake_shoes():
             out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="2" fill="#1A1612"/>')
     # return springs across the top and bottom
     for y in (46, 150):
-        out.append(''.join(f'<ellipse cx="{f(70 + k*5)}" cy="{y}" rx="2.6" ry="6" fill="none" stroke="#D63A2E" stroke-width="2.2"/>' for k in range(13)))
-    out.append('<path d="M66 46 L72 46 M128 46 L134 46 M66 150 L72 150 M128 150 L134 150" stroke="#D63A2E" stroke-width="2.4"/>')
+        out.append(''.join(f'<ellipse cx="{f(70 + k*5)}" cy="{y}" rx="2.6" ry="6" fill="none" stroke="#A8372B" stroke-width="2.2"/>' for k in range(13)))
+    out.append('<path d="M66 46 L72 46 M128 46 L134 46 M66 150 L72 150 M128 150 L134 150" stroke="#A8372B" stroke-width="2.4"/>')
     # adjuster
     out.append('<rect x="70" y="128" width="60" height="8" rx="3" fill="url(#steel)"/>' + threads(84, 128, 32, 8, 2.4))
     return ''.join(out)
@@ -387,7 +387,7 @@ def battery():
     out.append('<path d="M80 104 L180 82 L180 92 L80 114 Z" fill="#3A3D42"/>')
     # label band
     out.append('<path d="M80 124 L180 102 L180 132 L80 154 Z" fill="#E9EAE8"/>')
-    out.append('<path d="M80 124 L180 102 L180 108 L80 130 Z" fill="#D4F542"/>')
+    out.append('<path d="M80 124 L180 102 L180 108 L80 130 Z" fill="#9FB83A"/>')
     out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#141416" transform="matrix(1 -.22 0 1 92 150)">12V</text>')
     out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#55585C" transform="matrix(1 -.22 0 1 128 142)">65Ah</text>')
     # terminals
@@ -419,7 +419,7 @@ def strut_spring():
     # body
     out.append('<rect x="86" y="78" width="28" height="84" fill="url(#cylD)"/>')
     out.append('<ellipse cx="100" cy="132" rx="38" ry="8" fill="url(#steelD)"/>')
-    out.append(coil(100, 42, 128, 36, 10, 5, '#E5432F', '#7A1810', 8))
+    out.append(coil(100, 42, 128, 36, 10, 5, '#A8372B', '#4E120C', 8))
     # knuckle bracket
     out.append('<path d="M84 160 L116 160 L120 186 L80 186 Z" fill="url(#steelD)"/>')
     out.append('<circle cx="92" cy="174" r="4" fill="#0E0F10"/><circle cx="108" cy="174" r="4" fill="#0E0F10"/>')
@@ -627,9 +627,9 @@ def steering_parts():
 @drawing('springs')
 def springs():
     return (floor(100, 184, 54, 7)
-        + '<ellipse cx="100" cy="30" rx="44" ry="11" fill="none" stroke="#6B5200" stroke-width="9"/>'
-        + coil(100, 30, 170, 44, 12, 6, '#F0C330', '#7A5C00', 9)
-        + '<ellipse cx="100" cy="170" rx="44" ry="11" fill="none" stroke="#E2B21E" stroke-width="9" stroke-dasharray="70 300"/>')
+        + '<ellipse cx="100" cy="30" rx="44" ry="11" fill="none" stroke="#4A3A0C" stroke-width="9"/>'
+        + coil(100, 30, 170, 44, 12, 6, '#BF9B34', '#5A4510', 9)
+        + '<ellipse cx="100" cy="170" rx="44" ry="11" fill="none" stroke="#BF9B34" stroke-width="9" stroke-dasharray="70 300"/>')
 
 @drawing('suspension-kits')
 def suspension_kits():
@@ -864,7 +864,7 @@ def clutch_disc(cx, cy, r):
     for a in range(0, 360, 60):
         x, y = polar(cx, cy, r * .4, a)
         out.append(f'<rect x="{f(x-r*.11)}" y="{f(y-r*.06)}" width="{f(r*.22)}" height="{f(r*.12)}" rx="2" fill="#2A2D31" transform="rotate({a+90} {f(x)} {f(y)})"/>')
-        out.append(f'<path d="M{f(x-r*.09)} {f(y)} h{f(r*.18)}" stroke="#D63A2E" stroke-width="{f(r*.06)}" stroke-dasharray="2 1.4" transform="rotate({a+90} {f(x)} {f(y)})"/>')
+        out.append(f'<path d="M{f(x-r*.09)} {f(y)} h{f(r*.18)}" stroke="#A8372B" stroke-width="{f(r*.06)}" stroke-dasharray="2 1.4" transform="rotate({a+90} {f(x)} {f(y)})"/>')
     out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r*.2)}" fill="url(#steelD)"/>')
     out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r*.11)}" fill="#0E0F10"/>')
     out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r*.11)}" fill="none" stroke="#9A9EA3" stroke-width="1.2" stroke-dasharray="1.6 1.2"/>')
@@ -1031,9 +1031,9 @@ def relays_fuses():
     out.append('<path d="M76 76 L128 62 L128 122 L76 136 Z" fill="url(#plastic)"/>')
     out.append('<path d="M84 90 L120 80 M84 98 L112 90 M84 106 L116 97" stroke="#6E7278" stroke-width="1.6"/>')
     out.append('<path d="M40 62 L92 50" stroke="#FFFFFF" stroke-width="1" opacity=".3"/>')
-    out.append(fuse(132, 140, '#D63A2E', '10'))
-    out.append(fuse(162, 128, '#2F6FD6', '15', 8))
-    out.append(fuse(104, 152, '#F2C230', '20', -8))
+    out.append(fuse(132, 140, '#B8352B', '10'))
+    out.append(fuse(162, 128, '#2C5FA8', '15', 8))
+    out.append(fuse(104, 152, '#CFA632', '20', -8))
     return ''.join(out)
 
 @drawing('electricals')
@@ -1121,7 +1121,7 @@ def floor_mats():
         out.append(f'<path d="M{x0} {y0:.1f} L{x0 + 14} {y0 + 64:.1f}" stroke="#2A2C30" stroke-width="3"/>')
     out.append(f'<path d="{mat}" fill="none" stroke="#3A3D42" stroke-width="2"/>')
     out.append('<path d="M30 74 L150 40 Q166 36 172 50" stroke="#55585D" stroke-width="2" fill="none"/>')
-    out.append('<rect x="134" y="104" width="22" height="10" rx="2" fill="#D4F542" opacity=".0"/>')
+    out.append('<rect x="134" y="104" width="22" height="10" rx="2" fill="#D4F542" opacity="0"/>')
     return ''.join(out)
 
 @drawing('car-covers')
@@ -1162,8 +1162,8 @@ def gadgets_tools():
     # portable tyre inflator
     out = [floor(100, 182, 70, 7)]
     out.append('<path d="M44 76 Q44 60 60 60 L140 60 Q156 60 156 76 L156 164 Q156 174 146 174 L54 174 Q44 174 44 164 Z" fill="url(#cylD)"/>')
-    out.append('<path d="M44 132 L156 132 L156 164 Q156 174 146 174 L54 174 Q44 174 44 164 Z" fill="#EE7B1C"/>')
-    out.append('<path d="M44 132 L156 132 L156 138 L44 138 Z" fill="#FFB25E"/>')
+    out.append('<path d="M44 132 L156 132 L156 164 Q156 174 146 174 L54 174 Q44 174 44 164 Z" fill="#B5621F"/>')
+    out.append('<path d="M44 132 L156 132 L156 138 L44 138 Z" fill="#D99A5A"/>')
     # gauge
     out.append('<circle cx="100" cy="98" r="26" fill="url(#steel)"/><circle cx="100" cy="98" r="22" fill="#F4F5F2"/>')
     for a in range(150, 391, 24):

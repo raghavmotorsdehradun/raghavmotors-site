@@ -66,13 +66,15 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   .eyebrow { margin-top: 22px; }
   h1 { margin-top: 12px; max-width: 78%; }
   .eyebrow + h1 { margin-top: 8px; }
-  .has-art h1 { max-width: calc(100% - 132px); }
-  .has-group h1 { max-width: calc(100% - 184px); }
-  .text { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--text-2); max-width: calc(100% - 150px); }
+  .has-art h1 { max-width: calc(100% - 128px); }
+  .has-group h1 { max-width: calc(100% - 172px); }
+  .text { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--text-2); max-width: calc(100% - 140px); }
   .band:not(.has-art) .text, .band:not(.has-art) h1 { max-width: 100%; }
   .band:not(.has-art) .text { max-width: 34em; }
   /* the part's stage: a wide warm pool of light with a lime floor line, so the drawing reads as lit, not pasted */
-  .stage { position: absolute; right: 4px; bottom: 6px; width: 150px; height: 150px; pointer-events: none; }
+  /* level with the heading block: centred on the band's height, which the heading sets (no extra height for the picture) */
+  .has-art .inner { min-height: 0; padding-bottom: 28px; }
+  .stage { position: absolute; right: var(--gutter, 16px); top: 50%; margin-top: 6px; transform: translateY(-50%); width: 112px; height: 112px; pointer-events: none; }
   .stage::before {
     content: ''; position: absolute; inset: -8% -14% -4%;
     background:
@@ -90,7 +92,7 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   @keyframes art-in { from { transform: translateX(40px); opacity: 0; } }
 
   /* a group of parts: the hero in front and centre, the others behind and to the sides */
-  .stage.group { width: 196px; }
+  .stage.group { width: 156px; }
   .group .art { position: absolute; width: auto; height: auto; }
   .group .a1 { left: 22%; bottom: 0; width: 58%; z-index: 3; }
   .group .a2 { left: -4%; bottom: 4%; width: 42%; z-index: 2; animation-delay: 160ms; }
@@ -105,13 +107,15 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
   /* small phones: a bit smaller so the name stays clear of it */
-  @media (max-width: 379.98px) { .stage { width: 128px; height: 128px; right: 0; } .stage.group { width: 160px; } }
+  @media (max-width: 379.98px) { .stage { width: 100px; height: 100px; right: 8px; } .stage.group { width: 140px; } }
   /* ---- car maker badge: rises and turns in, floats gently, a light glint crosses it now and then ---- */
-  .band.has-badge h1 { max-width: 62%; }
-  .band.has-badge .text { max-width: 58%; }
+  /* phones: the badge takes the right half of the header, as large as the band allows */
+  .band.has-badge .inner { min-height: 216px; }
+  .band.has-badge h1 { max-width: 54%; }
+  .band.has-badge .text { max-width: 52%; }
   .mk {
-    --box: 60px; position: absolute; z-index: 0; right: var(--gutter, 16px); top: 50%; margin-top: 4px;
-    width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 40%;
+    --box: 116px; position: absolute; z-index: 0; right: 12px; top: 50%; margin-top: 14px;
+    width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 44%;
     transform: translateY(-50%); perspective: 700px; pointer-events: none;
   }
   .mk::before { /* lime spotlight behind the badge */
@@ -144,23 +148,27 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
     .mk-in, .mk-float, .mk::after { animation: none; }
     .mk-glint { display: none; }
   }
+  @media (max-width: 379.98px) { .mk { --box: 100px; right: 8px; } }
   @media (min-width: 768px) {
-    .mk { --box: 104px; right: 6%; margin-top: 8px; }
+    .mk { --box: 128px; right: 6%; margin-top: 8px; max-width: 38%; }
+    .band.has-badge .inner { min-height: 236px; }
+    .band.has-badge h1 { max-width: 56%; }
+    .band.has-badge .text { max-width: 420px; }
     .inner { min-height: 200px; padding-top: 24px; padding-bottom: 36px; }
     h1, .has-art h1 { max-width: 60%; }
-    .has-group h1 { max-width: calc(100% - 420px); }
+    .has-group h1 { max-width: calc(100% - 380px); }
     .text { font-size: 17px; max-width: 420px; }
-    .has-art .inner { min-height: 248px; }
-    .stage { width: 236px; height: 236px; right: 6%; bottom: 50%; margin-bottom: -124px; }
-    .stage.group { width: 420px; height: 236px; right: 3%; }
+    .has-art .inner { min-height: 0; padding-bottom: 34px; }
+    .stage { width: 148px; height: 148px; right: 6%; margin-top: 4px; }
+    .stage.group { width: 340px; height: 148px; right: 4%; }
   }
   @media (min-width: 1200px) {
-    .mk { --box: 120px; right: 9%; }
+    .mk { --box: 150px; right: 9%; }
     .inner { min-height: 220px; }
     h1, .has-art h1 { max-width: 56%; }
-    .has-group h1 { max-width: calc(100% - 600px); }
-    .has-art .inner { min-height: 272px; }
-    .stage { width: 280px; height: 280px; right: 9%; margin-bottom: -146px; }
-    .stage.group { width: 600px; height: 272px; right: 4%; margin-bottom: -142px; }
+    .has-group h1 { max-width: calc(100% - 480px); }
+    .has-art .inner { min-height: 0; }
+    .stage { width: 160px; height: 160px; right: 9%; }
+    .stage.group { width: 400px; height: 160px; right: 6%; }
   }
 </style>
