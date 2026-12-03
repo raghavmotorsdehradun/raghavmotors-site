@@ -25,7 +25,7 @@ export interface ServiceCopy {
   points: string[];
   /** One or two plain sentences on how to ask. */
   how: string;
-  /** Photo: public/photos/<photo>-{720,1200}.webp (Pexels, see CREDITS.txt) and its alt text. */
+  /** Photo: public/photos/<photo>-{720,1200,1600}.webp (Pexels, see CREDITS.txt) and its alt text. A new photo needs a new name (cached 30 days). */
   photo: { name: string; alt: string; position?: string };
   /** Related category slugs (regex on the real catalogue slugs) and brand slugs. */
   categories: RegExp[];
@@ -44,7 +44,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Oil, filters, brakes and regular servicing.',
     points: ['Engine oil and oil filter change', 'Air and cabin filter change', 'Brake pads and brake check', 'Full service when it is due'],
     how: "Send your car's make, model and year, and what it needs.",
-    photo: { name: 'car-service', alt: 'Cars in a clean, bright service bay' },
+    photo: { name: 'car-service-v3', alt: 'A car on a lift under bright lights in a modern service bay' },
     categories: [/oil/, /filter/, /^brakes?$/],
     brands: [],
     faqs: [
@@ -60,7 +60,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Dent and scratch repair, and paintwork.',
     points: ['Dents in doors, bonnet and panels', 'Scratches and scrapes', 'Paint touch-ups and panel painting'],
     how: "Send photos of the damage with your car's make, model and year.",
-    photo: { name: 'denting-painting', alt: 'A spray gun over freshly painted car panels' },
+    photo: { name: 'denting-painting-v2', alt: 'A spray gun over freshly painted car panels' },
     categories: [],
     brands: [],
     faqs: [
@@ -94,7 +94,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Car stuck? A mechanic comes to you.',
     points: ['A mechanic comes to your car', 'Brings the parts your car needs', 'Jump start if the battery is flat, 24x7', 'Help on call or WhatsApp, 24x7'],
     how: 'Call or WhatsApp with your car and where you are.',
-    photo: { name: 'roadside-help', alt: 'A mechanic changing a car tyre with a jack' },
+    photo: { name: 'roadside-help-v3', alt: 'A car stopped by the road with its bonnet open' },
     categories: [],
     brands: [],
     jump: true,
