@@ -1,12 +1,15 @@
 ---
 /**
  * HOME: "Find parts for your car" (straight after the hero), after Boodmo's "Search by vehicle".
- * Left: a lime eyebrow, the heading, a real count line and a row of popular maker badges (a tap
- * picks that make in the form). Right: a raised card with the two numbered steps (Make, Model) and
- * a full-width Show parts. Makes are server-rendered (only makes with models); models come from
- * /api/cars when a make is picked (scripts/find-by-car.ts, which also remembers the car as "My car"
- * and pre-fills both fields for a returning visitor). Without JS the form is a GET to /cars/go and a
- * badge is a plain link to the make page. Nothing here varies per visitor (edge-cacheable).
+ * One section for both ways in (owner, 3 Dec 2026: merged with the old "Shop by car" grid):
+ *   - top: the heading and a slim row Make / Model / Show parts;
+ *   - below: the chrome maker badges with names (the home makers) and "All cars", with the pointer
+ *     light ([data-light], scripts/scroll-fx.ts). A badge picks that make here and opens the Model
+ *     list; "All cars" opens the Make list. Without JS they are plain links to the make pages.
+ * Makes are server-rendered (only makes with models); models come from /api/cars when a make is
+ * picked (scripts/find-by-car.ts, which also remembers the car as "My car" and pre-fills both fields
+ * for a returning visitor). Without JS the form is a GET to /cars/go. Nothing varies per visitor.
+ * Kept quiet (owner): no glows, thin lime focus.
  */
 import Icon from '../Icon.astro';
 import { getData } from '../../lib/data';
@@ -16,50 +19,47 @@ import { makeBadge, badgeSize } from '../../content/make-logos';
 const data = getData();
 const [all, home] = await Promise.all([data.getMakes(), data.getHomeMakes()]);
 const makes = all.filter((m) => m.models.length > 0);
-const modelCount = makes.reduce((n, m) => n + m.models.length, 0);
-const popular = home
-  .filter((m) => makes.some((x) => x.slug === m.slug))
-  .map((m) => ({ ...m, b: makeBadge(m.slug) }))
-  .filter((m) => m.b)
-  .slice(0, 6);
+const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
 ---
 {makes.length > 0 && (
   <section class="fbc-wrap wrap" id="find-car" aria-labelledby="fbc-h" data-find-car tabindex="-1">
     <div class="fbc">
-      <div class="intro">
-        <p class="eyebrow"><Icon name="search" size={14} /> Shop by car</p>
-        <h2 id="fbc-h" class="t-section">Find parts for your car</h2>
-        <p class="lede">{modelCount} models from {makes.length} makers listed.</p>
-        {popular.length > 0 && (
-          <ul class="pop" role="list" aria-label="Popular makers">
-            {popular.map((m) => {
-              const z = badgeSize(m.b!, 1.6);
-              return (
-                <li><a class="mk" href={routes.make(m.slug)} data-fbc-pick={m.slug} aria-label={m.name}>
-                  <span class="mk-in" style={`--bw:${z.w};--bh:${z.h}`}><img src={m.b!.srcSm} alt="" width={m.b!.w} height={m.b!.h} loading="lazy" decoding="async" /></span>
-                </a></li>
-              );
-            })}
-            <li><a class="mk all" href={routes.cars} data-fbc-all>All makers <Icon name="arrow-right" size={16} /></a></li>
-          </ul>
-        )}
+      <div class="top">
+        <div class="intro">
+          <p class="eyebrow">Shop by car</p>
+          <h2 id="fbc-h" class="t-section">Find parts for your car</h2>
+        </div>
+        <form class="row" action="/cars/go" method="get" data-fbc-form>
+          <div class="f">
+            <label for="fbc-make"><span class="n">01</span>Make</label>
+            <select id="fbc-make" name="make" class="input sel" data-fbc-make>
+              <option value="">Choose make</option>
+              {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
+            </select>
+          </div>
+          <div class="f">
+            <label for="fbc-model"><span class="n">02</span>Model</label>
+            <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
+              <option value="">Choose model</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary go">Show parts <Icon name="arrow-right" size={18} /></button>
+        </form>
       </div>
-      <form class="card" action="/cars/go" method="get" data-fbc-form>
-        <div class="f">
-          <label for="fbc-make"><span class="n">01</span>Make</label>
-          <select id="fbc-make" name="make" class="input sel" data-fbc-make>
-            <option value="">Choose make</option>
-            {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
-          </select>
-        </div>
-        <div class="f">
-          <label for="fbc-model"><span class="n">02</span>Model</label>
-          <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
-            <option value="">Choose model</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary go">Show parts <Icon name="arrow-right" size={18} /></button>
-      </form>
+      {tiles.length > 0 && (
+        <ul class="makes" role="list" aria-label="Popular makers">
+          {tiles.map((m) => {
+            const b = makeBadge(m.slug); const z = b ? badgeSize(b, 2) : null;
+            return (
+              <li><a class:list={['make', { 'has-badge': !!b }]} href={routes.make(m.slug)} data-fbc-pick={m.slug} data-light>
+                {b && z && <span class="mk-stage" style={`--bw:${z.w};--bh:${z.h}`}><img src={b.srcSm} alt="" width={b.w} height={b.h} loading="lazy" decoding="async" /></span>}
+                <span class="mk-name"><span>{m.name}</span> <Icon name="arrow-right" size={16} class="arrow" /></span>
+              </a></li>
+            );
+          })}
+          <li><a class="make all" href={routes.cars} data-fbc-all data-light><span>All cars</span> <Icon name="arrow-right" size={16} class="arrow" /></a></li>
+        </ul>
+      )}
     </div>
   </section>
 )}
@@ -69,24 +69,13 @@ const popular = home
 <style>
   .fbc-wrap { padding-top: 32px; scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
   .fbc-wrap:focus { outline: none; }
-  /* kept quiet (owner, 3 Dec 2026): no glows, one hairline frame, a faint lime light top-left */
   .fbc {
-    position: relative; display: grid; gap: 20px; padding: 22px 18px 18px; border: 1px solid var(--line);
+    position: relative; display: grid; gap: 20px; padding: 22px 16px 16px; border: 1px solid var(--line);
     background: radial-gradient(60% 90% at 0% 0%, rgba(212, 245, 66, 0.05), transparent 60%), var(--grad-panel);
   }
-  .intro, .card { min-width: 0; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--accent);
-    font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
-  .lede { margin: 8px 0 0; color: var(--text-2); font-size: var(--t-small); }
-  .pop { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .pop li:last-child { grid-column: 1 / -1; }
-  .mk { display: grid; place-items: center; height: 48px; border: 1px solid var(--line); background: var(--stage); transition: border-color 0.2s; }
-  .mk:hover, .mk.is-on { border-color: var(--accent-line); }
-  .mk.all { text-decoration: none; display: flex; justify-content: center; gap: 8px; color: var(--text); font-size: var(--t-small); font-weight: 600; }
-  .mk.all:hover { color: var(--accent); }
-  .mk-in { display: grid; place-items: center; height: 26px; aspect-ratio: 1.6; }
-  .mk-in img { width: calc(var(--bw) / 1.6 * 100%); height: auto; max-height: calc(var(--bh) * 100%); object-fit: contain; }
-  .card { display: grid; gap: 12px; }
+  .top, .intro, .row { min-width: 0; }
+  .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+  .row { display: grid; gap: 12px; margin-top: 18px; }
   .f { display: grid; gap: 6px; min-width: 0; }
   .f label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text-2);
     letter-spacing: 1.2px; text-transform: uppercase; }
@@ -97,14 +86,52 @@ const popular = home
   .fbc .go, .fbc .go:hover { box-shadow: none; }
   .fbc .go { background: transparent; }
   @media (hover: hover) { .fbc .go:hover { background: var(--accent); } }
-  .go { width: 100%; justify-content: center; margin-top: 4px; }
+  .go { width: 100%; justify-content: center; }
+
+  /* maker badges (moved here from the home "Shop by car" grid) */
+  .makes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .makes li { display: flex; } .makes li > a { flex: 1; }
+  .make {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    min-height: 56px; padding: 8px 10px 8px 12px; background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+    color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.15;
+    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+  }
+  .make :global(.arrow) { flex-shrink: 0; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .make.all { color: var(--text-2); background: transparent; box-shadow: none; }
+  .make.is-on { border-color: var(--accent); }
+  .make.has-badge { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 8px 10px 10px 12px; }
+  .mk-stage { --box: 30px; position: relative; display: flex; align-items: center; justify-content: center; height: 44px;
+    background: radial-gradient(60% 80% at 50% 45%, rgba(242, 240, 235, 0.07), transparent 72%); }
+  .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: calc(var(--bw) * var(--box) * 0.9); height: 6px;
+    transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.65), transparent); }
+  .mk-stage img { position: relative; z-index: 1; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: none;
+    object-fit: contain; transition: transform var(--dur) var(--ease-out); }
+  .mk-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  @media (hover: hover) {
+    .make:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .make:hover :global(.arrow) { color: var(--accent); transform: translateX(2px); }
+    .make:hover .mk-stage img { transform: translateY(-3px) scale(1.05); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .make:hover, .make:hover .mk-stage img { transform: none; }
+  }
+
   @media (min-width: 768px) {
     .fbc-wrap { padding-top: 48px; }
-    .fbc { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px; align-items: center; padding: 28px 32px; }
+    .fbc { padding: 28px 32px 32px; gap: 28px; }
     .fbc .t-section { font-size: clamp(26px, 2.6vw, 34px); }
-    .pop { grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 20px; }
-    .pop li:last-child { grid-column: auto; }
-    .mk { height: 52px; }
-    .mk.all { font-size: 13px; gap: 4px; padding-inline: 6px; text-align: center; }
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; margin-top: 20px; }
+    .go { width: auto; padding-inline: 28px; }
+    .makes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .make { min-height: 64px; font-size: 16px; padding-inline: 14px 12px; }
+    .mk-stage { --box: 36px; height: 54px; }
+  }
+  @media (min-width: 1024px) {
+    .top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: end; }
+    .row { margin-top: 0; }
+    .makes { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+    .make { font-size: 15px; padding-inline: 12px 10px; }
   }
 </style>

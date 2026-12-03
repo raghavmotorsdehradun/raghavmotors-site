@@ -36,7 +36,7 @@ if (root) {
     makeSel.dispatchEvent(new Event('change'));
   }));
 
-  // "All makers": open the Make list right here (focus it on browsers without showPicker)
+  // "All cars": open the Make list right here (focus it on browsers without showPicker)
   root.querySelector<HTMLAnchorElement>('[data-fbc-all]')?.addEventListener('click', (e) => {
     e.preventDefault();
     makeSel.focus();
@@ -48,8 +48,15 @@ if (root) {
     if (!makeSel.value) { fillModels(''); return; }
     try { await ready(); } catch { return; }
     fillModels(makeSel.value);
-    modelSel.focus();
+    // straight on to the Model list (owner, 3 Dec 2026); focus alone where showPicker is missing
+    modelSel.focus({ preventScroll: !matchMedia('(max-width: 767px)').matches });
+    try { (modelSel as HTMLSelectElement & { showPicker?: () => void }).showPicker?.(); } catch { /* focus is enough */ }
   });
+
+  // load the car list early (cached per site version), so the Model list can open within the tap
+  const warm = () => { ready().catch(() => { /* picking still works */ }); };
+  if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(warm);
+  else setTimeout(warm, 1500);
 
   form.addEventListener('submit', async (e) => {
     if (!makeSel.value) { e.preventDefault(); makeSel.focus(); return; }
