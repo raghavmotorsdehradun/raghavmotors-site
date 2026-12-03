@@ -12,6 +12,7 @@ import Chips, { type Chip } from '../catalogue/Chips.astro';
 import FilterSheet from '../catalogue/FilterSheet.astro';
 import FilterRail from './FilterRail.astro';
 import MyCar from '../car/MyCar.astro';
+import TypeRail, { type TypeStop } from '../catalogue/TypeRail.astro';
 import type { FilterSpec } from './FilterGroups.astro';
 
 interface Props {
@@ -29,14 +30,20 @@ interface Props {
   carClearHref: string;
   /** Type tabs in the phone bar (links). */
   tabs?: Chip[];
+  /** Type switcher with graphics (category pages): replaces the tabs, shown at every width. */
+  typeRail?: TypeStop[];
+  /** Heading over the type list in the desktop rail (the main category's name). */
+  typeTitle?: string;
   heading: string;
   count?: string | null;
   active: Chip[];
 }
-const { spec, action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, car, carClearHref, tabs = [], heading, count, active } = Astro.props;
+const { spec, action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, car, carClearHref, tabs = [], typeRail = [], typeTitle, heading, count, active } = Astro.props;
 const activeCount = active.length;
 ---
-{tabs.length > 0 && <div class="wrap tabs"><Chips chips={tabs} label="Type" /></div>}
+{typeRail.length > 0
+  ? <div class="wrap rail-top"><TypeRail items={typeRail} label="Type" /></div>
+  : tabs.length > 0 && <div class="wrap tabs"><Chips chips={tabs} label="Type" /></div>}
 <div class="lbar" data-listing-bar>
   <div class="wrap lbar-in">
     <CarFilterBar carShort={car?.short ?? null} car={car?.data ?? null} clearHref={carClearHref} activeCount={activeCount} />
@@ -45,7 +52,9 @@ const activeCount = active.length;
 
 <div class="wrap mc"><MyCar wideOnly showAction /></div>
 <div class="wrap listing">
-  <FilterRail action={action} hidden={hidden} clearHref={clearHref} activeCount={activeCount} {...spec} />
+  <FilterRail action={action} hidden={hidden} clearHref={clearHref} activeCount={activeCount} {...spec}>
+    {typeRail.length > 0 && <TypeRail slot="top" items={typeRail} label="Type" variant="list" title={typeTitle} />}
+  </FilterRail>
   <div class="main">
     <div class="mhead">
       <h2 class="t-sub">{heading}</h2>
@@ -72,6 +81,7 @@ const activeCount = active.length;
   .lbar-in { padding-top: 8px; padding-bottom: 8px; }
   .lbar-in :global(.pill), .lbar-in :global(.filter) { height: 44px; }
   .tabs { padding-top: 14px; padding-bottom: 6px; }
+  .rail-top { padding-top: 12px; }
   @media (max-height: 499.98px) { .lbar { position: static; } }
 
   .listing { padding-top: 20px; padding-bottom: 8px; }
@@ -85,7 +95,7 @@ const activeCount = active.length;
   .clear:hover { color: var(--accent); }
 
   @media (min-width: 1000px) {
-    .lbar, .tabs { display: none; }
+    .lbar, .tabs, .rail-top { display: none; }
     .mc { padding-top: 32px; }
     .mc + .listing { padding-top: 24px; }
     .listing { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 40px; }

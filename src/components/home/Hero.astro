@@ -164,6 +164,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
                 style={`--xd:${pctX(r.xD)}%;--yd:${pctY(ROW_D)}%;--xc:${pctX(r.xC ?? r.xD)}%;--yc:${pctY(r.rowC)}%;--k:${r.n}`}>
               <a href={routes.category(r.slug)} aria-label={r.name}>
                 <span class="nm"><span class="nm-s">{r.short}</span><span class="nm-f" aria-hidden="true">{r.name}</span></span>
+                <svg class="go" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
               </a>
             </li>
           ))}
@@ -235,6 +236,10 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   }
 
   .copy { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 28px); z-index: 3; will-change: transform, opacity; }
+  /* the words' box spans the full width and sits above the car plate: let taps fall through it to the
+     call-out links underneath; only its own links and buttons take the pointer */
+  .copy, .foot { pointer-events: none; }
+  .copy :is(a, button), .foot :is(a, button) { pointer-events: auto; }
   .eyebrow { margin: 0 0 16px; }
   .addr { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); margin-block: -12px; color: inherit; text-decoration: none; }
   .addr :global(.addr-go) { opacity: 0.6; transition: opacity var(--dur-fast), transform var(--dur) var(--ease-out); }
@@ -346,7 +351,32 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* tablets and small laptops (two staggered rows) have room for the names the rest of the site uses;
      phones and the one-row desktop layout keep the short form */
   @media (min-width: 768px) and (max-width: 1199px) { .nm { max-width: none; } .nm-s { display: none; } .nm-f { display: inline; } }
-  .lab a:hover .nm, .lab a:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  /* hover / focus / tap: the name turns lime, a lime hairline draws out from the centre beneath it, a small
+     arrow slides in, and the matching leader line, dot and halo on the car light up (as the scan does) */
+  .lab a { position: relative; -webkit-tap-highlight-color: transparent; outline: none;
+    transition: transform var(--dur-fast) var(--ease-out); }
+  .lab a::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 2px; height: 1px; background: var(--accent);
+    transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+  .lab .go { position: absolute; right: -9px; bottom: 9px; width: 10px; height: 10px; color: var(--accent);
+    opacity: 0; transform: translate(-4px, 3px); transition: opacity var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .lab a:is(:hover, :focus-visible, :active) .nm { color: var(--accent); }
+  .lab a:is(:hover, :focus-visible, :active)::after { transform: scaleX(1); }
+  .lab a:is(:hover, :focus-visible, :active) .go { opacity: 1; transform: none; }
+  .lab a:active { transform: scale(0.96); }
+  .lab a:focus-visible { box-shadow: 0 0 0 1px rgba(212, 245, 66, 0.5); border-radius: 2px; }
+  /* hovered call-out -> its leader on the car (labels and leaders are siblings in .plate) */
+  :is(
+    .plate:has([data-lab="1"] a:is(:hover, :focus-visible, :active)) [data-lead="1"],
+    .plate:has([data-lab="2"] a:is(:hover, :focus-visible, :active)) [data-lead="2"],
+    .plate:has([data-lab="3"] a:is(:hover, :focus-visible, :active)) [data-lead="3"],
+    .plate:has([data-lab="4"] a:is(:hover, :focus-visible, :active)) [data-lead="4"],
+    .plate:has([data-lab="5"] a:is(:hover, :focus-visible, :active)) [data-lead="5"],
+    .plate:has([data-lab="6"] a:is(:hover, :focus-visible, :active)) [data-lead="6"]
+  ) {
+    & .halo { opacity: 1; transform: none; }
+    & .dot { fill: var(--accent); }
+    & .ld { stroke: rgba(212, 245, 66, 0.85); }
+  }
 
   /* the scan line: a lime hairline that crosses the drawing (moved by home-motion.ts) */
   .scan { position: absolute; left: 0; width: 100%; top: 4%; bottom: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }

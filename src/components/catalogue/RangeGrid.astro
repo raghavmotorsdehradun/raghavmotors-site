@@ -1,0 +1,118 @@
+---
+/**
+ * The category flow's choices (main categories on /categories, types on a category's type step) as
+ * showroom tiles: a numbered graphite stage with the part graphic under a soft spotlight, then the
+ * name, the count of listed parts and, for main categories, the first few types as a quiet line.
+ * The whole tile is one link. Graphics come from sampleDrawing(slug, parent) (owned by the
+ * category-graphics work); a real uploaded picture (img) wins.
+ * Motion: the tiles rise in on arrival (data-enter); on hover the part lifts and turns a little and a
+ * lime rule draws along the foot. Transform and opacity only; still under reduced motion.
+ */
+import Icon from '../Icon.astro';
+import { sampleDrawing } from './lib';
+
+export interface RangeItem {
+  name: string;
+  href: string;
+  count?: number | null;
+  /** Category slug for the graphic, and its parent's slug for a type. */
+  artSlug: string;
+  artParent?: string | null;
+  img?: string | null;
+  /** Main categories: names of their types, shown as one line under the name. */
+  types?: string[];
+}
+interface Props { items: RangeItem[]; label: string; numbered?: boolean }
+const { items, label, numbered = true } = Astro.props;
+const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
+const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +${t.length - 3}` : t.join(', '));
+---
+<ul class="range" role="list" aria-label={label} data-enter>
+  {items.map((p, i) => (
+    <li>
+      <a class="tile" href={p.href}>
+        <span class="stage">
+          {numbered && <span class="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+          <span class="art">
+            <img src={p.img ?? sampleDrawing(p.artSlug, p.artParent)} alt="" width="200" height="200" loading="lazy" decoding="async" />
+          </span>
+          <span class="floor" aria-hidden="true"></span>
+        </span>
+        <span class="body">
+          <span class="cname">{p.name}</span>
+          <span class="meta">
+            {typeof p.count === 'number' && <span class="count">{fmt(p.count)}</span>}
+            <Icon name="arrow-right" size={16} class="go" />
+          </span>
+          {p.types && p.types.length > 0 && <span class="types">{typeLine(p.types)}</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .range { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile {
+    position: relative; display: flex; flex-direction: column; height: 100%;
+    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+    color: var(--text); text-decoration: none; overflow: hidden;
+    transition: border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+  }
+  /* the lime rule along the foot, drawn on hover / focus */
+  .tile::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-slow) var(--ease-expo);
+  }
+  .stage {
+    position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3;
+    background:
+      radial-gradient(70% 60% at 50% 18%, rgba(242, 240, 235, 0.11), transparent 70%),
+      linear-gradient(180deg, #1c1c1f 0%, var(--stage) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .idx { position: absolute; top: 9px; left: 11px; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .art {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 62%; height: 74%;
+    transition: transform var(--dur-slow) var(--ease-expo);
+  }
+  .art :global(svg), .art :global(img) { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55)); }
+  .floor {
+    position: absolute; left: 22%; right: 22%; bottom: 9%; height: 10px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent); transition: transform var(--dur-slow) var(--ease-expo), opacity var(--dur-slow);
+  }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 11px 12px 13px; }
+  .cname { font-size: 16px; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .count { white-space: nowrap; }
+  .meta :global(.go) { flex: none; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .types { display: none; font-size: 13px; line-height: 1.35; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile:active { transform: scale(0.985); }
+  .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .tile:focus-visible::after { transform: scaleX(1); }
+  @media (hover: hover) {
+    .tile:hover { border-color: var(--line-strong); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .tile:hover::after { transform: scaleX(1); }
+    .tile:hover .art { transform: translateY(-6px) rotate(-4deg) scale(1.04); }
+    .tile:hover .floor { transform: scaleX(0.82); opacity: 0.6; }
+    .tile:hover :global(.go) { color: var(--accent); transform: translateX(3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .tile::after, .art, .floor { transition: none; }
+    .tile:hover .art, .tile:hover .floor, .tile:hover { transform: none; }
+  }
+  @media (min-width: 640px) {
+    .range { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  }
+  @media (min-width: 768px) {
+    .body { padding: 14px 16px 16px; gap: 6px; }
+    .cname { font-size: 20px; }
+    .meta { font-size: 14px; }
+    .types { display: block; }
+    .idx { top: 12px; left: 14px; font-size: 12px; }
+    .stage { aspect-ratio: 16 / 11; }
+  }
+  @media (min-width: 1100px) {
+    .range { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .cname { font-size: 22px; }
+  }
+</style>

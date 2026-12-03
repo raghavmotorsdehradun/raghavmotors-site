@@ -14,6 +14,7 @@ interface Props extends FilterSpec {
 const { action, hidden = {}, clearHref, activeCount, ...spec } = Astro.props;
 ---
 <aside class="rail" aria-labelledby="rail-h">
+  <slot name="top" />
   <form method="get" action={action} data-filter-rail>
     {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
     <div class="head">
