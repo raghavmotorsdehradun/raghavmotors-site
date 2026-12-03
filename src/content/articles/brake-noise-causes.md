@@ -4,7 +4,7 @@ description: "Squeal, grind, click or rumble: what each brake noise usually mean
 topic: brakes
 type: troubleshooting
 published: 2026-12-03
-featured: false
+featured: true
 difficulty: "Basic tools"
 quickAnswer: "A light squeal that goes away after a few stops is often harmless dust or moisture. A constant high squeal usually means the pads are wearing out, and a deep grinding sound means the friction material is gone and metal is rubbing metal. Grinding, a pedal that changes feel, or the car pulling to one side all need a workshop visit now."
 hero:

@@ -4,7 +4,7 @@ description: "How to use gears, brakes and the horn on hill roads, who gives way
 topic: care
 type: guide
 published: 2026-12-03
-featured: false
+featured: true
 difficulty: "Anyone can check"
 quickAnswer: "Climb and descend in the same low gear, let the engine hold you back on descents, brake early and gently before bends, give way to uphill traffic and larger vehicles, and never overtake near a bend or crest. Check brakes, tyres, coolant and fuel before you start the climb."
 hero:

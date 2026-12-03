@@ -4,7 +4,7 @@ description: "What the colours of dashboard warning lights mean, the most common
 topic: troubleshooting
 type: explainer
 published: 2026-12-03
-featured: false
+featured: true
 difficulty: "Anyone can check"
 quickAnswer: "Red means a serious fault: stop safely and do not carry on. Amber means something needs attention soon, so book a check. Green or blue lights simply show a system is on, such as headlights or high beam. All lights flash briefly at start-up, which is normal. A flashing amber light should be treated like red."
 tags: ["warning lights", "check engine light", "oil pressure", "dashboard symbols"]

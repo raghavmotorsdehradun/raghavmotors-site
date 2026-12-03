@@ -4,7 +4,7 @@ description: "A pre-monsoon checklist for Indian cars: tyres, wipers, brakes, li
 topic: care
 type: guide
 published: 2026-12-03
-featured: false
+featured: true
 difficulty: "Basic tools"
 quickAnswer: "Before the rains, check tyre tread and pressure, wiper blades, all lights, the brakes, the battery and its wiring, door and sunroof seals, and the cabin drain holes. On the road, slow down before puddles, never enter water you cannot judge, and if the engine stalls in water do not restart it."
 hero:

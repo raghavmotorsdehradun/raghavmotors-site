@@ -4,7 +4,7 @@ description: "Silent, clicking, slow cranking or cranking but not firing: what e
 topic: troubleshooting
 type: troubleshooting
 published: 2026-12-03
-featured: false
+featured: true
 difficulty: "Basic tools"
 quickAnswer: "Listen when you turn the key. Total silence or rapid clicking usually means a flat battery or loose terminals. Slow cranking points to a weak battery. A single click or a grinding noise points to the starter. If the engine cranks normally but will not fire, the problem is fuel, spark or a sensor, and needs a mechanic."
 hero:
