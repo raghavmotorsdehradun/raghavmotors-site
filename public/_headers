@@ -56,3 +56,7 @@
 # Service photos (Pexels licence, free for commercial use; see public/photos/CREDITS.txt). Rename the file to change a photo.
 /photos/*
   Cache-Control: public, max-age=2592000
+
+# Car guides photos (named by article slug; replace by renaming).
+/articles/img/*
+  Cache-Control: public, max-age=2592000

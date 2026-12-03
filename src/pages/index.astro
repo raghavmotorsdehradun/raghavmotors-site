@@ -27,6 +27,7 @@ import { delivery, services, story } from '../content/shop';
 import { googleRating } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
 import ServicePhoto from '../components/services/ServicePhoto.astro';
+import GuidesCarousel from '../components/articles/GuidesCarousel.astro';
 
 const data = getData();
 const [settings, tree, featuredList] = await Promise.all([
@@ -210,6 +211,8 @@ for (const x of services) {
       </div>
     </div>
   </section>
+
+  <GuidesCarousel />
 
   <div class="wrap hs last cv">
     <div class="rv-panel">

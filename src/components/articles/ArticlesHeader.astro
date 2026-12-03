@@ -1,0 +1,183 @@
+---
+/**
+ * Slim header of the car guides: logo + "Guides" (both link to the guides home), Topics menu (a <details>:
+ * works without JS), search button (opens a <dialog> with client-side search over /articles/search-index.json),
+ * "Visit the shop", and Call / WhatsApp from 1024px (the phone menu carries them below that).
+ */
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import CategoryArt from '../home/CategoryArt.astro';
+import ContactLink from '../ContactLink.astro';
+import { ARTICLE_TOPICS, TOPIC_ORDER } from '../../lib/articles';
+import { routes } from '../../lib/routes';
+import { displayPhone, telHref } from '../../lib/format';
+import { waHref } from '../../lib/whatsapp';
+import type { ShopSettings } from '../../lib/data/types';
+
+interface Props { settings: ShopSettings; topic?: string }
+const { settings: s, topic } = Astro.props;
+const WA = 'Hi Raghav Motors, I was reading your car guides and have a question: ';
+---
+<header class="ag-header">
+  <div class="ag-bar wrap">
+    <a class="ag-brand" href={routes.articles.home()} aria-label={`${s.shop_name} car guides, home`}>
+      <Logo variant="horizontal" name={s.shop_name} class="ag-logo" />
+      <span class="ag-brand-sep" aria-hidden="true"></span>
+      <span class="ag-brand-tag">Guides</span>
+    </a>
+    <div class="ag-tools">
+      <a class="ag-shop" href={routes.shop('/')}>Visit the shop <Icon name="arrow-up-right" size={15} /></a>
+      <button type="button" class="ag-icon" aria-label="Search the guides" data-ag-search-open aria-haspopup="dialog">
+        <Icon name="search" size={21} />
+      </button>
+      <a class="ag-call" href={telHref(s.phone)} data-tap="call" data-source="other" aria-label={`Call ${displayPhone(s.phone)}`}>
+        <Icon name="phone" size={16} stroke={1.8} /><span class="mono">{displayPhone(s.phone)}</span>
+      </a>
+      <a class="ag-wa" href={waHref(s.whatsapp, WA)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">
+        <Icon name="whatsapp" size={16} stroke={1.8} />WhatsApp
+      </a>
+      <details class="ag-menu" data-ag-menu>
+        <summary class="ag-icon ag-menu-btn" aria-label="Topics and menu">
+          <Icon name="menu" class="ag-i-open" />
+          <Icon name="close" class="ag-i-close" />
+          <span class="ag-menu-word">Topics <Icon name="chevron-down" size={16} /></span>
+        </summary>
+        <div class="ag-panel">
+          <nav class="wrap" aria-label="Guide topics">
+            <p class="eyebrow ag-panel-h">Topics</p>
+            <ul class="ag-topics" role="list">
+              {TOPIC_ORDER.map((t) => (
+                <li>
+                  <a href={routes.articles.topic(t)} aria-current={topic === t ? 'page' : undefined}>
+                    <CategoryArt slug={ARTICLE_TOPICS[t].art} size={40} class="ag-topic-art" />
+                    <span>{ARTICLE_TOPICS[t].name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="ag-panel-foot">
+              <a class="ag-panel-link" href={routes.articles.home()}>All guides <Icon name="arrow-right" size={17} /></a>
+              <a class="ag-panel-link" href={routes.shop('/')}>Visit the shop <Icon name="arrow-up-right" size={17} /></a>
+            </div>
+            <div class="ag-panel-actions">
+              <ContactLink channel="whatsapp" source="other" whatsapp={s.whatsapp} text={WA} />
+              <ContactLink channel="call" source="other" phone={s.phone} />
+            </div>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<dialog class="ag-search" data-ag-search aria-label="Search the guides" data-index={routes.articles.searchIndex}>
+  <div class="wrap ag-search-in">
+    <div class="ag-search-top">
+      <label for="ag-q" class="eyebrow">Search the guides</label>
+      <button type="button" class="ag-icon ag-search-close" aria-label="Close search" data-ag-search-close><Icon name="close" /></button>
+    </div>
+    <div class="ag-search-field">
+      <Icon name="search" size={22} />
+      <input id="ag-q" type="search" placeholder="Brake noise, battery, engine oil..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-ag-q />
+    </div>
+    <ul class="ag-results" role="list" data-ag-results hidden></ul>
+    <p class="ag-none" data-ag-none hidden>No guide found. Try another word, or <a href={routes.shop('/request')}>ask us</a>.</p>
+    <p class="sr-only" role="status" aria-live="polite" data-ag-status></p>
+    <div class="ag-search-pop" data-ag-pop>
+      <p class="eyebrow">Browse by topic</p>
+      <ul class="ag-chips" role="list">
+        {TOPIC_ORDER.map((t) => <li><a href={routes.articles.topic(t)}>{ARTICLE_TOPICS[t].name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Topics menu, search dialog. Tiny and dependency free; everything degrades to plain links.
+  // ---- menu: Escape / outside tap closes it; the page behind stays usable on desktop ----
+  const menu = document.querySelector<HTMLDetailsElement>('[data-ag-menu]');
+  if (menu) {
+    const summary = menu.querySelector<HTMLElement>('summary');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; summary?.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('toggle', () => document.documentElement.classList.toggle('ag-menu-open', menu.open));
+    addEventListener('pageshow', () => { menu.open = false; });
+  }
+
+  // ---- search ----
+  type Row = { t: string; d: string; g: string; k: string; u: string; hay?: string; title?: string };
+  const dlg = document.querySelector<HTMLDialogElement>('[data-ag-search]');
+  const openBtn = document.querySelector<HTMLElement>('[data-ag-search-open]');
+  if (dlg && openBtn && typeof dlg.showModal === 'function') {
+    const input = dlg.querySelector<HTMLInputElement>('[data-ag-q]')!;
+    const list = dlg.querySelector<HTMLUListElement>('[data-ag-results]')!;
+    const none = dlg.querySelector<HTMLElement>('[data-ag-none]')!;
+    const pop = dlg.querySelector<HTMLElement>('[data-ag-pop]')!;
+    const status = dlg.querySelector<HTMLElement>('[data-ag-status]')!;
+    let rows: Row[] | null = null;
+    let loading: Promise<void> | null = null;
+    const load = () => (loading ??= fetch(dlg.dataset.index!, { credentials: 'omit' })
+      .then((r) => r.json())
+      .then((j: Row[]) => { rows = j.map((r) => ({ ...r, title: r.t.toLowerCase(), hay: `${r.g} ${r.k}`.toLowerCase(), d: r.d })); })
+      .catch(() => { loading = null; }));
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+    const score = (r: Row, words: string[]) => {
+      let sc = 0;
+      const desc = r.d.toLowerCase();
+      for (const w of words) {
+        let hit = 0;
+        if (r.title!.startsWith(w) || r.title!.includes(' ' + w)) hit = 6; else if (r.title!.includes(w)) hit = 4;
+        if (r.hay!.includes(w)) hit = Math.max(hit, 3);
+        if (desc.includes(w)) hit = Math.max(hit, 1);
+        if (!hit) return 0; // every word must match somewhere
+        sc += hit;
+      }
+      return sc;
+    };
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    let active = -1;
+    const mark = (i: number) => {
+      const items = list.querySelectorAll<HTMLAnchorElement>('a');
+      items.forEach((a, n) => a.toggleAttribute('data-on', n === i));
+      active = i;
+    };
+    const run = () => {
+      const words = norm(input.value);
+      if (!words.length || !rows) {
+        list.hidden = true; none.hidden = true; pop.hidden = false; status.textContent = ''; list.innerHTML = ''; active = -1;
+        return;
+      }
+      const hits = rows.map((r) => ({ r, s: score(r, words) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 8);
+      pop.hidden = true;
+      list.hidden = hits.length === 0;
+      none.hidden = hits.length > 0;
+      list.innerHTML = hits.map(({ r }) => `<li><a href="${esc(r.u)}"><span class="ag-r-k">${esc(r.k)}</span><span class="ag-r-t">${esc(r.t)}</span></a></li>`).join('');
+      status.textContent = hits.length ? `${hits.length} guide${hits.length === 1 ? '' : 's'} found` : 'No guide found';
+      active = -1;
+    };
+    openBtn.addEventListener('click', () => {
+      dlg.showModal();
+      document.documentElement.classList.add('ag-menu-open');
+      input.focus();
+      void load().then(run);
+    });
+    const close = () => { if (dlg.open) dlg.close(); };
+    dlg.querySelector('[data-ag-search-close]')?.addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('ag-menu-open'); input.value = ''; run(); openBtn.focus(); });
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', (e) => {
+      const n = list.querySelectorAll('a').length;
+      if (e.key === 'ArrowDown' && n) { e.preventDefault(); mark((active + 1) % n); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); mark((active - 1 + n) % n); }
+      else if (e.key === 'Enter') {
+        const a = list.querySelectorAll<HTMLAnchorElement>('a')[Math.max(active, 0)];
+        if (a) { e.preventDefault(); location.href = a.href; }
+      }
+    });
+  }
+</script>

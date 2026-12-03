@@ -1,0 +1,56 @@
+---
+/** One topic of the car guides: intro and every article of the topic, newest first. */
+import ArticlesLayout from '../../../layouts/ArticlesLayout.astro';
+import ArticleCard from '../../../components/articles/ArticleCard.astro';
+import CategoryArt from '../../../components/home/CategoryArt.astro';
+import { ARTICLE_TOPICS, TOPIC_ORDER, byTopic, getArticles, guidesAbsolute, isTopic } from '../../../lib/articles';
+import { getData } from '../../../lib/data';
+import { routes } from '../../../lib/routes';
+
+export const prerender = false;
+const key = Astro.params.topic ?? '';
+if (!isTopic(key)) return Astro.rewrite('/404');
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+const topic = ARTICLE_TOPICS[key];
+const [settings, all] = await Promise.all([getData().getSettings(), getArticles()]);
+const list = byTopic(all, key);
+const sub = `/topic/${key}`;
+const crumbs = [
+  { name: 'Car guides', url: guidesAbsolute('') },
+  { name: topic.name, url: guidesAbsolute(sub) },
+];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+}];
+---
+<ArticlesLayout
+  settings={settings}
+  title={`${topic.name}: car guides`}
+  description={`${topic.blurb} Plain-English guides from Raghav Motors, Dehradun.`}
+  sub={sub}
+  topic={key}
+  noindex={list.length === 0}
+  jsonLd={ld}
+>
+  <div class="wrap ag-topic-hero">
+    <nav aria-label="Breadcrumb"><ol class="ag-crumbs"><li><a href={routes.articles.home()}>Car guides</a></li><li aria-current="page"><span>{topic.name}</span></li></ol></nav>
+    <div class="ag-topic-head">
+      <CategoryArt slug={topic.art} size={140} />
+      <h1>{topic.name}</h1>
+    </div>
+    <p>{topic.blurb}</p>
+    <ul class="ag-other" role="list" aria-label="Other topics">
+      {TOPIC_ORDER.filter((t) => byTopic(all, t).length > 0).map((t) => (
+        <li><a href={routes.articles.topic(t)} aria-current={t === key ? 'page' : undefined}>{ARTICLE_TOPICS[t].name}</a></li>
+      ))}
+    </ul>
+  </div>
+  <section class="wrap ag-section" aria-label={`${topic.name} guides`} style="padding-top: 40px">
+    {list.length > 0 ? (
+      <div class="ag-list">{list.map((a, i) => <ArticleCard article={a} variant="row" eager={i === 0} />)}</div>
+    ) : (
+      <p class="ag-empty">No guides in this topic yet. <a href={routes.articles.home()}>See all guides</a>.</p>
+    )}
+  </section>
+</ArticlesLayout>

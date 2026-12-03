@@ -1,0 +1,114 @@
+---
+/**
+ * Car guides hub: intro, featured guides, topic grid, "start from the symptom", latest list, jump-start pointer.
+ * Server-rendered and edge-cached like the shop pages (prerendering would skip the middleware: host-aware
+ * robots, the articles.<domain> rewrite and the security headers all live there).
+ */
+import ArticlesLayout from '../../layouts/ArticlesLayout.astro';
+import ArticleCard from '../../components/articles/ArticleCard.astro';
+import CategoryArt from '../../components/home/CategoryArt.astro';
+import Icon from '../../components/Icon.astro';
+import { ARTICLE_TOPICS, TOPIC_ORDER, byTopic, featured, getArticles } from '../../lib/articles';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+import { story } from '../../content/shop';
+
+const [settings, all] = await Promise.all([getData().getSettings(), getArticles()]);
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+
+const feat = featured(all, 5);
+const lead = feat[0];
+const side = feat.slice(1);
+const topics = TOPIC_ORDER.map((t) => ({ key: t, ...ARTICLE_TOPICS[t], count: byTopic(all, t).length })).filter((t) => t.count > 0);
+const symptoms = all.filter((a) => a.data.type === 'troubleshooting').sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 8);
+const latest = all.slice(0, 10);
+---
+<ArticlesLayout
+  settings={settings}
+  sub=""
+  description={`Plain-English car guides for Indian roads: brakes, battery, engine oil, cooling, tyres and more. ${story.short} Raghav Motors, Rajpur Road, Dehradun.`}
+>
+  <section class="ag-hero" data-ag-hero>
+    <div class="wrap ag-hero-in">
+      <div class="ag-hero-art" aria-hidden="true" data-parallax="0.1"><CategoryArt slug="brake-disc" size={520} /></div>
+      <p class="eyebrow">Car guides</p>
+      <h1>Car guides from Raghav Motors<span class="accent">,</span> Dehradun</h1>
+      <p class="ag-hero-lede">Straight answers on brakes, batteries, engine oil, cooling, tyres and the noises your car makes, written for Indian roads and the hills around Dehradun. {story.short}</p>
+      <div class="ag-hero-acts">
+        <button type="button" class="ag-search-cta" data-ag-search-open aria-haspopup="dialog"><Icon name="search" size={20} /> Search the guides</button>
+        <ul class="ag-stats" role="list">
+          <li><b>{all.length}</b> guides</li>
+          <li><b>{topics.length}</b> topics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {lead && (
+    <section class="wrap ag-section" aria-labelledby="h-feat">
+      <div class="ag-head"><h2 id="h-feat" class="ag-h2">Start here<span class="accent">.</span></h2></div>
+      <div class="ag-feat">
+        <ArticleCard article={lead} variant="lead" eager />
+        {side.length > 0 && <div class="ag-feat-side">{side.map((a) => <ArticleCard article={a} variant="tile" />)}</div>}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap ag-section" aria-labelledby="h-topics">
+    <div class="ag-head">
+      <div>
+        <h2 id="h-topics" class="ag-h2">Browse by topic<span class="accent">.</span></h2>
+      </div>
+    </div>
+    <ul class="ag-topic-grid" role="list">
+      {topics.map((t) => (
+        <li>
+          <a class="ag-tile" href={routes.articles.topic(t.key)} data-light>
+            <CategoryArt slug={t.art} size={84} class="ag-tile-art" />
+            <span class="ag-tile-n">{t.name}</span>
+            <span class="ag-tile-b">{t.blurb}</span>
+            <span class="ag-tile-c">{t.count} {t.count === 1 ? 'guide' : 'guides'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {symptoms.length > 0 && (
+    <section class="wrap ag-section" aria-labelledby="h-sym">
+      <div class="ag-head">
+        <div>
+          <h2 id="h-sym" class="ag-h2">Start from the symptom<span class="accent">.</span></h2>
+          <p class="ag-head-p">Something sounds, feels or smells wrong? Find the likely cause first.</p>
+        </div>
+        <a class="link-arrow" href={routes.articles.topic('troubleshooting')}>All troubleshooting <Icon name="arrow-right" size={18} /></a>
+      </div>
+      <ul class="ag-symptoms" role="list">
+        {symptoms.map((a) => <li><a href={routes.articles.article(a.id)}><span>{a.data.title}</span><Icon name="arrow-right" size={18} /></a></li>)}
+      </ul>
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section class="wrap ag-section" aria-labelledby="h-latest">
+      <div class="ag-head"><h2 id="h-latest" class="ag-h2">Latest guides<span class="accent">.</span></h2></div>
+      <div class="ag-list">
+        {latest.map((a) => <ArticleCard article={a} variant="row" />)}
+      </div>
+    </section>
+  )}
+
+  {all.length === 0 && (
+    <section class="wrap ag-section"><p class="ag-empty">The first guides are on their way. Meanwhile, ask us anything about your car on WhatsApp.</p></section>
+  )}
+
+  <section class="wrap ag-section ag-end" aria-labelledby="h-js">
+    <div class="ag-jump">
+      <div>
+        <h2 id="h-js">Car won't start at night?</h2>
+        <p>If the battery is flat and you need help right now, send us your location. We do jump starts day and night in Dehradun.</p>
+      </div>
+      <a class="btn-primary" href={routes.shop(routes.jumpStart)}>Jump start help <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+</ArticlesLayout>
