@@ -25,7 +25,7 @@ const steps = [
   showBar={false}
   settings={settings}
   title="Car parts for workshops and garages in Dehradun"
-  description={`Garages and workshops in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. We deliver in Dehradun and send to ${delivery.sentTo.slice(0, 4).join(', ')} and the hills. ${settings.supply_note}.`}
+  description={`Workshops and garages in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. Delivered across Dehradun; parts sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`}
 >
   <div class="wrap layout">
     <div class="intro">

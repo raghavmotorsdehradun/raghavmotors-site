@@ -41,7 +41,7 @@ const fill = <T,>(xs: T[]) => { const out: { x: T; first: boolean }[] = []; let 
 const biggest = [...list].sort((a, b) => b.count - a.count).slice(0, 4).map((b) => b.brand.name);
 const title = 'Car part brands in Dehradun';
 const description = list.length
-  ? `${list.length} car part brands at Raghav Motors, Rajpur Road, Dehradun, grouped by part: ${joinNames(groups.slice(0, 4).map((g) => g.cat.name.toLowerCase()))} and more. ${joinNames(biggest)}, genuine and company-approved makers.`
+  ? `${list.length} car part brands at Raghav Motors, Rajpur Road, Dehradun: ${joinNames(biggest)} and more, from budget to premium. See each brand's parts and the cars they fit.`
   : 'Car part brands at Raghav Motors, Rajpur Road, Dehradun.';
 ---
 <Base settings={settings} title={title} path={brandsPath} description={description}

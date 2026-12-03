@@ -20,7 +20,7 @@ import { googleRating } from '../../content/reviews';
 import { delivery } from '../../content/shop';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
 import { getData } from '../../lib/data';
-import { GENERAL_FIT, fitSummary, shortMake } from '../../lib/format';
+import { GENERAL_FIT, carFullName, fitSummary, shortMake } from '../../lib/format';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
 import { specRows } from '../../lib/specs';
 import { routes } from '../../lib/routes';
@@ -59,7 +59,10 @@ const specs = p ? specRows(p.specs) : [];
 const makers = p ? [...new Map(p.fitments.map((f) => [f.makeSlug, shortMake(f.make)])).entries()].sort((a, b) => a[1].localeCompare(b[1])) : [];
 const MAKERS_SHOWN = 6;
 // The part number may sit in the <title> (this is the product page); it tells apart parts with one name.
-const titleCore = p ? (p.partNumber && !p.name.toLowerCase().includes(p.partNumber.toLowerCase()) ? `${p.name} ${p.partNumber}` : p.name) : '';
+// A part with no part number gets the first car it is listed for instead ("... for Maruti Suzuki Swift"),
+// so parts that share a name (side or model variants) still get their own title and match "<part> for <car>" searches.
+const firstCar = p && !p.partNumber && !p.isUniversal ? p.fitments.find((f) => f.model) : undefined;
+const titleCore = p ? (p.partNumber && !p.name.toLowerCase().includes(p.partNumber.toLowerCase()) ? `${p.name} ${p.partNumber}` : firstCar ? `${p.name} for ${carFullName(firstCar.make, firstCar.model)}` : p.name) : '';
 // A short title that lacks the brand gets it in front (titles stay under about 65 characters with the shop name).
 const pageTitle = p && p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) && p.brand.length + titleCore.length < 46 ? `${p.brand} ${titleCore}` : titleCore;
 // A drawing stands in until the part has a photo: link previews and structured data use real photos only.

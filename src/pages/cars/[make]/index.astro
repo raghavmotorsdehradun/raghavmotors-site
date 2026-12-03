@@ -25,11 +25,18 @@ const models = make.models
   .filter((x) => x.n > 0)
   .sort((a, b) => b.n - a.n || a.i - b.i)
   .map(({ m, n }) => ({ name: m.name, href: routes.model(make.slug, m.slug), count: n, meta: years(m.year_from, m.year_to) || null }));
+// One line naming the best-stocked models: says what the page is about to people and search alike.
+const top = models.slice(0, 3).map((x) => x.name);
+const named = top.length > 1 ? `${top.slice(0, -1).join(', ')}${models.length > top.length ? ', ' : ' and '}${top[top.length - 1]}${models.length > top.length ? ' and more' : ''}` : top[0] ?? '';
+const intro = models.length ? `Parts for the ${make.name} ${named}, at our shop on Rajpur Road, Dehradun.` : null;
 ---
 <Base settings={settings} title={`${make.name} spare parts in Dehradun`}
-  description={`Choose your ${make.name} model to see the parts that fit it at Raghav Motors, Dehradun.`}
+  description={models.length
+    ? `${make.name} spare parts in Dehradun for the ${named}. Choose your model to see the parts that fit it, then ask Raghav Motors on WhatsApp.`
+    : `Tell Raghav Motors, Rajpur Road, Dehradun, your ${make.name} model and the part you need, and we'll reply on WhatsApp.`}
+  noindex={models.length === 0}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
-  <PageBand title={make.name} noCrumbs badge={makeBadge(make.slug)} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]} />
+  <PageBand title={make.name} text={intro} noCrumbs badge={makeBadge(make.slug)} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]} />
   <Steps label="Shop by car steps" steps={[{ label: 'Make', value: make.name, href: routes.cars }, { label: 'Model', current: true }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-models">
     <h2 id="h-models" class="t-eyebrow head">Choose your {make.name} model</h2>
