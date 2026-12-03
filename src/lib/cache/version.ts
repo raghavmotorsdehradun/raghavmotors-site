@@ -11,6 +11,12 @@
  *
  * No promise is shared between requests on purpose: workerd cancels continuations that belong to
  * another (finished) request, so each request that finds the value stale does its own small fetch.
+ *
+ * Stale-while-revalidate: once a good value is known, a request that finds it stale does not wait
+ * for Supabase. It answers with the value it has and hands the refresh to its own waitUntil (the
+ * `defer` argument; the middleware passes it), so no page view and no edge-cache hit ever waits on
+ * the RPC after the first one in an isolate. An admin save therefore shows at most ~30 s plus one
+ * request later, as before give or take that one request.
  */
 import { DB_ENABLED, SUPABASE_URL, supabaseKeyHeaders } from '../config';
 
@@ -40,20 +46,24 @@ async function fetchDbVersion(): Promise<string | null> {
   }
 }
 
+/** Keeps a promise running after the response is sent (the request's ctx.waitUntil). */
+export type Defer = (p: Promise<unknown>) => void;
+
 /** The catalogue part alone ('' when Supabase is not configured). */
-export async function catalogueVersion(): Promise<string> {
+export async function catalogueVersion(defer?: Defer): Promise<string> {
   if (!DB) return '';
   const now = Date.now();
   if (now - checkedAt >= FRESH_MS) {
     checkedAt = now; // other requests keep using the last value while this one asks
-    const v = await fetchDbVersion();
-    if (v) dbVersion = v;
+    const refresh = fetchDbVersion().then((v) => { if (v) dbVersion = v; });
+    if (dbVersion && defer) defer(refresh); // answer now with the last good value
+    else await refresh; // nothing good yet (cold isolate) or no waitUntil: wait for it
   }
   return dbVersion || `t${Math.floor(now / 60_000)}`;
 }
 
 /** Full site version: `<build id>` or `<build id>.<catalogue version>`. Safe in a URL and an ETag. */
-export async function siteVersion(): Promise<string> {
-  const c = await catalogueVersion();
+export async function siteVersion(defer?: Defer): Promise<string> {
+  const c = await catalogueVersion(defer);
   return c ? `${BUILD_ID}.${c}` : BUILD_ID;
 }
