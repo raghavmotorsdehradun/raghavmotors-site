@@ -71,6 +71,8 @@ const faqs: FaqItem[] = [
         <div class="fact"><dt class="sr-only">{x.label}</dt><dd><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</dd></div>
       ))}
     </dl>
+    {/* Stranded at night, one hand free: the call is on the first screen, before the form (the page has no bottom bar). */}
+    <ContactLink channel="call" source="jump_start" phone={settings.phone} class="top-call" />
   </div>
 
   <div class="wrap">
@@ -166,6 +168,8 @@ const faqs: FaqItem[] = [
      lit chips (panel gradient, soft shadow, lime icon). */
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 14px; }
   .head h1 { margin: 0; }
+  /* phones and tablets only: the desktop header already shows the number and the form fits one screen */
+  @media (min-width: 900px) { .head :global(.top-call) { display: none; } }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
   .fact dd {
     margin: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;

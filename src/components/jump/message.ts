@@ -7,6 +7,7 @@
  *   Location: https://maps.google.com/?q=30.316500,78.032200
  *   Battery: Exide, 3 years.
  * The location line has no closing full stop so a link is never followed by punctuation.
+ * With no location it reads "My location:" so the person can type it straight into WhatsApp.
  */
 export interface JumpFields {
   make: string;
@@ -46,5 +47,7 @@ export function jumpMessage(v: JumpFields): string {
   if (fuel) lines.push(`Fuel: ${fuel}.`);
   if (where) lines.push(`Location: ${where}`);
   if (battery) lines.push(`Battery: ${battery}.`);
+  // No place given: an open last line so the person types where they are (the shop needs it to come).
+  if (!where) lines.push('My location:');
   return lines.join('\n');
 }
