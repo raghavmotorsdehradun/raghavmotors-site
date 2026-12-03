@@ -72,8 +72,9 @@ const BRANDS: BrandRow[] = data.brands.map((name, i) => ({ id: `b-${slug(name)}`
 
 /* ---------- placeholder drawing until the product has a photo ---------- */
 const DRAWING: [RegExp, string][] = [
-  [/brake pad|brake shoe/i, 'brake-pads'], [/brake/i, 'brake-disc'], [/oil filter|fuel filter|other filter/i, 'oil-filter'],
-  [/air filter/i, 'air-filter'], [/cabin filter/i, 'cabin-filter'], [/headlight|tail light|lamp/i, 'headlamp'], [/fog/i, 'fog-lamp'],
+  // Only a drawing of the same kind of part: a caliper, hose or brake fluid gets the plain drawing, never a disc.
+  [/brake pad|brake shoe/i, 'brake-pads'], [/brake disc/i, 'brake-disc'], [/oil filter|fuel filter|other filter/i, 'oil-filter'],
+  [/air filter/i, 'air-filter'], [/cabin filter/i, 'cabin-filter'], [/fog/i, 'fog-lamp'], [/headlight|tail light|lamp/i, 'headlamp'],
   [/bulb/i, 'bulb'], [/shock|strut|spring/i, 'shock'], [/link|bush|joint|arm|rod|mount|steering|suspension/i, 'link'],
   [/batter/i, 'battery'], [/spark/i, 'spark-plug'], [/mat/i, 'floor-mat'], [/cover/i, 'body-cover'],
 ];
@@ -86,7 +87,10 @@ function drawing(sub: string): ImageRef {
 interface P {
   i: number;
   r: RawProduct;
+  /** Normalised words, with a space in front of each, so a typed word matches from the start of a word only. */
   text: string;
+  /** The same words run together, for typed words with digits ("5w30" finds "5W-30", "16inch" finds "16 inch"). */
+  squash: string;
   parts: string;
   models: Set<number>;
   anyCar: boolean;
@@ -103,14 +107,16 @@ const mkP = (r: RawProduct, i: number): P => {
   const cat = catById.get(sub.parent_id!)!;
   const cars = r[12].map((f) => `${MODELS[f[0]]!.makeName} ${MODELS[f[0]]!.name}`).join(' ');
   const pns = [r[5] ?? '', ...r[6], ...r[8].map((v) => v[1] ?? '')];
+  const words = ' ' + norm([r[2], data.brands[r[3]], sub.name, cat.name, cars, r[8].map((v) => v[0] ?? '').join(' '), pns.join(' '), `rm${1001 + i}`].join(' '));
   return {
     i,
     r,
-    text: norm([r[2], data.brands[r[3]], sub.name, cat.name, cars, r[8].map((v) => v[0] ?? '').join(' '), pns.join(' '), `rm${1001 + i}`].join(' ')),
+    text: words,
+    squash: words.replace(/ /g, ''),
     parts: normPart(pns.join(' ')),
     models: new Set(r[12].map((f) => f[0])),
     anyCar: (r[10] & 1) === 1,
-    name: norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
+    name: ' ' + norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
     photo: !!r[14] && r[14][2] === 0,
   };
 };
@@ -202,6 +208,24 @@ const KIND_WORDS: [string, string][] = [
   ['fan belt', 'Fan & Drive Belts'], ['belt', 'Belts & Pulleys'], ['timing belt', 'Timing Belts & Kits'], ['clutch', 'Clutch'],
   ['silencer', 'Silencers'], ['speaker', 'Speakers'], ['stereo', 'Music Systems'], ['music system', 'Music Systems'], ['polish', 'Cleaners & Polish'],
   ['shampoo', 'Cleaners & Polish'], ['accessories', 'Car Accessories'], ['accessory', 'Car Accessories'],
+  // How people in Dehradun type it: misspellings, run-together words and Hindi-English shop words.
+  ['break', 'Brakes'], ['break pad', 'Brake Pads'], ['break pads', 'Brake Pads'], ['brakepad', 'Brake Pads'], ['brakepads', 'Brake Pads'],
+  ['breakpad', 'Brake Pads'], ['breakpads', 'Brake Pads'], ['brake patti', 'Brake Pads'], ['break patti', 'Brake Pads'], ['break shoe', 'Brake Shoes'],
+  ['break disc', 'Brake Discs'], ['break oil', 'Brake Fluid'], ['brake liner', 'Brake Shoes'], ['disc brake', 'Brake Pads'],
+  ['headlight bulb', 'Bulbs'], ['headlamp bulb', 'Bulbs'], ['head light bulb', 'Bulbs'], ['head lamp bulb', 'Bulbs'],
+  ['dikki', 'Gas Springs'], ['diggi', 'Gas Springs'], ['dicky', 'Gas Springs'], ['dickey', 'Gas Springs'], ['dikki strut', 'Gas Springs'],
+  ['dicky strut', 'Gas Springs'], ['boot strut', 'Gas Springs'], ['hood strut', 'Gas Springs'], ['bonnet shocker', 'Gas Springs'], ['dikki shocker', 'Gas Springs'],
+  ['shockup', 'Shock Absorbers'], ['shock', 'Shock Absorbers'],
+  ['batri', 'Batteries'], ['battry', 'Batteries'], ['battary', 'Batteries'], ['bettery', 'Batteries'],
+  ['oil', 'Engine Oil'], ['mobil oil', 'Engine Oil'], ['coolent', 'Coolant'], ['antifreeze', 'Coolant'],
+  ['perfume', 'Air Fresheners'], ['air freshener', 'Air Fresheners'], ['freshener', 'Air Fresheners'], ['fragrance', 'Air Fresheners'],
+  ['sheesha', 'Side Mirrors'], ['shisha', 'Side Mirrors'], ['side glass', 'Side Mirrors'], ['rear view mirror', 'Side Mirrors'],
+  ['wiper blades', 'Wiper Blades'], ['vipar', 'Wiper Blades'], ['viper', 'Wiper Blades'], ['wipar', 'Wiper Blades'],
+  ['hooter', 'Horns'], ['pipe horn', 'Horns'], ['speakers', 'Speakers'], ['woofer', 'Amplifiers & Subwoofers'], ['subwoofer', 'Amplifiers & Subwoofers'],
+  ['amplifier', 'Amplifiers & Subwoofers'], ['car stereo', 'Music Systems'], ['android player', 'Music Systems'],
+  ['ac belt', 'Fan & Drive Belts'], ['clutch cable', 'Clutch Cables & Cylinders'],
+  ['link', 'Stabiliser Links'], ['links', 'Stabiliser Links'], ['tie rod end', 'Tie Rod Ends'], ['axle', 'Drive Shafts'],
+  ['relay', 'Relays, Switches & Fuses'], ['fuse', 'Relays, Switches & Fuses'], ['sensor', 'Sensors'], ['sensors', 'Sensors'],
 ];
 const KIND = new Map<string, CategoryRow>();
 function buildKind() {
@@ -214,16 +238,37 @@ function buildKind() {
 }
 buildKind();
 
+/** Brand names as typed ("bosch", "zip"), so a brand that is also a car nickname is read as the brand. */
+let BRAND_WORDS: Set<string> | null = null;
+let brandWordsFor = -1;
+function brandWords(): Set<string> {
+  if (!BRAND_WORDS || brandWordsFor !== data.brands.length) { BRAND_WORDS = new Set(data.brands.map(norm)); brandWordsFor = data.brands.length; }
+  return BRAND_WORDS;
+}
+
 interface Parsed {
   models: number[];
   makeId: string | null;
   kind: CategoryRow | null;
   rest: string[];
 }
-const STOP = new Set(['for', 'of', 'the', 'and', 'in', 'car', 'my', 'a', 'with', 'new', 'ka', 'ki', 'ke', 'liye', 'part', 'parts']);
+const STOP = new Set([
+  'for', 'of', 'the', 'and', 'in', 'car', 'cars', 'my', 'a', 'an', 'with', 'new', 'ka', 'ki', 'ke', 'liye', 'part', 'parts',
+  // what people add around the part: "swift brake pad price", "creta battery near me", "i20 wiper chahiye"
+  'price', 'prices', 'rate', 'rates', 'cost', 'buy', 'online', 'near', 'me', 'shop', 'store', 'dehradun', 'best', 'cheap',
+  'genuine', 'original', 'spare', 'spares', 'wala', 'wali', 'wale', 'chahiye', 'kya', 'hai', 'se',
+]);
+/** Units typed apart from their number ("45 ah", "1 ltr") are joined to it, as product names write them ("45Ah"). */
+const UNIT_WORDS = new Set(['ah', 'l', 'ltr', 'litre', 'liter', 'ml', 'w', 'v', 'mm', 'inch', 'kg', 'g']);
+const joinUnits = (toks: string[]) => toks.reduce<string[]>((out, t) => {
+  const prev = out[out.length - 1];
+  if (prev && /^\d+$/.test(prev) && UNIT_WORDS.has(t)) out[out.length - 1] = prev + t;
+  else out.push(t);
+  return out;
+}, []);
 
 function parse(q: string): Parsed {
-  const toks = norm(q).split(' ').filter(Boolean);
+  const toks = joinUnits(norm(q).split(' ').filter(Boolean));
   const used = toks.map(() => false);
   let makeId: string | null = null;
   toks.forEach((t, i) => {
@@ -242,6 +287,8 @@ function parse(q: string): Parsed {
       const inMake = makeId ? hit.filter((m) => MODELS[m]!.make_id === makeId) : hit;
       if (n === 1 && WEAK_ALONE.has(w[0]!) && inMake.length === hit.length && !makeId) continue;
       if (n === 1 && KIND.has(w[0]!)) continue;
+      // "zip" is the ZIP brand (692 filters) before it is a Tata Ace nickname, unless the make is typed too
+      if (n === 1 && !makeId && brandWords().has(w[0]!)) continue;
       const pick = inMake.length ? inMake : hit;
       for (const m of pick) if (!models.includes(m)) models.push(m);
       for (let k = i; k < i + n; k++) used[k] = true;
@@ -259,8 +306,20 @@ function parse(q: string): Parsed {
       }
     }
   }
-  const rest = toks.filter((t, i) => !used[i] && !STOP.has(t));
+  // A model year next to a car ("creta 2019 battery") says which car, not which part: it is not looked for in the part.
+  const rest = toks.filter((t, i) => !used[i] && !STOP.has(t) && !((models.length || makeId) && /^(19[89]\d|20[0-4]\d)$/.test(t)));
   return { models, makeId, kind, rest };
+}
+
+/**
+ * A typed word found in the product's words. Letters only: from the start of a word ("pad" finds "pads",
+ * "gas" no longer finds "Vegas"), and a plural also finds the singular ("pads" finds "pad").
+ * With digits: anywhere in the words run together, so "5w30", "16inch" and part-number pieces still find.
+ */
+function hasWord(text: string, squash: string | null, w: string): boolean {
+  if (/\d/.test(w)) return (squash ?? text.replace(/ /g, '')).includes(w);
+  if (text.includes(' ' + w)) return true;
+  return w.length > 3 && w.endsWith('s') && text.includes(' ' + w.slice(0, -1));
 }
 
 const inCat = (p: P, c: CategoryRow) => {
@@ -384,8 +443,8 @@ function runSearch(query: ProductQuery, q: string): P[] {
     if (exactPart) s += 100;
     else {
       if (pz.kind && !inCat(p, pz.kind)) continue;
-      if (!pz.rest.every((w) => p.text.includes(w))) continue;
-      if (pz.rest.length && pz.rest.every((w) => p.name.includes(w))) s += 3;
+      if (!pz.rest.every((w) => hasWord(p.text, p.squash, w))) continue;
+      if (pz.rest.length && pz.rest.every((w) => hasWord(p.name, null, w))) s += 3;
     }
     if (modelParam !== undefined) {
       // a car page: only parts linked to that car

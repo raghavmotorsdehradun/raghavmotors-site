@@ -71,8 +71,8 @@ if (input && list) {
         cache.set(key, j);
         if (cache.size > 50) cache.delete(cache.keys().next().value!);
       }
+      if (input.value.trim() !== q) return; // typed on meanwhile: keep the list that matches the box
       items = j.items;
-      if (input.value.trim() !== q) return;
       render(q, j.more || j.items.length > 0);
     } catch { /* aborted or offline: the plain form still works */ }
   };

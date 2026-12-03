@@ -24,7 +24,8 @@ export function Ic({ n, size = 20 }: { n: PeIcon; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: PATHS[n] }} />;
 }
 
-export function Card({ id, title, summary, open, onToggle, children }: { id: string; title: string; summary?: string; open: boolean; onToggle: () => void; children: ComponentChildren }) {
+/** keepMounted: the body stays in the page while closed (hidden), so its state survives a collapse (Photos keeps its queue). */
+export function Card({ id, title, summary, open, onToggle, children, keepMounted }: { id: string; title: string; summary?: string; open: boolean; onToggle: () => void; children: ComponentChildren; keepMounted?: boolean }) {
   return (
     <section class={'pe-card' + (open ? ' is-open' : '')} id={`pe-${id}`}>
       <h2>
@@ -34,7 +35,7 @@ export function Card({ id, title, summary, open, onToggle, children }: { id: str
           <span class="pe-card-chev"><Ic n="chevron" size={20} /></span>
         </button>
       </h2>
-      {open && <div class="pe-card-body" id={`pe-${id}-body`}>{children}</div>}
+      {(open || keepMounted) && <div class="pe-card-body" id={`pe-${id}-body`} hidden={!open}>{children}</div>}
     </section>
   );
 }

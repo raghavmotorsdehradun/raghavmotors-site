@@ -25,7 +25,7 @@ const steps = [
   showBar={false}
   settings={settings}
   title="Car parts for workshops and garages in Dehradun"
-  description={`Garages and workshops in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. We deliver in Dehradun and send to ${delivery.sentTo.slice(0, 4).join(', ')} and the hills. ${settings.supply_note}.`}
+  description={`Workshops and garages in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. Delivered across Dehradun; parts sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`}
 >
   <div class="wrap layout">
     <div class="intro">
@@ -61,7 +61,7 @@ const steps = [
         </section>
       )}
     </div>
-    <form class="cta" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-message={MESSAGE}>
+    <form class="cta" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-intro={INTRO} data-message={MESSAGE}>
       <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
       <p class="status" data-send-status role="status" aria-live="polite"></p>
       <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">

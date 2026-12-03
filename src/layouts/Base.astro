@@ -17,6 +17,7 @@ import CarDialog from '../components/car/CarDialog.astro';
 import { absoluteUrl, isIndexable } from '../lib/config';
 import { shortAddress } from '../lib/format';
 import JsonLd from '../components/seo/JsonLd.astro';
+import { clip } from '../components/seo/meta';
 import { businessSchema, websiteSchema } from '../components/seo/schema';
 import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
@@ -54,7 +55,7 @@ interface Props {
 const {
   settings,
   title,
-  description = `${settings.shop_name}, ${shortAddress(settings)}, Dehradun. Car parts, accessories and batteries. ${settings.hours_text}.`,
+  description: rawDescription = `${settings.shop_name}, ${shortAddress(settings)}, Dehradun. Car parts, accessories and batteries. ${settings.hours_text}.`,
   path = Astro.url.pathname,
   ogImage = '/og-default.png',
   ogType = 'website',
@@ -71,7 +72,12 @@ const {
   footerFacts = true,
   showBar = true,
 } = Astro.props;
-const fullTitle = title ? `${title} | ${settings.shop_name}` : `${settings.shop_name}, car parts in Dehradun`;
+// Search results show about 60 characters of a title and 155 of a description. A title that is already
+// long (most often a part name with its part number) drops the " | Raghav Motors" ending rather than
+// losing its own words: search engines show the site name on their own line anyway (WebSite schema).
+const suffixed = title ? `${title} | ${settings.shop_name}` : '';
+const fullTitle = !title ? `${settings.shop_name}, car parts in Dehradun` : suffixed.length > 70 ? title : suffixed;
+const description = clip(rawDescription, 158);
 const isNotFound = Astro.response.status === 404;
 // one canonical per page: no trailing slash (except the home page), none at all on a 404
 const canonical = absoluteUrl(path.length > 1 ? path.replace(/\/+$/, '') : path);
@@ -82,7 +88,7 @@ const ogAlt = ogImageAlt ?? (isDefaultOg ? `${settings.shop_name}, car parts in 
 // Only the real domain with PUBLIC_INDEXABLE=true is indexable; the workers.dev preview never is.
 // Filtered or empty pages on the real domain: noindex but follow, so crawlers still reach the parts they link to.
 const indexableHost = isIndexable(Astro.url);
-const robots = !indexableHost ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+const robots = !indexableHost ? 'noindex, nofollow' : noindex || isNotFound ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
 // Site version on <html data-v>: browser-side caches (scripts/my-car.ts car list) are valid only for it.
 const version = await siteVersion();
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -174,7 +180,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         });
       })(document, window);
     </script>
-    {!noindex && <JsonLd data={[businessSchema(settings), ...(Astro.url.pathname === '/' ? [websiteSchema(settings)] : []), ...extra]} />}
+    {!noindex && !isNotFound && <JsonLd data={[businessSchema(settings), ...(Astro.url.pathname === '/' ? [websiteSchema(settings)] : []), ...extra]} />}
     <slot name="head" />
   </head>
   <body class:list={[{ 'no-bar': !showBar }]}>

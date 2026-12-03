@@ -101,7 +101,7 @@ export function Basics({ d, set, catalogue, extraBrands, addBrand, errors }: Pro
           items={subsShown.map((c) => ({ value: c.id, label: c.name, tag: c.hidden ? 'Hidden' : undefined }))} value={d.categoryId}
           onClose={() => setSheet(null)}
           onPick={(v) => { set({ categoryId: v }); setPickedTop(null); setSheet(null); }}
-          empty="No subcategories here yet. Add one under Lists."
+          empty="No subcategories here yet. Add one in More, Categories."
         />
       )}
     </div>

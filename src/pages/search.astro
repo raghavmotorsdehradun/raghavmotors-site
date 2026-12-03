@@ -35,7 +35,22 @@ const carKey = car ? modelKey(makes, car.make, car.model) : null;
 // "swift brake pads": the search already favours Swift parts; remember Swift as the visitor's car too.
 const namedId = !car && q && data.carInQuery ? data.carInQuery(q) : null;
 const named = namedId ? makes.flatMap((make) => make.models.filter((m) => m.id === namedId).map((model) => ({ make, model })))[0] ?? null : null;
-const hasQuery = q.length > 0 || !!(cat || picked.length || car || sizes.length);
+// Only a car typed ("swift", "maruti swift", "hyundai"): its own page, with its parts by category, beats a
+// flat list of every part linked to it. Words with the car ("swift brake pad") stay a search.
+const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const onlyFilters = !sp.get('category') && !sp.get('brand') && !sp.get('model') && !sp.get('size') && !sp.get('page');
+if (q && onlyFilters) {
+  const nq = words(q);
+  const squash = (s: string) => s.replace(/ /g, '');
+  if (named) {
+    const makeWords = new Set([...words(named.make.name).split(' '), 'maruti', 'suzuki', 'vw', 'mercedes', 'benz']);
+    const left = nq.split(' ').filter((w) => !makeWords.has(w)).join(' ');
+    if (left && squash(left) === squash(words(named.model.name))) return Astro.redirect(routes.model(named.make.slug, named.model.slug), 302);
+  }
+  const make = makes.find((m) => m.models.length > 0 && (words(m.name) === nq || (nq.length > 3 && words(m.name).split(' ').includes(nq))));
+  if (make) return Astro.redirect(routes.make(make.slug), 302);
+}
+const hasQuery = q.length > 0 ||!!(cat || picked.length || car || sizes.length);
 
 const base = { q, categoryId: cat?.id ?? null, brandIds: picked.map((b) => b.id), modelId: car?.model.id ?? null, sizes };
 const [res, facets] = hasQuery && !badFilter
@@ -88,6 +103,8 @@ const noResults = hasQuery && items.length === 0;
 const heading = q ? `Results for “${q}”` : 'Parts';
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 // Header and bottom-bar WhatsApp carry what was searched (and the car), so the shop need not ask.
+// "jump start", "battery dead", "car not starting": point to the jump-start help as well as to parts.
+const jumpAsk = /\b(jump|jumpstart|booster|dead|discharged?|not start\w*|won'?t start|no start|self nahi|stuck|stranded|tow\w*)\b/i.test(q);
 const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, typed: true }) : undefined;
 ---
 <Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number or car." noindex barText={barText}>
@@ -110,6 +127,9 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
       count={noResults ? null : countText}
       active={active}
     >
+      {jumpAsk && (
+        <a class="row-link jump" href={routes.jumpStart}><span>Car won't start? Jump start help, 24x7 across Dehradun</span><Icon name="arrow-right" size={18} class="arrow" /></a>
+      )}
       {!noResults && (
         <>
           <ResultGrid items={shown} settings={settings} car={lead} label="Search results" />
@@ -160,5 +180,6 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
   .tips a { color: var(--text); }
   .cats { margin: 0; padding: 0; list-style: none; border-top: var(--rule); max-width: 720px; }
   .end { padding-top: 40px; }
+  .jump { max-width: 720px; margin-bottom: 24px; border-top: var(--rule); border-bottom: var(--rule); color: var(--accent); }
   @media (min-width: 768px) { .top { padding-top: 48px; padding-bottom: 24px; } .end { padding-top: 56px; } }
 </style>

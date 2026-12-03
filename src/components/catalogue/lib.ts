@@ -110,7 +110,10 @@ export const isSearchable = (q: string) => /[a-z0-9]/i.test(q);
 
 /** "/categories/" -> "/categories" (with the query kept), so one URL has one address; null when already clean. */
 export function withoutTrailingSlash(url: URL): string | null {
-  return url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.replace(/\/+$/, '') + url.search : null;
+  // Slugs are lower case: "/category/Brakes" (typed, or a link written by hand) goes to "/category/brakes", not to a 404.
+  let path = url.pathname.toLowerCase();
+  if (path.length > 1 && path.endsWith('/')) path = path.replace(/\/+$/, '') || '/';
+  return path !== url.pathname ? path + url.search : null;
 }
 
 /**
