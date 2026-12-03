@@ -69,3 +69,12 @@ export function brandLogoFor(slug: string): (BrandLogo & { file: string }) | nul
   const b = from ? brandLogos.find((x) => x.slug === from) : undefined;
   return b ? { ...b, file: b.slug } : null;
 }
+
+/** Brand fame order for lists (the ticker's curated best-known-first order, then the extra logos); unknown brands last. */
+export function brandRank(slug: string): number {
+  const i = [...brandLogos, ...extraLogos].findIndex((b) => b.slug === slug);
+  if (i >= 0) return i;
+  const from = borrowed[slug];
+  const j = from ? brandLogos.findIndex((b) => b.slug === from) : -1;
+  return j >= 0 ? j + 0.5 : 999;
+}
