@@ -88,7 +88,8 @@ const handle = defineMiddleware(async (ctx, next) => {
     return res;
   }
 
-  const version = await siteVersion();
+  const waiter = (ctx.locals as unknown as { runtime?: { ctx?: WaitUntil } }).runtime?.ctx;
+  const version = await siteVersion(waiter ? (p) => waiter.waitUntil(p) : undefined);
   const etag = `W/"${version}"`;
   const cache = edgeCache();
   const key = cacheKey(ctx.url, version);
@@ -130,8 +131,7 @@ const handle = defineMiddleware(async (ctx, next) => {
     copy.headers.set('Cache-Control', EDGE_TTL);
     copy.headers.delete('X-Edge-Cache');
     const put = cache.put(key, copy).catch(() => {});
-    const wait = (ctx.locals as unknown as { runtime?: { ctx?: WaitUntil } }).runtime?.ctx;
-    if (wait) wait.waitUntil(put);
+    if (waiter) waiter.waitUntil(put);
     else await put;
   }
   return res;
