@@ -22,6 +22,8 @@ function fillStrips() {
     if (none) none.hidden = !!car;
     const name = el.querySelector<HTMLElement>('[data-mc-name]');
     if (name && car) name.textContent = carLabel(car);
+    // the accessible name starts with the words on the button (WCAG 2.5.3 label in name)
+    if (car) has?.setAttribute('aria-label', `My car ${carLabel(car)}. Change`);
     // product page: the label says whether the part is listed for the car ("Fits" / "Not listed for")
     const k = el.querySelector<HTMLElement>('[data-mc-k]');
     const box = document.querySelector<HTMLElement>('[data-wa-car]');
@@ -34,7 +36,7 @@ function fillStrips() {
       k.classList.add('fitk');
       // the fit word takes room on the line, so the name is the model only ("Fits Swift")
       if (name) name.textContent = carLabel(car, true);
-      el.querySelector('[data-mc-has]')?.setAttribute('aria-label', ok ? `Fits my car, ${carLabel(car)}. Change` : `Not listed for my car, ${carLabel(car)}. Ask us to check. Change`);
+      has?.setAttribute('aria-label', ok ? `Fits ${carLabel(car, true)}, my car. Change` : `Not listed for ${carLabel(car, true)}, my car. Ask us to check. Change`);
     }
     // listings: one tap shows the parts for the remembered car (unless the page is already for it)
     const show = el.querySelector<HTMLAnchorElement>('[data-mc-show]');

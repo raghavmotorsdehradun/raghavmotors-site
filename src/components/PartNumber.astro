@@ -7,7 +7,7 @@ interface Props { value: string | null; variant?: 'chip' | 'box' | 'inline'; lab
 const { value, variant = 'inline', label = true } = Astro.props;
 ---
 {value && (variant === 'chip' ? (
-  <button type="button" class="pn-chip" data-copy={value} aria-label={`Part number ${value}. Copy`}>
+  <button type="button" class="pn-chip" data-copy={value} aria-label={`Part no. ${value}. Copy`}>
     <span class="k">Part no.</span>
     <span class="v mono">{value}</span>
     <span class="ico" aria-hidden="true"><Icon name="copy" size={15} /></span>

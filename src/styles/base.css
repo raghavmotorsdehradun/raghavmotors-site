@@ -7,6 +7,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 8px);
+  /* keyboard focus scrolled into view stops above the fixed Call / WhatsApp bar (WCAG 2.4.11) */
+  scroll-padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 8px);
   background: var(--bg);
 }
 body {

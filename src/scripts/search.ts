@@ -8,6 +8,7 @@ interface Item { name: string; slug: string; meta: string; thumb: string | null 
 
 const input = document.querySelector<HTMLInputElement>('[data-search-input]');
 const list = document.querySelector<HTMLUListElement>('[data-search-list]');
+const status = document.querySelector<HTMLElement>('[data-search-status]');
 if (input && list) {
   const form = input.form!;
   let items: Item[] = [];
@@ -20,8 +21,9 @@ if (input && list) {
   const setOpen = (o: boolean) => { list.hidden = !o; input.setAttribute('aria-expanded', String(o)); if (!o) { active = -1; input.removeAttribute('aria-activedescendant'); } };
   const mark = (i: number) => {
     active = i;
-    [...list.children].forEach((li, n) => { li.setAttribute('aria-selected', String(n === i)); });
-    if (i >= 0) { input.setAttribute('aria-activedescendant', list.children[i]!.id); list.children[i]!.scrollIntoView({ block: 'nearest' }); }
+    // role=option sits on the link (the <li> is presentational): no focusable element inside an option
+    [...list.children].forEach((li, n) => { li.classList.toggle('is-active', n === i); li.firstElementChild?.setAttribute('aria-selected', String(n === i)); });
+    if (i >= 0) { input.setAttribute('aria-activedescendant', list.children[i]!.firstElementChild!.id); list.children[i]!.scrollIntoView({ block: 'nearest' }); }
     else input.removeAttribute('aria-activedescendant');
   };
 
@@ -29,24 +31,30 @@ if (input && list) {
     list.replaceChildren();
     items.forEach((it, i) => {
       const li = document.createElement('li');
-      li.id = `sg-${i}`; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      li.setAttribute('role', 'none');
       const a = document.createElement('a');
+      a.id = `sg-${i}`; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
       a.href = routes.product(it.slug); a.tabIndex = -1;
       const n = document.createElement('span'); n.className = 'sg-name'; n.textContent = it.name;
       const m = document.createElement('span'); m.className = 'sg-meta'; m.textContent = it.meta;
       a.append(n, m); li.append(a); list.append(li);
     });
     const all = document.createElement('li');
-    all.id = 'sg-all'; all.setAttribute('role', 'option'); all.setAttribute('aria-selected', 'false');
+    all.setAttribute('role', 'none');
     const a = document.createElement('a'); a.href = routes.search(q); a.tabIndex = -1; a.className = 'sg-all';
+    a.id = 'sg-all'; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
     a.textContent = more ? `See all results for “${q}”` : `Search for “${q}”`;
     all.append(a); list.append(all);
     setOpen(true);
+    // screen readers hear that suggestions arrived (same words as the header search overlay)
+    if (status) status.textContent = items.length
+      ? `${items.length} suggestion${items.length === 1 ? '' : 's'}. Use the up and down arrow keys.`
+      : `No suggestions for ${q}. Press Enter to search.`;
   };
 
   const run = async () => {
     const q = input.value.trim();
-    if (q.length < 2) { setOpen(false); return; }
+    if (q.length < 2) { setOpen(false); if (status) status.textContent = ''; return; }
     ctl?.abort(); ctl = new AbortController();
     const sp = new URLSearchParams({ q });
     const model = new FormData(form).get('model');

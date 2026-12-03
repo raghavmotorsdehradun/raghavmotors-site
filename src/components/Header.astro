@@ -533,8 +533,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   .sd-list :global(li) { border-top: var(--rule); }
   .sd-list :global(li:first-child) { border-top: 0; }
   .sd-list :global(a) { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 2px; min-height: var(--target); text-decoration: none; color: var(--text); }
-  .sd-list :global(li[aria-selected='true']) { background: var(--surface-3); box-shadow: inset 3px 0 0 var(--accent); }
-  .sd-list :global(li[aria-selected='true'] a) { padding-left: 12px; }
+  .sd-list :global(li.is-active) { background: var(--surface-3); box-shadow: inset 3px 0 0 var(--accent); }
+  .sd-list :global(li.is-active a) { padding-left: 12px; }
   .sd-list :global(.sg-name) { font-size: 16px; font-weight: 500; letter-spacing: -0.15px; }
   .sd-list :global(.sg-meta) { font-size: 13px; color: var(--text-muted); }
   .sd-list :global(.sg-all) { font-size: 15px; font-weight: 500; }

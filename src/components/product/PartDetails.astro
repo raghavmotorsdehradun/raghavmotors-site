@@ -58,7 +58,7 @@ const first = tabs[0]?.id;
         {p.description && <p class="desc">{p.description}</p>}
         {specs.length > 0 && (
           <div class="specbox">
-            <h3 class="t-label sub">Specifications</h3>
+            <h2 class="t-label sub">Specifications</h2>
             <dl class="specs">
               {specs.map((r) => <div data-spec={r.key}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
             </dl>

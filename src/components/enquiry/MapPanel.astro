@@ -6,7 +6,7 @@ import type { ShopSettings } from '../../lib/data/types';
 interface Props { settings: ShopSettings }
 const { settings: s } = Astro.props;
 ---
-<a class="map" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${s.address}, open ${s.shop_name} in Google Maps`}>
+<a class="map" href={mapsHref(s)} target="_blank" rel="noopener" aria-label={`${s.shop_name}. Open in maps: ${s.address}`}>
   <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <g fill="none" stroke="#2b2a28" stroke-linecap="square">
       <path d="M-10 150 L410 118" stroke-width="14" />
