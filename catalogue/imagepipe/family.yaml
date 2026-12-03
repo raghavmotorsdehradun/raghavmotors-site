@@ -181,3 +181,53 @@ families:
   url: imagepipe/raw/gabriel/tre.png
   page: https://www.anandgroupindia.com/wp-content/uploads/2025/09/GIL-All-Products-Catalogue-Jun25_compressed.pdf
   shows: Gabriel tie rod end, white background (catalogue photo, 334 px)
+- brand: Gabriel
+  subcategories:
+  - Ball Joints
+  url: https://gabrielaftermarket.com/images/AM-BJ361003P_1.webp
+  page: https://gabrielaftermarket.com/4wheeler/suspension-parts-scd-3-29
+  shows: Gabriel ball joint (studio photo, white background) with its circlip; Gabriel's own photo of item AM-BJ361003P; no
+    price, no other brand
+  size:
+  - 1500
+  - 1500
+- brand: Gabriel
+  subcategories:
+  - Mounts
+  url: https://gabrielaftermarket.com/images/AM-G101117-1_1.webp
+  page: https://gabrielaftermarket.com/4wheeler/bushkits-scd-3-18
+  shows: Gabriel front strut top mount (rubber, Gabriel 01/26 mark visible), white background; Gabriel's own photo of item
+    AM-G101117-1; no price, no other brand
+  size:
+  - 1500
+  - 1500
+- brand: Gabriel
+  subcategories:
+  - Gas Springs
+  url: https://gabrielaftermarket.com/images/AM-G81631_1.webp
+  page: https://gabrielaftermarket.com/4wheeler/gas-springs-scd-3-23
+  shows: Gabriel gas spring, single unit, white background, label text not legible; Gabriel's own photo of item AM-G81631;
+    no price, no other brand
+  size:
+  - 1500
+  - 1500
+- brand: Gabriel
+  subcategories:
+  - Drive Shafts
+  url: https://gabrielaftermarket.com/images/AM-DS362009_1.webp
+  page: https://gabrielaftermarket.com/4wheeler/drive-shaft-scd-3-22
+  shows: Gabriel drive shaft (CV axle) assembly, single unit, white background; Gabriel's own photo of item AM-DS362009; no
+    price, no other brand
+  size:
+  - 1500
+  - 1500
+- brand: Gabriel
+  subcategories:
+  - Bushes
+  url: https://gabrielaftermarket.com/images/AM-G105161_1.webp
+  page: https://gabrielaftermarket.com/4wheeler/suspension-bushkit-scd-3-28
+  shows: Gabriel suspension bush, single large rubber/metal bush, white background; Gabriel's own photo of item AM-G105161;
+    no price, no other brand
+  size:
+  - 1500
+  - 1500

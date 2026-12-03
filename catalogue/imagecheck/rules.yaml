@@ -23,7 +23,7 @@ brand_sources:
   Mobil: [www.mobil.co.in/]
   Optibelt: [mediaplus3.optibelt.com/]
   Philips: [images.philips.com/]
-  Gabriel: [imagepipe/raw/gabriel/]
+  Gabriel: [imagepipe/raw/gabriel/, gabrielaftermarket.com/, www.gabrielaftermarket.com/]
   Osram: [look.ams-osram.com/]
   NGK: [ngk.com.au/wp-content/]
   Hella: [www.hella.com/techworld/]
@@ -34,7 +34,7 @@ brand_sources:
   Lumax: [cache/groupa/lumax/, imagepipe/raw/lumax/]
   Liqui Moly: [cache/liquimoly/, www.liqui-moly.com/media/]
   # family images (one official brand photo per product type)
-  Bosch: [www.boschaftermarket.com/]
+  Bosch: [www.boschaftermarket.com/, ap.boschaftermarket.com/, imagepipe/raw/bosch/]
   Valeo: [assets-valeo.keepeek.com/]
   Motul: [azupim01.motul.com/]
   Champion: [www.championautoparts.com/]

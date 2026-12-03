@@ -237,7 +237,7 @@ def main(argv=None) -> int:
         if not keys:
             reject.append("no live product uses this photo")
         house = set(brands)
-        if len(brands) > 1:
+        if len(brands) > 1 and not a.get("generic"):   # an unbranded type photo may serve several brands
             base = brands[0]
             fam = {base, *RULES["same_house"].get(base, [])}
             if not set(brands) <= fam:
@@ -280,7 +280,7 @@ def main(argv=None) -> int:
     # --- the same picture under two brands is never allowed
     for h, aids in by_hash.items():
         bs = {b for x in aids for b in review[x]["brands"]}
-        if len(aids) > 1 and len(bs) > 1 and not any(bs <= {b, *RULES["same_house"].get(b, [])} for b in bs):
+        if len(aids) > 1 and len(bs) > 1 and not all(assets[x].get("generic") for x in aids) and not any(bs <= {b, *RULES["same_house"].get(b, [])} for b in bs):
             for x in aids:
                 if review[x]["verdict"] != "reject":
                     review[x]["verdict"] = "reject"
