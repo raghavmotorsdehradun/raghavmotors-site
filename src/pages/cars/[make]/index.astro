@@ -9,6 +9,7 @@ import Steps from '../../../components/catalogue/Steps.astro';
 import PickGrid from '../../../components/catalogue/PickGrid.astro';
 import RequestBox from '../../../components/catalogue/RequestBox.astro';
 import { getData } from '../../../lib/data';
+import { makeBadge } from '../../../content/make-logos';
 import { routes } from '../../../lib/routes';
 import { breadcrumbSchema } from '../../../components/seo/schema';
 import { withoutTrailingSlash } from '../../../components/catalogue/lib';
@@ -28,7 +29,7 @@ const models = make.models
 <Base settings={settings} title={`${make.name} spare parts in Dehradun`}
   description={`Choose your ${make.name} model to see the parts that fit it at Raghav Motors, Dehradun.`}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
-  <PageBand title={make.name} eyebrow="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
+  <PageBand title={make.name} eyebrow="Shop by car" badge={makeBadge(make.slug)} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]}
     text={`Which ${make.name} do you drive?`} />
   <Steps label="Shop by car steps" steps={[{ label: 'Make', value: make.name, href: routes.cars }, { label: 'Model', current: true }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-models">

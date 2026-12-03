@@ -14,17 +14,33 @@ interface Props {
   /** Small label above the title, e.g. "Shop by car". */
   eyebrow?: string;
   tall?: boolean;
+  /** Car maker: its large chrome badge stands on the right of the band (src/content/make-logos.ts). */
+  badge?: MakeBadge | null;
 }
-const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
+import { badgeSize, type MakeBadge } from '../../content/make-logos';
+const { title, crumbs, text, art, eyebrow, tall = false, badge } = Astro.props;
+const bz = badge ? badgeSize(badge, 2.4) : null;
 ---
-<section class:list={['band', { tall, 'has-art': !!art }]}>
+<section class:list={['band', { tall, 'has-art': !!art && !badge, 'has-badge': !!badge }]}>
   <div class="wrap inner">
     <Crumbs items={crumbs} />
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="t-page">{title}</h1>
     {text && <p class="text">{text}</p>}
   </div>
-  {art && <img class="art" src={art} alt="" width="440" height="440" decoding="async" data-parallax="0.14" data-parallax-rotate="0.025" />}
+  {badge && bz && (
+    <div class="mk" aria-hidden="true" style={`--bw:${bz.w};--bh:${bz.h}`}>
+      <div class="mk-par" data-parallax="0.06">
+        <div class="mk-float">
+          <div class="mk-in">
+            <img class="mk-img" src={badge.srcXl} alt="" width={badge.xw} height={badge.xh} decoding="async" fetchpriority="high" />
+            <span class="mk-glint" style={`-webkit-mask-image:url(${badge.srcXl});mask-image:url(${badge.srcXl})`}></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+  {!badge && art && <img class="art" src={art} alt="" width="440" height="440" decoding="async" data-parallax="0.14" data-parallax-rotate="0.025" />}
 </section>
 <style>
   .band {
@@ -51,13 +67,53 @@ const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
   }
   @keyframes art-in { from { transform: translateX(56px) rotate(24deg); } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
+  /* ---- car maker badge: rises and turns in, floats gently, a light glint crosses it now and then ---- */
+  .has-badge h1 { max-width: 62%; }
+  .has-badge .text { max-width: 58%; }
+  .mk {
+    --box: 60px; position: absolute; z-index: 0; right: var(--gutter, 16px); top: 50%; margin-top: 4px;
+    width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 40%;
+    transform: translateY(-50%); perspective: 700px; pointer-events: none;
+  }
+  .mk::before { /* lime spotlight behind the badge */
+    content: ''; position: absolute; left: 50%; top: 50%; width: 260%; height: 260%; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(212, 245, 66, 0.15), rgba(242, 240, 235, 0.05) 45%, transparent 75%);
+  }
+  .mk::after { /* floor shadow */
+    content: ''; position: absolute; left: 8%; right: 8%; bottom: -18%; height: 14%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+    animation: mk-shadow 6s ease-in-out 1.3s infinite;
+  }
+  .mk-par, .mk-float, .mk-in { position: relative; width: 100%; height: 100%; }
+  .mk-float { animation: mk-float 6s ease-in-out 1.3s infinite; }
+  .mk-in { transform-style: preserve-3d; animation: mk-in 1.3s var(--ease-expo) 120ms backwards; }
+  .mk-img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+  .mk-glint {
+    position: absolute; inset: 0; overflow: hidden;
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .mk-glint::before {
+    content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 250, 0.75) 50%, transparent 80%);
+    transform: translateX(-120%); animation: mk-glint 7s var(--ease-out) 1.4s infinite;
+  }
+  @keyframes mk-in { from { opacity: 0; transform: translateY(26px) rotateY(-55deg) scale(0.86); } }
+  @keyframes mk-float { 50% { transform: translateY(-6px); } }
+  @keyframes mk-shadow { 50% { transform: scaleX(0.86); opacity: 0.7; } }
+  @keyframes mk-glint { 0% { transform: translateX(-120%); } 22%, 100% { transform: translateX(260%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mk-in, .mk-float, .mk::after { animation: none; }
+    .mk-glint { display: none; }
+  }
   @media (min-width: 768px) {
+    .mk { --box: 104px; right: 6%; margin-top: 8px; }
     .inner { min-height: 200px; padding-top: 24px; padding-bottom: 36px; }
     h1 { max-width: 60%; }
     .text { font-size: 17px; max-width: 420px; }
     .art { width: 320px; height: 320px; right: 4%; bottom: -100px; }
   }
   @media (min-width: 1200px) {
+    .mk { --box: 120px; right: 9%; }
     .inner { min-height: 220px; }
     h1 { max-width: 56%; }
     .art { width: 360px; height: 360px; right: 6%; bottom: -110px; }
