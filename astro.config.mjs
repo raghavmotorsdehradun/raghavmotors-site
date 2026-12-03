@@ -22,6 +22,9 @@ export default defineConfig({
   // __BUILD_ID__: changes on every build; part of the site version that keys every cached page (src/lib/cache/version.ts).
   vite: {
     optimizeDeps: { exclude: ['@jsquash/webp'] },
+    // Do NOT set rollupOptions.output.experimentalMinChunkSize: tried 3 Dec 2026, Rollup folded the
+    // tiny shared public chunks (routes, config, taps) into the admin's webp_enc*.js chunks, so every
+    // public page started loading admin encoder glue.
     define: { __BUILD_ID__: JSON.stringify((process.env.WORKERS_CI_COMMIT_SHA || '').slice(0, 7) || Date.now().toString(36)) },
   },
 });

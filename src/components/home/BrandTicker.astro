@@ -6,8 +6,12 @@
  * left forever. The track holds the list twice and slides exactly one list, so the loop has no seam;
  * the second copy is aria-hidden. Pure CSS (transform only), no pause button (owner).
  * prefers-reduced-motion: a still, centred, wrapping set of logos.
- * Images load eagerly at low priority: lazy loading inside a moving, clipped strip let logos
- * arrive late and flash their alt text. Alt text is also coloured transparent as a backstop.
+ * Loading: the browser's own lazy loading inside a moving, clipped strip let logos arrive late and
+ * flash their alt text (a compositor animation does not wake its checks). So the logos start lazy,
+ * and a tiny script switches every one of them to eager when the strip comes within about two
+ * screens of the viewport: all logos are in before the strip is seen, and the ~400 KB of logos no
+ * longer compete with the first screen on a phone (the strip is 4 screens down). Alt text is also
+ * coloured transparent as a backstop.
  * Data: src/content/brands.ts. Logos are not links.
  */
 import { brandLogos } from '../../content/brands';
@@ -22,7 +26,7 @@ const logos = brandLogos;
           <ul class="bt-list" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
             {logos.map((l) => (
               <li style={`--s:${l.scale};--dy:${l.shift ?? 0}`}>
-                <img src={`/brands/${l.slug}.webp`} alt={copy === 0 ? l.name : ''} width={Math.round(96 * l.aspect)} height="96" loading="eager" fetchpriority="low" decoding="async" />
+                <img src={`/brands/${l.slug}.webp`} alt={copy === 0 ? l.name : ''} width={Math.round(96 * l.aspect)} height="96" loading="lazy" decoding="async" />
               </li>
             ))}
           </ul>
@@ -31,6 +35,26 @@ const logos = brandLogos;
     </div></div>
   </section>
 )}
+
+<script>
+  // Fetch every logo (both copies share files) once the strip is within ~two screens, or once the
+  // page has finished loading and the phone is idle, whichever comes first (so a quick fling down
+  // the page still finds them in).
+  const strip = document.querySelector<HTMLElement>('.bt');
+  let done = false;
+  const all = () => {
+    if (done) return;
+    done = true;
+    strip?.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+  };
+  if (strip && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); all(); } }, { rootMargin: '200% 0px' });
+    io.observe(strip);
+    const later = () => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(all, { timeout: 2000 }) : all()), 1500);
+    if (document.readyState === 'complete') later();
+    else addEventListener('load', later, { once: true });
+  } else all();
+</script>
 
 <style>
   .bt { --logo-h: 36px; --gap: 48px; --loop: 40s;
