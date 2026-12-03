@@ -16,17 +16,26 @@ export interface Pick {
   artSlug?: string | null;
   /** Tile reads as "see everything" (outlined, not filled). */
   all?: boolean;
+  /** Car maker badge (src/content/make-logos.ts): shown on a lit stage above the name. */
+  badge?: MakeBadge | null;
 }
+import { badgeSize, type MakeBadge } from '../../content/make-logos';
 import Icon from '../Icon.astro';
 import CategoryArt from '../home/CategoryArt.astro';
 interface Props { items: Pick[]; label: string; size?: 'lg' | 'sm' }
 const { items, label, size = 'lg' } = Astro.props;
+const anyBadge = items.some((p) => !!p.badge);
 const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
 ---
 <ul class:list={['picks', size]} role="list" data-enter={size === 'lg' ? '' : undefined} aria-label={label}>
   {items.map((p) => (
     <li>
-      <a class:list={['pick', { all: p.all, 'has-img': !!(p.img || p.artSlug) }]} href={p.href}>
+      <a class:list={['pick', { all: p.all, 'has-img': !p.badge && !!(p.img || p.artSlug), 'has-badge': !!p.badge, 'no-badge': anyBadge && !p.badge }]} href={p.href}>
+        {p.badge && (() => { const z = badgeSize(p.badge!, size === 'lg' ? 2.2 : 1.9); return (
+          <span class="stage" style={`--bw:${z.w};--bh:${z.h}`}>
+            <img class="badge" src={size === 'lg' ? p.badge!.src : p.badge!.srcSm} alt="" width={p.badge!.w} height={p.badge!.h} loading="lazy" decoding="async" />
+          </span>
+        ); })()}
         <span class="name">{p.name}</span>
         {(typeof p.count === 'number' || p.meta) && (
           <span class="meta">
@@ -34,7 +43,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
             {p.meta && <span class="yrs">{p.meta}</span>}
           </span>
         )}
-        {p.img ? <img src={p.img} alt="" width="88" height="88" loading="lazy" decoding="async" />
+        {p.badge ? null : p.img ? <img src={p.img} alt="" width="88" height="88" loading="lazy" decoding="async" />
           : p.artSlug ? <span class="art"><CategoryArt slug={p.artSlug} /></span> : null}
         <Icon name="arrow-right" size={18} class="go" />
       </a>
@@ -78,6 +87,51 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .pick:hover .art { transform: translateY(-3px); }
   }
   .count { white-space: nowrap; }
+
+  /* ---- car maker badges: the chrome mark stands on a softly lit stage, with a contact shadow ---- */
+  .stage {
+    --box: 64px; position: relative; display: flex; align-items: center; justify-content: center;
+    height: calc(var(--box) + 28px); margin: -2px -2px 2px; perspective: 600px;
+    background: radial-gradient(60% 75% at 50% 38%, rgba(242, 240, 235, 0.075), transparent 72%);
+  }
+  .stage::before { /* lime rim light, fades in on hover (opacity only) */
+    content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+    background: radial-gradient(48% 62% at 50% 44%, rgba(212, 245, 66, 0.16), transparent 70%);
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  .stage::after { /* contact shadow on the floor under the badge */
+    content: ''; position: absolute; left: 50%; bottom: 4px; width: calc(var(--bw) * var(--box) * 0.9); height: 12px;
+    transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+    transition: transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+  }
+  .pick .stage img.badge {
+    position: relative; inset: auto; z-index: 1; display: block; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box));
+    max-width: none; object-fit: contain; transform-origin: 50% 80%;
+    transition: transform 360ms var(--ease-out);
+  }
+  .lg .pick.has-badge { justify-content: flex-start; gap: 6px; padding-top: 10px; }
+  .lg .pick.has-badge .name { padding-right: 0; }
+  .lg .pick.has-badge :global(.go) { top: auto; bottom: 14px; }
+  .lg .pick.has-badge .meta { padding-right: 22px; }
+  /* phones: badge above the name, so long names (Mercedes-Benz, Mitsubishi) keep the full width */
+  .sm .pick.has-badge, .sm .pick.no-badge { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 34px auto auto; row-gap: 2px; align-content: center; }
+  .sm .pick.has-badge .stage { --box: 24px; width: 48px; height: 34px; justify-content: flex-start; }
+  .sm .pick.has-badge .stage img.badge { margin-left: 2px; }
+  .sm .pick.no-badge .name { grid-row: 2; }
+  .sm .pick.no-badge .meta { grid-row: 3; }
+  .sm .pick.has-badge .meta, .sm .pick.no-badge .meta { margin-left: 0; }
+  .sm .stage { --box: 26px; flex: 0 0 52px; height: 40px; margin: 0; background: none; perspective: none; }
+  .sm .stage::after { bottom: 2px; height: 6px; }
+  @media (hover: hover) {
+    .pick:hover .stage::before { opacity: 1; }
+    .lg .pick:hover .stage img.badge { transform: translateY(-5px) rotateX(10deg) scale(1.04); }
+    .lg .pick:hover .stage::after { transform: translateX(-50%) scale(0.86); opacity: 0.75; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pick .stage img.badge, .stage::after { transition: none; }
+    .lg .pick:hover .stage img.badge { transform: none; }
+  }
   .pick:active { background: var(--surface-3); }
   /* small phones: the picture is smaller and the tile taller, so the name never runs under it and the count stays on one line */
   @media (max-width: 479.98px) {
@@ -86,6 +140,8 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .pick .art :global(svg) { height: 46px; max-width: 54px; }
     .pick img { width: 46px; height: 46px; right: 8px; bottom: 8px; }
     .pick.has-img .meta { padding-right: 54px; }
+    .stage { --box: 56px; }
+    .lg .pick.has-badge { min-height: 0; }
   }
   @media (min-width: 768px) {
     .picks.lg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -100,6 +156,16 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .pick.has-img .meta { padding-right: 90px; }
     .pick :global(.go) { top: 20px; right: 18px; }
     .sm .name { font-size: 16px; }
+    .stage { --box: 84px; height: calc(var(--box) + 36px); margin-bottom: 6px; }
+    .lg .pick.has-badge { padding-top: 14px; }
+    .lg .pick.has-badge :global(.go) { bottom: 18px; }
+    .sm .stage { --box: 30px; height: 44px; margin: 0; }
+    .sm .pick.has-badge, .sm .pick.no-badge { grid-template-columns: 60px minmax(0, 1fr) auto; grid-template-rows: auto; column-gap: 10px; align-items: center; padding-left: 8px; }
+    .sm .pick.has-badge .stage { --box: 30px; width: auto; height: 44px; justify-content: center; }
+    .sm .pick.has-badge .stage img.badge { margin-left: 0; }
+    .sm .pick.no-badge .name { grid-row: 1; grid-column: 2; }
+    .sm .pick.no-badge .meta { grid-row: 1; grid-column: 3; }
+    .sm .pick.has-badge .meta, .sm .pick.no-badge .meta { margin-left: auto; }
   }
   @media (min-width: 1100px) {
     .picks.lg { grid-template-columns: repeat(4, minmax(0, 1fr)); }

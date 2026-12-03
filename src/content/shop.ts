@@ -32,8 +32,8 @@ export const delivery = {
   short: 'Across Dehradun, and further on request.',
 } as const;
 
-/** Footer line: where parts go, built from `delivery` (never retyped). */
-export const deliveryLine = `${delivery.localText} Sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`;
+/** Footer line (garv, 3 Dec 2026: no town list in the footer; /delivery keeps it). */
+export const deliveryLine = 'Delivered across Dehradun and nearby areas.';
 
 /** Genuine company parts and many brands, budget to premium (owner's wording, 1 Dec 2026). */
 export const rangeLine = 'Genuine company parts and many other brands, from budget to premium.';
