@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useAdmin } from '../../ctx';
 import { useTitle } from '../common';
+import { useLeaveGuard } from '../../leave-guard';
 import type { Inventory, ProductPhoto, ShopStatus } from '../../store/types';
 import { Basics } from './Basics';
 import { Details } from './Details';
 import { Fits } from './Fits';
 import { Options } from './Options';
-import { Photos } from './Photos';
+import { Photos, type PhotosApi } from './Photos';
 import { ShopStock } from './ShopStock';
 import { Card, Ic } from './controls';
 import { duplicateOf, emptyDraft, invOfDraft, prefillDraft, runChecks, sameInv, snapshot, toDoc, toDraft, type Draft } from './model';
@@ -53,7 +54,10 @@ export function ProductEditor({ id }: { id: string | null }) {
   const metaRef = useRef(meta);
   metaRef.current = meta;
 
-  const dirty = phase === 'ready' && snapshot(draft) !== snap;
+  // Photos picked but not yet added (being prepared, or ready) count as unsaved work too.
+  const photosApi = useRef<PhotosApi | null>(null);
+  const [photoJobs, setPhotoJobs] = useState(0);
+  const dirty = phase === 'ready' && (snapshot(draft) !== snap || photoJobs > 0);
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
 
@@ -94,9 +98,9 @@ export function ProductEditor({ id }: { id: string | null }) {
 
   const set = useCallback((p: Partial<Draft>) => setDraft((d) => ({ ...d, ...p })), []);
 
-  // Leaving with unsaved work: browser refresh/close, and links inside the admin.
+  // Leaving with unsaved work: Back / swipe back / reload (leave-guard), and links inside the admin (below, keeps history clean).
+  useLeaveGuard(() => dirtyRef.current && !bypass.current);
   useEffect(() => {
-    const before = (e: BeforeUnloadEvent) => { if (dirtyRef.current && !bypass.current) { e.preventDefault(); } };
     const click = (e: MouseEvent) => {
       if (!dirtyRef.current || bypass.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
       const a = (e.target as Element)?.closest?.('a[href^="#/"]') as HTMLAnchorElement | null;
@@ -107,9 +111,8 @@ export function ProductEditor({ id }: { id: string | null }) {
       e.stopPropagation();
       leave(href);
     };
-    window.addEventListener('beforeunload', before);
     document.addEventListener('click', click, true);
-    return () => { window.removeEventListener('beforeunload', before); document.removeEventListener('click', click, true); };
+    return () => document.removeEventListener('click', click, true);
   }, []);
 
   async function leave(hash: string) {
@@ -147,7 +150,18 @@ export function ProductEditor({ id }: { id: string | null }) {
       setTimeout(() => document.getElementById(checks.errors.name ? 'pe-name' : 'pe-cat')?.focus(), 50);
       return;
     }
-    const d = draftRef.current;
+    let d = draftRef.current;
+    // Photos still being prepared: wait. Prepared ones the person did not tap "Use this" on: add them, they picked them.
+    const jobs = photosApi.current?.state();
+    if (jobs?.busy) {
+      setOpen((o) => ({ ...o, photos: true }));
+      ctx.toast(jobs.busy === 1 ? 'A photo is still being prepared. Save again when it is ready.' : `${jobs.busy} photos are still being prepared. Save again when they are ready.`, 'error');
+      return;
+    }
+    if (jobs?.ready) {
+      const added = photosApi.current!.adopt();
+      d = { ...d, photos: [...d.photos, ...added] };
+    }
     const status: ShopStatus = publish ? 'published' : d.status;
     setSaving(true);
     let id2 = metaRef.current.id;
@@ -184,13 +198,13 @@ export function ProductEditor({ id }: { id: string | null }) {
       // Photos the shop took out are removed from storage once the save is safe (best effort).
       const keep = new Set(d.photos.filter((p) => p.saved).map((p) => p.saved!.full));
       for (const old of metaRef.current.loadedPhotos) if (!keep.has(old.full)) store.photos.remove(old).catch(() => {});
-      ctx.toast('Saved. Live on the site in about a minute.');
       inited.current = id2;
       await ctx.reload();
       const fresh = await store.products.get(id2);
       d.photos.forEach((p) => p.pending && URL.revokeObjectURL(p.pending.url));
       init(toDraft(fresh.doc, fresh.status, fresh.featured, fresh.inv), { id: fresh.id, slug: fresh.slug, isNew: fresh.isNew, code: fresh.code, loadedPhotos: fresh.doc.photos ?? [], featured: fresh.featured, inv: fresh.inv });
       setTried(false);
+      ctx.toast(status === 'published' ? 'Saved. Live on the site in about a minute.' : status === 'hidden' ? 'Saved. Hidden: not on the site.' : 'Saved. Marked as no longer available.');
       if (wasNew) { bypass.current = true; ctx.go(`#/products/${id2}`); setTimeout(() => (bypass.current = false), 400); }
     } catch (e) {
       if (id2 && !metaRef.current.id) setMeta((m) => ({ ...m, id: id2 }));
@@ -257,7 +271,10 @@ export function ProductEditor({ id }: { id: string | null }) {
           <h1>{title}</h1>
           <span>{meta.isNew && !meta.id ? 'Not saved yet' : meta.code}</span>
         </div>
-        <span class={'pe-status is-' + draft.status}>{STATUS_TEXT[draft.status]}</span>
+        <button type="button" class={'pe-status is-' + draft.status} aria-label={`Status: ${STATUS_TEXT[draft.status]}. Change status`} onClick={() => {
+          setOpen((o) => ({ ...o, status: true }));
+          setTimeout(() => document.getElementById('pe-status')?.scrollIntoView({ block: 'start' }), 30);
+        }}>{STATUS_TEXT[draft.status]}</button>
       </header>
 
       <form class="pe-form" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}
@@ -290,8 +307,8 @@ export function ProductEditor({ id }: { id: string | null }) {
         <Card id="fits" title="Fits cars" summary={draft.universal ? 'All cars' : draft.fits.length ? `${draft.fits.length} ${draft.fits.length === 1 ? 'model' : 'models'}` : undefined} open={open.fits} onToggle={() => toggle('fits')}>
           <Fits d={draft} set={set} catalogue={catalogue} />
         </Card>
-        <Card id="photos" title="Photos" summary={draft.photos.length ? `${draft.photos.length}` : sharedThumb ? 'Shared photo' : undefined} open={open.photos} onToggle={() => toggle('photos')}>
-          <Photos d={draft} set={set} sharedThumb={sharedThumb} confirm={ctx.confirm} isNew={!meta.id} />
+        <Card id="photos" title="Photos" summary={photoJobs ? `${draft.photos.length} + ${photoJobs} new` : draft.photos.length ? `${draft.photos.length}` : sharedThumb ? 'Shared photo' : undefined} open={open.photos} onToggle={() => toggle('photos')} keepMounted>
+          <Photos d={draft} set={set} sharedThumb={sharedThumb} confirm={ctx.confirm} isNew={!meta.id} apiRef={photosApi} onJobs={setPhotoJobs} />
         </Card>
         <Card id="shop" title="Shelf, stock and price" summary="Private" open={open.shop} onToggle={() => toggle('shop')}>
           <ShopStock d={draft} set={set} />
@@ -327,8 +344,14 @@ export function ProductEditor({ id }: { id: string | null }) {
       <div class="pe-savebar">
         <div class="pe-savebar-in">
           <span class="pe-savebar-note" aria-live="polite">{saving ? 'Saving…' : dirty ? 'Unsaved changes' : meta.id ? 'All saved' : ''}</span>
-          {isHiddenNew && <button type="button" class="pe-btn is-big" disabled={saving} onClick={() => save(true)}>Save and publish</button>}
-          <button type="button" class="pe-btn is-primary is-big" disabled={saving || (!!meta.id && !dirty)} onClick={() => save()}>{saving ? 'Saving…' : 'Save'}</button>
+          {isHiddenNew ? (
+            <>
+              <button type="button" class="pe-btn is-big" disabled={saving} onClick={() => save()}>Save as hidden</button>
+              <button type="button" class="pe-btn is-primary is-big" disabled={saving} onClick={() => save(true)}>{saving ? 'Saving…' : 'Save and publish'}</button>
+            </>
+          ) : (
+            <button type="button" class="pe-btn is-primary is-big" disabled={saving || (!!meta.id && !dirty)} onClick={() => save()}>{saving ? 'Saving…' : 'Save'}</button>
+          )}
         </div>
       </div>
     </div>

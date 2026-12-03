@@ -16,6 +16,7 @@ import { Field, Icon, Notice, Segmented, Sheet, Spinner, plural, useDebounced } 
 import { store } from '../lib';
 import { PageHead, errText, useTitle } from './common';
 import { FollowTag } from './followups';
+import { useLeaveGuard } from '../leave-guard';
 import './leads.css';
 import './extra.css';
 
@@ -400,6 +401,8 @@ export function LeadDetail({ id }: { id: string }) {
 
   const over = note.length > 1000;
   const dirty = !!e && (status !== e.status || note.trim() !== (e.admin_note ?? ''));
+  const removed = useRef(false);
+  useLeaveGuard(() => dirty && !saving && !removed.current);
 
   async function save() {
     if (!e || over) return;
@@ -444,6 +447,7 @@ export function LeadDetail({ id }: { id: string }) {
     if (!ok) return;
     try {
       await api.remove(e.id, e.photo_paths);
+      removed.current = true;
       toast('Lead deleted.');
       go('#/leads');
     } catch (x) { toast(errText(x), 'error'); }
