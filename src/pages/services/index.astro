@@ -26,7 +26,7 @@ const tiles: ServiceTile[] = [
   ...[...services]
     .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
     .filter((s) => s.slug !== 'accessories' || acc)
-    .map((s) => ({ name: serviceBySlug(s.slug)?.h1 ?? 'Accessories', text: s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
+    .map((s) => ({ name: serviceBySlug(s.slug)?.h1 ?? 'Accessories', text: serviceBySlug(s.slug)?.tile ?? s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
 ];
 const description = clip(`Car service, denting and painting, battery change, roadside help and jump start in Dehradun. ${settings.hours_text}.`);
 ---

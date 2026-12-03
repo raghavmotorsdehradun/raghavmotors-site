@@ -17,6 +17,8 @@ export interface ServiceCopy {
   title: string;
   /** What the person types on WhatsApp, after "I need ". */
   need: string;
+  /** Optional tile line (Services and Other services) when shop.ts `short` is too long for one line. */
+  tile?: string;
   /** One plain sentence under the H1 (also the start of the meta description). */
   lead: string;
   /** What the job covers: short lines, shown as a ticked list. */
@@ -71,6 +73,7 @@ export const serviceCopy: ServiceCopy[] = [
     h1: 'Battery change',
     title: 'Car battery replacement in Dehradun',
     need: 'a car battery change',
+    tile: 'Amaron, Exide, Bosch and more.',
     lead: 'Car batteries in Dehradun, fitted for you.',
     points: ['Mostly Amaron, Exide and Bosch, other brands on request', 'The right battery for your car', 'Fitted for you', "Jump start if your car won't start, 24x7"],
     how: "Not sure which battery fits? Send your car's make, model and year.",

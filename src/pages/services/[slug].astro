@@ -52,7 +52,7 @@ const others: ServiceTile[] = [
   ...(c.jump ? [] : [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt' as const, lit: true }]),
   ...services
     .filter((s) => s.slug !== c.slug && (s.slug !== 'accessories' || acc))
-    .map((s) => ({ name: serviceBySlug(s.slug)?.h1 ?? 'Accessories', text: s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
+    .map((s) => ({ name: serviceBySlug(s.slug)?.h1 ?? 'Accessories', text: serviceBySlug(s.slug)?.tile ?? s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
 ].slice(0, 4);
 const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
 ---
