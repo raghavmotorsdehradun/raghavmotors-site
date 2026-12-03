@@ -217,8 +217,8 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
     /* home (large): title on the left, the two scores as tiles filling the rest of the row (owner,
        3 Dec 2026: the scores sat in a small block on the left with the right side empty) */
-    .is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
-    .is-large .grv-title { align-self: flex-end; }
+    .is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-start; justify-content: space-between; gap: 24px 48px; }
+    .is-large .grv-title { align-self: flex-start; margin-top: -4px; }
     .is-large .grv-scores { grid-template-columns: repeat(2, max-content); gap: 24px 64px; width: auto; }
     .is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
       gap: 10px; }

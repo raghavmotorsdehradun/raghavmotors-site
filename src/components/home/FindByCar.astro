@@ -1,9 +1,9 @@
 ---
 /**
- * HOME: "Shop by car" (after Shop by category; owner, 3 Dec 2026). Same head as the other home
- * sections, then the chrome maker badges with names and the pointer light ([data-light]); each opens
- * that maker's page. Under them, one quiet line for people who know their model (after Boodmo's
- * "Search by vehicle"): Make / Model / Show parts, no frame, no glow. Picking a make opens the Model
+ * HOME: "Shop by car" (first after the hero, then Shop by category, then Reviews; owner, 3 Dec 2026).
+ * Head: the title, and beside it Make / Model / Show parts for people who know their model (after
+ * Boodmo's "Search by vehicle"; no frame, no glow). Then the chrome maker badges with names and the
+ * pointer light ([data-light]), each opening that maker's page, and a lime "All cars" tile. Picking a make opens the Model
  * list (scripts/find-by-car.ts, which also remembers the car as "My car" and pre-fills both fields).
  * Without JS the form is a GET to /cars/go. Nothing varies per visitor (edge-cacheable).
  */
@@ -21,7 +21,18 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
   <section class="fbc-sec wrap" id="find-car" aria-labelledby="fbc-h" data-find-car tabindex="-1" data-reveal>
     <div class="head">
       <h2 id="fbc-h" class="t-section">Shop by car</h2>
-      <a class="link-arrow head-link" href={routes.cars}>All cars <Icon name="arrow-right" size={18} /></a>
+      <form class="finder" action="/cars/go" method="get" data-fbc-form aria-label="Find parts by make and model">
+        <label class="sr-only" for="fbc-make">Make</label>
+        <select id="fbc-make" name="make" class="input sel" data-fbc-make>
+          <option value="">Make</option>
+          {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
+        </select>
+        <label class="sr-only" for="fbc-model">Model</label>
+        <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
+          <option value="">Model</option>
+        </select>
+        <button type="submit" class="btn-primary go">Show parts <Icon name="arrow-right" size={18} /></button>
+      </form>
     </div>
     {tiles.length > 0 && (
       <ul class="makes" role="list" aria-label="Popular makers">
@@ -34,26 +45,12 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
             </a></li>
           );
         })}
-        <li class="all-li"><a class="make all" href={routes.cars} data-light><span>All cars</span> <Icon name="arrow-right" size={16} class="arrow" /></a></li>
+        <li><a class="make all" href={routes.cars} data-light>
+          <span class="all-n">{makes.length}<small>makers</small></span>
+          <span class="mk-name"><span>All cars</span> <Icon name="arrow-right" size={16} class="arrow" /></span>
+        </a></li>
       </ul>
     )}
-    <form class="finder" action="/cars/go" method="get" data-fbc-form>
-      <p class="f-lead">Know your model?</p>
-      <div class="f">
-        <label class="sr-only" for="fbc-make">Make</label>
-        <select id="fbc-make" name="make" class="input sel" data-fbc-make>
-          <option value="">Make</option>
-          {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
-        </select>
-      </div>
-      <div class="f">
-        <label class="sr-only" for="fbc-model">Model</label>
-        <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
-          <option value="">Model</option>
-        </select>
-      </div>
-      <button type="submit" class="btn-primary go">Show parts <Icon name="arrow-right" size={18} /></button>
-    </form>
   </section>
 )}
 <script>
@@ -62,8 +59,7 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
 <style>
   .fbc-sec { padding-top: var(--home-gap, 48px); scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
   .fbc-sec:focus { outline: none; }
-  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-  .head-link { display: none; }
+  .head { display: grid; gap: 16px; margin-bottom: 20px; }
 
   /* the chrome maker badges: each opens that maker's page (models, then parts) */
   .makes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -76,7 +72,13 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
     transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
   .make :global(.arrow) { flex-shrink: 0; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
-  .make.all { color: var(--text-2); background: transparent; box-shadow: none; }
+  /* All cars: the lime tile at the end of the row, the maker count in place of a badge */
+  .make.all { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 6px; padding: 8px 10px 10px 12px;
+    border-color: var(--accent); background: var(--tint-lime), var(--surface-1); box-shadow: none; color: var(--accent); font-weight: 600; }
+  .make.all .arrow, .make.all :global(.arrow) { color: var(--accent); }
+  .all-n { display: flex; align-items: center; justify-content: center; height: 44px; font-size: 30px; font-weight: 600; line-height: 1;
+    letter-spacing: -0.5px; color: var(--accent); gap: 6px; }
+  .all-n small { font-size: 13px; font-weight: 500; letter-spacing: 0.4px; color: var(--text-2); text-transform: uppercase; }
   .make.has-badge { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 8px 10px 10px 12px; }
   .mk-stage { --box: 30px; position: relative; display: flex; align-items: center; justify-content: center; height: 44px;
     background: radial-gradient(60% 80% at 50% 45%, rgba(242, 240, 235, 0.07), transparent 72%); }
@@ -94,10 +96,8 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
     .make:hover, .make:hover .mk-stage img { transform: none; }
   }
 
-  /* the quiet second way in, for people who know their model: one line under the badges, no frame */
-  .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 20px; }
-  .f-lead { grid-column: 1 / -1; margin: 0 0 4px; font-size: var(--t-body); font-weight: 500; color: var(--text-2); }
-  .f { min-width: 0; }
+  /* for people who know their model: Make / Model / Show parts beside the heading (stacked on phones) */
+  .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .finder .sel { box-shadow: none; }
   .finder .sel:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
   .finder .go, .finder .go:hover { box-shadow: none; }
@@ -105,18 +105,16 @@ const tiles = home.filter((m) => makes.some((x) => x.slug === m.slug));
   @media (hover: hover) { .finder .go:hover { background: var(--accent); } }
 
   @media (min-width: 768px) {
-    .head { margin-bottom: 24px; }
-    .head-link { display: inline-flex; }
-    .makes .all-li { display: none; }
-    .makes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .head { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 32px; margin-bottom: 24px; }
+    .makes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .all-n { height: 60px; font-size: 38px; }
     .make { min-height: 64px; font-size: 17px; padding-inline: 16px 14px; }
     .mk-stage { --box: 40px; height: 60px; }
-    .finder { grid-template-columns: auto minmax(0, 15rem) minmax(0, 15rem) auto; align-items: center; justify-content: end; gap: 12px; margin-top: 28px; }
-    .f-lead { grid-column: auto; margin: 0 8px 0 0; }
-    .finder .go { grid-column: auto; padding-inline: 24px; }
+    .finder { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) auto; justify-content: end; gap: 10px; }
+    .finder .go { grid-column: auto; padding-inline: 22px; }
   }
   @media (min-width: 1100px) {
-    .makes { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+    .makes { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; }
     .make { font-size: 16px; padding-inline: 14px 12px; }
   }
 </style>
