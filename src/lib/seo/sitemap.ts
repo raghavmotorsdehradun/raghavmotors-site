@@ -35,11 +35,11 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
     }
     case 'cars': {
       const [makes, counts] = await Promise.all([data.getMakes(), data.getCarPartCounts()]);
-      // model pages with no parts are noindexed, so they stay out
-      return makes.flatMap((m) => [
-        { path: routes.make(m.slug) },
-        ...m.models.filter((md) => (counts.models.get(md.id) ?? 0) > 0).map((md) => ({ path: routes.model(m.slug, md.slug) })),
-      ]);
+      // model pages with no parts are noindexed, so they stay out; so does a make with no such model
+      return makes.flatMap((m) => {
+        const live = m.models.filter((md) => (counts.models.get(md.id) ?? 0) > 0);
+        return live.length ? [{ path: routes.make(m.slug) }, ...live.map((md) => ({ path: routes.model(m.slug, md.slug) }))] : [];
+      });
     }
     case 'brands': {
       // Each brand's page, plus the brand x category pages the /brands groups link to.

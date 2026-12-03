@@ -145,6 +145,16 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     to.hostname = SITE_HOST;
     return Response.redirect(to.toString(), 301);
   }
+  // One address per page: /cars/kia/ -> /cars/kia (301). Read the raw request URL, since Astro's
+  // trailingSlash 'ignore' may hand pages a normalised path. Leading slashes are collapsed so a
+  // path like //evil.com/ can never turn into an off-site redirect.
+  const raw = new URL(ctx.request.url);
+  const m = ctx.request.method;
+  if ((m === 'GET' || m === 'HEAD') && raw.pathname.length > 1 && raw.pathname.endsWith('/')
+      && !/^\/+(admin|api)(\/|$)/.test(raw.pathname)) {
+    const clean = '/' + raw.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
+    return new Response(null, { status: 301, headers: { Location: clean + raw.search } });
+  }
   const res = (await handle(ctx, next)) as Response;
   if (!isIndexable(ctx.url)) {
     try { res.headers.set('X-Robots-Tag', 'noindex, nofollow'); } catch { /* immutable response: leave it */ }

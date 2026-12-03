@@ -1,10 +1,10 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 11470
-- Removed: 2381
+- Removed: 2383
   - two-wheeler: 487
   - checked: timing belt with no size or car data from Optibelt: 327
-  - same part listed twice: 268
+  - same part listed twice: 270
   - truck or bus: 225
   - new source item with no car we list: 190
   - not a car part: 166
@@ -46,16 +46,16 @@
   - checked: Fits only Land Rover, an import the shop does not serve.: 1
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
-- Sellable items kept: 9126
-- Products after unifying options: 8062 (867 have options, 1803 options in all)
-- Products linked to at least one car model: 6233; marked 'any car' (oils, bulbs by type, horns...): 602; no car link: 1227
+- Sellable items kept: 9124
+- Products after unifying options: 8060 (867 have options, 1803 options in all)
+- Products linked to at least one car model: 6233; marked 'any car' (oils, bulbs by type, horns...): 600; no car link: 1227
 - Car makes: 30; models: 323; models with at least one product: 279
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| Engine Oil & Fluids | Engine Oil | 207 |
+| Engine Oil & Fluids | Engine Oil | 205 |
 | Engine Oil & Fluids | Additives & Other Fluids | 104 |
 | Engine Oil & Fluids | Gear Oil | 36 |
 | Engine Oil & Fluids | Coolant | 18 |
@@ -139,9 +139,9 @@
 | Bardahl | 47 | 0 |
 | Philips | 43 | 27 |
 | Servo | 37 | 6 |
-| Mobil | 35 | 0 |
+| Mobil | 34 | 0 |
 | Shell | 33 | 0 |
-| Castrol | 23 | 1 |
+| Castrol | 22 | 1 |
 | Hella | 20 | 0 |
 | Champion | 16 | 16 |
 | Amaron Hi-Life | 15 | 0 |

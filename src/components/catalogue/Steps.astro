@@ -65,7 +65,7 @@ const at = steps.findIndex((s) => s.current);
   .txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
   .k { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
   .current .k { color: var(--accent); }
-  .todo .k { opacity: 0.7; }
+  .todo .k { opacity: 0.8; } /* 5.0:1 on the page (0.7 was 4.1:1, under AA for 11px text) */
   .v { font-size: 14px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
   .current .v { color: var(--text-2); font-weight: 400; }
   a .v { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast) var(--ease-out); }

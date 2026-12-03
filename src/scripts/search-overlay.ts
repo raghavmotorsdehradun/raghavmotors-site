@@ -37,9 +37,11 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
   };
   const mark = (i: number) => {
     active = i;
-    [...list.children].forEach((li, n) => li.setAttribute('aria-selected', String(n === i)));
+    // the option is the link itself (role=option on the <a>, the <li> is presentational), so no
+    // focusable element sits inside an option (axe nested-interactive); the row style follows .is-active
+    [...list.children].forEach((li, n) => { li.classList.toggle('is-active', n === i); li.firstElementChild?.setAttribute('aria-selected', String(n === i)); });
     if (i >= 0) {
-      input.setAttribute('aria-activedescendant', list.children[i]!.id);
+      input.setAttribute('aria-activedescendant', list.children[i]!.firstElementChild!.id);
       list.children[i]!.scrollIntoView({ block: 'nearest' });
     } else input.removeAttribute('aria-activedescendant');
   };
@@ -54,8 +56,9 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
     }
     items.forEach((it, i) => {
       const li = document.createElement('li');
-      li.id = `sd-${i}`; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      li.setAttribute('role', 'none');
       const a = document.createElement('a');
+      a.id = `sd-${i}`; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
       a.href = routes.product(it.slug); a.tabIndex = -1;
       const n = document.createElement('span'); n.className = 'sg-name'; n.textContent = it.name;
       a.append(n);
@@ -63,8 +66,9 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
       li.append(a); list.append(li);
     });
     const all = document.createElement('li');
-    all.id = 'sd-all'; all.setAttribute('role', 'option'); all.setAttribute('aria-selected', 'false');
+    all.setAttribute('role', 'none');
     const a = document.createElement('a'); a.href = routes.search(q); a.tabIndex = -1; a.className = 'sg-all';
+    a.id = 'sd-all'; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
     a.textContent = more ? `See all results for “${q}”` : `Search for “${q}”`;
     all.append(a); list.append(all);
     showNone(null);

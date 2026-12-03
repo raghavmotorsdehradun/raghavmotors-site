@@ -4,8 +4,8 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 523 (4603 products)
-- Groups where the car list is also the same: 77 (1248 products)
+- Groups: 521 (4599 products)
+- Groups where the car list is also the same: 75 (1244 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
@@ -36,8 +36,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Uno Minda | Indicators & Other Lamps | 14 |
 | Philips | Bulbs | 8 |
 | Auto Koi | Mounts | 2 |
-| Castrol | Engine Oil | 2 |
-| Mobil | Engine Oil | 2 |
 | TVS Girling | Brake Parts | 2 |
 | Uno Minda | Horns | 2 |
 
@@ -46,7 +44,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Auto Koi Front Suspension Bushing Kit: KRPF14035, KRPF14062, KRPF14064, KRPF14086, KRPF14097, KRPF14100, KRPF14113, KRPF14121, KRPF14153, KRPF14156, KRPF14159, KRPF14263
 - Auto Koi Mounting Torque Rod Rear: KRPF14567, KRPF14582
 - Auto Koi Track Control Arm Assembly: auto-koi-kfof12003, auto-koi-kfof12005, auto-koi-kfof12011, auto-koi-kfof12021, auto-koi-kftf11012, auto-koi-kftf11014, auto-koi-kgmf8018, auto-koi-kgmf8021, auto-koi-kgmf8023, auto-koi-kgmf8036, auto-koi-khmf2015, auto-koi-khmf2022
-- Castrol GTX 15W-40 Engine Oil, Diesel: castrol-castrol-gtx-15w-40-engine-oil-4da834, castrol-castrol-gtx-15w-40-engine-oil-b2f2bb
 - Gabriel Bush: AM-G105143, AM-G105148, AM-G105151, AM-G105157, AM-G105186, AM-G105187, AM-G105188, AM-G105191, AM-G105192, AM-G105193, AM-G105194, AM-G105195
 - Gabriel Front Brake Pads: AM-BP363003F, AM-BP363005F, AM-BP363006F, AM-BP363008F, AM-BP363010F, AM-BP363012F, AM-BP363021F, AM-BP363022F, AM-BP363023F, AM-BP363024F, AM-BP363027F, AM-BP363029F
 - Gabriel Front Brake Pads, With shim: AM-BP363031F, AM-BP363032F, AM-BP363047F, AM-BP363057F, AM-BP363088F, AM-BP363136F, AM-BP363150F, AM-BP363158F, AM-BP363159F, AM-BP363167F, AM-BP363170F, AM-BP363171F
@@ -83,7 +80,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Lumax Tail Light, With wire, LED: lumax-046rcas11rdl, lumax-046rcas6rbl, lumax-072rcatrnkfrnl, lumax-072rcayrsltsl, lumax-131rcadzr17l, lumax-148rcawrv20l
 - Lumax Tail Light, Without wire: lumax-013rcucsl, lumax-013rcuil, lumax-013rcunl, lumax-027rcunml, lumax-027rcuel, lumax-027rcut4l, lumax-028rcul, lumax-028rcunl, lumax-028rcunla, lumax-029rcul, lumax-029rcunl, lumax-031rcul
 - Lumax Tail Light, Without wire, LED: lumax-131rcuswt18l, lumax-046rcus6clrl, lumax-046rcus6rbl, 046-RCU-S6-RB-|
-- Mobil Super 1000 TM 15W-40 Engine Oil: mobil-mobil-super-1000-tm-15w-40-engine-oil-815517, mobil-mobil-super-1000-tm-15w-40-engine-oil-9fae3f
 - Optibelt Ribbed Belt, 4 ribs, 643 mm: 4 EPK 643, 4 PK 643
 - Optibelt Ribbed Belt, 4 ribs, 830 mm: 4 EPK 830, 4 PK 830
 - Optibelt Ribbed Belt, 4 ribs, 850 mm: 4 EPK 850, 4 PK 850

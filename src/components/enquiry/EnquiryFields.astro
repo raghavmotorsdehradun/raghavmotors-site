@@ -30,12 +30,12 @@ const { prefix = 'enq', nameLabel = 'Your name', required = true, hint, nameValu
   {hint && <p class="enq-hint">{hint}</p>}
   <div class="enq-field">
     <label class="field-label" for={`${prefix}-name`}>{nameLabel}{required ? '' : <span class="opt"> (optional)</span>}</label>
-    <input class="input" id={`${prefix}-name`} name="name" value={nameValue} data-enq-name placeholder="e.g. Rahul" autocomplete="name" autocapitalize="words" maxlength="60" aria-describedby={`${prefix}-name-err`} />
+    <input class="input" id={`${prefix}-name`} name="name" value={nameValue} data-enq-name placeholder="e.g. Rahul" autocomplete="name" autocapitalize="words" maxlength="60" aria-required={required ? 'true' : undefined} aria-describedby={`${prefix}-name-err`} />
     <p class="enq-err" id={`${prefix}-name-err`} role="alert" hidden></p>
   </div>
   <div class="enq-field js-only">
     <label class="field-label" for={`${prefix}-phone`}>{required ? 'Mobile number' : 'Mobile'}{required ? '' : <span class="opt"> (optional)</span>}</label>
-    <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" placeholder="10-digit number" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby={`${prefix}-phone-err`} />
+    <input class="input" id={`${prefix}-phone`} data-enq-phone type="tel" placeholder="10-digit number" inputmode="tel" autocomplete="tel" maxlength="20" aria-required={required ? 'true' : undefined} aria-describedby={`${prefix}-phone-err`} />
     <p class="enq-err" id={`${prefix}-phone-err`} role="alert" hidden></p>
   </div>
   {email && <div class="enq-field js-only">

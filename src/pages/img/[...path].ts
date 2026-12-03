@@ -29,9 +29,14 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
     if (hit) return hit;
   }
 
-  const upstream = await fetch(`${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`, {
-    headers: { Accept: 'image/webp,image/jpeg,image/*' },
-  });
+  let upstream: Response;
+  try {
+    upstream = await fetch(`${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`, {
+      headers: { Accept: 'image/webp,image/jpeg,image/*' },
+    });
+  } catch {
+    return new Response('Upstream unavailable', { status: 502, headers: { 'Cache-Control': 'public, max-age=60' } });
+  }
   if (!upstream.ok || !upstream.body) {
     return new Response('Not found', {
       status: upstream.status === 404 || upstream.status === 400 ? 404 : 502,

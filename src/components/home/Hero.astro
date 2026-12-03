@@ -330,8 +330,8 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     animation: draw 0.7s var(--ease-out) forwards; animation-delay: calc(2.1s + var(--k) * 0.08s); transition: stroke 0.3s; }
   .ld.d { display: none; }
   .dot { fill: #f2f0eb; opacity: 0; animation: fade-in 0.3s ease-out forwards; animation-delay: calc(2.05s + var(--k) * 0.08s); transition: fill 0.3s; }
-  .halo { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center;
-    transform: scale(0.4); transition: opacity 0.35s, transform 0.5s var(--ease-out); }
+  /* opacity only: a transform on an SVG child is not composited and re-lays out the drawing every frame */
+  .halo { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0; transition: opacity 0.35s var(--ease-out); }
   .lead.lit .halo { opacity: 1; transform: none; }
   .lead.lit .dot { fill: var(--accent); }
   .lead.lit .ld { stroke: rgba(212, 245, 66, 0.7); }
@@ -511,12 +511,14 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .acts.desk { margin-top: 20px; }
     .hours.desk { margin-top: 12px; }
   }
-  /* Intro order (owner, 1 Dec 2026): the page starts dark and empty, the car drives in first, and
-     only once it has braked do the words, the header and the Call / WhatsApp bar appear. The
-     headline rises in with them. Fill mode backwards only, so the scroll script takes over. */
+  /* Intro order (owner, 1 Dec 2026): the car drives in first, and only once it has braked do the
+     words rise in. For load speed (3 Dec 2026, phone LCP was ~3 s) the headline is painted from the
+     first frame as a faint ghost (opacity 0.16, counted for LCP) and lights up to full when the car
+     brakes; the header and the Call / WhatsApp bar are shown from the start. Fill mode backwards only,
+     so the scroll script takes over. */
   .t-hero, .eyebrow, .proof, .acts, .hours { animation: rise-in 0.7s var(--ease-out) backwards; }
   .eyebrow { animation-delay: 1.3s; }
-  .t-hero { animation-delay: 1.38s; }
+  .t-hero { animation: hero-light 0.8s var(--ease-out) 1.38s backwards; }
   .proof.desk { animation-delay: 1.5s; }
   .foot .proof { animation-delay: 1.74s; }
   .acts { animation-delay: 1.62s; }
@@ -524,8 +526,10 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .foot .acts { animation-delay: 1.62s; }
   .foot .hours { animation-delay: 1.86s; }
   :global(.site-header[data-mode='hero']), :global(body:has([data-hero]) .contact-bar) {
-    animation: chrome-in 0.6s ease-out 1.4s backwards; }
-  @keyframes chrome-in { 0% { visibility: hidden; opacity: 0; } 1% { visibility: visible; opacity: 0; } }
+    animation: chrome-in 0.5s ease-out 0s backwards; }
+  @keyframes chrome-in { from { opacity: 0.001; } }
+  /* headline ghost: held during the delay by fill-mode backwards, so it paints at 0 s */
+  @keyframes hero-light { from { opacity: 0.16; transform: translateY(12px); } }
   @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
 
   @media (prefers-reduced-motion: reduce) {
