@@ -803,8 +803,21 @@ function createBaseSource(): DataSource {
       const me = bySlug.get(product.slug);
       if (!me) return [];
       const mine = me.models;
-      const out = PRODUCTS.filter((p) => p !== me && p.r[4] === me.r[4] && p.r[3] !== me.r[3] && (!mine.size || [...mine].some((m) => p.models.has(m))));
-      return out.slice(0, limit).map(summary);
+      const shared = (p: P) => (mine.size ? [...mine].filter((m) => p.models.has(m)).length : 1);
+      // Best first: fits more of the same cars, then has a real photo, then position (front/rear) and name match.
+      const scored = PRODUCTS
+        .filter((p) => p !== me && p.r[4] === me.r[4] && p.r[3] !== me.r[3])
+        .map((p) => ({ p, s: shared(p) }))
+        .filter((x) => x.s > 0)
+        .sort((a, b) => b.s - a.s || Number(!!b.p.r[14]) - Number(!!a.p.r[14]));
+      // Mix brands (Boodmo's "Replacements" shows a spread): one per brand per round, best first.
+      const byBrand = new Map<number, P[]>();
+      for (const { p } of scored) { const k = p.r[3] as number; byBrand.set(k, [...(byBrand.get(k) ?? []), p]); }
+      const out: P[] = [];
+      for (let round = 0; out.length < limit && [...byBrand.values()].some((l) => l.length > round); round++) {
+        for (const l of byBrand.values()) if (l[round] && out.length < limit) out.push(l[round]!);
+      }
+      return out.map(summary);
     },
     async listProductSlugs() {
       return pageList.map((p) => ({ slug: p.r[1], updatedAt: p.updatedAt ?? T0 }));
