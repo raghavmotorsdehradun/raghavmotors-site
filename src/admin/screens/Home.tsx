@@ -1,9 +1,21 @@
+import type { ComponentType } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { AdminCatalogue } from '../store/types';
 import { useAdmin } from '../ctx';
 import type { HistoryRow } from '../store/types';
 import { Icon, Spinner } from '../ui';
 import { greeting, timeAgo, todayLine } from '../lib';
 import { PageHead, useTitle } from './common';
+
+type Mod = Record<string, unknown>;
+const lowMods = import.meta.glob('./LowStock.tsx') as Record<string, () => Promise<Mod>>;
+const queueMods = import.meta.glob('./PhotoQueue.tsx') as Record<string, () => Promise<Mod>>;
+const followMods = import.meta.glob('./followups.tsx') as Record<string, () => Promise<Mod>>;
+function useMod(mods: Record<string, () => Promise<Mod>>): Mod | null {
+  const [m, setM] = useState<Mod | null>(null);
+  useEffect(() => { Object.values(mods)[0]?.().then(setM, () => {}); }, []);
+  return m;
+}
 
 export function Home({ newLeads }: { newLeads: number | null }) {
   useTitle('Home');
@@ -21,6 +33,12 @@ export function Home({ newLeads }: { newLeads: number | null }) {
     for (const p of cat.products) { c[p.status]++; if (!p.thumb) c.noPhoto++; }
     return c;
   }, [cat.products]);
+  const lowMod = useMod(lowMods);
+  const queueMod = useMod(queueMods);
+  const followMod = useMod(followMods);
+  const low = useMemo(() => (lowMod?.lowStockCount as ((c: AdminCatalogue) => number) | undefined)?.(cat) ?? null, [lowMod, cat]);
+  const queue = useMemo(() => (queueMod?.photoQueueCount as ((c: AdminCatalogue) => number) | undefined)?.(cat) ?? null, [queueMod, cat]);
+  const FollowUps = followMod?.FollowUpsCard as ComponentType | undefined;
   const known = useMemo(() => new Set(cat.products.map((p) => p.id)), [cat.products]);
 
   const tiles: { n: number | string; label: string; href: string; tone?: string }[] = [
@@ -30,6 +48,7 @@ export function Home({ newLeads }: { newLeads: number | null }) {
     { n: n.noPhoto, label: 'No photo', href: '#/products?photo=none' },
   ];
   if (newLeads !== null) tiles.push({ n: newLeads, label: 'New leads', href: '#/leads', tone: newLeads > 0 ? 'is-hot' : '' });
+  if (low !== null) tiles.push({ n: low, label: 'Running low', href: '#/low', tone: low > 0 ? 'is-hot' : '' });
 
   return (
     <>
@@ -44,8 +63,12 @@ export function Home({ newLeads }: { newLeads: number | null }) {
       </div>
       <div class="a-actions">
         <a class="a-btn is-primary is-big" href="#/products/new"><Icon name="plus" size={20} />Add product</a>
+        {queue ? <a class="a-btn is-big" href="#/photos"><Icon name="camera" size={20} />Add photos ({queue.toLocaleString('en-IN')} to go)</a> : null}
         <a class="a-btn is-big" href="#/featured"><Icon name="star" size={20} />Edit featured</a>
+        <a class="a-btn is-big" href="#/asked"><Icon name="trend" size={20} />Most asked</a>
       </div>
+
+      {FollowUps && <FollowUps />}
 
       <section class="a-section" aria-labelledby="recent-h">
         <h2 class="a-h2" id="recent-h">Recent changes</h2>

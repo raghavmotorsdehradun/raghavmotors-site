@@ -9,17 +9,19 @@ import { useAdmin } from '../ctx';
 import { AppError } from '../data/errors';
 import { leadsApi } from '../data/enquiries-api';
 import {
-  RANGES, RANGE_LABEL, STATUSES, STATUS_LABEL, TYPES, TYPE_LABEL, askedOf, carOf, csvName, downloadCsv, ist, refOf, showPhone, waLink,
-  type EnquiryStatus, type EnquiryType, type LeadFilters, type LeadRow, type PersonRow, type Range,
+  RANGES, RANGE_LABEL, STATUSES, STATUS_LABEL, TYPES, TYPE_LABEL, addDays, askedOf, carOf, csvName, daysLate, dayShort, downloadCsv, fillReply, ist, refOf, showPhone, todayIst, waLink, waText,
+  type EnquiryStatus, type EnquiryType, type LeadFilters, type LeadRow, type PersonRow, type Range, type SavedReply,
 } from '../data/enquiries-lib';
 import { Field, Icon, Notice, Segmented, Sheet, Spinner, plural, useDebounced } from '../ui';
 import { store } from '../lib';
 import { PageHead, errText, useTitle } from './common';
+import { FollowTag } from './followups';
 import './leads.css';
+import './extra.css';
 
 type View = 'people' | 'enquiries';
-interface Saved { view: View; search: string; type: EnquiryType | ''; status: EnquiryStatus | ''; range: Range }
-const saved = store<Saved>('rm-admin-leads', { view: 'people', search: '', type: '', status: '', range: 'all' });
+interface Saved { view: View; search: string; type: EnquiryType | ''; status: EnquiryStatus | ''; range: Range; due?: boolean }
+const saved = store<Saved>('rm-admin-leads', { view: 'people', search: '', type: '', status: '', range: 'all', due: false });
 
 export async function newLeadsCount(): Promise<number> {
   return leadsApi().newCount();
@@ -80,9 +82,9 @@ export function LeadsScreen() {
   useEffect(() => saved.set(f), [f]);
 
   const filters = useCallback((): LeadFilters => ({
-    search, type: f.type, status: f.status, range: f.range, showSuspect,
+    search, type: f.type, status: f.status, range: f.range, showSuspect, dueOnly: !!f.due,
     person: person ? { phone: person.phone, email: person.email } : null,
-  }), [search, f.type, f.status, f.range, showSuspect, person]);
+  }), [search, f.type, f.status, f.range, f.due, showSuspect, person]);
 
   const load = useCallback(async (page: number) => {
     const my = ++seq.current;
@@ -137,8 +139,8 @@ export function LeadsScreen() {
     } catch (e) { toast(errText(e), 'error'); }
   }
 
-  const filtered = !!(f.search || f.type || f.status || f.range !== 'all');
-  const clear = () => setF({ ...f, search: '', type: '', status: '', range: 'all' });
+  const filtered = !!(f.search || f.type || f.status || f.range !== 'all' || f.due);
+  const clear = () => setF({ ...f, search: '', type: '', status: '', range: 'all', due: false });
   const openPerson = (p: PersonRow) => { setPerson(p); setState('loading'); };
   const set = <K extends keyof Saved>(k: K, v: Saved[K]) => { setState('loading'); setF({ ...f, [k]: v }); };
 
@@ -197,6 +199,7 @@ export function LeadsScreen() {
           <input id="ld-q" type="search" enterKeyHint="search" placeholder="Name, phone, email or product" autoComplete="off" value={f.search} onInput={(e) => set('search', (e.target as HTMLInputElement).value)} />
           {f.search && <button type="button" class="a-iconbtn is-sm" aria-label="Clear search" onClick={() => set('search', '')}><Icon name="close" size={16} /></button>}
         </div>
+        <div class="ld-quick"><button type="button" aria-pressed={!!f.due} onClick={() => set('due', !f.due)}>Follow-ups due</button></div>
         <div class="ld-dt-only ld-inline">{typeSel('ld-t')}{statusSel('ld-s')}{rangeSel('ld-r')}</div>
         <button type="button" class="a-btn ld-fbtn ld-ph-only" onClick={() => setSheet(true)}>Filters{activeFilters > 0 ? ` (${activeFilters})` : ''}</button>
         <div class="ld-dt-only">{spamBox}</div>
@@ -291,7 +294,7 @@ function PersonTr({ p, onOpen }: { p: PersonRow; onOpen: () => void }) {
       <td class="c-name"><button type="button" class="ld-link" onClick={(e) => { e.stopPropagation(); onOpen(); }} aria-label={`Show the enquiries of ${nameOrPhone(p.name, p.phone, p.email)}`}>{p.name || <span class="ld-noname">No name</span>}</button></td>
       <td class="mono">{p.phone ? showPhone(p.phone) : <span class="ld-noname">-</span>}</td>
       <td class="h-email" title={p.email || ''}>{p.email || <span class="ld-noname">-</span>}</td>
-      <td title={ask}>{ask || <span class="ld-noname">-</span>}</td>
+      <td title={ask}><FollowTag day={p.next_follow_up} />{ask || <span class="ld-noname">-</span>}</td>
       <td class="h-type">{TYPE_LABEL[p.last_type]}</td>
       <td class="num">{p.enquiry_count}</td>
       <td class="nowrap">{shortDate(p.last_seen)}</td>
@@ -313,6 +316,7 @@ function EnquiryTr({ r, onContacted }: { r: LeadRow; onContacted: () => void }) 
       <td class="h-email" title={r.email || ''}>{r.email || <span class="ld-noname">-</span>}</td>
       <td class="h-type">{TYPE_LABEL[r.type]}</td>
       <td title={r.message || asked}>
+        <FollowTag day={r.follow_up_at} closed={r.status === 'closed'} />
         {r.product_ref && r.product_name
           ? <a class="ld-prod" href={`/part/${r.product_ref}`} target="_blank" rel="noopener" onClick={stop}>{r.product_name}</a>
           : (asked || <span class="ld-noname">-</span>)}
@@ -340,6 +344,7 @@ function PersonItem({ p, onOpen }: { p: PersonRow; onOpen: () => void }) {
           {p.name && p.phone && <span class="mono">{showPhone(p.phone)}</span>}
           <span class="ld-ask">{p.last_asked ? `${TYPE_LABEL[p.last_type]}: ${p.last_asked}` : TYPE_LABEL[p.last_type]}{p.enquiry_count > 1 ? ` · ${p.enquiry_count} asks` : ''}</span>
         </span>
+        {p.next_follow_up && <span class="ld-fu-line"><FollowTag day={p.next_follow_up} /></span>}
       </button>
       <Quick phone={p.phone} email={null} name={p.name} />
     </li>
@@ -360,6 +365,7 @@ function EnquiryItem({ r }: { r: LeadRow }) {
           {r.name && r.phone && <span class="mono">{showPhone(r.phone)}</span>}
           <span class="ld-ask">{asked || TYPE_LABEL[r.type]}</span>
         </span>
+        {r.follow_up_at && r.status !== 'closed' && <span class="ld-fu-line"><FollowTag day={r.follow_up_at} /></span>}
       </a>
       <Quick phone={r.phone} email={null} name={r.name} />
     </li>
@@ -379,6 +385,7 @@ export function LeadDetail({ id }: { id: string }) {
   const [saveErr, setSaveErr] = useState('');
   const [urls, setUrls] = useState<(string | null)[] | null>(null);
   const [big, setBig] = useState<number | null>(null);
+  const [replySheet, setReplySheet] = useState(false);
   useTitle(e?.name || 'Lead');
 
   const load = useCallback(async () => {
@@ -404,6 +411,31 @@ export function LeadDetail({ id }: { id: string }) {
       toast('Saved.');
     } catch (x) { setSaveErr(errText(x)); }
     finally { setSaving(false); }
+  }
+
+  /** Saves the follow-up day straight away (status and note are sent as last saved, not as typed). */
+  async function setFollow(day: string | null) {
+    if (!e) return;
+    try {
+      await api.update(e.id, { status: e.status, admin_note: e.admin_note, follow_up_at: day });
+      setE({ ...e, follow_up_at: day });
+      toast(day ? `Follow up set for ${dayShort(day)}.` : 'Follow-up cleared.');
+    } catch (x) { toast(errText(x), 'error'); }
+  }
+
+  /** Opens WhatsApp with the reply filled in; a new lead becomes "Contacted". */
+  async function sendReply(r: SavedReply) {
+    if (!e?.phone) return;
+    const text = fillReply(r.body, e.name, e.product_name);
+    window.open(waText(e.phone, text), '_blank', 'noopener');
+    setReplySheet(false);
+    if (e.status === 'new') {
+      try {
+        await api.update(e.id, { status: 'contacted', admin_note: e.admin_note });
+        setE({ ...e, status: 'contacted' }); setStatus('contacted');
+        toast('Marked as contacted.');
+      } catch (x) { toast(errText(x), 'error'); }
+    }
   }
 
   async function remove() {
@@ -436,6 +468,7 @@ export function LeadDetail({ id }: { id: string }) {
           </div>
           <h2 class="ld-dname">{e.name || <span class="ld-noname">No name</span>}</h2>
           <Reach phone={e.phone} email={e.email} name={e.name} />
+          {e.phone && <div><button type="button" class="a-btn fu-replybtn" onClick={() => setReplySheet(true)}>Send a saved reply</button></div>}
 
           <dl class="ld-dl">
             {e.phone && <><dt>Mobile</dt><dd class="mono">{showPhone(e.phone)}</dd></>}
@@ -469,7 +502,8 @@ export function LeadDetail({ id }: { id: string }) {
           )}
 
           <section class="ld-follow" aria-label="Follow-up">
-            <h3 class="a-h2 ld-h">Follow-up</h3>
+            <h3 class="a-h2 ld-h">Follow up and status</h3>
+            <FollowUpPicker day={e.follow_up_at} closed={e.status === 'closed'} onSet={setFollow} />
             <Segmented<EnquiryStatus> label="Status" value={status} options={STATUSES.map((s) => ({ value: s, label: STATUS_LABEL[s] }))} onChange={setStatus} />
             <Field label="Note (only the shop sees it)" id="ld-note" error={over ? 'The note can be 1000 characters at most.' : null} right={<span class={'a-count-s' + (over ? ' is-over' : '')}>{note.length} / 1000</span>}>
               <textarea id="ld-note" rows={3} value={note} onInput={(ev) => setNote((ev.target as HTMLTextAreaElement).value)} aria-invalid={over} />
@@ -486,11 +520,61 @@ export function LeadDetail({ id }: { id: string }) {
         </div>
       )}
 
+      {replySheet && e && <ReplySheet lead={e} onPick={sendReply} onClose={() => setReplySheet(false)} />}
+
       {big !== null && urls?.[big] && (
         <Lightbox src={urls[big]!} n={big + 1} count={e?.photo_paths.length ?? 1} onClose={() => setBig(null)}
           onStep={(d) => setBig((b) => { const c = e!.photo_paths.length; return b === null ? b : (b + d + c) % c; })} />
       )}
     </>
+  );
+}
+
+/** Chips Today, Tomorrow, In 3 days, Next week, a date, and Clear. Saves as soon as one is picked. */
+function FollowUpPicker({ day, closed, onSet }: { day: string | null; closed: boolean; onSet: (d: string | null) => void }) {
+  const today = todayIst();
+  const chips: { label: string; day: string }[] = [
+    { label: 'Today', day: today },
+    { label: 'Tomorrow', day: addDays(today, 1) },
+    { label: 'In 3 days', day: addDays(today, 3) },
+    { label: 'Next week', day: addDays(today, 7) },
+  ];
+  const late = day ? daysLate(day, today) : 0;
+  return (
+    <div class="fu-set" role="group" aria-label="Follow up">
+      <div class="a-label" style={{ margin: 0 }}>Follow up</div>
+      <div class={'fu-now' + (late > 0 && !closed ? ' is-late' : '')}>
+        {day ? `${late > 0 && !closed ? 'Overdue: ' : ''}${dayShort(day)}${late > 0 && !closed ? ` (${late} ${late === 1 ? 'day' : 'days'} late)` : ''}` : 'No follow-up set.'}
+      </div>
+      <div class="fu-chips">
+        {chips.map((c) => <button type="button" class={day === c.day ? 'is-on' : ''} aria-pressed={day === c.day} onClick={() => onSet(c.day)}>{c.label}</button>)}
+        {day && <button type="button" onClick={() => onSet(null)}>Clear</button>}
+      </div>
+      <div class="fu-date">
+        <label for="fu-date" class="a-hint">Pick a date</label>
+        <input id="fu-date" type="date" min={today} value={day ?? ''} onChange={(ev) => { const v = (ev.target as HTMLInputElement).value; if (v && v !== day) onSet(v); }} />
+      </div>
+    </div>
+  );
+}
+
+function ReplySheet({ lead, onPick, onClose }: { lead: LeadRow; onPick: (r: SavedReply) => void; onClose: () => void }) {
+  const [list, setList] = useState<SavedReply[] | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => { leadsApi().replies.list().then(setList, (x) => setErr(errText(x))); }, []);
+  return (
+    <Sheet title="Send a saved reply" onClose={onClose}>
+      {err && <Notice tone="error">{err}</Notice>}
+      {!list && !err && <Spinner />}
+      {list && list.length === 0 && <p class="a-hint">No saved replies yet. <a class="a-link" href="#/replies" onClick={onClose}>Add one</a></p>}
+      {list && list.length > 0 && (
+        <ul class="rp-pick" role="list">
+          {list.map((r) => (
+            <li><button type="button" onClick={() => onPick(r)}><strong>{r.title}</strong><span>{fillReply(r.body, lead.name, lead.product_name)}</span></button></li>
+          ))}
+        </ul>
+      )}
+    </Sheet>
   );
 }
 

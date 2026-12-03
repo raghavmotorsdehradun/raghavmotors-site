@@ -6,8 +6,8 @@ import type { BaseCatalogue } from '../../lib/data/overlay-merge';
 import type { CategoryChange, ProductDoc, ShopStatus } from '../../lib/data/overlay-types';
 import { AppError } from '../data/errors';
 import {
-  binOf, catalogueOf, decode, planCategoryCreate, planCategoryRemove, planCategoryUpdate, planReorder, planSave, planStatus, productForEdit, touch,
-  type ProductRow, type Rows, type State,
+  binOf, catalogueOf, cleanInv, decode, invOf, planDocPatch, planCategoryCreate, planCategoryRemove, planCategoryUpdate, planReorder, planSave, planStatus, productForEdit, touch,
+  type ProductRow, type Rows, type State, type StockRow,
 } from './core';
 import type { AdminStore, HistoryRow } from './types';
 
@@ -22,6 +22,8 @@ export interface Persist {
   deleteCategory(id: string): Promise<void>;
   addBrand(name: string): Promise<void>;
   setFeatured(ids: string[]): Promise<void>;
+  /** Insert or update one stock row; a row with everything null is deleted. */
+  putStock(row: StockRow): Promise<void>;
   addHistory(rows: NewHistory[]): Promise<void>;
   listHistory(page: number, size: number): Promise<{ rows: HistoryRow[]; hasMore: boolean }>;
 }
@@ -58,6 +60,25 @@ export function makeStore(parts: {
   }
 
   const nowIso = () => new Date().toISOString();
+
+  async function applyRows(s: State, puts: ProductRow[], drops: string[]) {
+    if (puts.length) await persist.putProducts(puts);
+    for (const id of drops) await persist.deleteProduct(id);
+    for (const r of puts) {
+      const i = s.rows.products.findIndex((p) => p.id === r.id);
+      if (i >= 0) s.rows.products[i] = r; else s.rows.products.push(r);
+    }
+    s.rows.products = s.rows.products.filter((p) => !drops.includes(p.id));
+    touch(s);
+  }
+
+  async function writeStock(s: State, row: StockRow) {
+    await persist.putStock(row);
+    const empty = row.shelf === null && row.qty === null && row.lowAt === null && row.costPrice === null && row.sellPrice === null;
+    s.rows.stock = s.rows.stock.filter((r) => r.productId !== row.productId);
+    if (!empty) s.rows.stock.push(row);
+    touch(s);
+  }
 
   const store: AdminStore = {
     mode: parts.mode,
@@ -118,6 +139,43 @@ export function makeStore(parts: {
         if (hist.length) await persist.addHistory(hist);
       },
 
+      async setStock(ids, stock) {
+        const s = await ensure();
+        const now = nowIso();
+        const puts: ProductRow[] = [];
+        const drops: string[] = [];
+        const hist: NewHistory[] = [];
+        const names = new Map(catalogueOf(s).products.map((p) => [p.id, p]));
+        for (const id of ids) {
+          const cur = names.get(id);
+          if (!cur || cur.stock === stock) continue;
+          const plan = planDocPatch(s, id, { stock }, now);
+          if (plan.row) puts.push(plan.row); else drops.push(id);
+          hist.push({ entity: 'product', entityId: id, action: 'Stock changed', label: cur.name });
+        }
+        await applyRows(s, puts, drops);
+        if (hist.length) await persist.addHistory(hist);
+      },
+
+      async moveCategory(ids, categoryId) {
+        const s = await ensure();
+        const now = nowIso();
+        if (!catalogueOf(s).categories.some((c) => c.id === categoryId)) throw new AppError('notfound', 'That category no longer exists.', 'P0002');
+        const puts: ProductRow[] = [];
+        const drops: string[] = [];
+        const hist: NewHistory[] = [];
+        const names = new Map(catalogueOf(s).products.map((p) => [p.id, p]));
+        for (const id of ids) {
+          const cur = names.get(id);
+          if (!cur || cur.categoryId === categoryId) continue;
+          const plan = planDocPatch(s, id, { categoryId }, now);
+          if (plan.row) puts.push(plan.row); else drops.push(id);
+          hist.push({ entity: 'product', entityId: id, action: 'Moved', label: cur.name });
+        }
+        await applyRows(s, puts, drops);
+        if (hist.length) await persist.addHistory(hist);
+      },
+
       async revert(id) {
         const s = await ensure();
         const row = s.rows.products.find((p) => p.id === id);
@@ -157,6 +215,20 @@ export function makeStore(parts: {
 
       async listDeleted() {
         return binOf(await ensure(), Date.now());
+      },
+    },
+
+    inventory: {
+      async set(id, v) {
+        const s = await ensure();
+        await writeStock(s, { productId: id, ...cleanInv(v) });
+      },
+      async adjust(id, delta) {
+        const s = await ensure();
+        const cur = invOf(s, id);
+        const qty = Math.max(0, (cur.qty ?? 0) + Math.trunc(delta));
+        await writeStock(s, { productId: id, ...cur, qty });
+        return qty;
       },
     },
 
