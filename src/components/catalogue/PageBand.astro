@@ -1,8 +1,9 @@
 ---
 /**
  * Dark spotlight band for catalogue pages: breadcrumbs, name, one line of text, and an optional
- * part picture on the right: the whole part (a category drawing or photo) standing in a soft pool of
- * light with a faint lime rim, never cropped.
+ * picture filling the right side: the whole part (a category drawing or photo) standing in a wide pool of
+ * light on a faint lime floor line, never cropped. Pass several pictures (art={[...]}) for a group of
+ * parts, as on All categories: up to five, the first one largest and in front.
  * Motion: the part slides in from the right on arrival (transform/opacity), then drifts slowly
  * against the scroll (src/scripts/parallax.ts, translate only). Reduced motion: still.
  */
@@ -11,23 +12,29 @@ interface Props {
   title: string;
   crumbs: Crumb[];
   text?: string | null;
-  art?: string | null;
+  /** One picture, or up to five for a group (first is the hero). */
+  art?: string | string[] | null;
   /** Small label above the title, e.g. "Shop by car". */
   eyebrow?: string;
   tall?: boolean;
 }
 const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
+const arts = (Array.isArray(art) ? art : art ? [art] : []).slice(0, 5);
+const group = arts.length > 1;
 ---
-<section class:list={['band', { tall, 'has-art': !!art }]}>
+<section class:list={['band', { tall, 'has-art': arts.length > 0, 'has-group': group }]}>
   <div class="wrap inner">
     <Crumbs items={crumbs} />
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="t-page">{title}</h1>
     {text && <p class="text">{text}</p>}
   </div>
-  {art && (
-    <div class="stage" aria-hidden="true">
-      <img class="art" src={art} alt="" width="200" height="200" decoding="async" fetchpriority="high" data-parallax="0.08" />
+  {arts.length > 0 && (
+    <div class:list={['stage', { group }]} aria-hidden="true">
+      {arts.map((src, i) => (
+        <img class:list={['art', `a${i + 1}`]} src={src} alt="" width="200" height="200" decoding="async"
+          fetchpriority={i === 0 ? 'high' : undefined} data-parallax={group ? (0.05 + i * 0.025).toFixed(3) : '0.08'} />
+      ))}
     </div>
   )}
 </section>
@@ -44,40 +51,60 @@ const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
   h1 { margin-top: 12px; max-width: 78%; }
   .eyebrow + h1 { margin-top: 8px; }
   .has-art h1 { max-width: calc(100% - 132px); }
+  .has-group h1 { max-width: calc(100% - 184px); }
   .text { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--text-2); max-width: calc(100% - 150px); }
   .band:not(.has-art) .text, .band:not(.has-art) h1 { max-width: 100%; }
   .band:not(.has-art) .text { max-width: 34em; }
-  /* the part's stage: a warm pool of light with a faint lime rim, so the drawing reads as lit, not pasted */
-  .stage {
-    position: absolute; right: 4px; bottom: 6px; width: 150px; height: 150px; pointer-events: none;
-  }
+  /* the part's stage: a wide warm pool of light with a lime floor line, so the drawing reads as lit, not pasted */
+  .stage { position: absolute; right: 4px; bottom: 6px; width: 150px; height: 150px; pointer-events: none; }
   .stage::before {
-    content: ''; position: absolute; inset: -6% -10% -4%;
+    content: ''; position: absolute; inset: -8% -14% -4%;
     background:
-      radial-gradient(closest-side, rgba(242, 240, 235, 0.13), rgba(242, 240, 235, 0.04) 60%, transparent 100%),
-      radial-gradient(closest-side at 50% 70%, rgba(212, 245, 66, 0.10), transparent 100%);
+      radial-gradient(closest-side, rgba(242, 240, 235, 0.14), rgba(242, 240, 235, 0.04) 60%, transparent 100%),
+      radial-gradient(closest-side at 50% 78%, rgba(212, 245, 66, 0.11), transparent 100%);
   }
   .stage::after {
-    content: ''; position: absolute; left: 12%; right: 12%; bottom: 2%; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent-line), transparent); opacity: .7;
+    content: ''; position: absolute; left: 6%; right: 6%; bottom: 2%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-line), transparent); opacity: .75;
   }
   .art {
     position: relative; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain;
     animation: art-in 0.9s var(--ease-expo) 80ms backwards;
   }
   @keyframes art-in { from { transform: translateX(40px); opacity: 0; } }
+
+  /* a group of parts: the hero in front and centre, the others behind and to the sides */
+  .stage.group { width: 196px; }
+  .group .art { position: absolute; width: auto; height: auto; }
+  .group .a1 { left: 22%; bottom: 0; width: 58%; z-index: 3; }
+  .group .a2 { left: -4%; bottom: 4%; width: 42%; z-index: 2; animation-delay: 160ms; }
+  .group .a3 { right: -4%; bottom: 4%; width: 42%; z-index: 2; animation-delay: 220ms; }
+  .group .a4, .group .a5 { display: none; }
+  @media (min-width: 768px) {
+    .group .a1 { left: 28%; width: 44%; }
+    .group .a2 { left: 4%; width: 32%; bottom: 2%; }
+    .group .a3 { right: 4%; width: 32%; bottom: 2%; }
+    .group .a4 { display: block; left: -6%; top: 2%; width: 30%; z-index: 1; opacity: .85; animation-delay: 280ms; }
+    .group .a5 { display: block; right: -6%; top: 2%; width: 30%; z-index: 1; opacity: .85; animation-delay: 340ms; }
+  }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
-  /* small phones: a bit smaller so the name and line stay clear of it */
-  @media (max-width: 379.98px) { .stage { width: 128px; height: 128px; right: 0; } }
+  /* small phones: a bit smaller so the name stays clear of it */
+  @media (max-width: 379.98px) { .stage { width: 128px; height: 128px; right: 0; } .stage.group { width: 160px; } }
   @media (min-width: 768px) {
     .inner { min-height: 200px; padding-top: 24px; padding-bottom: 36px; }
     h1, .has-art h1 { max-width: 60%; }
+    .has-group h1 { max-width: calc(100% - 420px); }
     .text { font-size: 17px; max-width: 420px; }
-    .stage { width: 210px; height: 210px; right: 5%; bottom: 50%; margin-bottom: -112px; }
+    .has-art .inner { min-height: 248px; }
+    .stage { width: 236px; height: 236px; right: 6%; bottom: 50%; margin-bottom: -124px; }
+    .stage.group { width: 420px; height: 236px; right: 3%; }
   }
   @media (min-width: 1200px) {
     .inner { min-height: 220px; }
     h1, .has-art h1 { max-width: 56%; }
-    .stage { width: 236px; height: 236px; right: 8%; margin-bottom: -124px; }
+    .has-group h1 { max-width: calc(100% - 600px); }
+    .has-art .inner { min-height: 272px; }
+    .stage { width: 280px; height: 280px; right: 9%; margin-bottom: -146px; }
+    .stage.group { width: 600px; height: 272px; right: 4%; margin-bottom: -142px; }
   }
 </style>

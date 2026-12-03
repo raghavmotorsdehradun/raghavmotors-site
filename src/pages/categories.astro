@@ -12,7 +12,7 @@ import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
 import { breadcrumbSchema } from '../components/seo/schema';
-import { withoutTrailingSlash } from '../components/catalogue/lib';
+import { sampleDrawing, withoutTrailingSlash } from '../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -34,7 +34,8 @@ const cats = tree
 <Base settings={settings} title="Car parts by category in Dehradun"
   description="Brakes, filters, lighting, suspension, electrical and accessories: every category of car parts at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Categories', path: routes.categories }])]}>
-  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Categories' }]} />
+  <PageBand title="All categories" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Categories' }]}
+    art={['brakes', 'engine-oil-fluids', 'suspension-steering', 'lighting', 'batteries'].map((s) => sampleDrawing(s))} />
   <Steps label="Category steps" steps={[{ label: 'Category', current: true }, { label: 'Type' }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-cats">
     <h2 id="h-cats" class="sr-only">Choose a category</h2>
