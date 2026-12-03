@@ -26,6 +26,7 @@ import { delivery, services } from '../content/shop';
 import { googleRating } from '../content/reviews';
 import { makeBadge, badgeSize } from '../content/make-logos';
 import type { CategoryRow } from '../lib/data/types';
+import ServicePhoto from '../components/services/ServicePhoto.astro';
 
 const data = getData();
 const [settings, tree, makes, featuredList] = await Promise.all([
@@ -176,6 +177,8 @@ for (const x of services) {
       <div class="svcs-head" data-parallax="0.06">
         <h2 id="h-svc" class="t-section">Also at the shop<span class="accent">.</span></h2>
         <p class="svcs-lede">Accessories and batteries, service and repairs, and help on the road when your car won't move.</p>
+        {/* Desktop only (owner, 3 Dec 2026: real photos for the services): fills the space under the lede. */}
+        <ServicePhoto class="svcs-photo" name="car-service" alt="A mechanic working under the bonnet of a car" ratio="2 / 1" position="60% 30%" />
       </div>
       <ul class="svc-grid" role="list">
         {tiles.map((t) => {
@@ -366,6 +369,7 @@ for (const x of services) {
   .svcs-in { padding-top: 32px; padding-bottom: 32px; display: grid; gap: 24px; }
   .svcs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .svcs-lede { color: var(--text-2); max-width: 36ch; }
+  .svcs-head > :global(.svcs-photo) { display: none; }
   .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .svc-box { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; min-height: 112px;
     background: linear-gradient(180deg, rgba(27, 27, 30, 0.75), rgba(11, 11, 12, 0.6)); border: 1px solid var(--line-strong);
@@ -468,6 +472,9 @@ for (const x of services) {
     .cats { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
     .cats li:last-child:nth-child(odd) { grid-column: auto; }
     .svcs-in { padding-top: 72px; padding-bottom: 72px; grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; }
+    /* The photo fills the space under the lede, so its foot lines up with the last tile row. */
+    .svcs-in { align-items: stretch; }
+    .svcs-head > :global(.sphoto.svcs-photo) { display: block; width: 100%; flex: 1 1 0; min-height: 120px; aspect-ratio: auto; margin-top: 12px; }
     .feat-block { margin-top: 0; }
     .pair[data-pair='two'] { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
     .makes { gap: 8px; }

@@ -10,6 +10,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import FormStep from '../../components/enquiry/FormStep.astro';
 import AskPanel from '../../components/services/AskPanel.astro';
+import ServicePhoto from '../../components/services/ServicePhoto.astro';
 import ServiceTiles, { type ServiceTile } from '../../components/services/ServiceTiles.astro';
 import { serviceIcon } from '../../components/services/ServiceIcon.astro';
 import Faq from '../../components/seo/Faq.astro';
@@ -77,8 +78,9 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
     </div>
 
     <div class="wrap">
+      <ServicePhoto class="top-photo" name={c.photo.name} alt={c.photo.alt} position={c.photo.position} ratio="16 / 10" eager />
       <div class="grid" data-enter>
-        <div class="col">
+        <div class="col g-what">
           <FormStep n={1} title="What we do" id="st-what">
             <ul class="points" role="list">
               {c.points.map((p) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.4} /></span>{p}</li>)}
@@ -94,7 +96,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
             )}
           </FormStep>
         </div>
-        <div class="col side">
+        <div class="col g-ask side">
           <AskPanel settings={settings} message={wa} />
         </div>
       </div>
@@ -131,6 +133,8 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
   @media (hover: hover) { .fact a:hover { border-color: var(--accent); } }
 
+  /* The photo: full bleed on phones, a wide cinematic strip on desktop, then the two panels. */
+  .wrap > :global(.top-photo) { margin-top: 18px; }
   .grid { display: grid; gap: 14px; padding-block: 14px 8px; }
   .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
@@ -164,7 +168,8 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
     .head { padding-block: 36px 0; gap: 14px; }
     .lead { font-size: 18px; }
     .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
-    .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 24px 8px; }
+    .wrap > :global(.sphoto.top-photo) { margin-top: 28px; aspect-ratio: 21 / 8; }
+    .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 20px 8px; }
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .points li { font-size: 17px; }
     .more { padding-bottom: 72px; }
