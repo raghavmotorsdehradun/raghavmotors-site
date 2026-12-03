@@ -4,6 +4,7 @@ import type { AdminProduct } from '../store/types';
 import { Icon, Sheet, StatusChip, Thumb, plural } from '../ui';
 import { moveTo } from '../lib';
 import { PageHead, errText, useTitle } from './common';
+import { useLeaveGuard } from '../leave-guard';
 
 export function FeaturedScreen() {
   useTitle('Featured');
@@ -25,12 +26,7 @@ export function FeaturedScreen() {
     const now = saved.join('|');
     if (now !== lastSaved.current) { if (!dirty) setIds(saved); lastSaved.current = now; }
   }, [saved]);
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); (e as { returnValue: string }).returnValue = ''; };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+  useLeaveGuard(() => dirty && !busy);
 
   function move(i: number, dir: -1 | 1) {
     const j = i + dir;

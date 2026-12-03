@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import type { MutableRef } from 'preact/hooks';
 import { processProductPhoto, type ProcessResult } from '../../photos/pipeline';
 import { Ic, MoveButtons, moveItem } from './controls';
 import { uid, type Draft, type PhotoItem } from './model';
@@ -10,6 +11,16 @@ interface Props {
   sharedThumb: string | null;
   confirm: (o: { title: string; body?: string; ok: string; danger?: boolean }) => Promise<boolean>;
   isNew: boolean;
+  /** Lets the editor's Save see photos still in the queue and add the prepared ones. */
+  apiRef?: MutableRef<PhotosApi | null>;
+  /** Number of photos picked but not added yet (being prepared or ready). */
+  onJobs?: (n: number) => void;
+}
+
+export interface PhotosApi {
+  state(): { busy: number; ready: number };
+  /** Adds every prepared photo to the product (as "Use this" would) and returns the new items. */
+  adopt(): PhotoItem[];
 }
 
 type Stage = 'decode' | 'model' | 'cutout' | 'compose' | 'encode';
@@ -34,7 +45,7 @@ interface Job {
   error?: string;
 }
 
-export function Photos({ d, set, sharedThumb, confirm, isNew }: Props) {
+export function Photos({ d, set, sharedThumb, confirm, isNew, apiRef, onJobs }: Props) {
   const [jobs, setJobs] = useState<Job[]>([]);
   const jobsRef = useRef<Job[]>([]);
   jobsRef.current = jobs;
@@ -69,6 +80,30 @@ export function Photos({ d, set, sharedThumb, confirm, isNew }: Props) {
 
   useEffect(() => () => { jobsRef.current.forEach((j) => { URL.revokeObjectURL(j.srcUrl); if (j.resultUrl) URL.revokeObjectURL(j.resultUrl); }); }, []);
 
+  const open = jobs.filter((j) => j.status !== 'error').length;
+  useEffect(() => { onJobs?.(open); }, [open]);
+  useEffect(() => () => onJobs?.(0), []);
+  if (apiRef) {
+    apiRef.current = {
+      state: () => ({
+        busy: jobsRef.current.filter((j) => j.status === 'queued' || j.status === 'working').length,
+        ready: jobsRef.current.filter((j) => j.status === 'ready' && j.result).length,
+      }),
+      adopt: () => {
+        const ready = jobsRef.current.filter((j) => j.status === 'ready' && j.result);
+        const items = ready.map((j) => toItem(j));
+        if (items.length) set({ photos: [...dRef.current.photos, ...items] });
+        ready.forEach((j) => dropJob(j.id));
+        return items;
+      },
+    };
+  }
+
+  function toItem(j: Job): PhotoItem {
+    const r = j.result!;
+    return { id: uid('p'), pending: { full: r.full, thumb: r.thumb, ext: r.ext, original: j.keepOriginal, url: URL.createObjectURL(r.thumb) } };
+  }
+
   function addFiles(files: FileList | null) {
     if (!files || !files.length) return;
     const add: Job[] = [...files].map((file) => ({ id: uid('j'), file, srcUrl: URL.createObjectURL(file), status: 'queued', stage: 'decode', pct: 0, keepOriginal: false }));
@@ -81,8 +116,7 @@ export function Photos({ d, set, sharedThumb, confirm, isNew }: Props) {
   }
   function useResult(j: Job) {
     if (!j.result) return;
-    const item: PhotoItem = { id: uid('p'), pending: { full: j.result.full, thumb: j.result.thumb, ext: j.result.ext, original: j.keepOriginal, url: URL.createObjectURL(j.result.thumb) } };
-    set({ photos: [...dRef.current.photos, item] });
+    set({ photos: [...dRef.current.photos, toItem(j)] });
     dropJob(j.id);
   }
   function rerunOriginal(j: Job) {

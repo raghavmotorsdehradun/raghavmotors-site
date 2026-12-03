@@ -103,7 +103,6 @@ const total = typeof res.total === 'number' ? res.total : null;
 const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 
 const title = (car ? listingTitle(category.name, carName(car)) : `${category.name} for cars in Dehradun`) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
-const desc = `${category.name}${parent ? ` (${parent.name})` : ''} at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`;
 const crumbs = [
   { label: 'Home', href: routes.home },
   { label: 'Categories', href: routes.categories },
@@ -156,6 +155,14 @@ const ld = [breadcrumbSchema([
 // Intro and FAQ (src/content/seo-copy.ts): only on the plain, unfiltered first page.
 const copy = !filtered && page === 1 ? categoryCopy[category.slug] : undefined;
 if (copy) ld.push(faqPage(copy.faqs));
+// Description: the written intro where there is one; otherwise the part type with its best-stocked brands and
+// count, so no two category pages share a description.
+const topBrands = facets.brands.slice(0, 3).flatMap((f) => { const b = brandById.get(f.id); return b ? [b.name] : []; });
+const brandText = topBrands.length > 1 ? ` from ${topBrands.slice(0, -1).join(', ')} and ${topBrands[topBrands.length - 1]}` : topBrands.length ? ` from ${topBrands[0]}` : '';
+const countPart = !filtered && total ? ` ${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'} listed.` : '';
+const desc = (page > 1 ? `Page ${page}. ` : '') + (copy
+  ? copy.intro
+  : `${category.name}${parent ? ` (${parent.name})` : ''}${brandText} at Raghav Motors, Rajpur Road, Dehradun.${countPart} See which cars each part fits, then ask on WhatsApp.`);
 // Header and bottom-bar WhatsApp: the shop hears which category (and car) the visitor was looking at.
 const barText = contextMessage({ what: category.name, car: car ? carName(car) : null });
 ---

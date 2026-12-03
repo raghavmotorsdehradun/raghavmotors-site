@@ -11,6 +11,7 @@ import { routes } from '../lib/routes';
 import ContactLink from '../components/ContactLink.astro';
 import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import { justdial } from '../content/reviews';
+import { breadcrumbSchema, contactPageSchema } from '../components/seo/schema';
 
 const settings = await getData().getSettings();
 const flatCats = (await getData().getCategoryTree()).flatMap((c) => [c, ...c.children]);
@@ -28,6 +29,10 @@ const alt = altPhone(settings);
   settings={settings}
   title="About the shop, Rajpur Road, Dehradun"
   description={`${settings.shop_name}, ${shortAddress(settings)}, Dehradun. ${settings.hours_text}. Call ${displayPhone(settings.phone)}.`}
+  jsonLd={[
+    contactPageSchema(routes.contact, `About ${settings.shop_name}, Rajpur Road, Dehradun`),
+    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'About and contact', path: routes.contact }]),
+  ]}
 >
   <div class="wrap layout">
     <div class="intro">

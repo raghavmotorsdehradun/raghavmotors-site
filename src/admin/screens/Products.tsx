@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useAdmin } from '../ctx';
 import { isLow, type AdminProduct, type ShopStatus } from '../store/types';
-import { Icon, Sheet, StatusChip, Thumb, plural } from '../ui';
+import { Icon, Sheet, StatusChip, Thumb, plural, useDebounced } from '../ui';
 import { PageHead, readQuery, useTitle, writeQuery } from './common';
 import { PickerSheet } from './product/controls';
 import './product/editor.css';
@@ -94,8 +94,10 @@ export function ProductsScreen() {
     return null;
   }, [f.make, f.model, cat.makes]);
 
+  // The list follows the search box after a short pause, so typing stays smooth on a phone (8,000+ products).
+  const q = useDebounced(f.q, 120);
   const list = useMemo(() => {
-    const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const out = cat.products.filter((p) => {
       if (f.status && p.status !== f.status) return false;
       if (catIds && !catIds.has(p.categoryId)) return false;
@@ -117,7 +119,7 @@ export function ProductsScreen() {
     if (f.sort === 'recent') out.sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '') || a.name.localeCompare(b.name));
     else out.sort((a, b) => a.name.localeCompare(b.name));
     return out;
-  }, [cat.products, f.q, f.status, f.brand, f.photo, f.stock, f.price, f.changed, f.sort, catIds, modelIds]);
+  }, [cat.products, q, f.status, f.brand, f.photo, f.stock, f.price, f.changed, f.sort, catIds, modelIds]);
 
   const shown = list.slice(0, f.n);
 
@@ -257,7 +259,7 @@ export function ProductsScreen() {
       )}
       {move === 'sub' && (
         <PickerSheet title={`${catById.get(moveTop)?.name ?? 'Category'}: subcategory`} items={cat.categories.filter((c) => c.parentId === moveTop).map((c) => ({ value: c.id, label: c.name }))} value={null}
-          onClose={() => setMove(null)} onPick={bulkMove} empty="No subcategories here yet. Add one under Lists." />
+          onClose={() => setMove(null)} onPick={bulkMove} empty="No subcategories here yet. Add one in More, Categories." />
       )}
       {sheet && <FilterSheet f={f} onClose={() => setSheet(false)} onApply={(patch) => { set(patch); setSheet(false); }} />}
     </>
