@@ -126,6 +126,10 @@ class Cars:
     def dropped(self, make: str) -> bool:
         return bool(self.makes.get(make, {}).get("dropped"))
 
+    def commercial(self, make: str, model: str | None) -> bool:
+        mo = self.get(make, model) if model else None
+        return bool(mo and mo.segment == "goods")
+
     def get(self, make: str, model: str) -> Model | None:
         for mo in self.by_make.get(make, []):
             if mo.name == model:

@@ -4,38 +4,38 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 560 (5292 products)
-- Groups where the car list is also the same: 160 (2821 products)
+- Groups: 552 (5193 products)
+- Groups where the car list is also the same: 159 (2764 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
-| Gabriel | Brake Pads | 199 |
-| Uno Minda | Tail Lights | 190 |
-| Gabriel | Bushes | 142 |
-| Lumax | Headlights | 100 |
-| Gabriel | Mounts | 99 |
-| Uno Minda | Headlights | 94 |
-| Mahle | Air Filters | 93 |
-| Lumax | Tail Lights | 91 |
-| Gabriel | Struts | 90 |
+| Gabriel | Brake Pads | 193 |
+| Uno Minda | Tail Lights | 184 |
+| Gabriel | Bushes | 138 |
+| Lumax | Headlights | 103 |
+| Mahle | Air Filters | 92 |
+| Lumax | Tail Lights | 89 |
+| Gabriel | Mounts | 88 |
 | TVS Girling | Brake Cylinders & Calipers | 87 |
-| Gabriel | Gas Springs | 85 |
-| ZIP | Air Filters | 85 |
+| Uno Minda | Headlights | 87 |
+| Gabriel | Struts | 85 |
+| Gabriel | Gas Springs | 84 |
+| ZIP | Air Filters | 84 |
 | TVS Girling | Brake Pads | 82 |
 | Bosch | Cabin Filters | 79 |
 | Bosch | Air Filters | 79 |
-| Uno Minda | Brake Pads | 69 |
+| Uno Minda | Brake Pads | 68 |
 | Auto Koi | Control Arms | 60 |
 | Bosch | Wiper Blades | 58 |
 | Mahle | Oil Filters | 57 |
 | Galio | Floor Mats | 54 |
-| ZIP | Oil Filters | 53 |
+| ZIP | Oil Filters | 52 |
 | TVS Girling | Brake Parts | 50 |
 | TVS Girling | Brake Hoses & Cables | 50 |
-| Gabriel | Shock Absorbers | 49 |
 | Uno Minda | Cabin Filters | 47 |
-| Lumax | Indicators & Other Lamps | 41 |
+| Gabriel | Shock Absorbers | 41 |
 | Mahle | Fuel Filters | 41 |
+| Lumax | Indicators & Other Lamps | 40 |
 | Mahle | Cabin Filters | 40 |
 | Gabriel | Control Arms | 36 |
 | Optibelt | Fan & Drive Belts | 36 |
@@ -47,11 +47,11 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Lumax | Fog Lamps | 30 |
 | Uno Minda | Bulbs | 27 |
 | Auto Koi | Bushes | 26 |
-| Gabriel | Stabiliser Links | 26 |
 | Valeo | Brake Pads | 26 |
-| Uno Minda | Indicators & Other Lamps | 24 |
+| Gabriel | Stabiliser Links | 25 |
 | Bosch | Fuel Filters | 21 |
 | Uno Minda | Fog Lamps | 21 |
+| Uno Minda | Indicators & Other Lamps | 20 |
 | Valeo | Clutch Cables & Cylinders | 19 |
 | Auto Koi | Struts | 15 |
 | Hella | Horns | 9 |
@@ -106,22 +106,20 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Bosch Nickel Spark Plug, Single: 0 242 129 510, 0 242 129 515, 0 242 129 521, 0 242 135 515, 0 242 135 528, 0 242 135 545, 0 242 140 507, 0 242 140 560, 0 242 140 563, 0 242 145 589, 0 242 229 630, 0 242 229 656
 - Bosch Platinum Spark Plug: 0 242 229 652, 0 242 230 557, 0 242 230 572, 0 242 230 599, 0 242 230 601, 0 242 230 602, 0 242 236 562, 0 242 236 614, 0 242 236 616, 0 242 236 618, 0 242 236 647
 - Castrol GTX 15W-40 Engine Oil, Diesel: castrol-castrol-gtx-15w-40-engine-oil-4da834, castrol-castrol-gtx-15w-40-engine-oil-b2f2bb
-- Gabriel Bush: AM-G105143, AM-G105148, AM-G105151, AM-G105157, AM-G105159, AM-G105172, AM-G105186, AM-G105187, AM-G105188, AM-G105191, AM-G105192, AM-G105193
+- Gabriel Bush: AM-G105143, AM-G105148, AM-G105151, AM-G105157, AM-G105186, AM-G105187, AM-G105188, AM-G105191, AM-G105192, AM-G105193, AM-G105194, AM-G105195
 - Gabriel Drive Shaft: gabriel-amds362018, gabriel-amds362020, gabriel-amds362022, gabriel-amds362028, gabriel-amds362031, gabriel-amds362032, gabriel-amds362034, gabriel-amds362043, gabriel-amds362057, gabriel-amds362068, gabriel-amds362071, gabriel-amds362076
 - Gabriel Drive Shaft, Diesel, Left: AM-DS362041, AM-DS362044, AM-DS362112
 - Gabriel Drive Shaft, Petrol: gabriel-amds362001, gabriel-amds362004, gabriel-amds362006, gabriel-amds362025, gabriel-amds362040, gabriel-amds362039, gabriel-amds362059, gabriel-amds362077, gabriel-amds362090, gabriel-amds362086, gabriel-amds362087, gabriel-amds362109
 - Gabriel Front Brake Pads: AM-BP363003F, AM-BP363005F, AM-BP363006F, AM-BP363008F, AM-BP363010F, AM-BP363012F, AM-BP363021F, AM-BP363022F, AM-BP363023F, AM-BP363024F, AM-BP363027F, AM-BP363029F
 - Gabriel Front Brake Pads, With shim: AM-BP363031F, AM-BP363032F, AM-BP363047F, AM-BP363057F, AM-BP363088F, AM-BP363131F, AM-BP363136F, AM-BP363139F, AM-BP363142F, AM-BP363150F, AM-BP363158F, AM-BP363159F
-- Gabriel Front Mount: AM-4094181, AM-4094182, AM-4200001, AM-G100037, AM-G100051-1, AM-G100052-1, AM-G100055, AM-G101065, AM-G101070-1, AM-G101117-1, AM-G101119-1, AM-G101120-1
-- Gabriel Front Mount, New Model: AM-G100056, AM-G105243, AM-K101080-1, AM-K101131-1
+- Gabriel Front Mount: AM-4094181, AM-4094182, AM-4200001, AM-G100037, AM-G100051-1, AM-G100052-1, AM-G100055, AM-G101070-1, AM-G101117-1, AM-G101119-1, AM-G101120-1, AM-G101123-1
+- Gabriel Front Mount, New Model: AM-G105243, AM-K101080-1, AM-K101131-1
 - Gabriel Front Mount, Type 5: AM-G101113-1, AM-G101135-1, AM-G105214-1
-- Gabriel Front Shock Absorber: AM-G23061, AM-S400066, AM-S600821, AM-S700153, AM-S700343, AM-S700589, AM-SG14457
 - Gabriel Front Strut Assembly, Gas, Petrol: gabriel-amg07637, gabriel-amg07675, gabriel-amg07862, gabriel-amg078621, gabriel-amk07829
 - Gabriel Front Strut Assembly, Gas, Petrol, Type 3: gabriel-amg07876, gabriel-amg078761
-- Gabriel Front Strut Assembly, Right: AM-G01630, AM-G07840, AM-K07815
 - Gabriel Front Strut Damper, Gas, without Bracket: AM-1145126606, gabriel-am11c0109207, gabriel-am11c0632006, gabriel-ama04107, AM-A14312, gabriel-ama17101, gabriel-ama17104, gabriel-ama17107, gabriel-ama17110, gabriel-amw17146, gabriel-ama17114, gabriel-ama17158
 - Gabriel Front Strut Damper, Gas, without Bracket, Type 6: gabriel-amg26131, gabriel-amg261311
-- Gabriel Front Strut Damper, without Bracket: gabriel-am4010031, AM-A14177, AM-A14233, gabriel-ama14434, gabriel-amg01885, gabriel-amg01a1189, gabriel-amg04125, gabriel-amg04196, AM-G07437, AM-G07438, gabriel-amg07904, gabriel-amk07884
+- Gabriel Front Strut Damper, without Bracket: gabriel-am4010031, AM-A14233, gabriel-amg01885, gabriel-amg01a1189, gabriel-amg04125, gabriel-amg04196, AM-G07437, AM-G07438, gabriel-amg07904, gabriel-amk07884, gabriel-amg26113, AM-G33021
 - Gabriel Front Strut Damper, without Bracket, 20 dia: gabriel-amg01250, gabriel-amg0169, gabriel-amg01880
 - Gabriel Front Suspension Kit: AM-G105142, AM-G105149, AM-G105150, AM-G105152, AM-G105154, AM-G105155, AM-G105162, AM-G105164, AM-G105245, AM-G105246, AM-G105248, AM-G105249
 - Gabriel Front Suspension Kit, Type 1: AM-G105289, AM-G105343
@@ -129,7 +127,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Gabriel Rear Brake Pads: AM-BP363009R, AM-BP363013R, AM-BP363028R, AM-BP363040R, AM-BP363046R, AM-BP363062R, AM-BP363068R, AM-BP363089R, AM-BP363093R, AM-BP363114R, AM-BP363119R, AM-BP363146R
 - Gabriel Rear Brake Pads, New Model, With shim: AM-BP363050R, AM-BP363101R, AM-BP363154R, AM-BP363264R, AM-BP363268R
 - Gabriel Rear Brake Pads, With shim: AM-BP363033R, AM-BP363051R, AM-BP363121R, AM-BP363133R, AM-BP363137R, AM-BP363143R, AM-BP363147R, AM-BP363160R, AM-BP363161R, AM-BP363163R, AM-BP363166R, AM-BP363169R
-- Gabriel Rear Shock Absorber: AM-A14101, AM-A14449, AM-G01A1202, AM-G01A1260, AM-G01A1288, AM-G01A1289, AM-G04091, AM-G04198, AM-G07783, AM-G14469, AM-G18160, AM-G23062
+- Gabriel Rear Shock Absorber: AM-A14449, AM-G01A1202, AM-G01A1260, AM-G01A1288, AM-G01A1289, AM-G04091, AM-G04198, AM-G07783, AM-G14469, AM-G18160, AM-G23062, AM-G23070
 - Gabriel Rear Strut Damper, Gas, without Bracket: AM-A17103, AM-A17106, AM-A17109, AM-A17112, AM-A17116, gabriel-amg01887, gabriel-amg04109
 - Gabriel Rear Suspension Kit: AM-G105252, AM-G105295, AM-G115006, AM-G115010, AM-G115017, AM-G115019, AM-G115029, AM-G115066
 - Gabriel Stabiliser Link: AM-G115024, AM-G115039, AM-SL359001S, AM-SL359003S, AM-SL359007S, AM-SL359012S, AM-SL359015S, AM-SL359017S, AM-SL359018S, AM-SL359022S, AM-SL359026S, AM-SL359027S
@@ -154,18 +152,19 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Lumax Headlight, Assembly: 031-HLA, 031-HLA-MN, 031-HLA-MNP, 032-HLA-A, 033-HLA-A, 047-HLA-B-DRL, 047-HLA-B-DRL-IND, 047-HLA-B-MFR
 - Lumax Headlight, Unit: lumax-029hlull, 030-HLU-MNP, 030-HLU-T, 033-HLU-A
 - Lumax Headlight, with motor, Assembly: lumax-011hlawml, lumax-012hladml, lumax-0131hlasw18ml, lumax-039hladml, lumax-039hlaml, lumax-131hlabml, lumax-027hla19ml, lumax-027hlaeml, lumax-027hlat4ml, lumax-028hlakdml, lumax-028hlaknl, lumax-028hlanml
-- Lumax Headlight, without motor, Assembly: lumax-011hladl, 013-HLA-CS-YL-BK, 013-HLA-CS-YR-BK, lumax-013hlail, 013-HLA-NWM, lumax-017hlamwl, lumax-027hlat4wml, lumax-028hlakdwml, lumax-028hlal, lumax-028hlawml, lumax-028hlanwml, lumax-034hlal
-- Lumax Headlight, without motor, Unit: 013-HLU-CS-YL-BK, 013-HLU-CS-YR-BK, lumax-017hlut2wml, lumax-027hlunwml, lumax-029hlunwmbkl, lumax-029hlunwml, lumax-046hlutuv300l, lumax-047hlubrwml, 047-HLU-B, 047-HLU-BR-20-BVR, lumax-072hluetosl, lumax-115hluwml
+- Lumax Headlight, without motor, Assembly: lumax-011hladl, 013-HLA-CS-YL-BK, 013-HLA-CS-YR-BK, lumax-013hlail, 013-HLA-NWM, lumax-027hlat4wml, lumax-028hlakdwml, lumax-028hlal, lumax-028hlawml, lumax-028hlanwml, lumax-034hlal, lumax-034hlaml
+- Lumax Headlight, without motor, Left, Assembly: 008-HLA-L, 013-HLA-CSL, 027-HLA-E-WML, 046-HLA-XR-WML, 131-HLA-BL-L
+- Lumax Headlight, without motor, Unit: 013-HLU-CS-YL-BK, 013-HLU-CS-YR-BK, lumax-027hlunwml, lumax-029hlunwmbkl, lumax-029hlunwml, lumax-046hlutuv300l, lumax-047hlubrwml, 047-HLU-B, 047-HLU-BR-20-BVR, lumax-072hluetosl, lumax-115hluwml, lumax-133hlublnwml
 - Lumax Reverse Light, Magnetic: 073-REV-MA-24V, 073-REV-MUA, 073-REV-MUB
 - Lumax Revolving Magnetic Lamp Lens: 074-REL-MUA, 074-REL-MUB
-- Lumax Side Indicator: 008-SIA, lumax-011blll, lumax-o11blal, 011-SIA-M, lumax-017blall, 027-SIA, 027-SIA-A, 027-SIA-N, 031-SIA, 032-SIA, 033-SIA, 034-SIA
+- Lumax Side Indicator: 008-SIA, lumax-011blll, lumax-o11blal, 011-SIA-M, 027-SIA, 027-SIA-A, 027-SIA-N, 031-SIA, 032-SIA, 033-SIA, 034-SIA, 034-SIA-M
 - Lumax Side Indicator Lens: 008-SIL, O11-BLL-R, 011-BLL-CR, 027-SIL, 031-SIL, 034-SIL, 034-SIL-M, O11-BLL-CL
 - Lumax Tail Light, Body side, With wire: lumax-072rcayrsbbsl, lumax-115rcaaltzbsl, lumax-115rcahxabsl, lumax-115rcatigrbsl
 - Lumax Tail Light, Right, Without wire: 028-RCU-K-DR, 081-RCU-XCNT-RH, 081-RCU-GNDI10-R, 081-RCU-R, 148-RCU-R, 148-RCU-WRV-R
 - Lumax Tail Light, Upper, Left, With wire: 132-RCA-XL6-19-UPL, 132-RCA-XL6-NM-UPL
-- Lumax Tail Light, With wire: lumax-011tlaml, lumax-013rcacsl, lumax-013rcanl, lumax-017rcat2l, lumax-027rcanml, lumax-028rcal, lumax-032rcal, lumax-032rcaml, lumax-033rcal, lumax-046rcaswll, lumax-046rcaswul, lumax-046rcaxl
+- Lumax Tail Light, With wire: lumax-011tlaml, lumax-013rcacsl, lumax-013rcanl, lumax-027rcanml, lumax-028rcal, lumax-032rcal, lumax-032rcaml, lumax-033rcal, lumax-046rcaswll, lumax-046rcaswul, lumax-046rcaxl, lumax-046rcaxrl
 - Lumax Tail Light, With wire, LED: lumax-046rcas11rdl, lumax-046rcas6rbl, lumax-072rcatrnkfrnl, lumax-072rcayrsltsl, lumax-131rcadzr17l, lumax-148rcawrv20l
-- Lumax Tail Light, Without wire: lumax-013rcucsl, lumax-013rcuil, lumax-013rcunl, lumax-017rcul, lumax-027rcunml, lumax-027rcuel, lumax-027rcut4l, lumax-028rcul, lumax-028rcunl, lumax-028rcunla, lumax-029rcul, lumax-029rcunl
+- Lumax Tail Light, Without wire: lumax-013rcucsl, lumax-013rcuil, lumax-013rcunl, lumax-027rcunml, lumax-027rcuel, lumax-027rcut4l, lumax-028rcul, lumax-028rcunl, lumax-028rcunla, lumax-029rcul, lumax-029rcunl, lumax-031rcul
 - Lumax Tail Light, Without wire, LED: lumax-131rcuswt18l, lumax-046rcus6clrl, lumax-046rcus6rbl, 046-RCU-S6-RB-|
 - Mahle Air Filter: LX 2522, LX 2524, LX 2653, LX 2654, LX 2656, LX 2658, LX 2661/1, LX 2662, LX 2665, LX 2666, LX 2667, LX 2667/1
 - Mahle Cabin Filter: LA 1082, LA 1083, LA 1084, LA 1094, LA 1095, LA 1167, LA 1168, LA 1169, LA 1229, LA 1230, LA 1268, LA 1269
@@ -222,12 +221,12 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Cabin Air Filter: CF7001, CF7002, CF7003, CF7004, CF7004-P, CF7005, CF7006, CF7007, CF7008, CF7008-P, CF7010, CF7011
 - Uno Minda Car Brake Pad: BR-1001, BR-1003, BR-1004, BR-1006, BR-1007, BR-1009, BR-1010S, BR-1014OS, BR-1016, BR-1102, BR-1103, BR-1105
 - Uno Minda Fog Light: FF-5002BKTD, FF-5005B, FF-5006B, FF-5017M, FF-5018M, FF-5023AM, FF-5024AM, FF-5039A, FF-5039M, FF-5045M, FF-5046M, FF-5047M
-- Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7047B, IL-7055, IL-7056, IL-7064B
+- Uno Minda Front and Side Indicator: IL-70001, IL-70002, IL-70004, IL-70005, IL-70006, IL-70007, IL-7012M, IL-7047, IL-7055, IL-7056, IL-7067A, IL-7067M
 - Uno Minda H4 Bulb, 100/90W: H4-5002H, H4-5014H
 - Uno Minda Halogen Bulb: H11B-7034, H16-7028, H1-7001, H1-7002, H27-7010, H3-7031, H4-5001, H4-5002, H4-5004, H4-5005, H4-5009, H4-5010
 - Uno Minda Head Light: HL-5194, HL-55001, HL-55002, HL-55007AW, HL-55007AY, HL-55007BY, HL-55007CY, HL-55007W, HL-55007Y, HL-55008AW, HL-55008AY, HL-55008BY
 - Uno Minda Premium LED Headlight Bulb 6000K: H11, H16
-- Uno Minda Tail Light: TL-6127M, TL-6128M, TL-65001, TL-65002, TL-65003, TL-65004, TL-65005, TL-65006, TL-65007, TL-65008, TL-65009, TL-65010
+- Uno Minda Tail Light: TL-65001, TL-65002, TL-65003, TL-65004, TL-65005, TL-65006, TL-65007, TL-65008, TL-65009, TL-65010, TL-65011, TL-65013
 - Uno Minda Wedge Bulb: WDG-6001, WDG-6002, WDG-6003
 - Valeo Clutch Release Cylinder: 1100123, 1100220, 1120619, 1120719, 1120819, 1120919, 1121019, 3101419, 3104519, 3104619, 404965, 804707
 - Valeo Front Brake Pads: 207554, 207561, 207569, 207573, 207575, 207577, 207589, 207593, 207595, 207601, 207609

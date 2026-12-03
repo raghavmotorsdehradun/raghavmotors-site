@@ -2461,8 +2461,7 @@
 "variant_key": "auto-koi-kmmf3080"
 },
 "auto-koi-kmmf3081": {
-"product_id": "auto-koi-kmmf3081",
-"variant_key": "auto-koi-kmmf3081"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-kmmf3082": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
@@ -5053,8 +5052,7 @@
 "variant_key": "auto-koi-krpf14460"
 },
 "auto-koi-krpf14461": {
-"product_id": "auto-koi-krpf14461",
-"variant_key": "auto-koi-krpf14461"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-krpf14462": {
 "product_id": "auto-koi-krpf14462",
@@ -5650,8 +5648,7 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "auto-koi-krpf14615": {
-"product_id": "auto-koi-krpf14615",
-"variant_key": "auto-koi-krpf14615"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-krpf14616": {
 "product_id": "auto-koi-krpf14616",
@@ -5872,8 +5869,7 @@
 "variant_key": "auto-koi-ktaf10012"
 },
 "auto-koi-ktaf10014": {
-"product_id": "auto-koi-ktaf10014",
-"variant_key": "auto-koi-ktaf10014"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-ktaf10019": {
 "product_id": "auto-koi-ktaf10019",
@@ -6010,8 +6006,7 @@
 "variant_key": "auto-koi-ktaf10062"
 },
 "auto-koi-ktaf10063": {
-"product_id": "auto-koi-ktaf10063",
-"variant_key": "auto-koi-ktaf10063"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-ktaf10064": {
 "product_id": "auto-koi-ktaf10064",
@@ -6030,12 +6025,10 @@
 "variant_key": "auto-koi-ktaf10067"
 },
 "auto-koi-ktaf10068": {
-"product_id": "auto-koi-ktaf10068",
-"variant_key": "auto-koi-ktaf10068"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-ktaf10069": {
-"product_id": "auto-koi-ktaf10069",
-"variant_key": "auto-koi-ktaf10069"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "auto-koi-ktaf10070": {
 "product_id": "auto-koi-ktaf10070",
@@ -7787,8 +7780,7 @@
 "variant_key": "bosch-0986ab44018f8"
 },
 "bosch-0986ab44028f8": {
-"product_id": "bosch-0986ab44028f8",
-"variant_key": "bosch-0986ab44028f8"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-0986ab44038f8": {
 "product_id": "bosch-0986ab44038f8",
@@ -9208,8 +9200,7 @@
 "variant_key": "bosch-f002h236408f8"
 },
 "bosch-f002h236418f8": {
-"product_id": "bosch-f002h236418f8",
-"variant_key": "bosch-f002h236418f8"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-f002h236428f8": {
 "product_id": "bosch-f002h236428f8",
@@ -9296,8 +9287,7 @@
 "variant_key": "bosch-f002h236768f8"
 },
 "bosch-f002h236838f8": {
-"product_id": "bosch-f002h236838f8",
-"variant_key": "bosch-f002h236838f8"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-f002h236848f8": {
 "product_id": "bosch-f002h236848f8",
@@ -9312,8 +9302,7 @@
 "variant_key": "bosch-f002h238218f8"
 },
 "bosch-f002h238228f8": {
-"product_id": "bosch-f002h238228f8",
-"variant_key": "bosch-f002h238228f8"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-f002h238288f8": {
 "product_id": "bosch-f002h238288f8",
@@ -9544,8 +9533,7 @@
 "variant_key": "bosch-f002h241968f8"
 },
 "bosch-f002h241978f8": {
-"product_id": "bosch-f002h241978f8",
-"variant_key": "bosch-f002h241978f8"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-f002h241988f8": {
 "product_id": "bosch-f002h241988f8",
@@ -11711,16 +11699,13 @@
 "variant_key": "gabriel-ama0904"
 },
 "gabriel-ama14101": {
-"product_id": "gabriel-ama14101",
-"variant_key": "gabriel-ama14101"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14177": {
-"product_id": "gabriel-ama14177",
-"variant_key": "gabriel-ama14177"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14178": {
-"product_id": "gabriel-ama14178",
-"variant_key": "gabriel-ama14178"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14233": {
 "product_id": "gabriel-ama14233",
@@ -11743,20 +11728,16 @@
 "variant_key": "gabriel-ama14385"
 },
 "gabriel-ama14434": {
-"product_id": "gabriel-ama14434",
-"variant_key": "gabriel-ama14434"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14435": {
-"product_id": "gabriel-ama14434",
-"variant_key": "gabriel-ama14435"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14436": {
-"product_id": "gabriel-ama14436",
-"variant_key": "gabriel-ama14436"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14437": {
-"product_id": "gabriel-ama14436",
-"variant_key": "gabriel-ama14437"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ama14447": {
 "product_id": "gabriel-ama14447",
@@ -12394,8 +12375,7 @@
 "variant_key": "gabriel-ambp363065f"
 },
 "gabriel-ambp363066f": {
-"product_id": "gabriel-ambp363066f",
-"variant_key": "gabriel-ambp363066f"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363067f": {
 "product_id": "gabriel-ambp363067f",
@@ -12418,16 +12398,14 @@
 "variant_key": "gabriel-ambp363071f"
 },
 "gabriel-ambp363072f": {
-"product_id": "gabriel-ambp363072f",
-"variant_key": "gabriel-ambp363072f"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363073f": {
 "product_id": "gabriel-ambp363073f",
 "variant_key": "gabriel-ambp363073f"
 },
 "gabriel-ambp363074f": {
-"product_id": "gabriel-ambp363074f",
-"variant_key": "gabriel-ambp363074f"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363075f": {
 "product_id": "gabriel-ambp363075f",
@@ -12470,8 +12448,7 @@
 "variant_key": "gabriel-ambp363084f"
 },
 "gabriel-ambp363085f": {
-"product_id": "gabriel-ambp363085f",
-"variant_key": "gabriel-ambp363085f"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363086f": {
 "product_id": "gabriel-ambp363086f",
@@ -12614,8 +12591,7 @@
 "variant_key": "gabriel-ambp363115f"
 },
 "gabriel-ambp363116f": {
-"product_id": "gabriel-ambp363116f",
-"variant_key": "gabriel-ambp363116f"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363117f": {
 "product_id": "gabriel-ambp363117f",
@@ -12967,12 +12943,10 @@
 "removed": "fits only luxury imports the shop does not serve"
 },
 "gabriel-ambp363215f": {
-"product_id": "gabriel-ambp363215f",
-"variant_key": "gabriel-ambp363215f"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363216r": {
-"product_id": "gabriel-ambp363216r",
-"variant_key": "gabriel-ambp363216r"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ambp363217f": {
 "removed": "fits only luxury imports the shop does not serve"
@@ -13468,8 +13442,7 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amca357046p": {
-"product_id": "gabriel-amca357046p",
-"variant_key": "gabriel-amca357046p"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amca357047p": {
 "product_id": "gabriel-amca357047p",
@@ -14158,8 +14131,7 @@
 "variant_key": "gabriel-amds362112"
 },
 "gabriel-amds362113": {
-"product_id": "gabriel-amds362113",
-"variant_key": "gabriel-amds362113"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amds362114": {
 "removed": "new source item with no car we list"
@@ -14269,8 +14241,7 @@
 "variant_key": "gabriel-amds362140"
 },
 "gabriel-amg011143": {
-"product_id": "gabriel-amg01631",
-"variant_key": "gabriel-amg011143"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg011144": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
@@ -14295,30 +14266,25 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amg01629": {
-"product_id": "gabriel-amg01629",
-"variant_key": "gabriel-amg01629"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01630": {
-"product_id": "gabriel-amg01630",
-"variant_key": "gabriel-amg01630"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01631": {
-"product_id": "gabriel-amg01631",
-"variant_key": "gabriel-amg01631"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01632": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amg01633": {
-"product_id": "gabriel-amg01633",
-"variant_key": "gabriel-amg01633"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01634": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amg01635": {
-"product_id": "gabriel-amg01635",
-"variant_key": "gabriel-amg01635"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01668": {
 "product_id": "gabriel-amg01668",
@@ -14393,20 +14359,16 @@
 "variant_key": "gabriel-amg01757"
 },
 "gabriel-amg01766": {
-"product_id": "gabriel-amg01766",
-"variant_key": "gabriel-amg01766"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01767": {
-"product_id": "gabriel-amg01766",
-"variant_key": "gabriel-amg01767"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01768": {
-"product_id": "gabriel-amg01769",
-"variant_key": "gabriel-amg01768"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01769": {
-"product_id": "gabriel-amg01769",
-"variant_key": "gabriel-amg01769"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg0177": {
 "product_id": "gabriel-amg0177",
@@ -14477,28 +14439,22 @@
 "variant_key": "gabriel-amg01a1151"
 },
 "gabriel-amg01a1170": {
-"product_id": "gabriel-amg01a1170",
-"variant_key": "gabriel-amg01a1170"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01a1171": {
-"product_id": "gabriel-amg01a1170",
-"variant_key": "gabriel-amg01a1171"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01a1172": {
-"product_id": "gabriel-amg01a1172",
-"variant_key": "gabriel-amg01a1172"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01a1173": {
-"product_id": "gabriel-amg01a1172",
-"variant_key": "gabriel-amg01a1173"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01a1174": {
-"product_id": "gabriel-amg01a1174",
-"variant_key": "gabriel-amg01a1174"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01a1175": {
-"product_id": "gabriel-amg01a1174",
-"variant_key": "gabriel-amg01a1175"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg01a1185": {
 "product_id": "gabriel-amg01a1185",
@@ -15093,8 +15049,7 @@
 "variant_key": "gabriel-amg07783"
 },
 "gabriel-amg07840": {
-"product_id": "gabriel-amg07840",
-"variant_key": "gabriel-amg07840"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg07841": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
@@ -15352,12 +15307,10 @@
 "variant_key": "gabriel-amg100055"
 },
 "gabriel-amg100056": {
-"product_id": "gabriel-amg100056",
-"variant_key": "gabriel-amg100056"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg101065": {
-"product_id": "gabriel-amg101065",
-"variant_key": "gabriel-amg101065"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg1010701": {
 "product_id": "gabriel-amg1010701",
@@ -15424,24 +15377,20 @@
 "variant_key": "gabriel-amg101160"
 },
 "gabriel-amg1011671": {
-"product_id": "gabriel-amg1011671",
-"variant_key": "gabriel-amg1011671"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg1011681": {
-"product_id": "gabriel-amg1011671",
-"variant_key": "gabriel-amg1011681"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg1011721": {
 "product_id": "gabriel-amg1011721",
 "variant_key": "gabriel-amg1011721"
 },
 "gabriel-amg101173": {
-"product_id": "gabriel-amg101173",
-"variant_key": "gabriel-amg101173"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg101174": {
-"product_id": "gabriel-amg101174",
-"variant_key": "gabriel-amg101174"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg1011811": {
 "product_id": "gabriel-amg1011811",
@@ -15552,8 +15501,7 @@
 "variant_key": "gabriel-amg105109"
 },
 "gabriel-amg105110": {
-"product_id": "gabriel-amg105110",
-"variant_key": "gabriel-amg105110"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105112": {
 "product_id": "gabriel-amg105112",
@@ -15563,12 +15511,10 @@
 "removed": "new source item with no car we list"
 },
 "gabriel-amg105128": {
-"product_id": "gabriel-amg105128",
-"variant_key": "gabriel-amg105128"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105129": {
-"product_id": "gabriel-amg105129",
-"variant_key": "gabriel-amg105129"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105130": {
 "removed": "new source item with no car we list"
@@ -15585,16 +15531,13 @@
 "removed": "new source item with no car we list"
 },
 "gabriel-amg105137": {
-"product_id": "gabriel-amg105137",
-"variant_key": "gabriel-amg105137"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105138": {
-"product_id": "gabriel-amg105138",
-"variant_key": "gabriel-amg105138"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105139": {
-"product_id": "gabriel-amg105139",
-"variant_key": "gabriel-amg105139"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105140": {
 "removed": "new source item with no car we list"
@@ -15668,8 +15611,7 @@
 "variant_key": "gabriel-amg105158"
 },
 "gabriel-amg105159": {
-"product_id": "gabriel-amg105159",
-"variant_key": "gabriel-amg105159"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105161": {
 "product_id": "gabriel-amg105161",
@@ -15688,8 +15630,7 @@
 "variant_key": "gabriel-amg105164"
 },
 "gabriel-amg105172": {
-"product_id": "gabriel-amg105172",
-"variant_key": "gabriel-amg105172"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105183": {
 "product_id": "gabriel-amg105183",
@@ -15832,8 +15773,7 @@
 "variant_key": "gabriel-amg1052201"
 },
 "gabriel-amg1052211": {
-"product_id": "gabriel-amg1052211",
-"variant_key": "gabriel-amg1052211"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg1052221": {
 "product_id": "gabriel-amg1052221",
@@ -16292,12 +16232,10 @@
 "variant_key": "gabriel-amg105380"
 },
 "gabriel-amg105382": {
-"product_id": "gabriel-amg105382",
-"variant_key": "gabriel-amg105382"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105383": {
-"product_id": "gabriel-amg105383",
-"variant_key": "gabriel-amg105383"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg105384": {
 "product_id": "gabriel-amg105384",
@@ -16560,12 +16498,10 @@
 "variant_key": "gabriel-amg115060"
 },
 "gabriel-amg115061": {
-"product_id": "gabriel-amg115061",
-"variant_key": "gabriel-amg115061"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg115062": {
-"product_id": "gabriel-amg115062",
-"variant_key": "gabriel-amg115062"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg115063": {
 "product_id": "gabriel-amg115063",
@@ -16595,8 +16531,7 @@
 "variant_key": "gabriel-amg115071"
 },
 "gabriel-amg115072": {
-"product_id": "gabriel-amg115072",
-"variant_key": "gabriel-amg115072"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg115073": {
 "product_id": "gabriel-amg115073",
@@ -16658,20 +16593,17 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amg14575": {
-"product_id": "gabriel-amg14575",
-"variant_key": "gabriel-amg14575"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg14576": {
-"product_id": "gabriel-amg14575",
-"variant_key": "gabriel-amg14576"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg14658": {
 "product_id": "gabriel-amg14658",
 "variant_key": "gabriel-amg14658"
 },
 "gabriel-amg14659": {
-"product_id": "gabriel-amg14659",
-"variant_key": "gabriel-amg14659"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg14667": {
 "product_id": "gabriel-amg14667",
@@ -17454,8 +17386,7 @@
 "variant_key": "gabriel-amg81605"
 },
 "gabriel-amg81606": {
-"product_id": "gabriel-amg81606",
-"variant_key": "gabriel-amg81606"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amg81609": {
 "product_id": "gabriel-amg81609",
@@ -17663,8 +17594,7 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amh14288": {
-"product_id": "gabriel-amh14288",
-"variant_key": "gabriel-amh14288"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amh14289": {
 "product_id": "gabriel-amh14289",
@@ -17677,8 +17607,7 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amh14301": {
-"product_id": "gabriel-amh14301",
-"variant_key": "gabriel-amh14301"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amh14383": {
 "product_id": "gabriel-amh14383",
@@ -18008,8 +17937,7 @@
 "variant_key": "gabriel-amk07812"
 },
 "gabriel-amk07815": {
-"product_id": "gabriel-amk07815",
-"variant_key": "gabriel-amk07815"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amk07816": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
@@ -18491,8 +18419,7 @@
 "variant_key": "gabriel-ams400053"
 },
 "gabriel-ams400066": {
-"product_id": "gabriel-ams400066",
-"variant_key": "gabriel-ams400066"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ams400069": {
 "product_id": "gabriel-ams400069",
@@ -18531,12 +18458,10 @@
 "variant_key": "gabriel-ams600821"
 },
 "gabriel-ams700059": {
-"product_id": "gabriel-ams700059",
-"variant_key": "gabriel-ams700059"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ams700060": {
-"product_id": "gabriel-ams700060",
-"variant_key": "gabriel-ams700060"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ams700072": {
 "product_id": "gabriel-ams700072",
@@ -18563,12 +18488,10 @@
 "variant_key": "gabriel-ams700141"
 },
 "gabriel-ams700153": {
-"product_id": "gabriel-ams700153",
-"variant_key": "gabriel-ams700153"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ams700157": {
-"product_id": "gabriel-ams700157",
-"variant_key": "gabriel-ams700157"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-ams700164": {
 "product_id": "gabriel-ams700164",
@@ -18786,8 +18709,7 @@
 "variant_key": "gabriel-amsg14414"
 },
 "gabriel-amsg14453": {
-"product_id": "gabriel-amsg14453",
-"variant_key": "gabriel-amsg14453"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amsg14454": {
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
@@ -19020,8 +18942,7 @@
 "variant_key": "gabriel-amsl359040s"
 },
 "gabriel-amsl359041s": {
-"product_id": "gabriel-amsl359041s",
-"variant_key": "gabriel-amsl359041s"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amsl359042s": {
 "product_id": "gabriel-amsl359042s",
@@ -19235,8 +19156,7 @@
 "variant_key": "gabriel-amtr358034s"
 },
 "gabriel-amtr358035s": {
-"product_id": "gabriel-amtr358035s",
-"variant_key": "gabriel-amtr358035s"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amtr358036s": {
 "product_id": "gabriel-amtr358036s",
@@ -19374,8 +19294,7 @@
 "removed": "checked: Not a four-wheeler car part: commercial vehicle (mini truck, pickup, van or truc"
 },
 "gabriel-amw01709": {
-"product_id": "gabriel-amw01709",
-"variant_key": "gabriel-amw01709"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amw01813": {
 "product_id": "gabriel-amw01813",
@@ -19394,12 +19313,10 @@
 "variant_key": "gabriel-amw01816"
 },
 "gabriel-amw01963": {
-"product_id": "gabriel-amw01963",
-"variant_key": "gabriel-amw01963"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amw01964": {
-"product_id": "gabriel-amw01963",
-"variant_key": "gabriel-amw01964"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "gabriel-amw01997": {
 "product_id": "gabriel-amw01997",
@@ -22309,8 +22226,7 @@
 "variant_key": "lumax-008hlal"
 },
 "lumax-008hlar": {
-"product_id": "lumax-008hlar",
-"variant_key": "lumax-008hlar"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-008hlgl": {
 "product_id": "lumax-008hlgl",
@@ -22549,52 +22465,40 @@
 "variant_key": "lumax-015fflnxonset"
 },
 "lumax-017blall": {
-"product_id": "lumax-017blall",
-"variant_key": "lumax-017blall"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017blarr": {
-"product_id": "lumax-017blall",
-"variant_key": "lumax-017blarr"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017hlamwl": {
-"product_id": "lumax-017hlamwl",
-"variant_key": "lumax-017hlamwl"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017hlamwr": {
-"product_id": "lumax-017hlamwl",
-"variant_key": "lumax-017hlamwr"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017hlut2wml": {
-"product_id": "lumax-017hlut2wml",
-"variant_key": "lumax-017hlut2wml"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017hlut2wmr": {
-"product_id": "lumax-017hlut2wml",
-"variant_key": "lumax-017hlut2wmr"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017rcat2l": {
-"product_id": "lumax-017rcat2l",
-"variant_key": "lumax-017rcat2l"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017rcat2r": {
-"product_id": "lumax-017rcat2l",
-"variant_key": "lumax-017rcat2r"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017rcul": {
-"product_id": "lumax-017rcul",
-"variant_key": "lumax-017rcul"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017rcur": {
-"product_id": "lumax-017rcul",
-"variant_key": "lumax-017rcur"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017sladl": {
-"product_id": "lumax-017sladl",
-"variant_key": "lumax-017sladl"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-017sladr": {
-"product_id": "lumax-017sladr",
-"variant_key": "lumax-017sladr"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "lumax-018hlalxl": {
 "product_id": "lumax-018hlalxl",
@@ -25876,8 +25780,7 @@
 "variant_key": "mahle-lx4024"
 },
 "mahle-lx4044": {
-"product_id": "mahle-lx4044",
-"variant_key": "mahle-lx4044"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "mahle-lx4170": {
 "product_id": "mahle-lx4170",
@@ -34435,8 +34338,7 @@
 "removed": "new source item with no car we list"
 },
 "tvs-girling-29390249": {
-"product_id": "tvs-girling-29390249",
-"variant_key": "tvs-girling-29390249"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29390252": {
 "product_id": "tvs-girling-29390252",
@@ -34843,8 +34745,7 @@
 "variant_key": "tvs-girling-29933175"
 },
 "tvs-girling-29933190": {
-"product_id": "tvs-girling-29933190",
-"variant_key": "tvs-girling-29933190"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29933191": {
 "removed": "new source item with no car we list"
@@ -35125,8 +35026,7 @@
 "variant_key": "tvs-girling-29933588"
 },
 "tvs-girling-29933591": {
-"product_id": "tvs-girling-29933591",
-"variant_key": "tvs-girling-29933591"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29933595": {
 "removed": "new source item with no car we list"
@@ -35774,8 +35674,7 @@
 "variant_key": "uno-minda-br1201"
 },
 "uno-minda-br1202": {
-"product_id": "uno-minda-br1202",
-"variant_key": "uno-minda-br1202"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-br1206": {
 "product_id": "uno-minda-br1206",
@@ -37271,12 +37170,10 @@
 "variant_key": "uno-minda-hl5616m"
 },
 "uno-minda-hl5629mb": {
-"product_id": "uno-minda-hl5629mb",
-"variant_key": "uno-minda-hl5629mb"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-hl5630mb": {
-"product_id": "uno-minda-hl5630mb",
-"variant_key": "uno-minda-hl5630mb"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-hl5631": {
 "removed": "two-wheeler"
@@ -37357,12 +37254,10 @@
 "variant_key": "uno-minda-hl5654a"
 },
 "uno-minda-hl5655m": {
-"product_id": "uno-minda-hl5655m",
-"variant_key": "uno-minda-hl5655m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-hl5656m": {
-"product_id": "uno-minda-hl5656m",
-"variant_key": "uno-minda-hl5656m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-hl5657m": {
 "product_id": "uno-minda-hl5657m",
@@ -37499,12 +37394,10 @@
 "variant_key": "uno-minda-hl5696m"
 },
 "uno-minda-hl5697m": {
-"product_id": "uno-minda-hl5697m",
-"variant_key": "uno-minda-hl5697m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-hl5698m": {
-"product_id": "uno-minda-hl5698m",
-"variant_key": "uno-minda-hl5698m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-hl57001m": {
 "product_id": "uno-minda-hl57001m",
@@ -37655,8 +37548,7 @@
 "removed": "not a car part (24v)"
 },
 "uno-minda-il70011": {
-"product_id": "uno-minda-il70011",
-"variant_key": "uno-minda-il70011"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-il70012": {
 "removed": "not a car part (Tata truck/bus model)"
@@ -37685,8 +37577,7 @@
 "variant_key": "uno-minda-il7047"
 },
 "uno-minda-il7047b": {
-"product_id": "uno-minda-il7047b",
-"variant_key": "uno-minda-il7047b"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-il7055": {
 "product_id": "uno-minda-il7055",
@@ -37697,12 +37588,10 @@
 "variant_key": "uno-minda-il7056"
 },
 "uno-minda-il7064b": {
-"product_id": "uno-minda-il7064b",
-"variant_key": "uno-minda-il7064b"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-il7065b": {
-"product_id": "uno-minda-il7065b",
-"variant_key": "uno-minda-il7065b"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-il7067a": {
 "product_id": "uno-minda-il7067a",
@@ -37810,8 +37699,7 @@
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
 },
 "uno-minda-mi7701a": {
-"product_id": "uno-minda-mi7701a",
-"variant_key": "uno-minda-mi7701a"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-mi7767ml": {
 "removed": "segment not stated by the source (cannot confirm it is a car part)"
@@ -37854,8 +37742,7 @@
 "removed": "two-wheeler"
 },
 "uno-minda-rl324hlal": {
-"product_id": "uno-minda-rl324hlal",
-"variant_key": "uno-minda-rl324hlal"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-rs140tla": {
 "removed": "new source item with no car we list"
@@ -37910,8 +37797,7 @@
 "variant_key": "uno-minda-rv13007r"
 },
 "uno-minda-rv14001r": {
-"product_id": "uno-minda-rv14001r",
-"variant_key": "uno-minda-rv14001r"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-rv17001": {
 "removed": "not a car part (commercial vehicles)"
@@ -38058,12 +37944,10 @@
 "removed": "truck or bus"
 },
 "uno-minda-rv9004l": {
-"product_id": "uno-minda-rv9004l",
-"variant_key": "uno-minda-rv9004l"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-rv9004r": {
-"product_id": "uno-minda-rv9004r",
-"variant_key": "uno-minda-rv9004r"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-rvmp11005r": {
 "product_id": "uno-minda-rvmp11005r",
@@ -38181,12 +38065,10 @@
 "removed": "two-wheeler"
 },
 "uno-minda-tl6127m": {
-"product_id": "uno-minda-tl6127m",
-"variant_key": "uno-minda-tl6127m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6128m": {
-"product_id": "uno-minda-tl6128m",
-"variant_key": "uno-minda-tl6128m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6135bm": {
 "removed": "two-wheeler"
@@ -38327,12 +38209,10 @@
 "removed": "new source item with no car we list"
 },
 "uno-minda-tl6513m": {
-"product_id": "uno-minda-tl6513m",
-"variant_key": "uno-minda-tl6513m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6514m": {
-"product_id": "uno-minda-tl6514m",
-"variant_key": "uno-minda-tl6514m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6515a": {
 "product_id": "uno-minda-tl6515a",
@@ -38890,8 +38770,7 @@
 "variant_key": "uno-minda-tl6658m"
 },
 "uno-minda-tl6661m": {
-"product_id": "uno-minda-tl6661m",
-"variant_key": "uno-minda-tl6661m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6665m": {
 "product_id": "uno-minda-tl6665m",
@@ -39017,12 +38896,10 @@
 "variant_key": "uno-minda-tl67022m"
 },
 "uno-minda-tl67025m": {
-"product_id": "uno-minda-tl67025m",
-"variant_key": "uno-minda-tl67025m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl67026m": {
-"product_id": "uno-minda-tl67026m",
-"variant_key": "uno-minda-tl67026m"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "uno-minda-tl6702m": {
 "product_id": "uno-minda-tl6702m",
@@ -40984,8 +40861,7 @@
 "variant_key": "zip-za4065"
 },
 "zip-za4066": {
-"product_id": "zip-za4066",
-"variant_key": "zip-za4066"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "zip-za4067": {
 "product_id": "zip-za4067",
@@ -41473,8 +41349,7 @@
 "variant_key": "zip-za4451"
 },
 "zip-za4452": {
-"product_id": "zip-za4452",
-"variant_key": "zip-za4452"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "zip-za4453": {
 "removed": "not a car part (bus)"
@@ -41991,12 +41866,10 @@
 "variant_key": "zip-zc6027"
 },
 "zip-zc6028": {
-"product_id": "zip-zc6028",
-"variant_key": "zip-zc6028"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "zip-zc6029": {
-"product_id": "zip-zc6029",
-"variant_key": "zip-zc6029"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "zip-zc6030": {
 "product_id": "zip-zc6030",
@@ -43537,12 +43410,10 @@
 "variant_key": "zip-zo1302"
 },
 "zip-zo1303": {
-"product_id": "zip-zo1303",
-"variant_key": "zip-zo1303"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "zip-zo1304": {
-"product_id": "zip-zo1304",
-"variant_key": "zip-zo1304"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "zip-zo1331": {
 "product_id": "zip-zo1331",
