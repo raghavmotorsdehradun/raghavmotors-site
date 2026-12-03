@@ -22,12 +22,13 @@ export interface RangeItem {
   /** Main categories: names of their types, shown as one line under the name. */
   types?: string[];
 }
-interface Props { items: RangeItem[]; label: string; numbered?: boolean }
-const { items, label, numbered = true } = Astro.props;
+/** compact: the tiles become rows (small picture beside the name) at every width, so a long set does not push what follows far down. The default look is unchanged. */
+interface Props { items: RangeItem[]; label: string; numbered?: boolean; compact?: boolean }
+const { items, label, numbered = true, compact = false } = Astro.props;
 const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
 const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +${t.length - 3}` : t.join(', '));
 ---
-<ul class="range" role="list" aria-label={label} data-enter>
+<ul class:list={['range', { compact }]} role="list" aria-label={label} data-enter>
   {items.map((p, i) => (
     <li>
       <a class="tile" href={p.href}>
@@ -114,5 +115,28 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
   @media (min-width: 1100px) {
     .range { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .cname { font-size: 22px; }
+  }
+  /* compact: a row per category (picture beside the name) at every width; declared last so it wins over the size steps above */
+  .compact { gap: 8px; }
+  .compact .tile { flex-direction: row; align-items: stretch; }
+  .compact .stage { flex: none; width: 64px; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  .compact .idx, .compact .floor { display: none; }
+  .compact .art { width: 44px; height: 44px; }
+  .compact .body { align-content: center; padding: 8px 10px; gap: 2px; min-width: 0; }
+  .compact .cname { font-size: 14px; }
+  .compact .meta { font-size: 12px; }
+  .compact .meta :global(.go) { display: none; }
+  @media (min-width: 768px) {
+    .compact { gap: 12px; }
+    .compact .stage { width: 88px; aspect-ratio: auto; }
+    .compact .art { width: 60px; height: 60px; }
+    .compact .body { padding: 12px 16px; gap: 3px; }
+    .compact .cname { font-size: 18px; }
+    .compact .meta { font-size: 14px; }
+    .compact .types { display: none; }
+  }
+  @media (min-width: 1100px) {
+    .compact { gap: 14px; }
+    .compact .cname { font-size: 19px; }
   }
 </style>

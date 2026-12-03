@@ -243,6 +243,13 @@ export function createSupabaseSource(): DataSource {
         updatedAt: r.updated_at,
       };
     },
+    async getAlternatives(product, limit = 6) {
+      // Same subcategory, a different brand, sharing a fitted model (any brand will do for a part with no car links).
+      const res = await db.from('products').select(LIST_SELECT).eq('category_id', product.category.id).neq('id', product.id).limit(120);
+      const rows = must(res, 'alternatives') as unknown as ListRow[];
+      const shares = (r: ListRow) => r.product_fitments.some((f) => f.model_id && product.modelIds.includes(f.model_id));
+      return rows.filter((r) => (r.brands?.name ?? null) !== product.brand && (!product.modelIds.length || shares(r))).slice(0, limit).map(toSummary);
+    },
     async getRelated(product, limit = 6) {
       // Same subcategory, preferring parts that share a fitted model (admin-contract.md section 8).
       const sameCat = await db.from('products').select(LIST_SELECT).eq('category_id', product.category.id).neq('id', product.id).limit(24);

@@ -39,7 +39,10 @@ if (!p) {
   if (moved) return Astro.redirect(routes.product(moved), 301);
   Astro.response.status = 404;
 }
-const related = p ? await data.getRelated(p, 6) : [];
+const alternatives = p ? await data.getAlternatives(p, 6) : [];
+const altSlugs = new Set(alternatives.map((a) => a.slug));
+// "Related parts" never repeats the other-brand row.
+const related = p ? (await data.getRelated(p, 6 + alternatives.length)).filter((r) => !altSlugs.has(r.slug)).slice(0, 6) : [];
 const brandSlug = p?.brand ? (await data.getBrands()).find((b) => b.name === p.brand)?.slug ?? null : null;
 const links = p ? productLinks(settings, p) : null;
 
@@ -166,6 +169,15 @@ if (p && carCounts) {
     <div class="wrap lower">
       <PartDetails p={p} specs={specs} linkable={linkableModels} />
     </div>
+
+    {alternatives.length > 0 && (
+      <section class="related" aria-labelledby="alt-h">
+        <h2 id="alt-h" class="h2 wrap">Same part, other brands</h2>
+        <ul class="scroller" role="list">
+          {alternatives.map((r) => <li><ProductCard product={r} settings={settings} chips={1} /></li>)}
+        </ul>
+      </section>
+    )}
 
     {related.length > 0 && (
       <section class="related" aria-labelledby="rel-h">

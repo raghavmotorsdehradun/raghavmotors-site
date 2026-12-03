@@ -240,6 +240,12 @@ export function createFixtureSource(): DataSource {
         updatedAt: p.updated_at,
       };
     },
+    async getAlternatives(product, limit = 6) {
+      const me = live().find((p) => p.id === product.id);
+      const pool = live().filter((p) => p.id !== product.id && p.category_id === product.category.id && p.brand_id !== (me?.brand_id ?? null));
+      const shared = (p: (typeof pool)[number]) => fitmentsOf(p.id).some((f) => f.model_id && product.modelIds.includes(f.model_id));
+      return pool.filter((p) => !product.modelIds.length || shared(p)).slice(0, limit).map(summary);
+    },
     async getRelated(product, limit = 6) {
       const pool = live().filter((p) => p.id !== product.id && p.category_id === product.category.id);
       const shared = (p: ProductRow) => fitmentsOf(p.id).some((f) => f.model_id && product.modelIds.includes(f.model_id));

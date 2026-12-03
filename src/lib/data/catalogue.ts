@@ -799,6 +799,13 @@ function createBaseSource(): DataSource {
       const out = [...sameCar, ...same.filter((p) => !sameCar.includes(p) && p.r[3] === me.r[3]), ...same.filter((p) => !sameCar.includes(p) && p.r[3] !== me.r[3])];
       return out.slice(0, limit).map(summary);
     },
+    async getAlternatives(product, limit = 6) {
+      const me = bySlug.get(product.slug);
+      if (!me) return [];
+      const mine = me.models;
+      const out = PRODUCTS.filter((p) => p !== me && p.r[4] === me.r[4] && p.r[3] !== me.r[3] && (!mine.size || [...mine].some((m) => p.models.has(m))));
+      return out.slice(0, limit).map(summary);
+    },
     async listProductSlugs() {
       return pageList.map((p) => ({ slug: p.r[1], updatedAt: p.updatedAt ?? T0 }));
     },
