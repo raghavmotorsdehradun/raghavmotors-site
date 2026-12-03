@@ -270,10 +270,15 @@ def run_assets(args) -> int:
             rec = fut.result()
             assets[rec["asset"]].update(rec, config=digest)
             done += 1
-            if done % 50 == 0:
+            if done % 25 == 0:
                 print(f"  processed {done}/{len(jobs)}", flush=True)
+                # checkpoint, so a killed run resumes where it stopped (rerun without --force)
+                fin = {k: {**v, "src_path": _rel(v["src_path"])} for k, v in assets.items() if v.get("config") == digest}
+                mpath.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                             "settings": {"bg_color": cfg.bg_color, "sizes": [cfg.size_large, cfg.size_small], "config": digest},
+                                             "assets": {**old, **fin}, "source_failures": source_fail}, indent=1))
     for a in assets.values():
-        a["src_path"] = str(Path(a["src_path"]).relative_to(CATALOGUE)) if a["src_path"].startswith(str(CATALOGUE)) else a["src_path"]
+        a["src_path"] = _rel(a["src_path"])
     if not args.limit and not args.brand:
         merged = assets
     else:  # partial runs update, never drop, earlier records
@@ -288,6 +293,10 @@ def run_assets(args) -> int:
         st[a.get("status")] += 1
     print(f"done: {dict(st)}; source failures {len(source_fail)}")
     return 0
+
+
+def _rel(p: str) -> str:
+    return str(Path(p).relative_to(CATALOGUE)) if p.startswith(str(CATALOGUE)) else p
 
 
 STATIC_DIR = CATALOGUE.parent / "public" / "catalogue-img"

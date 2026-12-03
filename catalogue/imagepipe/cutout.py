@@ -20,7 +20,9 @@ def get_strong(cache_dir):
     if _strong is None:
         os.environ["U2NET_HOME"] = str(cache_dir)
         from rembg import new_session
-        _strong = new_session(STRONG_MODEL, providers=["CPUExecutionProvider"], sess_opts=_lean_opts())
+        o = _lean_opts()
+        o.intra_op_num_threads = os.cpu_count() or 4   # one BiRefNet run at a time (file lock), so give it every core
+        _strong = new_session(STRONG_MODEL, providers=["CPUExecutionProvider"], sess_opts=o)
     return _strong
 
 
