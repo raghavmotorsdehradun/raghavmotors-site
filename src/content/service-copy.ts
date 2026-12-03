@@ -3,82 +3,104 @@
  * (confirmed by the owner), the shop's hours and address from settings, help 24x7, rangeLine.
  * No prices, times, warranties, pickup or drop, mechanic counts, paint brands or insurance claims,
  * and nothing about where the work is done: the shop on Rajpur Road is the place to contact.
+ * Owner, 3 Dec 2026: plain, simple English. Say the specific thing once; no filler, no stuffing
+ * "Dehradun" into every line (the title, the lead and one answer are enough).
  */
-import { jumpStart, rangeLine, services } from './shop';
+import { jumpStart, rangeLine } from './shop';
 import type { Faq } from './seo-copy';
 
 export interface ServiceCopy {
   slug: string;
-  /** H1. */
+  /** Short H1, like "Jump start" and "Request a part" (owner, 3 Dec 2026: clean headings). */
   h1: string;
-  /** <title> (the layout adds the shop name). */
+  /** <title> (the layout adds the shop name). Keeps the search phrase with "Dehradun". */
   title: string;
   /** What the person types on WhatsApp, after "I need ". */
   need: string;
-  /** Short line under the H1. */
+  /** Optional tile line (Services and Other services) when shop.ts `short` is too long for one line. */
+  tile?: string;
+  /** One plain sentence under the H1 (also the start of the meta description). */
   lead: string;
+  /** What the job covers: short lines, shown as a ticked list. */
+  points: string[];
+  /** One or two plain sentences on how to ask. */
+  how: string;
+  /** Photo: public/photos/<photo>-{720,1200,1600}.webp (Pexels, see CREDITS.txt) and its alt text. A new photo needs a new name (cached 30 days). */
+  photo: { name: string; alt: string; position?: string };
   /** Related category slugs (regex on the real catalogue slugs) and brand slugs. */
   categories: RegExp[];
   brands: string[];
   jump?: boolean;
   /** Service specific questions (the common ones are added by faqsFor). */
-  faqs: (text: string) => Faq[];
+  faqs: Faq[];
 }
 
 export const serviceCopy: ServiceCopy[] = [
   {
     slug: 'car-service',
-    h1: 'Car service and maintenance in Dehradun',
+    h1: 'Car service',
     title: 'Car service and maintenance in Dehradun',
-    need: 'car service and maintenance',
-    lead: 'Oil and filter changes, brakes and regular servicing.',
+    need: 'a car service',
+    lead: 'Oil, filters, brakes and regular servicing.',
+    points: ['Engine oil and oil filter change', 'Air and cabin filter change', 'Brake pads and brake check', 'Full service when it is due'],
+    how: "Send your car's make, model and year, and what it needs.",
+    photo: { name: 'car-service-v3', alt: 'A car on a lift under bright lights in a modern service bay' },
     categories: [/oil/, /filter/, /^brakes?$/],
     brands: [],
-    faqs: (text) => [
-      { q: 'What does car service and maintenance include?', a: text },
-      { q: 'Do you have the parts for my car?', a: `${rangeLine} Tell us your car and what it needs, and we will help you pick.` },
+    faqs: [
+      { q: 'What does a car service include?', a: 'Engine oil and oil filter change, air and cabin filters, and a brake check, plus anything else your car is due for.' },
+      { q: 'Do you have the parts for my car?', a: `${rangeLine} Tell us your car and we'll help you pick.` },
     ],
   },
   {
     slug: 'denting-painting',
-    h1: 'Denting and painting in Dehradun',
+    h1: 'Denting and painting',
     title: 'Denting and painting in Dehradun',
     need: 'denting and painting',
-    lead: 'Dent repair and paintwork after a scrape or knock.',
+    lead: 'Dent and scratch repair, and paintwork.',
+    points: ['Dents in doors, bonnet and panels', 'Scratches and scrapes', 'Paint touch-ups and panel painting'],
+    how: "Send photos of the damage with your car's make, model and year.",
+    photo: { name: 'denting-painting-v2', alt: 'A spray gun over freshly painted car panels' },
     categories: [],
     brands: [],
-    faqs: (text) => [
-      { q: 'What denting and painting do you do?', a: text },
-      { q: 'How do I show you the damage?', a: 'Send photos of your car on WhatsApp, with the make, model and year, or call the shop.' },
+    faqs: [
+      { q: 'What kind of damage do you fix?', a: 'Dents, scratches and scrapes on the body, and the paintwork after them.' },
+      { q: 'How do I show you the damage?', a: "Send a few photos on WhatsApp with your car's make, model and year, or call the shop." },
     ],
   },
   {
     slug: 'battery-replacement',
-    h1: 'Car battery replacement in Dehradun',
+    h1: 'Battery change',
     title: 'Car battery replacement in Dehradun',
     need: 'a car battery change',
-    lead: 'Amaron and Exide batteries, changed for you.',
+    tile: 'Amaron, Exide, Bosch and more.',
+    lead: 'Car batteries in Dehradun, fitted for you.',
+    points: ['Mostly Amaron, Exide and Bosch, other brands on request', 'The right battery for your car', 'Fitted for you', "Jump start if your car won't start, 24x7"],
+    how: "Not sure which battery fits? Send your car's make, model and year.",
+    photo: { name: 'battery-replacement', alt: 'A car battery in the engine bay' },
     categories: [/batter/],
     brands: ['amaron', 'exide'],
     jump: true,
-    faqs: (text) => [
-      { q: 'Can you change my car battery?', a: text },
-      { q: 'Which battery is right for my car?', a: 'It depends on the car and its engine. Send us your car make, model and year on WhatsApp and we will help you pick.' },
-      { q: 'My car will not start. Can I get a jump start?', a: `Yes. ${jumpStart.pointer} Call or WhatsApp the shop and tell us where you are.` },
+    faqs: [
+      { q: 'Which battery is right for my car?', a: "It depends on the car and its engine. We mostly fit Amaron, Exide and Bosch, and other brands on request. Send us the make, model and year and we'll tell you." },
+      { q: "My car won't start. Can you help?", a: `Yes. ${jumpStart.pointer} Call or WhatsApp us and tell us where you are.` },
     ],
   },
   {
     slug: 'roadside-help',
-    h1: 'Roadside help in Dehradun',
+    h1: 'Roadside help',
     title: 'Roadside assistance in Dehradun',
     need: 'roadside help',
-    lead: 'A mechanic and the parts needed when your car is stuck.',
+    lead: 'Car stuck? A mechanic comes to you.',
+    points: ['A mechanic comes to your car', 'Brings the parts your car needs', 'Jump start if the battery is flat, 24x7', 'Help on call or WhatsApp, 24x7'],
+    how: 'Call or WhatsApp with your car and where you are.',
+    photo: { name: 'roadside-help-v3', alt: 'A car stopped by the road with its bonnet open' },
     categories: [],
     brands: [],
     jump: true,
-    faqs: (text) => [
-      { q: 'Do you come to my car?', a: `Yes. ${text}` },
-      { q: 'What if my car will not start?', a: `${jumpStart.pointer} Call or WhatsApp the shop and tell us where you are.` },
+    faqs: [
+      { q: 'Do you come to my car?', a: 'Yes. A mechanic comes to you with the parts your car needs.' },
+      { q: "What if my car won't start?", a: `${jumpStart.pointer} Call or WhatsApp us and tell us where you are.` },
     ],
   },
 ];
@@ -86,11 +108,10 @@ export const serviceCopy: ServiceCopy[] = [
 export const serviceBySlug = (slug: string | undefined) => serviceCopy.find((s) => s.slug === slug);
 
 /** The service's own questions, then the ones every service page answers. */
-export function faqsFor(c: ServiceCopy, ctx: { hours: string; address: string }): Faq[] {
-  const text = services.find((s) => s.slug === c.slug)!.text;
+export function faqsFor(c: ServiceCopy, ctx: { hours: string; address: string; phones: string }): Faq[] {
   return [
-    ...c.faqs(text),
-    { q: `How do I ask about ${c.need}?`, a: 'Message the shop on WhatsApp or call. Tell us your car (make, model, year) and what you need.' },
-    { q: 'When is the shop open?', a: `${ctx.hours}. The shop is at ${ctx.address}, Dehradun. Help is available 24x7 on call or WhatsApp.` },
+    ...c.faqs,
+    { q: 'How do I reach you?', a: `WhatsApp or call ${ctx.phones}. Tell us your car's make, model and year, and what you need.` },
+    { q: 'When is the shop open?', a: `${ctx.hours}, at ${ctx.address}, Dehradun. Help is available 24x7 on call or WhatsApp.` },
   ];
 }

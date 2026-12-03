@@ -5,6 +5,7 @@
  *   shop_categories(id, parent_id, name, slug, sort_order, hidden, is_new)
  *   shop_brands(name)    shop_featured(position, product_id)
  *   shop_history(id, at, by_name, entity, entity_id, action, label)    admin_users(user_id)
+ *   shop_stock(product_id, shelf, qty, low_at, cost_price, sell_price, updated_at, updated_by)   (private; migration 20261203000100)
  */
 import type { CategoryChange } from '../../lib/data/overlay-types';
 import { AppError, MSG, run, toAppError } from '../data/errors';
@@ -34,17 +35,19 @@ function persistFor(sb: Client): Persist {
   const who = async () => (await sb.auth.getSession()).data.session?.user.email ?? null;
   return {
     async loadRows(): Promise<Rows> {
-      const [products, categories, brands, featured] = await Promise.all([
+      const [products, categories, brands, featured, stock] = await Promise.all([
         all<Record<string, any>>((a, b) => sb.from('shop_products').select('id,is_new,status,doc,slug,deleted_at,updated_at').order('id').range(a, b)),
         run(() => sb.from('shop_categories').select('id,parent_id,name,slug,sort_order,hidden,is_new').order('id')),
         run(() => sb.from('shop_brands').select('name').order('name')),
         run(() => sb.from('shop_featured').select('position,product_id').order('position')),
+        all<Record<string, any>>((a, b) => sb.from('shop_stock').select('product_id,shelf,qty,low_at,cost_price,sell_price').order('product_id').range(a, b)).catch(() => [] as Record<string, any>[]),
       ]);
       return {
         products: products.map((r): ProductRow => ({ id: r.id, isNew: !!r.is_new, status: r.status, doc: r.doc ?? {}, slug: r.slug ?? null, updatedAt: r.updated_at, deletedAt: r.deleted_at ?? null })),
         categories: (categories as Record<string, any>[]).map((r): CategoryChange => ({ id: r.id, parentId: r.parent_id ?? null, name: r.name, slug: r.slug, sortOrder: r.sort_order ?? null, hidden: !!r.hidden, isNew: !!r.is_new })),
         brands: (brands as { name: string }[]).map((r) => r.name),
         featured: (featured as { product_id: string }[]).map((r) => r.product_id),
+        stock: stock.map((r) => ({ productId: r.product_id, shelf: r.shelf ?? null, qty: r.qty ?? null, lowAt: r.low_at ?? null, costPrice: r.cost_price == null ? null : Number(r.cost_price), sellPrice: r.sell_price == null ? null : Number(r.sell_price) })),
       };
     },
     async putProducts(rows) {
@@ -74,6 +77,14 @@ function persistFor(sb: Client): Persist {
     async setFeatured(ids) {
       // One transaction in the database: the list is never left half written.
       await run(() => sb.rpc('set_shop_featured', { ids }));
+    },
+    async putStock(row) {
+      if (row.shelf === null && row.qty === null && row.lowAt === null && row.costPrice === null && row.sellPrice === null) {
+        await run(() => sb.from('shop_stock').delete().eq('product_id', row.productId).select('product_id'));
+        return;
+      }
+      const got = await run(() => sb.from('shop_stock').upsert({ product_id: row.productId, shelf: row.shelf, qty: row.qty, low_at: row.lowAt, cost_price: row.costPrice, sell_price: row.sellPrice }, { onConflict: 'product_id' }).select('product_id'));
+      mustChange(got);
     },
     async addHistory(rows) {
       const by_name = await who();

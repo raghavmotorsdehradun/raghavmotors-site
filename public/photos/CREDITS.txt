@@ -1,0 +1,8 @@
+Service page photos. All from Pexels (https://www.pexels.com/license/): free for commercial use, no attribution required.
+Cropped and resized to WebP for the site. To change a photo, give it a new name: browsers cache /photos for 30 days.
+
+car-service-v3-*.webp       https://www.pexels.com/photo/10126656/
+denting-painting-v2-*.webp  https://www.pexels.com/photo/14615263/
+battery-replacement-*.webp  https://www.pexels.com/photo/close-up-of-car-battery-in-engine-bay-37177070/
+roadside-help-v3-*.webp     https://www.pexels.com/photo/8869193/
+workshop-v3-*.webp          https://www.pexels.com/photo/5158101/

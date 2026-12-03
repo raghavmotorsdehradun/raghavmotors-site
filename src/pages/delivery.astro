@@ -1,69 +1,95 @@
 ---
 /**
- * /delivery: where parts go. One page, one section per town (anchors #mussoorie etc.), all names
- * from src/content/shop.ts `delivery`. No delivery times, charges or couriers: none are known.
+ * /delivery: a short, plain page (garv, 3 Dec 2026: no list of towns; "we deliver across Dehradun
+ * and nearby areas, and further on request"). Same clean head and two numbered panels as the
+ * service pages: 01 how delivery works, 02 the shared Ask us panel. No delivery times, charges or
+ * couriers: none are known. The BreadcrumbList stays in JSON-LD only.
  */
 import Base from '../layouts/Base.astro';
-import PageBand from '../components/catalogue/PageBand.astro';
 import Icon from '../components/Icon.astro';
+import FormStep from '../components/enquiry/FormStep.astro';
+import AskPanel from '../components/services/AskPanel.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { telHref, displayPhone } from '../lib/format';
-import { waHref } from '../lib/whatsapp';
-import { delivery, jumpStart } from '../content/shop';
+import { displayPhone } from '../lib/format';
 import { breadcrumbSchema } from '../components/seo/schema';
 import { clip } from '../components/seo/meta';
 
 const settings = await getData().getSettings();
-const slug = (t: string) => t.toLowerCase().replace(/\s+/g, '-');
-const msg = (town: string) => `Hello, I need a part sent to ${town}. My car (make, model, year): `;
-const towns = delivery.sentTo;
-const list = `${towns.slice(0, -1).join(', ')} and ${towns[towns.length - 1]}`;
-const title = `Car parts delivery in ${delivery.local}, ${towns[0]}, ${towns[2]}`;
-const description = clip(`Car parts delivered in ${delivery.local} and sent to ${list}. Tell us the part on WhatsApp.`);
-const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Delivery' }];
 const here = routes.delivery;
-const places = [
-  { id: 'dehradun', name: delivery.local, text: delivery.localText, local: true, wa: msg(delivery.local) },
-  ...towns.map((t) => ({ id: slug(t), name: t, text: `We send parts to ${t}. Tell us the part and your car on WhatsApp, and we confirm it and send it.`, local: false, wa: msg(t) })),
-  { id: 'other', name: delivery.otherText.replace(/\.$/, ''), text: 'Not on the list? Ask us. Tell us where you are and the part you need.', local: false, wa: 'Hello, I need a part sent to (your town). My car (make, model, year): ' },
+const description = clip(`Car parts, accessories and batteries delivered across Dehradun and nearby areas, and further on request. Call or WhatsApp ${displayPhone(settings.phone)}.`);
+const facts = [
+  { value: 'All of Dehradun', icon: 'pin' },
+  { value: 'Nearby areas', icon: 'pin' },
+  { value: 'Further on request', icon: 'phone' },
+] as const;
+const points = [
+  'We deliver across Dehradun.',
+  'Nearby areas too.',
+  'Further away? Ask us and we will work it out.',
 ];
+const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, year):\nDeliver to:';
 ---
-<Base settings={settings} title={title} description={description} path={here}
+<Base settings={settings} title="Car parts delivery in Dehradun" description={description} path={here}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Delivery', path: here }])]}>
-  <PageBand title={`Car parts delivered in ${delivery.local} and sent further`} eyebrow="Delivery" crumbs={crumbs}
-    text="Tell us the part and your car on WhatsApp. We confirm it and send it." />
+  <div class="dl-page">
+    <div class="wrap head">
+      <h1 class="t-page">Delivery</h1>
+      <p class="lead">We deliver car parts across Dehradun and nearby areas.</p>
+      <ul class="facts" role="list">
+        {facts.map((x) => <li class="fact"><span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span></li>)}
+      </ul>
+    </div>
 
-  <div class="wrap page">
-    {places.map((p) => (
-      <section class="town" id={p.id} aria-labelledby={`t-${p.id}`}>
-        <div class="info">
-          <h2 id={`t-${p.id}`} class="t-sub">{p.name}</h2>
-          <p>{p.text}{p.local && <>{' '}{jumpStart.pointer}{' '}<a class="link-arrow" href={routes.jumpStart}>Jump start help <Icon name="arrow-right" size={16} /></a></>}</p>
+    <div class="wrap">
+      <div class="grid" data-enter>
+        <FormStep n={1} title="Where we deliver" id="st-where">
+          <ul class="points" role="list">
+            {points.map((p) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.4} /></span>{p}</li>)}
+          </ul>
+          <p class="how">Tell us the part, your car and where it should go. We check the part and sort out the delivery with you.</p>
+          <a class="link-arrow more" href={routes.categories}>Browse all parts <Icon name="arrow-right" size={16} /></a>
+        </FormStep>
+        <div class="side">
+          <AskPanel settings={settings} message={wa} />
         </div>
-        <div class="acts">
-          <a class="btn-wa" href={waHref(settings.whatsapp, p.wa)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="delivery"><Icon name="whatsapp" size={18} stroke={1.8} />Ask on WhatsApp</a>
-          <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="delivery">Call <span class="mono">{displayPhone(settings.phone)}</span></a>
-        </div>
-      </section>
-    ))}
-    <p class="shop-link"><a class="link-arrow" href={routes.categories}>Browse all categories <Icon name="arrow-right" size={16} /></a></p>
+      </div>
+    </div>
   </div>
 </Base>
 <style>
-  .page { padding-top: 8px; padding-bottom: 32px; }
-  .town { display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: var(--rule); scroll-margin-top: calc(var(--header-h) + 16px); }
-  .info { min-width: 0; }
-  .info h2 { margin: 0 0 8px; }
-  .info p { margin: 0; max-width: 56ch; line-height: var(--lh-body); color: var(--text-2); }
-  .info p .link-arrow { margin-left: 4px; }
-  .acts { display: flex; flex-direction: column; gap: 4px; }
-  .acts .btn-wa { width: 100%; }
-  .call { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: var(--text-2); text-decoration: none; font-size: 15px; }
-  .call .mono { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
-  .shop-link { padding-top: 24px; margin: 0; }
-  @media (min-width: 768px) {
-    .page { padding-top: 16px; padding-bottom: 56px; }
-    .town { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 40px; padding: 32px 0; }
+  .dl-page {
+    background:
+      radial-gradient(60% 420px at 100% 0%, rgba(212, 245, 66, 0.07), transparent 70%),
+      radial-gradient(50% 360px at 0% 0%, rgba(242, 240, 235, 0.04), transparent 70%);
+    padding-bottom: 48px;
+  }
+  .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
+  .head h1 { margin: 0; }
+  .lead { margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
+  .fact > * {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
+    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap;
+    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
+  }
+  .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
+
+  .grid { display: grid; gap: 14px; padding-block: 20px 8px; }
+  .side { min-width: 0; }
+  .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .points li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: var(--text); }
+  .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); }
+  .how { margin: 0; padding-top: 16px; border-top: var(--rule); max-width: 52ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  .more { font-size: 15px; align-self: flex-start; }
+
+  @media (min-width: 900px) {
+    .dl-page { padding-bottom: 72px; }
+    .head { padding-block: 36px 0; gap: 14px; }
+    .lead { font-size: 18px; }
+    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 28px 8px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
+    .points li { font-size: 17px; }
   }
 </style>

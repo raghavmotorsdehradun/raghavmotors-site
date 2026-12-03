@@ -160,3 +160,22 @@ export function websiteSchema(s: ShopSettings): Json {
     publisher: { '@id': absoluteUrl('/#shop') },
   };
 }
+
+/** /brands: a collection page whose main entity is the list of brands, each linking to its own page. */
+export function brandListSchema(name: string, path: string, brands: { name: string; path: string; logo?: string | null }[]): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    url: absoluteUrl(path),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: brands.length,
+      itemListElement: brands.map((b, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'Brand', name: b.name, url: absoluteUrl(b.path), ...(b.logo ? { logo: absoluteUrl(b.logo) } : {}) },
+      })),
+    },
+  };
+}

@@ -4,18 +4,30 @@
  * so crawlers and AI search read them. The page passes the same items to its FAQPage JSON-LD.
  */
 import type { Faq } from '../../content/seo-copy';
-interface Props { items: readonly Faq[]; heading?: string; id?: string }
-const { items, heading = 'Common questions', id = 'faq' } = Astro.props;
+interface Props {
+  items: readonly Faq[]; heading?: string; id?: string;
+  /** Desktop (900px+): the questions run in two columns, lined up with the two panels above
+   * (pass the same grid columns as the page above, e.g. "1.15fr 1fr"). Phones keep one list. */
+  split?: string;
+}
+const { items, heading = 'Common questions', id = 'faq', split } = Astro.props;
+const half = Math.ceil(items.length / 2);
+const cols = split ? [items.slice(0, half), items.slice(half)] : [items];
+const style = split ? `--faq-cols: ${split.split(/\s+/).map((c) => `minmax(0, ${c})`).join(' ')}` : undefined;
 ---
 {items.length > 0 && (
-  <section class="wrap faq" aria-labelledby={id}>
+  <section class:list={['wrap faq', { split }]} aria-labelledby={id} style={style}>
     <h2 id={id} class="t-eyebrow head">{heading}</h2>
-    <div class="list">
-      {items.map((f) => (
-        <details>
-          <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
-          <p>{f.a}</p>
-        </details>
+    <div class="cols">
+      {cols.map((col) => (
+        <div class="list">
+          {col.map((f) => (
+            <details>
+              <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       ))}
     </div>
   </section>
@@ -37,5 +49,14 @@ const { items, heading = 'Common questions', id = 'faq' } = Astro.props;
   details[open] .pm::after { transform: rotate(0); }
   details p { margin: 0 0 16px; max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
   @media (hover: hover) { summary:hover .pm { color: var(--accent); } }
+  /* Split: one list on phones (the second column's top rule is dropped so it reads as one list). */
+  .split .list { max-width: none; }
+  .split .list + .list { border-top: 0; }
   @media (min-width: 768px) { .faq { padding-top: 56px; } .head { margin-bottom: 16px; } }
+  /* Desktop: two independent columns (flex lists, not shared rows), so opening one question
+     never leaves a gap in the other column. */
+  @media (min-width: 900px) {
+    .split .cols { display: grid; grid-template-columns: var(--faq-cols, 1fr 1fr); gap: 20px; align-items: start; }
+    .split .list + .list { border-top: var(--rule); }
+  }
 </style>

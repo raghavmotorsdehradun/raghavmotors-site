@@ -6,7 +6,7 @@
 import type { BaseCatalogue } from '../../lib/data/overlay-merge';
 import type { CategoryChange, ProductDoc } from '../../lib/data/overlay-types';
 import { AppError } from '../data/errors';
-import type { ProductRow, Rows } from './core';
+import type { ProductRow, Rows, StockRow } from './core';
 import { makeStore, type NewHistory, type Persist } from './make';
 import type { AdminStore, HistoryRow } from './types';
 
@@ -31,7 +31,23 @@ function seed(base: BaseCatalogue): Rows {
     { id: 'shop-0d3a11c2', isNew: true, status: 'published', doc: mk(1, 'Demo wiper blade set', { packLabel: 'Pair' }), slug: 'demo-wiper-blade-set', updatedAt: ago(0, 1), deletedAt: null },
     { id: 'shop-5be2f9a7', isNew: true, status: 'published', doc: mk(2, 'Demo cabin air filter'), slug: 'demo-cabin-air-filter', updatedAt: ago(3), deletedAt: ago(2) },
   ];
-  return { products, categories: [], brands: [], featured: [feat(0), feat(1), 'shop-0d3a11c2', feat(2)] };
+  return { products, categories: [], brands: [], featured: [feat(0), feat(1), 'shop-0d3a11c2', feat(2)], stock: seedStock(base) };
+}
+
+/** SAMPLE counts on a few catalogue products, some at or below their "running low" number. */
+function seedStock(base: BaseCatalogue): StockRow[] {
+  const P = base.products;
+  const at = (i: number) => P[Math.min(i, P.length - 1)]!.id;
+  return [
+    { productId: at(1), shelf: 'Rack B3', qty: 1, lowAt: 2, costPrice: 450, sellPrice: 620 },
+    { productId: at(5), shelf: 'Rack A1', qty: 0, lowAt: 3, costPrice: 1180.5, sellPrice: 1450 },
+    { productId: at(9), shelf: 'Rack B3', qty: 2, lowAt: 2, costPrice: null, sellPrice: 299 },
+    { productId: at(14), shelf: 'Drawer 4', qty: 12, lowAt: 4, costPrice: 85, sellPrice: 120 },
+    { productId: at(21), shelf: 'Rack C2', qty: 6, lowAt: 5, costPrice: null, sellPrice: null },
+    { productId: at(30), shelf: 'Rack C2', qty: 3, lowAt: 3, costPrice: 2200, sellPrice: 2750 },
+    { productId: at(44), shelf: 'Back shelf', qty: 25, lowAt: null, costPrice: null, sellPrice: null },
+    { productId: 'shop-0d3a11c2', shelf: 'Rack A1', qty: 8, lowAt: 2, costPrice: 320, sellPrice: 450 },
+  ];
 }
 
 function demoHistory(): HistoryRow[] {
@@ -74,6 +90,11 @@ export function createDemoStore(): AdminStore {
     async deleteCategory(id) { await wait(); R().categories = R().categories.filter((c) => c.id !== id); },
     async addBrand(name) { await wait(); R().brands.push(name); },
     async setFeatured(ids) { await wait(); R().featured = [...ids]; },
+    async putStock(row) {
+      await wait(60);
+      R().stock = R().stock.filter((r) => r.productId !== row.productId);
+      if (row.shelf !== null || row.qty !== null || row.lowAt !== null || row.costPrice !== null || row.sellPrice !== null) R().stock.push({ ...row });
+    },
     async addHistory(list: NewHistory[]) {
       for (const h of list) history.unshift({ id: nextId++, at: new Date().toISOString(), by: 'you@demo', entity: h.entity, entityId: h.entityId, action: h.action, label: h.label });
     },

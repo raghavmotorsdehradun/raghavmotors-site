@@ -1,0 +1,62 @@
+---
+/**
+ * Grid of service tiles (/services and "Other services" on each service page). Same look as the
+ * home "Also at the shop" tiles: panel gradient, lime outlined icon, jump start lit in lime.
+ */
+import Icon from '../Icon.astro';
+import ServiceIcon, { type ServiceIconName } from './ServiceIcon.astro';
+export interface ServiceTile { name: string; text: string; href: string; icon: ServiceIconName; lit?: boolean }
+interface Props { items: ServiceTile[]; compact?: boolean }
+const { items, compact = false } = Astro.props;
+---
+<ul class:list={['tiles', { compact }]} role="list">
+  {items.map((t) => (
+    <li class:list={['tile', { lit: t.lit }]}>
+      <a class="box" href={t.href}>
+        <span class="ico"><ServiceIcon name={t.icon} /></span>
+        <span class="txt">
+          <span class="name">{t.name}</span>
+          <span class="line">{t.text}</span>
+        </span>
+        <Icon name="arrow-right" size={18} class="arr" />
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .box {
+    height: 100%; display: flex; align-items: center; gap: 14px; padding: 16px; min-height: 84px;
+    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
+    color: var(--text); text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+  }
+  .ico { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--accent-line); color: var(--accent); background: var(--tint-lime); }
+  .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
+  .name { font-size: 17px; font-weight: 600; letter-spacing: -0.1px; line-height: 1.2; }
+  .line { font-size: 14px; line-height: 1.4; color: var(--text-2); }
+  .box :global(.arr) { flex-shrink: 0; color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .lit .box { background: linear-gradient(180deg, #e0ff5e 0%, var(--accent) 60%, #c6e83a 100%); border-color: var(--accent); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--glow-lime); }
+  .lit .ico { border-color: rgba(11, 11, 12, 0.35); color: var(--accent-ink); background: none; }
+  .lit .line { color: rgba(11, 11, 12, 0.78); }
+  .lit .box :global(.arr) { color: var(--accent-ink); }
+  @media (hover: hover) {
+    .box:hover { border-color: var(--accent); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .box:hover :global(.arr) { transform: translateX(3px); color: var(--accent); }
+    .lit .box:hover { background: #e2ff5c; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--glow-lime-hover); }
+    .lit .box:hover :global(.arr) { color: var(--accent-ink); }
+  }
+  @media (min-width: 600px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+  @media (min-width: 1024px) {
+    .tiles:not(.compact) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tiles:not(.compact) .box { flex-direction: column; align-items: flex-start; padding: 22px; min-height: 172px; }
+    .tiles:not(.compact) .box :global(.arr) { margin-top: auto; }
+    .tiles:not(.compact) .name { font-size: 19px; }
+    .compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Compact: icon over name over one line, arrow in the top corner, so each line fits on one row. */
+    .compact .box { position: relative; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
+    .compact .box :global(.arr) { position: absolute; top: 18px; right: 18px; }
+    .compact .txt { width: 100%; }
+    .compact .line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>

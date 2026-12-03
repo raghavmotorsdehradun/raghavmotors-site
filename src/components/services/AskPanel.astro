@@ -1,0 +1,39 @@
+---
+/**
+ * "Ask us" panel on the service pages: the same numbered panel, green WhatsApp button and
+ * "or call" pair as Request a part and Jump start, with a faint lime light (the panel with the
+ * primary action). One look everywhere: button, "or call" pair, hours. Bare: no helper lines.
+ */
+import Icon from '../Icon.astro';
+import ContactLink from '../ContactLink.astro';
+import FormStep from '../enquiry/FormStep.astro';
+import { altPhone, displayPhone } from '../../lib/format';
+import { waHref } from '../../lib/whatsapp';
+import type { ShopSettings } from '../../lib/data/types';
+interface Props { settings: ShopSettings; message: string; n?: number; title?: string; id?: string }
+const { settings, message, n = 2, title = 'Ask us', id = 'st-ask' } = Astro.props;
+const alt = altPhone(settings);
+---
+<FormStep n={n} title={title} id={id} class="ask">
+  <a class="btn-wa send" href={waHref(settings.whatsapp, message)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">
+    <Icon name="whatsapp" size={22} stroke={1.8} /><span>Ask on WhatsApp</span>
+  </a>
+  <div class="or" aria-hidden="true"><span>or call</span></div>
+  <div class="call-list" aria-label="Or call">
+    <ContactLink channel="call" source="other" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+    {alt && <ContactLink channel="call" source="other" phone={alt} label={`Call ${displayPhone(alt)}`} />}
+  </div>
+  <p class="hours"><Icon name="clock" size={15} stroke={1.8} class="hi" />{settings.hours_text}</p>
+</FormStep>
+<style>
+  :global(.fstep.ask) { background: var(--lit), var(--surface-1) var(--grad-panel); border-color: rgba(212, 245, 66, 0.18); }
+  :global(.fstep.ask) :global(.fstep-body) { gap: 12px; }
+  .send { min-height: 58px; font-size: 18px; gap: 10px; }
+  .or { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
+  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
+  .hours { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; font-size: var(--t-small); color: var(--text-2); }
+  .hours :global(.hi) { color: var(--accent); flex-shrink: 0; }
+</style>

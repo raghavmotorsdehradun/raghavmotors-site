@@ -1,62 +1,227 @@
 ---
-/** /brands: every brand with at least one part, linking to its own page (local search: "Amaron battery Dehradun"). */
+/**
+ * /brands: every part brand with parts listed, grouped by main category (garv, 3 Dec 2026: "all
+ * the brands with their logos ... batteries Amaron, Exide; lights Philips ...; horns Hella; oil
+ * Castrol"). Later the same day: one compact row per group, a moving ticker with the best-known
+ * brands first, smaller headings, no numbering. Each tile opens that brand's parts in that category
+ * (/brands/<slug>?category=, its own indexable page); the A to Z list at the foot links each brand's
+ * own page. Every link is plain HTML (the ticker's repeat copies are aria-hidden and untabbable).
+ * Ticker: pure CSS transform loop, no pause button (owner); it holds still on hover or keyboard
+ * focus so a tile can be tapped; a group with one brand is a still tile, and on wide screens a group
+ * whose brands all fit on one row stands still rather than showing repeats. Reduced motion: a still
+ * row that scrolls sideways.
+ * Logos: full colour, the same files and optical sizes as the home ticker (src/content/brands.ts).
+ * A brand with no logo file yet shows its name set in the display face.
+ */
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/catalogue/PageBand.astro';
 import RequestBox from '../../components/catalogue/RequestBox.astro';
+import Icon from '../../components/Icon.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
-import { breadcrumbSchema } from '../../components/seo/schema';
+import { breadcrumbSchema, brandListSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
-import { brandLogos } from '../../content/brands';
-import { brandPath, brandsPath, brandsWithParts } from '../../components/brand/lib';
+import { brandLogoFor, brandRank } from '../../content/brands';
+import { brandGroups, brandPath, brandsPath, brandsWithParts, joinNames } from '../../components/brand/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
-const [settings, brands] = await Promise.all([data.getSettings(), data.getBrands()]);
+const [settings, brands, tree] = await Promise.all([data.getSettings(), data.getBrands(), data.getCategoryTree()]);
 const list = await brandsWithParts(data, brands);
-const logos = new Map(brandLogos.map((l) => [l.slug, l]));
-const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands' }];
+const groups = await brandGroups(data, tree, list);
+const az = [...list].sort((a, b) => a.brand.name.localeCompare(b.brand.name));
 const fmt = (n: number) => n.toLocaleString('en-IN');
+const parts = (n: number) => `${fmt(n)} ${n === 1 ? 'part' : 'parts'}`;
+const anchor = (slug: string) => `g-${slug}`;
+// Best-known first (the ticker's curated order), then by parts.
+for (const g of groups) g.brands.sort((a, b) => brandRank(a.brand.slug) - brandRank(b.brand.slug) || b.count - a.count);
+/** Ticker copies: the brands repeated until one copy holds at least 8 tiles, so the loop never shows a gap. */
+const fill = <T,>(xs: T[]) => { const out: { x: T; first: boolean }[] = []; let r = 0; while (out.length < Math.max(8, xs.length)) { xs.forEach((x) => out.push({ x, first: r === 0 })); r++; } return out; };
+const biggest = [...list].sort((a, b) => b.count - a.count).slice(0, 4).map((b) => b.brand.name);
+const title = 'Car part brands in Dehradun';
+const description = list.length
+  ? `${list.length} car part brands at Raghav Motors, Rajpur Road, Dehradun, grouped by part: ${joinNames(groups.slice(0, 4).map((g) => g.cat.name.toLowerCase()))} and more. ${joinNames(biggest)}, genuine and company-approved makers.`
+  : 'Car part brands at Raghav Motors, Rajpur Road, Dehradun.';
 ---
-<Base settings={settings} title="Car part brands in Dehradun" path={brandsPath}
-  description="Car parts, oils and batteries by brand at Raghav Motors, Rajpur Road, Dehradun. Genuine company parts and other makers. Pick a brand to see its parts."
-  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: brandsPath }])]}>
-  <PageBand title="Brands at Raghav Motors" crumbs={crumbs} text="Pick a brand to see its parts." />
-  <section class="wrap block" aria-label="Brands">
-    <ul class="grid" role="list">
-      {list.map(({ brand, count }) => {
-        const logo = logos.get(brand.slug);
-        return (
-          <li>
-            <a class="tile" href={brandPath(brand.slug)}>
-              <span class="mark">{logo
-                ? <img src={`/brands/${brand.slug}.webp`} alt={brand.name} width={Math.round(40 * logo.aspect)} height="40" loading="lazy" decoding="async" />
-                : <span class="name">{brand.name}</span>}</span>
-              <span class="meta">
-                <span class="n">{fmt(count)} {count === 1 ? 'part' : 'parts'}</span>
-                {brand.is_oem && <span class="oem">Genuine</span>}
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-    <div class="end"><RequestBox /></div>
+<Base settings={settings} title={title} path={brandsPath} description={description}
+  jsonLd={[
+    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: brandsPath }]),
+    brandListSchema('Car part brands at Raghav Motors', brandsPath, az.map(({ brand }) => {
+      const logo = brandLogoFor(brand.slug);
+      return { name: brand.name, path: brandPath(brand.slug), logo: logo ? `/brands/${logo.file}.webp` : null };
+    })),
+  ]}>
+  <PageBand title="Brands we stock" eyebrow={list.length ? `${list.length} brands` : undefined}
+    crumbs={[{ label: 'Home', href: routes.home }, { label: 'Brands' }]}
+    text="Genuine company parts and parts from company-approved makers, budget to premium. Pick a part, then a brand." />
+
+  {groups.length > 0 && (
+    <nav class="wrap jump" aria-label="Brands by part">
+      <ul role="list">
+        {groups.map((g) => <li><a href={`#${anchor(g.cat.slug)}`}>{g.cat.name}<span>{g.brands.length}</span></a></li>)}
+      </ul>
+    </nav>
+  )}
+
+  {groups.length === 0 && <p class="wrap none">No brands are listed yet. Can't find your part? Ask us on WhatsApp.</p>}
+
+  {groups.map((g, gi) => {
+    const moving = g.brands.length > 1;
+    const items = moving ? fill(g.brands) : g.brands.map((x) => ({ x, first: true }));
+    return (
+      <section class="wrap group" id={anchor(g.cat.slug)} aria-labelledby={`h-${anchor(g.cat.slug)}`}>
+        <header class="ghead">
+          <h2 id={`h-${anchor(g.cat.slug)}`} class="gname">{g.cat.name} <span class="gn">{g.brands.length === 1 ? '1 brand' : `${g.brands.length} brands`}</span></h2>
+          <a class="gall" href={routes.category(g.cat.slug)}>All {g.cat.name.toLowerCase()} <Icon name="arrow-right" size={16} /></a>
+        </header>
+        <div class:list={['tk', { moving, few: g.brands.length <= 6 }]}>
+          <div class="tk-track" style={moving ? `--loop:${items.length * 3.2}s` : undefined}>
+            {(moving ? [0, 1] : [0]).map((copy) => (
+              <ul class="tk-list" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+                {items.map(({ x: { brand, count, href }, first }) => {
+                  const logo = brandLogoFor(brand.slug);
+                  const live = copy === 0 && first;
+                  return (
+                    <li aria-hidden={live || copy === 1 ? undefined : 'true'}>
+                      <a class="tile" href={href} tabindex={live ? undefined : -1}>
+                        <span class="stage" aria-hidden="true">
+                          {logo
+                            ? <img src={`/brands/${logo.file}.webp`} alt="" width={Math.round(40 * logo.scale * logo.aspect)} height={Math.round(40 * logo.scale)} loading={gi < 3 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async"
+                                style={`--h:${logo.scale};${logo.shift ? `--shift:${logo.shift};` : ''}`} />
+                            : <span class="word">{brand.name}</span>}
+                        </span>
+                        <span class="body">
+                          <span class="bname">{brand.name}<span class="sr-only"> {g.cat.name.toLowerCase()}</span></span>
+                          <span class="meta">{parts(count)}<Icon name="arrow-right" size={14} class="go" /></span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  {az.length > 0 && (
+    <section class="wrap az" aria-labelledby="h-az">
+      <h2 id="h-az" class="t-sub">All brands, A to Z</h2>
+      <ul role="list">
+        {az.map(({ brand, count }) => <li><a href={brandPath(brand.slug)}><span>{brand.name}</span><span class="n">{fmt(count)}</span></a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="wrap end">
+    <RequestBox />
   </section>
 </Base>
 <style>
-  .block { padding-top: 24px; padding-bottom: 8px; }
-  .grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 130px; height: 100%; padding: 16px; border: var(--rule); color: var(--text); text-decoration: none; transition: border-color .2s; }
-  .tile:hover, .tile:focus-visible { border-color: var(--accent); }
-  .mark { display: flex; align-items: center; min-height: 40px; }
-  .mark img { max-width: 100%; height: 40px; width: auto; object-fit: contain; object-position: left center; }
-  .name { font-size: 22px; font-weight: 500; letter-spacing: -0.5px; }
-  .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--text-muted); }
-  .n { font-variant-numeric: var(--num); }
-  .oem { font-size: 12px; color: var(--accent); border: 1px solid var(--accent); padding: 1px 8px; border-radius: 99px; }
+  /* jump row: the part groups, scrolls sideways on phones */
+  .jump { padding-top: 16px; }
+  .jump ul { margin: 0; padding: 0 0 4px; list-style: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .jump ul::-webkit-scrollbar { display: none; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; white-space: nowrap;
+    border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text); text-decoration: none; font-size: 14px;
+    transition: border-color var(--dur-fast), color var(--dur-fast);
+  }
+  .jump a span { font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .jump a:hover, .jump a:focus-visible { border-color: var(--accent); color: var(--accent); }
+  .none { padding: 24px 0; color: var(--text-muted); }
+
+  .group { padding-top: 22px; scroll-margin-top: 80px; }
+  .ghead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: var(--rule); }
+  .gname { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.2px; line-height: 1.2; }
+  .gn { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-variant-numeric: var(--num); white-space: nowrap; }
+  .gall { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13px; color: var(--text-2); text-decoration: none; transition: color var(--dur-fast); }
+  .gall:hover, .gall:focus-visible { color: var(--accent); }
+
+  /* one row per group: a moving ticker (the list twice, sliding exactly one list) or a still tile */
+  .tk { --tw: 148px; --gap: 10px; padding-block: 12px 4px; }
+  .tk.moving { overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .tk-track { display: flex; width: max-content; }
+  .moving .tk-track { animation: tk-loop var(--loop, 30s) linear infinite; will-change: transform; }
+  .moving:hover .tk-track, .moving:focus-within .tk-track { animation-play-state: paused; }
+  .tk-list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); flex-shrink: 0; }
+  .moving .tk-list { padding-right: var(--gap); }
+  .tk-list li { flex: none; width: var(--tw); }
+  @keyframes tk-loop { to { transform: translate3d(-50%, 0, 0); } }
+
+  .tile {
+    position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line);
+    color: var(--text); text-decoration: none;
+    transition: border-color var(--dur) var(--ease-out);
+  }
+  .tile::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-slow) var(--ease-expo);
+  }
+  /* the logo on a lit stage, lifted off it with the home ticker's 3D drop shadows */
+  .stage {
+    display: grid; place-items: center; height: 72px; padding: 0 12%;
+    background:
+      radial-gradient(70% 80% at 50% 15%, rgba(242, 240, 235, 0.10), transparent 70%),
+      linear-gradient(180deg, #1c1c1f 0%, var(--stage) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .stage img {
+    display: block; width: auto; max-width: 100%; height: calc(var(--logo-h, 24px) * var(--h, 1)); object-fit: contain;
+    transform: translateY(calc(var(--logo-h, 24px) * var(--h, 1) * var(--shift, 0) * 0.6));
+    filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.3)) drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 3px 2px rgba(0, 0, 0, 0.6)) drop-shadow(0 10px 10px rgba(0, 0, 0, 0.55));
+  }
+  .word { font-size: 18px; font-weight: 600; font-stretch: var(--wd-display); line-height: 1; text-align: center; text-transform: uppercase; color: var(--text); text-shadow: 0 1px 0 #000, 0 6px 12px rgba(0, 0, 0, 0.6); }
+  .body { display: grid; gap: 1px; padding: 8px 10px 9px; }
+  .bname { font-size: 14px; font-weight: 500; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .meta :global(.go) { margin-left: auto; flex: none; transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tile:focus-visible::after { transform: scaleX(1); }
+  @media (hover: hover) {
+    .tile:hover { border-color: var(--line-strong); }
+    .tile:hover::after { transform: scaleX(1); }
+    .tile:hover :global(.go) { color: var(--accent); transform: translateX(3px); }
+  }
+
+  .az { padding-top: 40px; }
+  .az h2 { margin: 0 0 12px; }
+  .az ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; border-top: var(--rule); }
+  .az a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; border-bottom: var(--rule); color: var(--text); text-decoration: none; font-size: 15px; }
+  .az .n { font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .az a:hover, .az a:focus-visible { color: var(--accent); }
   .end { padding-top: 40px; }
-  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
-  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .end { padding-top: 56px; } .tile { min-height: 150px; padding: 20px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tk.moving { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+    .moving .tk-track { animation: none; }
+    .tk-list[aria-hidden], .tk-list li[aria-hidden] { display: none; }
+    .tile::after { transition: none; }
+  }
+  @media (min-width: 640px) {
+    .az ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) {
+    .tk { --tw: 188px; --gap: 14px; }
+    .stage { height: 88px; --logo-h: 30px; }
+    .group { padding-top: 28px; }
+    .gname { font-size: 19px; }
+    .gall { font-size: 14px; }
+    .bname { font-size: 15px; }
+    .meta { font-size: 13px; }
+    .jump ul { flex-wrap: wrap; overflow: visible; }
+  }
+  @media (min-width: 1100px) {
+    /* a group whose brands all fit on one row stands still instead of repeating them */
+    .tk.few { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .few .tk-track { animation: none; }
+    .few .tk-list[aria-hidden], .few .tk-list li[aria-hidden] { display: none; }
+    .az ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
 </style>

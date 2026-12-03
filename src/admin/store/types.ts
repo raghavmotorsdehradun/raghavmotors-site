@@ -32,9 +32,23 @@ export interface AdminProduct {
   /** The shop changed this product (has an overlay row). */
   changed: boolean;
   updatedAt: string | null;
-  /** Lower-cased name, brand, part numbers, code: for the instant search. */
+  /** Lower-cased name, brand, part numbers, code, shelf: for the instant search. */
   haystack: string;
+  /** The stock label the site shows. */
+  stock: 'in_stock' | 'on_order';
+  /** Private shop stock (never on the website): shelf, count, "running low at". */
+  shelf: string | null;
+  qty: number | null;
+  lowAt: number | null;
+  /** Admin-only prices (never on the website). */
+  costPrice: number | null;
+  sellPrice: number | null;
 }
+
+export interface Inventory { shelf: string | null; qty: number | null; lowAt: number | null; costPrice: number | null; sellPrice: number | null }
+
+/** Counted, with a warning number, and at or below it. */
+export const isLow = (p: Pick<AdminProduct, 'qty' | 'lowAt'>): boolean => p.qty !== null && p.lowAt !== null && p.qty <= p.lowAt;
 
 export interface AdminCategory {
   id: string;
@@ -76,6 +90,8 @@ export interface ProductForEdit {
   base: ProductDoc | null;
   featured: boolean;
   code: string;
+  /** Private shop stock for this product. */
+  inv: Inventory;
 }
 
 export interface HistoryRow {
@@ -113,12 +129,23 @@ export interface AdminStore {
     /** id null = new product (returns its new id and slug). Saves the WHOLE doc; for a base product the store keeps only fields that differ from base. */
     save(id: string | null, doc: ProductDoc, status: ShopStatus): Promise<{ id: string; slug: string }>;
     setStatus(ids: string[], status: ShopStatus): Promise<void>;
+    /** The stock label (In stock / Available on order) for several products. History: "Stock changed". */
+    setStock(ids: string[], stock: 'in_stock' | 'on_order'): Promise<void>;
+    /** Move several products to a subcategory. History: "Moved". */
+    moveCategory(ids: string[], categoryId: string): Promise<void>;
     /** Base products: drop the shop's changes (back to the catalogue version). */
     revert(id: string): Promise<void>;
     /** Shop-made products only: to Recently deleted (30 days). */
     trash(id: string): Promise<void>;
     restore(id: string): Promise<void>;
     listDeleted(): Promise<{ id: string; name: string; deletedAt: string }[]>;
+  };
+
+  /** Private shop stock (admins only, never on the website). */
+  inventory: {
+    set(id: string, v: Inventory): Promise<void>;
+    /** Adds delta to the count (a missing count counts as 0), never below 0. Returns the new count. */
+    adjust(id: string, delta: number): Promise<number>;
   };
 
   categories: {

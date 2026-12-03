@@ -12,6 +12,7 @@ import RequestBox from '../../components/catalogue/RequestBox.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { imageUrl } from '../../lib/config';
+import { makeBadge } from '../../content/make-logos';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
 
@@ -24,14 +25,14 @@ const makes = allMakes
   .map((m, i) => ({ m, n: counts.makes.get(m.id) ?? 0, i }))
   .filter((x) => x.m.models.length > 0 && x.n > 0)
   .sort((a, b) => b.n - a.n || a.i - b.i)
-  .map(({ m, n }) => ({ name: m.name, href: routes.make(m.slug), count: n, img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null }));
+  .map(({ m, n }) => ({ name: m.name, href: routes.make(m.slug), count: n, img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null, badge: makeBadge(m.slug) }));
 const main = makes.slice(0, MAIN);
 const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 ---
 <Base settings={settings} title="Car spare parts by make and model, Dehradun"
   description="Pick your car make, then your model, to see the parts that fit it at Raghav Motors, Dehradun."
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }])]}>
-  <PageBand title="Shop by car" crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} text="Which car do you drive? Start with the make." />
+  <PageBand title="Shop by car" noCrumbs crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} />
   <Steps label="Shop by car steps" steps={[{ label: 'Make', current: true }, { label: 'Model' }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-makers">
     <h2 id="h-makers" class="t-eyebrow head">Choose your car make</h2>

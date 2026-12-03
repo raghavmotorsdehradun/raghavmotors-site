@@ -1,5 +1,5 @@
 /** Editor state, conversion to and from ProductDoc, and the plain-code checks. No UI here. */
-import type { AdminCatalogue } from '../../store/types';
+import type { AdminCatalogue, Inventory } from '../../store/types';
 import type { ProductDoc, ProductFit, ProductPhoto, ShopStatus, StockLabel } from '../../../lib/data/overlay-types';
 import { specRows } from '../../../lib/specs';
 
@@ -31,6 +31,12 @@ export interface Draft {
   photos: PhotoItem[];
   status: ShopStatus;
   featured: boolean;
+  /** Private shop stock, kept as typed (empty = not set). */
+  shelf: string;
+  qty: string;
+  lowAt: string;
+  costPrice: string;
+  sellPrice: string;
 }
 
 /** Label for a spec key, the same one the site prints. Free labels come back tidied but readable. */
@@ -42,11 +48,11 @@ export function emptyDraft(): Draft {
   return {
     name: '', brand: null, categoryId: '', partNumber: '', altPartNumbers: [], description: '', stock: 'in_stock',
     specs: [], hasOptions: false, optionName: '', optionValues: [], universal: false, fits: [], fitNote: '', packLabel: '',
-    photos: [], status: 'hidden', featured: false,
+    photos: [], status: 'hidden', featured: false, shelf: '', qty: '', lowAt: '', costPrice: '', sellPrice: '',
   };
 }
 
-export function toDraft(doc: ProductDoc, status: ShopStatus, featured: boolean): Draft {
+export function toDraft(doc: ProductDoc, status: ShopStatus, featured: boolean, inv?: Inventory): Draft {
   return {
     name: doc.name ?? '',
     brand: doc.brand ?? null,
@@ -66,6 +72,11 @@ export function toDraft(doc: ProductDoc, status: ShopStatus, featured: boolean):
     photos: (doc.photos ?? []).map((p) => ({ id: uid('p'), saved: p })),
     status,
     featured,
+    shelf: inv?.shelf ?? '',
+    qty: inv?.qty == null ? '' : String(inv.qty),
+    lowAt: inv?.lowAt == null ? '' : String(inv.lowAt),
+    costPrice: inv?.costPrice == null ? '' : formatMoney(inv.costPrice),
+    sellPrice: inv?.sellPrice == null ? '' : formatMoney(inv.sellPrice),
   };
 }
 
@@ -74,6 +85,38 @@ export function duplicateOf(doc: ProductDoc): Draft {
   const d = toDraft(doc, 'hidden', false);
   d.name = `${doc.name} copy`.trim();
   d.photos = [];
+  return d;
+}
+
+/** The typed shop stock as numbers: empty or not a number = null. */
+export function invOfDraft(d: Draft): Inventory {
+  const n = (t: string) => { const v = parseInt(t.trim(), 10); return Number.isFinite(v) && v >= 0 ? v : null; };
+  return { shelf: d.shelf.trim().replace(/\s+/g, ' ') || null, qty: n(d.qty), lowAt: n(d.lowAt), costPrice: parseMoney(d.costPrice), sellPrice: parseMoney(d.sellPrice) };
+}
+export const sameInv = (a: Inventory, b: Inventory) => a.shelf === b.shelf && a.qty === b.qty && a.lowAt === b.lowAt && a.costPrice === b.costPrice && a.sellPrice === b.sellPrice;
+
+/** 1,25,000 or 450.50 (Indian digit grouping, no currency sign). */
+export function formatMoney(n: number): string {
+  return n.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+}
+/** Typed money to a number: commas and spaces allowed, empty or not a number = null. */
+export function parseMoney(t: string): number | null {
+  const c = t.replace(/[,\s₹]/g, '');
+  if (!c || !/^\d*\.?\d{0,2}$/.test(c) || c === '.') return null;
+  const v = Number(c);
+  return Number.isFinite(v) ? v : null;
+}
+
+/** Fields handed over by another screen (Leads: "Add as product") through sessionStorage. */
+export function prefillDraft(raw: string): Draft {
+  const d = emptyDraft();
+  try {
+    const p = JSON.parse(raw) as { name?: string; partNumber?: string; brand?: string; note?: string };
+    if (typeof p.name === 'string') d.name = p.name.slice(0, 120);
+    if (typeof p.partNumber === 'string') d.partNumber = p.partNumber.slice(0, 60);
+    if (typeof p.brand === 'string' && p.brand.trim()) d.brand = p.brand.trim().slice(0, 40);
+    if (typeof p.note === 'string') d.description = p.note.slice(0, 400);
+  } catch { /* ignore */ }
   return d;
 }
 
