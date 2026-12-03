@@ -3,6 +3,7 @@ otherwise rembg (isnet-general-use). Returns a float alpha matte plus review fla
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -10,6 +11,41 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 _session = None
+_strong = None
+STRONG_MODEL = "birefnet-general-lite"   # BiRefNet (MIT); much better than IS-Net on white-on-white, ~10 s a photo on CPU
+
+
+def get_strong(cache_dir):
+    global _strong
+    if _strong is None:
+        os.environ["U2NET_HOME"] = str(cache_dir)
+        from rembg import new_session
+        _strong = new_session(STRONG_MODEL, providers=["CPUExecutionProvider"], sess_opts=_lean_opts())
+    return _strong
+
+
+def _lean_opts():
+    """No memory arena: BiRefNet peaks near 7 GB per photo and the arena would keep that memory held."""
+    import onnxruntime as ort
+    o = ort.SessionOptions()
+    o.enable_cpu_mem_arena = False
+    o.enable_mem_pattern = False
+    return o
+
+
+def _strong_mask(rgb: np.ndarray, cache_dir) -> np.ndarray:
+    """BiRefNet, one photo at a time across all worker processes (file lock), so parallel runs fit in memory."""
+    import fcntl
+    from rembg import remove
+    lock = Path(cache_dir) / "strong.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock, "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            m = remove(Image.fromarray(rgb), session=get_strong(cache_dir), only_mask=True)
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+    return np.asarray(m, np.float32) / 255
 
 
 def get_session(cfg, cache_dir):
@@ -17,7 +53,7 @@ def get_session(cfg, cache_dir):
     if _session is None:
         os.environ["U2NET_HOME"] = str(cache_dir)  # rembg stores models in <U2NET_HOME>/models/
         from rembg import new_session
-        _session = new_session(cfg.model, providers=["CPUExecutionProvider"])
+        _session = new_session(cfg.model, providers=["CPUExecutionProvider"], sess_opts=_lean_opts())
     return _session
 
 
@@ -143,12 +179,13 @@ def _model_mask(rgb: np.ndarray, cfg, cache_dir) -> np.ndarray:
     return np.asarray(m, np.float32) / 255
 
 
-def _model_clean(rgb: np.ndarray, a: np.ndarray, cfg, cache_dir) -> tuple[np.ndarray, int]:
+def _model_clean(rgb: np.ndarray, a: np.ndarray, cfg, cache_dir, m=None) -> tuple[np.ndarray, int]:
     """A white-background photo often keeps a baked-in floor shadow, the white floor between that shadow
     and the product, or white showing through a seal ring. The white matte cannot tell those from a
     white product, the model can: drop light, colourless parts of the matte that the model calls
     background. Parts with colour or dark pixels are never dropped, so the crisp white-matte edge stays."""
-    m = _model_mask(rgb, cfg, cache_dir)
+    if m is None:
+        m = _model_mask(rgb, cfg, cache_dir)
     # white parts of a white product (cabin filter pleats) vanish in the white matte; the model sees them
     lost = (m > 0.8) & (a < 0.5)
     ll, ln = ndi.label(lost)
@@ -258,19 +295,32 @@ def _cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
         a = _white_matte(rgb, cfg.white_threshold)
         flags = _edge_flags(a, cfg, True)
         if not any(f.startswith("cut-out") for f in flags):
-            a, n = _model_clean(rgb, a, cfg, cache_dir)
+            # white or light products on a white background: the white matte eats parts of the product
+            # (a white oil can loses its cap and label edges). When the product is largely near-white or
+            # the white matte and IS-Net disagree, the stronger BiRefNet model cuts the photo instead.
+            m = _model_mask(rgb, cfg, cache_dir)
+            f = rgb.astype(np.float32)
+            fgm = m > 0.5
+            light = ((f.mean(axis=2) > 215) & ((f.max(axis=2) - f.min(axis=2)) < 20))
+            light_share = (light & fgm).sum() / max(1, fgm.sum())
+            inter, union = ((a > 0.5) & fgm).sum(), ((a > 0.5) | fgm).sum()
+            iou = inter / max(1, union)
+            if light_share > 0.2 or iou < 0.85:
+                b = np.clip((_strong_mask(rgb, cache_dir) - 0.12) / 0.76, 0, 1)
+                b = _largest_parts(b)
+                flags.append(f"light product on white: cut with {STRONG_MODEL} (light {light_share:.0%}, agreement {iou:.2f})")
+                return Cutout(rgb, b, "strong", flags)
+            a, n = _model_clean(rgb, a, cfg, cache_dir, m)
             if n:
                 flags.append("white matte corrected with the model's help")
             return Cutout(rgb, _largest_parts(a), "white", flags)
 
-    # 3. rembg
-    from rembg import remove
-    sess = get_session(cfg, cache_dir)
-    m = remove(im.convert("RGB"), session=sess, only_mask=True)
-    a = np.asarray(m, np.float32) / 255
-    a = np.clip((a - 0.12) / 0.76, 0, 1)
+    # 3. photo on a coloured, grey or black background: the stronger model
+    a = np.clip((_strong_mask(rgb, cache_dir) - 0.12) / 0.76, 0, 1)
     a = _largest_parts(a)
     flags = _edge_flags(a, cfg)
+    if (rgb[bm].max(axis=1) < 40).mean() > 0.4:
+        flags.append("source on a black background: dark parts of the product may be lost")
     lab, n = ndi.label(a > 0.5)
     if n > 1:
         sizes = np.sort(ndi.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1)))[::-1]
@@ -279,4 +329,4 @@ def _cut_out(im: Image.Image, cfg, cache_dir) -> Cutout:
     fg = rgb[a > 0.5]
     if fg.size and fg.std() < 4:
         flags.append("cut-out is a flat blank area, no product found")
-    return Cutout(rgb, a, "rembg", flags)
+    return Cutout(rgb, a, "strong", flags)
