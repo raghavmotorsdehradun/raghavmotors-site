@@ -6,6 +6,7 @@
  * Bare on purpose: no helper paragraphs (owner's rule for forms).
  */
 interface Props {
+  /** Panel number; 0 hides it (a lone panel, e.g. Ask us on /services). */
   n: number;
   title: string;
   /** Small tag on the right of the title, e.g. "Optional". */
@@ -18,7 +19,7 @@ const { n, title, tag, id, class: cls } = Astro.props;
 ---
 <section class:list={['fstep', cls]} aria-labelledby={id}>
   <div class="fstep-head">
-    <span class="fstep-n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+    {n > 0 && <span class="fstep-n" aria-hidden="true">{String(n).padStart(2, '0')}</span>}
     <h2 class="fstep-t" id={id}>{title}</h2>
     {tag && <span class="fstep-tag">{tag}</span>}
   </div>

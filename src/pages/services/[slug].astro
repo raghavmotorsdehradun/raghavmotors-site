@@ -1,17 +1,22 @@
 ---
 /**
  * /services/<slug>: one service the shop does (local SEO: "car service Dehradun" etc.).
- * Copy and facts come from src/content/service-copy.ts and src/content/shop.ts, never retyped here.
+ * Owner, 3 Dec 2026: same clean head as Request a part and Jump start (no breadcrumb trail on the
+ * page; the BreadcrumbList stays in JSON-LD for search), plain copy, and the same two numbered
+ * panels: 01 what the job covers, 02 ask us. Parts links and other services follow, then the FAQ.
+ * Copy from src/content/service-copy.ts, facts from src/content/shop.ts and settings.
  */
 import Base from '../../layouts/Base.astro';
-import PageBand from '../../components/catalogue/PageBand.astro';
 import Icon from '../../components/Icon.astro';
+import FormStep from '../../components/enquiry/FormStep.astro';
+import AskPanel from '../../components/services/AskPanel.astro';
+import ServiceTiles, { type ServiceTile } from '../../components/services/ServiceTiles.astro';
+import { serviceIcon } from '../../components/services/ServiceIcon.astro';
 import Faq from '../../components/seo/Faq.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
-import { telHref, displayPhone, shortAddress } from '../../lib/format';
-import { waHref } from '../../lib/whatsapp';
-import { rangeLine, services } from '../../content/shop';
+import { altPhone, displayPhone, shortAddress } from '../../lib/format';
+import { jumpStart, services } from '../../content/shop';
 import { serviceBySlug, faqsFor } from '../../content/service-copy';
 import { faqPage } from '../../content/seo-copy';
 import { breadcrumbSchema, serviceSchema } from '../../components/seo/schema';
@@ -25,19 +30,30 @@ const [settings, tree, brands] = await Promise.all([data.getSettings(), data.get
 const entry = services.find((s) => s.slug === c.slug)!;
 const here = routes.service(c.slug);
 const address = shortAddress(settings);
+const alt = altPhone(settings);
+const phones = [settings.phone, alt].filter(Boolean).map((p) => displayPhone(p!)).join(' or ');
 const flat = tree.flatMap((t) => [t, ...t.children]);
 const cats = c.categories.map((re) => flat.find((x) => re.test(x.slug))).filter((x): x is NonNullable<typeof x> => !!x);
 const brandLinks = c.brands.map((s) => brands.find((b) => b.slug === s)).filter((b): b is NonNullable<typeof b> => !!b);
-const faqs = faqsFor(c, { hours: settings.hours_text, address });
-const description = clip(`${c.lead} At the shop on Rajpur Road, Dehradun. ${settings.hours_text}.`);
-const related = [
+const faqs = faqsFor(c, { hours: settings.hours_text, address, phones });
+const description = clip(`${c.lead} ${settings.hours_text}. Call or WhatsApp ${displayPhone(settings.phone)}.`);
+const parts = [
   ...cats.map((x) => ({ href: routes.category(x.slug), label: x.name })),
   ...brandLinks.map((b) => ({ href: routes.brand(b.slug), label: `${b.name} batteries` })),
-  ...(c.jump ? [{ href: routes.jumpStart, label: 'Jump start help' }] : []),
-  { href: routes.services, label: 'All services' },
 ];
+const facts = [
+  { label: 'Where', value: 'Rajpur Road', icon: 'pin' },
+  { label: 'Hours', value: settings.hours_text.replace(/^Open /, '').replace(/,.*$/, ''), icon: 'clock' },
+  ...(c.jump ? [{ label: 'Jump start', value: 'Jump start 24x7', icon: 'bolt', href: routes.jumpStart }] : [{ label: 'Help', value: 'Help 24x7', icon: 'phone' }]),
+] as { label: string; value: string; icon: 'pin' | 'clock' | 'bolt' | 'phone'; href?: string }[];
+const acc = flat.find((x) => /accessor/.test(x.slug));
+const others: ServiceTile[] = [
+  ...(c.jump ? [] : [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt' as const, lit: true }]),
+  ...services
+    .filter((s) => s.slug !== c.slug && (s.slug !== 'accessories' || acc))
+    .map((s) => ({ name: s.name, text: s.short, href: s.slug === 'accessories' ? routes.category(acc!.slug) : routes.service(s.slug), icon: serviceIcon(s.slug) })),
+].slice(0, 4);
 const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
-const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Services', href: routes.services }, { label: entry.name }];
 ---
 <Base settings={settings} title={c.title} description={description} path={here}
   jsonLd={[
@@ -45,31 +61,112 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Services', href:
     serviceSchema(entry.name, c.slug, `${entry.text} At the shop on Rajpur Road, Dehradun.`),
     faqPage(faqs),
   ]}>
-  <PageBand title={c.h1} eyebrow="Services" crumbs={crumbs} text={c.lead} />
+  <div class="svc-page">
+    <div class="wrap head">
+      <h1 class="t-page">{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <ul class="facts" role="list">
+        {facts.map((x) => (
+          <li class="fact">
+            {x.href
+              ? <a href={x.href}><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</a>
+              : <span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
 
-  <div class="wrap page">
-    <div class="body">
-      <p>{entry.text} Contact the shop on Rajpur Road, Dilaram Bazaar, Dehradun, and tell us your car (make, model, year) and what you need.</p>
-      <p>{settings.hours_text}, at {address}. Help is available 24x7 on call or WhatsApp. {rangeLine}</p>
+    <div class="wrap">
+      <div class="grid" data-enter>
+        <div class="col">
+          <FormStep n={1} title="What we do" id="st-what">
+            <ul class="points" role="list">
+              {c.points.map((p) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.4} /></span>{p}</li>)}
+            </ul>
+            <p class="how">{c.how}</p>
+            {parts.length > 0 && (
+              <div class="parts">
+                <h3 class="parts-h">Shop the parts</h3>
+                <ul class="chips" role="list">
+                  {parts.map((r) => <li><a class="chip" href={r.href}>{r.label}<Icon name="arrow-right" size={14} /></a></li>)}
+                </ul>
+              </div>
+            )}
+          </FormStep>
+        </div>
+        <div class="col side">
+          <AskPanel settings={settings} message={wa} />
+        </div>
+      </div>
     </div>
-    <div class="acts">
-      <a class="btn-wa" href={waHref(settings.whatsapp, wa)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="service"><Icon name="whatsapp" size={18} stroke={1.8} />Ask on WhatsApp</a>
-      <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="service">Call <span class="mono">{displayPhone(settings.phone)}</span></a>
-    </div>
-    <ul class="related" role="list">
-      {related.map((r) => <li><a class="link-arrow" href={r.href}>{r.label} <Icon name="arrow-right" size={16} /></a></li>)}
-    </ul>
   </div>
 
-  <Faq items={faqs} />
+  <Faq items={faqs} split="1.15fr 1fr" />
+
+  <section class="wrap more" aria-labelledby="h-more">
+    <div class="more-head">
+      <h2 id="h-more" class="t-eyebrow">Other services</h2>
+      <a class="link-arrow all" href={routes.services}>All services <Icon name="arrow-right" size={16} /></a>
+    </div>
+    <ServiceTiles items={others} compact />
+  </section>
 </Base>
 <style>
-  .page { padding-top: 24px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 24px; }
-  .body p { margin: 0 0 12px; max-width: 60ch; line-height: var(--lh-body); color: var(--text-2); }
-  .acts { display: flex; flex-direction: column; gap: 4px; max-width: 360px; }
-  .acts .btn-wa { width: 100%; }
-  .call { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: var(--text-2); text-decoration: none; font-size: 15px; }
-  .call .mono { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
-  .related { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  @media (min-width: 768px) { .page { padding-top: 40px; } }
+  /* A faint lime light from the top right, the same as the home "Also at the shop" band,
+     fading into the page before the questions. */
+  .svc-page {
+    background:
+      radial-gradient(60% 420px at 100% 0%, rgba(212, 245, 66, 0.07), transparent 70%),
+      radial-gradient(50% 360px at 0% 0%, rgba(242, 240, 235, 0.04), transparent 70%);
+  }
+  .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
+  .head h1 { margin: 0; }
+  .lead { margin: 0; max-width: 44ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
+  .fact > * {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
+    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; text-decoration: none;
+    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
+  }
+  .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
+  @media (hover: hover) { .fact a:hover { border-color: var(--accent); } }
+
+  .grid { display: grid; gap: 14px; padding-block: 14px 8px; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .points li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: var(--text); }
+  .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); }
+  .how { margin: 0; padding-top: 16px; border-top: var(--rule); max-width: 52ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+  .parts { display: flex; flex-direction: column; gap: 10px; }
+  .parts-h { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none;
+    background: var(--grad-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) {
+    .chip:hover { border-color: var(--accent); }
+    .chip:hover :global(svg) { color: var(--accent); transform: translateX(2px); }
+  }
+
+  .more { padding-top: 40px; padding-bottom: 48px; }
+  .more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .more-head h2 { margin: 0; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .all { font-size: 15px; }
+
+  @media (min-width: 768px) { .more { padding-top: 56px; } }
+  @media (min-width: 900px) {
+    .head { padding-block: 36px 0; gap: 14px; }
+    .lead { font-size: 18px; }
+    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 24px 8px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
+    .points li { font-size: 17px; }
+    .more { padding-bottom: 72px; }
+  }
 </style>
