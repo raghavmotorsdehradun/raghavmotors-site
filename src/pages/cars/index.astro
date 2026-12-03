@@ -12,6 +12,7 @@ import RequestBox from '../../components/catalogue/RequestBox.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { imageUrl } from '../../lib/config';
+import { makeBadge } from '../../content/make-logos';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
 
@@ -24,7 +25,7 @@ const makes = allMakes
   .map((m, i) => ({ m, n: counts.makes.get(m.id) ?? 0, i }))
   .filter((x) => x.m.models.length > 0 && x.n > 0)
   .sort((a, b) => b.n - a.n || a.i - b.i)
-  .map(({ m, n }) => ({ name: m.name, href: routes.make(m.slug), count: n, img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null }));
+  .map(({ m, n }) => ({ name: m.name, href: routes.make(m.slug), count: n, img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null, badge: makeBadge(m.slug) }));
 const main = makes.slice(0, MAIN);
 const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 ---
