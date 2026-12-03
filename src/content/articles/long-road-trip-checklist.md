@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A few days before you leave, check tyres including the spare, engine oil, coolant, brake and washer fluid, the battery, lights, wipers and brakes. Fix anything doubtful at a workshop, not on the highway. Start with a full tank, a charged phone, valid documents and roadside assistance saved in your phone."
 hero:
   src: /articles/img/long-road-trip-checklist-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://commons.wikimedia.org/"
+  alt: "A white car in a wing mirror on a long gravel road with mountains behind"
+  credit: "Ben & Gab"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Iceland_Ring_Road_trip,_21.jpg"
 tags: ["road trip", "pre-trip checks", "highway", "breakdown"]
 shopCategories: ["engine-oil", "wiper-blades", "car-batteries", "gadgets-tools"]
 shopLink: "/services/roadside-help"
