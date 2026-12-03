@@ -747,13 +747,19 @@ function createBaseSource(): DataSource {
       // One item from each category, and only items with their own verified photo (never a
       // drawing or a shared family photo), so the home page shows real products. Categories that
       // read well as a photo come first; within one, the item linked to the most cars wins.
-      const FIRST = [/batter/, /light/, /electric/, /brake/, /oil/, /wiper/, /ignition/];
+      // owner, 3 Dec 2026: high-value picks: a battery, a light, engine oil and a real spare part
+      // (a clutch plate when one has its own photo; none has yet, so the brake disc stands in)
+      const FIRST = [/batter/, /light/, /oil/, /brake/, /clutch/, /suspension/, /ignition/];
+      const PREFER: [RegExp, RegExp][] = [[/oil/, /engine oil|\b\d+w-?\d+\b/i], [/clutch/, /clutch (plate|disc|kit|set)/i], [/brake/, /brake disc/i], [/light/, /head ?(light|lamp)/i], [/batter/, /battery/i]];
       const rank = (c: CategoryRow) => { const i = FIRST.findIndex((re) => re.test(c.slug)); return i < 0 ? FIRST.length : i; };
       const ownPhoto = (p: P) => !!p.r[14] && p.r[14][2] === 0;
       const out: P[] = [];
       for (const c of [...CATS].sort((a, b) => rank(a) - rank(b) || a.sort_order - b.sort_order)) {
         let hit: P | null = null;
-        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || p.r[12].length > hit.r[12].length)) hit = p;
+        // within a category, the stronger product type first (an engine oil, not an additive; a clutch kit, not a cylinder)
+        const want = PREFER.find(([re]) => re.test(c.slug))?.[1];
+        const score = (p: P) => (want && want.test(p.r[2]) ? 100000 : 0) + p.r[12].length;
+        for (const p of PRODUCTS) if (ownPhoto(p) && inCat(p, c) && (!hit || score(p) > score(hit))) hit = p;
         if (hit) out.push(hit);
         if (out.length >= limit) break;
       }
