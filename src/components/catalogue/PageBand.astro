@@ -110,6 +110,16 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
   /* small phones: a bit smaller so the name stays clear of it */
   @media (max-width: 379.98px) { .stage { width: 100px; height: 100px; right: 8px; } .stage.group { width: 140px; } }
+  /* phones: a one-word title (ALL CATEGORIES) must never break inside the word; the group of parts
+     narrows instead (UI review 3 Dec 2026) */
+  @media (max-width: 767.98px) {
+    .stage.group { width: 128px; height: 104px; right: 10px; }
+    .has-group h1 { max-width: calc(100% - 132px); overflow-wrap: normal; }
+  }
+  @media (max-width: 359.98px) {
+    .stage.group { width: 108px; height: 92px; right: 6px; }
+    .has-group h1 { max-width: calc(100% - 110px); font-size: 34px; }
+  }
   /* ---- car maker badge: rises and turns in, floats gently, a light glint crosses it now and then ---- */
   /* phones: the badge takes the right half of the header, as large as the band allows */
   .band.has-badge .inner { min-height: 216px; justify-content: center; }

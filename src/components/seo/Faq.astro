@@ -17,7 +17,7 @@ const style = split ? `--faq-cols: ${split.split(/\s+/).map((c) => `minmax(0, ${
 ---
 {items.length > 0 && (
   <section class:list={['wrap faq', { split }]} aria-labelledby={id} style={style}>
-    <h2 id={id} class="t-eyebrow head">{heading}</h2>
+    <h2 id={id} class="eyebrow head">{heading}</h2>
     <div class="cols">
       {cols.map((col) => (
         <div class="list">
@@ -34,7 +34,7 @@ const style = split ? `--faq-cols: ${split.split(/\s+/).map((c) => `minmax(0, ${
 )}
 <style>
   .faq { padding-top: 40px; padding-bottom: 8px; }
-  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .head { margin: 0 0 14px; }
   .list { border-top: var(--rule); max-width: 760px; }
   details { border-bottom: var(--rule); }
   summary {
