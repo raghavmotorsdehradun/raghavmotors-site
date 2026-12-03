@@ -36,7 +36,7 @@ if (form) {
 
   const update = () => {
     const part_ = part.value.trim();
-    if (part_) err.hidden = true;
+    if (part_) { err.hidden = true; part.removeAttribute('aria-invalid'); }
     if (!part_) {
       preview.textContent = '';
       if (preview.parentElement) preview.parentElement.hidden = true;
@@ -64,6 +64,7 @@ if (form) {
     // All problems show in one tap; the first one in page order gets the focus.
     const noPart = !part.value.trim();
     err.hidden = !noPart;
+    if (noPart) part.setAttribute('aria-invalid', 'true'); else part.removeAttribute('aria-invalid');
     const d = details.validate(true, !noPart);
     if (noPart) part.focus();
     if (noPart || !d.ok) return;

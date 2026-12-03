@@ -41,12 +41,14 @@ if (pill && car && (pill.dataset.car || carKey(car))) {
     u.searchParams.delete('page');
     const label = car.modelName ?? carLabel(car, true); // the model only (no year): it always fits next to "Only for my"
     if (txt) {
-      txt.textContent = 'Only for my ';
-      const b = document.createElement('b'); b.textContent = label; txt.append(b);
+      // the words sit in their own span so they, not the car's name, give way on narrow phones
+      const w = document.createElement('span'); w.className = 'w'; w.textContent = 'Only for my';
+      const b = document.createElement('b'); b.textContent = label;
+      txt.replaceChildren(w, b);
     }
     pill.href = u.pathname + u.search;
     pill.removeAttribute('data-car-change');
-    pill.setAttribute('aria-label', `My car: ${label}. Show only parts that fit`);
+    pill.setAttribute('aria-label', `Only for my ${label}: show only parts that fit my car`);
   }
 }
 
