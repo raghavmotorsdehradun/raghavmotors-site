@@ -259,6 +259,8 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .hours { font-size: var(--t-small); color: var(--text-2); display: flex; flex-wrap: wrap; column-gap: 10px; }
   .hours span { white-space: nowrap; }
   .hours span + span::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); vertical-align: middle; margin: 0 10px 2px 0; }
+  /* phones: the two lines never fit side by side, so stack them cleanly instead of leaving the dot as a stray bullet */
+  @media (max-width: 519.98px) { .hours { flex-direction: column; } .hours span + span::before { display: none; } }
 
   /* ---- stage: everything that sits on the ground line ---- */
   .stage { position: absolute; left: 0; right: 0; top: var(--g); height: 0; z-index: 2; will-change: transform; }
@@ -363,7 +365,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .lab a:is(:hover, :focus-visible, :active)::after { transform: scaleX(1); }
   .lab a:is(:hover, :focus-visible, :active) .go { opacity: 1; transform: none; }
   .lab a:active { transform: scale(0.96); }
-  .lab a:focus-visible { box-shadow: 0 0 0 1px rgba(212, 245, 66, 0.5); border-radius: 2px; }
+  .lab a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   /* hovered call-out -> its leader on the car (labels and leaders are siblings in .plate) */
   :is(
     .plate:has([data-lab="1"] a:is(:hover, :focus-visible, :active)) [data-lead="1"],
@@ -516,11 +518,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .eyebrow { animation-delay: 1.3s; }
   .t-hero { animation-delay: 1.38s; }
   .proof.desk { animation-delay: 1.5s; }
-  .foot .proof { animation-delay: 1.86s; }
+  .foot .proof { animation-delay: 1.74s; }
   .acts { animation-delay: 1.62s; }
   .hours { animation-delay: 1.74s; }
   .foot .acts { animation-delay: 1.62s; }
-  .foot .hours { animation-delay: 1.74s; }
+  .foot .hours { animation-delay: 1.86s; }
   :global(.site-header[data-mode='hero']), :global(body:has([data-hero]) .contact-bar) {
     animation: chrome-in 0.6s ease-out 1.4s backwards; }
   @keyframes chrome-in { 0% { visibility: hidden; opacity: 0; } 1% { visibility: visible; opacity: 0; } }

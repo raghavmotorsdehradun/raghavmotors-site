@@ -162,7 +162,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   /* room under the cards for their shadow, without moving what follows */
   .grv-row { margin-bottom: -18px; }
   .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
-    padding: 20px; background: var(--surface-2) var(--grad-raised); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow-1); }
+    padding: 20px; background: var(--surface-2) var(--grad-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-1); }
   .c-top { display: flex; align-items: center; gap: 12px; }
   .c-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
     background: var(--surface-3); color: var(--accent); font-weight: 600; font-size: 17px; }
@@ -189,7 +189,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   /* compact (contact page and home): no band background, scores in a row */
   .is-compact { margin-top: 0; padding-block: 0; background: none; border: 0; }
   .is-compact .grv-row { margin-top: 16px; }
-  .is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: 12px; }
+  .is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: var(--radius); }
   .is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
   .is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
   .is-compact .c-more { min-height: var(--target); margin-block: auto -10px; }

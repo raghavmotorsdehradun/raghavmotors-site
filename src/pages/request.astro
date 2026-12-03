@@ -116,12 +116,13 @@ const alt = altPhone(settings);
      Phones: one stack. Desktop: 01 left, 02 right, side by side. */
   .form { display: grid; gap: 12px; padding-block: 14px 28px; }
   .steps, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  /* Make, model and a narrow year on one row; very small phones put the year under them. */
+  /* Make, model and a narrow year on one row; phones under 420px put the year under them, so
+     "Maruti Suzuki" is never cut to "Maruti Suz..." (UI review 3 Dec 2026). */
   .pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 72px; gap: 14px 10px; }
   .pair .year .input { padding-inline: 10px; text-align: center; }
-  @media (max-width: 359px) {
+  @media (max-width: 419.98px) {
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .pair .year { grid-column: 1 / -1; }
+    .pair .year { grid-column: 1; }
     .pair .year .input { text-align: left; padding-inline: 14px; }
   }
   /* Your details in two rows: name and mobile, then email. */

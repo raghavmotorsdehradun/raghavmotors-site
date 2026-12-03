@@ -117,7 +117,7 @@ for (const x of services) {
             <a class="cat" href={routes.category(c.slug)} data-light>
               <span class="cart" aria-hidden="true"><CategoryArt slug={c.slug} /></span>
               <span class="cname">{c.name}</span>
-              <Icon name="arrow-up-right" size={16} class="cgo" />
+              <Icon name="arrow-right" size={16} class="cgo" />
             </a>
           </li>
         ))}
@@ -310,7 +310,7 @@ for (const x of services) {
   @media (hover: hover) {
     .cat:hover { color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
     .cat:hover .cart { transform: scale(1.06); }
-    .cat:hover :global(.cgo) { color: var(--accent); transform: translate(2px, -2px); }
+    .cat:hover :global(.cgo) { color: var(--accent); transform: translateX(4px); }
   }
   .all-cats { font-weight: 500; margin-top: 8px; }
 
