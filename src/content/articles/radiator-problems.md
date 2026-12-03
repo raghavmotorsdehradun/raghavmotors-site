@@ -109,6 +109,40 @@ Not if the engine is overheating. RAC says not to keep driving an overheating ca
 
 Radiator sealer products are at best temporary and can clog narrow passages. A proper repair is the real answer.
 
+## What types of radiator are there?
+
+Most modern cars use an aluminium core with plastic tanks at the sides. Older cars often used copper and brass. Both do the same job. The usual weak point on the plastic-tank type is the joint between the tank and the core, and the plastic itself, which becomes brittle with years of heat. A hairline crack there leaks only when the system is hot and under pressure, which is why a leak may not show up on a cold engine. Copper and brass radiators tend to corrode at the seams or clog inside, and they can often be repaired by a radiator specialist.
+
+## What is a radiator pressure test?
+
+A workshop fits a hand pump to the filler neck or the tank and raises the pressure in the cold system to the level marked on the cap. If the pressure drops, there is a leak, and the technician looks for the source. The same tool can test the cap. It is a quick and useful check when the coolant level falls with no puddle.
+
+## How do you check the cooling fan?
+
+The method differs by car, so look at the manual first. On many cars the fan runs when the engine reaches a set temperature, and also when you switch on the AC. A simple test is to switch the AC on with the engine warm and see whether the fan starts, from a safe distance. If it does not run when the car is hot and in traffic, or if it runs at full speed all the time, have the circuit checked. The cause may be the fan, a relay, a fuse, a temperature sensor or the wiring.
+
+> **Safety:** Keep hands, hair and loose clothing well away from the fan, which can start without warning even when the engine is switched off on some cars.
+
+## How do you clean the front of the radiator?
+
+Dust, insects and plastic bags collect in the gap between the AC condenser and the radiator, and in the fins. A gentle rinse with a garden hose from the engine side towards the front can push out loose dirt. Use low pressure and keep the jet away from the electrics and the alternator. Never bend the fins back with a screwdriver. A workshop can do a proper clean, and also check the condenser at the same time, which is useful before summer.
+
+## How can a minor knock damage the radiator?
+
+A small front-end bump, a stone thrown up on a rough road or a scrape against a high kerb can bend the fins or crack a plastic tank, and the leak may start days later. After any hit at the front, look under the car and check the coolant level over the next few days.
+
+## What should you tell the mechanic?
+
+- When the engine runs hot: in traffic, on climbs or all the time
+- Whether the fan comes on, and when
+- How much coolant you have added and how often
+- Any wet patches, a sweet smell or stains on the road
+- Any recent front-end damage or work on the cooling system
+
+## Do sealer additives work?
+
+Radiator sealers are sold as a quick fix for small leaks. They can clog the narrow passages in the radiator and the heater core. They are at most a short-term measure to reach a workshop, and the radiator needs a proper repair or replacement afterwards. Tell the mechanic if you have used one, because they may flush the system.
+
 ## How do radiator problems appear on Indian and hill roads?
 
 Dust clogs the fins, summer heat adds load, and long hours in traffic need the fan to work well. On the road to Mussoorie a steady slow climb means little airflow and heavy load, which is where a weak fan or partly blocked radiator shows. Check coolant before any hill trip. If it overheats, pull over at the first wide spot, switch off, put on the hazards and wait. Do not open the cap.

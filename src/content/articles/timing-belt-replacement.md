@@ -57,7 +57,7 @@ This guide explains how to tell which one your car has, when each should be repl
 | Life | Replaced at a set distance or age | Often lasts the life of the car, but tensioners and guides can wear |
 | Replacement | Scheduled maintenance item | Only when worn or noisy |
 
-Belts and chains are not interchangeable, and some newer belts run in oil. NAPA notes that belts are quieter and cheaper to make, while chains typically last longer.
+Belts and chains are not interchangeable, and some newer belts run in oil. NAPA notes that belts are quieter, while chains typically last longer.
 
 ## How do you know which one your car has?
 
@@ -100,7 +100,7 @@ Cars.com says belt replacement is more critical on interference engines. Ask you
 
 ## Can you keep driving with a worn belt?
 
-If the belt is overdue or you hear a chain rattle, do not delay. Limit driving to what you must, and avoid long trips and hill climbs. Cars.com notes that a break strands you at once, and on an interference engine the repair can cost more than the car is worth, particularly on an older vehicle.
+If the belt is overdue or you hear a chain rattle, do not delay. Limit driving to what you must, and avoid long trips and hill climbs. Cars.com notes that a break strands you at once, and on an interference engine the repair may not be worth doing on an older vehicle.
 
 ## What does a replacement job include?
 
@@ -109,9 +109,49 @@ If the belt is overdue or you hear a chain rattle, do not delay. Limit driving t
 - **Seals and coolant:** front seals if leaking, and fresh coolant if the pump is changed
 - **Timing marks:** the engine is locked and timed to the maker's procedure
 
-A chain job is bigger. Replacing the chain itself can cost more than a new belt, according to Cars.com, and usually involves the tensioners and guides too.
+A chain job is bigger than a belt job, according to Cars.com, and usually involves the tensioners and guides too.
 
 > **Safety:** Timing work is a workshop job. Wrongly set timing can wreck an engine on the first start. Never turn an engine over by hand or starter if you suspect the belt is broken.
+
+## What does a mechanic look for when inspecting a belt?
+
+A belt that is within its life still deserves a look whenever the cover is off or the car is in for another job. The usual warning signs are:
+
+- Cracks across the ribs or at the base of the teeth
+- Fraying along the edges
+- A shiny, glazed surface or a hard, brittle feel
+- Missing or worn teeth
+- Oil or coolant staining, which softens the rubber
+
+The tensioner and idler pulleys also get a check. A pulley that is noisy, rough or loose can destroy a good belt.
+
+A new-looking belt does not mean the job can wait. Rubber ages inside, and the schedule is based on distance and age, not on how the belt looks from outside.
+
+## How can you find out if your engine is an interference type?
+
+The owner's manual may not say. A service centre can tell you from the engine code, and the maker's workshop information lists it. If you cannot find out, treat the engine as an interference type and do not stretch the belt interval. This protects you in the worst case.
+
+## What should you ask or tell your mechanic?
+
+- The make, model, year and engine code of the car
+- The distance and date of the last timing belt change, if known
+- Whether the water pump, tensioner and idlers will be replaced together
+- Whether the job includes the seals that are known to leak on that engine
+- Whether the kit is a complete one with the belt, tensioner and idlers matched to the engine
+
+Ask for the old parts to be shown to you. A good mechanic will happily point out what was worn.
+
+## What about a car that has been parked for months?
+
+Time ages a belt even when the car does not move. If a car has stood for a long period, especially in damp or hot conditions, do not rely on the distance on the odometer. Have the belt checked, and follow the age limit in the manual. Fresh oil and coolant also deserve attention, as our guide on cars not used for long explains.
+
+## Do cold winter mornings and hill roads affect a belt?
+
+Cold makes rubber stiffer, so a belt that is old can crack more readily on a very cold start in the hills. A rough first few seconds, a squeal or a ticking that goes away as the engine warms can be an early sign. Do not ignore it. A timing belt is not the same as the drive belt on the outside of the engine. If you hear squealing from the front, our guide on drive belt squeal helps you tell them apart.
+
+## What does a typical timeline for replacement look like?
+
+A belt job is best planned in advance. The garage confirms the right kit for your car's engine code, keeps the car for most of a working day and checks the belt cover, seals and pulleys while the engine is open. After the work, the engine should start easily and idle smoothly. Ask the mechanic to note the date and odometer reading on the invoice and on a sticker in the engine bay, so the next due date is clear.
 
 ## What does it mean for Indian and hill roads?
 

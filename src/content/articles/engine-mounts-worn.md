@@ -108,6 +108,48 @@ For a mild vibration, a short drive to a workshop is reasonable. RepairPal says 
 
 Replacement needs the engine supported from above, and on some cars a subframe must come out. This is a workshop job.
 
+## How many mounts does a car have and where are they?
+
+Most cars use three or four mounts, though the layout depends on the car. Typical positions are:
+
+- One or two on the engine, at the side or the front
+- One on the gearbox, at the rear of the engine bay
+- A torque rod or restrictor, sometimes called a dog bone, that limits the rocking of the engine when you accelerate and brake
+
+The wear on one mount puts extra load on the others, so a clunk that you think comes from one place may be a sign that the whole set is tired. Our guide on suspension bushes and mounts covers the wider picture.
+
+## How can you tell it is the mounts and not something else?
+
+Several faults feel like a bad mount.
+
+- **A misfire** gives a shake at idle that does not change with the gear. A bad mount often shakes more when you put the car in drive with your foot on the brake.
+- **Tyre imbalance or a bent wheel** shows up with speed, usually in the steering wheel between certain speeds, and not at standstill.
+- **Worn CV joints or driveshafts** click when turning or clunk when taking up drive.
+- **A loose exhaust hanger** rattles over bumps and may touch the body.
+- **Idle trouble**, such as a dirty throttle body or a weak idle control, makes the engine hunt, and the car shakes.
+
+If the vibration is worse with the AC switched on, the engine is under more load and the mounts are showing it. The idle system could also be at fault, so do not decide on that alone.
+
+## Do diesel and petrol cars differ?
+
+Diesel engines shake more because of high compression and larger torque pulses. A mount that is tired shows sooner on a diesel, and the clunk when you release the clutch or lift off the throttle is more obvious. Petrol engines can be smoother, so a new shake at idle is more noticeable.
+
+## What do cold mornings do to mounts?
+
+Rubber is stiffer in the cold, so a mount that is fine in summer may feel harsh on a winter morning in the hills. A hydraulic mount that has lost its fluid often gives a rougher idle until the engine warms. Note whether the shake changes as the engine warms. It is a useful clue for your mechanic.
+
+## What should you tell the mechanic?
+
+- When the vibration or clunk happens: idle, pulling away, changing gear, on bumps
+- Whether it changes with the AC, with the steering at full lock or with the car in gear
+- Whether the sound changes as the engine warms
+- Any oil or coolant leaks near the engine
+- Any recent repair that involved lifting the engine
+
+## Why replace mounts as a set?
+
+A new mount next to old ones takes more load at first, and the old ones tend to fail next. Ask the mechanic to check all mounts and to give a clear view on which are worn. Replacing a failed one now and the others later means repeating the labour of supporting the engine, so a good mechanic will tell you which ones are close to failing.
+
 ## How do rough roads affect engine mounts?
 
 Potholes, speed breakers and broken roads give mounts a hard life. Stop-start city traffic with frequent clutch use loads them again. Diesel engines vibrate more, so wear shows up sooner. On a hill road, repeated gear changes on climbs make a worn mount obvious as clunks on each shift. Heat and oil or coolant leaks accelerate wear, so fix leaks early.

@@ -101,6 +101,46 @@ Dehradun and the hills see cool winter mornings, and the cold-flow number matter
 
 Most petrol cars sold in India now call for thin modern grades. Older cars and many diesels may call for something thicker, such as a 10W-40 or 15W-40. Do not assume that because a neighbour's car takes one grade, yours does too, even if both are the same brand.
 
+## How do you read a real oil label?
+
+Take a can with these markings: "SAE 5W-30", "API SP" and "ACEA C3". Read it in three steps.
+
+1. **SAE 5W-30** tells you how thick the oil is, cold and hot.
+2. **API SP** says the oil meets a recent petrol-engine quality level.
+3. **ACEA C3** says it is a lower-ash oil suited to engines with a diesel particulate filter or a similar exhaust system.
+
+Not every can carries all three codes. A can marked only "API CI-4 15W-40" is a diesel oil in a thicker grade. The pack does not say whether it suits your car, so compare each item with the manual rather than relying on the front of the can.
+
+## Can you mix different oils or top up with another brand?
+
+If the level is low and you are on the road, adding a small amount of oil of the same viscosity grade and the same quality level is far better than driving with too little oil. Brands use different additive packages, so treat this as a stopgap, and plan a full change at the next service. Never add a different grade to try to "fix" an engine that is burning oil or leaking. Find out why the level is falling, as our guides on oil burning and oil leaks explain.
+
+## What mistakes do car owners make with oil grades?
+
+- Choosing the oil by what the previous mechanic used, without checking the manual
+- Buying a thicker grade for an older engine in the hope that it will quieten it
+- Using a petrol oil in a diesel with a particulate filter, or the reverse, without checking the code
+- Assuming that "same brand, same colour can" means the same grade
+- Ignoring the maker approval on cars that name one
+- Keeping the old grade after the maker updates the recommendation for the same engine. Some owner's manuals are revised, so the current service page is worth a look
+
+## What should you tell the mechanic or the person at the shop?
+
+Give them the facts they need to find the right oil quickly:
+
+- Make, model, variant and year of manufacture
+- Petrol, diesel, CNG or hybrid, and whether it has a turbocharger
+- Engine capacity, which is usually on the registration certificate
+- Whether the car has a diesel particulate filter
+- The grade and standard printed in your manual, if you have it
+- Approximate distance driven and how you use the car
+
+A photo of the manual page or of the old can's back label saves time and prevents guesswork.
+
+## Is the oil the same in a CNG car?
+
+A CNG-fitted petrol car still uses a petrol engine oil. Engines that run on gas can see higher temperatures, so some oil makers publish products for gas engines. If your car has a retro-fitted kit, check what the car maker and the kit fitter advise, and do not stretch the change interval.
+
 ## What is the quick checklist?
 
 - Find the grade and quality code in the manual.

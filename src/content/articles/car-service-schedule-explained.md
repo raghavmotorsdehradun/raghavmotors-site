@@ -92,6 +92,32 @@ Makers publish a shorter schedule for severe use. The conditions are: many short
 
 If you regularly drive to Mussoorie, Dhanaulti or beyond, tell the workshop. Long climbs and descents load the brakes, clutch, coolant and engine oil more than flat highway driving. Ask them to measure brake pad thickness and check the brake fluid condition rather than just topping up.
 
+## Why do the first services matter?
+
+A new engine and gearbox are not fully "run in" at delivery. The early services, usually within the first few months or the first thousand kilometres or so, are there to catch loose fasteners, small leaks and fluid level changes while the car is still under warranty. They are inspection visits more than replacement visits, which is why many makers keep them simple. Skipping them is a false saving: if something is wrong, it is far easier to sort out while the paperwork is fresh.
+
+## Can you get the service done outside the maker's network?
+
+Many owners do, especially after the warranty period. During the warranty, read your warranty booklet carefully, because the conditions about who may service the car and what records you must keep differ between makers. If you are unsure, ask the dealer in writing what is needed to keep the warranty valid, and keep every bill and stamped page.
+
+Whoever does the work, ask for the oil grade and specification used to be written on the job card. Your manual names the grade and the approval standard the oil must meet, and the card should match it.
+
+## What can you check yourself between services?
+
+The service is not the only time the car needs attention. A few minutes each month catches most surprises:
+
+- Engine oil level on the dipstick, with the car on level ground.
+- Coolant level in the overflow bottle, only when the engine is cold.
+- Tyre pressures, including the spare.
+- Lights, wipers and horn.
+- Any new noise, vibration, smell or warning light, written down with the date so you can describe it properly to the workshop.
+
+Our guide to the monthly checklist covers these in more detail.
+
+## What should the car feel like after a service?
+
+You should notice nothing dramatic. The car should start as easily as before, idle smoothly and not leak. Take a short drive after collecting it and look at the ground where it was parked the next morning for fresh drips. If a warning light stays on, the steering feels different, or the brake pedal is lower than before, go back the same day. Workshops expect follow-up visits for exactly this reason, and a problem reported early is easier to trace to the work that was done.
+
 ## How do you read a job card?
 
 - Compare it with the maker's schedule in your service book for the same distance.

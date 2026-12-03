@@ -120,6 +120,49 @@ Metal brake lines and radiators rust through, especially after monsoon exposure.
 
 Brake and fuel faults are safety issues and need a workshop. Finding the source usually needs a lift and good light.
 
+## Is it a drip, a seep or a leak?
+
+Mechanics use rough categories, and knowing them helps you describe the problem.
+
+- **Seep:** a damp, grimy patch on a gasket or seal, with no drop forming. Common on older engines. Watch it and wipe it clean to see whether it comes back.
+- **Drip:** a drop forms and falls now and then. It leaves a spot overnight. Plan a proper check.
+- **Leak:** a steady drip, a wet trail or a puddle, or the level on the dipstick falls. Get it looked at soon.
+
+Fuel and brake fluid are different. Any amount of either needs attention at once.
+
+## How do you find where the oil is coming from?
+
+Oil spreads backwards and downwards, so the wet area is often well below the real source. A mechanic usually does the following, and a careful owner can follow the first two steps.
+
+1. Look at the top of the engine first, around the valve cover and the filler cap. Oil runs down from there.
+2. Wipe the suspect area clean with a cloth, or have the underside cleaned at a wash. Do not use a high-pressure jet on the electrics.
+3. Drive a short distance and look again. The fresh wet trail shows the true starting point.
+4. A workshop may add a dye to the oil and use a UV lamp to trace small leaks.
+
+Do not pour a stop-leak additive in as a cure. It does not repair a damaged seal reliably and can hide the real problem.
+
+## What should you tell the mechanic?
+
+- The colour of the fluid on the card, and its smell
+- Where the spot appears and how big it is
+- Whether the level on any reservoir has dropped
+- When it started, for example after a service, a pothole or a drive through water
+- Whether it leaks when the car is parked, or only while driving
+
+A photo of the card, with something beside it for scale, speeds things up.
+
+## What about leaks that appear after a service?
+
+If a new drip begins soon after an oil change, the first suspects are a drain plug washer that was reused or not tightened properly, or an oil filter that is not seated well. Go back to the workshop that did the job promptly. A loose filter or drain plug can empty the sump quickly, and driving on is risky.
+
+## Which leaks matter most before a hill trip?
+
+Before a drive to Mussoorie, Dhanaulti or beyond, check the oil, coolant, brake fluid and power steering levels, and look under the car where it has been parked. A long climb and a steep descent push every system harder than city driving does, so a small leak that you could ignore on the plains can turn into a problem on a mountain road. If the brake fluid level has dropped or there is any wetness near a wheel, do not go until it is inspected.
+
+## Can the monsoon hide or cause a leak?
+
+Yes. Rain washes spots off the road, so you may not see a drip on a wet day. Standing water and mud also coat the underside, which can hide a wet seal. After driving through flood water, check for milky oil on the dipstick and for water in the gearbox or differential if the car behaves oddly. Our guide on driving through water covers the checks.
+
 ## How do leaks appear on Indian and hill roads?
 
 Potholes, speed breakers and gravel roads knock the underside. A cracked sump guard, bent pan or damaged hose can start a leak after one hard hit, so check under the car after any scrape. In humid monsoon weather the AC drips a lot of clear water, which is normal. Regular washing under the car hides leaks, so look before you wash.

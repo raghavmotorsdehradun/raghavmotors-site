@@ -94,6 +94,32 @@ If you must cross a shallow stretch:
 
 > **Safety:** If the engine stalls in water, do not try to restart it. Water may have entered the intake, and cranking can bend internal parts. Move to safety if you can, call for roadside help, and see our guide on a car driven through deep water.
 
+## How do you keep the glass clear in a downpour?
+
+Rain on the windscreen is only half the problem. The inside of the glass fogs because warm, damp air meets a cooler surface. Switch on the demister or the AC with the temperature set to your comfort and the air directed at the windscreen, and use fresh air rather than recirculation so that damp air is not trapped inside. Wipe the inside of the glass with a clean microfibre cloth now and then, because an oily film makes fogging worse.
+
+Rain-repellent coatings exist for windscreens, and some owners like them, but they are not a substitute for good wipers. If you try one, follow the product instructions and check that it does not cause blade judder.
+
+## What do waterlogged streets in Dehradun and other hill towns do to a car?
+
+Parts of the city and the roads out of it can collect water quickly during heavy spells, and the water may be deeper than it looks. Dips under flyovers and low junctions are the usual trouble spots. Nearby streams and seasonal rivulets can rise within minutes after rain in the hills, so a causeway that was dry in the morning may be impassable by evening. Never cross a causeway or a rapidly flowing stream by car, however shallow it appears. Moving water can float a car.
+
+If water has entered the cabin or the engine bay, see our guide on a car driven through deep water and do not start the engine. If the car is insured, contact your insurer before you move or repair it, and ask what they need from you. Policies and add-on covers for engine damage differ, so check your own policy wording.
+
+## How do you prevent rust and damp smells?
+
+- Wash the underbody after muddy trips and let the car dry fully before parking it covered.
+- Do not leave wet umbrellas or mats on the floor of a closed car. Lift the mats and dry the carpet beneath.
+- Fix any door or boot seal that lets water in as soon as you notice it. A damp patch that is ignored becomes mould and corrosion.
+- If a musty smell appears when the AC starts, run the blower on fresh air for a couple of minutes before switching the compressor off at the end of a drive, then ask a workshop about cleaning the AC if the smell stays.
+
+## What should you do if you get stuck in heavy rain?
+
+1. Park somewhere safe and high, away from water channels, trees that may fall and the edge of a slope.
+2. Switch on hazard lights if you have stopped on the road.
+3. Do not sit in a car parked in a flowing channel or a low point. Get to higher ground if water is rising.
+4. Call for help and share your location. Many insurers and makers offer a roadside assistance number, so keep it saved in your phone before the rains begin.
+
 ## What should you do after a wet day?
 
 - Dry the floor mats and carpets, which hold moisture and cause mould and smells.

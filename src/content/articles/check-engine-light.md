@@ -121,6 +121,49 @@ Edmunds' common repair list includes the thermostat, evaporative purge valve and
 
 Match the part to the code and test, rather than replacing parts at random.
 
+## What do the code numbers mean?
+
+A scanner shows a code made of a letter and four digits. The letter P means powertrain, and the numbers point to the area. A few common generic codes show how this works.
+
+| Code | General meaning |
+|---|---|
+| P0300 | Random or multiple misfire detected |
+| P0301, P0302 and so on | Misfire on a specific cylinder |
+| P0171 | Mixture too lean on a bank of cylinders |
+| P0420 | Catalytic converter efficiency below threshold |
+| P0455 | Large leak in the evaporative system, often the fuel cap |
+
+The code is a starting point. A lean code can come from a vacuum leak, a dirty air flow sensor or a weak fuel supply. Your mechanic confirms the cause with tests before replacing anything.
+
+## Do you need to buy a scanner?
+
+A basic OBD reader that plugs into the 16-pin socket and talks to a phone is enough for reading and clearing codes on many cars made in the last several years. Check that your car has this type of socket and that the reader is compatible. Reading the code at home helps you describe the problem, but it does not replace a proper diagnosis.
+
+## Should you disconnect the battery to clear the light?
+
+Do not do this as a fix. Disconnecting the battery can reset the light, but it also wipes the stored information that helps a mechanic, along with radio and window settings on some cars. If the fault is real, the light will return.
+
+## What should you tell your mechanic?
+
+- When the light came on and what you were doing at the time
+- Whether it is steady or flashing
+- Any change in power, idle, mileage, smell or sound
+- Recent refuelling, especially from a new pump, and any fuel that was poor
+- Recent repairs, a flooded road or a car wash of the engine bay
+- The code and its number, if you have read it
+
+## Why does the light sometimes come on after fuel or rain?
+
+Poor or watered fuel can cause a misfire soon after a fill-up, and the light is the first sign. If it starts within a day of refuelling and the car stumbles, tell the workshop which pump you used. In the monsoon, water on ignition leads, sensor connectors or coil packs can cause a temporary misfire and a light that goes away when things dry out. Do not rely on this. If the light keeps returning, the cause is still there.
+
+## What happens if you ignore it on a hill drive?
+
+A stored fault can hide a problem that only appears under load. A car that runs smoothly in town can misfire on a long climb, lose power and, if the light flashes, risk damage to the emission system. Before a trip to Mussoorie or Uttarkashi, deal with a light that has been on for some time.
+
+## What if the car has a CNG kit?
+
+Cars fitted with a CNG kit may show the light more often if the kit is not tuned well with the engine computer. If the light comes on after the kit was fitted or serviced, go back to the fitter as well as a general workshop.
+
 ## How does the check engine light matter on Indian and hill roads?
 
 Poor fuel quality, dust and heavy stop-start driving can all upset sensors and ignition parts. A misfire that starts in the plains traffic can become much worse climbing to Mussoorie, because the engine is under load. If the light comes on before a hill trip, get it scanned first. Many workshops can read a code quickly, and a basic OBD reader is a useful item to keep in the car.

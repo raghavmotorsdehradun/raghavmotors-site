@@ -111,6 +111,40 @@ This guide explains how to check engine oil level and condition step by step, ho
 - The oil pressure light is on, or the engine knocks
 - Fresh oil spots appear under the car (see our guide on identifying leaks)
 
+## What if your car has no dipstick?
+
+Some newer cars check oil level electronically and show it on the instrument cluster or the infotainment screen, usually after a short wait with the engine off or at idle. The procedure differs between models, and the display can take a few minutes to update. Follow the manual. If the car shows a low-oil message, do not ignore it. Top up with the right oil, or have it checked at a workshop if you are unsure.
+
+## How do you read the dipstick if the oil is hard to see?
+
+Fresh oil is nearly clear and thin on the stick, so the mark can be faint. Tilt the stick against the light, or wipe it on a white tissue to see the colour. A torch held at an angle helps. If you still cannot see a clear line, push the stick in again and pull it out slowly, holding it level. Do not guess at the level. Repeat the check until the reading is clear.
+
+## What are the signs that the level is low before you check?
+
+- The oil pressure warning light flickers on at idle or when braking or turning
+- A burning oil smell after a drive
+- Blue-grey smoke from the exhaust at start-up or under acceleration
+- A new ticking or rattling noise from the top of the engine on a cold start
+
+If the oil light comes on while driving, pull over in a safe place and switch the engine off. Our guide on dashboard warning lights covers what the symbols mean.
+
+## How much does the level change between the two marks?
+
+The distance between minimum and maximum marks is often around one litre on many cars, though it varies by engine and sump design. The manual lists the exact figure. That is why adding small amounts and rechecking works better than pouring in a full litre. If the level sits only a little below the middle, you may not need to add any oil at all.
+
+## What should you tell the mechanic?
+
+- How often you have had to top up, and by how much
+- Whether the level drops steadily or suddenly
+- Any oil spots where you park, and where they appear
+- Any smoke, smell or warning light
+
+This helps the mechanic decide whether to look for burning, leaks or something else. Our guides on engine oil burning and oil leaks go through the likely causes.
+
+## How do you check the oil on a diesel with a hot engine on a hill?
+
+If you have stopped at a viewpoint on a climb, wait a few minutes with the engine off before reading the stick, and try to find the flattest spot you can. Many hill roads slope, and a slope gives a false reading. If you cannot find level ground, treat the reading as a rough guide and recheck at the next flat stop.
+
 ## How often should you check on Indian and hill roads?
 
 Check the oil before a trip to Mussoorie, Chakrata or the Uttarkashi road. Steep climbs load the engine, and a quarter-empty sump is a poor way to start. In summer, check it a little more often if you sit in heavy traffic for long hours. Many cars used hard in dusty conditions or with high mileage use some oil between changes, so a monthly look is a good habit, in line with AAA's advice to check about once a month.

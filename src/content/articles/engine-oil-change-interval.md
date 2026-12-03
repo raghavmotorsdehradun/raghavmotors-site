@@ -110,6 +110,37 @@ None of this means you must change oil every 5,000 km. It means that if you are 
 
 If you see any of these, have the car looked at rather than waiting for the next scheduled change.
 
+## What can you work out from your own service history?
+
+Your own records are the most useful guide. Keep a note of the date and odometer reading at each oil change, then check these things.
+
+- **Kilometres per year.** If you drive under about 8,000 to 10,000 km a year, the time limit will usually arrive before the distance limit.
+- **Average trip length.** A school run of 3 km and back never lets the oil reach full temperature. Repeated trips like this load the oil with moisture and fuel.
+- **Level drop.** If you add oil between changes, the rate of loss tells you something. A change in that rate is worth a mechanic's attention.
+- **Oil colour.** Dark oil is not a reason to change on its own, because diesel oil darkens within days. Gritty feel, fuel smell or a milky look are the real warnings.
+
+## What should you do if you do not know when the oil was last changed?
+
+This happens often with a second-hand car. The sensible approach is to treat the oil as overdue. Change the oil and filter, note the odometer, and then follow the manual from there. Look at the service book, the stickers on the door pillar or windscreen corner, and any invoices. Do not rely on a sticker alone if the car has changed hands since.
+
+## Does the type of fuel change the interval?
+
+Diesel engines produce more soot, and some of it ends up in the oil, so the oil darkens quickly and may need attention a little sooner in dusty or hard use. Petrol cars used for very short trips can collect fuel and moisture in the oil. Cars on CNG run hot, so do not stretch the interval. In every case the maker's figure for your engine is the starting point, and your driving decides whether to stay at it or shorten it.
+
+## How do you plan oil changes around a long trip or the seasons?
+
+- **Before a long drive.** If your change is within the last 1,000 km or so of due, do it before the trip. A fresh change before a Mussoorie or Haridwar trip with a loaded car is a sound habit.
+- **Before the monsoon.** Humid air and condensation are hard on oil in a car that sits. If the car has been parked for weeks, a change on time is better than leaving the old oil in.
+- **Before winter.** A cold start in the hills puts more demand on oil flow, so a tired oil is more of a risk then than on a mild day.
+
+## What should you tell the mechanic?
+
+Say how you use the car in plain terms: city only, mostly highway, hill trips, dusty roads, loaded or empty. Mention any oil top-ups you have done, any warning lights and any new noise on cold start. Ask the workshop to write the date and odometer on the invoice and on the sticker, and to confirm the grade and the quality code of the oil that went in.
+
+## Does the oil filter need changing every time?
+
+Yes. It holds the dirt that the oil has collected, and a clogged or old one can restrict flow. Our guide on oil filters explains the types and how to match the right one.
+
 ## What is the quick checklist?
 
 - Distance and time limit from the manual, whichever comes first

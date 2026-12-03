@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Listen when you turn the key. Total silence or rapid clicking usually means a flat battery or loose terminals. Slow cranking points to a weak battery. A single click or a grinding noise points to the starter. If the engine cranks normally but will not fire, the problem is fuel, spark or a sensor, and needs a mechanic."
 hero:
   src: /articles/img/car-wont-start-1200.webp
-  alt: "Hand holding a red battery cable cover beside a car battery under the open bonnet at night"
-  credit: "Qfamily"
+  alt: "Top of a car battery under the bonnet with fuse holders, red cables and a battery terminal clamp"
+  credit: "Keith Williamson"
   license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/98545783@N00/2198064975"
+  sourceUrl: "https://www.flickr.com/photos/34673186@N03/6084921434"
 tags: ["car won't start", "clicking noise", "slow cranking", "starter motor"]
 shopCategories: ["car-batteries", "relays-switches-fuses", "spark-plugs"]
 shopLink: "/jump-start"
@@ -23,11 +23,11 @@ faq:
   - q: "What does it mean when the engine cranks but does not start?"
     a: "The starter and battery are working, so look at fuel, spark and sensors: a fuel pump or fuel system fault, no spark, or a faulty sensor. A mechanic should check these."
   - q: "My car makes no sound and the lights are dead. What is wrong?"
-    a: "Loose battery terminals or a dead battery are the most likely causes. RepairPal also lists a faulty ignition switch, and an immobiliser problem if the anti-theft light flashes."
+    a: "Loose battery terminals or a dead battery are the most likely causes. RepairPal also lists a faulty ignition switch, and an immobiliser problem if the anti-theft light flashes. A workshop can test the battery and the switch."
   - q: "Will a jump start always work?"
     a: "It works if the problem is a flat battery. If the car clicks, cranks slowly or starts again only briefly, the battery, terminals or charging system may be failing, and a jump start will only be a stopgap."
   - q: "Can a loose battery terminal stop the car starting?"
-    a: "Yes, and RepairPal says it happens more often than you would think. The terminal should not move at all when you try to twist it."
+    a: "Yes, and RepairPal says it happens more often than you would think. The terminal should not move at all when you try to twist it. Switch the ignition off before you touch it."
   - q: "Should I keep trying the key?"
     a: "Try two or three times, with pauses, and then stop. Repeated cranking drains the battery further, and can overheat the starter."
 sources:
@@ -86,7 +86,7 @@ If the engine cranks very fast with a spinning sound, a broken timing belt or ch
 ## What can you check yourself?
 
 1. Look at the dashboard lights as you turn the key. Bright lights that dim hard point to a weak battery. No lights at all point to a dead battery or loose terminal.
-2. Check and tighten the battery terminals. Clean off any crust (see [car battery care](/articles/car-battery-maintenance)).
+2. With the ignition off, check that the battery terminals are tight. Clean off any crust (see [car battery care](/articles/car-battery-maintenance)).
 3. Check that the gear is in neutral or park, and that the clutch is pressed on a manual.
 4. Check that the anti-theft light is not flashing and that the key is the right one.
 5. Check you have fuel.
@@ -96,7 +96,11 @@ If the engine cranks very fast with a spinning sound, a broken timing belt or ch
 
 ## Can you jump start it?
 
-Yes, if the signs point to a flat battery: rapid clicking, slow cranking, or dead lights. AAA's method is red to the flat battery's positive, red to the donor's positive, black to the donor's negative and the last black to bare metal on the stalled engine. After it starts, drive for at least 30 minutes so the alternator can recharge it. If the car will not stay running, or dies again soon, the alternator or battery may be failing (see [alternator problems](/articles/alternator-problems)). If you are in Dehradun and stuck, our shop offers jump-start help across the city, by phone or WhatsApp.
+Yes, if the signs point to a flat battery: rapid clicking, slow cranking, or dead lights. AAA's method is red to the flat battery's positive, red to the donor's positive, black to the donor's negative and the last black to a large bare metal part of the stalled car's engine, away from the battery. AAA says not to jump a battery with a cracked or leaking case. Many modern cars have marked jump-start points, so check your manual. After it starts, let it run for at least 30 minutes so the alternator can recharge it. If the car will not stay running, or dies again soon, the alternator or battery may be failing (see [alternator problems](/articles/alternator-problems)). If you are in Dehradun and stuck, our shop offers jump-start help across the city, by phone or WhatsApp.
+
+## Can you keep driving once it starts?
+
+If a jump start worked and the car then runs normally, you can drive, but do not switch the engine off until you reach a safe place. A battery that has gone flat once may not start the car again, and a hill road at night is the worst place to find out. If the battery warning light stays on, or the car stalls or runs badly after the jump, the alternator may not be charging (see [battery warning light](/articles/battery-warning-light)). Drive straight to a workshop.
 
 ## When should you call a mechanic?
 
@@ -119,11 +123,11 @@ Yes, if the signs point to a flat battery: rapid clicking, slow cranking, or dea
 
 ## What matters on Indian and hill roads?
 
-A hill-road stop at night, or a cold morning in the foothills, makes a weak battery fail without warning, and help can be far away. Water splash from monsoon roads can leave terminals corroded, and standing water can damage the starter and electrics. If the car stopped after driving through deep water, do not keep cranking. Heat and long idling in city traffic take a toll on batteries, and many "will not start" mornings after a summer are simply batteries at the end of their life.
+Many cars in the hills and foothills see long cold nights in winter, which reduce what a tired battery can deliver, so a weak battery often fails without warning on a cold morning. A stop on a hill road at night is worse, because help can be far away. Water splash from monsoon roads can leave terminals corroded, and standing water can damage the starter and electrics. If the car stopped after driving through deep water, do not keep cranking. Heat and long idling in city traffic take a toll on batteries, and many "will not start" mornings after a summer are simply batteries at the end of their life.
 
 ## How can you prevent a no-start?
 
-- Test the battery once it is three years old
+- Have the battery tested at every service, and more often as it gets older (your battery maker or a battery shop can advise)
 - Keep terminals clean and tight
 - Do not run accessories with the engine off
 - Do not ignore slow cranking

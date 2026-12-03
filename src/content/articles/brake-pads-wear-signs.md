@@ -9,16 +9,16 @@ difficulty: "Basic tools"
 quickAnswer: "Brake pads need replacing when the friction material is down to about 3 mm, or sooner if your car's manual says so. A metallic squeal when braking, a brake warning light, a longer stopping distance or a pad you can see is thin are all signs. Do not wait for grinding, because by then the discs are being damaged."
 hero:
   src: /articles/img/brake-pads-wear-signs-1200.webp
-  alt: "Set of disc brake pads showing the friction material on their steel backing plates"
-  credit: "Treemonster86"
-  license: "CC BY-SA 3.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Performance_Disk_Brake_Pads.jpg"
+  alt: "Front wheel hub on jack stands with the wheel removed, showing a drilled brake disc and a red caliper holding the brake pads"
+  credit: "aresauburn"
+  license: "CC BY-SA 2.0"
+  sourceUrl: "https://www.flickr.com/photos/9993075@N06/6367413171"
 tags: ["brake pads", "brake noise", "wear indicator", "brake inspection"]
 shopCategories: ["brake-pads", "brake-discs"]
 related: ["brake-noise-causes", "brake-pads-buying-guide", "brake-discs-replace-or-skim", "brakes-hill-descents"]
 faq:
   - q: "How many kilometres do brake pads last?"
-    a: "As a rough guide, front pads last about 25,000 to 50,000 km and rear pads can last about twice as long. Hill roads, heavy traffic and a heavy right foot shorten that, so go by inspection, not by the odometer."
+    a: "Brembo gives a rough guide of 25,000 to 50,000 km for front pads, with rear pads lasting about twice as long. Hill roads, heavy traffic and a heavy right foot shorten that, so go by inspection, not by the odometer."
   - q: "Can I drive with the brake pad warning light on?"
     a: "For a short, careful drive to a workshop, yes, but get the pads checked within days, not weeks. The light means the pads have reached their wear limit, so there is very little margin left."
   - q: "Can I change just one side's brake pads?"
@@ -62,7 +62,7 @@ The signs usually arrive in a certain order. A quiet squeal comes first, then a 
 ## What causes brake pads to wear out quickly?
 
 ### Stop-start city traffic
-Hundreds of short stops use up front pads steadily. Front pads usually last roughly 25,000 to 50,000 km, and rear pads about twice as long, but city and hill driving cut that.
+Hundreds of short stops use up front pads steadily. Brembo gives roughly 25,000 to 50,000 km for front pads and about twice that for rear pads, but city and hill driving cut it.
 
 ### Long hill descents
 Brakes held on for kilometres heat up, and hot pads wear quickly. This is the main pad killer on mountain roads.
@@ -71,14 +71,14 @@ Brakes held on for kilometres heat up, and hot pads wear quickly. This is the ma
 A stuck guide pin or piston keeps a pad lightly touching the disc, so one pad wears faster than its partner. Heavy dust on one wheel is a clue.
 
 ### Poor-quality pad material
-Cheap, hard pads can squeal, wear fast and chew the discs. The pad should suit the car and the way you drive.
+Pad compounds differ. Some are harder, noisier or harsher on the discs. Choose pads made for your car's make and model, and for the way you drive.
 
 ### Heavy loads and roof carriers
 A fully loaded car has more weight to stop, so the pads work harder every time.
 
 ## What do the wear indicators do?
 
-Many pads have a small metal tab that touches the disc when the pad is almost worn out, producing a squeal. That is a warning by design, not a fault. Some cars use an electrical contact that lights a dashboard warning when the pad reaches its limit, usually around 2 mm. HELLA notes that this contact must be replaced whenever the pads are replaced.
+Many pads have a small metal tab that touches the disc when the pad is almost worn out, producing a squeal. That is a warning by design, not a fault, though not every car has one. Some cars use an electrical contact that lights a dashboard warning when the pad reaches its limit, usually around 2 mm. HELLA notes that this contact must be replaced whenever the pads are replaced.
 
 Not every car has a warning on every wheel, so silence does not prove the pads are healthy. Look at them.
 
@@ -130,4 +130,4 @@ The monsoon adds its own issues. A light orange film of rust on the discs wipes 
 - Shift to a lower gear on hill descents.
 - Replace pads in full axle sets, with the guide pins cleaned and greased.
 - Fix pulling, vibration or noise promptly.
-- Fit pads that suit your car, not the cheapest available.
+- Fit pads made for your car's make and model.

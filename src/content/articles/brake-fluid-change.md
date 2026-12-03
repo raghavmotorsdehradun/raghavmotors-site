@@ -6,13 +6,13 @@ type: explainer
 published: 2026-12-03
 featured: false
 difficulty: "Workshop job"
-quickAnswer: "Brake fluid absorbs moisture from the air, which lowers its boiling point and can make the pedal soft when the brakes get hot. Most makers say to change it about every two years, and some specify every year for DOT 3. Use only the grade printed on the reservoir cap or in your owner's manual."
+quickAnswer: "Brake fluid absorbs moisture from the air, which lowers its boiling point and can make the pedal soft when the brakes get hot. A common interval is every two years, and HELLA gives 12 months for DOT 3. Follow your owner's manual and use only the grade printed on the reservoir cap or given there."
 hero:
   src: /articles/img/brake-fluid-change-1200.webp
-  alt: "Brake master cylinder with two ports showing amber brake fluid and the brake lines"
-  credit: "tobo"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/71239428@N00/2769504407"
+  alt: "Brake fluid reservoir with its cap on, in the engine bay corner, with a rag wiped around the neck"
+  credit: "dave_7"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/21612624@N00/5049376195"
 tags: ["brake fluid", "DOT 4", "DOT 3", "brake bleeding"]
 shopCategories: ["brake-fluid", "additives-other-fluids"]
 related: ["brake-pedal-soft-spongy", "brakes-hill-descents", "brake-pads-wear-signs", "car-maintenance-checklist"]
@@ -20,7 +20,7 @@ faq:
   - q: "How often should brake fluid be changed?"
     a: "A common rule is every two years, or as the maker's service schedule says. HELLA gives 12 months for DOT 3 and 24 months for DOT 4 and DOT 5.1. Check your owner's manual."
   - q: "Can I mix DOT 3 and DOT 4 brake fluid?"
-    a: "They are both glycol-based and can be mixed in an emergency, but it is better to use the grade your car specifies. Never mix either with DOT 5, which is silicone-based."
+    a: "AMSOIL and Wikipedia both say DOT 3, DOT 4 and DOT 5.1 are glycol-based and compatible, so a small mix will not cause harm. Mixing lowers the performance of the better fluid, so a full change to the grade your car specifies is preferable. Never mix any of them with DOT 5, which is silicone-based."
   - q: "Does brake fluid need changing if it looks clean?"
     a: "Yes. Absorbed water is invisible. The fluid can look clear and still have a much lower boiling point, which is why the interval is based on time, not on colour."
   - q: "What happens if I never change the brake fluid?"
@@ -28,7 +28,7 @@ faq:
   - q: "Is topping up brake fluid enough?"
     a: "A low reservoir normally means worn pads or a leak, and topping up only hides it. Old fluid is not made good by topping up. It needs a proper change, with the system bled."
   - q: "Does brake fluid damage car paint?"
-    a: "Yes, brake fluid can lift paint, so wipe any spill off at once with plenty of water. Keep the container closed, since an open one absorbs moisture."
+    a: "Yes. Wikipedia notes that brake fluid can damage painted surfaces, so wash any spill off at once with plenty of water. Keep the container closed, since an open one absorbs moisture."
 sources:
   - title: "Brake fluid"
     publisher: "HELLA Techworld"
@@ -39,6 +39,9 @@ sources:
   - title: "DOT 3 vs. DOT 4 brake fluid: what is the difference?"
     publisher: "AMSOIL"
     url: "https://blog.amsoil.com/dot-3-and-dot-4-brake-fluid-whats-the-difference"
+  - title: "Brake fluid"
+    publisher: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Brake_fluid"
 ---
 
 You press the brake pedal and the car slows, so it is natural to assume the fluid that does the work is fine. Yet brake fluid is one of the most neglected fluids in a car, and the cap often goes unopened for years.
@@ -58,7 +61,7 @@ Common brake fluids are hygroscopic, which means they absorb water. The moisture
 Water matters because it lowers the boiling point. Brake fluid is tested in two ways:
 
 - **Dry boiling point:** new fluid from a sealed container.
-- **Wet boiling point:** fluid with about 3.5 percent water, similar to old fluid in service.
+- **Wet boiling point:** fluid with 3.7 percent water by volume, which stands for old fluid in service.
 
 ## What are DOT 3, DOT 4 and DOT 5.1?
 
@@ -66,15 +69,14 @@ Water matters because it lowers the boiling point. Brake fluid is tested in two 
 |---|---|---|---|---|
 | DOT 3 | Glycol | 205 °C | 140 °C | Older and simpler systems |
 | DOT 4 | Glycol with borate ester | 230 °C | 155 °C | Common in modern cars |
-| DOT 4 LV / SL6 | Glycol, low viscosity | 230 °C | 155 °C | ABS and ESC cars, better cold flow |
-| DOT 5.1 | Glycol | 260 °C | 180 °C | High performance, low viscosity |
-| DOT 5 | Silicone | Not compatible with the above | | Not for ordinary road cars |
+| DOT 5.1 | Glycol | 260 °C | 180 °C | Higher boiling points, only where the maker allows it |
+| DOT 5 | Silicone | Do not mix with the above | | Only where the maker specifies it |
 
-HELLA and LIQUI MOLY agree that you should use the grade specified by the maker, usually printed on the reservoir cap. DOT 3, 4 and 5.1 are glycol-based and can be mixed, but DOT 5 must never be mixed with them.
+HELLA and LIQUI MOLY agree that you should use the grade specified by the maker, usually printed on the reservoir cap. AMSOIL and Wikipedia say DOT 3, 4 and 5.1 are glycol-based and compatible with each other, though a full change to the specified grade is better than a mix. DOT 5 is silicone-based and must never be mixed with them. Some low-viscosity (LV) fluids exist for ABS cars, so use one only if your manual calls for it.
 
 ## How often should brake fluid be changed?
 
-The common guidance is every two years, or as your maker's schedule says. HELLA recommends 12 months for DOT 3 and 24 months for DOT 4 and DOT 5.1. AMSOIL also suggests every other year for passenger cars.
+The common guidance is every two years, or as your maker's schedule says. HELLA recommends 12 months for DOT 3 and 24 months for DOT 4, DOT 4 LV and DOT 5.1. AMSOIL also suggests every other year for passenger cars.
 
 Because the water cannot be seen, the interval is set by time, not by colour or kilometres. A car that stands unused for months still absorbs water. Workshops can also check fluid with a tester that reads boiling point or water content.
 
@@ -96,7 +98,7 @@ Usually the car will brake normally in ordinary driving, which is why people car
 - **Pedal feels soft or the level is low:** have it checked before the next trip.
 - **Pedal sinks to the floor or the red brake light is on:** do not drive.
 
-> **Safety:** Brake fluid is a safety item. Never open the system or bleed the brakes unless you are trained. Brake fluid also harms paint and skin, so wash spills with plenty of water.
+> **Safety:** Brake fluid is a safety item. Never open the system or bleed the brakes unless you are trained. Brake fluid also damages paint and is harmful to skin, so wash spills with plenty of water.
 
 ## What happens during a brake fluid change?
 

@@ -52,7 +52,7 @@ This guide explains what to check before winter, how to deal with cold starts an
 
 Winter is one of the commonest times for batteries to fail. Cold slows the chemical reaction inside, so the battery gives less current at the moment the engine needs most, because thicker oil makes it harder to turn.
 
-Warning signs are slow cranking, dim headlights, flickering dashboard lights and a battery warning lamp. A voltmeter reading below about 12.6 V on a rested battery suggests it needs charging, and a garage can do a proper load test. A battery that is three to five years old is worth testing before winter even if it starts well today.
+Warning signs are slow cranking, dim headlights, flickering dashboard lights and a battery warning lamp. A healthy, fully charged battery reads about 12.6 V after resting, so a much lower reading suggests it needs charging, and a garage can do a proper load test. A battery that is three to five years old is worth testing before winter even if it starts well today.
 
 Things that help:
 
@@ -72,7 +72,7 @@ Cold makes oil thicker, and most wear happens in the first seconds after a cold 
 
 ## How do cold temperatures affect tyres?
 
-Cold air lowers tyre pressure, so check on a cold morning before driving and inflate to the figure on the door-pillar sticker, not the maximum on the sidewall. Check tread and sidewalls for cuts and bulges, and the spare as well. Many experts recommend replacing before the legal minimum for better grip on wet, cold roads.
+Cold air lowers tyre pressure, so check on a cold morning before driving and inflate to the figure on the door-pillar sticker, not the maximum on the sidewall. Check tread and sidewalls for cuts and bulges, and the spare as well. Many experts recommend replacing before the wear bars for better grip on wet, cold roads.
 
 If you drive on roads that see snow or ice, chains may be needed. Practise fitting them at home first, not on a cold hill road.
 
@@ -83,6 +83,35 @@ If you drive on roads that see snow or ice, chains may be needed. Practise fitti
 - **Lights:** Check every lamp, and wipe dirt from the lenses and number plates. Fog lamps help on fog-bound roads when used sensibly: see our guide on fog lamps.
 - **Windscreen chips:** A small chip can spread when warm air hits cold glass.
 - **Demister and heater:** Test both now. A weak blower or a dirty cabin filter makes the glass fog quickly. See our guide on windscreen fogging.
+
+## How do you start the car on a cold morning?
+
+Switch off lights, the blower and music before turning the key, so the battery's full strength goes to the starter. In a diesel car, wait for the glow plug light to go out before cranking. Crank for a few seconds at most. If the engine does not catch, wait about half a minute and try again, because long cranking drains the battery and can flood a petrol engine.
+
+Once it runs, let the revs settle for a few moments, then pull away gently. The engine, gearbox and tyres all warm up faster when the car is driven lightly than when it idles in the driveway. Avoid hard revving until the temperature gauge has started to move.
+
+## How do you clear frost or fog from the glass safely?
+
+- Do not pour hot or boiling water over a frosted windscreen. The sudden temperature change can crack the glass.
+- Use the demister with the air pointed at the windscreen, and switch on the AC compressor if your car has one. It dries the air and clears fog quickly.
+- Wipe the inside of the glass with a clean cloth if it smears.
+- Do not run the wipers on frozen glass, as the blades can tear. Clear the ice first, using lukewarm water or the heater.
+- Clear the rear glass, mirrors and all lamps too, not just a peephole in the windscreen.
+
+## How should you drive in fog?
+
+Fog is a regular feature of winter mornings in the Doon valley and on the highways towards Delhi and Haridwar, and speeds that feel normal in clear air are too high when you can only see a few car lengths ahead. Drop your speed, use dipped headlights, and keep a much bigger gap than you would in daylight. High beam scatters light back from the fog, so avoid it. Fog lamps may be used in poor visibility, but switch them off when the road clears, as they dazzle others. Use the road edge markings as a guide rather than following the tail lights ahead too closely, because braking hard in fog can start a chain of collisions. If visibility becomes dangerous, pull well off the road at a safe place and wait.
+
+## What should you pack for a winter hill trip?
+
+- A fully charged phone and a power bank, with emergency numbers saved.
+- A torch with fresh cells.
+- Warm clothing and a blanket for each passenger, since a stalled car on a cold hill road gets chilly fast.
+- Drinking water and a few snacks.
+- A jump starter, a tyre inflator and a basic toolkit.
+- A tow rope, and the keys and paperwork for the spare wheel.
+
+Check road and weather updates before you leave, and tell someone your route and expected arrival time.
 
 ## Do diesel cars have problems in cold weather?
 

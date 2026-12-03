@@ -95,6 +95,45 @@ The AA advises against it. Do-it-yourself recharge cans cannot measure the exact
 
 Ask the workshop to show you the pressure readings and say where the leak is, if there is one.
 
+## What should a good AC service include?
+
+A proper service is more than adding gas. Ask what the workshop will do, and expect most of the following.
+
+1. A check of the cooling performance and the pressure readings before anything is touched
+2. A look over the belt, the compressor clutch, the condenser, the hoses and fittings
+3. A leak check, using an electronic detector or UV dye if the pressure is low
+4. Recovery of the old refrigerant and oil, and vacuuming of the system to remove air and moisture
+5. Recharging with the right refrigerant, in the exact amount the maker gives, together with the right oil
+6. A final test of the cooling and a check that the pressures are in range
+
+Moisture inside the system causes corrosion and can freeze at the expansion valve, so a system that has been opened for a repair needs a proper vacuum. The drier or receiver is usually changed whenever the system is opened for a major repair, so ask whether it is included.
+
+## Where do you find the refrigerant type and amount for your car?
+
+Most cars carry a label in the engine bay, often on the bonnet underside, the radiator support or near the compressor. It states the refrigerant type and the charge, usually in grams, and sometimes the oil type. Do not guess. Different refrigerants must not be mixed, and a charge that is too high or too low gives poor cooling and can strain the compressor. Take a photo of the label and show it to the technician. The manual also lists it.
+
+## What questions should you ask the workshop?
+
+- Will you test for leaks before and after the refill?
+- Will the old refrigerant be recovered and the exact charge measured?
+- Is the cabin filter checked, and the condenser cleaned?
+- If a part is worn or leaking, can I see it?
+- What is the guarantee on the work, and what does it cover?
+
+A workshop that answers these plainly is a good sign. One that only says "gas is low" without any test is not.
+
+## What if you have to refill again within a few months?
+
+Then the first refill did not solve the problem, and the system has a leak. Topping up again and again is the cycle described at the top of this guide. Go back to the workshop that did the work, tell them how soon the cooling faded, and ask for a proper leak test with the system pressurised. A common weak spot is the condenser at the front, then the hose joints and the compressor shaft seal.
+
+## Is a roadside gas top-up safe?
+
+It is best avoided. A top-up done at the roadside, without recovery equipment and without checking the pressures, cannot tell you how much gas is in the system, and it releases refrigerant if done carelessly. A workshop with a recovery machine is a safer choice for your car and for the environment.
+
+## Can a weak AC after a refill mean something else?
+
+Yes. A dirty cabin filter, a failing blower, a weak condenser fan, a blend door that does not move and a worn compressor all give poor cooling regardless of the gas. If the cooling is still poor right after a proper refill, tell the workshop at once. Our guide on a car AC that is not cooling lists these causes and how to tell them apart.
+
 ## What does AC gas mean on Indian and hill roads?
 
 Summer in Dehradun and the plains tests the system hardest, and a marginal charge fails in the first hot week. Stone chips from gravel roads and monsoon moisture speed up corrosion on the condenser and fittings. Book the check before summer, not in the middle of it. If you are heading to the hills in winter, the AC is still useful for clearing a misted windscreen, so a working system is worth having year round.

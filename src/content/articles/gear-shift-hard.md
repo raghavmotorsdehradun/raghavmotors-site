@@ -69,7 +69,7 @@ MechanicBase says the commonest cause is the clutch or its hydraulic system. AA1
 A leaking or failing master or slave cylinder, or air in the lines, gives a soft pedal and incomplete release. MechanicBase says bleeding the system and seeing if shifting improves is a useful check.
 
 ### Low or wrong gearbox oil
-AA1Car says the oil level is critical, and a low level can ruin a manual gearbox. A lubricant too heavy for cold weather makes the gearbox sluggish, and too thin in heat adds noise and wear. Use the grade the maker specifies. MechanicBase adds that old oil, or a leak, reduces lubrication and makes shifting harder.
+AA1Car says the oil level is critical, and a low level can ruin a manual gearbox. A lubricant too heavy for cold weather makes the gearbox sluggish, and too thin in heat adds noise and wear. Grades differ widely between gearboxes, so do not guess: use the grade the maker specifies in the manual. MechanicBase adds that old oil, or a leak, reduces lubrication and makes shifting harder.
 
 ### Worn synchronisers
 If the synchroniser ring or hub sleeve is worn, it cannot match speeds, so you feel grinding. AA1Car says if a particular gear grinds, that gear's synchroniser is probably damaged.
@@ -79,6 +79,10 @@ AA1Car lists bent shift linkage, a broken or misadjusted cable, and worn bushes 
 
 ### Internal gearbox damage
 Damaged gears, worn bearings or bent shift forks need a gearbox rebuild, which is a specialist job.
+
+## What about an AMT or automatic?
+
+This guide is for manual gearboxes with a clutch pedal. An AMT (automated manual) has a computer-controlled clutch and gear shift, and an automatic has no clutch pedal at all. Jerky or slow shifts on those are usually a fluid, sensor or control-unit matter, so have them scanned and checked at a workshop instead of trying the checks below.
 
 ## How can you narrow it down?
 
@@ -109,6 +113,13 @@ Oil and hydraulic fixes are modest jobs. Synchroniser and gearbox work are for a
 ## What should Indian and hill drivers know?
 
 Stop-start city traffic means constant shifting, so linkage, clutch and synchronisers see a lot of use. Heat and dust age gearbox oil, so follow the manual's change interval. A cold morning in Mussoorie or the winter hills can stiffen shifting if the oil is old or the wrong grade. On hill descents, you rely on lower gears, so a gearbox that cannot go down a gear is a real risk. Take it in before the trip.
+
+## What should you tell the mechanic?
+
+- Which gears are hard, and whether it is worse cold or warm
+- Whether the clutch pedal feels different (soft, low, stiff or slow to return)
+- Whether it grinds with the engine running only
+- When the gearbox oil was last changed, and any oil marks under the car
 
 ## How can you keep shifting smooth?
 

@@ -26,7 +26,7 @@ faq:
   - q: "Why do my brakes click when I press the pedal or release it?"
     a: "A single click often comes from a pad moving slightly in its holder, or from loose or worn clips and shims. It is usually minor but is worth fixing when you next change the pads."
   - q: "Why do my brakes squeal only when reversing?"
-    a: "Reversing loads the pads in the opposite direction, which can make a pad or clip vibrate that is quiet going forward. It is usually harmless, but it is worth mentioning at the next pad change."
+    a: "NAPA lists several causes: a rust film after the car has stood, brake dust or debris stopping a pad from backing off, water on the brakes, a trapped stone, a worn-pad wear sensor touching the disc, or a handbrake shoe out of adjustment. A light film clears quickly. If it keeps happening, have the pads and handbrake checked."
 sources:
   - title: "Squeaky Brakes? Grinding Noises? What it Means, and What to Do"
     publisher: "RepairPal"
@@ -40,6 +40,9 @@ sources:
   - title: "Brake pad wear indicator"
     publisher: "HELLA Techworld"
     url: "https://www.hella.com/techworld/ae/ti/brake-pad-wear-indicator/"
+  - title: "How do I stop my brakes from squeaking in reverse?"
+    publisher: "NAPA Know How"
+    url: "https://knowhow.napaonline.com/ask-the-napa-experts-how-do-i-stop-my-brakes-from-squeaking-in-reverse/"
 ---
 
 You press the brake pedal and something squeals, grinds, clicks or rumbles. Sometimes it goes away in a few stops. Sometimes it grows louder every week, and you are left guessing whether it is a nuisance or a safety problem.
@@ -70,7 +73,7 @@ A thin rust film forms on discs overnight or after rain, and the first few stops
 Many pads carry a metal tab that touches the disc when the pad is nearly worn, and squeals on purpose. This is your early warning, so have the pads checked.
 
 ### Hard or low-quality pad material
-Hard pad compounds are noisier, and ceramic pads tend to be quieter, say repair specialists. Glazed pads or discs can squeal too.
+Some pad compounds are noisier than others, so fit the type made for your car. Glazed pads or discs can squeal too.
 
 ### Dry or missing hardware
 Without grease on the guide pins, or with worn clips and shims, the pad vibrates against the caliper and sings.
@@ -84,7 +87,7 @@ The commonest reason. Once the friction material is worn off, the steel backing 
 A seized guide pin or piston drags a pad on the disc, and a stone caught between them scrapes. Both can grind even when the pads are fairly new.
 
 ### Rust after standing
-A car left for a month or more can scrape for the first drive and then settle.
+A car left for a month or more can scrape for the first drive and then settle. If the scraping stays, have it checked.
 
 ### A failing wheel bearing
 A worn bearing grinds or growls, sometimes only at certain speeds. It can sound like a brake problem.

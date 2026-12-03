@@ -42,7 +42,7 @@ sources:
     url: "https://www.hyundai.com/in/en/connect-to-service/hyundai-service/periodic-maintenance-frequency"
 ---
 
-An oil filter is a small canister that does a big job. It is changed at every oil change, and most owners never think about it until someone asks whether to use a cheaper one. Choosing well is not about price alone, because the wrong filter can quietly shorten the life of an engine.
+An oil filter is a small canister that does a big job. It is changed at every oil change, and most owners never think about it until someone suggests an unbranded one. Choosing well matters, because the wrong filter can quietly shorten the life of an engine.
 
 Oil picks up dirt, metal particles and combustion by-products as it circulates. The filter catches them before the oil reaches the bearings and other critical parts. In a full-flow system, all the oil passes through the filter before reaching the engine.
 
@@ -77,7 +77,7 @@ With every oil change. Castrol advises replacing the oil filter at each oil chan
 3. **Check the internal specification.** Bypass valve opening pressure and the anti-drainback valve should suit the engine.
 4. **Check approval.** Mobil advises checking warranty compatibility on newer vehicles, since some filters may not be approved by the maker.
 5. **Consider the use.** Synthetic media filters suit longer intervals and demanding use. For normal intervals a good standard filter is enough.
-6. **Do not choose on price alone.** Mobil says you generally get what you pay for, and to match the filter to the vehicle.
+6. **Do not choose by label alone.** Mobil says to match the filter to the vehicle. Be wary of unbranded filters.
 
 ## Genuine or aftermarket oil filters
 
@@ -96,15 +96,61 @@ Fitting is part of the oil change and is best done by a workshop, since it invol
 
 ## What mistakes should you avoid?
 
-- Reusing the old filter to save money
+- Reusing the old filter to save time
 - Fitting two gaskets, because the old one stuck to the engine
 - Buying by thread fit alone
 - Leaving the filter off the service list on a low-mileage car
 - Using an unbranded filter of uncertain origin
 
+## What do the numbers and markings on a filter mean?
+
+A filter carries a part number on the can or the base, and the box lists the cars it fits. Thread size, sealing gasket diameter, height and the type of valves all vary between engines. Two filters that look the same can differ in the bypass valve opening pressure, which is set for the engine they were built for. Check the part number against the catalogue for your exact model, engine and year, and keep the box or a photo of the old filter for next time.
+
+## How do you spot a poor-quality filter?
+
+You cannot judge a filter by looking at the paint, but a few checks help.
+
+- Feel the weight. A very light can often means thin metal or little filter media.
+- Look at the crimp where the base joins the can. It should be even and tight.
+- Check the gasket. It should be a smooth, uniform ring that sits in its groove, not a hard or uneven one.
+- Read the printing. Blurred text, misspelt words or no part number are warnings. Our guide on spotting fake parts explains what else to look for.
+- Check the packaging for a sealed box with a clear batch code.
+
+## What goes wrong at fitting?
+
+- **A double gasket.** The old gasket sticks to the engine, the new filter goes on over it and oil sprays out as soon as the engine is started. Check that the old gasket came off with the old filter.
+- **An over-tight or under-tight filter.** Under-tight leaks. Over-tight makes the next removal very hard and can damage the gasket.
+- **A dirty sealing surface.** Dirt or old rubber on the mounting face stops a new gasket from sealing.
+- **Forgetting the oil level check.** The new filter holds some oil, so the level drops when the engine runs for the first time. Check the dipstick afterwards.
+
+## What should you check after a filter change?
+
+1. Start the engine and watch the oil pressure light. It should go out within a couple of seconds. If it stays on, switch off at once.
+2. Look around the filter and the drain plug for any wet or dripping oil.
+3. Check the dipstick after the engine has been off for 10 minutes, and top up if it is low.
+4. Look at the spot where the car was parked the next morning.
+
+Our guide on checking the engine oil level shows the steps.
+
+## What about cartridge-type filters?
+
+On cartridge systems, the housing stays on the car and holds a paper element with seals and O-rings. When the element is replaced, the O-rings should be replaced too, and the housing cap tightened to the maker's figure. Overtightening can crack a plastic housing. This type is best left to a workshop that has the right tools.
+
+## What should you tell the workshop or shop?
+
+- Make, model, year and engine
+- Whether the car is petrol, diesel or CNG, and whether it has a turbocharger
+- The part number on your old filter, if you have it
+- Whether you want a filter for normal intervals or for longer or harder use
+- Any leaks or oil pressure light concerns from the previous service
+
+## Why does the filter matter on a cold winter morning in the hills?
+
+Thick cold oil takes longer to move, and the filter's bypass valve may open for a short time on a cold start. This is by design, but it means the oil is briefly not filtered. A filter that is clogged or the wrong valve type makes that worse. A fresh filter of the right specification, and the grade of oil your manual allows for cold starts, helps the engine through the first minute.
+
 ## How do Indian and hill roads affect the filter?
 
-Dust, heat and stop-start traffic all put more contamination into the oil, so the filter works harder than on gentle highway miles. Hill driving loads the engine and heats the oil. These are the conditions where a good filter and a timely change matter most. A cheap filter that clogs early can open the bypass valve and send unfiltered oil through the engine, which defeats its purpose.
+Dust, heat and stop-start traffic all put more contamination into the oil, so the filter works harder than on gentle highway miles. Hill driving loads the engine and heats the oil. These are the conditions where a good filter and a timely change matter most. A poor filter that clogs early can open the bypass valve and send unfiltered oil through the engine, which defeats its purpose.
 
 ## What is the quick checklist?
 

@@ -22,7 +22,7 @@ faq:
   - q: "Why is the AC cold on one side and warm on the other?"
     a: "On dual-zone cars, a faulty blend door actuator can cause this. Low refrigerant can also give uneven cooling. Both need a workshop check."
   - q: "Can a clogged cabin filter stop the AC cooling?"
-    a: "It restricts airflow, so cooling feels weak even if the system is working. It is cheap and easy to check, so start there."
+    a: "It restricts airflow, so cooling feels weak even if the system is working. It is easy to check, so start there."
   - q: "How often should I have the AC serviced?"
     a: "KBB advises having a qualified technician check the system at the start of each warm season. Many makers also suggest regassing about every 2 years, according to the AA."
   - q: "Is it safe to top up AC gas myself?"
@@ -113,6 +113,40 @@ EPA describes three ways a technician can handle low gas:
 - **Repair or replace the leaking part, then recharge:** the only option that addresses the leak itself
 
 Other repairs include replacing the cabin filter, cleaning the condenser, replacing a relay or fuse, a fan motor or blend door actuator, and replacing the compressor, condenser or evaporator after testing. Topping off or recharging may improve cooling, but neither permanently fixes a leak.
+
+## Why is it cold when you drive but warm at the traffic light?
+
+This is one of the most common complaints in city traffic. At speed, air is pushed through the condenser at the front. At a standstill, only the condenser fan moves air, and if that fan is slow, dead or the condenser is dirty, the pressure in the system rises and the cooling falls. The system may also switch the compressor off to protect itself. Look for a fan that does not start when you switch on the AC, and for a condenser coated with dust and leaves. Raising the engine speed a little at the light often improves the cooling for a moment, which is a clue that airflow at the front is the problem.
+
+## What do the settings on the controls do?
+
+A few simple habits make an AC work better and show the problem more clearly.
+
+- Use **recirculation** once the cabin has started to cool, so the system cools the air already inside and not hot air from outside. In heavy dusty traffic it also keeps out fumes.
+- Start with the **windows open** for the first minute in a car that has been parked in the sun, then close them, so that the hottest air leaves first.
+- Use the **fan speed** that gives good airflow. A weak blower makes a good system feel poor.
+- Park in shade or use a windscreen sunshade where you can. A cabin that starts at a much lower temperature is easier to cool.
+
+## Is there a quick test for airflow and cooling?
+
+Run the engine, set the AC to its coldest and recirculation on, and hold your hand at the vents for a minute. Compare the air from each vent. If all are warm, look at the compressor, gas or an electrical cause. If only the airflow is weak, look at the cabin filter, the blower and the vent ducts. If the air is cold on one side only, think of a blend door. If it is cold at first and then turns warm after some minutes, the evaporator may be icing up, which can come from low gas or poor airflow over the evaporator, and a mechanic should check.
+
+## What should you tell your mechanic?
+
+- When you first noticed the problem, and whether it came on suddenly or slowly
+- Whether the air is warm at all times, or only at idle, or only after some time
+- Whether the compressor clutch clicks on and off
+- Any smell, noise or water inside the car
+- When the cabin filter was last changed
+- When the AC was last serviced or regassed, and what was done
+
+## Why does water drip under the car, and what if it drips inside?
+
+Clear water dripping under the front passenger side in humid weather is condensation from the evaporator, and it is normal. If water appears on the carpet inside, the drain tube may be blocked, and the water is overflowing into the cabin. That needs attention, because wet carpet leads to a musty smell and, over time, rust. Our guide on AC smells covers it.
+
+## Does the AC affect fuel use and engine temperature?
+
+Yes. The compressor takes power from the engine, so fuel use rises a little when the AC is on, and this is more noticeable in a small engine, in traffic and on a climb. Many drivers switch the AC off for a short steep climb in summer, since it reduces the load on the engine and the cooling system. If your engine already runs hot, our guide on engine overheating explains what to check.
 
 ## How does AC trouble show up on Indian and hill roads?
 

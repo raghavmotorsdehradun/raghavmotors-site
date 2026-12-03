@@ -90,7 +90,7 @@ Every dashboard warning light should come on at ignition and then go out. A ligh
 
 | Item | Why |
 |---|---|
-| Driving licence, registration certificate, insurance and pollution certificate | Needed at checkpoints, and in an accident or breakdown. Keep digital copies as well |
+| Driving licence, registration certificate, insurance and pollution (PUC) certificate | Needed at checkpoints, and in an accident or breakdown. Keep paper copies, and digital copies too (official digital versions in DigiLocker or mParivahan are generally accepted, but check current rules) |
 | Roadside assistance number, saved in your phone | Time matters if the car stops at night |
 | Phone charger or power bank | A dead phone is a common problem during a breakdown |
 | Torch, basic tool kit, tyre inflator or puncture kit | See our emergency kit guide |
@@ -107,6 +107,31 @@ Every dashboard warning light should come on at ignition and then go out. A ligh
 ## What is different on Indian highways and hill routes?
 
 Long Indian trips combine hot sun, heavy trucks, sudden speed breakers, and stretches without any workshop within reach. If you plan to cross into the hills, from Dehradun towards Mussoorie, Uttarkashi or Pauri, add checks on the brakes and coolant, since the descents are long and cell coverage can be patchy. Download the route offline, tell someone your plan, and leave early so you do not drive the hill sections in darkness or fog. If you are in Dehradun, we can check the part number for your car's battery, wipers or bulbs so you can carry the right spares.
+
+## How do you plan the route and the stops?
+
+- Work out your driving time honestly. A day's drive that looks short on the map can take much longer with traffic, ghat sections and toll queues. Plan to arrive before dark.
+- Note fuel stops and a few workshops along the way. Keep the phone numbers of a couple of them. Not every petrol pump has air for tyres or a toilet that is usable.
+- Make sure your FASTag is active and has enough balance before you leave, so you are not stuck at a toll plaza.
+- Save an offline copy of the map. Signal drops in valleys and some stretches between Haridwar, Rishikesh and the higher hills.
+- Check for road closures, landslides or traffic diversions on the day. During the Kanwar Yatra in the monsoon months, the highways around Haridwar and Delhi can be diverted or closed to some traffic, so check the advisories before you set out.
+- Long weekends and the Char Dham season bring heavy traffic to the Rishikesh to Uttarkashi roads. Start early and keep a margin.
+
+## How do you pack the car safely?
+
+Heavy bags go low and close to the rear seat, not on the parcel shelf where they can fly forward in a hard stop. Keep the boot cover or a net over loose items. Never let passengers sit with luggage on their laps. If you carry a roof carrier, check the maximum load in the manual, because the roof can only take a limited weight. Re-check tyre pressures for the loaded figure, and give the rear a little extra clearance for the light.
+
+## How do you stay alert on a long drive?
+
+Tiredness causes more crashes than most breakdowns. Eat light, drink water, and stop at least every two hours, even for ten minutes. A short walk works better than a cup of tea. If your eyelids droop, you drift in the lane or you miss a turn, stop and sleep for a short while before going on. Do not drive through the night after a full day of work. Avoid sharing the wheel with a sleepy relative just because they are next in line.
+
+## What should you do if the car breaks down on the highway?
+
+1. Slow down, switch on the hazard lights and move as far left off the carriageway as you can.
+2. Everyone gets out through the side away from traffic and stands well clear of the road, behind a barrier if there is one.
+3. Place a reflective warning triangle some distance behind the car if you have one, and only if it is safe to walk there.
+4. Call your assistance provider or the highway helpline, and share your location pin.
+5. Do not try to change a wheel on a narrow shoulder with fast traffic beside you. Wait for help or, if you must move, drive slowly to the next safe spot only when the road is clear.
 
 ## What mistakes do people make?
 

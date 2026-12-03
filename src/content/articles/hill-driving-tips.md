@@ -94,6 +94,34 @@ Apply the handbrake fully. Uphill, leave the car in first gear, and downhill lea
 
 > **Safety:** If the brakes feel soft, smell hot or the pedal sinks on a descent, stop in a safe place and let them cool. Do not continue downhill until they have been inspected.
 
+## What do you do if the brakes fade on a descent?
+
+Brake fade comes on gradually: the pedal feels longer, the car takes more distance to slow, and there may be a hot, acrid smell. If you notice it, act early.
+
+1. Shift to a lower gear straight away so the engine takes more of the load. In a manual car, do this smoothly rather than dropping the clutch.
+2. Ease off the pedal and slow the car in short, firm applications with gaps in between, not one long press.
+3. Find the next wide, safe spot and stop. Switch on the hazard lights.
+4. Let the brakes cool. Do not pour water on hot discs, as the sudden change can crack them.
+5. Have the brakes inspected before the next descent if the pedal stays soft.
+
+If the pedal goes to the floor, pump it quickly, shift down, and use the handbrake progressively rather than yanking it. As a last resort, steer gently along the hillside bank to scrub speed. It is a bad situation, which is why checking pads and fluid before the trip matters so much.
+
+## Does an automatic car behave differently?
+
+Yes, in a few ways. A torque-converter automatic shifts up on its own on a descent unless you hold a lower gear, so use the manual or low mode your manual describes. Some automated manual and CVT gearboxes have a hill or sport setting that holds gears longer. Check the owner's manual, because it is different on each model. On the climb, avoid constantly pressing the pedal to the floor, which makes the gearbox hunt between gears and heats the fluid.
+
+## How do loads and passengers change things?
+
+A fully loaded car with a roof carrier climbs more slowly, brakes less well and takes bends with more body roll. Pack heavy items low and central, tie down anything on the roof, and keep tyre pressures at the loaded figure in your manual, which is often higher than for normal use. Passengers who feel sick on hairpins are a good reason to drive more smoothly and stop at a viewpoint rather than rush.
+
+## How do you handle rain, fog and night on hill roads?
+
+Hill weather changes in minutes. Fog can roll in on the way up to Mussoorie and visibility drops to a few metres. Slow down, use dipped headlights, and follow the edge line, not the car in front. In rain, watch for water and loose gravel washed on to the road, and for rock that has fallen since the last time you drove it. At night, an unlit parked truck or a stray animal can appear round a bend. If you are not familiar with the road, it is wiser to drive in daylight.
+
+## What if you meet a vehicle coming the other way on a narrow stretch?
+
+Stop where you are if there is no safe width, and let the driver with the better room pass. Reversing downhill along a ledge is the worst option. If you must reverse, ask a passenger to get out and guide you, and go slowly in the gear for reversing rather than coasting. Keep the wheels pointed towards the hillside, not the drop.
+
 ## What is special about roads from Dehradun?
 
 The Mussoorie climb gives long hairpin sections, and routes towards Chakrata, Rishikesh and Uttarkashi add rockfall zones, narrow ledges and water across the road in the rains. Landslide-prone patches can have loose stones, so watch the road surface as well as the traffic. Avoid long drives after dark if you do not know the road, since the headlight beam turns with the car and does not show what is round the corner.

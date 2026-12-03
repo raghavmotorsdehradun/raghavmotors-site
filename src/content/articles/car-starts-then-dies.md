@@ -22,7 +22,7 @@ faq:
   - q: "Can a dirty fuel filter make a car stall?"
     a: "Yes. A clogged filter can let enough fuel through to start the engine but not to keep it running under load or at idle."
   - q: "What if the key or anti-theft light stays on?"
-    a: "MechanicBase says a factory immobiliser light should go out a couple of seconds after the ignition is turned on. If it stays on, try locking and unlocking the car and try again. If it persists, there may be a key or system problem."
+    a: "On many cars the immobiliser or key light goes out within a few seconds of switching the ignition on, but the exact behaviour differs, so check your manual. If it stays on, try locking and unlocking the car and try again. If it persists, there may be a key or system problem, and a workshop should check it."
   - q: "Can a vacuum leak cause stalling?"
     a: "A large vacuum leak lets in too much air, so the engine runs lean and can stall. RepairPal says most leaks are smaller and give other symptoms."
   - q: "Is it safe to keep trying to start it?"
@@ -61,10 +61,10 @@ RepairPal says stalling usually means a problem with the air-fuel ratio, particu
 ## What causes a car to start and then die?
 
 ### Low fuel pressure
-MechanicBase calls this the most common reason. There is enough fuel in the rail to start the engine, but no pressure to keep it running. A clogged fuel filter or a failing fuel pump are the usual causes, and a restricted fuel line or faulty regulator can do it too.
+Low fuel pressure is one of the commonest reasons, according to MechanicBase. There is enough fuel in the rail to start the engine, but no pressure to keep it running. A clogged fuel filter or a failing fuel pump are the usual causes, and a restricted fuel line or faulty regulator can do it too.
 
 ### The immobiliser or anti-theft system
-If the system does not recognise the key, it cuts fuel or spark after a short time. With a factory system, the key symbol on the dashboard should go out a couple of seconds after the ignition is switched on. MechanicBase suggests locking and unlocking the car and trying again, and checking the key if the light stays on. An aftermarket alarm can also be the culprit.
+If the system does not recognise the key, it cuts fuel or spark after a short time. On many cars the key or security symbol on the dashboard goes out within a few seconds of switching the ignition on, though your manual will say what is normal for your car. Try locking and unlocking the car and trying again, and check the key if the light stays on. An aftermarket alarm can also be the culprit.
 
 ### A dirty throttle body or idle control valve
 The idle control valve regulates the air that keeps the engine idling. RepairPal says a dirty or faulty valve can starve the engine of air. Cleaning the throttle body and valve passages often fixes it, and the symptom is a car that runs fine at speed but idles poorly and stalls.
@@ -76,7 +76,7 @@ Unwanted air entering the engine makes it run lean. RepairPal says a large leak 
 A faulty mass airflow sensor, crankshaft or camshaft position sensor, or throttle position sensor can stall the engine. RepairPal notes most sensor problems set a check engine light and a stored code, which a scan tool can read.
 
 ### Ignition faults
-Fouled spark plugs and weak coils usually cause misfires, but a failed crank or cam sensor or ignition switch will stall the engine.
+Fouled spark plugs and weak coils usually cause misfires, but a failed crank or cam sensor or ignition switch will stall the engine. Diesel engines have no spark plugs, so the equivalent causes are different (see the diesel note below).
 
 ### Charging system problems
 RAC notes that if the alternator is not supplying enough power, the car may stall. See [alternator problems](/articles/alternator-problems).
@@ -95,9 +95,13 @@ RepairPal says an EGR valve stuck open, or a clogged catalytic converter, can ca
 
 > **Safety:** Fuel is flammable. Do not loosen fuel lines or test fuel pressure yourself, and do not smoke or use a flame near the engine. Keep away from sparks.
 
+## What if it is a diesel?
+
+A diesel starts by compressing air and injecting fuel, so spark is not the issue. Common causes of a diesel that starts and dies are air in the fuel line (after the tank ran low or a filter was changed), a clogged fuel filter, water in the fuel, a weak fuel pump or a sensor fault. Some diesels have a water-in-fuel warning light, so check the dashboard and your manual. Do not keep cranking, and have it checked by a workshop that works on diesels.
+
 ## Can you keep driving?
 
-If the engine dies at every start, you are not going anywhere until it is fixed. If it stalls only now and then, do not rely on it. A stalled engine means no power steering assistance and weaker brakes, which is dangerous in traffic and on hills. RAC advises switching on the hazards, applying the handbrake and putting the car in neutral or park when it stalls. If it stalls repeatedly, stop and get it checked.
+If the engine dies at every start, you are not going anywhere until it is fixed. If it stalls only now and then, do not rely on it. A stalled engine means less steering assistance and a brake pedal that gets hard after a few presses, which is dangerous in traffic and on hills. When it stalls, switch on the hazard lights and steer to a safe place. The steering and brakes will feel heavier, but still work, so press the brake firmly. If it stalls repeatedly, stop and get it checked.
 
 ## Repair or replace: what are your options?
 

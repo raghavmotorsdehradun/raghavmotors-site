@@ -77,7 +77,7 @@ Normal operating temperature is a little under or around 100 degrees Celsius for
 
 No. Pull over and switch off. Cars.com lists warped cylinder heads and damage to valves, camshafts and pistons among the risks of driving an overheated engine, and RAC says not to keep driving because lasting damage can follow.
 
-You can drive again only if all of these are true: the engine has fully cooled, the cause was simply low coolant, you have topped up with the right mix, and the gauge stays normal. If it overheats a second time, arrange a tow or roadside help. A tow is far cheaper than a new engine.
+You can drive again only if all of these are true: the engine has fully cooled, the cause was simply low coolant, you have topped up with the right mix, and the gauge stays normal. If it overheats a second time, arrange a tow or roadside help. A tow is far better than risking the engine.
 
 ## Symptom, timing and likely cause
 
@@ -142,6 +142,47 @@ Dehradun summers, traffic on Rajpur Road and the long climbs to Mussoorie and Dh
 - Use a lower gear on long climbs so the engine does not labour
 - If the gauge creeps up, switch off the AC to reduce load and find a safe spot to stop
 - Use the handbrake and chock a wheel if you must stop on a gradient
+
+## What should you carry for a hill trip?
+
+A short kit takes little space and can turn a bad hour into a manageable one.
+
+- A litre or two of the correct coolant mix, in a sealed bottle, marked clearly
+- A torch, since many overheats happen after dark
+- A clean cloth or thick glove for touching the bonnet or cap area once the engine is cool
+- A reflective triangle and a bottle of drinking water for the passengers
+- The roadside help number saved in your phone
+
+Our guide on the emergency kit for your car lists the rest.
+
+## What can you do while you look for a place to stop?
+
+If the gauge starts to climb while you are still moving, some motoring advice is to switch off the AC and turn the cabin heater to full heat with the fan on high. This draws a little heat from the engine into the cabin, and it can buy you a minute or two while you find a safe place to stop. It is uncomfortable, but it is better than pressing on. It is a stopgap and not a fix. Once you stop, switch off the engine.
+
+If the car has a turbocharger and you have been climbing hard, a short idle of about half a minute before switching off helps the turbo bearing cool. If the car is already overheating, do not idle it for long. Switch off.
+
+## Why does the gauge sit in the middle and then jump?
+
+On many cars the gauge is damped, so it stays near the middle across a wide range of temperatures and only moves when the engine is already well above normal. That is why a needle that has left the middle needs attention at once. Some cars have no needle at all, only a warning light or a bar display. Know how your car shows temperature, and read the manual if you are not sure.
+
+## What if the engine overheats only on the way back down?
+
+A long descent with a hot engine and little airflow, followed by a stop at a viewpoint or a queue at a bridge, can show up a weak fan. When you stop the engine after a hard drive, there is no coolant flow, so heat spreads through the engine. If the gauge is still normal at the stop, let the engine idle for a minute before switching off, and do not park over dry grass, since the exhaust and catalytic converter are very hot after hill driving.
+
+## What should you tell your mechanic?
+
+- When the gauge rose: idle, traffic, climbs or highway
+- Whether the AC was on and whether the fan ran
+- How much coolant you added, of what kind, and how often
+- Any steam, smell, puddle or white smoke at the exhaust
+- Whether the engine overheated once or more than once
+- Any recent work on the cooling system or engine
+
+If the engine overheated badly, say so plainly. The mechanic may check for a warped head or a damaged gasket, which is the reason not to keep driving.
+
+## Can heavy rain and mud cause overheating?
+
+Mud and leaves packed into the front of the radiator and the condenser reduce airflow, and a flooded fan motor can fail. After a monsoon drive on flooded or muddy roads, look at the front of the car and rinse it gently with low-pressure water from the engine side out, if the radiator is accessible, or ask a workshop to do it. Do not use a high-pressure jet close to the fins.
 
 ## How do you prevent overheating?
 

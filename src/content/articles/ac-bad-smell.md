@@ -105,6 +105,41 @@ Not an AC problem at all. A fuel or exhaust leak needs urgent attention.
 - **Repair the coolant leak:** heater matrix or hoses
 - **Replace blower motor or wiring:** for burning smells with electrical symptoms
 
+## Is the smell there all the time or only at start-up?
+
+The timing gives a useful clue.
+
+- **A strong smell in the first minute that fades:** typical of mould on the evaporator. The moist surface has been sitting warm since the last drive.
+- **A smell that stays and gets worse when it rains:** think of a blocked drain, a wet carpet or a damp cabin filter.
+- **A smell that comes only with the heater:** this may be the heater matrix or the dust that has settled in the ducts over the dry months.
+- **A smell with a fogged windscreen:** look into the coolant level as well, as described in the other smells section.
+
+Write down what you notice and when. The mechanic will find the cause faster.
+
+## Is the car taking in dirt from outside?
+
+At the base of the windscreen there is a grille, called the cowl, where the car draws in fresh air. Leaves, twigs and mud collect there, especially under trees and after monsoon storms, and they rot and smell. If the air intake is blocked, airflow also drops. Clear the cowl by hand when the bonnet and the engine are cold, and take care not to push debris into the intake. A workshop can check the area below it where the cabin filter housing draws air.
+
+## Could water be getting into the cabin?
+
+A blocked drain does not only cause smells. If the evaporator housing cannot drain, the water can overflow and soak the carpet under the dashboard. Press your hand on the front footwell carpet, especially on the passenger side, and see whether it feels wet. A wet carpet needs to be dried properly, with the seats lifted or the carpet pulled back, because damp padding keeps smelling even after the AC is cleaned. Water that reaches the electronics under the dashboard can also cause faults.
+
+## Why does masking the smell not work?
+
+Hanging air fresheners and spraying perfume hides the smell for a few days, but the mould or damp remains. Treat the source, which is the cabin filter, the drain, the evaporator or a wet carpet. Our guide on car interior cleaning covers drying and cleaning the cabin once the cause is found.
+
+## What should you tell your mechanic?
+
+- What the smell is like: musty, sweet, burnt or like petrol
+- When it occurs: at start-up, with the heater, after rain or after the car has been parked
+- When the cabin filter was last replaced
+- Whether the carpet or the boot is wet, or the windows fog up
+- Any recent flooding, long parking or leaks
+
+## How should you handle a car that has been parked for weeks?
+
+If the car stood in a monsoon spell, run the fan on fresh air for several minutes before using the AC, with the windows open. Check for damp carpet, and for leaves at the base of the windscreen. After a long parking spell, change the cabin filter if you have not done so in the last year. Our guide on cars not used for long has more to check.
+
 ## How do Indian and hill conditions affect AC smells?
 
 Monsoon humidity and long periods of parking in damp weather let moisture sit in the system. Dust from dry months clogs the cabin filter, and stop-start traffic with the AC on recirculate keeps the air stale. In hill towns, cold nights and warm afternoons cause condensation. Park in shade where possible, and avoid leaving a damp car sealed up for days.

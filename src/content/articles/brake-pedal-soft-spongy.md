@@ -28,7 +28,7 @@ faq:
   - q: "My pedal goes down slowly when I hold it at a stop. What is that?"
     a: "A pedal that slowly sinks under steady pressure usually points to a leak in the system or a worn master cylinder. Have it checked immediately."
   - q: "Can worn brake pads make the pedal soft?"
-    a: "Worn pads make the pedal travel further, and low fluid in the reservoir follows as the pistons move out. The pedal itself can still feel firm, so check pad thickness along with the fluid."
+    a: "Sometimes. Brembo lists a soft or vibrating pedal among the signs of worn pads, but most soft pedals come from air, old fluid or a leak. Worn pads do lower the fluid level as the pistons move out, so check pad thickness along with the fluid and the pedal."
 sources:
   - title: "Why do my brakes feel spongy?"
     publisher: "Kelley Blue Book"
@@ -39,6 +39,12 @@ sources:
   - title: "Brake fluid: function, changing and differences"
     publisher: "LIQUI MOLY"
     url: "https://www.liqui-moly.com/en/sa/products/tips-and-topics/brake-fluid-function-changing-and-differences.html"
+  - title: "Diagnosing a soft brake pedal"
+    publisher: "Tire Review"
+    url: "https://www.tirereview.com/diagnose-soft-brake-pedal/"
+  - title: "How can I tell if my brake pads are worn?"
+    publisher: "Brembo"
+    url: "https://www.bremboparts.com/asiapacific/en/support/car/maintenance/how-can-i-tell-if-my-brake-pads-are-worn-335458"
 ---
 
 You press the brake pedal and it feels wrong. It goes down further than usual, feels like stepping on a sponge, or slowly sinks while you wait at a signal. The car still slows, but you no longer trust it.
@@ -55,7 +61,7 @@ This guide explains the causes of a soft or spongy pedal, how to tell them apart
 | Pedal goes soft after repeated braking | Down a hill, after hard stops | Fluid heating and boiling, overheated brakes |
 | Pedal sinks slowly while held | At a signal, in traffic | Internal master cylinder leak, or external leak |
 | Pedal goes to the floor | Any time | Major leak or master cylinder failure |
-| Pedal needs pumping to firm up | After a rest | Air, worn pads, rear drum adjustment |
+| Pedal needs pumping to firm up | After a rest | Air, extra caliper movement, rear drum shoes out of adjustment |
 | Low fluid or warning light | Dashboard | Leak or very worn pads |
 
 ## What causes a spongy brake pedal?
@@ -75,8 +81,11 @@ The level drops slowly as pads wear, because the pistons sit further out. A quic
 ### Worn master cylinder
 Its internal seals can wear so that fluid bypasses the piston. The pedal then sinks slowly under steady pressure.
 
-### Rear brake shoes out of adjustment
-On cars with rear drums, shoes that are not close to the drum make the pedal travel far before the car slows.
+### Rear brake shoes out of adjustment, or extra caliper movement
+On cars with rear drums, shoes that are not close to the drum make the pedal travel far before the car slows. Tire Review also notes that a caliper that moves more than it should, or a piston that retracts too far, uses up pedal travel before the brakes apply.
+
+### Worn pads
+Brembo lists a soft or vibrating pedal among the signs of worn pads. Pad wear is a less common cause than air or old fluid, but it is a quick check through the wheel spokes.
 
 ## How to check a spongy pedal safely
 
@@ -85,6 +94,7 @@ On cars with rear drums, shoes that are not close to the drum make the pedal tra
 3. Look at the reservoir with the car on level ground. Is the level between MIN and MAX? Is the fluid dark?
 4. Look behind each wheel and under the car for wet patches, and check the hoses for cracks and bulges.
 5. Check the pad thickness through the wheel spokes.
+6. Note the date of the last brake fluid change.
 
 > **Safety:** A spongy pedal is not a fault to test on the road. Do not do brake tests in traffic or on a hill. If the pedal sinks to the floor, switch off, use the handbrake only if you must, and arrange recovery.
 
@@ -113,7 +123,14 @@ Brake work is a workshop job. Bleeding sounds simple but needs the correct order
 
 On a long descent toward Rishikesh, Mussoorie or Chakrata, the brakes heat up. Fluid with absorbed water boils at a lower temperature, and the pedal can suddenly go soft just when you need it. Use a lower gear so the engine holds the speed, and stop to cool the brakes if the pedal changes.
 
-Monsoon humidity also speeds up water absorption, and roads full of potholes and flooded patches wear hoses and seals. A car that stood for weeks can wake up with a soft pedal because of corroded lines.
+Monsoon humidity also speeds up water absorption, and roads full of potholes and flooded patches wear hoses and seals. If your car has stood for weeks, have the pedal, the fluid level and the hoses checked before a hill trip.
+
+## What should you tell the workshop?
+
+- Whether the pedal is soft every time, only after hard braking, or sinks slowly
+- When the brake fluid was last changed
+- Any wet patches, a low reservoir or a warning light
+- Whether the car was recently worked on or driven through deep water
 
 ## How can you prevent a spongy brake pedal?
 

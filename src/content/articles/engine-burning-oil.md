@@ -98,10 +98,52 @@ Yes, if you check the level often and keep it between the marks. Never run it lo
 
 > **Safety:** Never run the engine with oil below minimum or overfill above maximum.
 
+## What does the colour of exhaust smoke tell you?
+
+Smoke colour is a quick first clue, though it never replaces a proper check.
+
+| Smoke colour | Usually means |
+|---|---|
+| Blue or blue-grey | Engine oil is burning in the cylinders |
+| White, thin and quick to vanish | Normal condensation, especially on a cold or damp morning |
+| White, thick, sweet-smelling and persistent | Coolant entering the cylinders, which points to a head gasket or similar fault |
+| Black | Too much fuel for the air, often a clogged air filter, a faulty injector or a sensor problem |
+
+Do not mix these up. A car with thick white smoke and a dropping coolant level needs a mechanic quickly, and our guide on engine overheating explains why.
+
+## How do you measure oil consumption properly?
+
+A single low reading tells you little. A simple log gives your mechanic something to work with.
+
+1. Change the oil and filter, then fill exactly to the upper mark on level ground. Note the odometer.
+2. Check the level every 500 km or every week, at the same time of day, with the engine off for at least 10 minutes on the same flat spot.
+3. Each time you top up, add a measured amount, for example 250 ml, and write it down with the odometer.
+4. After one full interval, total the oil you added and the kilometres driven.
+
+Bring the notebook to the workshop. A mechanic can compare the figure with what your maker accepts and can tell a slow, steady loss from something that is getting worse.
+
+## What should you tell your mechanic?
+
+- When the smoke appears: cold start only, under acceleration, or after a long descent
+- How much oil you add and over what distance
+- The grade and brand you are using
+- Whether the car has a turbocharger, since a worn turbo seal can also pass oil into the intake
+- Any smell of burning oil, oil on the exhaust tip or oil around the filler cap
+
+A compression or leak-down test, and a check of the PCV system, are the usual next steps. Ask what they found before agreeing to any big repair.
+
+## Does a turbo or a diesel change the picture?
+
+Turbocharged engines can lose oil past a worn turbo shaft seal, and the oil goes either into the intake or the exhaust. Blue smoke with a whistling turbo or an oily intake hose after the air filter points that way. Diesels can show a little oil mist from the breather on an engine that is simply worn. In all these cases the oil level and the pattern of smoke matter more than any single sign.
+
+## Is it worth using thicker oil to reduce the loss?
+
+Only within what your manual allows. Some makers list two grades for the same engine, and the thicker one can slow oil use in a tired engine. Going outside the manual risks poor cold flow and extra drag. If your mechanic suggests the next grade up, ask them to explain why and check it against the manual first.
+
 ## Repair or replace: what are the options?
 
 - **Switch to the correct grade or a slightly thicker one the manual allows:** may reduce use in a worn engine
-- **Replace the PCV valve and hoses:** simple and cheap compared with engine work
+- **Replace the PCV valve and hoses:** a simple job compared with engine work
 - **Replace valve stem seals:** a smaller job than rings, done with the head in place on some engines
 - **Replace piston rings or rebuild:** major work, sensible only if the engine is otherwise worth it
 - **Fix external leaks:** gaskets and seals

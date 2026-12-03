@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Use the coolant type your owner's manual specifies, mixed with water as the maker or bottle directs (a 50/50 mix is usual). Colour does not tell you the chemistry, and different types should not be mixed. Change it on the maker's schedule, because old coolant loses its corrosion protection."
 hero:
   src: /articles/img/coolant-guide-1200.webp
-  alt: "A car radiator seen in an engine bay"
-  credit: "stilltheone1"
+  alt: "Radiator filler neck and cap packed with rusty deposits from neglected coolant"
+  credit: "cbede"
   license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/39031752@N08/3783275511"
+  sourceUrl: "https://www.flickr.com/photos/34289047@N08/3273612358"
 tags: ["coolant", "antifreeze", "OAT", "HOAT", "radiator"]
 shopCategories: ["coolant", "additives-other-fluids"]
 related: ["engine-overheating", "radiator-problems", "thermostat-stuck", "water-pump-failure"]
@@ -101,9 +101,57 @@ Signs it is overdue: brown or rusty liquid, floating particles, an oily film, or
 - **Replace hoses, cap or thermostat at the same time:** sensible on older cars
 - **Check for leaks first:** a car that keeps losing coolant has a fault, not a coolant problem
 
+## How do you read the specification on a coolant bottle?
+
+The front of the bottle shows the brand and the colour. The back label has what matters. Look for:
+
+- A statement that it is a concentrate, or that it is premixed and ready to use
+- The type, for example OAT or HOAT, and whether it is free of silicates, phosphates or nitrites
+- The maker approvals or standards that the product meets, and the car makes it suits
+- The mixing ratio and the freezing point it gives
+- A batch code and an expiry or manufacture date
+
+Match the specification to your manual, not to the colour. If the manual names a maker specification, check that the bottle lists it. If you are unsure, ask a mechanic who can look at the label with you before anything goes into the car.
+
+## Concentrate or premixed, which is easier?
+
+Premixed coolant is already diluted with the right water, so you can pour it straight in. It suits top-ups. Concentrate is for a full refill, and you must mix it with clean water in the right ratio. Pouring concentrate straight into the tank makes the mix too strong, and a strong mix does not cool better. Water carries heat better than pure coolant, so the balance matters.
+
+## What are the common coolant mistakes?
+
+- Topping up with whatever is nearest, regardless of type
+- Using tap water, which can leave scale
+- Filling the tank to the brim when hot, then wondering why it overflows after a drive
+- Reading the level when the engine is warm. Check it cold, on level ground
+- Ignoring a slowly falling level
+- Leaving a dirty, brown coolant in because the car seems fine
+
+## Why does the coolant level rise and fall a little?
+
+The liquid expands as the engine heats. The tank is there to take that extra volume, so the level is higher when hot and lower when cold. Always judge the level when the engine is cold. If the level is above the maximum mark with a cold engine, there may have been overfilling, or a fault such as combustion gas entering the system, which a mechanic can test.
+
+## How do you recognise coolant that has gone bad?
+
+- A rusty brown or muddy colour in the tank
+- Particles or a sludgy film
+- An oily layer on top, which can mean oil is getting into the system
+- A sharp or burnt smell
+- Corrosion or white crust around hose connections and caps
+
+If you see oil in the coolant, or coolant in the oil, stop driving and have the car checked, as it can point to a head gasket or oil cooler fault.
+
+## What should you tell your mechanic?
+
+- The make, model, year and engine of the car, and whether it is petrol or diesel
+- When coolant was last changed and which product was used, if known
+- Whether you have topped up and with what
+- Whether the car overheats, loses coolant or has a heater problem
+
+Ask the mechanic to say which coolant type the car takes and to show you the label on the bottle that goes in.
+
 ## How do Indian and hill conditions affect coolant?
 
-Summer heat and traffic make the cooling system work all day, and a weak coolant mix loses its protection when it is needed most. On hill roads the long climbs add load, so check the level and the mix before a trip to Mussoorie or Dhanaulti. At higher altitudes in winter, a correct 50/50 mix also protects against freezing. Avoid cheap unbranded coolant of unknown type, and buy sealed bottles with the specification printed.
+Summer heat and traffic make the cooling system work all day, and a weak coolant mix loses its protection when it is needed most. On hill roads the long climbs add load, so check the level and the mix before a trip to Mussoorie or Dhanaulti. At higher altitudes in winter, a correct 50/50 mix also protects against freezing. Avoid unbranded coolant of unknown type, and buy sealed bottles with the specification printed.
 
 ## How do you keep the cooling system healthy?
 

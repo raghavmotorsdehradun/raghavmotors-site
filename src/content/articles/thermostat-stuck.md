@@ -116,6 +116,40 @@ Do not remove the thermostat altogether. The engine then runs too cool and the m
 
 In summer jams and long climbs towards Mussoorie, a thermostat stuck closed shows as the gauge creeping up. Do not wait for the warning light. In winter in the hills a stuck-open thermostat is obvious: the car takes ages to warm up, the heater is weak and the windscreen mists.
 
+## What does a stuck thermostat feel like day to day?
+
+The pattern tells you more than a single glance at the gauge.
+
+- **Stuck open:** on a winter morning in Dehradun the gauge crawls, the heater stays lukewarm even after a 15 minute drive and the windscreen keeps fogging. On a hot day you may not notice anything at all, which is why the fault can go unnoticed for months.
+- **Stuck closed:** the gauge climbs a few minutes after a cold start, often before the car has left the colony. The upper radiator hose, which should heat up gradually, stays cooler than the engine suggests, but never test this by squeezing a hot hose.
+- **Sticking:** the gauge sits normal for most of a drive and then jumps after a long climb or a stop in traffic.
+
+If the problem began after a coolant top-up or a repair, air trapped in the system can behave the same way, so mention the recent work.
+
+## Can a thermostat stuck open do real harm?
+
+Not in the sudden way that overheating does, but it is not harmless. DENSO notes the engine never reaches working temperature, so fuel economy suffers and wear increases. The engine computer may also run the mixture richer than needed while it thinks the engine is cold. If the car has a check engine light, a slow-warm-up code is common with this fault. Our guide on the check engine light explains how to read codes.
+
+## Does the thermostat have a housing and a gasket?
+
+Yes. The thermostat sits in a housing that bolts to the engine, usually where the large radiator hose meets it, and a gasket or seal keeps coolant in. On many cars the thermostat is sold with its housing, and on others it is a separate part. A leak at the housing is common on older cars, and it is often found when the thermostat is replaced. Ask the mechanic to replace the gasket or seal at the same time and to check the housing for cracks, especially if it is plastic.
+
+## How is the system bled afterwards?
+
+Air trapped after a coolant change forms pockets that stop the thermostat and the temperature sensor from reading properly, and they can cause the same overheating that you were trying to cure. Makers have specific bleeding procedures, such as a bleed screw or running the engine with the heater on full and the cap off until the fan has cycled. This is part of the job and not an extra. Watch the gauge for the first few drives, and recheck the coolant level when the engine is cold.
+
+## What should you tell your mechanic?
+
+- Whether the engine runs too cold, too hot or swings between the two
+- How the heater behaves in cold weather
+- Whether the fan runs more than usual
+- Any recent coolant top-up, flush or repair
+- How the gauge behaves from a cold start, in minutes, as accurately as you can say
+
+## What is a normal warm-up like in the hills in winter?
+
+At very low outside temperatures, even a healthy engine takes longer to warm up and the cabin takes longer still. Do not assume the thermostat is at fault on the first cold morning. If the gauge reaches its usual position after a few minutes of gentle driving, it is probably working. If it never gets there after a 10 to 15 minute drive, that is worth checking.
+
 ## How do you prevent thermostat trouble?
 
 - Change coolant on schedule with the right type

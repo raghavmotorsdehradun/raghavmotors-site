@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Wash in shade on a cool panel. Rinse off loose dirt first, wash from the roof down with a soft mitt and proper car shampoo, use two buckets so grit stays out of the clean water, rinse well and dry with a microfibre towel. Never use dish soap or a dry cloth on dusty paint."
 hero:
   src: /articles/img/car-washing-at-home-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://commons.wikimedia.org/"
+  alt: "Thick wash foam covering a car windscreen during a wash"
+  credit: "3268zauber"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Aktivschaum.JPG"
 tags: ["car wash", "two bucket method", "swirl marks", "microfibre"]
 shopCategories: ["cleaners-polish", "gadgets-tools", "car-covers"]
 related: ["car-paint-protection", "car-cleaning-products", "car-interior-cleaning", "car-covers-buying"]
@@ -98,6 +98,29 @@ Dust is the main enemy. A film of dust that bakes on in hot sun is gritty and be
 ## How do you look after the finish afterwards?
 
 Once the car is clean and dry, a coat of wax or sealant protects the paint, as long as you apply it in the shade. Rub it off with a clean microfibre towel folded in quarters, switching to a clean side as it drags. Read our guide on wax, polish and ceramic coating before choosing. If you are in Dehradun, we can help you pick suitable cleaners and cloths for your car.
+
+## How do you wash a car when water is short?
+
+In dry months and in many areas, water is precious. You can use much less than a running hose does. Fill a bucket and a second one, rinse with a mug or a pump sprayer, and skip the hose. For a car with only light dust, a rinseless wash or a waterless spray, used with plenty of clean microfibre cloths, is gentler than most people expect, but only where the dirt is light. If the car is caked with mud or grit, a rinseless method will drag it across the paint. Rinse first or go to a proper wash.
+
+## How do you clean the wheels, tyres and trim?
+
+Wheels carry brake dust, which is abrasive, so use a separate brush and a wheel cleaner that suits your wheel finish. Some strong cleaners harm certain alloy finishes, so read the label and test on a small area. Rinse well. Never spray cleaner on hot brakes. For tyres, a dressing gives them a clean look, but keep it off the tread surface, because slippery tyres are dangerous. Black plastic trim fades in the sun and benefits from a trim protectant. Apply it sparingly and wipe off the excess.
+
+## How should you dry and care for your towels?
+
+Microfibre towels are only gentle when they are clean. Wash them separately from other clothes, with a mild detergent and no fabric softener, which clogs the fibres and makes them less absorbent. Let them air dry or tumble on low. Keep towels for paint away from the ones you use for wheels and door jambs. Throw out a towel that has picked up grit or feels hard.
+
+## How often should you wash?
+
+There is no single answer. A garaged car in a clean area can go two weeks between washes. A car parked outdoors in a dusty area, under trees or near a construction site may need a weekly rinse. In the monsoon, wash off mud soon after drives and clean wheel arches. Do not wait until the dirt is thick, since thick dirt needs more rubbing to remove.
+
+## What are the other things worth cleaning?
+
+- Door and boot shuts. Wipe the grime from the jambs and seals with a damp cloth.
+- Fuel flap and the area behind it, where dust collects.
+- Wiper blades. A wipe with a damp cloth removes the grit that scratches the glass.
+- The windscreen base, where leaves and dust collect and can block drains.
 
 ## When should you leave it to a professional?
 

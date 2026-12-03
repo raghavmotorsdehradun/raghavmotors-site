@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Polish removes fine defects and does not protect. Wax and sealant add a thin layer that lasts weeks to a few months. Ceramic coating bonds to the clear coat and can last up to a couple of years with care. Paint protection film is a clear plastic layer that resists stone chips and light scratches, and goes on professionally."
 hero:
   src: /articles/img/car-paint-protection-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://commons.wikimedia.org/"
+  alt: "Water beading into drops on the roof of a red car with protected paint"
+  credit: "Kotivalo"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Raindrops_on_a_well-polished_car_roof.jpg"
 tags: ["car wax", "polish", "ceramic coating", "PPF"]
 shopCategories: ["cleaners-polish", "car-covers", "gadgets-tools"]
 related: ["car-washing-at-home", "car-cleaning-products", "summer-car-care-heat", "car-covers-buying"]

@@ -51,7 +51,7 @@ This guide explains the types of spark plug, the signs of wear, how long they la
 
 | Type | Typical life | Notes |
 |---|---|---|
-| Copper | Shortest, about 20,000 to 30,000 miles | Cheapest and most common on older engines. Soft, with a low melting point |
+| Copper | Shortest, about 20,000 to 30,000 miles | Most common on older engines. Soft, with a low melting point |
 | Platinum | Roughly 60,000 to 100,000 miles | Longer lasting, runs hotter, burns off deposits. Double platinum suits "wasted spark" ignition systems |
 | Iridium | Up to about 100,000 miles or more | Very hard, long lasting, common factory fit on newer engines |
 | Ruthenium and others | Up to about 120,000 miles | Specialist designs from some makers |
@@ -122,6 +122,46 @@ Reading plugs is a skill that a mechanic does best, but you can learn from what 
 - **Do not "upgrade" the plug type randomly:** Jalopnik says a stock engine is not expected to gain significant performance by moving from platinum to iridium
 
 Use the gap and heat range from the manual. A wrong gap can cause misfires.
+
+## What do heat range and gap mean?
+
+Two terms appear on every plug.
+
+- **Heat range** describes how quickly the plug carries heat away from its tip. A plug that runs too cold collects deposits. One that runs too hot can burn the electrodes and can cause pre-ignition. The right heat range is part of the engine's specification, so use the one the manual lists.
+- **Gap** is the distance between the centre electrode and the side electrode, usually under a millimetre or about one. Wider gaps need more voltage, and an engine can misfire if the gap is wrong for its ignition system. Many plugs come pre-set to the specified gap, but check it against the manual.
+
+Fine-wire iridium and platinum plugs have delicate tips. Do not bend the side electrode to set the gap on these, since the tip can be damaged. A workshop will measure it with a proper gauge.
+
+## What does the part number tell you?
+
+A plug code is made up of letters and numbers that stand for thread size, reach (the length of the threaded part), hex size, heat range and electrode type. Two plugs with the same thread diameter can have different reach. A plug that is too long can touch the piston, and one that is too short leaves the spark in a pocket of the head and causes misfires. Always match the exact code for your engine, and do not rely on "it fits the thread".
+
+## What should you tell the mechanic or the shop?
+
+- Make, model, year and engine of the car
+- Whether it runs on petrol only or has a CNG or LPG kit
+- The type of plug the manual lists, and the number on the old plug
+- The symptoms and when they happen
+- The distance since the last plug change
+
+## Do CNG-fitted cars need different care?
+
+Gas burns hotter than petrol and has a different burn pattern, so plugs on a car that runs often on CNG tend to wear sooner. Many fitters suggest checking or replacing them at shorter intervals than the petrol schedule, and the gap may need attention. Ask the kit fitter and the car maker's guidance, and keep a record of when the plugs were last changed.
+
+## What should you watch for when plugs are changed?
+
+- The workshop should blow dirt out of the plug wells before removing the old plugs, so that nothing falls into the cylinder.
+- Each plug should be fitted by hand first to avoid cross-threading, then tightened to the torque in the maker's information.
+- Coil packs and boots should go back on the right cylinder and click into place.
+- Old plugs are worth looking at. Ask the mechanic to show you them, since oil, soot or a burnt tip tell you something about the engine.
+
+## Do plugs need changing as a set?
+
+Yes. They wear at similar rates, and replacing one leaves the others closer to the end of their life. If one plug is oily or burnt, find out why before replacing it, since fitting a new plug into an engine that has an oil leak or a rich mixture will only foul it again.
+
+## How do cold starts and winter in the hills affect plugs?
+
+A cold start needs a strong, consistent spark, because the fuel is slow to vaporise and the engine runs rich. A worn plug or a weak coil shows up first on a cold winter morning, as a long crank, a rough first minute or a stumble as the engine warms. If your car has become harder to start in winter, have the plugs, the battery and the coils checked together. Our guides on the battery and on ignition coils cover the other parts.
 
 ## How do Indian conditions affect spark plugs?
 

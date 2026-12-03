@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Low power usually comes from restricted air or fuel (a clogged air or fuel filter, weak fuel pump, dirty MAF sensor), a blocked exhaust or catalytic converter, a misfire from worn spark plugs, or a computer-triggered limp mode. Check the air filter and the dashboard lights first, and have a scan done. A blocked exhaust or DPF needs a workshop."
 hero:
   src: /articles/img/car-pulling-low-power-1200.webp
-  alt: "Open engine bay of an old project car with the battery at the left and the engine in the middle"
-  credit: "bradleyolin"
-  license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/30863942@N00/533720157"
+  alt: "A pleated paper car air filter element lying flat, with dirt marks along the folds"
+  credit: "Donar Reiskoffer"
+  license: "CC BY 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Air_filter,_opel_astra(1).JPG"
 tags: ["low power", "no pickup", "sluggish acceleration", "limp mode", "DPF"]
 shopCategories: ["air-filters", "fuel-filters", "spark-plugs", "sensors"]
 related: ["car-jerking-acceleration", "car-starts-then-dies", "clutch-problems", "dashboard-warning-lights"]
@@ -80,10 +80,10 @@ A malfunctioning oxygen sensor throws off the air-fuel balance, giving sluggish 
 RAC says a blocked or damaged exhaust means power loss immediately. Standard Media says a blocked catalytic converter makes a car struggle to accelerate and may cause black smoke.
 
 ### A blocked diesel particulate filter (DPF)
-RAC explains a DPF removes soot, and over time it can block, forcing the car into limp-home mode with very little power. A long drive at steady speed may burn it off (passive regeneration). If not, a forced regeneration at a garage is needed. Not all Indian diesels have a DPF, so check your manual.
+RAC explains a DPF removes soot, and over time it can block, forcing the car into limp-home mode with very little power. RAC says a steady drive of more than 30 minutes at motorway speed can burn off the soot (passive regeneration), though on Indian roads such a run may be hard to find. If not, a forced regeneration at a garage is needed. Many newer diesel cars in India have a DPF, but older ones do not, so check your manual. This section does not apply to petrol cars.
 
 ### An engine control or sensor fault
-RAC says the engine control unit can give false readings and cut power. It suggests parking safely, switching off, letting the engine cool and restarting to see if it persists.
+RAC says the engine control unit can give false readings and cut power, and in some cases bring the car to a stop. Park safely, switch off and let the engine cool. If power stays low after a restart, see a mechanic.
 
 ### A slipping clutch or gearbox
 If the engine's output does not reach the wheels, power seems lost. See [clutch problems](/articles/clutch-problems).
@@ -96,15 +96,16 @@ RepairPal also lists throttle body problems and sensor faults as causes of poor 
 1. Look for warning lights, especially the check engine light and any engine power reduced message (see [dashboard warning lights](/articles/dashboard-warning-lights)).
 2. Check the air filter. If it is clogged, replace it.
 3. Check the service history for spark plugs and fuel filter.
-4. Listen for unusual noises and check the exhaust for heavy smoke or smell.
-5. Note whether the revs rise without the speed rising (clutch).
-6. Get the fault codes read with an OBD scanner. Most sensor problems store a code.
+4. Check tyre pressures and that the handbrake is fully released. Low tyres and dragging brakes make a car feel slow.
+5. Listen for unusual noises and check the exhaust for heavy smoke or smell.
+6. Note whether the revs rise without the speed rising (clutch).
+7. Get the fault codes read with an OBD scanner. Most sensor problems store a code.
 
 > **Safety:** Do not touch the exhaust when hot. Fuel is flammable, so leave fuel line and pressure work to a workshop, and do not clean a MAF sensor with anything but a proper cleaner.
 
 ## Can you keep driving?
 
-If the power loss is mild and nothing is flashing, you can drive carefully to a workshop. If the car goes into limp mode, has little power, or you see smoke, smell burning or the engine is misfiring badly, pull over. RAC advises staying calm and stopping when it is safe. A car with little power on an uphill or while overtaking is dangerous, so avoid risky overtakes and steep hill roads until it is checked. A blocked exhaust or a misfire can cause further damage if you keep pushing.
+If the power loss is mild and nothing is flashing, you can drive carefully to a workshop. If the car goes into limp mode, has little power, or you see smoke, smell burning or the engine is misfiring badly, pull over. RAC suggests pulling over somewhere safe, switching off, letting the engine cool and restarting to see whether the problem persists. If it does, call a mechanic. A car with little power on an uphill or while overtaking is dangerous, so avoid risky overtakes and steep hill roads until it is checked. A blocked exhaust or a misfire can cause further damage if you keep pushing.
 
 ## Repair or replace: what are your options?
 
@@ -122,7 +123,7 @@ If you are in Dehradun, we can check the filter and plug part numbers for your c
 
 ## What should Indian and hill drivers know?
 
-Dust is a big factor. A paper air filter clogs quickly on dusty roads, so check it more often than the manual's basic interval suggests. At altitude, engines make less power because the air is thinner, so a car feels duller in the higher hills. That is normal and different from a fault, but a clogged filter makes it worse. Poor fuel can also cause dullness. Heavy stop-start traffic is hard on diesel particulate filters, which need regular highway runs to clear.
+Dust is a big factor. A paper air filter clogs quickly on dusty roads, so check it more often than the manual's basic interval suggests. At altitude, engines make less power because the air is thinner, so a car feels duller in the higher hills. That is normal and different from a fault, but a clogged filter makes it worse. Poor fuel can also cause dullness. Heavy stop-start traffic is hard on diesel particulate filters, which need regular highway runs to clear. If your car runs on CNG, it usually has a little less power than on petrol, which is normal. A big drop from what you are used to is not, so tell the mechanic it is a CNG car.
 
 ## How can you prevent power loss?
 

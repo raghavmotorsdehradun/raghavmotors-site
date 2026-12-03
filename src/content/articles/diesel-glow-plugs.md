@@ -116,6 +116,45 @@ Technically yes, if the engine starts and nothing else is wrong. RepairPal advis
 
 Replacement needs care. Plugs can seize in the head, and the tip is fragile. eBay Motors warns that a broken tip can damage the piston, valves and combustion chamber, and removal of a broken plug may need specialist tools. Do not work on a hot engine, and stop if a plug will not turn rather than forcing it. This is a job for a workshop on most cars.
 
+## How long should you wait for the glow light?
+
+Wait until the glow plug light goes out, or follow the manual. On many modern diesels the wait is only a second or two when the engine is warm and a little longer in the cold. Starting before the light goes out forces a cold engine to start without the full heat. When the engine is already warm, the light may not come on at all, which is normal.
+
+## How should you crank a cold diesel?
+
+If it does not start at once, do not crank for a long time. A common recommendation is to crank for no more than about ten seconds, wait for a short while, and then repeat the sequence. Long cranking drains the battery, which you need for the next attempt, and it can overheat the starter. If the engine still will not start after a couple of tries, check the battery, the fuel and the glow plug light, and ask for help.
+
+## How is a failing glow plug different from a weak battery?
+
+The signs overlap, so these clues help.
+
+- A weak battery gives slow cranking, dim lights and clicking. Glow plugs do not affect how fast the engine turns.
+- Weak glow plugs give normal cranking speed, but the engine fires reluctantly, runs rough and puffs white smoke for a minute.
+- If the engine starts fine on a warm day and fails on a cold one, glow plugs and the battery are both suspects.
+
+A battery test is quick, so do it first. Our guide on battery life signs explains what to look for.
+
+## Why do glow plug faults often appear with the first cold spell?
+
+In a warm climate, a diesel starts easily even with a few plugs dead, because the air is warm and compression is enough. The failure shows up only when the first cold mornings arrive in November or December. If your diesel has started to crank for longer at the start of winter, check the glow plugs before blaming the fuel.
+
+## What should you tell your mechanic?
+
+- How the car starts on cold mornings compared with last year
+- Whether the glow light comes on normally
+- Whether white smoke appears, and how long it lasts
+- How fast it cranks
+- When the plugs, the battery and the fuel filter were last changed
+- Whether a check engine light is on
+
+## Can you start a diesel with a failed glow plug system?
+
+Sometimes, especially in warm weather. This is not a good habit. The engine starts hard, burns unevenly and puts extra load on the battery and starter. Over time the cold start smoke can leave carbon on the pistons and the injectors. Do the repair before the cold season, not after the car has failed to start.
+
+## What about white smoke that does not stop?
+
+A little white smoke on a cold start that fades within a minute is common on a diesel. White smoke that continues when the engine is warm, or that smells sweet, points elsewhere, such as a coolant leak into the cylinders, or an injector fault. Our guide on engine burning oil lists smoke colours and what they mean. Have the car checked.
+
 ## How do Indian and hill winters affect diesel starts?
 
 Dehradun's winter mornings are cool, and the hills are colder still, so glow plugs and the battery work hardest on the first start of the day. If you drive a diesel up to Mussoorie or Uttarkashi in winter, get the glow plugs and battery checked in autumn. A weak battery and tired plugs together can leave you stuck on a cold morning. Poor diesel quality and water in the fuel can add to hard starts, so check the fuel filter too.

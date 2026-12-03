@@ -101,12 +101,49 @@ Yes, but you pay for it. A clogged engine filter weakens pickup, and a very dirt
 
 ## Repair or replace: what are the options?
 
-- **Replace the filter:** normal for both. These are low-cost service items
+- **Replace the filter:** normal for both. These are routine service items
 - **Replace with a higher-grade cabin filter:** carbon types reduce odours and some fumes
 - **Clean the airbox and check the duct:** worth doing at every filter change
 - **Fix a damaged or poorly sealed airbox:** if dirt gets past the filter
 
 NAPA advises servicing both filters more often than the manual specifies in dusty or dirty conditions, since the manual's numbers may not be enough. Do not clean a paper filter with water or compressed air at high pressure, because it can damage the paper.
+
+## What shapes and types of filter are there?
+
+- **Engine air filters** are usually a flat panel, a round element or a long cone, made of pleated paper or a synthetic material. Some are wrapped in foam. The shape depends on the airbox, so a filter that looks similar can still be the wrong size.
+- **Cabin filters** are flat and slide into a slot, or sit behind a cover. Standard ones catch dust and pollen. Carbon ones add a layer of activated carbon to reduce odours and some fumes.
+- **No cabin filter at all.** Some older and entry-level cars were built without one. Check the manual before you buy, and ask whether a filter housing can be fitted to your model.
+
+Match the filter to the car by make, model, year and engine. A correct part number ensures the size, the seal and the airflow direction are right.
+
+## What should you tell the person helping you choose a filter?
+
+- Make, model and year of manufacture
+- Petrol or diesel, and engine size
+- Whether the car has AC, and whether it is an older design that may have no cabin filter
+- A photo of the old filter, with its size and the part number printed on the frame, if there is one
+
+## What can go wrong when you replace a filter?
+
+- Fitting the cabin filter the wrong way round, against the arrow
+- Leaving the airbox clips or the cover loose, so dust bypasses the filter
+- Dropping dirt into the intake while the filter is out
+- Forgetting a rubber seal or a foam strip that came with the old filter
+- Pressing hard on the pleats so that they collapse
+
+If the airbox lid does not close easily, the filter may be the wrong size or sitting wrongly. Do not force it.
+
+## Can you clean a filter instead of replacing it?
+
+For the paper element in most cars, replacement is the right answer. NAPA advises against cleaning with water or high-pressure air, and the paper can tear without showing it. Tapping a very dusty filter gently can loosen surface dust for a short drive to a workshop, but it does not restore the filter. Some reusable filters, such as certain foam or cotton types, are cleaned with a kit made for them. Do not clean a cabin filter at all, since it cannot be washed.
+
+## What happens after a flooded road?
+
+If you drove through deep water, the air intake may have taken in water. A wet airbox, a wet filter or water inside the intake pipe is a warning. Do not start the engine if you suspect water has entered it. Our guide on driving a car through water explains the checks, and a wet engine air filter must be replaced.
+
+## How do you know the cabin filter has been neglected?
+
+Take it out and compare it with a new one. A grey or black surface, leaves, insects, small stones and a damp or mouldy smell mean it was overdue. If the filter is wet, the AC housing may have a drain problem, so check that too. A filter that looks fine from one side can be dirty on the side that faces the outside air, so look at both faces.
 
 ## How do dust and hill roads change the interval?
 

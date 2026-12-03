@@ -38,7 +38,7 @@ sources:
     url: "https://www.vw.ca/en/owners-and-drivers/warning-indicator-lights.html"
 hero:
   src: /articles/img/dashboard-warning-lights-1200.webp
-  alt: "Dashboard lamps glowing red and amber, including brake and ABS warnings and an oil and temperature gauge"
+  alt: "Dashboard with a red brake warning lamp, an amber ABS lamp and a gauge with an oil can symbol glowing red"
   credit: "Ahanix1989"
   license: "Public Domain"
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Graphical_idiot_lights.JPG"
@@ -70,9 +70,10 @@ National Highways says it is normal for some lights to appear briefly at start-u
 | **Brake (red, exclamation mark in a circle)** | A brake system problem | Check the handbrake is off, then have it checked at once. Never ignore brake problems |
 | **Airbag (red)** | Airbags may not work when needed | Have it checked as soon as possible |
 | **Check engine (amber)** | An engine or emissions system fault | Usually drivable gently, get the codes read soon. Stop if it flashes |
-| **Tyre pressure (amber)** | One or more tyres low | Stop and check pressures |
+| **Tyre pressure (amber)** | One or more tyres low | Check pressures at the next safe stop |
 | **ABS (amber)** | Anti-lock braking fault | Normal brakes may still work, get it checked |
 | **Transmission temperature** | Gearbox running hot | Stop, let it cool, check fluid |
+| **Glow plug coil (amber, diesel)** | Diesel pre-heating | Normal for a few seconds on a cold start. If it stays on or flashes while driving, get the engine checked |
 | **Service due (amber)** | A service is approaching | Book a service |
 | **Low fuel (amber)** | Fuel is low | Refuel soon |
 | **Seat belt (red)** | A belt not fastened, or a heavy item on a seat | Buckle up |

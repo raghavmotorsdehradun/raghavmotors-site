@@ -44,7 +44,7 @@ sources:
     url: "https://services.us.totalenergies.com/understanding-engine-oil-standards"
 ---
 
-Walk into any parts shop and you will see oils labelled mineral, semi-synthetic and fully synthetic, with prices that rise in that order. It is natural to wonder whether the dearer one is always better.
+Walk into any parts shop and you will see oils labelled mineral, semi-synthetic and fully synthetic, with the premium ones placed on the top shelf. It is natural to wonder whether the premium one is always better.
 
 All three can protect an engine, but they differ in how well they handle heat, cold and long use, and some modern engines are designed around fully synthetic oil. The best oil for your car is the one that matches the specification in the manual, not simply the most expensive.
 
@@ -69,7 +69,6 @@ Because the terms are loose, the additive package and the approvals on the label
 | Heat resistance | Adequate | Better than mineral | Best |
 | Breakdown over time | Fastest | Moderate | Slowest |
 | Typical fit | Older, simple engines where the maker allows it | Everyday cars wanting a balance | Turbo, diesel with filters, hard use, and any engine that requires it |
-| Price | Lowest | Middle | Highest |
 
 The comparison above follows the way Castrol describes the three types: conventional is good enough where the specification allows it, semi-synthetic balances performance and value, and full synthetic is for engines that demand it or work under tough conditions.
 
@@ -108,6 +107,34 @@ Synthetic oil resists breakdown, but this does not automatically extend your int
 ## Which type suits Indian and hill conditions?
 
 Summers on the plains put oil under heat for long hours in traffic, and winter mornings in the hills test cold flow. A fully synthetic oil handles both ends of that range with less strain. If your car is a petrol hatchback used for short, gentle trips and the manual allows semi-synthetic, there is little reason to pay for more than that. If it is a turbo petrol or a diesel that climbs to Mussoorie with a full family, synthetic is the better fit. Either way, the grade and the change interval matter more than the label on the front.
+
+## Is synthetic oil safe for older or high-mileage engines?
+
+Mobil's guidance says conventional to synthetic is an acceptable switch and that an engine flush is not needed. For a car that has covered a lot of distance, the practical risks are usually leaks that were hidden by thicker oil, or sludge from poor past maintenance. If you switch, watch the dipstick over the next few weeks and look under the car for new spots. If a leak shows up, have the seal or gasket checked, because the repair is needed either way.
+
+## How can you tell which type is already in your engine?
+
+Look at the service invoice, which should say the product and the grade. If there is no record, the oil in the dipstick does not tell you the type. Many workshops will note the product on the invoice if you ask. If the car is under warranty, keep the invoices, since they show that the oil met the maker's specification.
+
+## What mistakes do owners make when choosing oil type?
+
+- Buying fully synthetic for a car that does only short, gentle trips and then stretching the interval beyond the manual
+- Choosing semi-synthetic for an engine that the maker says needs fully synthetic
+- Judging oil by its colour in the can, since colour is not a measure of quality
+- Treating "synthetic technology" or similar front-label words as a type. Read the label for the actual type and approvals
+- Forgetting that a diesel particulate filter or a turbo may need a specific low-ash or approved oil
+
+## What should you tell the mechanic or shop?
+
+Say which car it is, the fuel, whether it has a turbo or a diesel particulate filter, how many kilometres it has done and what the manual states. Ask for the oil type, the viscosity grade and the quality code to be written on the invoice, so that you can compare them with the manual afterwards.
+
+## Is there a difference for diesel, petrol and CNG cars?
+
+Diesel engines form soot and often run with higher pressures. Many modern diesels, especially those with particulate filters, need oils with the right low-ash approval. Petrol engines with turbochargers and direct injection are tougher on oil than older naturally aspirated engines. Cars on CNG tend to run hot, so a good heat-resistant oil matters, though the manual and the kit fitter still decide. In all cases, the type of oil is secondary to meeting the specification.
+
+## What does a realistic upgrade look like?
+
+If your manual allows more than one type, the usual step is from mineral to semi-synthetic, or from semi-synthetic to fully synthetic, within the same viscosity grade. Keep the same filter-change habit and the same interval at first, and see how the engine behaves. Smoother cold starts, a steadier oil level and clean oil at the next change are the signs it suits the car.
 
 ## What is the quick checklist?
 

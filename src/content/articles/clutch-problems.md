@@ -113,7 +113,7 @@ RepairPal notes a clutch replacement is a big job best left to a professional, b
 
 ## What should Indian and hill drivers know?
 
-City traffic with constant stop-start is hard on a clutch, as Delphi notes urban driving wears the release bearing more than motorway use. Resting a foot on the pedal and holding the car on a slope with the clutch both generate heat and wear. On hill roads, use the handbrake and the right gear instead of slipping the clutch, and use lower gears for descents so you are not dependent on the brakes alone. Heavy loads and towing wear clutches faster, so avoid them with a tired clutch.
+City traffic with constant stop-start is hard on a clutch, as Delphi notes urban driving wears the release bearing more than motorway use. Resting a foot on the pedal and holding the car on a slope with the clutch both generate heat and wear. On hill roads, use the handbrake and the right gear instead of slipping the clutch, and use lower gears for descents so you are not dependent on the brakes alone. Do not coast downhill with the clutch pressed or in neutral. Heavy loads and towing wear clutches faster, so avoid them with a tired clutch.
 
 ## How can you make a clutch last?
 
@@ -122,3 +122,5 @@ City traffic with constant stop-start is hard on a clutch, as Delphi notes urban
 - Select a suitable gear and release the pedal smoothly
 - Fix oil leaks and pedal changes early
 - Avoid overloading the car
+
+There is no fixed life for a clutch. It depends on the car, the load, the traffic and the driver, so go by how it behaves and what your mechanic finds, not by a kilometre figure.

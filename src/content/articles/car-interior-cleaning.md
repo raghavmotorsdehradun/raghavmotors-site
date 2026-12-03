@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Empty the car, vacuum everything including under the seats, wipe plastics with a microfibre cloth and a mild interior cleaner, clean fabric with a gentle upholstery cleaner and soft brush, treat leather only with leather products, clean the glass last, and let everything dry fully. Smells are removed by finding and cleaning the source, not by hiding them."
 hero:
   src: /articles/img/car-interior-cleaning-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://commons.wikimedia.org/"
+  alt: "Wide view of a clean car interior with dashboard, steering wheel and fabric seats"
+  credit: "David James"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_interior_2.jpg"
 tags: ["interior cleaning", "upholstery", "car smell", "dashboard"]
 shopCategories: ["cleaners-polish", "floor-mats", "air-fresheners", "cabin-filters"]
 related: ["car-cleaning-products", "car-air-freshener-guide", "ac-bad-smell", "car-seat-covers-buying"]

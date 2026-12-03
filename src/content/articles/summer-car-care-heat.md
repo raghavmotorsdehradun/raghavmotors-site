@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Heat attacks the battery, coolant, tyres and AC first. Before summer, get the battery tested, check the coolant level when cold, set tyre pressure to the manual figure, have the AC checked, and park in shade with a windscreen sunshade. Watch the temperature gauge on long climbs."
 hero:
   src: /articles/img/summer-car-care-heat-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://commons.wikimedia.org/"
+  alt: "A red parked car with a reflective sunshade covering the windscreen"
+  credit: "Riley from Christchurch, New Zealand"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:1980_Toyota_Corona_(6007632485).jpg"
 tags: ["summer", "heat", "overheating", "AC"]
 shopCategories: ["coolant", "car-batteries", "cabin-filters", "car-covers"]
 shopLink: "/services/car-service"
@@ -88,6 +88,37 @@ Before turning on the AC, open the windows and run the fan on high for a minute 
 - Avoid potholes and be cautious on freshly laid tar, which softens in heat.
 - Take breaks. Heat causes fatigue and dehydration, and tired drivers react slowly.
 - Carry water, a torch, a towel and spare coolant. See our guide on engine overheating for more.
+
+## What does dust do to the car in the dry season?
+
+In May and June, hot, dry winds carry dust that clogs air filters, settles in the cabin vents and coats the paint. A blocked air filter makes the engine work harder and use more fuel, and a clogged cabin filter reduces airflow from the AC. Check both more often than your manual's minimum if you drive on dusty roads, and replace them when they look grey and packed. Do not wipe dust off dry paint with a cloth, which scratches it. Rinse it off gently first, and see our guide on washing a car at home.
+
+## How do you look after the paint and the dashboard?
+
+Strong sun fades paint and cracks dashboard plastics over the years. Regular washing, a good wax or sealant, and a windscreen sunshade slow the damage. A dashboard cover or a dedicated interior protectant can help with cracking, but pick one that is not oily, as a shiny dashboard reflects into the windscreen. Leather and fabric seats also benefit from shade.
+
+## Is it safe to leave things in a hot car?
+
+Cabin temperatures climb far above the outside air in a parked car. Do not leave these inside:
+
+- Lighters, aerosol cans and sanitiser. Pressurised cans carry warnings against storage in heat, and some have burst in hot cars.
+- Medicines, which can degrade in heat.
+- Plastic water bottles you plan to drink later, since they can taste unpleasant after a long bake.
+- Phones, power banks and other electronics, because lithium cells dislike heat.
+- Spectacles or sunglasses on the dashboard, where the heat can warp the frames.
+
+## What about window film?
+
+Tinted film does reduce heat and glare, but dark films on glass are restricted in India, and the rules cover how much light must pass through each window. Rules can also be enforced differently across states. Before you fit any film, ask your RTO what is permitted for your car, and ask the fitter to confirm what they will fit is within it.
+
+## What should a summer breakdown kit hold?
+
+- Drinking water for everyone in the car, and some extra.
+- A towel or cloth for handling hot parts, and gloves.
+- A bottle of the premixed coolant type your car uses, as the manual states.
+- A tyre inflator or a working spare and jack.
+- A phone charger and a roadside assistance number saved in your phone.
+- A hat or umbrella, since waiting by a highway at noon is no joke.
 
 ## What changes on hill roads in summer?
 

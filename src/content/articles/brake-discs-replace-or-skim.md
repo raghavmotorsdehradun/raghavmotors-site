@@ -6,7 +6,7 @@ type: guide
 published: 2026-12-03
 featured: false
 difficulty: "Workshop job"
-quickAnswer: "Every disc has a minimum thickness stamped on it, marked MIN TH in millimetres. If it measures below that, it must be replaced, and discs are replaced in pairs on the same axle. Skimming is only acceptable when the disc is comfortably above the minimum and the damage is light, because it removes metal and shortens the disc's life."
+quickAnswer: "Every disc has a minimum thickness etched on it, marked MIN TH in millimetres. If it measures below that, it must be replaced, and discs are replaced in pairs on the same axle. Skimming is only acceptable when the disc is comfortably above the minimum and the damage is light, because it removes metal and shortens the disc's life."
 hero:
   src: /articles/img/brake-discs-replace-or-skim-1200.webp
   alt: "A worn brake disc lying on a workshop floor, with grooves across the friction surface"
@@ -18,15 +18,15 @@ shopCategories: ["brake-discs", "brake-pads"]
 related: ["brake-pads-wear-signs", "brake-noise-causes", "steering-wheel-vibration", "brakes-hill-descents"]
 faq:
   - q: "Where is the minimum thickness written on a disc?"
-    a: "It is stamped on the outer edge or in the hat (the centre section) of the disc, shown as MIN TH followed by a number in millimetres. A workshop measures the disc with a micrometer or disc gauge and compares it."
+    a: "It is etched on the disc, usually on the outer edge or the hat (the centre section), as MIN TH followed by a number in millimetres. A workshop measures the disc with a micrometer or disc gauge and compares it."
   - q: "Should I replace discs every time I change pads?"
-    a: "Not necessarily. Brembo suggests replacing discs at roughly every other pad change, but the disc's thickness, surface and runout decide it. Always replace both discs on the same axle together."
+    a: "Not necessarily. Brembo says discs should be replaced at every other pad change, but the disc's thickness, surface and runout decide it. Always replace both discs on the same axle together."
   - q: "Does a juddering pedal always mean warped discs?"
     a: "Not always. It can also come from uneven pad deposits on the disc, a loose wheel, a worn hub bearing or a bent wheel. The workshop should measure runout and thickness variation before deciding."
   - q: "Can I just fit new pads on old discs?"
     a: "Yes, if the discs are above their minimum, the surface is flat and free of deep grooves, and there is no ridge at the edge. Otherwise the new pads will wear unevenly and may squeal."
   - q: "How thin can a brake disc get?"
-    a: "It depends on the car. The legal and safe limit is the MIN TH figure stamped on the disc in millimetres, and a workshop compares the measured thickness with it. Below that figure, the disc must be replaced."
+    a: "It depends on the car. The limit is the MIN TH figure etched on the disc, and a workshop compares the measured thickness with it. Brembo says that below that figure the disc must be replaced."
 sources:
   - title: "Minimum brake disc thickness"
     publisher: "Brembo"
@@ -61,7 +61,7 @@ This guide explains how disc thickness is checked, when skimming is acceptable, 
 
 ## What is the minimum thickness of a brake disc?
 
-Every disc has a figure stamped on the outer edge or in its centre hat, marked MIN TH followed by a number in millimetres. Brembo and HELLA both say that a disc at or below that figure must be replaced, and that discs are replaced in pairs on the same axle, even if only one has reached the limit.
+Every disc has a figure etched on it, usually on the outer edge or in the centre hat, marked MIN TH followed by a number in millimetres. Brembo and HELLA both say that a disc at or below that figure must be replaced, and that discs are replaced in pairs on the same axle, even if only one has reached the limit.
 
 A thinner disc has less metal to absorb heat. It runs hotter, and is more likely to overheat, crack or judder.
 
@@ -76,7 +76,7 @@ A thinner disc has less metal to absorb heat. It runs hotter, and is more likely
 ## What causes brake discs to wear or warp?
 
 ### Normal wear
-Pad friction removes metal over time. Discs on small cars are thin, so the margin is small.
+Pad friction removes metal over time. Discs on small cars are thin, so the margin is small. Many small cars have discs at the front and drums at the rear, so only the front discs apply to them.
 
 ### Worn-out pads
 Once the friction material is gone, the steel backing plate cuts grooves quickly.
@@ -100,7 +100,7 @@ Tightening wheel nuts unevenly can distort the disc and cause judder.
 | Cracks, deep grooves, heavy pitting or blue discoloration | Replace the pair |
 | Pulsing that remains after checking pads, wheels and hubs | Measure variation and runout, then skim or replace |
 
-Skimming shaves a thin layer off each face so the disc is flat again and new pads sit evenly. The AA in New Zealand notes that removing metal shortens the disc's life, so it is best done only when needed, and that skimming can cost as much as replacing, so ask the workshop for both options. A disc just above its minimum can be machined below it in one pass, which makes it useless.
+Skimming shaves a thin layer off each face so the disc is flat again and new pads sit evenly. The AA in New Zealand notes that machining discs unnecessarily reduces their life, so it is best done only when needed. Ask the workshop to show you the measured thickness and to explain both options. A disc just above its minimum can be machined below it in one pass, which makes it useless.
 
 ## Can you keep driving with worn brake discs?
 
@@ -127,4 +127,4 @@ Rust is the other enemy. A car parked for weeks in the damp Dehradun monsoon bui
 - Torque wheel nuts evenly in a cross pattern.
 - Have disc thickness checked at every second pad change.
 - Fit pads that suit your discs and your driving.
-- Ask for both skimming and replacement options and choose the one that leaves a safe margin.
+- Ask for the measured thickness and choose the option that leaves a safe margin.

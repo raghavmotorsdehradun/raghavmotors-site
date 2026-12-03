@@ -117,6 +117,43 @@ Low compression from worn rings or valves, or timing problems, can cause misfire
 
 YourMechanic recommends having the computer scanned and the ignition system inspected by a professional to determine which coils need replacing.
 
+## What is the difference between coil-on-plug and older ignition systems?
+
+Most newer petrol cars have one coil sitting directly on top of each spark plug, called coil-on-plug. Some use one coil for two cylinders, with short leads. Older cars, including many carburettor-era models still on the road, use a single coil, a distributor cap, a rotor and a set of thick plug leads. The faults differ.
+
+- **Coil-on-plug:** a failing coil usually causes a misfire on one cylinder, and the scan points to that cylinder.
+- **Older distributor systems:** a cracked cap, a worn rotor or leaking leads can cause misfires in several cylinders, and often worse in damp weather.
+
+Tell the mechanic which type you think you have, or let them identify it from the engine.
+
+## Why does the misfire show up in rain or humid weather?
+
+Spark looks for the easiest path to earth. A cracked coil body, a perished boot or a worn lead gives it a leak, and moisture makes the leak easier. That is why a car that runs well on a dry day stumbles in the monsoon or after a wash. Do not spray water on a hot engine, and do not use a jet wash on the ignition parts. If the misfire only happens when it is damp, tell the mechanic, since that points to cracks or tracking on the coils or leads.
+
+## How do you read a cylinder-specific code?
+
+A code such as P0302 means a misfire on cylinder 2. P0300 means a random misfire that does not stay on one cylinder. A single-cylinder code suggests a coil, a plug or an injector on that cylinder. A random code suggests a wider cause, such as fuel pressure, a vacuum leak or a sensor. The cylinder numbering is in the manual. The mechanic uses the number to test the parts on that cylinder first.
+
+## What is a coil swap test?
+
+The mechanic moves the suspect coil to another cylinder, clears the code and runs the engine. If the misfire follows the coil to the new cylinder, the coil is faulty. If it stays on the original cylinder, the plug, injector or something mechanical is the cause. It is quick, which is why it is a standard step.
+
+## Why do coils often fail together with plugs?
+
+A worn plug has a wider gap, so the coil has to produce more voltage to make the spark jump. Over time, that extra load tires the coil, and a coil under strain may fail early. That is why replacing plugs on time protects the coils, and why a mechanic often checks the plugs before blaming a coil. Our guide on spark plugs covers intervals and types.
+
+## What should you tell your mechanic?
+
+- When the misfire happens: idle, acceleration, hill climbs, cold start, hot engine or damp weather
+- Whether the check engine light is steady or flashing
+- Any code that has been read, and the cylinder number
+- When the plugs were last changed
+- Any recent washing of the engine, flooding or a fuel fill-up just before it began
+
+## Does a CNG kit change things?
+
+On a car that runs on CNG, the ignition system works harder, because gas needs a stronger spark and burns hotter. Older plugs and tired coils show up sooner. If the misfire only appears on CNG, tell the workshop and the kit fitter, since the fault may be in the plugs, the coils or the kit tuning.
+
 ## How do Indian and hill roads affect misfires?
 
 Heat in summer traffic stresses coils, and monsoon moisture can find cracks in coils and leads. Poor fuel and short city trips foul plugs and injectors. A mild misfire may go unnoticed on the plains, but on a hill climb the load makes it obvious, with jerking and lost power at the worst time. Get a stumble checked before a trip to Mussoorie, rather than hoping it clears.

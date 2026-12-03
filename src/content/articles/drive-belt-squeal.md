@@ -108,6 +108,46 @@ For a short time, if the battery light is off, the temperature is normal and ste
 
 Do not use belt dressing. Dayco says never to try to solve belt issues with it.
 
+## What does a belt failure look like when it happens?
+
+Because one belt often drives several systems, a failure shows up in several ways at once. Know them so that you react quickly.
+
+- The battery or charging light comes on, because the alternator has stopped turning
+- The steering becomes heavy, if the power steering pump is belt-driven
+- The AC stops cooling
+- The temperature gauge climbs, if the water pump is on the same belt
+- A flapping or slapping sound from the engine bay just before it happens
+
+If you see the temperature rising, stop at once and switch off. Driving on with a failed belt can overheat the engine within minutes, as our guide on engine overheating explains.
+
+## Why does the squeal come and go with the weather?
+
+- **Cold mornings:** rubber is stiffer and grips less until it warms. A worn belt squeals for the first minute and then goes quiet.
+- **Wet weather and washing:** water on the belt acts as a lubricant. A healthy, tight belt sheds it quickly, while a worn one keeps slipping.
+- **Hot summer traffic:** the AC compressor takes the most power from the belt in this season, so a belt that is just about coping starts to slip.
+
+A noise that appears only in damp or cold weather is still a warning. It usually means the belt or tensioner is near the end of its life.
+
+## Is it the belt, or something else?
+
+A squeal is not always the belt. Other sources include a failing alternator bearing, a worn water pump bearing, a power steering pump that is low on fluid and a noisy AC compressor clutch. A mechanic can separate them in a few minutes. One method is to listen to each accessory with a mechanic's stethoscope while the engine runs, which is a workshop job and not one to try at home. If the noise follows the AC switch, the compressor is a suspect. If it follows the steering wheel at full lock, look at the power steering circuit and its fluid level.
+
+## What should you tell your mechanic?
+
+- When the noise happens: cold start, wet weather, AC on, full steering lock
+- Whether it goes away after a minute
+- The age or distance of the belt, if you know it
+- Any recent washing of the engine bay, an oil or coolant leak, or recent work near the belt
+- Any warning lights, heavy steering or temperature rise
+
+## Do older cars differ from newer ones?
+
+Many newer cars use a single ribbed belt with an automatic tensioner, so the belt does not need adjusting. Some older cars use separate V-belts for the alternator, the power steering and the AC, and these can be adjusted for tension. If your car is one of these, a squeal may be fixed by correct tension, but a cracked or glazed belt still needs replacement. Ask the mechanic which type your car has.
+
+## Do not confuse it with the timing belt
+
+The drive belt is on the outside of the engine and can be seen once the bonnet is open. The timing belt is inside a cover and keeps the valves in step with the pistons. A squeal almost always comes from the drive belt. Our guide on timing belts explains the other one and why it must be changed on schedule.
+
 ## How do Indian and hill roads affect the drive belt?
 
 Heat, dust and monsoon mud age belts faster, and a belt that works hard to drive the AC in summer traffic is first to complain. Water crossings and heavy rain can make a worn belt squeal until it dries. On a hill trip, the belt carries the alternator and AC through long climbs, and a failure there leaves you without power steering on a bend. Check the belt before a trip to Mussoorie or Chakrata, and replace it at the first sign of cracks.

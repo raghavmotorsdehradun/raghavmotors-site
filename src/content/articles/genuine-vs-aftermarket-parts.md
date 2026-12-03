@@ -8,11 +8,11 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A genuine part comes in the carmaker's own box and branding. OE or OES parts are made by the supplier that built the original part, often sold in the supplier's box. Aftermarket parts are made by other companies, and quality ranges from excellent to poor. The brand, the part number match and a proper bill matter more than the label alone."
 hero:
-  src: /articles/img/genuine-vs-aftermarket-parts-1200.webp
-  alt: "PLACEHOLDER"
-  credit: "PLACEHOLDER"
-  license: "PLACEHOLDER"
-  sourceUrl: "https://commons.wikimedia.org/"
+  src: /articles/img/brake-pads-wear-signs-1200.webp
+  alt: "Set of disc brake pads showing the friction material on their steel backing plates"
+  credit: "Treemonster86"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Performance_Disk_Brake_Pads.jpg"
 tags: ["genuine parts", "OEM", "OES", "aftermarket"]
 shopCategories: ["brake-pads", "oil-filters", "air-filters", "spark-plugs"]
 shopLink: "/request"

@@ -46,7 +46,7 @@ sources:
 
 You fill up the tank and notice that the car is covering fewer kilometres than it used to. It could be a slow decline over months, or a sudden drop after a service or a long trip. Either way, mileage is one of the earliest signs that something has changed.
 
-Fuel economy depends on three things: how the car is driven, the conditions it runs in and the condition of the car itself. The first two cost more mileage than most owners expect, and the third is where a workshop can help.
+Fuel economy depends on three things: how the car is driven, the conditions it runs in and the condition of the car itself. The first two reduce mileage more than most owners expect, and the third is where a workshop can help.
 
 This guide explains the real causes of poor mileage, what you can check yourself, whether you can keep driving and what the repair options are.
 
@@ -59,7 +59,7 @@ FuelEconomy.gov says aggressive driving (speeding, rapid acceleration, hard brak
 On maximum, AC can reduce mileage by roughly 5 to 25 per cent compared with not using it.
 
 ### Cold weather and short trips
-The engine runs less efficiently until it warms up, so short trips are costly.
+The engine runs less efficiently until it warms up, so short trips use more fuel per kilometre.
 
 ### Extra weight and speed
 Heavy loads reduce economy, and higher speeds raise aerodynamic drag.
@@ -93,7 +93,7 @@ A warning light can indicate a problem that reduces fuel economy, even as minor 
 
 ## Can you keep driving with poor mileage?
 
-Yes, in most cases. It is a cost problem, not a safety one, but it can be a symptom of something that will worsen, like a misfire or a clogged filter. If the car also hesitates, shakes or the check engine light flashes, stop and have it checked.
+Yes, in most cases. It is an efficiency problem, not a safety one, but it can be a symptom of something that will worsen, like a misfire or a clogged filter. If the car also hesitates, shakes or the check engine light flashes, stop and have it checked.
 
 ## How can you check it yourself?
 
@@ -108,7 +108,7 @@ Yes, in most cases. It is a cost problem, not a safety one, but it can be a symp
 
 ## Repair or replace: what are the options?
 
-- **Correct tyre pressure and alignment:** the cheapest improvement
+- **Correct tyre pressure and alignment:** the easiest improvement
 - **Replace the oil with the correct grade:** a small but real gain
 - **Replace worn spark plugs:** follow the manual
 - **Replace a clogged fuel filter:** especially if the car hesitates
@@ -117,6 +117,53 @@ Yes, in most cases. It is a cost problem, not a safety one, but it can be a symp
 - **Replace the air filter:** FuelEconomy.gov says on modern injected engines it does not raise mileage, but it can improve acceleration and protects the engine
 
 Fuel additives make big claims. The honest approach is to find the cause first.
+
+## How do you work out your real mileage?
+
+The trip computer is useful but can be off by a few per cent, so the tank-to-tank method is more reliable.
+
+1. Fill the tank until the pump clicks off the first time, ideally at the same pump each time. Note the odometer or reset the trip meter.
+2. Drive normally until you refuel.
+3. Fill up again the same way. Note the litres added and the distance covered.
+4. Divide the distance by the litres. Kilometres divided by litres gives km per litre.
+
+Do this over three or four tanks, and write the figures in a notebook or on your phone. One tank can mislead, because a long highway run or a week in traffic shifts the result. A steady drop over several tanks is the signal.
+
+For a CNG car, the same method gives km per kg. If you have a dual-fuel car, record petrol and CNG separately.
+
+## What other faults reduce mileage?
+
+- **Brakes that drag.** A caliper that does not release fully keeps the pads touching the disc. The wheel may feel hot after a drive, and you may notice a burning smell. Our guide on brake noise covers other signs.
+- **Wheel alignment.** A car that pulls to one side or wears the tyre edges unevenly is working harder. See our guides on alignment and on steering that pulls.
+- **A slipping clutch.** Engine revs rise without matching speed, particularly in high gear on a climb.
+- **A dirty air flow sensor or a failing oxygen sensor.** These upset the mixture, and the check engine light may come on.
+- **A thermostat stuck open.** The engine runs cool and uses more fuel. See the thermostat guide.
+
+## What driving habits help most in India?
+
+- **Anticipate speed breakers and traffic.** Easing off early and rolling through uses less fuel than braking hard and accelerating again.
+- **Use the highest sensible gear.** Lugging the engine in too high a gear is wasteful and hard on it, so use the gear where the engine pulls smoothly.
+- **Switch off at long stops.** A railway crossing or a long red light is a good place to switch off, if the car restarts easily and the battery is healthy.
+- **Keep steady speeds on highways.** Faster speeds raise drag, and mileage tends to drop at higher speeds.
+- **Combine short trips.** A warm engine is more efficient than several cold starts.
+
+## What does mileage look like on hill roads?
+
+Climbs use more fuel, and that is unavoidable. What you can control is the descent. Stay in gear, use engine braking and light braking, and do not coast in neutral. On many modern fuel-injected petrol engines, the computer cuts fuel when you lift off the throttle in gear, so a descent in gear can use little fuel, while coasting in neutral keeps the engine burning fuel at idle. It is also much safer, because brakes can overheat on a long descent, as our guide on hill driving explains.
+
+## Does the season matter?
+
+Yes. In summer, the AC and heavy traffic lower mileage. In the monsoon, wet roads, puddles and wipers add load, and in winter a cold engine uses more fuel until it warms up. Compare your mileage against the same season in earlier years, so you do not blame the car for what the weather is doing.
+
+## What should you tell your mechanic?
+
+- Your measured km per litre, and over how many tanks
+- When the drop started, and whether it followed a service, a repair or a fill-up at a different pump
+- How you use the car: city, highway, hills, AC use
+- Any warning lights, rough idle, hesitation or smells
+- Tyre pressures you run, and when the alignment was last checked
+
+A record like this saves the mechanic time and keeps you from paying for guesses.
 
 ## How do Indian roads and conditions affect mileage?
 

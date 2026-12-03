@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A car that jerks when accelerating usually has a misfire from worn spark plugs or a weak coil, a fuel delivery problem such as a clogged fuel filter or dirty injectors, or an air metering fault such as a clogged air filter or dirty MAF sensor. On a manual car, a worn clutch can cause judder as you pull away. Note whether the check engine light is on and have it scanned."
 hero:
   src: /articles/img/car-jerking-acceleration-1200.webp
-  alt: "Open engine bay of an old project car with the battery at the left and the engine in the middle"
-  credit: "bradleyolin"
+  alt: "A single spark plug lying on its side, showing the threaded body, ceramic insulator and electrode"
+  credit: "Razor512"
   license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/30863942@N00/533720157"
+  sourceUrl: "https://www.flickr.com/photos/13144581@N00/2819656917"
 tags: ["car jerking", "hesitation", "misfire", "spark plugs", "fuel filter"]
 shopCategories: ["spark-plugs", "ignition-coils", "air-filters", "fuel-filters"]
 related: ["car-pulling-low-power", "car-starts-then-dies", "clutch-problems", "dashboard-warning-lights"]
@@ -94,6 +94,10 @@ RAC explains that worn friction material, a pressure plate defect, or oil on the
 ### Gearbox or transmission faults
 On automatics, jerky shifts can come from low or contaminated fluid, or a control fault. RAC lists low or contaminated transmission fluid and a clogged catalytic converter among possible causes.
 
+## What if the car runs on CNG or diesel?
+
+Many Indian cars run on CNG, and some on diesel. A CNG car has extra parts that can cause hesitation, such as the gas filter, regulator and injectors, so tell the mechanic it is a CNG car and have it seen by someone who works on CNG fitments. Plug and filter intervals can differ from a petrol car, so follow your manual or the fitter's advice. A diesel has no spark plugs, so a jerking diesel points to the fuel filter, injectors, air supply or turbo instead.
+
 ## How can you narrow it down?
 
 1. Note when it happens: cold or hot, low speed or high, manual or automatic, only in some gears.
@@ -126,6 +130,14 @@ RAC notes that if the cause is as simple as spark plugs you may have the knowhow
 ## What should Indian and hill drivers know?
 
 Stop-start traffic, dust and heat clog air filters and foul plugs sooner than motorway use does, so do not stretch service intervals. Fuel quality varies, so if jerking starts straight after filling up, mention it. Monsoon damp can cause misfires from wet ignition leads and connectors, so check for moisture after driving through water. On a long hill climb the engine works hard, and a weak spark or restricted air or fuel shows up first there.
+
+## What should you tell the mechanic?
+
+- When it happens: cold or warm, low speed or high, every gear or only some
+- Whether the check engine light was on, and whether it flashed
+- When the plugs, air filter and fuel filter were last changed
+- Where you last filled up, and whether the car has been driven through water
+- Whether any accessory or CNG kit was fitted recently
 
 ## How can you prevent jerking?
 

@@ -109,6 +109,50 @@ A pump cannot be sensibly repaired at the seal. This is a workshop job, and it n
 
 Pumps work hardest in heavy traffic and on long climbs. A pump on its last legs may seem fine on a cool morning in the plains and fail on the way up to Mussoorie in the afternoon. If you hear a noise from the front of the engine or notice a small coolant loss, deal with it before a hill trip. Long gaps between coolant changes are a common reason for pump seals failing early.
 
+## What is the weep hole?
+
+Most water pumps have a small hole or slot near the shaft. A tiny amount of coolant can pass the seal when it starts to fail, and the weep hole lets it escape instead of reaching the bearing. A trace of dried coolant, often white, green or pink crust at that hole, is a clear sign that the seal is worn. A wet or dripping hole means the pump is on its way out. Look at it with a torch with the engine off and cold.
+
+## Which belt drives the pump on your car?
+
+It depends on the engine. On some, the water pump runs from the timing belt, and on others from the outer drive belt, and on a few engines it is turned by a chain. If you are not sure, the manual or a service centre can tell you from the engine code. A belt-driven pump on the timing belt is usually replaced with the belt kit, as our guide on timing belts explains. If it runs from the outer drive belt, a noisy pump and a squealing belt can look alike, so see the guide on drive belt squeal.
+
+## How do you tell a noisy pump from a noisy belt or alternator?
+
+Several bearings sit close together at the front of the engine. A mechanic can use a stethoscope to find which one is rough. As an owner, you can note these clues.
+
+- A noise that rises and falls with engine speed, and not with the AC or steering, can come from the pump, the alternator or an idler pulley.
+- A squeal that goes away after a minute may be the belt.
+- A growl together with a drip or a damp patch near the pump points to the pump.
+- A pulley that wobbles when you push it by hand with the engine off is a sign of a worn bearing.
+
+Do not push pulleys or move the belt while the engine is running.
+
+## What should you tell the mechanic?
+
+- When the gauge rises, and how fast
+- Any noise, and how it changes with revs
+- Where you see wet or crusty marks
+- How much coolant you have added, and how often
+- The distance and date of the last coolant and belt service
+
+## What should you do after the pump is replaced?
+
+A new pump needs the system to be refilled and bled so that air does not stay in the engine. Watch the temperature gauge on the first drives, and check the coolant level when the engine is cold after a day or two, topping up only with the type your car uses. If the gauge climbs or the level falls again, go back to the workshop at once. Keep the invoice and note the distance, since the pump and belt are best changed together on schedule.
+
+## Do plastic impellers fail?
+
+Some pumps use a plastic impeller. Over time and with old coolant, the vanes can wear or crack, so the pump may circulate less water even though it turns. This kind of failure gives no leak at all. The signs are overheating on climbs and in traffic with a full coolant level and a working fan. If the cooling system checks out otherwise, ask the mechanic to look at the pump.
+
+## What should you check before a hill trip?
+
+- The coolant level and colour, with the engine cold
+- Any damp or crusty marks near the front of the engine
+- Any new squeal or whine at start-up
+- The age of the coolant, and of the belts if the pump is driven by them
+
+A pump that is already weak is much more likely to fail on a long climb than on a short drive in town.
+
 ## How do you prevent water pump failure?
 
 - Check coolant level monthly
