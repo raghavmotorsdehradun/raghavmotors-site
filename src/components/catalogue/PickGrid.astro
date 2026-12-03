@@ -31,7 +31,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   {items.map((p) => (
     <li>
       <a class:list={['pick', { all: p.all, 'has-img': !p.badge && !!(p.img || p.artSlug), 'has-badge': !!p.badge, 'no-badge': anyBadge && !p.badge }]} href={p.href}>
-        {p.badge && (() => { const z = badgeSize(p.badge!, size === 'lg' ? 2.2 : 1.9); return (
+        {p.badge && (() => { const z = badgeSize(p.badge!, size === 'lg' ? 2.2 : 2.3); return (
           <span class="stage" style={`--bw:${z.w};--bh:${z.h}`}>
             <img class="badge" src={size === 'lg' ? p.badge!.src : p.badge!.srcSm} alt="" width={p.badge!.w} height={p.badge!.h} loading="lazy" decoding="async" />
           </span>
@@ -107,7 +107,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   }
   .pick .stage img.badge {
     position: relative; inset: auto; z-index: 1; display: block; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box));
-    max-width: none; object-fit: contain; transform-origin: 50% 80%;
+    max-width: 100%; object-fit: contain; transform-origin: 50% 80%;
     transition: transform 360ms var(--ease-out);
   }
   .lg .pick.has-badge { justify-content: flex-start; gap: 6px; padding-top: 10px; }
@@ -116,7 +116,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   .lg .pick.has-badge .meta { padding-right: 22px; }
   /* phones: badge above the name, so long names (Mercedes-Benz, Mitsubishi) keep the full width */
   .sm .pick.has-badge, .sm .pick.no-badge { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 34px auto auto; row-gap: 2px; align-content: center; }
-  .sm .pick.has-badge .stage { --box: 24px; width: 48px; height: 34px; justify-content: flex-start; }
+  .sm .pick.has-badge .stage { --box: 26px; width: auto; justify-self: start; height: 34px; justify-content: flex-start; }
   .sm .pick.has-badge .stage img.badge { margin-left: 2px; }
   .sm .pick.no-badge .name { grid-row: 2; }
   .sm .pick.no-badge .meta { grid-row: 3; }
@@ -161,7 +161,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .lg .pick.has-badge :global(.go) { bottom: 18px; }
     .sm .stage { --box: 30px; height: 44px; margin: 0; }
     .sm .pick.has-badge, .sm .pick.no-badge { grid-template-columns: 60px minmax(0, 1fr) auto; grid-template-rows: auto; column-gap: 10px; align-items: center; padding-left: 8px; }
-    .sm .pick.has-badge .stage { --box: 30px; width: auto; height: 44px; justify-content: center; }
+    .sm .pick.has-badge .stage { --box: 30px; width: auto; justify-self: stretch; height: 44px; justify-content: center; }
     .sm .pick.has-badge .stage img.badge { margin-left: 0; }
     .sm .pick.no-badge .name { grid-row: 1; grid-column: 2; }
     .sm .pick.no-badge .meta { grid-row: 1; grid-column: 3; }
