@@ -4,10 +4,10 @@ Verified = passed the script review, the separate visual review and the detail f
 
 | Brand | Live products | Verified photo | of which family photo | Photo rejected | No photo found |
 |---|---|---|---|---|---|
-| Gabriel | 1942 | 1318 | 1318 | 0 | 624 |
+| Gabriel | 1942 | 1918 | 1687 | 0 | 24 |
 | Auto Koi | 1263 | 23 | 0 | 65 | 1175 |
 | Optibelt | 820 | 820 | 820 | 0 | 0 |
-| Bosch | 789 | 557 | 554 | 220 | 12 |
+| Bosch | 789 | 638 | 635 | 139 | 12 |
 | Lumax | 743 | 26 | 0 | 666 | 51 |
 | Uno Minda | 731 | 591 | 23 | 40 | 100 |
 | ZIP | 709 | 567 | 2 | 10 | 132 |
@@ -32,7 +32,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Champion | 16 | 16 | 16 | 0 | 0 |
 | Delphi | 12 | 0 | 0 | 10 | 2 |
-| **Total** | 9561 | 5104 | 3434 | 1648 | 2809 |
+| **Total** | 9561 | 5785 | 3884 | 1567 | 2209 |
 
 ## Why photos were rejected (products affected)
 
@@ -40,7 +40,7 @@ Verified = passed the script review, the separate visual review and the detail f
 |---|---|---|
 | Lumax | low resolution source | 563 |
 | TVS Girling | visual review | 394 |
-| Bosch | visual review | 220 |
+| Bosch | visual review | 139 |
 | Auto Koi | low resolution source | 63 |
 | Lumax | script review | 62 |
 | Exide | low resolution source | 61 |
