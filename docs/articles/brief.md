@@ -121,3 +121,16 @@ Main-site pages for `shopLink`: /jump-start, /services/car-service,
 - Check your frontmatter against the schema as you go; when the developer's pages exist, `npx astro
   check` and `npm run build` will validate it.
 - Report at the end: list of slugs done, any article you could not source well, any image reused.
+
+## Style reference (added 3 Dec, owner's request: use Boodmo's guides as a reference for language, build and topics, never copy)
+Notes from reading Boodmo's recent guides in the owner's browser (structure only; writers do not open boodmo.com):
+- Headings are the questions people type into Google: "What causes a clicking noise when turning?",
+  "Can you drive with a bad CV joint?", "How to check a CV joint", "X vs Y". Use this style for `##`.
+- Intro is 3 short paragraphs: the symptom in plain words, what the part does, then one line
+  "This guide explains ...".
+- Every troubleshooting article has: a comparison table (symptom / when it happens / likely cause),
+  a "Can you keep driving?" section with a clear answer, and "repair vs replace" options
+  (e.g. boot only, joint only, full axle). Causes are `###` sub-headings with 2 to 4 lines each.
+- Lists are short bullet points of 1 line each; no walls of text. 1,200 to 2,000 words is fine.
+- FAQ: 5 or 6 questions phrased exactly as people search.
+- We skip their cost sections entirely (no prices on our site).
