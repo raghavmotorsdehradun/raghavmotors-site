@@ -35,7 +35,22 @@ const carKey = car ? modelKey(makes, car.make, car.model) : null;
 // "swift brake pads": the search already favours Swift parts; remember Swift as the visitor's car too.
 const namedId = !car && q && data.carInQuery ? data.carInQuery(q) : null;
 const named = namedId ? makes.flatMap((make) => make.models.filter((m) => m.id === namedId).map((model) => ({ make, model })))[0] ?? null : null;
-const hasQuery = q.length > 0 || !!(cat || picked.length || car || sizes.length);
+// Only a car typed ("swift", "maruti swift", "hyundai"): its own page, with its parts by category, beats a
+// flat list of every part linked to it. Words with the car ("swift brake pad") stay a search.
+const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const onlyFilters = !sp.get('category') && !sp.get('brand') && !sp.get('model') && !sp.get('size') && !sp.get('page');
+if (q && onlyFilters) {
+  const nq = words(q);
+  const squash = (s: string) => s.replace(/ /g, '');
+  if (named) {
+    const makeWords = new Set([...words(named.make.name).split(' '), 'maruti', 'suzuki', 'vw', 'mercedes', 'benz']);
+    const left = nq.split(' ').filter((w) => !makeWords.has(w)).join(' ');
+    if (left && squash(left) === squash(words(named.model.name))) return Astro.redirect(routes.model(named.make.slug, named.model.slug), 302);
+  }
+  const make = makes.find((m) => m.models.length > 0 && (words(m.name) === nq || (nq.length > 3 && words(m.name).split(' ').includes(nq))));
+  if (make) return Astro.redirect(routes.make(make.slug), 302);
+}
+const hasQuery = q.length > 0 ||!!(cat || picked.length || car || sizes.length);
 
 const base = { q, categoryId: cat?.id ?? null, brandIds: picked.map((b) => b.id), modelId: car?.model.id ?? null, sizes };
 const [res, facets] = hasQuery && !badFilter
