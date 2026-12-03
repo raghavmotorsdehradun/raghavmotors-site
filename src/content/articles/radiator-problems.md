@@ -1,0 +1,124 @@
+---
+title: "Radiator problems: leaks, blockages and the cooling fan"
+description: "How a car radiator and its cooling fan work, the signs of a leaking or clogged radiator, a failed fan or bad cap, and what to check before the engine overheats."
+topic: cooling
+type: troubleshooting
+published: 2026-12-03
+featured: false
+difficulty: "Basic tools"
+quickAnswer: "A leaking, blocked or poorly cooled radiator shows as coolant loss, a temperature gauge that climbs in traffic, steam, or a fan that does not run when it should. Check the coolant level when cold, look for leaks and a blocked front grille or fins, and check the fan fuse. Radiator repair and replacement is a workshop job."
+hero:
+  src: /articles/img/radiator-problems-1200.webp
+  alt: "A car radiator seen in an engine bay"
+  credit: "stilltheone1"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/39031752@N08/3783275511"
+tags: ["radiator", "cooling fan", "coolant leak", "overheating"]
+shopCategories: ["coolant", "relays-switches-fuses", "sensors"]
+related: ["engine-overheating", "thermostat-stuck", "coolant-guide", "water-pump-failure"]
+faq:
+  - q: "Can a radiator be repaired or must it be replaced?"
+    a: "Small leaks in some radiators can be repaired by a specialist, but a corroded or badly clogged radiator is normally replaced. A workshop can pressure-test it and tell you which."
+  - q: "Why does my fan run after I switch off?"
+    a: "On many cars the fan runs for a short while after a hot journey, in hot weather or with the AC on. If it runs when the engine is cold, or never runs, there may be a fault."
+  - q: "Do radiator sealers work?"
+    a: "They are at best a temporary measure for a very small leak and can block narrow passages. A proper repair or replacement is the real answer."
+  - q: "How often should the radiator be flushed?"
+    a: "Follow the coolant change interval in your manual. Old coolant is the main cause of internal corrosion and blockage."
+  - q: "Why is my radiator losing coolant but I see no leak?"
+    a: "The leak may be small and evaporating on hot parts, or internal, for example a head gasket. A pressure test at a workshop finds both."
+  - q: "What does it mean if the radiator fan runs all the time?"
+    a: "On a hot day or with the AC on it can be normal. If it runs when the engine is cold, a stuck thermostat, a relay fault or a faulty temperature sensor are possible causes."
+sources:
+  - title: "Common radiator and cooling system problems"
+    publisher: "Cars.com"
+    url: "https://www.cars.com/articles/common-radiator-and-cooling-system-problems-1420680329413"
+  - title: "How to check your car's cooling fan"
+    publisher: "The AA"
+    url: "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-cars-cooling-fan"
+  - title: "What should I do if my car is overheating?"
+    publisher: "RAC"
+    url: "https://www.rac.co.uk/drive/advice/car-maintenance/car-overheating"
+---
+
+The temperature needle creeps up in traffic, or the coolant tank keeps needing a top-up, or there is a green or pink stain under the front of the car. All of these can point to the radiator or the fan behind it.
+
+The radiator is the car's heat exchanger. Hot coolant flows through thin tubes and fins, and air passing through carries the heat away. At speed, airflow through the grille is enough. In traffic, a cooling fan pulls air through instead.
+
+This guide explains the signs of a leaking or blocked radiator and a faulty fan, what to check yourself, whether you can keep driving and what the repair options are.
+
+## What are the signs of radiator trouble?
+
+- Temperature gauge climbing in traffic or on hills, or a warning light
+- Coolant level falling, or frequent top-ups
+- Puddles of green, pink, yellow or orange fluid at the front, with a sweet smell
+- Steam from under the bonnet
+- Rust, crusty deposits, wet spots or bent fins on the radiator
+- A fan that never runs, runs constantly or is loud
+
+## Symptom, timing and likely cause
+
+| Symptom | When it happens | Likely cause |
+|---|---|---|
+| Overheats only in traffic or idle | Slow-moving | Fan, relay, fuse or sensor fault, blocked fins |
+| Overheats at speed | Highway, climbs | Internal blockage, low coolant, weak flow |
+| Coolant level falls | Over days | Leak at radiator, hose or pump |
+| Boils over, cap hissing | After a hot run | Weak radiator cap, overheating |
+| Fan runs when engine is cold | Cold start | Stuck thermostat, relay or sensor |
+| Heater blows cold | While gauge is high | Very low coolant |
+
+## What causes radiator and cooling fan problems?
+
+### Leaks
+Cars.com lists the radiator, hoses, engine block, water pump and heater hoses as sources of coolant loss.
+
+### Failed cooling fan
+The fan motor, relay, fuse, temperature sensor or wiring may fail. The AA says to check the coolant, the fuse and for leaks, then leave relay, sensor and wiring checks to a mechanic.
+
+### Blocked radiator
+Dirt, leaves, insects or plastic outside, or deposits inside from old coolant, reduce cooling.
+
+### Weak radiator cap
+It stops holding pressure, so coolant boils at a lower temperature.
+
+### Other causes upstream
+A thermostat stuck closed, a failed water pump or a slipping belt can mimic a radiator fault.
+
+## Can you keep driving with a radiator problem?
+
+Not if the engine is overheating. RAC says not to keep driving an overheating car, since lasting damage can follow, and Cars.com lists warped cylinder heads among the risks. If the gauge is normal and you have only a small, slow coolant loss, a short drive with the tank topped up (cold engine, right mix) to a workshop is reasonable. Watch the gauge the whole way.
+
+## How can you check it yourself?
+
+1. Check coolant level with the engine cold, between the marks.
+2. Look at the radiator through the grille and from below with a torch for wet patches, rust, deposits and bent fins.
+3. Check the front for dirt, leaves, insects and plastic.
+4. Look at hoses for cracks and bulges (never squeeze hot hoses).
+5. On a warm engine with the AC on, the fan should come on at some point.
+
+> **Safety:** Never remove the radiator or tank cap on a hot engine. Steam and scalding coolant cause severe burns. Do not pour cold water into a hot engine.
+
+## Repair or replace: what are the options?
+
+- **Clean the radiator exterior and top up with the right coolant:** for dirt and a small level drop
+- **Replace hoses, clamps or the cap:** common and simple
+- **Repair a small radiator leak:** some radiators can be repaired by a specialist after testing
+- **Replace the radiator:** for corrosion, bad blockage or major leaks
+- **Replace fan motor, relay or sensor:** after diagnosis
+- **Flush and refill:** to remove old coolant and deposits
+
+Radiator sealer products are at best temporary and can clog narrow passages. A proper repair is the real answer.
+
+## How do radiator problems appear on Indian and hill roads?
+
+Dust clogs the fins, summer heat adds load, and long hours in traffic need the fan to work well. On the road to Mussoorie a steady slow climb means little airflow and heavy load, which is where a weak fan or partly blocked radiator shows. Check coolant before any hill trip. If it overheats, pull over at the first wide spot, switch off, put on the hazards and wait. Do not open the cap.
+
+## How do you prevent radiator problems?
+
+- Change coolant on schedule with the type your manual specifies
+- Keep the front of the radiator clear of debris
+- Check hoses and clamps at each service
+- Have an old cap tested
+- Treat frequent top-ups as a sign of a leak
+
+If you are in Dehradun, we can help match a radiator cap, hose or coolant to your car.
