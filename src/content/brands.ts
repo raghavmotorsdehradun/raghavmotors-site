@@ -49,7 +49,16 @@ export const brandLogos: readonly BrandLogo[] = [
  * Brands with a logo file that are not (yet) in the ticker, or that borrow another brand's file
  * (Amaron Hi-Life, Amaron's fluids line, shows the Amaron logo until it has its own).
  */
-const extraLogos: readonly BrandLogo[] = [];
+const extraLogos: readonly BrandLogo[] = [
+  // 3 Dec 2026, from each brand's own site. Auto Koi's navy and TVS Girling's navy tagline are
+  // swapped to off-white so they read on black; Galio's black lettering likewise.
+  { name: 'ZIP', slug: 'zip', aspect: 1.175, scale: 1.45 },
+  { name: 'TVS Girling', slug: 'tvs-girling', aspect: 4.156, scale: 1.1 },
+  { name: 'Auto Koi', slug: 'auto-koi', aspect: 2.031, scale: 1.35 },
+  { name: 'Galio', slug: 'galio', aspect: 1.556, scale: 1.6 },
+  { name: 'Optibelt', slug: 'optibelt', aspect: 1.812, scale: 1.6 },
+  { name: 'Servo', slug: 'servo', aspect: 3.188, scale: 1.0 },
+];
 const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
 
 /** Logo for a brand slug (for /brands and schema): file name in public/brands/ plus sizing. */
