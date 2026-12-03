@@ -22,7 +22,34 @@ HOLD_ASSETS = {"70380fb55644",                      # Bosch wiper with a leftove
                "7cac8bc7d774"}                      # Liqui Moly ghosted double image
 
 
+# Photo held back from some products only (the photo does not show that product): unify/review/image-holds.jsonl,
+# one JSON object per line: {"asset": "<12-hex asset id>", "products": ["<product id>", ...] or "all", "reason": "...", "source": "..."}
+# A held photo is skipped for those products; the next verified photo (often the family photo) is used instead.
+def load_image_holds() -> dict[str, set | str]:
+    f = CAT / "unify" / "review" / "image-holds.jsonl"
+    out: dict[str, set | str] = {}
+    if not f.exists():
+        return out
+    for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("//"):
+            continue
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"image-holds.jsonl:{n}: bad JSON ({e})")
+        a, ps = r.get("asset"), r.get("products")
+        if not a or not ps or not r.get("reason"):
+            raise SystemExit(f"image-holds.jsonl:{n}: needs asset, products and reason")
+        if ps == "all" or out.get(a) == "all":
+            out[a] = "all"
+        else:
+            out.setdefault(a, set()).update(ps)
+    return out
+
+
 def run():
+    holds = load_image_holds()
     d = json.loads((CAT / "out" / "catalogue.json").read_text(encoding="utf-8"))
     models, midx = [], {}
     makes = []
@@ -59,6 +86,9 @@ def run():
             e = manifest.get(k)
             if isinstance(e, dict) and e.get("verified") and e.get("images"):
                 for im in e["images"]:
+                    h = holds.get(im.get("asset"))
+                    if h == "all" or (h and p["id"] in h):
+                        continue
                     if im.get("verified", True) and im.get("full") and im.get("thumb") and im.get("asset") not in HOLD_ASSETS:
                         return [url(im["full"]), url(im["thumb"]), 1 if (im.get("scope") or e.get("scope")) == "family" else 0]
         return None

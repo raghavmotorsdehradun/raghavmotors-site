@@ -109,19 +109,20 @@ export const reviewExcerpts: readonly ReviewExcerpt[] = [
  * shows "14 Nov" without a year. Left out on purpose: the template-like ones about buying a
  * vehicle, mileage, interiors or insurance cover (wrong for a parts shop), one comparing with
  * "other shops", and repeats. Sunil Madan's is an exact fragment (it goes on about insurance).
+ * Kuldeep Naithani's (5 stars) was taken out on 3 Dec 2026: it says the shop gives a warranty on its
+ * products, which the owner has not confirmed (same rule as the Google picks: no unconfirmed facts).
  */
 export const justdialExcerpts: readonly ReviewExcerpt[] = [
   { topic: 'battery', source: 'justdial', name: "Rishu Kanojia", quote: "I bought a car battery from Raghav Motors they were very quick and fast they installed car battery less than the market prices and had the best experience for my car keep up the good work" },
   { topic: 'battery', source: 'justdial', name: "Kallu Padwala", quote: "Great shop with variety of amaron and Exide battery at this shop great owner and service and home service also available" },
   { topic: 'parts', source: 'justdial', name: "Sunil Madan", quote: "I recently had an excellent experience at Raghav Motors! The knowledgeable staff guided me through the selection process, ensuring I found the perfect vehicle parts. Booking was quick and hassle-free, plus they offer genuine parts at reasonable prices." },
   { topic: 'battery', source: 'justdial', name: "Pankaj Chamola", quote: "Best car battery shop all over dehradun at best prices in dehradun" },
-  { topic: 'parts', source: 'justdial', name: "Kuldeep Naithani", quote: "I had a great experience with Raghav Motors, a vehicle products company. They offer top-grade products that are very high quality. I was happy to learn that they provide a warranty for their products, which shows they care about customer satisfaction. Overall, my interaction with Raghav Motors was excellent. I felt confident in their products and appreciated the good service they provided." },
 ];
 
 /** Google and Justdial mixed for the scrolling row (owner, 3 Dec 2026: battery and jump-start
  *  reviews were coming one after another). Battery and rescue (breakdown, night help, jump start)
  *  reviews take turns with each other and are spread evenly between the rest; the rest rotate
- *  through service, parts, accessories, staff and delivery. Within a topic, the Justdial cards are
+ *  through parts, service, delivery, accessories and staff. Within a topic, the Justdial cards are
  *  spread between the Google ones; otherwise the order listed above is kept. Nothing is dropped. */
 export const mixedReviews: readonly ReviewExcerpt[] = (() => {
   // Spreads the Justdial cards of one topic evenly between its Google cards, so the sources keep taking turns.
@@ -146,7 +147,8 @@ export const mixedReviews: readonly ReviewExcerpt[] = (() => {
     return out;
   };
   const hot = roundRobin([queue('battery'), queue('rescue')]);
-  const rest = roundRobin((['service', 'parts', 'accessories', 'staff', 'delivery'] as const).map(queue));
+  // Parts first (3 Dec 2026, marketing review): the first card a visitor reads is about buying parts.
+  const rest = roundRobin((['parts', 'service', 'delivery', 'accessories', 'staff'] as const).map(queue));
   if (!hot.length) return rest;
   const step = rest.length / hot.length;
   const out: ReviewExcerpt[] = [];

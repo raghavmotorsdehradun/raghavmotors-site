@@ -23,6 +23,7 @@ import MyCar from '../../components/car/MyCar.astro';
 import { getData } from '../../lib/data';
 import { imageUrl } from '../../lib/config';
 import { routes } from '../../lib/routes';
+import { contextMessage } from '../../components/product/wa';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import Faq from '../../components/seo/Faq.astro';
 import { categoryCopy, faqPage } from '../../content/seo-copy';
@@ -162,8 +163,10 @@ const countPart = !filtered && total ? ` ${total.toLocaleString('en-IN')} ${tota
 const desc = (page > 1 ? `Page ${page}. ` : '') + (copy
   ? copy.intro
   : `${category.name}${parent ? ` (${parent.name})` : ''}${brandText} at Raghav Motors, Rajpur Road, Dehradun.${countPart} See which cars each part fits, then ask on WhatsApp.`);
+// Header and bottom-bar WhatsApp: the shop hears which category (and car) the visitor was looking at.
+const barText = contextMessage({ what: category.name, car: car ? carName(car) : null });
 ---
-<Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered}
+<Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered} barText={barText}
   path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
   <PageBand title={category.name} crumbs={crumbs} art={art} />
   <Steps label="Category steps" steps={steps} />

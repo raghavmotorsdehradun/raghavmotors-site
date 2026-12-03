@@ -327,14 +327,36 @@ function correctQuery(q: string): string | null {
 /** True when the text has a letter or digit; "%", emoji, "\\" and the like search for nothing. */
 const searchable = (q: string) => norm(q) !== '';
 
+/* Recent results, per isolate. A listing page asks for the same set several times (the list itself,
+ * then the facets with one filter left out each, which are often the same query), and popular pages
+ * are asked again by the next visitor; each fresh search scans and sorts every product. Results are
+ * shared, read-only arrays; the cache is emptied whenever the shop's changes are applied. */
+const SEARCH_MEMO_MAX = 48;
+/** The home page's automatic featured pick, by limit (see getFeatured). Emptied with searchMemo. */
+const autoFeatured = new Map<number, P[]>();
+const searchMemo = new Map<string, P[]>();
+const memoKey = (query: ProductQuery, q: string): string => {
+  const brands = query.brandIds?.length ? query.brandIds : query.brandId ? [query.brandId] : [];
+  return JSON.stringify([q, query.categoryId ?? '', query.modelId ?? '', [...brands].sort(), [...(query.sizes ?? [])].sort()]);
+};
+
 function search(query: ProductQuery): P[] {
   const q = (query.q ?? '').trim();
   if (q && !searchable(q)) return [];
-  const rows = runSearch(query, q);
+  const key = memoKey(query, q);
+  const hit = searchMemo.get(key);
+  if (hit) {
+    searchMemo.delete(key); // keep recently used entries last
+    searchMemo.set(key, hit);
+    return hit;
+  }
+  let rows = runSearch(query, q);
   if (rows.length === 0 && q) {
     const fixed = correctQuery(q);
-    if (fixed) return runSearch(query, fixed);
+    if (fixed) rows = runSearch(query, fixed);
   }
+  if (searchMemo.size >= SEARCH_MEMO_MAX) searchMemo.delete(searchMemo.keys().next().value!);
+  searchMemo.set(key, rows);
   return rows;
 }
 
@@ -585,6 +607,8 @@ function applyOverlay(ov: Overlay): void {
 
   featuredIds = ov.featured;
   VOCAB = null;
+  searchMemo.clear();
+  autoFeatured.clear();
   buildKind();
   appliedVersion = ov.version;
   if (import.meta.env.DEV) console.debug(`[overlay] applied v${ov.version}: ${changed.length} changed/new products in ${(performance.now() - t0).toFixed(1)} ms`);
@@ -657,6 +681,10 @@ function createBaseSource(): DataSource {
         if (picked.length) return picked.slice(0, limit).map(summary);
       }
       limit = Math.min(limit, 4); // the automatic pick is four products
+      // Scanning every product per category is the costliest step of a home render (~3 ms of CPU),
+      // and the answer only changes with the catalogue: worked out once per isolate and overlay.
+      const memo = autoFeatured.get(limit);
+      if (memo) return memo.map(summary);
       // One item from each category, and only items with their own verified photo (never a
       // drawing or a shared family photo), so the home page shows real products. Categories that
       // read well as a photo come first; within one, the item linked to the most cars wins.
@@ -670,6 +698,7 @@ function createBaseSource(): DataSource {
         if (hit) out.push(hit);
         if (out.length >= limit) break;
       }
+      autoFeatured.set(limit, out);
       return out.map(summary);
     },
     async listProducts(query: ProductQuery) {

@@ -87,6 +87,9 @@ const alt = altPhone(settings);
   .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 20px; }
   .intro { display: flex; flex-direction: column; gap: 14px; }
   .intro .eyebrow { margin-top: 4px; }
+  /* rhythm: title, then a clear step to the actions, then a larger one to the story (UI review 3 Dec 2026) */
+  .intro .t-page { margin-bottom: 6px; }
+  .actions + .about { margin-top: 12px; }
   .about { display: flex; flex-direction: column; gap: 10px; max-width: 60ch; line-height: 1.55; color: var(--text-2); font-size: 15px; }
   .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 460px; }
   @media (max-width: 359px) { .actions { grid-template-columns: minmax(0, 1fr); } }

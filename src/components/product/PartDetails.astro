@@ -129,7 +129,8 @@ const first = tabs[0]?.id;
   }
   .tab[aria-selected='true'] .n { border-color: var(--accent-line); color: var(--text); }
 
-  .panel { padding-top: 20px; }
+  /* tab panels sit on the page: undo the global .panel depth utility (base.css), which shares the name */
+  .panel { padding-top: 20px; background: none; box-shadow: none; }
   .panel[hidden] { padding: 0; min-height: 0; }
   .panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .desc { line-height: var(--lh-body); color: var(--text-2); max-width: 62ch; overflow-wrap: anywhere; margin: 0 0 24px; }
