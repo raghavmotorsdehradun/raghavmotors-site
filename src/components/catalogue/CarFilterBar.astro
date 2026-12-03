@@ -59,7 +59,8 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
   /* the words give way to the car, never the other way round: "Only for my Swift" always names the model */
   .pill .txt b, .pill .txt :global(b) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   /* "Only for my" (built by car-pill.ts, hence :global) shrinks first, so a 320px phone still shows "Only for… Omni" */
-  .pill .txt :global(.w) { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pill .txt :global(.w) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pill .txt :global(.w + b) { flex: 0 0 auto; max-width: 100%; }
   .pill b { font-weight: 600; }
   /* the car pill, when a car is chosen: same active rule as the chips */
   .pill.on { border-color: var(--accent); color: var(--text); background: rgba(212, 245, 66, 0.06); }
