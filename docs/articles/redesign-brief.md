@@ -64,3 +64,14 @@ work conservatively, no wasted runs.
 - Graphics: public/cat-art/*.svg via src/lib/category-art.ts (73 realistic part drawings; lit stage
   like the category PageBand), components/home/DiscArt.astro.
 - Depth tokens: --grad-panel, --grad-raised, --lit, --glow-lime, --tint-lime, --shadow-* in tokens.css.
+
+## Main site: small guide pointers (owner, 21:38 UTC)
+Footer link and home carousel already exist (keep the carousel towards the end of the home page,
+with "View all guides"). Add small, quiet guide pointers on other main-site pages where useful, all
+opening in a new tab:
+- Category and type pages: "Guides for <category>" row of 2 to 3 article links matched by the
+  articles' shopCategories (and topic art mapping).
+- Product pages: one line "Read: <article title>" for the best-matching guide.
+- /jump-start, /services/*, /delivery or /request where a guide clearly helps (e.g. how-to-jump-start-car,
+  car-wont-start, car-service-schedule-explained, find-right-part-number).
+Keep them small; never compete with the WhatsApp/Call actions.
