@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Poor mileage is most often caused by how and where the car is driven, low tyre pressure, heavy loads, AC use and short trips. If mileage has dropped suddenly, check tyre pressure and the fuel cap, then have a scan done for sensor faults, worn spark plugs or a restricted fuel filter."
 hero:
   src: /articles/img/poor-fuel-mileage-1200.webp
-  alt: "A fuel pump at a petrol station"
-  credit: "Steve Snodgrass"
+  alt: "Close view of a car fuel gauge with its petrol pump symbol, needle just below half"
+  credit: "Ivan Radic"
   license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/10710442@N08/6625148339"
+  sourceUrl: "https://www.flickr.com/photos/26344495@N05/49007426252"
 tags: ["fuel economy", "mileage", "tyre pressure", "driving habits", "oxygen sensor"]
 shopCategories: ["spark-plugs", "fuel-filters", "engine-oil", "sensors"]
 related: ["tyre-pressure-guide", "spark-plugs-guide", "fuel-filter-symptoms", "check-engine-light"]

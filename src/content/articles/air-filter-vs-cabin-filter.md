@@ -49,7 +49,7 @@ sources:
 
 A car has two air filters, and people often mix them up. One protects the engine from dust, and the other protects you from dust, pollen and exhaust fumes. Neglect either and you notice, but in very different ways.
 
-The engine air filter sits in a housing under the bonnet and cleans the air before it reaches the engine. The cabin filter sits behind the glovebox or under the dashboard and cleans the air that comes through the vents. Both are cheap parts that quietly collect a lot of dirt, especially on Indian roads.
+The engine air filter sits in a housing under the bonnet and cleans the air before it reaches the engine. The cabin filter sits behind the glovebox or under the dashboard and cleans the air that comes through the vents. Both are small parts that quietly collect a lot of dirt, especially on Indian roads.
 
 This guide explains what each filter does, the signs of a clogged one, how to check them and how often to replace them.
 

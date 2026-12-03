@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "An AC refill replaces refrigerant that has slowly escaped. Some loss over the years is normal, and many makers suggest a regas about every 2 years. If the gas runs low again within a season, there is a leak that should be found and repaired, because refilling alone does not fix it."
 hero:
   src: /articles/img/ac-gas-refill-1200.webp
-  alt: "Air conditioning and vent controls on a car dashboard"
-  credit: "Dan Bock"
+  alt: "Pair of blue and red manifold gauges used by technicians to check refrigerant pressure"
+  credit: "Phyxter Home Services"
   license: "CC BY 2.0"
-  sourceUrl: "https://www.flickr.com/photos/91828644@N00/2779905578"
+  sourceUrl: "https://www.flickr.com/photos/193473686@N05/51323310625"
 tags: ["AC gas", "refrigerant", "regas", "AC leak", "compressor"]
 shopCategories: ["cabin-filters", "gadgets-tools"]
 related: ["car-ac-not-cooling", "ac-bad-smell", "air-filter-vs-cabin-filter", "summer-car-care-heat"]
