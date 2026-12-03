@@ -6,6 +6,7 @@
  */
 import Base from '../../layouts/Base.astro';
 import AskPanel from '../../components/services/AskPanel.astro';
+import ServicePhoto from '../../components/services/ServicePhoto.astro';
 import ServiceTiles, { type ServiceTile } from '../../components/services/ServiceTiles.astro';
 import { serviceIcon } from '../../components/services/ServiceIcon.astro';
 import { getData } from '../../lib/data';
@@ -37,6 +38,7 @@ const description = clip(`Car service, denting and painting, battery change, roa
     </div>
 
     <div class="wrap body" data-enter>
+      <ServicePhoto class="band-photo" name="workshop" alt="A mechanic rebuilding a car engine in a workshop" ratio="16 / 10" position="50% 25%" eager />
       <ServiceTiles items={tiles} />
       <div class="ask">
         <AskPanel settings={settings} message={GENERAL_MESSAGE} n={0} title="Ask us about your car" wide />
@@ -58,5 +60,6 @@ const description = clip(`Car service, denting and painting, battery change, roa
     .head { padding-block: 36px 0; gap: 14px; }
     .lead { font-size: 18px; }
     .body { padding-block: 28px 72px; gap: 32px; }
+    .body > :global(.sphoto.band-photo) { aspect-ratio: 21 / 8; }
   }
 </style>

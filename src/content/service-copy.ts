@@ -23,6 +23,8 @@ export interface ServiceCopy {
   points: string[];
   /** One or two plain sentences on how to ask. */
   how: string;
+  /** Photo: public/photos/<photo>-{720,1200}.webp (Pexels, see CREDITS.txt) and its alt text. */
+  photo: { name: string; alt: string; position?: string };
   /** Related category slugs (regex on the real catalogue slugs) and brand slugs. */
   categories: RegExp[];
   brands: string[];
@@ -40,6 +42,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Regular servicing for your car in Dehradun: engine oil, filters and brakes.',
     points: ['Engine oil and oil filter change', 'Air and cabin filter change', 'Brake pads and brake check', 'Regular service when it is due'],
     how: "Tell us your car's make, model and year, and what it needs. We'll take it from there.",
+    photo: { name: 'car-service', alt: 'A mechanic working under the bonnet of a car', position: '50% 30%' },
     categories: [/oil/, /filter/, /^brakes?$/],
     brands: [],
     faqs: [
@@ -55,6 +58,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Dent repair and paintwork for cars in Dehradun, after a scrape, a knock or a small accident.',
     points: ['Dents in doors, bonnet and panels', 'Scratches and scrapes', 'Paint touch-ups and panel painting'],
     how: "Send a few photos of the damage on WhatsApp with your car's make, model and year. It's the quickest way for us to see what it needs.",
+    photo: { name: 'denting-painting', alt: 'A dent being worked out of a car door panel' },
     categories: [],
     brands: [],
     faqs: [
@@ -70,6 +74,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Amaron and Exide car batteries in Dehradun, changed for you.',
     points: ['Amaron and Exide batteries', 'The right battery for your car and engine', 'Changed for you', "Jump start if your car won't start, 24x7"],
     how: "Not sure which battery fits? Send us your car's make, model and year and we'll tell you.",
+    photo: { name: 'battery-replacement', alt: 'A car battery in the engine bay' },
     categories: [/batter/],
     brands: ['amaron', 'exide'],
     jump: true,
@@ -86,6 +91,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Car stuck on the road in Dehradun? We send a mechanic with the parts it needs.',
     points: ['A mechanic comes to your car', 'The parts it needs, brought along', 'Jump start if the battery is flat, 24x7', 'Help on call or WhatsApp, 24x7'],
     how: 'Call or WhatsApp us with your car and where you are. A location pin helps us find you faster.',
+    photo: { name: 'roadside-help', alt: 'A car on a quiet road through green hills' },
     categories: [],
     brands: [],
     jump: true,
