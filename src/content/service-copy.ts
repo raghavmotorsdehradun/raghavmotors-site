@@ -42,7 +42,7 @@ export const serviceCopy: ServiceCopy[] = [
     lead: 'Regular servicing for your car in Dehradun: engine oil, filters and brakes.',
     points: ['Engine oil and oil filter change', 'Air and cabin filter change', 'Brake pads and brake check', 'Regular service when it is due'],
     how: "Tell us your car's make, model and year, and what it needs. We'll take it from there.",
-    photo: { name: 'car-service', alt: 'A mechanic working under the bonnet of a car', position: '50% 30%' },
+    photo: { name: 'car-service', alt: 'A mechanic checking the brakes of a car on a lift', position: '50% 45%' },
     categories: [/oil/, /filter/, /^brakes?$/],
     brands: [],
     faqs: [
