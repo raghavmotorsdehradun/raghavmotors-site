@@ -217,11 +217,11 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
     /* home (large): title on the left, the two scores as tiles filling the rest of the row (owner,
        3 Dec 2026: the scores sat in a small block on the left with the right side empty) */
-    .is-large .grv-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); align-items: stretch; gap: 32px; }
-    .is-large .grv-title { align-self: center; }
-    .is-large .grv-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+    .is-large .grv-title { align-self: flex-end; }
+    .is-large .grv-scores { grid-template-columns: repeat(2, max-content); gap: 24px 64px; width: auto; }
     .is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
-      gap: 12px; padding: 4px 0 0 24px; border-left: 2px solid var(--accent-line); }
+      gap: 10px; }
     .is-large .grv-brand { grid-area: brand; }
     .is-large .grv-line { grid-area: line; }
     .is-large .grv-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 4px 24px; }

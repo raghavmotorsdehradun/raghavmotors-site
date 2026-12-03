@@ -82,7 +82,6 @@ for (const x of services) {
   description={`Car parts, accessories and batteries on Rajpur Road, Dilaram Bazaar, Dehradun. ${story.short} ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />
-  <FindByCar />
 
   {banner && (
     banner.href ? (
@@ -101,7 +100,6 @@ for (const x of services) {
     )
   )}
 
-  <div class="grv-home"><GoogleReviews variant="compact" large /></div>
 
   {cats.length > 0 && (
     <section class="wrap hs cv" data-reveal data-fx-echo="rtl" aria-labelledby="h-cat">
@@ -125,6 +123,10 @@ for (const x of services) {
       <a class="row-link all-cats" href={routes.categories}>All categories <Icon name="arrow-right" size={18} class="arrow" /></a>
     </section>
   )}
+
+  <FindByCar />
+
+  <div class="grv-home"><GoogleReviews variant="compact" large /></div>
 
   {featured.length > 0 && (
     <div class="wrap pair hs cv" data-pair="one">
@@ -270,7 +272,7 @@ for (const x of services) {
   .b-sub { color: var(--text-2); }
 
   /* ---- Google reviews, straight after the hero, in its compact form ---- */
-  .grv-home { padding-top: 40px; padding-bottom: 8px; }
+  .grv-home { padding-top: var(--home-gap); padding-bottom: 8px; }
 
   /* ---- categories: short tiles, the part drawing left of the name ---- */
   .sec-head { margin-bottom: 20px; }
