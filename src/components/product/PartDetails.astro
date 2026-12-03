@@ -97,7 +97,6 @@ const first = tabs[0]?.id;
     transition: top var(--dur) var(--ease-out);
     margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-bottom: 1px solid var(--line-strong);
   }
-  :global(html.hdr-hidden) .bar { top: var(--safe-top); }
   .tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   /* sliding underline (part-tabs.ts measures it on start / click / resize); without JS each tab keeps its own */
   .ink { display: none; }

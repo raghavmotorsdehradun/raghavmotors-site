@@ -144,7 +144,6 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
 <script>
   // Header tone switch (hero pages), search overlay, menu dismissal.
   import { initSearchOverlay } from '../scripts/search-overlay';
-  import { initHeaderScroll } from '../scripts/header-scroll';
   const header = document.querySelector<HTMLElement>('.site-header');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (header && header.dataset.mode === 'hero' && hero && 'IntersectionObserver' in window) {
@@ -154,8 +153,6 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     );
     io.observe(hero);
   }
-
-  if (header) initHeaderScroll(header);
 
   // Exit animation for a <dialog> / <details>: add .is-closing, wait for the CSS animation, then finish.
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -274,11 +271,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     color: var(--text);
     transition: background-color var(--dur) ease-out, border-color var(--dur) ease-out, transform var(--dur) var(--ease-out);
   }
-  /* scrolling down on a phone / tablet: the whole header (both rows) steps out; see scripts/header-scroll.ts */
-  .site-header.is-away { transform: translate3d(0, -100%, 0); box-shadow: none; }
-  /* sticky bars under the header close the gap while it is away */
-  :global(html.hdr-hidden .lbar) { top: var(--safe-top); }
-  :global(.lbar) { transition: top var(--dur) var(--ease-out); }
+  /* the header stays in place on every screen size while scrolling (owner, 3 Dec 2026: no hide on scroll) */
   .site-header[data-mode='hero'] { position: fixed; left: 0; right: 0; }
   /* very short screens (landscape phone, 400% zoom): the header scrolls away instead of covering the page */
   @media (max-height: 480px) and (max-width: 1023px) {
