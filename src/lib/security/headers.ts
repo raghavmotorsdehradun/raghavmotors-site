@@ -50,7 +50,7 @@ export const CONTENT_SECURITY_POLICY = [
 /** Browser features the site never uses are switched off; location is for the jump-start form. */
 export const PERMISSIONS_POLICY = [
   'camera=()', 'microphone=()', 'geolocation=(self)', 'payment=()', 'usb=()', 'serial=()', 'hid=()',
-  'bluetooth=()', 'midi=()', 'magnetometer=()', 'gyroscope=()', 'accelerometer=()', 'display-capture=()',
+  'midi=()', 'magnetometer=()', 'gyroscope=()', 'accelerometer=()', 'display-capture=()',
   'browsing-topics=()',
 ].join(', ');
 
