@@ -76,7 +76,7 @@ if (p && carCounts) {
 ---
 {!p ? (
   <Base settings={settings} title="Part not found" noindex back={{ href: routes.categories, label: 'All categories' }}>
-    <PartNotFound />
+    <PartNotFound slug={slug} />
   </Base>
 ) : (
   <Base

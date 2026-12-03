@@ -1,7 +1,13 @@
 ---
-/** Unknown, hidden or not-live part: say so, then give the two ways forward. */
+/** Unknown, hidden or not-live part: say so, then give the ways forward. */
 import { routes } from '../../lib/routes';
 import Icon from '../Icon.astro';
+interface Props {
+  /** The link's slug: its words ("bosch brake pads") start a search for parts like it. */
+  slug?: string;
+}
+const words = (Astro.props.slug ?? '').toLowerCase().split('-').filter((w) => /^[a-z]{2,}$/.test(w)).slice(0, 3).join(' ');
+const guess = words.length >= 3 ? words : '';
 ---
 <section class="wrap nf">
   <p class="eyebrow">Part not found</p>
@@ -10,12 +16,13 @@ import Icon from '../Icon.astro';
   <form action={routes.search()} method="get" role="search" class="find">
     <label for="nf-q" class="field-label">Search parts</label>
     <div class="field">
-      <input id="nf-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Part name, part number or car" />
+      <input id="nf-q" name="q" type="search" autocomplete="off" enterkeyhint="search" value={guess || undefined} placeholder="Part name, part number or car" />
       <button type="submit" aria-label="Search"><Icon name="search" /></button>
     </div>
   </form>
   <div class="go">
     <a class="btn-primary" href={routes.request}>Can't find it? Ask us <Icon name="arrow-right" size={18} /></a>
+    {guess && <a class="link-arrow" href={routes.search(guess)}>See parts like “{guess}” <Icon name="arrow-right" size={18} /></a>}
     <a class="link-arrow" href={routes.categories}>Browse all categories <Icon name="arrow-right" size={18} /></a>
     <a class="link-arrow" href={routes.jumpStart}>Jump start help, 24x7 <Icon name="bolt" size={16} stroke={1.8} /> <Icon name="arrow-right" size={18} /></a>
   </div>
