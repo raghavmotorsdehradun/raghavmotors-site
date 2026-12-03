@@ -1,9 +1,10 @@
 ---
 /**
  * Dark spotlight band for catalogue pages: breadcrumbs, name, one line of text, and an optional
- * part drawing cropped off the bottom-right corner under a soft disc mask.
- * Motion: the drawing rolls in from the right on arrival (transform), then drifts and turns
- * slowly against the scroll (src/scripts/parallax.ts, translate / rotate). Reduced motion: still.
+ * part picture on the right: the whole part (a category drawing or photo) standing in a soft pool of
+ * light with a faint lime rim, never cropped.
+ * Motion: the part slides in from the right on arrival (transform/opacity), then drifts slowly
+ * against the scroll (src/scripts/parallax.ts, translate only). Reduced motion: still.
  */
 import Crumbs, { type Crumb } from './Crumbs.astro';
 interface Props {
@@ -24,7 +25,11 @@ const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
     <h1 class="t-page">{title}</h1>
     {text && <p class="text">{text}</p>}
   </div>
-  {art && <img class="art" src={art} alt="" width="440" height="440" decoding="async" data-parallax="0.14" data-parallax-rotate="0.025" />}
+  {art && (
+    <div class="stage" aria-hidden="true">
+      <img class="art" src={art} alt="" width="200" height="200" decoding="async" fetchpriority="high" data-parallax="0.08" />
+    </div>
+  )}
 </section>
 <style>
   .band {
@@ -38,28 +43,41 @@ const { title, crumbs, text, art, eyebrow, tall = false } = Astro.props;
   .eyebrow { margin-top: 22px; }
   h1 { margin-top: 12px; max-width: 78%; }
   .eyebrow + h1 { margin-top: 8px; }
-  .has-art h1 { max-width: 68%; }
-  .text { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--text-2); max-width: 46%; }
+  .has-art h1 { max-width: calc(100% - 132px); }
+  .text { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--text-2); max-width: calc(100% - 150px); }
   .band:not(.has-art) .text, .band:not(.has-art) h1 { max-width: 100%; }
   .band:not(.has-art) .text { max-width: 34em; }
-  .art {
-    position: absolute; right: -64px; bottom: -78px; width: 240px; height: 240px; max-width: none;
-    -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
-    opacity: 0.95; pointer-events: none;
-    animation: art-in 1.1s var(--ease-expo) 100ms backwards;
+  /* the part's stage: a warm pool of light with a faint lime rim, so the drawing reads as lit, not pasted */
+  .stage {
+    position: absolute; right: 4px; bottom: 6px; width: 150px; height: 150px; pointer-events: none;
   }
-  @keyframes art-in { from { transform: translateX(56px) rotate(24deg); } }
+  .stage::before {
+    content: ''; position: absolute; inset: -6% -10% -4%;
+    background:
+      radial-gradient(closest-side, rgba(242, 240, 235, 0.13), rgba(242, 240, 235, 0.04) 60%, transparent 100%),
+      radial-gradient(closest-side at 50% 70%, rgba(212, 245, 66, 0.10), transparent 100%);
+  }
+  .stage::after {
+    content: ''; position: absolute; left: 12%; right: 12%; bottom: 2%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-line), transparent); opacity: .7;
+  }
+  .art {
+    position: relative; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain;
+    animation: art-in 0.9s var(--ease-expo) 80ms backwards;
+  }
+  @keyframes art-in { from { transform: translateX(40px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
+  /* small phones: a bit smaller so the name and line stay clear of it */
+  @media (max-width: 379.98px) { .stage { width: 128px; height: 128px; right: 0; } }
   @media (min-width: 768px) {
     .inner { min-height: 200px; padding-top: 24px; padding-bottom: 36px; }
-    h1 { max-width: 60%; }
+    h1, .has-art h1 { max-width: 60%; }
     .text { font-size: 17px; max-width: 420px; }
-    .art { width: 320px; height: 320px; right: 4%; bottom: -100px; }
+    .stage { width: 210px; height: 210px; right: 5%; bottom: 50%; margin-bottom: -112px; }
   }
   @media (min-width: 1200px) {
     .inner { min-height: 220px; }
-    h1 { max-width: 56%; }
-    .art { width: 360px; height: 360px; right: 6%; bottom: -110px; }
+    h1, .has-art h1 { max-width: 56%; }
+    .stage { width: 236px; height: 236px; right: 8%; margin-bottom: -124px; }
   }
 </style>

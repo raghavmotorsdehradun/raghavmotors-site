@@ -14,6 +14,7 @@ import type {
 } from '../../lib/data/types';
 import { routes } from '../../lib/routes';
 import { carFullName, fitSummary } from '../../lib/format';
+import { categoryArt } from '../../lib/category-art';
 
 export const PAGE_SIZE = 24;
 
@@ -167,39 +168,14 @@ export function carName(c: CarPick): string {
   return carFullName(c.make.name, c.model.name);
 }
 
-/* ---------- Category art (SAMPLE drawings) ---------- */
+/* ---------- Category art ---------- */
 
 /**
- * SAMPLE: until the shop has its own category photos, the header band shows one of the SAMPLE part
- * drawings in public/sample/, chosen by category slug, with a neutral fallback for any slug not listed.
- * A real `image_path` on the category (site-images bucket) always wins.
+ * The drawing for a category or type (public/cat-art/, see src/lib/category-art.ts). Kept under this name
+ * for the pages that call it; a real `image_path` on the category (site-images bucket) always wins there.
  */
-const SAMPLE_DRAWINGS: Record<string, string> = {
-  brakes: 'brake-disc',
-  'brake-pads': 'brake-pads',
-  'brake-discs': 'brake-disc',
-  filters: 'oil-filter',
-  'oil-filters': 'oil-filter',
-  'air-filters': 'air-filter',
-  'cabin-filters': 'cabin-filter',
-  lighting: 'headlamp',
-  headlamps: 'headlamp',
-  bulbs: 'bulb',
-  'fog-lamps': 'fog-lamp',
-  suspension: 'shock',
-  'shock-absorbers': 'shock',
-  'stabiliser-links-and-bushes': 'link',
-  electrical: 'battery',
-  batteries: 'battery',
-  'spark-plugs': 'spark-plug',
-  accessories: 'floor-mat',
-  'floor-mats': 'floor-mat',
-  'seat-and-body-covers': 'seat-cover',
-  'winter-care': 'scraper',
-};
-
 export function sampleDrawing(slug: string, parentSlug?: string | null): string {
-  return `/sample/${SAMPLE_DRAWINGS[slug] ?? (parentSlug ? SAMPLE_DRAWINGS[parentSlug] : undefined) ?? 'part'}.svg`;
+  return categoryArt(slug, parentSlug);
 }
 
 /** First category (in a list) that has at least one product for the base filter. Used for chips. */

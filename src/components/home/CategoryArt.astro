@@ -1,41 +1,11 @@
 ---
 /**
- * SAMPLE part drawings for the category tiles, chosen by slug keywords, with a neutral
- * generic fallback so a new category never shows a broken or wrong picture.
- * Replaced by the shop's own photos later (drawings come from Combined.dc.html).
+ * The drawing for a category or type (shaded, transparent, square), from public/cat-art/ via
+ * src/lib/category-art.ts. Works for any top-level or type slug; pass the parent slug for a type
+ * so a new type the shop adds still gets its parent's picture.
  */
-interface Props { slug: string }
-const { slug } = Astro.props;
-const kind =
-  /batter/.test(slug) ? 'battery' :
-  /accessor|care|cover|mat/.test(slug) ? 'wheel' :
-  /brake/.test(slug) ? 'brake' :
-  /filter|oil/.test(slug) ? 'filter' :
-  /light|lamp|bulb/.test(slug) ? 'light' :
-  /electric|ignition|spark|battery/.test(slug) ? 'plug' :
-  /suspension|shock/.test(slug) ? 'shock' : 'generic';
+import { categoryArt } from '../../lib/category-art';
+interface Props { slug: string; parent?: string | null; size?: number; class?: string }
+const { slug, parent = null, size = 96, class: cls } = Astro.props;
 ---
-{kind === 'brake' && (
-  <svg class="art" viewBox="0 0 400 400" width="96" height="96" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="190" fill="#B5B7BA" /><circle cx="200" cy="200" r="150" fill="none" stroke="#D3D5D7" stroke-width="3" /><circle cx="200" cy="200" r="108" fill="#6E7175" /><circle cx="200" cy="200" r="34" fill="#1E2022" /><circle cx="200" cy="140" r="11" fill="#1E2022" /><circle cx="257" cy="181" r="11" fill="#1E2022" /><circle cx="235" cy="249" r="11" fill="#1E2022" /><circle cx="165" cy="249" r="11" fill="#1E2022" /><circle cx="143" cy="181" r="11" fill="#1E2022" /></svg>
-)}
-{kind === 'filter' && (
-  <svg class="art" viewBox="0 0 72 100" width="72" height="100" aria-hidden="true" focusable="false"><rect x="4" y="4" width="64" height="12" rx="3" fill="#2B2D30" /><rect x="8" y="16" width="56" height="80" rx="4" fill="#C7C9CB" /><rect x="8" y="30" width="56" height="2" fill="#A9ACAF" /><rect x="8" y="44" width="56" height="2" fill="#A9ACAF" /><rect x="8" y="58" width="56" height="2" fill="#A9ACAF" /><rect x="8" y="72" width="56" height="2" fill="#A9ACAF" /><rect x="18" y="20" width="10" height="72" fill="#FFFFFF" opacity="0.35" /></svg>
-)}
-{kind === 'plug' && (
-  <svg class="art" viewBox="0 0 40 110" width="40" height="110" aria-hidden="true" focusable="false"><rect x="15" y="2" width="10" height="12" rx="2" fill="#8C8F93" /><rect x="11" y="14" width="18" height="34" rx="5" fill="#F2F2F0" stroke="#C9CBCD" /><rect x="11" y="22" width="18" height="2" fill="#D9DADB" /><rect x="11" y="30" width="18" height="2" fill="#D9DADB" /><rect x="11" y="38" width="18" height="2" fill="#D9DADB" /><polygon points="5,52 35,52 35,66 5,66" fill="#9EA1A5" /><rect x="10" y="66" width="20" height="30" fill="#B6B9BC" /><path d="M10 70h20M10 75h20M10 80h20M10 85h20M10 90h20" stroke="#8F9296" stroke-width="1.4" /><rect x="18" y="96" width="4" height="8" fill="#6E7175" /><rect x="18" y="103" width="10" height="3" fill="#6E7175" /></svg>
-)}
-{kind === 'light' && (
-  <svg class="art" viewBox="0 0 64 104" width="64" height="104" aria-hidden="true" focusable="false"><ellipse cx="32" cy="34" rx="22" ry="30" fill="#F3F4F2" stroke="#C3C5C7" stroke-width="1.5" /><path d="M24 30q8 -10 16 0" fill="none" stroke="#8F9296" stroke-width="1.6" /><rect x="20" y="62" width="24" height="10" fill="#C2C4C6" /><rect x="12" y="72" width="40" height="6" fill="#8C8F93" /><rect x="22" y="78" width="20" height="16" fill="#2B2D30" /><rect x="26" y="94" width="3" height="8" fill="#8C8F93" /><rect x="35" y="94" width="3" height="8" fill="#8C8F93" /></svg>
-)}
-{kind === 'shock' && (
-  <svg class="art" viewBox="0 0 40 110" width="40" height="110" aria-hidden="true" focusable="false"><rect x="17" y="2" width="6" height="30" fill="#8C8F93" /><rect x="12" y="30" width="16" height="70" rx="3" fill="#B6B9BC" /><rect x="12" y="30" width="16" height="6" fill="#6E7175" /><path d="M6 44h28M6 52h28M6 60h28M6 68h28M6 76h28" stroke="#2B2D30" stroke-width="2.4" /><rect x="14" y="100" width="12" height="8" rx="2" fill="#2B2D30" /></svg>
-)}
-{kind === 'battery' && (
-  <svg class="art" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true" focusable="false"><rect x="22" y="8" width="16" height="10" fill="#8C8F93" /><rect x="82" y="8" width="16" height="10" fill="#8C8F93" /><rect x="6" y="18" width="108" height="72" fill="#3A3C40" /><rect x="6" y="18" width="108" height="14" fill="#55585C" /><rect x="16" y="44" width="40" height="30" fill="#2B2D30" /><path d="M24 59h12M30 53v12" stroke="#C9CBCD" stroke-width="3" /><path d="M84 59h14" stroke="#C9CBCD" stroke-width="3" /><rect x="6" y="18" width="10" height="72" fill="#FFFFFF" opacity="0.06" /></svg>
-)}
-{kind === 'wheel' && (
-  <svg class="art" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="42" fill="none" stroke="#8C8F93" stroke-width="9" /><circle cx="50" cy="50" r="42" fill="none" stroke="#B6B9BC" stroke-width="2" stroke-dasharray="40 224" stroke-dashoffset="-150" /><path d="M10 52 Q50 40 90 52" fill="none" stroke="#6E7175" stroke-width="10" /><path d="M50 56 V90" stroke="#6E7175" stroke-width="10" /><circle cx="50" cy="54" r="12" fill="#3A3C40" stroke="#8C8F93" stroke-width="2" /></svg>
-)}
-{kind === 'generic' && (
-  <svg class="art" viewBox="0 0 400 400" width="84" height="84" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="170" fill="none" stroke="#B5B7BA" stroke-width="40" /><circle cx="200" cy="200" r="52" fill="#6E7175" /></svg>
-)}
+<img class:list={['art', cls]} src={categoryArt(slug, parent)} alt="" width={size} height={size} loading="lazy" decoding="async" />

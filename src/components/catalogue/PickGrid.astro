@@ -59,7 +59,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   .pick.has-img .meta { padding-right: 64px; }
   .pick.all .count { color: var(--accent); }
   .pick .art { position: absolute; right: 10px; bottom: 10px; display: flex; pointer-events: none; transition: transform var(--dur) var(--ease-out); }
-  .pick .art :global(svg) { width: auto; height: 56px; max-width: 72px; }
+  .pick .art :global(svg), .pick .art :global(img) { width: auto; height: 56px; max-width: 72px; }
   .pick img { position: absolute; right: 10px; bottom: 10px; width: 56px; height: 56px; object-fit: contain; pointer-events: none; }
   .pick :global(.go) { position: absolute; top: 14px; right: 12px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
   .sm .pick { min-height: 56px; flex-direction: row; align-items: center; padding: 8px 36px 8px 12px; background: var(--surface-1) var(--grad-panel); }
@@ -83,7 +83,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   @media (max-width: 479.98px) {
     .lg .pick.has-img { min-height: 124px; }
     .pick .art { right: 8px; bottom: 8px; }
-    .pick .art :global(svg) { height: 46px; max-width: 54px; }
+    .pick .art :global(svg), .pick .art :global(img) { height: 46px; max-width: 54px; }
     .pick img { width: 46px; height: 46px; right: 8px; bottom: 8px; }
     .pick.has-img .meta { padding-right: 54px; }
   }
@@ -96,7 +96,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .meta { font-size: 14px; }
     .pick img { width: 80px; height: 80px; right: 14px; bottom: 14px; }
     .pick .art { right: 14px; bottom: 14px; }
-    .pick .art :global(svg) { height: 80px; max-width: 100px; }
+    .pick .art :global(svg), .pick .art :global(img) { height: 80px; max-width: 100px; }
     .pick.has-img .meta { padding-right: 90px; }
     .pick :global(.go) { top: 20px; right: 18px; }
     .sm .name { font-size: 16px; }
