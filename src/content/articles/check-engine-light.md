@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A steady amber check engine light means the car has stored a fault and should be scanned soon. A flashing or red light means a serious problem such as a misfire, and you should stop safely and avoid driving on. First check the fuel cap, other warning lights and how the car drives, then get the fault code read."
 hero:
   src: /articles/img/check-engine-light-1200.webp
-  alt: "Car dashboard with warning lights"
-  credit: "drewgstephens"
-  license: "CC BY-SA 2.0"
-  sourceUrl: "https://www.flickr.com/photos/22809317@N04/4972735831"
+  alt: "Amber engine warning symbol lit on a modern car's digital display"
+  credit: "Tony Webster"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/87296837@N00/54558439158"
 tags: ["check engine light", "OBD", "misfire", "fault code"]
 shopCategories: ["sensors", "spark-plugs", "ignition-coils", "gadgets-tools"]
 related: ["ignition-coil-misfire", "dashboard-warning-lights", "poor-fuel-mileage", "car-starts-then-dies"]

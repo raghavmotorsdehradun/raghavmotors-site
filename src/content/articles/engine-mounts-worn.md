@@ -9,10 +9,11 @@ difficulty: "Workshop job"
 quickAnswer: "Worn engine mounts let the engine move too much, causing vibration at idle, clunks when you accelerate or shift and sometimes visible engine movement. Mounts cannot be repaired, only replaced, and a badly failed mount can damage hoses, belts and drive parts, so have it inspected promptly."
 hero:
   src: /articles/img/engine-mounts-worn-1200.webp
-  alt: "A rubber engine mount removed from a car"
+  alt: "A used engine mount with its steel bracket and rubber block, removed from a car"
   credit: "Ryan Gsell"
   license: "CC BY 2.0"
   sourceUrl: "https://www.flickr.com/photos/13113029@N08/10790069593"
+  caption: "Cropped from the original photo"
 tags: ["engine mount", "vibration", "clunk", "hydraulic mount"]
 shopCategories: ["mounts", "bushes"]
 related: ["suspension-bushes-mounts", "car-shaking-causes", "steering-wheel-vibration", "suspension-noise-speed-breakers"]
