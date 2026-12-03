@@ -18,6 +18,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { siteVersion } from './lib/cache/version';
 import { INDEXABLE_FLAG, SITE_HOST, isIndexable } from './lib/config';
+import { securityHeaders } from './lib/security/headers';
 
 const HTML_BROWSER = 'public, max-age=0, must-revalidate';
 const EDGE_TTL = 'public, max-age=86400';
@@ -55,10 +56,6 @@ function browserCacheControl(res: Response): string {
   return kept.join(', ') || HTML_BROWSER;
 }
 
-function securityHeaders(h: Headers) {
-  h.set('X-Content-Type-Options', 'nosniff');
-  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-}
 
 function notModified(etag: string, cc: string): Response {
   const h = new Headers({ ETag: etag, 'Cache-Control': cc, 'X-Edge-Cache': 'REVALIDATED' });

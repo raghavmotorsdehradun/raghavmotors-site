@@ -5,6 +5,9 @@
  * optional) + `hp` (honeypot, must be empty).
  *
  *   wrong content type / over 8 KB   415 / 413
+ *   Origin of another site           403 (a browser on another site cannot post here)
+ *   same IP over 12 in 10 minutes    429 (per Worker instance, best effort: the database flood guard
+ *                                    is the real limit; this only takes the edge off a single-IP flood)
  *   hp filled                        204, dropped
  *   Turnstile configured:
  *     token rejected by Cloudflare   204, dropped (one log line)
@@ -28,6 +31,64 @@ const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { ...NO_STORE, 'Content-Type': 'application/json; charset=utf-8' } });
 
 const MAX_BYTES = 8 * 1024;
+const IP_WINDOW_MS = 10 * 60_000;
+const IP_MAX = 12;
+const IP_TRACKED_MAX = 5000;
+/** ip -> times of its recent posts, in this Worker instance only (no KV, no paid rate limiter). */
+const recent = new Map<string, number[]>();
+
+function overIpLimit(ip: string | null, now = Date.now()): boolean {
+  if (!ip) return false;
+  const since = now - IP_WINDOW_MS;
+  const times = (recent.get(ip) ?? []).filter((t) => t > since);
+  if (times.length >= IP_MAX) {
+    recent.set(ip, times);
+    return true;
+  }
+  times.push(now);
+  recent.delete(ip); // re-insert: Map order = least recently seen first
+  recent.set(ip, times);
+  if (recent.size > IP_TRACKED_MAX) {
+    for (const k of recent.keys()) {
+      recent.delete(k);
+      if (recent.size <= IP_TRACKED_MAX * 0.8) break;
+    }
+  }
+  return false;
+}
+
+/** The body as text, refusing (null) once it passes `max` bytes, without buffering a huge upload first. */
+async function readCapped(request: Request, max: number): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { all.set(c, at); at += c.byteLength; }
+  return new TextDecoder().decode(all);
+}
+
+/** A browser always sends Origin on a POST; when it names another site, refuse. No Origin (curl, old browsers): allowed. */
+function foreignOrigin(request: Request): boolean {
+  const origin = request.headers.get('Origin');
+  if (!origin || origin === 'null') return origin === 'null';
+  try {
+    return new URL(origin).host !== new URL(request.url).host;
+  } catch {
+    return true;
+  }
+}
 const TEXT_FIELDS = [
   'name', 'phone', 'email', 'message', 'car_make', 'car_model', 'car_year', 'product_id',
   'location_url', 'location_text', 'battery_details', 'page_path', 'source', 'product_ref', 'product_name',
@@ -36,16 +97,18 @@ const TYPES = new Set(['part_request', 'jump_start', 'workshop', 'product', 'oth
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const POST: APIRoute = async ({ request, locals }) => {
+  if (foreignOrigin(request)) return empty(403);
   if (!(request.headers.get('content-type') || '').toLowerCase().includes('application/json')) return empty(415);
   const declared = Number(request.headers.get('content-length') || 0);
   if (declared > MAX_BYTES) return empty(413);
-  let raw: string;
+  if (overIpLimit(request.headers.get('CF-Connecting-IP'))) return empty(429);
+  let raw: string | null;
   try {
-    raw = await request.text();
+    raw = await readCapped(request, MAX_BYTES);
   } catch {
     return empty(400);
   }
-  if (raw.length > MAX_BYTES) return empty(413);
+  if (raw === null) return empty(413);
   let body: Record<string, unknown>;
   try {
     const j = JSON.parse(raw);

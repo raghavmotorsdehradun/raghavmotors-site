@@ -1,7 +1,7 @@
 ---
 /**
- * Component kit for builders and review (SAMPLE mode only, 404 with Supabase configured).
- * Not linked from the site; /dev is disallowed in robots.txt.
+ * Component kit for builders and review: `astro dev` only (404 in every build, SAMPLE or not),
+ * so the deployed site never exposes it. Not linked from the site; /dev is disallowed in robots.txt.
  */
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
@@ -16,7 +16,7 @@ import { SAMPLE_MODE } from '../../lib/config';
 import { buildMessage } from '../../lib/whatsapp';
 import { fitmentLong } from '../../lib/format';
 
-if (!SAMPLE_MODE) return new Response('Not found', { status: 404 });
+if (!import.meta.env.DEV || !SAMPLE_MODE) return new Response('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
 const data = getData();
 const settings = await data.getSettings();
 const { items } = await data.listProducts({ limit: 60 });
