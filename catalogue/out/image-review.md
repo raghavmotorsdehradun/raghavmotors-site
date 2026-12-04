@@ -1,6 +1,6 @@
 # Image review (independent check)
 
-Assets reviewed: 4578. Pass 4423, held for a second look 1, rejected 154.
+Assets reviewed: 4608. Pass 4424, held for a second look 1, rejected 183.
 
 | Brand | Live products | With a verified photo | Photo held or rejected | No photo |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Assets reviewed: 4578. Pass 4423, held for a second look 1, rejected 154.
 | Motul | 94 | 64 | 1 | 29 |
 | Amaron | 84 | 52 | 0 | 32 |
 | NGK | 80 | 67 | 0 | 13 |
-| Bardahl | 66 | 23 | 0 | 43 |
+| Bardahl | 66 | 23 | 43 | 0 |
 | Mobil | 50 | 14 | 0 | 36 |
 | Amaron Hi-Life | 48 | 0 | 0 | 48 |
 | Castrol | 43 | 43 | 0 | 0 |
@@ -41,6 +41,7 @@ Total: 8486 live products, 6658 with a verified photo.
 |---|---|---|---|
 | reject | Blaupunkt | price or offer text on the photo | 85 |
 | reject | Lumax | product too small in the frame | 58 |
+| reject | Bardahl | source is not Bardahl's own site or catalogue | 29 |
 | reject | Delphi | source is not Delphi's own site or catalogue | 4 |
 | reject | Blaupunkt | product too small in the frame | 3 |
 | reject | ZIP | product too small in the frame | 3 |

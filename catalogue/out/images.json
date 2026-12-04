@@ -2351,6 +2351,45 @@
 "scope": "exact",
 "verified": false
 },
+"bardahl-1010011r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "6465e0405175",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/250-EF-2.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-1010014r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "6465e0405175",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/250-EF-2.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-1014019r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "476773b2d9ab",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/os-50ml.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
 "bardahl-1016": {
 "brand": "Bardahl",
 "images": [
@@ -2741,6 +2780,526 @@
 ],
 "scope": "exact",
 "verified": true
+},
+"bardahl-bardahl-b10-rtu-coolant-43af67": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "da4efa3a1cc1",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Radiator-Coolant-Concentrate-B10.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-b20-g-coolant-9ab547": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "bc7d33eabe43",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/B20-G-1.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-b70-premax-coolant-a78c98": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "f76dc1e884ff",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Radiator-Coolant-Concentrate-B70.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-mvpn-sae-5w-30-engine-oil-3ce9f6": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "f797d2e5e129",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/MVPN-5W30.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-mvpn-sae-5w-40-engine-oil-51f96f": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "a87e2fa36efe",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/MVPN%205W40%201.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-polar-n-sae-10w-40-engine-oil-b7bcd9": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "4f896579859e",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/POLAR-N.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-radiator-conditioner-concentrate-19b6b0": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "5bc2290aab81",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/RCC.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-syn-polar-n-sae-5w-30-engine-oil-290383": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "0e75cdc8d04a",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SYN-POLAR-N-4L.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-bardahl-ultrasyn-polar-n-sae-5w-40-engin-d49fce": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "fac62cac2327",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/ULTRASYN-POLAR-N-4L.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01001010": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "5e5ab478c0ac",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/200-Air-Intake-small-1142535.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01003007r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "1aae60970219",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/gear-oil.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01004007r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "20882afd75d1",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/200-ml-diesel-1.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01005003": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "4597469905fa",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/DIC-5555.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01005007": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "4597469905fa",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/DIC-5555.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01005021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "4597469905fa",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/DIC-5555.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01006007": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "a91f90aad636",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/dt.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01006022": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "a91f90aad636",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/dt.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01009007": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "147d5b4dfcdf",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EGR-VALVE-CLEANER-12.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01010011": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "1327c5a536d3",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EF-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01010013": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "1327c5a536d3",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EF-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01010014": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "1327c5a536d3",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EF-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01010021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "1327c5a536d3",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EF-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01013003": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "1eb602ed75b0",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/IK-111111.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01013007r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "bc91a0d8c25c",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Petrol-%2B.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01013009r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "bc91a0d8c25c",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Petrol-%2B.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01014011": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "0654967acb10",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/OS-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01014019": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "0654967acb10",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/OS-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01014021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "0654967acb10",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/OS-miror-11111.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01016011r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "17c2fd9685fa",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/250-OT.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01016021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "4c1521ffb848",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/OT-miror-11111.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01017007": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "6a1cb1213671",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/POWER-TUNE.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01017020": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "6a1cb1213671",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/POWER-TUNE.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01019011": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "97a4cacd0f7b",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/RC-1.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01019021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "97a4cacd0f7b",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/RC-1.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01021011r": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "34e1b9677f5d",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Radiator-fast-flush.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01021021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "c251af140859",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/rff.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
+},
+"bardahl-lv01023011": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "c8af7380fcc1",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SD2055.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01023013": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "c8af7380fcc1",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SD2055.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01023021": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "c8af7380fcc1",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SD2055.png",
+"scope": "family",
+"verified": false
+}
+],
+"scope": "family",
+"verified": false
+},
+"bardahl-lv01024007": {
+"brand": "Bardahl",
+"images": [
+{
+"asset": "a3209b8f90a4",
+"reason": "script review: source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SIK-mirror-111111.png",
+"scope": "exact",
+"verified": false
+}
+],
+"scope": "exact",
+"verified": false
 },
 "blaupunkt-b910au": {
 "brand": "Blaupunkt",
@@ -3901,97 +4460,103 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0241145528": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0241229980": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0241245673": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129510": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129515": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129519": {
 "brand": "Bosch",
@@ -4014,20 +4579,18 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129524": {
 "brand": "Bosch",
@@ -4050,20 +4613,18 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0165a3195262",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "300175b61828",
+"bytes": 7642,
+"full": "/catalogue-img/300175b618289ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "89c250bc854f",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/300175b618289ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129529": {
 "brand": "Bosch",
@@ -4086,154 +4647,154 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129531": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129536": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242129537": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0165a3195262",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "300175b61828",
+"bytes": 7642,
+"full": "/catalogue-img/300175b618289ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "89c250bc854f",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/300175b618289ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242132501": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135509": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135510": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135515": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135517": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0165a3195262",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "300175b61828",
+"bytes": 7642,
+"full": "/catalogue-img/300175b618289ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "89c250bc854f",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/300175b618289ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135525": {
 "brand": "Bosch",
@@ -4256,33 +4817,35 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135528": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135529": {
 "brand": "Bosch",
@@ -4305,20 +4868,18 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135548": {
 "brand": "Bosch",
@@ -4409,122 +4970,120 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135801": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135808": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242135809": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242140507": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242140512": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242140519": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242140521": {
 "brand": "Bosch",
@@ -4581,97 +5140,103 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242140563": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242145510": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0165a3195262",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "300175b61828",
+"bytes": 7642,
+"full": "/catalogue-img/300175b618289ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "89c250bc854f",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/300175b618289ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242145515": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242145541": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242145555": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242145571": {
 "brand": "Bosch",
@@ -4694,71 +5259,69 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242145607": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0165a3195262",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "300175b61828",
+"bytes": 7642,
+"full": "/catalogue-img/300175b618289ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "89c250bc854f",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/300175b618289ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242222505": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229630": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229652": {
 "brand": "Bosch",
@@ -4781,166 +5344,154 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229656": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229659": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229660": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229687": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229797": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229798": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242229799": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242230500": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242230528": {
 "brand": "Bosch",
@@ -5082,129 +5633,137 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242232505": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242232514": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242232515": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235663": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235666": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235715": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235748": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235767": {
 "brand": "Bosch",
@@ -5227,84 +5786,86 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235912": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235913": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242235983": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236510": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236528": {
 "brand": "Bosch",
@@ -5327,71 +5888,69 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236541": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236542": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236544": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236562": {
 "brand": "Bosch",
@@ -5414,46 +5973,52 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236566": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236578": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236592": {
 "brand": "Bosch",
@@ -5595,20 +6160,18 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236647": {
 "brand": "Bosch",
@@ -5648,154 +6211,154 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236810": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236811": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242236866": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242240592": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242240619": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242240650": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242240659": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "4bb7f8e6e400",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "7bd31af3a26b",
+"bytes": 8834,
+"full": "/catalogue-img/7bd31af3a26b9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7bd31af3a26b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242240665": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0165a3195262",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "300175b61828",
+"bytes": 7642,
+"full": "/catalogue-img/300175b618289ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "89c250bc854f",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/300175b618289ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242240675": {
 "brand": "Bosch",
@@ -5835,27 +6398,35 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0242245576": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "876098e6db54",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
+"asset": "952ff36e7e2a",
+"bytes": 8906,
+"full": "/catalogue-img/952ff36e7e2a9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/952ff36e7e2a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-0450902161": {
 "brand": "Bosch",
@@ -10196,58 +10767,52 @@
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-f002g40509": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-f002g40514": {
 "brand": "Bosch",
 "images": [
 {
-"asset": "0f423766ff1a",
-"reason": "visual review: NOT_CLEAN: stray ring and clear scrap",
+"asset": "66ec3bb58670",
+"bytes": 7382,
+"full": "/catalogue-img/66ec3bb586709ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
-},
-{
-"asset": "9bbbb30e55a6",
-"reason": "visual review: BAD_CUT: mirror reflection under the plug kept as a ghost (source has a reflection; needs a source without one) (round 5, 2026-12-04)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/66ec3bb586709ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "bosch-f002h100288f8": {
 "brand": "Bosch",
@@ -16292,14 +16857,18 @@
 "brand": "Castrol",
 "images": [
 {
-"asset": "92243dcf6c1d",
-"reason": "visual review: torn jagged edges, eaten handle and label (round 5, 2026-12-03, strong cut-out)",
-"scope": "exact",
-"verified": false
+"asset": "a06a825ec703",
+"bytes": 16120,
+"full": "/catalogue-img/a06a825ec7039ed2-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/a06a825ec7039ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "exact",
-"verified": false
+"scope": "family",
+"verified": true
 },
 "castrol-castrol-gtx-20w-50-engine-oil-378af8": {
 "brand": "Castrol",
@@ -93621,20 +94190,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "6c464cbc2442",
-"reason": "visual review: car picture and certification badge floating beside bulb (round 5, 2026-12-03, strong cut-out)",
-"scope": "family",
-"verified": false
-},
-{
-"asset": "cd9be97588b5",
-"reason": "visual review: BAD_QUALITY: product almost entirely missing (tiny fragment)",
-"scope": "family",
-"verified": false
+"asset": "f05094ace7be",
+"bytes": 25068,
+"full": "/catalogue-img/f05094ace7be9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/f05094ace7be9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "philips-12258xvgb1": {
 "brand": "Philips",
@@ -93694,20 +94261,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "6c464cbc2442",
-"reason": "visual review: car picture and certification badge floating beside bulb (round 5, 2026-12-03, strong cut-out)",
-"scope": "family",
-"verified": false
-},
-{
-"asset": "cd9be97588b5",
-"reason": "visual review: BAD_QUALITY: product almost entirely missing (tiny fragment)",
-"scope": "family",
-"verified": false
+"asset": "f1dd83d4aab2",
+"bytes": 25674,
+"full": "/catalogue-img/f1dd83d4aab29ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/f1dd83d4aab29ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "philips-12342cvb1": {
 "brand": "Philips",
@@ -94088,20 +94653,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "cd9be97588b5",
-"reason": "visual review: BAD_QUALITY: product almost entirely missing (tiny fragment)",
-"scope": "family",
-"verified": false
-},
-{
-"asset": "47eebd317a5b",
-"reason": "visual review: car picture and certification badge floating beside bulb (round 5, 2026-12-03, strong cut-out)",
+"asset": "f0236a44ea05",
+"bytes": 28142,
+"full": "/catalogue-img/f0236a44ea059ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/f0236a44ea059ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "philips-12972rvs2": {
 "brand": "Philips",

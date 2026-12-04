@@ -878,39 +878,6 @@
 "text": "",
 "verdict": "pass"
 },
-"0165a3195262": {
-"brand_seen_on_label": true,
-"brands": [
-"Bosch"
-],
-"file_bytes": 15456,
-"metrics": {
-"background": [
-230,
-230,
-227
-],
-"border_clean": 1.0,
-"dhash": "1111110000000000111110110000000011111011000000001111001100000000111110110000000011010101100000001101000110000000111100110010000011110011001100001111001100110000111100010010000011110101100000001111010010000000111100110011000011110011001100001111110010000000",
-"long_side": 0.837,
-"margin": 0.071,
-"offcentre": 0.0,
-"pieces": 3,
-"sharpness": 348.5
-},
-"notes": [],
-"ocr": true,
-"pixel_notes": [],
-"pixel_reject": [],
-"products": 6,
-"reasons": [],
-"scope": "family",
-"sources": [
-"https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-iridium-spark-plug_res_1280x720.webp"
-],
-"text": "BOSCH | IRIDIUM",
-"verdict": "pass"
-},
 "0177a9dd5034": {
 "brand_seen_on_label": false,
 "brands": [
@@ -4352,6 +4319,40 @@
 ],
 "text": "UNO | MINDA | RIVING THE NEW | AUTOMOTIVE LIGHTING",
 "verdict": "pass"
+},
+"0654967acb10": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 45458,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111101001100000011111100111000001111100111110000111100110011000011110011011100001101000001110000111100001111000011110010111100001111001001110000111100100111000011110000001100001111001000110000111100100011000011110001111100001111111000000000",
+"long_side": 0.836,
+"margin": 0.071,
+"offcentre": 0.001,
+"sharpness": 246.3
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 3,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/OS-miror-11111.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/OS-miror-11111.png"
+],
+"text": "BARDAHL | OIL | SUPPLEMENT | Forowvehcloss | vebckswithmileox | 550.000kms",
+"verdict": "reject"
 },
 "06592745f8ba": {
 "brand_seen_on_label": false,
@@ -9527,6 +9528,41 @@
 "text": "",
 "verdict": "pass"
 },
+"0e75cdc8d04a": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 53344,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111100110110000011110010111100001110011011110000111001000101100011101100110110001110100011101100110000100111110011000010001110001100001000111000110000101001100011001000010110001100100011111100110001101100110011100000000110001111100000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 197.0
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SYN-POLAR-N-4L.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/SYN-POLAR-N-4L.png"
+],
+"text": "BARDAL | BARDAHL | BARDAHL | 83033 | PEIVEMININEOIL | FULYSYNTETIO | Syn | POLARN | 5W-30 | APISN/CF | 3.5L | NULA",
+"verdict": "reject"
+},
 "0e83c928e2ec": {
 "brand_seen_on_label": false,
 "brands": [
@@ -10083,39 +10119,6 @@
 "cache/zip/ZC-6052.png"
 ],
 "text": "",
-"verdict": "pass"
-},
-"0f423766ff1a": {
-"brand_seen_on_label": true,
-"brands": [
-"Bosch"
-],
-"file_bytes": 16122,
-"metrics": {
-"background": [
-230,
-230,
-227
-],
-"border_clean": 1.0,
-"dhash": "1111110000000000111110110000000011110011000000001111001100000000111100110000000011110101100000001110010110000000111000010100000011110011001100001111001100110000111100110001100011110011001100001110110110000000111000110011000011110011000100001111110010000000",
-"long_side": 0.832,
-"margin": 0.072,
-"offcentre": 0.0,
-"pieces": 4,
-"sharpness": 219.8
-},
-"notes": [],
-"ocr": true,
-"pixel_notes": [],
-"pixel_reject": [],
-"products": 47,
-"reasons": [],
-"scope": "family",
-"sources": [
-"https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-nickel-spark-plug_res_1280x720.webp"
-],
-"text": "BOSCH",
 "verdict": "pass"
 },
 "0f4c59f716e9": {
@@ -12181,6 +12184,41 @@
 "text": "",
 "verdict": "pass"
 },
+"1327c5a536d3": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 45650,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111101001100000011111100111000001111100111110000111100110011000011010010011100001101000001110000111100001111000011110010011100001111001001110000111100000111000011110000111100001111001000110000111100100011000011110001111100001111110000000000",
+"long_side": 0.836,
+"margin": 0.071,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 227.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 4,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EF-miror-11111.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/EF-miror-11111.png"
+],
+"text": "BAROARL | ENGINE | FLUSH | Remowes gums, | varnishandshudge",
+"verdict": "reject"
+},
 "132e8ea370a3": {
 "brand_seen_on_label": false,
 "brands": [
@@ -13097,6 +13135,41 @@
 ],
 "text": "TVS-GIRL | TVS-GIRLING | TVS-G1RL",
 "verdict": "pass"
+},
+"147d5b4dfcdf": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 31924,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111101001100000011101001011000001110100101101000111010010110000011101000011000001110100001101000111010010110100011101001011000001110100101101000111010010110100011101001011010001110100101101000111010001110000011111000111000001111111100000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 341.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/EGR-VALVE-CLEANER-12.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/EGR-VALVE-CLEANER-12.png"
+],
+"text": "BARDAHL | EGR | VALVE | CLEANER | Pro | TECH | SERIES",
+"verdict": "reject"
 },
 "14996d3c4bcf": {
 "brand_seen_on_label": false,
@@ -14759,6 +14832,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"17c2fd9685fa": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 34942,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101010000000111101001100000011101100111000001110100101110000110100110011000011010011001101001101001100110100110100101011000011010011011100001101001100110000110100110011010011010011001100001101001100110100110100011011000011110001111100001111111000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 177.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/250-OT.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/250-OT.png"
+],
+"text": "BAROAHL | OIL | Treatment+ | MPSERACFRVJA",
+"verdict": "reject"
 },
 "17d0f282482f": {
 "brand_seen_on_label": false,
@@ -16439,6 +16547,40 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"1aae60970219": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 22564,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111010010000000011101001100000001110100110100000111010011010000011101001101000001110100111000000111010010110100011101001011000001110100101100000111010010110100011101001011010001110100101101000111010011110000011111001111000001111110100000000",
+"long_side": 0.835,
+"margin": 0.071,
+"offcentre": 0.002,
+"sharpness": 234.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/gear-oil.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/gear-oil.png"
+],
+"text": "",
+"verdict": "reject"
 },
 "1ab6473083a0": {
 "brand_seen_on_label": false,
@@ -18973,6 +19115,40 @@
 "text": "",
 "verdict": "pass"
 },
+"1eb602ed75b0": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 33292,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111010010000000011101001100000001110100110000000111110011000000011101001101000001110100111000000111010011110000011101001011000001110100101100000111010010110000011101001011000001110100100100000111010011110000011111001111000001111111000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.002,
+"sharpness": 252.5
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/IK-111111.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/IK-111111.png"
+],
+"text": "BAROAHL | INJECTOR | KLENE",
+"verdict": "reject"
+},
 "1eb7b34d5d95": {
 "brand_seen_on_label": false,
 "brands": [
@@ -20420,6 +20596,40 @@
 ],
 "text": "ZP",
 "verdict": "pass"
+},
+"20882afd75d1": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 22518,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111010010000000011101001100000001110100110100000111010011010000011101001101000001110100111000000111010010110100011101001011000001110100101100000111010010110100011101001011010001110100101101000111010011110000011111001111000001111110000000000",
+"long_side": 0.836,
+"margin": 0.07,
+"offcentre": 0.004,
+"sharpness": 177.0
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/200-ml-diesel-1.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/200-ml-diesel-1.png"
+],
+"text": "Diesert",
+"verdict": "reject"
 },
 "208885c466fe": {
 "brand_seen_on_label": false,
@@ -30199,6 +30409,39 @@
 "text": "SpecialDeal | MRP:404/- | Sale:425/- | FUSEHOLDER | BPFH-01 | BLAUPUNKT",
 "verdict": "reject"
 },
+"300175b61828": {
+"brand_seen_on_label": true,
+"brands": [
+"Bosch"
+],
+"file_bytes": 16046,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111100100000111111001100000011111100110000001111110011000000111111001100000011111100110000001111100101000000111010010110000011111000011000001111100011000000111101001100000011110100110100001111010011010000111111001100000011111000110000001111111100000000",
+"long_side": 0.832,
+"margin": 0.071,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 157.6
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 6,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/bosch/noreflect_iridium.png"
+],
+"text": "BOSCH | IRIDIUM",
+"verdict": "pass"
+},
 "3008da31a9ce": {
 "brand_seen_on_label": false,
 "brands": [
@@ -32990,6 +33233,41 @@
 ],
 "text": "H11B|12V | H11B/12V | 55W | 55W | OSRAM | OSRAM | ORIGINAL | 80 | WWW.OSRAM.COM | Yirotca | Ste nemeFiut ba | 85167 Augsbung | Gemany | OFine Wolarpada | @Auitolampe | automotve | Fabricadona Alemanha",
 "verdict": "pass"
+},
+"34e1b9677f5d": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 33696,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101010000000111101001100000011101100111000001110100101110000110100110011000011010011001101001101001100110100110100101011000011010010001100001101001000110000110100111011010011010011101100001101001100110100110100111011000011110001111100001111111000000000",
+"long_side": 0.838,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 180.9
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Radiator-fast-flush.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/Radiator-fast-flush.png"
+],
+"text": "BAROAHL | RFF+ | BAOIATORIASTILUSM | CLLANSCOOLNG | NTESAS",
+"verdict": "reject"
 },
 "34fb5df292c3": {
 "brand_seen_on_label": false,
@@ -44006,6 +44284,40 @@
 "text": "",
 "verdict": "pass"
 },
+"4597469905fa": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 31318,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111010010000000011101001100000001111100110000000111110011000000011101001101000001110100111000000111010010110000011101001011000001110100101100000111010010110000011101001011010001110100101100000111010011110000011111001111000001111111000000000",
+"long_side": 0.834,
+"margin": 0.07,
+"offcentre": 0.003,
+"sharpness": 142.8
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 3,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/DIC-5555.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/DIC-5555.png"
+],
+"text": "BARANL | INJECTOR",
+"verdict": "reject"
+},
 "45a140d8be12": {
 "brand_seen_on_label": false,
 "brands": [
@@ -45026,6 +45338,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"476773b2d9ab": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 33228,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100000000111101001101000011110100110100001111010011010000111101001101000011111000011000001110100101100000111010000110100011101000111000001110100101100000111010010110100011101001011010001110100101100000111010010110000011111001111000001111111000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 240.6
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/os-50ml.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/os-50ml.png"
+],
+"text": "BARDAHL | PLUS | OIL | Supplement+ | STOPSCL BURNNO | HIGKPERFORMANCE | FORMUUA | Fex20woeers",
+"verdict": "reject"
 },
 "47792706eb45": {
 "brand_seen_on_label": false,
@@ -47646,39 +47993,6 @@
 "text": "",
 "verdict": "pass"
 },
-"4bb7f8e6e400": {
-"brand_seen_on_label": true,
-"brands": [
-"Bosch"
-],
-"file_bytes": 15938,
-"metrics": {
-"background": [
-230,
-230,
-227
-],
-"border_clean": 1.0,
-"dhash": "1111110100000000111111001000000011111100110000001101010011000000111111001100000011110100110000001111010011000000111101001100000011110100110000001111010011000000111101001100000011111000110000001111101100100000111110001110000011111100110000001111111100000000",
-"long_side": 0.837,
-"margin": 0.07,
-"offcentre": 0.003,
-"pieces": 2,
-"sharpness": 633.5
-},
-"notes": [],
-"ocr": true,
-"pixel_notes": [],
-"pixel_reject": [],
-"products": 10,
-"reasons": [],
-"scope": "family",
-"sources": [
-"https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-standard-spark-plug_res_1280x720.webp"
-],
-"text": "BOSCH",
-"verdict": "pass"
-},
 "4bbe4a08a5de": {
 "brand_seen_on_label": false,
 "brands": [
@@ -47999,6 +48313,40 @@
 "cache/groupa/lumax/012-RFL-DL.png"
 ],
 "text": "",
+"verdict": "reject"
+},
+"4c1521ffb848": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 45838,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111101001100000011111100111000001111100111110000111100110011000011010011011100001101000001110000111100101111000011110010111100001111001001110000111100000111000011110000001100001111001000110000111100100011000011110001111100001111111000000000",
+"long_side": 0.838,
+"margin": 0.069,
+"offcentre": 0.001,
+"sharpness": 251.9
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/OT-miror-11111.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/OT-miror-11111.png"
+],
+"text": "BARDAHL | OL | TREATMENT | onNs50.000ks | STOSOL87RVYO | LRSORNANCEFORVRA",
 "verdict": "reject"
 },
 "4c1df9131009": {
@@ -50632,6 +50980,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"4f896579859e": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 47896,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101001000000111100110110000011010001111100001110011011110000111001000101100011101100110110001110110011111100110000000111110011000010001111001100001000111000110010001101100011001100111110001100100011111100110001111101110011100000000110001111110000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 218.0
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/POLAR-N.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/POLAR-N.png"
+],
+"text": "BARDA | BARDAHL | BARDAHL | 116047 | KEN CRALETINCEAT CRE | PRKUIUMSYNTHETIO | POLARN | 10W-40 | APISICF | 3.5L",
+"verdict": "reject"
 },
 "4f8afd25340b": {
 "brand_seen_on_label": false,
@@ -58836,6 +59219,40 @@
 "text": "",
 "verdict": "pass"
 },
+"5bc2290aab81": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 35792,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111101001100000011111100111000001111100111110000111100110011000011010011011100001101000001110000111100000111000011110000111100001111001011110000111100000111000011110000001100001111001001110000111100100011000011110001111100001111110100000000",
+"long_side": 0.837,
+"margin": 0.071,
+"offcentre": 0.001,
+"sharpness": 72.7
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/RCC.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/RCC.png"
+],
+"text": "BAROARL | RADIATOR | COMDITONER",
+"verdict": "reject"
+},
 "5bc5ac5db750": {
 "brand_seen_on_label": false,
 "brands": [
@@ -60807,6 +61224,41 @@
 ],
 "text": "Gfx Lffe Lo) g  iats are laser | measured custon fit to protect yot | vehice floor | ts advanced'surfadng cahes dist | the",
 "verdict": "pass"
+},
+"5e5ab478c0ac": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 28236,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111101001101000011101001011000001110100101101000111010010110000011101001011000001110100001101000111010010110100011101000011000001110100101101000111010010110100011101001011010001110100101101000111010001110000011111000111000001111111100000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 269.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/200-Air-Intake-small-1142535.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/200-Air-Intake-small-1142535.png"
+],
+"text": "BARDAHL | AIRINTAKE | SYSTEM | KLENE | Pro | TECH | SERIES | PENETRATES",
+"verdict": "reject"
 },
 "5e6c97efed5a": {
 "brand_seen_on_label": false,
@@ -64953,6 +65405,41 @@
 "text": "",
 "verdict": "pass"
 },
+"6465e0405175": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 54502,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111100011010000011010001100100001110001011000000101001001101000010100110110100001010011011010100101001101101100010100100110110001010010011011000101001100111100010100110010110001110010011011000111000110001100011100110001110001111100100000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 298.7
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/250-EF-2.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/250-EF-2.png"
+],
+"text": "BARDAHL | Fnain? | BAROANL | PLOS | Engine | Flush+",
+"verdict": "reject"
+},
 "64800eacc47a": {
 "brand_seen_on_label": false,
 "brands": [
@@ -66639,6 +67126,39 @@
 "https://gabrielaftermarket.com/images/AM-G105256_1.webp"
 ],
 "text": "",
+"verdict": "pass"
+},
+"66ec3bb58670": {
+"brand_seen_on_label": true,
+"brands": [
+"Bosch"
+],
+"file_bytes": 15776,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111100000000111111001100000011111100110000001111110011000000111110001100000011111100110000001111100001000000111010010110000011101001011000001111100001100000111110001110000011110100110100001111010011010000111110001110000011111000111000001111111100000000",
+"long_side": 0.831,
+"margin": 0.072,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 105.6
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 47,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/bosch/noreflect_nickel.png"
+],
+"text": "BOSCH",
 "verdict": "pass"
 },
 "671386bbbdf2": {
@@ -68442,6 +68962,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"6a1cb1213671": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 26624,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111101001101000011101001011000001110100101101000111010010110000011101001011000001110100001101000111010010110100011101000011000001110100101101000111010010110100011101001011010001110100101101000111010001110000011111000111000001111111100000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 160.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/POWER-TUNE.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/POWER-TUNE.png"
+],
+"text": "BARDAHL | POWERTUNE | PETROL | FUELSYSTEM | MAINTENANCE | SOLUTION | Pro | TECH | CERS | &PERSORVANCE | NCREASESPONER | LACCELERATION",
+"verdict": "reject"
 },
 "6a2f565bd758": {
 "brand_seen_on_label": false,
@@ -78596,6 +79151,39 @@
 "text": "",
 "verdict": "pass"
 },
+"7bd31af3a26b": {
+"brand_seen_on_label": true,
+"brands": [
+"Bosch"
+],
+"file_bytes": 18128,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111111001100000011111100110000001111010011000000111111001100000011111100110000001111010011000000111101001100000011110100110000001111100011100000111101001100000011110100110000001111010011000000111111001100000011111000110000001111111100000000",
+"long_side": 0.834,
+"margin": 0.07,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 335.9
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 10,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/bosch/noreflect_standard.png"
+],
+"text": "BOSCH",
+"verdict": "pass"
+},
 "7be386dfe577": {
 "brand_seen_on_label": false,
 "brands": [
@@ -85966,39 +86554,6 @@
 "text": "",
 "verdict": "pass"
 },
-"876098e6db54": {
-"brand_seen_on_label": true,
-"brands": [
-"Bosch"
-],
-"file_bytes": 16574,
-"metrics": {
-"background": [
-230,
-230,
-227
-],
-"border_clean": 1.0,
-"dhash": "1111111100000000111101001000000011111100110000001111010011000000111111001100000011110100110000001111010011000000111101001100000011110100110000001111010011000000111101001100000011111000110000001111100100100000111110001100000011111100110000001111111100000000",
-"long_side": 0.835,
-"margin": 0.07,
-"offcentre": 0.0,
-"pieces": 2,
-"sharpness": 944.3
-},
-"notes": [],
-"ocr": true,
-"pixel_notes": [],
-"pixel_reject": [],
-"products": 18,
-"reasons": [],
-"scope": "family",
-"sources": [
-"https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/bosch-double-platinum-spark-plug_res_1280x720.webp"
-],
-"text": "BOSCH | DOUBLE | PLATINUM",
-"verdict": "pass"
-},
 "87738b121301": {
 "brand_seen_on_label": true,
 "brands": [
@@ -87527,39 +88082,6 @@
 "https://zipfilters.com/wp-content/uploads/imported_products/ZD-3102-1.JPG"
 ],
 "text": "",
-"verdict": "pass"
-},
-"89c250bc854f": {
-"brand_seen_on_label": true,
-"brands": [
-"Bosch"
-],
-"file_bytes": 15302,
-"metrics": {
-"background": [
-229,
-230,
-227
-],
-"border_clean": 1.0,
-"dhash": "1111111100000000111111001100000011111100110000001111110011000000111111001100000011111100110000001111100101100000111110001100000011110100110000001111110011010000111101001100000011111100110000001111100101000000111110001100000011111100110000001111111100000000",
-"long_side": 0.833,
-"margin": 0.071,
-"offcentre": 0.001,
-"pieces": 2,
-"sharpness": 229.6
-},
-"notes": [],
-"ocr": true,
-"pixel_notes": [],
-"pixel_reject": [],
-"products": 6,
-"reasons": [],
-"scope": "family",
-"sources": [
-"imagepipe/raw/bosch/crop_iridium.png"
-],
-"text": "BOSCH | IRIDIUM",
 "verdict": "pass"
 },
 "89c92e49527c": {
@@ -94819,6 +95341,39 @@
 "text": "",
 "verdict": "pass"
 },
+"952ff36e7e2a": {
+"brand_seen_on_label": true,
+"brands": [
+"Bosch"
+],
+"file_bytes": 17780,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111100000000111101001100000011111100110000001111010011000000111101001100000011111100110000001111010011000000111101001100000011110100110000001111010011000000111101001100000011110100110100001111010011000000111111001100000011111100110000001111111100000000",
+"long_side": 0.832,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 515.0
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 18,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/bosch/noreflect_double_platinum.png"
+],
+"text": "BOSCH | DOUBLE | PLATINUM",
+"verdict": "pass"
+},
 "95309e14a207": {
 "brand_seen_on_label": false,
 "brands": [
@@ -96670,6 +97225,40 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"97a4cacd0f7b": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 46338,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111101001100000011111100111000001111100111110000111100110011000011110011011100001101000001110000111100000111000011110010111100001111001011110000111100000111000011110000001100001111001000110000111100100011000011110001111100001111110100000000",
+"long_side": 0.837,
+"margin": 0.071,
+"offcentre": 0.001,
+"sharpness": 347.5
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/RC-1.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/RC-1.png"
+],
+"text": "BARDAHL | RADIATOR | CONDITIONER | HEUPSBNGNE | PUNCOCLER | Leoe from tertayUSA",
+"verdict": "reject"
 },
 "97adc17fd8bb": {
 "brand_seen_on_label": false,
@@ -99463,39 +100052,6 @@
 "https://partscatalogue.brakesindia.com/catalog/29046390.jpg"
 ],
 "text": "mm",
-"verdict": "pass"
-},
-"9bbbb30e55a6": {
-"brand_seen_on_label": true,
-"brands": [
-"Bosch"
-],
-"file_bytes": 14700,
-"metrics": {
-"background": [
-230,
-230,
-227
-],
-"border_clean": 1.0,
-"dhash": "1111110100000000111111001100000011111100110000001111110011000000111111001100000011111001010000001111100101100000111110000100000011110100110000001111110011010000111101001100000011111000110000001111101100100000111110001110000011111100110000001111111100000000",
-"long_side": 0.834,
-"margin": 0.072,
-"offcentre": 0.001,
-"pieces": 3,
-"sharpness": 207.8
-},
-"notes": [],
-"ocr": true,
-"pixel_notes": [],
-"pixel_reject": [],
-"products": 47,
-"reasons": [],
-"scope": "family",
-"sources": [
-"imagepipe/raw/bosch/crop_nickel.png"
-],
-"text": "BOSCH",
 "verdict": "pass"
 },
 "9bbd9580998b": {
@@ -102468,7 +103024,7 @@
 "ocr": true,
 "pixel_notes": [],
 "pixel_reject": [],
-"products": 2,
+"products": 3,
 "reasons": [],
 "scope": "family",
 "sources": [
@@ -103992,6 +104548,40 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"a3209b8f90a4": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 34648,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111010010000000011101001100000001110100110000000111110011000000011101001101000001110100111000000111010011110000011101001011000001110100101100000111010010110000011101001011000001110100101100000111010011110000011111001111000001111111000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.003,
+"sharpness": 277.0
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SIK-mirror-111111.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/SIK-mirror-111111.png"
+],
+"text": "BAROAHL | SPECIAL | INJECTOR | KLENE",
+"verdict": "reject"
 },
 "a32c6c249693": {
 "brand_seen_on_label": false,
@@ -106785,6 +107375,41 @@
 "text": "Madein Germany | LIQUI | MOLY | Vodseneooches | Leichuat-Motoror | 5W-40 | DIESEL | SYNTHOIL",
 "verdict": "pass"
 },
+"a87e2fa36efe": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 57038,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110000000000011001101010000001100101110110000110110101011000010010011010110001000001101011000100000111001100010001100100111001000100010011110100000101000111010010101000011101000111001010110100110110000110011111110000000001111101000000000",
+"long_side": 0.684,
+"margin": 0.143,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 363.8
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/MVPN%205W40%201.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/MVPN%205W40%201.png"
+],
+"text": "BARDANL | BARDAHL | BARDAHL | MVP | MVP. | MAXIMUMVEHICLEPROTECTION | PREMIUMSYNTHETIC | APISNCE | ACEAAVBA | MAONUMVEHICLEPROTECTION | DLHLNAET | 5W-40 | MOTOROIL | 4L | 5W-40",
+"verdict": "reject"
+},
 "a890950ec668": {
 "brand_seen_on_label": false,
 "brands": [
@@ -107095,6 +107720,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"a91f90aad636": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 51460,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110110000100000110100111000000011100011101100001110010010111000111001001101100011100100110110001110010011011000111001001101100010100100110110001010010010011000111001001101100011100100110110001110010011011000111000010011100011100011001110001111110000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 181.3
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/dt.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/dt.png"
+],
+"text": "BARDAHL | BAROAHL | DIESELTUNE | DIESEL | DIESELTUNE | FUELSYSTEM | MAINTENANCE | DIESEL | SOLUTION | FUELSYSTEM | MAINTENANCE | SOLUTION | Pro | TECH | Pro | LPERFORVANCE | NORORES CRVASUINY | NCREASESPONER | LPURSORVANCE | LACCILERATION",
+"verdict": "reject"
 },
 "a92ece0032fc": {
 "brand_seen_on_label": false,
@@ -119193,6 +119853,75 @@
 "text": "BLAUPUNKT",
 "verdict": "pass"
 },
+"bc7d33eabe43": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 39826,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111100011000000011110001101000001111010010000000111101101100000011100101110000001110000011100000111000100110000011100011011100001110001000111000111001000101100011100100011110001110001101111000111000111101100011100000101110001111110100000000",
+"long_side": 0.838,
+"margin": 0.069,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 191.4
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/B20-G-1.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/B20-G-1.png"
+],
+"text": "BARDAL | BARDAHL | B20 | RadiatorCoolant | Concentrete | ANTI COBAOSION | PLUS | LONGORAUN | PERES | AVOIDSOVERNEATING | AaWtesPrctitio | LongLngPotecton | CARS,TRUCKS,LCVS AND TRACTORS | CoolantColor",
+"verdict": "reject"
+},
+"bc91a0d8c25c": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 29200,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101101000000011100110100000001110011100000000111001110010000011100111010000001110001100110000111001111011000011100110101101001110001010110000111000101101100011100010010110001110001011111000111000111011100011100010001100001111110000000000",
+"long_side": 0.834,
+"margin": 0.07,
+"offcentre": 0.003,
+"sharpness": 111.9
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Petrol-%2B.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/Petrol-%2B.png"
+],
+"text": "Petrolt | Petrolt",
+"verdict": "reject"
+},
 "bc943edec40f": {
 "brand_seen_on_label": false,
 "brands": [
@@ -122815,6 +123544,40 @@
 "text": "zie | FILTERS",
 "verdict": "pass"
 },
+"c251af140859": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 34114,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111101001100000011111100111000001111100111110000111100110011000011010011011100001101000001110000111100000111000011110010011100001111001001110000111100000011000011110000001100001111001001110000111100100011000011110001111100001111111000000000",
+"long_side": 0.838,
+"margin": 0.07,
+"offcentre": 0.001,
+"sharpness": 68.5
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/rff.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/rff.png"
+],
+"text": "BAROARL | RADIATOR | FAST | FLUSH",
+"verdict": "reject"
+},
 "c263491072cc": {
 "brand_seen_on_label": false,
 "brands": [
@@ -126373,6 +127136,40 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"c8af7380fcc1": {
+"brand_seen_on_label": false,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 37976,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111101001100000011111100111000001111100111110000111100110011000011010011011100001101000001110000111100000111000011110000111100001111001001110000111100000111000011110000011100001111001000110000111100100011000011110001111100001111111000000000",
+"long_side": 0.837,
+"margin": 0.069,
+"offcentre": 0.001,
+"sharpness": 96.0
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 3,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/SD2055.png"
+],
+"scope": "family",
+"sources": [
+"https://www.elvibardahl.com/images/product/SD2055.png"
+],
+"text": "BAROARL | SPECIAL | DUTY | ToscoTrotmen",
+"verdict": "reject"
 },
 "c8b1c2eb8279": {
 "brand_seen_on_label": false,
@@ -138479,6 +139276,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"da4efa3a1cc1": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 50156,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111100011000000011110001101000001111010010000000111101101100000011100101110000001110000011100000111000010110000011100001011100001110001010111000111001000101100011100100110110001110000101111000111000101101100011100010001110001111110000000000",
+"long_side": 0.838,
+"margin": 0.069,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 1869.9
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Radiator-Coolant-Concentrate-B10.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/Radiator-Coolant-Concentrate-B10.png"
+],
+"text": "BARDAHL | BARDAHL | 72001RGRU | B10 | RadiatorCoolant | ReadyToUse | Pro | ANTICORROSION | PLUS | LONGLIFE | SERIES | SUPERIOR HEAT TRANSFER | CARS,RUCKS,LCVSANDRACTORS | All WeatherProtection | Long Lasting Protection | UnderLicense fromBARDAHLUSA",
+"verdict": "reject"
 },
 "da65ed6c25ea": {
 "brand_seen_on_label": false,
@@ -151719,6 +152551,39 @@
 "text": "",
 "verdict": "pass"
 },
+"f0236a44ea05": {
+"brand_seen_on_label": true,
+"brands": [
+"Philips"
+],
+"file_bytes": 58036,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010011010000110010110011100001001011000110001100110001011010110010011110100011001000100110001100000010011000110010011001100011001001100110101100000011111100110011011111110011001110100110001100011100111000010011111011100011001000000110001111111100000000",
+"long_side": 0.833,
+"margin": 0.071,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 1050.2
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"https://images.philips.com/is/image/philipsconsumer/137c5d06e39c48549001afa800f08d33?fmt=jpg&scl=1"
+],
+"text": "H7 | Up to | 5000K | OOO | whitelight | B.12V | Ultimate white light | \u2605\u2605\u2605\u2605\u2605 | DiamondVision | PHILIPS",
+"verdict": "pass"
+},
 "f02f23526ff7": {
 "brand_seen_on_label": false,
 "brands": [
@@ -151792,6 +152657,39 @@
 "cache/groupa/lumax/133-HLA-BLN-ML.png"
 ],
 "text": "",
+"verdict": "pass"
+},
+"f05094ace7be": {
+"brand_seen_on_label": true,
+"brands": [
+"Philips"
+],
+"file_bytes": 52582,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010011000000111000110001100011000011000110001100110011011000110011011100100011001001100110001100100010011000110001001001100011001000010110001101000011111100110000111101010011000110000110001100011101111000110001111101100011000110000110001111101100000000",
+"long_side": 0.83,
+"margin": 0.072,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 728.7
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"https://images.philips.com/is/image/philipsconsumer/4157bd4461ca4e089146afab00f33419?fmt=jpg&scl=1"
+],
+"text": "H1 | 12V55W | 12258DV | Original | equipment | quality | since 1914 | 5000KUltimate white light | DiamondVision | PHILIPS",
 "verdict": "pass"
 },
 "f08389f03660": {
@@ -152676,6 +153574,39 @@
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4041.JPG"
 ],
 "text": "",
+"verdict": "pass"
+},
+"f1dd83d4aab2": {
+"brand_seen_on_label": true,
+"brands": [
+"Philips"
+],
+"file_bytes": 54126,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010011000000111000110001100011000011000110001100110011011000110011011100100011001001100110001100100010011000110001001011100011001000100110001101000011111100110000111101010011000110000110001100011101111000110001111101100011000110000110001111101100000000",
+"long_side": 0.83,
+"margin": 0.072,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 744.3
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"https://images.philips.com/is/image/philipsconsumer/947c88244b274b2fbcaaafa801279ba9?fmt=jpg&scl=1"
+],
+"text": "H3 | 12V55W | 12336DV | Original | equipment | quality | since 1914 | 5000KUltimate white light | DiamondVision | PHILIPS",
 "verdict": "pass"
 },
 "f1fd76a12765": {
@@ -155950,6 +156881,41 @@
 "text": "",
 "verdict": "pass"
 },
+"f76dc1e884ff": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 52846,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111100011000000011110001101000001111010010000000111101101100000011100101110000001110000011100000111000011111000011100000011100001110000000111000111000101011100011100000111110001110000101111000111000101101100011100010001110001111110100000000",
+"long_side": 0.838,
+"margin": 0.069,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 1732.1
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/Radiator-Coolant-Concentrate-B70.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/Radiator-Coolant-Concentrate-B70.png"
+],
+"text": "BARDAHL | BARDAHL | 6001RG | B70 | RadiatorCoolant | Concentrate | Pro: | ANTIFREEZE | PLUS | ANTICORROSION | SERIES | UPTO-34\u2103(1:1) | CARS, TRUCKS, LCVs AND TRACTORS | AllWeatherProtection | Long Lasting Protection | PremiumPerformance | Under License from BARDAHL USA | Coolant Color",
+"verdict": "reject"
+},
 "f772710441a3": {
 "brand_seen_on_label": false,
 "brands": [
@@ -156051,6 +157017,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"f797d2e5e129": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 37196,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111100011000000011010001101000001111010010000000111101001100000011100101110000001110010011100000111001001111000011100000011100001110000010111000111000001011100011100100101110001110000011111000111000111101100011100000101110001111110000000000",
+"long_side": 0.838,
+"margin": 0.069,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 180.5
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/MVPN-5W30.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/MVPN-5W30.png"
+],
+"text": "BADA | BAROAHL | 102035 | PREMIVMEEGINEOE | SEMISYNTHETIO | BARDAHL | MVP | MAKMMVOCLEHOTECTION | 5W-30 | APISN/CF",
+"verdict": "reject"
 },
 "f7a4e1b9698b": {
 "brand_seen_on_label": false,
@@ -158351,6 +159352,41 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"fac62cac2327": {
+"brand_seen_on_label": true,
+"brands": [
+"Bardahl"
+],
+"file_bytes": 52950,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111100110110000011110010111100001110011011110000111001000101100011101100110110001110100011111100110000100111110011000010001111001100001000111000110000101101100011001000110110001100100011111100110000111100110011100100000110001111100000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 203.4
+},
+"notes": [],
+"ocr": true,
+"pixel_notes": [],
+"pixel_reject": [],
+"products": 1,
+"reasons": [
+"source is not Bardahl's own site or catalogue: https://www.elvibardahl.com/images/product/ULTRASYN-POLAR-N-4L.png"
+],
+"scope": "exact",
+"sources": [
+"https://www.elvibardahl.com/images/product/ULTRASYN-POLAR-N-4L.png"
+],
+"text": "BARDAML | BARDAHL | BARDAHL | PEEMIOMLSCISEOIL | FULLYSYITKETIO | UltraSyn | POLARN | 5W-40 | APISN/CF",
+"verdict": "reject"
 },
 "fad231eb26a0": {
 "brand_seen_on_label": false,
@@ -161500,11 +162536,11 @@
 }
 },
 "counts": {
-"pass": 4423,
-"reject": 154,
+"pass": 4424,
+"reject": 183,
 "review": 1
 },
-"generated": "2026-12-04T02:56:18+00:00",
+"generated": "2026-12-04T07:19:56+00:00",
 "link_rejects": {},
 "links": {
 "amaron-aambl0bl400lmf|2a823eb98c90": "pass",
@@ -161673,6 +162709,9 @@
 "auto-koi-ktmf4017|ebf3b6abd48f": "pass",
 "auto-koi-ktmf4022|f9003449fd32": "pass",
 "auto-koi-kvwf7002|0702994e6c6d": "pass",
+"bardahl-1010011r|6465e0405175": "reject",
+"bardahl-1010014r|6465e0405175": "reject",
+"bardahl-1014019r|476773b2d9ab": "reject",
 "bardahl-1016|c5dc5b181a6f": "pass",
 "bardahl-1060|bb4f0a032441": "pass",
 "bardahl-1511|e52e2fbeb029": "pass",
@@ -161696,6 +162735,46 @@
 "bardahl-57095|07e109919974": "pass",
 "bardahl-6015|7e0a2fcba63b": "pass",
 "bardahl-6018|b1a09eb3ed4c": "pass",
+"bardahl-bardahl-b10-rtu-coolant-43af67|da4efa3a1cc1": "reject",
+"bardahl-bardahl-b20-g-coolant-9ab547|bc7d33eabe43": "reject",
+"bardahl-bardahl-b70-premax-coolant-a78c98|f76dc1e884ff": "reject",
+"bardahl-bardahl-mvpn-sae-5w-30-engine-oil-3ce9f6|f797d2e5e129": "reject",
+"bardahl-bardahl-mvpn-sae-5w-40-engine-oil-51f96f|a87e2fa36efe": "reject",
+"bardahl-bardahl-polar-n-sae-10w-40-engine-oil-b7bcd9|4f896579859e": "reject",
+"bardahl-bardahl-radiator-conditioner-concentrate-19b6b0|5bc2290aab81": "reject",
+"bardahl-bardahl-syn-polar-n-sae-5w-30-engine-oil-290383|0e75cdc8d04a": "reject",
+"bardahl-bardahl-ultrasyn-polar-n-sae-5w-40-engin-d49fce|fac62cac2327": "reject",
+"bardahl-lv01001010|5e5ab478c0ac": "reject",
+"bardahl-lv01003007r|1aae60970219": "reject",
+"bardahl-lv01004007r|20882afd75d1": "reject",
+"bardahl-lv01005003|4597469905fa": "reject",
+"bardahl-lv01005007|4597469905fa": "reject",
+"bardahl-lv01005021|4597469905fa": "reject",
+"bardahl-lv01006007|a91f90aad636": "reject",
+"bardahl-lv01006022|a91f90aad636": "reject",
+"bardahl-lv01009007|147d5b4dfcdf": "reject",
+"bardahl-lv01010011|1327c5a536d3": "reject",
+"bardahl-lv01010013|1327c5a536d3": "reject",
+"bardahl-lv01010014|1327c5a536d3": "reject",
+"bardahl-lv01010021|1327c5a536d3": "reject",
+"bardahl-lv01013003|1eb602ed75b0": "reject",
+"bardahl-lv01013007r|bc91a0d8c25c": "reject",
+"bardahl-lv01013009r|bc91a0d8c25c": "reject",
+"bardahl-lv01014011|0654967acb10": "reject",
+"bardahl-lv01014019|0654967acb10": "reject",
+"bardahl-lv01014021|0654967acb10": "reject",
+"bardahl-lv01016011r|17c2fd9685fa": "reject",
+"bardahl-lv01016021|4c1521ffb848": "reject",
+"bardahl-lv01017007|6a1cb1213671": "reject",
+"bardahl-lv01017020|6a1cb1213671": "reject",
+"bardahl-lv01019011|97a4cacd0f7b": "reject",
+"bardahl-lv01019021|97a4cacd0f7b": "reject",
+"bardahl-lv01021011r|34e1b9677f5d": "reject",
+"bardahl-lv01021021|c251af140859": "reject",
+"bardahl-lv01023011|c8af7380fcc1": "reject",
+"bardahl-lv01023013|c8af7380fcc1": "reject",
+"bardahl-lv01023021|c8af7380fcc1": "reject",
+"bardahl-lv01024007|a3209b8f90a4": "reject",
 "blaupunkt-b910au|a6c77a1c52ea": "reject",
 "blaupunkt-blaupunkt-100-watts-fast-charging-cable-6fdb91|c0ca868f92f9": "reject",
 "blaupunkt-blaupunkt-airpure-filter-apf1-9fd56e|8cd6101fb85d": "reject",
@@ -161795,101 +162874,69 @@
 "blaupunkt-keylargo980|7e9a21fe8908": "reject",
 "blaupunkt-shellhorn|a92ece0032fc": "reject",
 "blaupunkt-tpmsin|85e9c9a49425": "reject",
-"bosch-0241145523|876098e6db54": "pass",
-"bosch-0241145528|876098e6db54": "pass",
-"bosch-0241229980|0f423766ff1a": "pass",
-"bosch-0241229980|9bbbb30e55a6": "pass",
-"bosch-0241245673|876098e6db54": "pass",
-"bosch-0242129510|0f423766ff1a": "pass",
-"bosch-0242129510|9bbbb30e55a6": "pass",
-"bosch-0242129515|0f423766ff1a": "pass",
-"bosch-0242129515|9bbbb30e55a6": "pass",
+"bosch-0241145523|952ff36e7e2a": "pass",
+"bosch-0241145528|952ff36e7e2a": "pass",
+"bosch-0241229980|66ec3bb58670": "pass",
+"bosch-0241245673|952ff36e7e2a": "pass",
+"bosch-0242129510|66ec3bb58670": "pass",
+"bosch-0242129515|66ec3bb58670": "pass",
 "bosch-0242129519|ad149567674b": "pass",
-"bosch-0242129521|0f423766ff1a": "pass",
-"bosch-0242129521|9bbbb30e55a6": "pass",
+"bosch-0242129521|66ec3bb58670": "pass",
 "bosch-0242129524|ad149567674b": "pass",
-"bosch-0242129525|0165a3195262": "pass",
-"bosch-0242129525|89c250bc854f": "pass",
+"bosch-0242129525|300175b61828": "pass",
 "bosch-0242129529|ad149567674b": "pass",
-"bosch-0242129530|0f423766ff1a": "pass",
-"bosch-0242129530|9bbbb30e55a6": "pass",
-"bosch-0242129531|0f423766ff1a": "pass",
-"bosch-0242129531|9bbbb30e55a6": "pass",
-"bosch-0242129536|0f423766ff1a": "pass",
-"bosch-0242129536|9bbbb30e55a6": "pass",
-"bosch-0242129537|0165a3195262": "pass",
-"bosch-0242129537|89c250bc854f": "pass",
-"bosch-0242132501|4bb7f8e6e400": "pass",
-"bosch-0242135509|876098e6db54": "pass",
-"bosch-0242135510|876098e6db54": "pass",
-"bosch-0242135515|0f423766ff1a": "pass",
-"bosch-0242135515|9bbbb30e55a6": "pass",
-"bosch-0242135517|0165a3195262": "pass",
-"bosch-0242135517|89c250bc854f": "pass",
+"bosch-0242129530|66ec3bb58670": "pass",
+"bosch-0242129531|66ec3bb58670": "pass",
+"bosch-0242129536|66ec3bb58670": "pass",
+"bosch-0242129537|300175b61828": "pass",
+"bosch-0242132501|7bd31af3a26b": "pass",
+"bosch-0242135509|952ff36e7e2a": "pass",
+"bosch-0242135510|952ff36e7e2a": "pass",
+"bosch-0242135515|66ec3bb58670": "pass",
+"bosch-0242135517|300175b61828": "pass",
 "bosch-0242135525|2a7f81e30155": "pass",
 "bosch-0242135525|fa9b322d552e": "pass",
-"bosch-0242135527|4bb7f8e6e400": "pass",
-"bosch-0242135528|0f423766ff1a": "pass",
-"bosch-0242135528|9bbbb30e55a6": "pass",
+"bosch-0242135527|7bd31af3a26b": "pass",
+"bosch-0242135528|66ec3bb58670": "pass",
 "bosch-0242135529|ad149567674b": "pass",
-"bosch-0242135545|0f423766ff1a": "pass",
-"bosch-0242135545|9bbbb30e55a6": "pass",
+"bosch-0242135545|66ec3bb58670": "pass",
 "bosch-0242135548|ad149567674b": "pass",
 "bosch-0242135553|ad149567674b": "pass",
 "bosch-0242135554|ad149567674b": "pass",
 "bosch-0242135559|ad149567674b": "pass",
 "bosch-0242135574|ad149567674b": "pass",
-"bosch-0242135581|0f423766ff1a": "pass",
-"bosch-0242135581|9bbbb30e55a6": "pass",
-"bosch-0242135801|0f423766ff1a": "pass",
-"bosch-0242135801|9bbbb30e55a6": "pass",
-"bosch-0242135808|0f423766ff1a": "pass",
-"bosch-0242135808|9bbbb30e55a6": "pass",
-"bosch-0242135809|0f423766ff1a": "pass",
-"bosch-0242135809|9bbbb30e55a6": "pass",
-"bosch-0242140507|0f423766ff1a": "pass",
-"bosch-0242140507|9bbbb30e55a6": "pass",
-"bosch-0242140512|876098e6db54": "pass",
-"bosch-0242140519|4bb7f8e6e400": "pass",
+"bosch-0242135581|66ec3bb58670": "pass",
+"bosch-0242135801|66ec3bb58670": "pass",
+"bosch-0242135808|66ec3bb58670": "pass",
+"bosch-0242135809|66ec3bb58670": "pass",
+"bosch-0242140507|66ec3bb58670": "pass",
+"bosch-0242140512|952ff36e7e2a": "pass",
+"bosch-0242140519|7bd31af3a26b": "pass",
 "bosch-0242140521|ad149567674b": "pass",
 "bosch-0242140523|ad149567674b": "pass",
 "bosch-0242140528|ad149567674b": "pass",
-"bosch-0242140560|0f423766ff1a": "pass",
-"bosch-0242140560|9bbbb30e55a6": "pass",
-"bosch-0242140563|0f423766ff1a": "pass",
-"bosch-0242140563|9bbbb30e55a6": "pass",
-"bosch-0242145510|0165a3195262": "pass",
-"bosch-0242145510|89c250bc854f": "pass",
-"bosch-0242145515|876098e6db54": "pass",
-"bosch-0242145541|876098e6db54": "pass",
-"bosch-0242145555|876098e6db54": "pass",
+"bosch-0242140560|66ec3bb58670": "pass",
+"bosch-0242140563|66ec3bb58670": "pass",
+"bosch-0242145510|300175b61828": "pass",
+"bosch-0242145515|952ff36e7e2a": "pass",
+"bosch-0242145541|952ff36e7e2a": "pass",
+"bosch-0242145555|952ff36e7e2a": "pass",
 "bosch-0242145571|ad149567674b": "pass",
-"bosch-0242145589|0f423766ff1a": "pass",
-"bosch-0242145589|9bbbb30e55a6": "pass",
-"bosch-0242145607|0165a3195262": "pass",
-"bosch-0242145607|89c250bc854f": "pass",
-"bosch-0242222505|4bb7f8e6e400": "pass",
-"bosch-0242229630|0f423766ff1a": "pass",
-"bosch-0242229630|9bbbb30e55a6": "pass",
+"bosch-0242145589|66ec3bb58670": "pass",
+"bosch-0242145607|300175b61828": "pass",
+"bosch-0242222505|7bd31af3a26b": "pass",
+"bosch-0242229630|66ec3bb58670": "pass",
 "bosch-0242229652|2a7f81e30155": "pass",
 "bosch-0242229652|fa9b322d552e": "pass",
-"bosch-0242229654|0f423766ff1a": "pass",
-"bosch-0242229654|9bbbb30e55a6": "pass",
-"bosch-0242229656|0f423766ff1a": "pass",
-"bosch-0242229656|9bbbb30e55a6": "pass",
-"bosch-0242229659|0f423766ff1a": "pass",
-"bosch-0242229659|9bbbb30e55a6": "pass",
-"bosch-0242229660|0f423766ff1a": "pass",
-"bosch-0242229660|9bbbb30e55a6": "pass",
-"bosch-0242229687|0f423766ff1a": "pass",
-"bosch-0242229687|9bbbb30e55a6": "pass",
-"bosch-0242229797|0f423766ff1a": "pass",
-"bosch-0242229797|9bbbb30e55a6": "pass",
-"bosch-0242229798|0f423766ff1a": "pass",
-"bosch-0242229798|9bbbb30e55a6": "pass",
-"bosch-0242229799|0f423766ff1a": "pass",
-"bosch-0242229799|9bbbb30e55a6": "pass",
-"bosch-0242230500|876098e6db54": "pass",
+"bosch-0242229654|66ec3bb58670": "pass",
+"bosch-0242229656|66ec3bb58670": "pass",
+"bosch-0242229659|66ec3bb58670": "pass",
+"bosch-0242229660|66ec3bb58670": "pass",
+"bosch-0242229687|66ec3bb58670": "pass",
+"bosch-0242229797|66ec3bb58670": "pass",
+"bosch-0242229798|66ec3bb58670": "pass",
+"bosch-0242229799|66ec3bb58670": "pass",
+"bosch-0242230500|952ff36e7e2a": "pass",
 "bosch-0242230528|ad149567674b": "pass",
 "bosch-0242230533|ad149567674b": "pass",
 "bosch-0242230534|ad149567674b": "pass",
@@ -161903,42 +162950,31 @@
 "bosch-0242230601|fa9b322d552e": "pass",
 "bosch-0242230602|2a7f81e30155": "pass",
 "bosch-0242230602|fa9b322d552e": "pass",
-"bosch-0242230607|0f423766ff1a": "pass",
-"bosch-0242230607|9bbbb30e55a6": "pass",
-"bosch-0242232505|4bb7f8e6e400": "pass",
-"bosch-0242232514|4bb7f8e6e400": "pass",
-"bosch-0242232515|4bb7f8e6e400": "pass",
-"bosch-0242235663|4bb7f8e6e400": "pass",
-"bosch-0242235666|0f423766ff1a": "pass",
-"bosch-0242235666|9bbbb30e55a6": "pass",
-"bosch-0242235715|0f423766ff1a": "pass",
-"bosch-0242235715|9bbbb30e55a6": "pass",
-"bosch-0242235748|0f423766ff1a": "pass",
-"bosch-0242235748|9bbbb30e55a6": "pass",
+"bosch-0242230607|66ec3bb58670": "pass",
+"bosch-0242232505|7bd31af3a26b": "pass",
+"bosch-0242232514|7bd31af3a26b": "pass",
+"bosch-0242232515|7bd31af3a26b": "pass",
+"bosch-0242235663|7bd31af3a26b": "pass",
+"bosch-0242235666|66ec3bb58670": "pass",
+"bosch-0242235715|66ec3bb58670": "pass",
+"bosch-0242235748|66ec3bb58670": "pass",
 "bosch-0242235767|2a7f81e30155": "pass",
 "bosch-0242235767|fa9b322d552e": "pass",
-"bosch-0242235776|876098e6db54": "pass",
-"bosch-0242235912|0f423766ff1a": "pass",
-"bosch-0242235912|9bbbb30e55a6": "pass",
-"bosch-0242235913|0f423766ff1a": "pass",
-"bosch-0242235913|9bbbb30e55a6": "pass",
-"bosch-0242235983|0f423766ff1a": "pass",
-"bosch-0242235983|9bbbb30e55a6": "pass",
-"bosch-0242236510|876098e6db54": "pass",
+"bosch-0242235776|952ff36e7e2a": "pass",
+"bosch-0242235912|66ec3bb58670": "pass",
+"bosch-0242235913|66ec3bb58670": "pass",
+"bosch-0242235983|66ec3bb58670": "pass",
+"bosch-0242236510|952ff36e7e2a": "pass",
 "bosch-0242236528|ad149567674b": "pass",
-"bosch-0242236530|0f423766ff1a": "pass",
-"bosch-0242236530|9bbbb30e55a6": "pass",
-"bosch-0242236541|0f423766ff1a": "pass",
-"bosch-0242236541|9bbbb30e55a6": "pass",
-"bosch-0242236542|0f423766ff1a": "pass",
-"bosch-0242236542|9bbbb30e55a6": "pass",
-"bosch-0242236544|876098e6db54": "pass",
+"bosch-0242236530|66ec3bb58670": "pass",
+"bosch-0242236541|66ec3bb58670": "pass",
+"bosch-0242236542|66ec3bb58670": "pass",
+"bosch-0242236544|952ff36e7e2a": "pass",
 "bosch-0242236562|2a7f81e30155": "pass",
 "bosch-0242236562|fa9b322d552e": "pass",
-"bosch-0242236565|0f423766ff1a": "pass",
-"bosch-0242236565|9bbbb30e55a6": "pass",
-"bosch-0242236566|876098e6db54": "pass",
-"bosch-0242236578|4bb7f8e6e400": "pass",
+"bosch-0242236565|66ec3bb58670": "pass",
+"bosch-0242236566|952ff36e7e2a": "pass",
+"bosch-0242236578|7bd31af3a26b": "pass",
 "bosch-0242236592|ad149567674b": "pass",
 "bosch-0242236593|ad149567674b": "pass",
 "bosch-0242236595|ad149567674b": "pass",
@@ -161950,31 +162986,24 @@
 "bosch-0242236616|fa9b322d552e": "pass",
 "bosch-0242236618|2a7f81e30155": "pass",
 "bosch-0242236618|fa9b322d552e": "pass",
-"bosch-0242236633|0f423766ff1a": "pass",
-"bosch-0242236633|9bbbb30e55a6": "pass",
+"bosch-0242236633|66ec3bb58670": "pass",
 "bosch-0242236647|2a7f81e30155": "pass",
 "bosch-0242236647|fa9b322d552e": "pass",
 "bosch-0242236653|2a7f81e30155": "pass",
 "bosch-0242236653|fa9b322d552e": "pass",
-"bosch-0242236694|0f423766ff1a": "pass",
-"bosch-0242236694|9bbbb30e55a6": "pass",
-"bosch-0242236810|0f423766ff1a": "pass",
-"bosch-0242236810|9bbbb30e55a6": "pass",
-"bosch-0242236811|0f423766ff1a": "pass",
-"bosch-0242236811|9bbbb30e55a6": "pass",
-"bosch-0242236866|0f423766ff1a": "pass",
-"bosch-0242236866|9bbbb30e55a6": "pass",
-"bosch-0242240592|0f423766ff1a": "pass",
-"bosch-0242240592|9bbbb30e55a6": "pass",
-"bosch-0242240619|876098e6db54": "pass",
-"bosch-0242240650|876098e6db54": "pass",
-"bosch-0242240659|4bb7f8e6e400": "pass",
-"bosch-0242240665|0165a3195262": "pass",
-"bosch-0242240665|89c250bc854f": "pass",
+"bosch-0242236694|66ec3bb58670": "pass",
+"bosch-0242236810|66ec3bb58670": "pass",
+"bosch-0242236811|66ec3bb58670": "pass",
+"bosch-0242236866|66ec3bb58670": "pass",
+"bosch-0242240592|66ec3bb58670": "pass",
+"bosch-0242240619|952ff36e7e2a": "pass",
+"bosch-0242240650|952ff36e7e2a": "pass",
+"bosch-0242240659|7bd31af3a26b": "pass",
+"bosch-0242240665|300175b61828": "pass",
 "bosch-0242240675|ad149567674b": "pass",
 "bosch-0242240691|ad149567674b": "pass",
-"bosch-0242245558|876098e6db54": "pass",
-"bosch-0242245576|876098e6db54": "pass",
+"bosch-0242245558|952ff36e7e2a": "pass",
+"bosch-0242245576|952ff36e7e2a": "pass",
 "bosch-0450902161|b2054eda3053": "pass",
 "bosch-0450904058|b2054eda3053": "pass",
 "bosch-0450905264|b2054eda3053": "pass",
@@ -162324,12 +163353,9 @@
 "bosch-9951030130|84f4e85ea5ab": "pass",
 "bosch-9951030131|84f4e85ea5ab": "pass",
 "bosch-9951030134|34725b81cc52": "pass",
-"bosch-f002g40155|0f423766ff1a": "pass",
-"bosch-f002g40155|9bbbb30e55a6": "pass",
-"bosch-f002g40509|0f423766ff1a": "pass",
-"bosch-f002g40509|9bbbb30e55a6": "pass",
-"bosch-f002g40514|0f423766ff1a": "pass",
-"bosch-f002g40514|9bbbb30e55a6": "pass",
+"bosch-f002g40155|66ec3bb58670": "pass",
+"bosch-f002g40509|66ec3bb58670": "pass",
+"bosch-f002g40514|66ec3bb58670": "pass",
 "bosch-f002h100288f8|7af8de11cba8": "pass",
 "bosch-f002h102558f8|3c092475d03c": "pass",
 "bosch-f002h102578f8|3c092475d03c": "pass",
@@ -162710,6 +163736,7 @@
 "castrol-castrol-gtx-15w-40-engine-oil-4da834|a06a825ec703": "pass",
 "castrol-castrol-gtx-15w-40-engine-oil-b2f2bb|a06a825ec703": "pass",
 "castrol-castrol-gtx-15w-40-engine-oil-e340e9|92243dcf6c1d": "pass",
+"castrol-castrol-gtx-15w-40-engine-oil-e340e9|a06a825ec703": "pass",
 "castrol-castrol-gtx-20w-50-engine-oil-378af8|128a34325d96": "pass",
 "castrol-castrol-gtx-20w-50-engine-oil-378af8|8b56c9654f0b": "pass",
 "castrol-castrol-gtx-20w-50-engine-oil-5a8ec1|128a34325d96": "pass",
@@ -168176,6 +169203,7 @@
 "philips-12258cvsm|98738d8902dc": "pass",
 "philips-12258dvb1|6c464cbc2442": "pass",
 "philips-12258dvb1|cd9be97588b5": "pass",
+"philips-12258dvb1|f05094ace7be": "pass",
 "philips-12258xvgb1|2e8054c5e9df": "pass",
 "philips-12258xvgb1|4795c63af855": "pass",
 "philips-12258xvgb1|98a7986bc837": "pass",
@@ -168184,6 +169212,7 @@
 "philips-12336cvsm|533935a98dc4": "pass",
 "philips-12336dvb1|6c464cbc2442": "pass",
 "philips-12336dvb1|cd9be97588b5": "pass",
+"philips-12336dvb1|f1dd83d4aab2": "pass",
 "philips-12342cvb1|177d26617621": "pass",
 "philips-12342cvb1|df4fc5ea6854": "pass",
 "philips-12342cvb1|e4df78d608bd": "pass",
@@ -168239,6 +169268,7 @@
 "philips-12972cvsm|c86998d03f14": "pass",
 "philips-12972dvb1|47eebd317a5b": "pass",
 "philips-12972dvb1|cd9be97588b5": "pass",
+"philips-12972dvb1|f0236a44ea05": "pass",
 "philips-12972rvs2|1546d51665bc": "pass",
 "philips-12972rvs2|702351da472d": "pass",
 "philips-12972rvs2|8625d605e80f": "pass",

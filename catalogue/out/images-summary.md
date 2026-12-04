@@ -7,7 +7,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Gabriel | 1865 | 1841 | 1624 | 0 | 24 |
 | Auto Koi | 1256 | 28 | 0 | 60 | 1168 |
 | Optibelt | 820 | 820 | 820 | 0 | 0 |
-| Bosch | 755 | 518 | 515 | 225 | 12 |
+| Bosch | 755 | 599 | 596 | 144 | 12 |
 | Lumax | 713 | 20 | 0 | 642 | 51 |
 | Uno Minda | 708 | 559 | 21 | 56 | 93 |
 | ZIP | 697 | 520 | 2 | 168 | 9 |
@@ -22,17 +22,17 @@ Verified = passed the script review, the separate visual review and the detail f
 | Amaron | 84 | 45 | 8 | 7 | 32 |
 | Blaupunkt | 81 | 3 | 0 | 76 | 2 |
 | NGK | 80 | 67 | 67 | 0 | 13 |
-| Bardahl | 66 | 23 | 0 | 0 | 43 |
+| Bardahl | 66 | 23 | 0 | 43 | 0 |
 | Mobil | 50 | 8 | 0 | 6 | 36 |
 | Amaron Hi-Life | 48 | 0 | 0 | 0 | 48 |
-| Castrol | 43 | 39 | 38 | 4 | 0 |
-| Philips | 43 | 29 | 0 | 14 | 0 |
+| Castrol | 43 | 40 | 39 | 3 | 0 |
+| Philips | 43 | 32 | 0 | 11 | 0 |
 | Servo | 37 | 0 | 0 | 0 | 37 |
 | Shell | 37 | 21 | 21 | 2 | 14 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Champion | 16 | 16 | 16 | 0 | 0 |
 | Delphi | 12 | 0 | 0 | 10 | 2 |
-| **Total** | 9357 | 5559 | 3766 | 1813 | 1985 |
+| **Total** | 9357 | 5644 | 3848 | 1771 | 1942 |
 
 ## Why photos were rejected (products affected)
 
@@ -40,7 +40,7 @@ Verified = passed the script review, the separate visual review and the detail f
 |---|---|---|
 | Lumax | low resolution source | 535 |
 | TVS Girling | visual review | 410 |
-| Bosch | visual review | 225 |
+| Bosch | visual review | 144 |
 | ZIP | visual review | 103 |
 | Blaupunkt | script review | 73 |
 | ZIP | low resolution source | 64 |
@@ -49,18 +49,19 @@ Verified = passed the script review, the separate visual review and the detail f
 | Auto Koi | low resolution source | 56 |
 | Uno Minda | visual review | 54 |
 | Lumax | visual review | 49 |
+| Bardahl | script review | 43 |
 | Galio | visual review | 40 |
 | Osram | visual review | 12 |
 | Delphi | script review | 10 |
 | Exide | waiting for the visual review | 10 |
-| Philips | visual review | 10 |
 | Liqui Moly | visual review | 9 |
+| Philips | visual review | 7 |
 | Mobil | low resolution source | 6 |
 | Amaron | waiting for the visual review | 5 |
 | Auto Koi | visual review | 4 |
-| Castrol | visual review | 4 |
 | Philips | low resolution source | 4 |
 | Blaupunkt | visual review | 3 |
+| Castrol | visual review | 3 |
 | TVS Girling | script review | 3 |
 | Shell | script review | 2 |
 | Uno Minda | low resolution source | 2 |
