@@ -17,7 +17,7 @@
  */
 import { defineMiddleware } from 'astro:middleware';
 import { siteVersion } from './lib/cache/version';
-import { INDEXABLE_FLAG, SITE_HOST, isIndexable } from './lib/config';
+import { ARTICLES_HOST, INDEXABLE_FLAG, SITE_HOST, isIndexable } from './lib/config';
 import { securityHeaders } from './lib/security/headers';
 
 const HTML_BROWSER = 'public, max-age=0, must-revalidate';
@@ -66,7 +66,27 @@ function notModified(etag: string, cc: string): Response {
 const matchesEtag = (req: Request, etag: string) =>
   (req.headers.get('If-None-Match') || '').split(',').some((t) => t.trim() === etag);
 
-const handle = defineMiddleware(async (ctx, next) => {
+/**
+ * Car guides sub-site: on articles.<domain> (PUBLIC_ARTICLES_URL's host, or any host starting "articles.")
+ * "/" is served from /articles and "/x" from /articles/x. Paths already under /articles, files, the API,
+ * /img, /admin and the site-wide robots/sitemap/llms files are left alone. The cache key still uses the
+ * request's own URL, so the two hosts never share cached pages.
+ */
+const onArticlesHost = (url: URL) => {
+  const h = url.hostname.toLowerCase();
+  return h.startsWith('articles.') || (!!ARTICLES_HOST && h === ARTICLES_HOST);
+};
+function guidesPath(url: URL): string | null {
+  const p = url.pathname;
+  if (!onArticlesHost(url)) return null;
+  if (p === '/articles' || p.startsWith('/articles/')) return null;
+  if (/^\/(api|_astro|img|admin|dev|fonts|robots\.txt|sitemap|llms\.txt)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) return null;
+  return p === '/' ? '/articles' : '/articles' + p.replace(/\/+$/, '');
+}
+
+const handle = defineMiddleware(async (ctx, nextRaw) => {
+  const rewriteTo = guidesPath(ctx.url);
+  const next: typeof nextRaw = rewriteTo ? (() => nextRaw(rewriteTo)) as typeof nextRaw : nextRaw;
   const path = ctx.url.pathname;
   if (path.startsWith('/img/')) return next();
 

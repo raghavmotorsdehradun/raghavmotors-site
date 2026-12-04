@@ -27,7 +27,11 @@ if (root) {
     if (!list.length) list = await loadMakes();
   };
 
+  const tiles = [...root.querySelectorAll<HTMLAnchorElement>('[data-fbc-pick]')];
+  const markTile = () => tiles.forEach((t) => t.classList.toggle('is-picked', t.dataset.fbcPick === makeSel.value));
+
   makeSel.addEventListener('change', async () => {
+    markTile();
     if (!makeSel.value) { fillModels(''); return; }
     try { await ready(); } catch { return; }
     fillModels(makeSel.value);
@@ -35,6 +39,19 @@ if (root) {
     modelSel.focus({ preventScroll: !matchMedia('(max-width: 767px)').matches });
     try { (modelSel as HTMLSelectElement & { showPicker?: () => void }).showPicker?.(); } catch { /* focus is enough */ }
   });
+
+  // a maker tile: pick that make here and open its Model list, instead of leaving the page (owner, 3 Dec 2026).
+  // Modified clicks (new tab) and a car list that will not load keep the plain link to the maker's page.
+  tiles.forEach((t) => t.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const slug = t.dataset.fbcPick!;
+    if (![...makeSel.options].some((o) => o.value === slug)) return;
+    e.preventDefault();
+    makeSel.value = slug;
+    if (matchMedia('(max-width: 767px)').matches) form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    makeSel.dispatchEvent(new Event('change'));
+    ready().catch(() => location.assign(t.href)); // no car list: the maker's page instead
+  }));
 
   // load the car list early (cached per site version), so the Model list can open within the tap
   const warm = () => { ready().catch(() => { /* picking still works */ }); };
@@ -61,6 +78,7 @@ if (root) {
   const car = getCar();
   if (car && car.modelSlug && [...makeSel.options].some((o) => o.value === car.makeSlug)) {
     makeSel.value = car.makeSlug;
+    markTile();
     ready().then(() => fillModels(car.makeSlug, car.modelKey ?? car.modelSlug ?? '')).catch(() => { /* picking still works */ });
   }
 

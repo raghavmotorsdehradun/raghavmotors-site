@@ -39,7 +39,32 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       <symbol id="grv-stars5" viewBox="0 0 124 24"><use href="#grv-star" x="0" width="24" height="24" /><use href="#grv-star" x="25" width="24" height="24" /><use href="#grv-star" x="50" width="24" height="24" /><use href="#grv-star" x="75" width="24" height="24" /><use href="#grv-star" x="100" width="24" height="24" /></symbol>
       <symbol id="grv-g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
     </svg>
-    <div class="wrap grv-head">
+    {large ? (
+      <div class="wrap lh">
+        <div class="lh-top">
+          <h2 id="h-grv" class="grv-title t-section">Reviews</h2>
+          <a class="link-arrow lh-write" href={writeReview.google} target="_blank" rel="noopener">Write a review <Icon name="arrow-up-right" size={18} /></a>
+        </div>
+        <span class="sr-only">{ratingLine}</span>
+        <ul class="lh-scores" role="list">
+          {scores.map((sc) => (
+            <li><a class="lh-score" href={sc.url} target="_blank" rel="noopener" aria-label={`${sc.rating} out of 5 on ${sc.label} from ${sc.count}. ${sc.linkText}`}>
+              {sc.key === 'google'
+                ? <svg class="g-logo" width="22" height="22" aria-hidden="true" focusable="false"><use href="#grv-g" /></svg>
+                : <span class="jd-logo" aria-hidden="true">Jd</span>}
+              <span class="lh-num" aria-hidden="true">{sc.rating}</span>
+              <span class="grv-stars" aria-hidden="true" style={`--fill:${pctOf(sc.rating)}%`}>
+                <span class="st-base">{stars.map(() => <svg width="22" height="22"><use href="#grv-star" /></svg>)}</span>
+                <span class="st-fill">{stars.map(() => <svg width="22" height="22"><use href="#grv-star" /></svg>)}</span>
+              </span>
+              <span class="lh-meta" aria-hidden="true">{sc.count} on {sc.label}</span>
+              <Icon name="arrow-up-right" size={16} class="lh-go" />
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <div class="wrap grv-head">
       <h2 id="h-grv" class:list={['grv-title', large && 't-section']}>Reviews</h2>
       <span class="sr-only">{ratingLine}</span>
       <div class="grv-scores">
@@ -74,6 +99,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       </div>
     </div>
 
+    )}
     <div class="wrap grv-wrap"><div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google and Justdial reviews. Tap a review to stop the row; arrow keys move between reviews.">
       <ul class="grv-list" role="list">
         {reviews.map((r) => (
@@ -137,6 +163,18 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .st-fill svg { fill: #fbbc04; }
 
   .grv-links { display: contents; }
+  /* home (large): a section head like the others (title left, one link right on the same line),
+     then the two scores as one quiet line of links (owner, 3 Dec 2026) */
+  .lh-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .lh-write { display: none; }
+  .lh-scores { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
+  .lh-score { display: inline-flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--text); text-decoration: none; }
+  .lh-num { font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -0.4px; }
+  .lh-meta { font-size: var(--t-small); color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
+  .lh-score :global(.lh-go) { color: var(--text-muted); }
+  .lh-score:hover .lh-meta { text-decoration-color: var(--accent); }
+  .lh-score:hover :global(.lh-go) { color: var(--accent); }
+  .lh .grv-stars svg { width: 15px; height: 15px; }
   .grv-link.grv-write { color: var(--text-2); margin-top: -14px; }
   .grv-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); color: var(--text);
     text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 5px; font-size: 14px; line-height: 1.35; margin-top: -6px; }
@@ -217,8 +255,8 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
     /* home (large): title on the left, the two scores as tiles filling the rest of the row (owner,
        3 Dec 2026: the scores sat in a small block on the left with the right side empty) */
-    .is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
-    .is-large .grv-title { align-self: flex-end; }
+    .is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-start; justify-content: space-between; gap: 24px 48px; }
+    .is-large .grv-title { align-self: flex-start; margin-top: -4px; }
     .is-large .grv-scores { grid-template-columns: repeat(2, max-content); gap: 24px 64px; width: auto; }
     .is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
       gap: 10px; }
@@ -228,6 +266,10 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .is-large .grv-link { white-space: nowrap; }
     .is-large .grv-link, .is-large .grv-link.grv-write { margin-top: 0; min-height: 32px; }
     .is-large .grv-num { font-size: 52px; }
+    .lh-write { display: inline-flex; }
+    .lh-scores { margin-top: 18px; gap: 12px 48px; }
+    .lh-num { font-size: 30px; }
+    .lh .grv-stars svg { width: 18px; height: 18px; }
     .grv-row { margin-top: 40px; --grv-fade: 56px; }
     .grv-list { gap: 20px; }
     .grv-card { width: 380px; padding: 26px; }

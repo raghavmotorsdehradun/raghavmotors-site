@@ -31,8 +31,20 @@ export function isPreviewHost(host: string): boolean {
 }
 export function isIndexable(url: URL): boolean {
   const host = url.hostname.toLowerCase();
-  return INDEXABLE_FLAG && !!SITE_HOST && host === SITE_HOST && !isPreviewHost(host);
+  return INDEXABLE_FLAG && !!SITE_HOST && (host === SITE_HOST || host === ARTICLES_HOST) && !isPreviewHost(host);
 }
+
+/**
+ * Car guides sub-site (docs/articles/brief.md). Optional PUBLIC_ARTICLES_URL, e.g. https://articles.example.in.
+ * Unset: the guides live at /articles on the main host. Set: guide links are absolute to that address, and a
+ * request to that host (or to articles.<main host>, see src/middleware.ts) is served from /articles.
+ * The guides host is indexable in the same cases as the main host.
+ */
+export const ARTICLES_URL = (import.meta.env.PUBLIC_ARTICLES_URL || '').replace(/\/+$/, '');
+export const ARTICLES_HOST = (() => {
+  try { if (ARTICLES_URL) return new URL(ARTICLES_URL).hostname.toLowerCase(); } catch { /* fall through */ }
+  return SITE_HOST && !isPreviewHost(SITE_HOST) ? `articles.${SITE_HOST}` : '';
+})();
 
 /** Fixture (SAMPLE) mode whenever Supabase is not configured. */
 export const SAMPLE_MODE = !SUPABASE_URL || !SUPABASE_ANON_KEY;

@@ -1,3 +1,13 @@
+import { ARTICLES_URL, SITE_URL } from './config';
+
+const SHOP_ORIGIN = SITE_URL;
+
+/**
+ * Car guides links. With PUBLIC_ARTICLES_URL set they are absolute (https://articles.<domain>/...) and work
+ * from either host; otherwise they are /articles/... on the main host. `sub` is the path inside the section.
+ */
+const guides = (sub = '') => (ARTICLES_URL ? `${ARTICLES_URL}${sub || '/'}` : `/articles${sub}`);
+
 /** Every public URL in one place, so pages and packages link consistently. */
 export const routes = {
   home: '/',
@@ -24,6 +34,16 @@ export const routes = {
   services: '/services',
   service: (slug: string) => `/services/${slug}`,
   admin: '/admin',
+  /** Car guides section (src/pages/articles, src/layouts/ArticlesLayout.astro). */
+  articles: {
+    home: () => guides(),
+    topic: (t: string) => guides(`/topic/${t}`),
+    article: (slug: string) => guides(`/${slug}`),
+    /** Same host as the page that asks for it (fetch must be same-origin): always the /articles path. */
+    searchIndex: '/articles/search-index.json',
+  },
+  /** A main-site page from inside the guides: absolute when the guides have their own address. */
+  shop: (path: string) => (ARTICLES_URL ? SHOP_ORIGIN + path : path),
 } as const;
 
 export const NAV = [

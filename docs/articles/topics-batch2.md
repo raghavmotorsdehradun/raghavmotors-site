@@ -1,0 +1,45 @@
+# Batch 2 topic ideas (after the first 100)
+From the owner-approved reference pass over Boodmo's guide titles (3 Dec 2026; titles only, no text kept) plus our own gaps.
+- Wheel bearing noise and replacement
+- Tie rod end wear: steering play and uneven tyres
+- Ball joint failure signs
+- Control arm problems
+- Starter motor: clicking, slow crank, testing
+- Oxygen (lambda) sensor symptoms
+- Mass air flow sensor symptoms and cleaning
+- Fuel pump failure signs
+- Brake caliper sticking
+- Brake master cylinder failure
+- ABS wheel speed sensor faults
+- DOT 3 vs DOT 4 vs DOT 5.1 brake fluid
+- Vacuum leak symptoms
+- Throttle body cleaning
+- Belt tensioner and idler pulley noise
+- Transmission oil (manual, AT, AMT, CVT): when to change
+- AT vs AMT vs CVT vs DCT gearboxes explained
+- Tyre age: reading the DOT date code
+- Tyre tread depth and the legal limit
+- Exhaust smoke colours: white, blue, black
+- Wrong fuel in the tank: what to do
+- Driving over potholes and speed breakers without damage
+- Engine braking: does it harm the engine or clutch
+- Braking distance: what affects it
+- Catalytic converter problems
+- EGR valve explained
+- DPF (diesel particulate filter) blockage
+- Valve clearance and tappet noise
+- Removing scratches and scuffs
+- Repairing paint chips
+- Dent removal: DIY vs panel repair
+- Choosing a car jack and lifting safely
+- Locked keys inside the car
+- Preventing car theft
+- Used car buying checklist
+- Pre-delivery inspection (PDI) checklist for a new car
+- Petrol vs diesel vs CNG vs hybrid running and maintenance
+- Bharat NCAP ratings explained
+- ADAS features explained for Indian roads
+- Car diagnostic (OBD) scan explained
+- Side mirror replacement
+- Door weather strip leaks and wind noise
+- Scuttle and sunroof drain blockages (monsoon leaks)
