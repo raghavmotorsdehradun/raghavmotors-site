@@ -1185,15 +1185,13 @@
 "pixel_notes": [],
 "pixel_reject": [],
 "products": 1,
-"reasons": [
-"source is not Castrol's own site or catalogue: https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/image"
-],
+"reasons": [],
 "scope": "exact",
 "sources": [
 "https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/images/product-finder/edge-0w-20.png"
 ],
 "text": "Castrol | EDGE | UNLOCICTHEVERYEDGE | OFPERFORMANCE | OW-20 | APISP | ACEACS | PETROL\u00b7CNG\u00b7DIESEL\u00b7HYBRID | ADVANCEDFULL | SYNTHETIC | ENGINEOIL | BSVI | READY",
-"verdict": "reject"
+"verdict": "pass"
 },
 "01c6ffe0a0b5": {
 "brand_seen_on_label": false,
@@ -71597,15 +71595,13 @@
 "pixel_notes": [],
 "pixel_reject": [],
 "products": 1,
-"reasons": [
-"source is not Castrol's own site or catalogue: https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/image"
-],
+"reasons": [],
 "scope": "exact",
 "sources": [
 "https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/images/product-finder/edge-5w-30.png"
 ],
 "text": "30% | IMPROVED | PERFORMANCE | Castrol | EDGE | UNLOCKTHEVERYEDGE | OFPERFORMANCE | ADVANCEDFULL | 5W-30 | ACEAC3 | SYNTHETIC | PETROLCNG\u00b7DIESELHYBRID | 3.5L | ENGINEOIL | BSVI | READY",
-"verdict": "reject"
+"verdict": "pass"
 },
 "6fe381282105": {
 "brand_seen_on_label": false,
@@ -78810,15 +78806,13 @@
 "pixel_notes": [],
 "pixel_reject": [],
 "products": 1,
-"reasons": [
-"price or offer text on the photo ('MRP')"
-],
+"reasons": [],
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-uranus-car-door-edge-guard-installation-guide.jpg?v=1746094146"
 ],
 "text": "DOOREDGE | GUARD | INSTALLATIONGUIDE | Paste Door Edge Guard | Clean the surface prior | Removerelease | Usesamemethod | toapplication,Itshould | on thedesignated | paperfromtape | ofapplicationfor | bedryanddust free | onbackside | areaoffrontdoor | backdooralso | FEATURES | GFX Door Edge Guards ar",
-"verdict": "reject"
+"verdict": "pass"
 },
 "7c5b0fd3efdf": {
 "brand_seen_on_label": false,
@@ -92921,15 +92915,13 @@
 "pixel_notes": [],
 "pixel_reject": [],
 "products": 1,
-"reasons": [
-"source is not Castrol's own site or catalogue: https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/image"
-],
+"reasons": [],
 "scope": "exact",
 "sources": [
 "https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/images/product-finder/gtx-disel-15w-40-cf-4.png"
 ],
 "text": "SUITABLEFOR | HEAVYLOADS | Castrol | GTX | DIESEL | CLEANERFORLONGER | HELPSEXTENDENGINELIFE | 15W-40",
-"verdict": "reject"
+"verdict": "pass"
 },
 "923d69d7553c": {
 "brand_seen_on_label": false,
@@ -161508,11 +161500,11 @@
 }
 },
 "counts": {
-"pass": 4419,
-"reject": 158,
+"pass": 4423,
+"reject": 154,
 "review": 1
 },
-"generated": "2026-12-04T02:48:03+00:00",
+"generated": "2026-12-04T02:56:18+00:00",
 "link_rejects": {},
 "links": {
 "amaron-aambl0bl400lmf|2a823eb98c90": "pass",
@@ -162704,12 +162696,12 @@
 "castrol-castrol-edge-0w-20-engine-oil-3-5-l-6882db|cecfabec8e32": "pass",
 "castrol-castrol-edge-0w-20-engine-oil-3-5-l-9b0b3f|cecfabec8e32": "pass",
 "castrol-castrol-edge-0w-20-engine-oil-3-5-l-d75f8f|9edc342efc41": "pass",
-"castrol-castrol-edge-0w-20-engine-oil-ccc5c3|01bd62f0b40c": "reject",
+"castrol-castrol-edge-0w-20-engine-oil-ccc5c3|01bd62f0b40c": "pass",
 "castrol-castrol-edge-0w-30-engine-oil-3-5-l-17621d|6c69f3c0a5aa": "pass",
 "castrol-castrol-edge-0w-30-engine-oil-3-5-l-56a985|6c69f3c0a5aa": "pass",
 "castrol-castrol-edge-0w-40-engine-oil-3-5-l-31c6c7|1f8a2ed80fc3": "pass",
 "castrol-castrol-edge-0w-40-engine-oil-3-5-l-7c4cc4|1f8a2ed80fc3": "pass",
-"castrol-castrol-edge-5w-30-engine-oil-242320|6fd881aa2517": "reject",
+"castrol-castrol-edge-5w-30-engine-oil-242320|6fd881aa2517": "pass",
 "castrol-castrol-edge-5w-30-engine-oil-3-5-l-8d88d2|86f6cd954b3a": "pass",
 "castrol-castrol-edge-5w-30-engine-oil-3-5-l-ae3cfe|86f6cd954b3a": "pass",
 "castrol-castrol-edge-5w-40-engine-oil-3-5-l-4eb83c|b8a014c3b52b": "pass",
@@ -162717,7 +162709,7 @@
 "castrol-castrol-gtx-15w-40-engine-oil-06983d|4da4592cfc45": "pass",
 "castrol-castrol-gtx-15w-40-engine-oil-4da834|a06a825ec703": "pass",
 "castrol-castrol-gtx-15w-40-engine-oil-b2f2bb|a06a825ec703": "pass",
-"castrol-castrol-gtx-15w-40-engine-oil-e340e9|92243dcf6c1d": "reject",
+"castrol-castrol-gtx-15w-40-engine-oil-e340e9|92243dcf6c1d": "pass",
 "castrol-castrol-gtx-20w-50-engine-oil-378af8|128a34325d96": "pass",
 "castrol-castrol-gtx-20w-50-engine-oil-378af8|8b56c9654f0b": "pass",
 "castrol-castrol-gtx-20w-50-engine-oil-5a8ec1|128a34325d96": "pass",
@@ -165139,7 +165131,7 @@
 "galio-gfmc003w|72700c1e3c84": "pass",
 "galio-gfmc003w|a7d21fb33841": "pass",
 "galio-gfmc004b|38a732faa4c4": "pass",
-"galio-gfmc004b|7c402354bf3d": "reject",
+"galio-gfmc004b|7c402354bf3d": "pass",
 "galio-gfmc004b|ef39b510d77c": "pass",
 "galio-gfmc004s|8c58a0b47cd4": "pass",
 "galio-gfmc004s|c44347cc9296": "pass",

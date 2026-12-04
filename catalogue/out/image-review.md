@@ -1,6 +1,6 @@
 # Image review (independent check)
 
-Assets reviewed: 4578. Pass 4419, held for a second look 1, rejected 158.
+Assets reviewed: 4578. Pass 4423, held for a second look 1, rejected 154.
 
 | Brand | Live products | With a verified photo | Photo held or rejected | No photo |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Assets reviewed: 4578. Pass 4419, held for a second look 1, rejected 158.
 | Bardahl | 66 | 23 | 0 | 43 |
 | Mobil | 50 | 14 | 0 | 36 |
 | Amaron Hi-Life | 48 | 0 | 0 | 48 |
-| Castrol | 43 | 40 | 3 | 0 |
+| Castrol | 43 | 43 | 0 | 0 |
 | Philips | 43 | 43 | 0 | 0 |
 | Servo | 37 | 0 | 0 | 37 |
 | Shell | 37 | 21 | 2 | 14 |
@@ -33,7 +33,7 @@ Assets reviewed: 4578. Pass 4419, held for a second look 1, rejected 158.
 | Champion | 16 | 16 | 0 | 0 |
 | Delphi | 12 | 0 | 10 | 2 |
 
-Total: 8486 live products, 6655 with a verified photo.
+Total: 8486 live products, 6658 with a verified photo.
 
 ## Rejected and held photos
 
@@ -43,8 +43,6 @@ Total: 8486 live products, 6655 with a verified photo.
 | reject | Lumax | product too small in the frame | 58 |
 | reject | Delphi | source is not Delphi's own site or catalogue | 4 |
 | reject | Blaupunkt | product too small in the frame | 3 |
-| reject | Castrol | source is not Castrol's own site or catalogue | 3 |
 | reject | ZIP | product too small in the frame | 3 |
-| reject | Galio | price or offer text on the photo | 1 |
 | reject | Shell | price or offer text on the photo | 1 |
 | review | TVS Girling | one photo shared across different product types | 1 |

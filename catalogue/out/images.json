@@ -16080,7 +16080,7 @@
 "images": [
 {
 "asset": "01bd62f0b40c",
-"reason": "script review: source is not Castrol's own site or catalogue: https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/image",
+"reason": "visual review: dark patch in label corner, dark edge bottom right (round 5, 2026-12-03, strong cut-out)",
 "scope": "exact",
 "verified": false
 }
@@ -16161,13 +16161,17 @@
 "images": [
 {
 "asset": "6fd881aa2517",
-"reason": "script review: source is not Castrol's own site or catalogue: https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/image",
+"bytes": 19884,
+"full": "/catalogue-img/6fd881aa25179ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/6fd881aa25179ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "castrol-castrol-edge-5w-30-engine-oil-3-5-l-8d88d2": {
 "brand": "Castrol",
@@ -16289,7 +16293,7 @@
 "images": [
 {
 "asset": "92243dcf6c1d",
-"reason": "script review: source is not Castrol's own site or catalogue: https://castrol.com/content/dam/castrol/country-sites-new/en_in/india/home/image",
+"reason": "visual review: torn jagged edges, eaten handle and label (round 5, 2026-12-03, strong cut-out)",
 "scope": "exact",
 "verified": false
 }

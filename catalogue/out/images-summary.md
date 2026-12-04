@@ -25,14 +25,14 @@ Verified = passed the script review, the separate visual review and the detail f
 | Bardahl | 66 | 23 | 0 | 0 | 43 |
 | Mobil | 50 | 8 | 0 | 6 | 36 |
 | Amaron Hi-Life | 48 | 0 | 0 | 0 | 48 |
-| Castrol | 43 | 38 | 38 | 5 | 0 |
+| Castrol | 43 | 39 | 38 | 4 | 0 |
 | Philips | 43 | 29 | 0 | 14 | 0 |
 | Servo | 37 | 0 | 0 | 0 | 37 |
 | Shell | 37 | 21 | 21 | 2 | 14 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Champion | 16 | 16 | 16 | 0 | 0 |
 | Delphi | 12 | 0 | 0 | 10 | 2 |
-| **Total** | 9357 | 5558 | 3766 | 1814 | 1985 |
+| **Total** | 9357 | 5559 | 3766 | 1813 | 1985 |
 
 ## Why photos were rejected (products affected)
 
@@ -58,11 +58,10 @@ Verified = passed the script review, the separate visual review and the detail f
 | Mobil | low resolution source | 6 |
 | Amaron | waiting for the visual review | 5 |
 | Auto Koi | visual review | 4 |
+| Castrol | visual review | 4 |
 | Philips | low resolution source | 4 |
 | Blaupunkt | visual review | 3 |
-| Castrol | script review | 3 |
 | TVS Girling | script review | 3 |
-| Castrol | visual review | 2 |
 | Shell | script review | 2 |
 | Uno Minda | low resolution source | 2 |
 | Amaron | visual review | 1 |
