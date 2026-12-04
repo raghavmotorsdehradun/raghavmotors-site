@@ -106,7 +106,7 @@ export const GET: APIRoute = async () => {
       ? [
           '## Car guides',
           '',
-          `Plain-English car guides for Indian conditions: ${guidesAbsolute('')}`,
+          `Simple, practical car guides for Indian conditions: ${guidesAbsolute('')}`,
           '',
           ...TOPIC_ORDER.filter((t) => byTopic(guides, t).length > 0).flatMap((t) => [
             `- [${ARTICLE_TOPICS[t].name}](${guidesAbsolute(`/topic/${t}`)})`,

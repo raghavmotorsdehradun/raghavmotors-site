@@ -1,6 +1,6 @@
 ---
 title: "Genuine, OE and aftermarket parts: what the labels really mean"
-description: "Genuine, OEM, OES and aftermarket explained in plain English, with a fair look at when each makes sense and how to avoid counterfeit parts."
+description: "Genuine, OEM, OES and aftermarket explained simply, with a fair look at when each makes sense and how to avoid counterfeit parts."
 topic: buying
 type: explainer
 published: 2026-12-03
