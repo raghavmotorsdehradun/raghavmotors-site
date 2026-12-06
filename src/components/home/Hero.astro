@@ -14,7 +14,7 @@
  *   2. the call-outs and blueprint lines release (fade and lift) well before the header,
  *   3. the car drives forward out of frame while the floor lines stream past at three speeds
  *      and the category band slides; the words lift and fade.
- * On load (CSS only, every visit): the car drives in from the left (lime wheels, a faint ghost
+ * On load (CSS only, every visit): the car drives in from the left (white spanner wheels, a faint lime ghost
  * of the body and a light trail on the floor), brakes with a small settle of the body, then its
  * lines draw over the ghost and the blueprint and call-outs follow. Translate / opacity /
  * stroke-dashoffset only; the individual `translate` property is used so the scroll script's
@@ -40,7 +40,7 @@ const street = s.address.split(',')[0]?.trim();
 const SPOTS = [
   { re: /brake/, x: 238, y: 79 },
   { re: /light|lamp|bulb/, x: 297, y: 68 },
-  { re: /suspension|shock/, x: 66, y: 79 },
+  { re: /suspension|shock/, x: 68, y: 79 },
   { re: /accessor|mat|cover/, x: 124, y: 41 },
   { re: /batter|electric/, x: 262, y: 59 },
   { re: /filter|oil/, x: 222, y: 56 },
@@ -129,9 +129,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
               <path d={KNOCKOUT} fill="#000" />
             </mask>
             <linearGradient id="hero-sp" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#E6FF73" />
-              <stop offset="0.5" stop-color="#D4F542" />
-              <stop offset="1" stop-color="#A9C42C" />
+              <stop offset="0" stop-color="#FFFFFF" />
+              <stop offset="0.5" stop-color="#F2F0EB" />
+              <stop offset="1" stop-color="#BDBAB2" />
             </linearGradient>
             <linearGradient id="hero-trail" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="40" y2="0">
               <stop offset="0" stop-color="#D4F542" stop-opacity="0" />
@@ -283,7 +283,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .bp { will-change: opacity; }
   .car { will-change: transform; }
 
-  /* the car. Intro, every load: it drives in from the left (lime wheels, a faint ghost of the body,
+  /* the car. Intro, every load: it drives in from the left (white spanner wheels, a faint lime ghost of the body,
      a light trail on the floor), brakes with a small nose dip, then its fine light lines draw over
      the ghost. `translate` / `rotate` (individual properties) so the scroll script's inline
      `transform` on [data-car] composes with it instead of overriding it. */
@@ -305,10 +305,10 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     70% { rotate: -0.3deg; }
     100% { rotate: 0deg; }
   }
-  .ghost path { fill: none; stroke: #f2f0eb; stroke-opacity: 0.34; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ghost path { fill: none; stroke: #d4f542; stroke-opacity: 0.34; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
   .ghost { animation: ghost-out 0.8s ease-out 2.1s forwards; }
   @keyframes ghost-out { to { opacity: 0; } }
-  .ln { fill: none; stroke: #f2f0eb; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+  .ln { fill: none; stroke: #d4f542; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
     animation: draw 1.1s var(--ease-inout) forwards; animation-delay: calc(1.3s + var(--i) * 0.07s); }
   @keyframes draw { 0% { opacity: 0; } 0.1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
@@ -316,7 +316,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     animation: drive-in 1.3s cubic-bezier(0.3, 0.55, 0.2, 1) 0.15s backwards, refl 1s ease-out 2.2s forwards;
     -webkit-mask-image: linear-gradient(to bottom, transparent 64%, rgba(0, 0, 0, 0.9) 96.4%);
     mask-image: linear-gradient(to bottom, transparent 64%, rgba(0, 0, 0, 0.9) 96.4%); }
-  .refl path { fill: none; stroke: #f2f0eb; stroke-width: 1.35; }
+  .refl path { fill: none; stroke: #d4f542; stroke-width: 1.35; }
   @keyframes refl { to { opacity: 0.11; } }
 
   /* blueprint: centre lines, wheelbase dimension, leaders, anchor dots */
