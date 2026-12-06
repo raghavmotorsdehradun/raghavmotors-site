@@ -17,7 +17,9 @@ import { brandLogos } from '../../content/brands';
 import { LAYERS, PERSP, STATIC_E, TAGS, layerZ, project, tilt, type LayerName } from './brake-geometry';
 
 /** Category names (kept for the page's call; the block no longer lists them). */
-interface Props { names?: string[] }
+interface Props { names?: string[]; /** only the animated brake assembly, for the workshop band (garv, 6 Dec 2026) */ bare?: boolean }
+const { bare = false } = Astro.props;
+const Wrap = bare ? 'div' : 'section';
 
 const named = ['Bosch', 'Lumax', 'Uno Minda', 'Amaron', 'Castrol'].filter((n) => brandLogos.some((b) => b.name === n));
 const more = brandLogos.length - named.length;
@@ -57,7 +59,7 @@ const l2 = polar(164, -26);
 const calLine = `M${l1.x} ${l1.y} A164 164 0 0 1 ${l2.x} ${l2.y}`;
 const calBolts = [polar(194, -60), polar(194, -30)];
 ---
-<section class="wrap df" data-df aria-labelledby="h-range">
+<Wrap class:list={[!bare && 'wrap', 'df', bare && 'df-bare']} data-df aria-labelledby={bare ? undefined : 'h-range'}>
   <div class="art" aria-hidden="true">
     <div class="glow" data-df-glow data-parallax="0.1"></div>
     <div class="persp" data-df-persp style={`perspective: calc(var(--d) * ${PERSP})`}>
@@ -131,12 +133,14 @@ const calBolts = [polar(194, -60), polar(194, -30)];
       </ul>
     </div>
   </div>
-  <div class="txt">
-    <h2 id="h-range" class="t-section">{story.rangeTitle}<span class="accent">.</span></h2>
-    <p class="lede">{brandLine}</p>
-    <a class="link-arrow" href={routes.brands}>All brands <Icon name="arrow-right" size={18} /></a>
-  </div>
-</section>
+  {!bare && (
+    <div class="txt">
+      <h2 id="h-range" class="t-section">{story.rangeTitle}<span class="accent">.</span></h2>
+      <p class="lede">{brandLine}</p>
+      <a class="link-arrow" href={routes.brands}>All brands <Icon name="arrow-right" size={18} /></a>
+    </div>
+  )}
+</Wrap>
 
 <style>
   .df { padding-top: var(--section-gap); display: grid; gap: 4px; overflow-x: clip; content-visibility: auto; contain-intrinsic-size: auto 560px; }
@@ -175,4 +179,8 @@ const calBolts = [polar(194, -60), polar(194, -30)];
     .lede { font-size: var(--t-lede); }
   }
   @media (min-width: 1200px) { .art { height: 380px; --d: 280px; } .tag { font-size: 13px; } }
+  /* bare: the art alone, inside the workshop band */
+  .df-bare { padding-top: 0; display: block; content-visibility: visible; }
+  @media (min-width: 768px) { .df-bare .art { height: 320px; --d: min(230px, 22vw); } }
+  @media (min-width: 1200px) { .df-bare .art { height: 360px; --d: 260px; } }
 </style>

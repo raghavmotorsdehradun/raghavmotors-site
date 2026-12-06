@@ -18,6 +18,9 @@ if (form) {
   const year = $<HTMLInputElement>('#year');
   const part = $<HTMLTextAreaElement>('#part');
   const pn = $<HTMLInputElement>('#pn');
+  const kind = form.dataset.kind === 'order' ? 'order' : 'request';
+  const vin = form.querySelector<HTMLInputElement>('#vin');
+  const getWay = () => (form.querySelector<HTMLInputElement>('input[name="get"]:checked')?.value ?? '') as '' | 'collect' | 'deliver';
   const preview = $<HTMLElement>('[data-preview]');
   const send = $<HTMLAnchorElement>('[data-send]');
   const label = $<HTMLElement>('[data-send-label]');
@@ -31,8 +34,8 @@ if (form) {
   const nameField = $<HTMLInputElement>('[data-enq-name]');
 
   const modelValue = bindModelField(form, () => update());
-  const fields = () => ({ make: make.value, model: modelValue(), year: year.value, part: part.value.trim(), pn: pn.value });
-  const baseMessage = () => requestMessage(fields());
+  const fields = () => ({ make: make.value, model: modelValue(), year: year.value, part: part.value.trim(), pn: pn.value, vin: vin?.value.trim() ?? '', get: getWay() });
+  const baseMessage = () => requestMessage(fields(), kind);
 
   const update = () => {
     const part_ = part.value.trim();
@@ -85,7 +88,9 @@ if (form) {
           name: d.values.name,
           phone: d.values.phone,
           email: d.values.email,
-          message: f.pn.trim() ? `${f.part} (part no. ${f.pn.trim()})` : f.part,
+          message: kind === 'order'
+            ? ['Order service: ' + f.part, f.vin ? `Chassis number: ${f.vin}` : '', f.get ? `Wants: ${f.get}` : ''].filter(Boolean).join('\n')
+            : f.pn.trim() ? `${f.part} (part no. ${f.pn.trim()})` : f.part,
           car_make: /^other$/i.test(f.make) ? '' : f.make,
           car_model: f.model,
           car_year: f.year,
@@ -98,6 +103,7 @@ if (form) {
   }
 
   year.addEventListener('input', () => { year.value = year.value.replace(/\D/g, '').slice(0, 4); });
+  vin?.addEventListener('input', () => { vin.value = vin.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20); });
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => { e.preventDefault(); void go(); }); // Enter / Go key sends too
   send.addEventListener('click', (e) => {

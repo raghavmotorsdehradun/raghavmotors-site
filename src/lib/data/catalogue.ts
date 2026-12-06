@@ -10,6 +10,7 @@
  * with each unknown word replaced by the closest known word (swfit -> swift, pds -> pads).
  */
 import raw from './catalogue.gen.json?raw';
+import BESTSELLERS from './bestsellers.json';
 import { SAMPLE_SETTINGS } from './sample-data';
 import { carChoices, countCarParts } from './types';
 import { keySpecOf } from '../specs';
@@ -225,6 +226,8 @@ const KIND_WORDS: [string, string][] = [
   ['amplifier', 'Amplifiers & Subwoofers'], ['car stereo', 'Music Systems'], ['android player', 'Music Systems'],
   ['ac belt', 'Fan & Drive Belts'], ['clutch cable', 'Clutch Cables & Cylinders'],
   ['link', 'Stabiliser Links'], ['links', 'Stabiliser Links'], ['tie rod end', 'Tie Rod Ends'], ['axle', 'Drive Shafts'],
+  ['cng filter', 'CNG Filters'], ['cng filters', 'CNG Filters'], ['gas filter', 'CNG Filters'], ['ignition', 'Ignition'],
+  ['ignition coils', 'Ignition Coils'], ['coil pack', 'Ignition Coils'], ['pipe hooter', 'Horns'],
   ['relay', 'Relays, Switches & Fuses'], ['fuse', 'Relays, Switches & Fuses'], ['sensor', 'Sensors'], ['sensors', 'Sensors'],
 ];
 const KIND = new Map<string, CategoryRow>();
@@ -771,6 +774,15 @@ function createBaseSource(): DataSource {
         if (out.length >= limit) break;
       }
       autoFeatured.set(limit, out);
+      return out.map(summary);
+    },
+    async getBestsellers(limit = 12) {
+      const out: P[] = [];
+      for (const sl of BESTSELLERS.slugs) {
+        const p = bySlug.get(sl);
+        if (p && PRODUCTS.includes(p) && !out.includes(p)) out.push(p);
+        if (out.length >= limit) break;
+      }
       return out.map(summary);
     },
     async listProducts(query: ProductQuery) {
