@@ -29,13 +29,20 @@ const steps = [
   <div class="wrap lux-in">
     <div class="lux-copy">
       <p class="eyebrow lux-eb">Luxury and imported cars</p>
-      <h2 id="h-lux" class="lux-h">Luxury car parts, <span class="hl">on order.</span></h2>
+      <div class="lux-top">
+        <h2 id="h-lux" class="lux-h">Luxury car parts, <span class="hl">on order.</span></h2>
+        {badges.length > 0 && (
+          <div class="lux-badges-m" aria-hidden="true">
+            {badges.map(({ b }) => <img src={b!.srcSm} alt="" width={Math.round(b!.w * 72 / b!.h)} height="72" loading="lazy" decoding="async" />)}
+          </div>
+        )}
+      </div>
       <p class="lux-lede">Send your chassis number or your parts list. Collect your parts the next day.</p>
       <div class="lux-acts">
         {hasPage
           ? <a class="btn-primary" href="/order-service#order">Send your list <Icon name="arrow-right" size={18} /></a>
-          : <a class="btn-wa" href={waHref(s.whatsapp, MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-luxury">Send your list on WhatsApp</a>}
-        <a class="link-arrow" href={telHref(s.phone)} data-tap="call" data-source="home-luxury">Call {displayPhone(s.phone)} <Icon name="arrow-right" size={18} /></a>
+          : <a class="btn-wa" href={waHref(s.whatsapp, MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-luxury"><span class="lg">Send your list on WhatsApp</span><span class="sm">WhatsApp your list</span></a>}
+        <a class="lux-call" href={telHref(s.phone)} data-tap="call" data-source="home-luxury"><Icon name="phone" size={18} /> Call {displayPhone(s.phone)}</a>
       </div>
     </div>
     <div class="lux-side">
@@ -67,7 +74,14 @@ const steps = [
   .lux-eb { margin: 0 0 14px; }
   .lux-h { font-stretch: 88%; font-weight: 600; text-transform: uppercase; font-size: clamp(38px, 10.5vw, 76px); line-height: 0.95; letter-spacing: var(--tr-d1, -1px); text-wrap: balance; max-width: 12ch; }
   .lux-lede { margin-top: 16px; font-size: 18px; line-height: 1.45; color: var(--text); max-width: 32ch; }
-  .lux-acts { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .lux-acts { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+  .lux-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px;
+    border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.02em;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) { .lux-call:hover { background: var(--accent); color: var(--accent-ink); } }
+  .lux-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lux-badges-m { display: none; }
+  .sm { display: none; }
 
   .lux-side { display: grid; gap: 24px; }
   .lux-badges { display: flex; align-items: center; justify-content: flex-start; gap: 28px; }
@@ -84,10 +98,15 @@ const steps = [
     .lux-eb { margin-bottom: 10px; }
     .lux-h { font-size: clamp(32px, 9vw, 40px); }
     .lux-lede { margin-top: 10px; font-size: 16px; }
-    .lux-acts { margin-top: 16px; gap: 10px 20px; }
+    .lux-acts { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lux-acts > a { min-height: 48px; padding: 8px 10px; font-size: 14px; text-align: center; justify-content: center; white-space: normal; line-height: 1.2; }
     .lux-side { gap: 16px; }
-    .lux-badges { gap: 20px; }
-    .lux-badges img { height: 34px; }
+    /* the car badges sit beside the heading on phones (garv, 6 Dec 2026) */
+    .lg { display: none; }
+    .sm { display: inline; }
+    .lux-badges { display: none; }
+    .lux-badges-m { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; }
+    .lux-badges-m img { height: 30px; width: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7)); }
     .lux-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border-top: 0; }
     .lux-steps li { grid-template-columns: 1fr; padding: 10px 10px 12px; border: 1px solid var(--line); background: rgba(242, 240, 235, 0.02); }
     .st-n { grid-row: auto; padding: 0; font-size: 12px; }
