@@ -1,6 +1,6 @@
 # Weekly job (Cloudflare Worker, cron)
 
-Runs every Sunday 03:00 IST (`30 21 * * 6` UTC). Plain `fetch` against Supabase, no supabase-js. Spec: `database/storage.md`, "Weekly job".
+Runs every Sunday 03:00 IST (`30 21 * * 6` UTC); a keep-alive ping alone also runs every Wednesday 03:00 IST (`30 21 * * 2` UTC), so Supabase never sits idle long enough to pause. Plain `fetch` against Supabase, no supabase-js. Spec: `database/storage.md`, "Weekly job".
 
 Steps (each independent; if one fails the rest still run and the run is marked failed):
 
