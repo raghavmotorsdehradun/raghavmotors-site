@@ -59,3 +59,10 @@ export const jumpStart = {
   coverage: 'All of Dehradun',
   price: 'Starts at ₹600',
 } as const;
+
+/**
+ * Extra shop numbers for calls (garv, 6 Dec 2026: "add across everywhere 9368646889").
+ * Shown after the second number (shop_settings.phone_alt) wherever the site lists numbers.
+ * Calls only: the header Call button and WhatsApp keep the main number. Digits only.
+ */
+export const extraPhones: readonly string[] = ['9368646889'];

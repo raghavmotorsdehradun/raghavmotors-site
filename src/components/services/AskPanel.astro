@@ -7,12 +7,12 @@
 import Icon from '../Icon.astro';
 import ContactLink from '../ContactLink.astro';
 import FormStep from '../enquiry/FormStep.astro';
-import { altPhone, displayPhone } from '../../lib/format';
+import { altPhones, displayPhone } from '../../lib/format';
 import { waHref } from '../../lib/whatsapp';
 import type { ShopSettings } from '../../lib/data/types';
 interface Props { settings: ShopSettings; message: string; n?: number; title?: string; id?: string }
 const { settings, message, n = 2, title = 'Ask us', id = 'st-ask' } = Astro.props;
-const alt = altPhone(settings);
+const alts = altPhones(settings);
 ---
 <FormStep n={n} title={title} id={id} class="ask">
   <a class="btn-wa send" href={waHref(settings.whatsapp, message)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">
@@ -21,7 +21,7 @@ const alt = altPhone(settings);
   <div class="or" aria-hidden="true"><span>or call</span></div>
   <div class="call-list" aria-label="Or call">
     <ContactLink channel="call" source="other" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-    {alt && <ContactLink channel="call" source="other" phone={alt} label={`Call ${displayPhone(alt)}`} />}
+    {alts.map((alt) => <ContactLink channel="call" source="other" phone={alt} label={`Call ${displayPhone(alt)}`} />)}
   </div>
   <p class="hours"><Icon name="clock" size={15} stroke={1.8} class="hi" />{settings.hours_text}</p>
 </FormStep>
@@ -32,6 +32,8 @@ const alt = altPhone(settings);
   .or { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
   .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* three numbers (6 Dec 2026): the odd last button takes the full row */
+  .call-list > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
   .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
   @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
   .hours { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; font-size: var(--t-small); color: var(--text-2); }

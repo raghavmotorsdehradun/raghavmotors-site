@@ -6,7 +6,7 @@
 import { absoluteUrl } from '../../lib/config';
 import { justdial } from '../../content/reviews';
 import { delivery, services } from '../../content/shop';
-import { altPhone, carFullName, e164India } from '../../lib/format';
+import { altPhones, carFullName, e164India } from '../../lib/format';
 import { specRows } from '../../lib/specs';
 import type { ProductDetail, ShopSettings } from '../../lib/data/types';
 
@@ -46,7 +46,7 @@ export function businessSchema(s: ShopSettings): Json {
     image: absoluteUrl('/og-default.png'),
     logo: absoluteUrl('/logo.png'),
     // second number (calls only) when the shop has set one
-    telephone: altPhone(s) ? [e164India(s.phone), e164India(altPhone(s) as string)] : e164India(s.phone),
+    telephone: altPhones(s).length ? [s.phone, ...altPhones(s)].map(e164India) : e164India(s.phone),
     address: {
       '@type': 'PostalAddress',
       streetAddress: '87 Rajpur Road, Dilaram Bazaar, opp. Pantaloons Showroom',
