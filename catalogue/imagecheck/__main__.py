@@ -189,6 +189,7 @@ def main(argv=None) -> int:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--no-ocr", action="store_true")
+    ap.add_argument("--merge", action="store_true", help="keep earlier verdicts for assets not in this (partial) build")
     args = ap.parse_args(argv)
     out = CAT / "out"
     build = json.loads((out / "images/assets.json").read_text())
@@ -296,6 +297,11 @@ def main(argv=None) -> int:
                     link_notes[f"{k}|{aid}"] = gm
                 links[f"{k}|{aid}"] = "pass" if ok else review[aid]["verdict"] if review[aid]["verdict"] != "pass" else "reject"
 
+    if args.merge and rpath.exists():
+        old = json.loads(rpath.read_text())
+        review = {**old.get("assets", {}), **review}
+        links = {**old.get("links", {}), **links}
+        link_notes = {**old.get("link_rejects", {}), **link_notes}
     counts = Counter(v["verdict"] for v in review.values())
     rpath.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  "counts": counts, "assets": review, "links": links, "link_rejects": link_notes}, indent=0, sort_keys=True))

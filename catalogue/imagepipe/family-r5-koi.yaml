@@ -1,0 +1,100 @@
+families:
+- brand: Auto Koi
+  subcategories:
+  - Ball Joints
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image-4.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image-4)
+  shows: Auto Koi pair of suspension ball joints, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Auto Koi
+  subcategories:
+  - Bushes
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image-7.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image-7)
+  shows: Auto Koi set of rubber/metal suspension and stabiliser bushes, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Auto Koi
+  subcategories:
+  - Control Arms
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image-8.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image-8)
+  shows: Auto Koi pair of track control arms with ball joints, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Auto Koi
+  subcategories:
+  - Mounts
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image-17.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image-17)
+  shows: Auto Koi front strut mount, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Auto Koi
+  subcategories:
+  - Stabiliser Links
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image-5.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image-5)
+  shows: Auto Koi pair of stabiliser links, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Auto Koi
+  subcategories:
+  - Steering Parts
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image-13.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image-13)
+  shows: Auto Koi power steering rack assembly, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Auto Koi
+  subcategories:
+  - Tie Rod Ends
+  url: https://www.autokoi.com/wp-content/uploads/2021/12/product-image.jpg
+  page: https://www.autokoi.com/products/ (Auto Koi WordPress media library, slug product-image)
+  shows: Auto Koi pair of tie rod ends, product only on white, 356x237 (largest the site holds); no part number printed
+  size:
+  - 356
+  - 237
+- brand: Uno Minda
+  subcategories:
+  - Brake Pads
+  url: https://unomindakart.com/uploaded_files/productImages/BR-1410/BR-1410.jpg
+  page: https://unomindakart.com/ (e-catalogue)
+  shows: Uno Minda brake pad set (4 pads) on white; photo of a different part code of the same type, no number printed
+- brand: Uno Minda
+  subcategories:
+  - Cabin Filters
+  url: https://unomindakart.com/uploaded_files/productImages/CF7007/CF7007-1.png
+  page: https://unomindakart.com/ (e-catalogue)
+  shows: Uno Minda cabin air filter on white; photo of a different part code of the same type, no number printed
+- brand: Uno Minda
+  subcategories:
+  - Air Filters
+  url: https://unomindakart.com/uploaded_files/productImages/AF4210PM/DSC_2840.png
+  page: https://unomindakart.com/ (e-catalogue)
+  shows: Uno Minda panel air filter on white; photo of a different part code of the same type, no number printed
+- brand: Uno Minda
+  subcategories:
+  - Headlights
+  url: https://unomindakart.com/uploaded_files/productImages/HL-5663M/HL-5663M-1.jpg
+  page: https://unomindakart.com/ (e-catalogue)
+  shows: Uno Minda car head light on white; photo of a different part code of the same type, no number printed
+- brand: Uno Minda
+  subcategories:
+  - Tail Lights
+  url: https://unomindakart.com/uploaded_files/productImages/TL-6589MB/TL-6589MB-1.jpg
+  page: https://unomindakart.com/ (e-catalogue)
+  shows: Uno Minda car tail light on white; photo of a different part code of the same type, no number printed
+- brand: Galio
+  subcategories:
+  - Floor Mats
+  url: imagepipe/raw/galio/r5_galio_trunk_mat.webp
+  page: https://galioindia.com/ (crop of Galio GFX trunk mat product image, car inset removed)
+  shows: Galio GFX moulded trunk mat, mat only on light background, no part number

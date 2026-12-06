@@ -1,0 +1,29 @@
+# Round 5, lane "bosch": family photos (brand's own site only). No label shows a size, grade or part number.
+families:
+- brand: Bosch
+  subcategories:
+  - Brake Discs
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/brakes_4/brake-disc_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/brakes/
+  shows: Single plain brake disc (rotor), product only, white background, no label; 16:9 canvas, crop to square. Not a vented disc, so it is a type photo only.
+  size:
+  - 1280
+  - 720
+- brand: Bosch
+  subcategories:
+  - Clutch Kits
+  url: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/clutch_components/clutch_group_res_1280x720.webp
+  page: https://ap.boschaftermarket.com/in/en/parts/clutch-components/
+  shows: Bosch clutch set (cover assembly and clutch disc side by side), product only, white background, no size label; 16:9 canvas, crop to square
+  size:
+  - 1280
+  - 720
+- brand: Mahle
+  subcategories:
+  - Cabin Filters
+  url: https://www.mahle-aftermarket.com/media/homepage/facelift/products/pictures/filter/innenraumfilter_textimage.jpg
+  page: https://www.mahle-aftermarket.com/ap/en/products/filters/
+  shows: Three MAHLE cabin filters (standard white, activated carbon, blue CareMetix) stacked, product only, white background, no text
+  size:
+  - 800
+  - 630

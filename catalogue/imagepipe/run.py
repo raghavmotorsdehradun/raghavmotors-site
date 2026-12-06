@@ -246,7 +246,11 @@ def main(argv=None) -> int:
     b.add_argument("--brand")
     b.add_argument("--jobs", type=int, default=4)
     b.add_argument("--force", action="store_true")
-    sub.add_parser("publish", help="write out/images.json from the independent review")
+    b.add_argument("--missing", action="store_true",
+                   help="only products without a verified photo in out/images.json (partial run, merges into assets.json)")
+    pb = sub.add_parser("publish", help="write out/images.json from the independent review")
+    pb.add_argument("--merge", action="store_true",
+                    help="keep every product's current photo from out/images.json; only add or improve products in assets.json")
     args = ap.parse_args(argv)
     from .assets import publish, run_assets
     return {"run": run, "approve": approve, "sheet": sheet, "assets": run_assets, "publish": publish}[args.cmd](args)

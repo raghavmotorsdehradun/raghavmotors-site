@@ -69,7 +69,10 @@ def load_families() -> list[dict]:
     if not FAMILY_FILE.exists():
         return []
     import yaml
-    return (yaml.safe_load(FAMILY_FILE.read_text()) or {}).get("families", [])
+    extra = []
+    for f in sorted(FAMILY_FILE.parent.glob("family-*.yaml")):   # per-workstream family files (round 5+)
+        extra += (yaml.safe_load(f.read_text()) or {}).get("families", [])
+    return (yaml.safe_load(FAMILY_FILE.read_text()) or {}).get("families", []) + extra
 
 
 def curated_sources(products: list[dict]) -> list[tuple[str, str, list[dict]]]:
@@ -85,7 +88,10 @@ def curated_sources(products: list[dict]) -> list[tuple[str, str, list[dict]]]:
             if isinstance(v, dict) and v.get("product_id"):
                 members[v["product_id"]].append(k)
     out = []
-    for line in SOURCES_FILE.read_text().splitlines():
+    lines = SOURCES_FILE.read_text().splitlines()
+    for f in sorted(SOURCES_FILE.parent.glob("sources-*.jsonl")):   # per-workstream source files (round 5+)
+        lines += f.read_text().splitlines()
+    for line in lines:
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         e = json.loads(line)
@@ -176,6 +182,15 @@ def run_assets(args) -> int:
     products = live_products(CATALOGUE / cfg.products)
     if args.brand:
         products = [p for p in products if p["brand"].lower() == args.brand.lower()]
+    if getattr(args, "missing", False):
+        ij = CATALOGUE / "out" / "images.json"
+        have = json.loads(ij.read_text()) if ij.exists() else {}
+        done = {k for k, v in have.items() if v.get("verified")}
+        km = CATALOGUE / "out" / "key-map.json"
+        pid = {}
+        if km.exists():
+            pid = {k: v.get("product_id") for k, v in json.loads(km.read_text()).items() if isinstance(v, dict)}
+        products = [p for p in products if p["key"] not in done and pid.get(p["key"], p["key"]) not in done]
 
     # 1. which source is used by which product keys / brands
     uses: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -279,7 +294,7 @@ def run_assets(args) -> int:
                                              "assets": {**old, **fin}, "source_failures": source_fail}, indent=1))
     for a in assets.values():
         a["src_path"] = _rel(a["src_path"])
-    if not args.limit and not args.brand:
+    if not args.limit and not args.brand and not getattr(args, "missing", False):
         merged = assets
     else:  # partial runs update, never drop, earlier records
         merged = {**old, **assets}
@@ -374,6 +389,21 @@ def publish(args) -> int:
             im.resize((cfg.size_small, cfg.size_small), Image.LANCZOS).save(f4, "WEBP", quality=76, method=6)
         total += f8.stat().st_size + f4.stat().st_size
     keep = {pub_id(aid, assets[aid]) for aid in wanted}
+    if getattr(args, "merge", False):
+        # partial run: every product keeps its current photo unless this run verified one for it
+        ij = CATALOGUE / "out" / "images.json"
+        old_res = json.loads(ij.read_text()) if ij.exists() else {}
+        for k, v in old_res.items():
+            if k not in products:
+                continue
+            if v.get("verified") and not result.get(k, {}).get("verified"):
+                result[k] = v
+            elif k not in result:
+                result[k] = v
+        for v in result.values():
+            for i in v["images"]:
+                if i.get("verified") and i.get("full"):
+                    keep.add(Path(i["full"]).name.split("-")[0])
     for f in STATIC_DIR.glob("*.webp"):       # photos that are no longer verified (or older looks) leave the site
         if f.name.split("-")[0] not in keep:
             f.unlink()
