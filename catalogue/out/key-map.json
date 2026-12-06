@@ -40224,6 +40224,180 @@
 "product_id": "valeo-404975",
 "variant_key": "valeo-404975"
 },
+"valeo-406500": {
+"product_id": "valeo-406500",
+"variant_key": "valeo-406500"
+},
+"valeo-406501": {
+"product_id": "valeo-406501",
+"variant_key": "valeo-406501"
+},
+"valeo-406502": {
+"product_id": "valeo-406502",
+"variant_key": "valeo-406502"
+},
+"valeo-406503": {
+"product_id": "valeo-406503",
+"variant_key": "valeo-406503"
+},
+"valeo-406504": {
+"product_id": "valeo-406504",
+"variant_key": "valeo-406504"
+},
+"valeo-406505": {
+"product_id": "valeo-406505",
+"variant_key": "valeo-406505"
+},
+"valeo-406508": {
+"product_id": "valeo-406508",
+"variant_key": "valeo-406508"
+},
+"valeo-406515": {
+"product_id": "valeo-406515",
+"variant_key": "valeo-406515"
+},
+"valeo-406516": {
+"removed": "fits only pick-ups, mini trucks or vans"
+},
+"valeo-406517": {
+"product_id": "valeo-406517",
+"variant_key": "valeo-406517"
+},
+"valeo-406519": {
+"product_id": "valeo-406519",
+"variant_key": "valeo-406519"
+},
+"valeo-406522": {
+"product_id": "valeo-406522",
+"variant_key": "valeo-406522"
+},
+"valeo-406523": {
+"product_id": "valeo-406523",
+"variant_key": "valeo-406523"
+},
+"valeo-406524": {
+"product_id": "valeo-406524",
+"variant_key": "valeo-406524"
+},
+"valeo-406525": {
+"product_id": "valeo-406525",
+"variant_key": "valeo-406525"
+},
+"valeo-406526": {
+"product_id": "valeo-406526",
+"variant_key": "valeo-406526"
+},
+"valeo-406528": {
+"product_id": "valeo-406528",
+"variant_key": "valeo-406528"
+},
+"valeo-406529": {
+"product_id": "valeo-406529",
+"variant_key": "valeo-406529"
+},
+"valeo-406531": {
+"product_id": "valeo-406531",
+"variant_key": "valeo-406531"
+},
+"valeo-406761": {
+"product_id": "valeo-406761",
+"variant_key": "valeo-406761"
+},
+"valeo-406766": {
+"product_id": "valeo-406766",
+"variant_key": "valeo-406766"
+},
+"valeo-406767": {
+"product_id": "valeo-406767",
+"variant_key": "valeo-406767"
+},
+"valeo-406768": {
+"product_id": "valeo-406768",
+"variant_key": "valeo-406768"
+},
+"valeo-406770": {
+"product_id": "valeo-406770",
+"variant_key": "valeo-406770"
+},
+"valeo-406771": {
+"product_id": "valeo-406771",
+"variant_key": "valeo-406771"
+},
+"valeo-406772": {
+"product_id": "valeo-406772",
+"variant_key": "valeo-406772"
+},
+"valeo-406776": {
+"product_id": "valeo-406776",
+"variant_key": "valeo-406776"
+},
+"valeo-406777": {
+"product_id": "valeo-406777",
+"variant_key": "valeo-406777"
+},
+"valeo-406778": {
+"product_id": "valeo-406778",
+"variant_key": "valeo-406778"
+},
+"valeo-406779": {
+"product_id": "valeo-406779",
+"variant_key": "valeo-406779"
+},
+"valeo-406781": {
+"product_id": "valeo-406781",
+"variant_key": "valeo-406781"
+},
+"valeo-406782": {
+"product_id": "valeo-406782",
+"variant_key": "valeo-406782"
+},
+"valeo-406783": {
+"product_id": "valeo-406783",
+"variant_key": "valeo-406783"
+},
+"valeo-406785": {
+"product_id": "valeo-406785",
+"variant_key": "valeo-406785"
+},
+"valeo-406786": {
+"product_id": "valeo-406786",
+"variant_key": "valeo-406786"
+},
+"valeo-406789": {
+"product_id": "valeo-406789",
+"variant_key": "valeo-406789"
+},
+"valeo-406790": {
+"product_id": "valeo-406790",
+"variant_key": "valeo-406790"
+},
+"valeo-406792": {
+"product_id": "valeo-406792",
+"variant_key": "valeo-406792"
+},
+"valeo-406793": {
+"product_id": "valeo-406793",
+"variant_key": "valeo-406793"
+},
+"valeo-406796": {
+"product_id": "valeo-406796",
+"variant_key": "valeo-406796"
+},
+"valeo-406797": {
+"product_id": "valeo-406797",
+"variant_key": "valeo-406797"
+},
+"valeo-406798": {
+"product_id": "valeo-406798",
+"variant_key": "valeo-406798"
+},
+"valeo-408841": {
+"removed": "fits only pick-ups, mini trucks or vans"
+},
+"valeo-408842": {
+"product_id": "valeo-408842",
+"variant_key": "valeo-408842"
+},
 "valeo-418000": {
 "product_id": "valeo-418000",
 "variant_key": "valeo-418000"
@@ -40251,6 +40425,74 @@
 "valeo-418010": {
 "product_id": "valeo-418010",
 "variant_key": "valeo-418010"
+},
+"valeo-446503": {
+"product_id": "valeo-446503",
+"variant_key": "valeo-446503"
+},
+"valeo-446505": {
+"product_id": "valeo-446505",
+"variant_key": "valeo-446505"
+},
+"valeo-446506": {
+"product_id": "valeo-446506",
+"variant_key": "valeo-446506"
+},
+"valeo-446507": {
+"product_id": "valeo-446507",
+"variant_key": "valeo-446507"
+},
+"valeo-446509": {
+"product_id": "valeo-446509",
+"variant_key": "valeo-446509"
+},
+"valeo-446510": {
+"product_id": "valeo-446510",
+"variant_key": "valeo-446510"
+},
+"valeo-446511": {
+"product_id": "valeo-446511",
+"variant_key": "valeo-446511"
+},
+"valeo-446512": {
+"product_id": "valeo-446512",
+"variant_key": "valeo-446512"
+},
+"valeo-446750": {
+"product_id": "valeo-446750",
+"variant_key": "valeo-446750"
+},
+"valeo-446753": {
+"product_id": "valeo-446753",
+"variant_key": "valeo-446753"
+},
+"valeo-446754": {
+"product_id": "valeo-446754",
+"variant_key": "valeo-446754"
+},
+"valeo-446755": {
+"product_id": "valeo-446755",
+"variant_key": "valeo-446755"
+},
+"valeo-446760": {
+"product_id": "valeo-446760",
+"variant_key": "valeo-446760"
+},
+"valeo-446762": {
+"product_id": "valeo-446762",
+"variant_key": "valeo-446762"
+},
+"valeo-446763": {
+"product_id": "valeo-446763",
+"variant_key": "valeo-446763"
+},
+"valeo-446764": {
+"product_id": "valeo-446764",
+"variant_key": "valeo-446764"
+},
+"valeo-446765": {
+"product_id": "valeo-446765",
+"variant_key": "valeo-446765"
 },
 "valeo-524006": {
 "product_id": "valeo-524006",
@@ -40283,6 +40525,26 @@
 "valeo-524013": {
 "product_id": "valeo-524013",
 "variant_key": "valeo-524013"
+},
+"valeo-559497": {
+"product_id": "valeo-559497",
+"variant_key": "valeo-559497"
+},
+"valeo-559498": {
+"product_id": "valeo-559498",
+"variant_key": "valeo-559498"
+},
+"valeo-559499": {
+"product_id": "valeo-559499",
+"variant_key": "valeo-559499"
+},
+"valeo-559760": {
+"product_id": "valeo-559760",
+"variant_key": "valeo-559760"
+},
+"valeo-560086": {
+"product_id": "valeo-560086",
+"variant_key": "valeo-560086"
 },
 "valeo-589300": {
 "removed": "not a car part (pulsar)"
@@ -40321,6 +40583,78 @@
 "valeo-589755": {
 "product_id": "valeo-589755",
 "variant_key": "valeo-589755"
+},
+"valeo-600740": {
+"product_id": "valeo-600740",
+"variant_key": "valeo-600740"
+},
+"valeo-616100": {
+"product_id": "valeo-616100",
+"variant_key": "valeo-616100"
+},
+"valeo-616110": {
+"product_id": "valeo-616110",
+"variant_key": "valeo-616110"
+},
+"valeo-616126": {
+"product_id": "valeo-616126",
+"variant_key": "valeo-616126"
+},
+"valeo-616149": {
+"product_id": "valeo-616149",
+"variant_key": "valeo-616149"
+},
+"valeo-616156": {
+"product_id": "valeo-616156",
+"variant_key": "valeo-616156"
+},
+"valeo-616252": {
+"product_id": "valeo-616252",
+"variant_key": "valeo-616252"
+},
+"valeo-616466": {
+"product_id": "valeo-616466",
+"variant_key": "valeo-616466"
+},
+"valeo-616468": {
+"product_id": "valeo-616468",
+"variant_key": "valeo-616468"
+},
+"valeo-616471": {
+"product_id": "valeo-616471",
+"variant_key": "valeo-616471"
+},
+"valeo-616482": {
+"product_id": "valeo-616482",
+"variant_key": "valeo-616482"
+},
+"valeo-616486": {
+"product_id": "valeo-616486",
+"variant_key": "valeo-616486"
+},
+"valeo-616489": {
+"product_id": "valeo-616489",
+"variant_key": "valeo-616489"
+},
+"valeo-696349": {
+"product_id": "valeo-696349",
+"variant_key": "valeo-696349"
+},
+"valeo-696350": {
+"product_id": "valeo-696350",
+"variant_key": "valeo-696350"
+},
+"valeo-715298": {
+"product_id": "valeo-715298",
+"variant_key": "valeo-715298"
+},
+"valeo-715332": {
+"product_id": "valeo-715332",
+"variant_key": "valeo-715332"
+},
+"valeo-716688": {
+"product_id": "valeo-716688",
+"variant_key": "valeo-716688"
 },
 "valeo-804527": {
 "product_id": "valeo-804527",
@@ -40389,6 +40723,137 @@
 "valeo-810213": {
 "product_id": "valeo-810213",
 "variant_key": "valeo-810213"
+},
+"valeo-813137": {
+"product_id": "valeo-813137",
+"variant_key": "valeo-813137"
+},
+"valeo-813140": {
+"removed": "fits only luxury imports the shop does not serve"
+},
+"valeo-813157": {
+"product_id": "valeo-813157",
+"variant_key": "valeo-813157"
+},
+"valeo-814004": {
+"product_id": "valeo-814004",
+"variant_key": "valeo-814004"
+},
+"valeo-814012": {
+"product_id": "valeo-814012",
+"variant_key": "valeo-814012"
+},
+"valeo-814044": {
+"product_id": "valeo-814044",
+"variant_key": "valeo-814044"
+},
+"valeo-814077": {
+"product_id": "valeo-814077",
+"variant_key": "valeo-814077"
+},
+"valeo-814301": {
+"product_id": "valeo-814301",
+"variant_key": "valeo-814301"
+},
+"valeo-814370": {
+"product_id": "valeo-814370",
+"variant_key": "valeo-814370"
+},
+"valeo-814386": {
+"product_id": "valeo-814386",
+"variant_key": "valeo-814386"
+},
+"valeo-814410": {
+"product_id": "valeo-814410",
+"variant_key": "valeo-814410"
+},
+"valeo-814419": {
+"product_id": "valeo-814419",
+"variant_key": "valeo-814419"
+},
+"valeo-814468": {
+"product_id": "valeo-814468",
+"variant_key": "valeo-814468"
+},
+"valeo-814537": {
+"product_id": "valeo-814537",
+"variant_key": "valeo-814537"
+},
+"valeo-814551": {
+"product_id": "valeo-814551",
+"variant_key": "valeo-814551"
+},
+"valeo-814640": {
+"product_id": "valeo-814640",
+"variant_key": "valeo-814640"
+},
+"valeo-814709": {
+"product_id": "valeo-814709",
+"variant_key": "valeo-814709"
+},
+"valeo-814805": {
+"product_id": "valeo-814805",
+"variant_key": "valeo-814805"
+},
+"valeo-814806": {
+"product_id": "valeo-814806",
+"variant_key": "valeo-814806"
+},
+"valeo-815021": {
+"product_id": "valeo-815021",
+"variant_key": "valeo-815021"
+},
+"valeo-815022": {
+"product_id": "valeo-815022",
+"variant_key": "valeo-815022"
+},
+"valeo-815067": {
+"product_id": "valeo-815067",
+"variant_key": "valeo-815067"
+},
+"valeo-815069": {
+"product_id": "valeo-815069",
+"variant_key": "valeo-815069"
+},
+"valeo-815096": {
+"product_id": "valeo-815096",
+"variant_key": "valeo-815096"
+},
+"valeo-815117": {
+"product_id": "valeo-815117",
+"variant_key": "valeo-815117"
+},
+"valeo-815118": {
+"product_id": "valeo-815118",
+"variant_key": "valeo-815118"
+},
+"valeo-815151": {
+"product_id": "valeo-815151",
+"variant_key": "valeo-815151"
+},
+"valeo-815161": {
+"product_id": "valeo-815161",
+"variant_key": "valeo-815161"
+},
+"valeo-815231": {
+"product_id": "valeo-815231",
+"variant_key": "valeo-815231"
+},
+"valeo-815263": {
+"product_id": "valeo-815263",
+"variant_key": "valeo-815263"
+},
+"valeo-817720": {
+"product_id": "valeo-817720",
+"variant_key": "valeo-817720"
+},
+"valeo-817777": {
+"product_id": "valeo-817777",
+"variant_key": "valeo-817777"
+},
+"valeo-818201": {
+"product_id": "valeo-818201",
+"variant_key": "valeo-818201"
 },
 "valeo-843946": {
 "product_id": "valeo-843946",

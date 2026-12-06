@@ -1,0 +1,161 @@
+---
+/**
+ * /order-service: personalised order service (garv, 6 Dec 2026). Send a parts list or the car's
+ * chassis number, luxury and imported cars included; the parts are ready to collect at the shop the
+ * next day, or delivered. Inspired by the idea of autodecode.in's "personalised order" pop-up only:
+ * our own words, drawings and layout, and none of its fee / invoice points (garv: leave those out).
+ * Never says where parts come from (owner's rule): only that the shop can help, on order.
+ * The form is the shared RequestForm in "order" mode (parts list, chassis number, collect/deliver).
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageBand from '../components/catalogue/PageBand.astro';
+import RequestForm from '../components/enquiry/RequestForm.astro';
+import { getData } from '../lib/data';
+import { routes } from '../lib/routes';
+import { sampleDrawing } from '../components/catalogue/lib';
+import { makeBadge, badgeSize } from '../content/make-logos';
+import { breadcrumbSchema } from '../components/seo/schema';
+import { clip } from '../components/seo/meta';
+import { displayPhone } from '../lib/format';
+
+const data = getData();
+const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
+const here = routes.orderService;
+const description = clip(`Send ${settings.shop_name}, Dehradun, your parts list or your car's chassis number. Luxury and imported cars too. Collect your parts from the shop the next day, or get them delivered. WhatsApp ${displayPhone(settings.whatsapp)}.`);
+
+const perks = [
+  { icon: 'check', title: 'The right part, first time', text: 'Send your chassis number and we match every part to your exact car.' },
+  { icon: 'car', title: 'Luxury and imported cars', text: 'Parts on order for Mercedes-Benz, BMW, Audi, Volvo, Jaguar, Land Rover and more.' },
+  { icon: 'list', title: 'Mix any parts', text: 'Oils, filters, brakes, lights, batteries and spares, all in one list.' },
+  { icon: 'clock', title: 'Ready the next day', text: 'Collect your parts from the shop on Rajpur Road the next day.' },
+  { icon: 'pin', title: 'Or we deliver', text: 'Across Dehradun and nearby areas, and further on request.' },
+  { icon: 'whatsapp', title: 'Talk to us directly', text: 'One WhatsApp message or a call. No app, no sign-up.' },
+] as const;
+
+const steps = [
+  { title: 'Send your list', text: 'Type the parts, add photos, or just send the chassis number.' },
+  { title: 'We confirm on WhatsApp', text: 'We check each part against your car and reply with what fits.' },
+  { title: 'Collect or get it delivered', text: 'Pick up from the shop the next day, or we bring it to you.' },
+];
+
+const LUX = ['mercedes-benz', 'bmw', 'audi', 'volkswagen', 'skoda'];
+const badges = LUX.map((s) => ({ s, b: makeBadge(s) })).filter((x) => x.b).map(({ s, b }) => ({ s, b: b!, size: badgeSize(b!, 2.4) }));
+const names: Record<string, string> = { 'mercedes-benz': 'Mercedes-Benz', bmw: 'BMW', audi: 'Audi', volkswagen: 'Volkswagen', skoda: 'Skoda', jeep: 'Jeep' };
+---
+<Base
+  showBar={false}
+  settings={settings}
+  title="Personalised order service: send your list, collect next day"
+  description={description}
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Personalised order service', path: here }])]}
+>
+  <PageBand
+    eyebrow="Personalised order service"
+    title="Send your list. Collect your parts the next day."
+    text="Luxury and imported cars too. Send your chassis number or the parts you need, and we keep them ready at the shop or deliver them."
+    crumbs={[{ label: 'Home', href: routes.home }, { label: 'Order service' }]}
+    noCrumbs
+    tall
+    art={['engine-oil', 'oil-filters', 'brake-discs', 'spark-plugs', 'air-filters'].map((s) => sampleDrawing(s))}
+  />
+
+  <div class="wrap cta-row">
+    <a class="btn-primary go" href="#order"><span>Send your list</span><Icon name="arrow-down" size={18} /></a>
+  </div>
+
+  <section class="wrap perks" aria-labelledby="h-perks">
+    <h2 id="h-perks" class="sr-only">What you get</h2>
+    <ul class="grid" data-enter>
+      {perks.map((p, i) => (
+        <li class="perk">
+          <span class:list={['ic', { wa: p.icon === 'whatsapp' }]} aria-hidden="true"><Icon name={p.icon} size={22} stroke={1.8} /></span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="lux" aria-labelledby="h-lux">
+    <div class="wrap lux-in">
+      <div class="lux-copy">
+        <p class="eyebrow">Luxury and imported cars</p>
+        <h2 id="h-lux" class="t-section">Parts for premium cars, on order</h2>
+        <p>Service parts, brakes, suspension, filters and body parts for European and imported cars. Send the chassis number so every part matches your car exactly.</p>
+      </div>
+      <ul class="badges" aria-label="Makes we help with">
+        {badges.map(({ s, b, size }) => (
+          <li class="badge" title={names[s]}>
+            <img src={b.src} alt={names[s]} width={b.w} height={b.h} loading="lazy" decoding="async" style={`width:${size.w * 56}px;height:${size.h * 56}px`} />
+          </li>
+        ))}
+        <li class="badge more"><span>Volvo, Jaguar, Land Rover and more</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap how" aria-labelledby="h-how">
+    <h2 id="h-how" class="t-section">How it works</h2>
+    <ol class="steps" data-enter>
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{s.title}</h3><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap order" id="order" aria-labelledby="h-order">
+    <h2 id="h-order" class="t-section">Send your list</h2>
+    <RequestForm settings={settings} cars={cars} action={here} kind="order" sp={Astro.url.searchParams} />
+  </section>
+</Base>
+<style>
+  .cta-row { padding-top: 4px; }
+  .go { display: inline-flex; align-items: center; gap: 10px; }
+
+  .perks { padding-top: 28px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .perk { background: var(--surface, var(--bg)); padding: 20px 18px; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
+  .ic { grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--accent); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.08), transparent 60%), var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 18px rgba(0,0,0,0.35); }
+  .ic.wa { color: var(--wa); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wa) 45%, transparent), 0 6px 18px rgba(0,0,0,0.35); }
+  .perk h3 { margin: 2px 0 0; font-size: 17px; line-height: 1.25; color: var(--text); }
+  .perk p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+  .lux { margin-top: 40px; border-block: 1px solid var(--line); background: radial-gradient(ellipse 70% 120% at 85% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%), var(--surface); }
+  .lux-in { display: grid; gap: 22px; padding-block: 32px; }
+  .lux-copy p:last-child { margin: 10px 0 0; color: var(--text-2); line-height: 1.55; max-width: 52ch; }
+  .lux-copy h2 { margin: 6px 0 0; }
+  .badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+  .badge { display: grid; place-items: center; min-height: 56px; }
+  .badge img { display: block; object-fit: contain; }
+  .badge.more span { font-size: var(--t-small); color: var(--text-muted); }
+
+  .how { padding-top: 40px; }
+  .steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+  .n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); padding-top: 3px; }
+  .step h3 { margin: 0; font-size: 18px; color: var(--text); }
+  .step p { margin: 4px 0 0; color: var(--text-2); line-height: 1.5; }
+
+  .order { padding-top: 40px; scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
+  .order h2 { margin: 0 0 4px; }
+
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .perks { padding-top: 40px; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .perk { padding: 26px 24px; }
+    .lux { margin-top: 64px; }
+    .lux-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 40px; padding-block: 48px; }
+    .badges { justify-content: flex-end; }
+    .how { padding-top: 64px; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .order { padding-top: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .go { transition: none; } }
+</style>

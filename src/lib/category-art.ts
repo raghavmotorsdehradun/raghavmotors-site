@@ -90,6 +90,38 @@ const BY_SLUG: Record<string, string> = {
   'car-care': 'car-care',
   'cleaners-polish': 'cleaners-polish',
   'air-fresheners': 'air-fresheners',
+  // cooling and AC
+  'cooling-ac': 'cooling-ac',
+  radiators: 'radiators',
+  'water-pumps': 'water-pumps',
+  thermostats: 'thermostats',
+  'cooling-fans': 'cooling-fans',
+  'ac-parts': 'ac-parts',
+  'cooling-hoses': 'cooling-hoses',
+  // engine parts
+  'engine-parts': 'engine-parts',
+  'gaskets-seals': 'gaskets-seals',
+  'pistons-rings': 'pistons-rings',
+  'valves-camshafts': 'valves-camshafts',
+  'fuel-injectors': 'fuel-injectors',
+  turbochargers: 'turbochargers',
+  'engine-bearings': 'engine-bearings',
+  'oil-coolers': 'oil-coolers',
+  // cables
+  cables: 'cables',
+  'accelerator-cables': 'accelerator-cables',
+  'bonnet-boot-cables': 'bonnet-boot-cables',
+  'fuel-lid-cables': 'fuel-lid-cables',
+  'gear-shift-cables': 'gear-shift-cables',
+  'speedometer-cables': 'speedometer-cables',
+  'other-cables': 'other-cables',
+  // body parts
+  'body-parts': 'body-parts',
+  'bumpers-grilles': 'bumpers-grilles',
+  'body-panels': 'body-panels',
+  'windshields-glass': 'windshields-glass',
+  'window-regulators': 'window-regulators',
+  'door-locks-handles': 'door-locks-handles',
   // the rest
   'more-parts': 'more-parts',
   'other-parts': 'more-parts',
@@ -97,6 +129,17 @@ const BY_SLUG: Record<string, string> = {
 
 /** Keyword rules for slugs not listed above, most specific first. */
 const RULES: [RegExp, string][] = [
+  // cooling, engine, cables and body: specific words first so they win over the broader rules below
+  [/(radiator|coolant|cooling|heater|water)-?hose/, 'cooling-hoses'], [/radiator/, 'radiators'], [/water-?pump|coolant-?pump/, 'water-pumps'], [/thermostat/, 'thermostats'],
+  [/oil-?cooler/, 'oil-coolers'], [/cooling-?fan|radiator-?fan|fan-?motor|blower/, 'cooling-fans'],
+  [/compressor|condenser|evaporator|(^|-)ac(-|$)|air-?con/, 'ac-parts'], [/cooling|heater/, 'cooling-ac'],
+  [/accelerator|throttle-?cable/, 'accelerator-cables'], [/bonnet|hood-?cable|boot-?cable|trunk-?cable/, 'bonnet-boot-cables'],
+  [/fuel-?lid|fuel-?flap|petrol-?lid/, 'fuel-lid-cables'], [/gear-?shift|gear-?cable|shifter/, 'gear-shift-cables'], [/speedo/, 'speedometer-cables'],
+  [/^(?!.*(brake|clutch)).*cable/, 'cables'],
+  [/window-?regulator|power-?window/, 'window-regulators'], [/door-?(lock|handle)|lock-?actuator|(^|-)(lock|handle)s?(-|$)/, 'door-locks-handles'],
+  [/windshield|windscreen|glass/, 'windshields-glass'], [/bumper|grille|grill/, 'bumpers-grilles'], [/fender|wing-?panel|panel|quarter/, 'body-panels'],
+  [/gasket|seal|o-?ring/, 'gaskets-seals'], [/^(?!.*brake).*piston|ring-?set/, 'pistons-rings'], [/valve|camshaft|(^|-)cams?(-|$)/, 'valves-camshafts'], [/injector|nozzle/, 'fuel-injectors'],
+  [/turbo|supercharger/, 'turbochargers'], [/(engine|crank|rod|main)-?bearing|bearing-?shell|half-?shell/, 'engine-bearings'],
   [/spark/, 'spark-plugs'], [/glow/, 'glow-plugs'], [/coil/, 'ignition-coils'], [/ignition/, 'ignition'],
   [/caliper|cylinder/, 'brake-calipers'], [/pad/, 'brake-pads'], [/disc|rotor/, 'brake-disc'], [/shoe/, 'brake-shoes'], [/drum/, 'brake-drum'], [/hose|pipe|cable/, 'brake-hoses'], [/brake/, 'brakes'],
   [/air-?filter/, 'air-filter'], [/cabin/, 'cabin-filter'], [/oil-?filter/, 'oil-filter'], [/fuel/, 'fuel-filter'], [/filter/, 'filters'],
@@ -110,6 +153,7 @@ const RULES: [RegExp, string][] = [
   [/mirror/, 'side-mirrors'],
   [/mat/, 'floor-mats'], [/cover/, 'car-covers'], [/seat/, 'car-accessories'], [/gadget|tool|inflat|charger/, 'gadgets-tools'], [/accessor/, 'car-accessories'],
   [/speaker/, 'speakers'], [/amp|sub/, 'amplifiers-subwoofers'], [/audio|music|stereo/, 'music-systems'],
+  [/engine/, 'engine-parts'], [/body|door/, 'body-parts'],
   [/fresh|perfume/, 'air-fresheners'], [/polish|wax|clean|shampoo/, 'cleaners-polish'], [/care/, 'car-care'],
 ];
 

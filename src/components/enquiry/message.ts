@@ -1,12 +1,25 @@
 /** Request-a-part message, shared by the server render and request-form.ts. Pure. */
 import { requestPartMessage } from '../../lib/whatsapp';
 
-export interface RequestFields { make: string; model: string; year: string; part: string; pn: string }
+export interface RequestFields {
+  make: string; model: string; year: string; part: string; pn: string;
+  /** Personalised order service only: chassis number (VIN) and collect / deliver. */
+  vin?: string;
+  get?: '' | 'collect' | 'deliver';
+}
 
 /** "Other" make is not a car name: the visitor writes make and model in the model field. */
-export function requestMessage(v: RequestFields): string {
+export function requestMessage(v: RequestFields, kind: 'request' | 'order' = 'request'): string {
   const make = /^other$/i.test(v.make.trim()) ? '' : v.make;
-  return requestPartMessage({ make, model: v.model, year: v.year, part: v.part, partNumber: v.pn });
+  if (kind === 'request') return requestPartMessage({ make, model: v.model, year: v.year, part: v.part, partNumber: v.pn });
+  // Order service: the visitor's list as written, then chassis number and how they want the parts.
+  const car = [v.year, make, v.model].map((x) => (x || '').trim()).filter(Boolean).join(' ');
+  const lines = [`Hi Raghav Motors, I'd like to order parts${car ? ` for my ${car}` : ''}:`, v.part.trim() || '(list to follow)'];
+  const vin = (v.vin || '').trim();
+  if (vin) lines.push(`Chassis number: ${vin}`);
+  if (v.get === 'collect') lines.push("I'll collect them from the shop.");
+  if (v.get === 'deliver') lines.push('Please deliver them.');
+  return lines.join('\n');
 }
 
 export interface EnquiryExtras {
