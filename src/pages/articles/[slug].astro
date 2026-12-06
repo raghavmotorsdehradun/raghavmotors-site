@@ -131,7 +131,7 @@ const ld = [
               {shopCards.map((p) => (
                 <li>
                   <a href={routes.shop(routes.product(p.slug))}>
-                    <PartImage image={p.thumb} sizes="(min-width: 700px) 160px, 45vw" />
+                    <PartImage image={p.thumb} product={p} sizes="(min-width: 700px) 160px, 45vw" />
                     <span class="ag-shop-n">{p.name}</span>
                     {p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase()) && <span class="ag-shop-b">{p.brand}</span>}
                     <span class="ag-shop-v">View part <Icon name="arrow-right" size={14} /></span>

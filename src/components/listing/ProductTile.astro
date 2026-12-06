@@ -35,7 +35,7 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
 ---
 <a class="tile" href={routes.product(p.slug)} data-light>
   <span class="media">
-    <PartImage image={p.thumb} eager={eager} sizes="(min-width: 1000px) 300px, 50vw" />
+    <PartImage image={p.thumb} product={p} eager={eager} sizes="(min-width: 1000px) 300px, 50vw" />
     {p.brand && <span class="brand" aria-hidden={brandRepeats ? 'true' : undefined}>{p.brand}</span>}
   </span>
   <span class="body">
@@ -66,6 +66,8 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   }
   .tile:hover { color: var(--text); }
   .media { position: relative; display: block; }
+  /* the placeholder already shows the brand's logo: no second brand label */
+  .media:has(.np .logo) .brand { display: none; }
   .media :global(.stage) { width: 100%; }
   .media :global(.stage img) { transition: transform var(--dur) var(--ease-out); }
   .brand {
