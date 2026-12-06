@@ -4,7 +4,7 @@
  * order, like send us your list, collect the part next day"). Words are garv's: luxury and imported car
  * parts on order; send your chassis number or your parts list; collect your parts the next day.
  * Never say where parts come from (owner rule).
- * The button opens /luxury-car-parts (a short form, built by the catalogue thread) once that page exists;
+ * The button opens /order-service#order (the order service page, built by the catalogue thread) once it exists;
  * until then it opens WhatsApp with a ready message.
  */
 import Icon from '../Icon.astro';
@@ -16,7 +16,8 @@ import type { ShopSettings } from '../../lib/data/types';
 interface Props { settings: ShopSettings }
 const { settings: s } = Astro.props;
 const MESSAGE = 'Hi Raghav Motors, I need parts for my luxury car. Sending my chassis number / parts list:';
-const hasPage = Object.keys(import.meta.glob('../../pages/luxury-car-parts*')).length > 0;
+// the personalised order service page (catalogue thread, routes.orderService) once it is on main
+const hasPage = Object.keys(import.meta.glob('../../pages/order-service*')).length > 0;
 const badges = ['mercedes-benz', 'bmw', 'audi'].map((slug) => ({ slug, b: makeBadge(slug) })).filter((x) => x.b);
 const steps = [
   { n: '01', t: 'Send your chassis no.', d: 'Or your parts list, or a photo of the old part.' },
@@ -32,7 +33,7 @@ const steps = [
       <p class="lux-lede">Send your chassis number or your parts list. Collect your parts the next day.</p>
       <div class="lux-acts">
         {hasPage
-          ? <a class="btn-primary" href="/luxury-car-parts">Send your list <Icon name="arrow-right" size={18} /></a>
+          ? <a class="btn-primary" href="/order-service#order">Send your list <Icon name="arrow-right" size={18} /></a>
           : <a class="btn-wa" href={waHref(s.whatsapp, MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-luxury">Send your list on WhatsApp</a>}
         <a class="link-arrow" href={telHref(s.phone)} data-tap="call" data-source="home-luxury">Call {displayPhone(s.phone)} <Icon name="arrow-right" size={18} /></a>
       </div>
