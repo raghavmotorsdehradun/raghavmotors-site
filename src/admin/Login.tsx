@@ -39,7 +39,7 @@ export function Login({ store, notice, onDone }: { store: AdminStore; notice?: s
   return (
     <>
     <BrandBand />
-    <main class="a-login">
+    <main class="a-login" id="main">
       <h1 class="a-login-title">Admin log in</h1>
       <p class="a-login-sub">Log in to change products and shop details.</p>
       {notice && <Notice tone="warn">{notice}</Notice>}
@@ -83,7 +83,7 @@ export function NoAdmin({ onOut }: { onOut: () => void }) {
   return (
     <>
     <BrandBand />
-    <main class="a-login">
+    <main class="a-login" id="main">
       <h1 class="a-login-title">No admin access</h1>
       <div class="a-login-form">
         <Notice tone="error">This account has no admin access. Log in with the shop's admin email, or ask Raghav to add you.</Notice>

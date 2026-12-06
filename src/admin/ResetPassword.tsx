@@ -31,7 +31,7 @@ export default function ResetPassword() {
   return (
     <>
       {IS_DEMO && <div class="a-demo" role="note">Demo data, nothing is saved</div>}
-      <main class="a-login">
+      <main class="a-login" id="main">
         <h1 class="a-login-title">Set a new password</h1>
         {state === 'wait' && <Spinner label="Checking your link" />}
         {state === 'expired' && (
