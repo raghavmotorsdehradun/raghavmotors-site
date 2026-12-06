@@ -13,7 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('url'); ap.add_argument('name'); ap.add_argument('--focus', type=float, default=0.5)
 a = ap.parse_args()
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'articles', 'img')
-req = urllib.request.Request(a.url, headers={'User-Agent': 'RaghavMotors-articles/1.0'})
+req = urllib.request.Request(a.url, headers={'User-Agent': 'RaghavMotors-car-guides/1.0 (https://raghavmotors-site.shop-raghavmotors.workers.dev/articles)'})
 im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read()))
 im = ImageOps.exif_transpose(im).convert('RGB')
 w, h = im.size
