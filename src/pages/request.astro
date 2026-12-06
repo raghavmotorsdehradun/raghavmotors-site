@@ -14,7 +14,7 @@ import ModelField from '../components/enquiry/ModelField.astro';
 import PhotoPicker from '../components/enquiry/PhotoPicker.astro';
 import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { getData } from '../lib/data';
-import { altPhone, displayPhone } from '../lib/format';
+import { altPhones, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import GuideLinks from '../components/articles/GuideLinks.astro';
 import { waHref } from '../lib/whatsapp';
@@ -35,7 +35,7 @@ const message = withEnquiry(requestMessage(f), { name: f.name });
 const ready = f.part.length > 0;
 const sendHref = ready ? waHref(settings.whatsapp, message) : '#part';
 const submitted = sp.has('make') || sp.has('part') || sp.has('model');
-const alt = altPhone(settings);
+const alts = altPhones(settings);
 ---
 <Base
   showBar={false}
@@ -101,7 +101,7 @@ const alt = altPhone(settings);
           <div class="or" aria-hidden="true"><span>or call</span></div>
           <div class="call-list" aria-label="Or call">
             <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-            {alt && <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />}
+            {alts.map((alt) => <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />)}
           </div>
           <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
         </FormStep>
@@ -154,6 +154,8 @@ const alt = altPhone(settings);
   .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .a-t { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* three numbers (6 Dec 2026): the odd last button takes the full row */
+  .call-list > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
   .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
   @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
