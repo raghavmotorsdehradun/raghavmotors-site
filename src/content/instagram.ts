@@ -1,8 +1,18 @@
 /**
- * Posts for the home page "Follow us on Instagram" grid (garv, 6 Dec 2026). Empty until the shop picks
- * some: add up to 8 of the shop's own posts, each with its post link and a square image saved in
- * public/instagram/<file>.webp (the shop's own photos only). With none, the section shows the handle
- * and the follow button only.
+ * Reels for the home page "Follow us on Instagram" shelf (garv, 6 Dec 2026: "add some reels of Instagram
+ * like autodecode has done"). The shop's own reels from instagram.com/raghav_motors, newest first, taken
+ * 6 Dec 2026. Cover frames saved as public/instagram/<id>.webp (432 x 768). `caption` is the reel's own
+ * on-screen line. To update: add the reel id here and its cover frame in public/instagram/.
  */
-export interface InstaPost { href: string; img: string; alt: string }
-export const instagramPosts: readonly InstaPost[] = [];
+export interface Reel { id: string; caption: string }
+export const reels: readonly Reel[] = [
+  { id: 'Dfoj54KNTBu', caption: 'New battery in a Honda Amaze' },
+  { id: 'Dedyt9cuqui', caption: 'Jump start at Dilaram Chowk' },
+  { id: 'DeWB1fJRZYT', caption: 'Jeep Compass jump start' },
+  { id: 'DeTefkHh42n', caption: 'MG Hector in for a full service' },
+  { id: 'DdqpP_hO8E0', caption: 'Castrol Magnatec campaign for mechanics' },
+  { id: 'DdqFoR5hD76', caption: 'Moco LED in a Venue' },
+  { id: 'Ddi8-dATP1q', caption: 'Venue in for LED lights' },
+  { id: 'DbGLKTzho9k', caption: 'Audi A4 in for a full service' },
+];
+export const reelHref = (id: string) => `https://www.instagram.com/reel/${id}/`;

@@ -24,8 +24,11 @@ interface Props {
   class?: string;
   /** extra attributes for the section (id, data-*) */
   attrs?: Record<string, string | undefined>;
+  /** the link opens another site in a new tab */
+  external?: boolean;
 }
-const { id, title, accent, lede, href, linkText = 'View all', per = [2.3, 4, 6], label, class: cls, attrs = {} } = Astro.props;
+const { id, title, accent, lede, href, linkText = 'View all', per = [2.3, 4, 6], label, class: cls, attrs = {}, external = false } = Astro.props;
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
 const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
 ---
 <section class:list={['rail wrap', cls]} data-rail data-reveal aria-labelledby={id} {...attrs}>
@@ -35,8 +38,16 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
       {lede && <p class="rail-lede">{lede}</p>}
     </div>
     <div class="rail-ctl">
-      {href && <a class="link-arrow rail-all" href={href}>{linkText} <Icon name="arrow-right" size={18} /></a>}
-      <span class="rail-btns" data-rail-btns hidden>
+      {href && <a class="link-arrow rail-all" href={href} {...ext}>{linkText} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={18} /></a>}
+    </div>
+  </div>
+  <slot name="extra" />
+  <ul class="rail-track" role="list" data-rail-track style={style} aria-label={label ?? title}>
+    <slot />
+  </ul>
+  <div class="rail-foot">
+    {href && <a class="link-arrow rail-all-m" href={href} {...ext}>{linkText} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={18} /></a>}
+    <span class="rail-btns" data-rail-btns hidden>
         <button type="button" class="rail-btn" data-rail-prev aria-label={`Previous ${label ?? title}`} disabled>
           <Icon name="arrow-left" size={20} />
         </button>
@@ -44,13 +55,7 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
           <Icon name="arrow-right" size={20} />
         </button>
       </span>
-    </div>
   </div>
-  <slot name="extra" />
-  <ul class="rail-track" role="list" data-rail-track style={style} aria-label={label ?? title}>
-    <slot />
-  </ul>
-  {href && <a class="link-arrow rail-all-m" href={href}>{linkText} <Icon name="arrow-right" size={18} /></a>}
 </section>
 
 <script>
@@ -65,8 +70,10 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
   .rail-lede { margin: 10px 0 0; max-width: 46ch; color: var(--text-2); }
   .rail-ctl { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
   .rail-all { display: none; }
-  .rail-all-m { margin-top: 14px; font-weight: 500; }
-  .rail-btns { display: none; gap: 8px; }
+  .rail-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+  .rail-all-m { font-weight: 500; }
+  .rail-btns { display: inline-flex; gap: 8px; margin-left: auto; }
+  .rail-btns[hidden] { display: none; }
   .rail-btn {
     width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
     background: var(--surface-1); border: 1px solid var(--line-strong); color: var(--text); cursor: pointer;
@@ -92,7 +99,8 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
     .rail-head { margin-bottom: 24px; }
     .rail-all { display: inline-flex; }
     .rail-all-m { display: none; }
-    .rail-btns:not([hidden]) { display: inline-flex; }
+    .rail-foot { justify-content: center; margin-top: 8px; }
+    .rail-btns { margin-left: 0; }
     .rail-track { --gap: 12px; margin: 0; padding: 4px 0 16px; scroll-padding-inline: 0; }
     .rail-track > :global(li) { flex-basis: calc((100% - var(--gap) * (var(--per-t) - 1)) / var(--per-t)); }
   }
