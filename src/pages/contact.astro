@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import MapPanel from '../components/enquiry/MapPanel.astro';
 import Icon from '../components/Icon.astro';
 import { getData } from '../lib/data';
-import { altPhone, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
+import { altPhones, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
 import { services, story } from '../content/shop';
 import GoogleReviews from '../components/home/GoogleReviews.astro';
 import { routes } from '../lib/routes';
@@ -22,7 +22,7 @@ const socials = [
   settings.facebook_url && { href: settings.facebook_url, label: 'Facebook' },
   { href: justdial.url, label: justdial.label },
 ].filter(Boolean) as { href: string; label: string }[];
-const alt = altPhone(settings);
+const alts = altPhones(settings);
 ---
 <Base
   footerFacts={false}
@@ -66,7 +66,7 @@ const alt = altPhone(settings);
           <dt class="eyebrow">Phone</dt>
           <dd class="phones">
             <a class="mono" href={telHref(settings.phone)} data-tap="call" data-source="contact">{displayPhone(settings.phone)}</a>
-            {alt && <a class="mono" href={telHref(alt)} data-tap="call" data-source="contact">{displayPhone(alt)}</a>}
+            {alts.map((alt) => <a class="mono" href={telHref(alt)} data-tap="call" data-source="contact">{displayPhone(alt)}</a>)}
           </dd>
         </div>
       </dl>

@@ -16,7 +16,7 @@ import { withEnquiry } from '../components/enquiry/message';
 import { FUEL_TYPES, fuelOf, jumpMessage, MAPS_LINK } from '../components/jump/message';
 import { jumpStart } from '../content/shop';
 import { getData } from '../lib/data';
-import { altPhone, displayPhone } from '../lib/format';
+import { altPhones, displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 import { jumpStartSchema } from '../components/seo/schema';
@@ -41,7 +41,7 @@ const f = {
 const name = get('name', 60);
 const message = withEnquiry(jumpMessage(f), { name });
 const sendHref = waHref(settings.whatsapp, message);
-const alt = altPhone(settings);
+const alts = altPhones(settings);
 const batteryOpen = Boolean(f.batteryBrand || f.batteryAge);
 const submitted = sp.has('make') || sp.has('area') || sp.has('model');
 const FUEL_ICON = { Petrol: 'pump', Diesel: 'drop', CNG: 'cylinder', Hybrid: 'leaf', EV: 'plug' } as const;
@@ -153,7 +153,7 @@ const faqs: FaqItem[] = [
           <div class="or" aria-hidden="true"><span>or call</span></div>
           <div class="call-list" aria-label="Or call">
             <ContactLink channel="call" source="jump_start" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-            {alt && <ContactLink channel="call" source="jump_start" phone={alt} label={`Call ${displayPhone(alt)}`} />}
+            {alts.map((alt) => <ContactLink channel="call" source="jump_start" phone={alt} label={`Call ${displayPhone(alt)}`} />)}
           </div>
         </FormStep>
       </div>
@@ -264,6 +264,8 @@ const faqs: FaqItem[] = [
   .or { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
   .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* three numbers (6 Dec 2026): the odd last button takes the full row */
+  .call-list > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
   .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
   @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
