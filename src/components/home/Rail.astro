@@ -1,0 +1,102 @@
+---
+/**
+ * HOME: one shelf of the home page (garv, 6 Dec 2026: "restructure the home page like autodecode.in":
+ * shop by category, shop by car brand, brands we trust, bestsellers, each a sideways row of tiles).
+ * A heading with its last words in lime, a "View all" link, and a scroll-snap row of tiles. Phones
+ * swipe (the next tile peeks in); wide screens also get previous / next buttons (src/scripts/rail.ts),
+ * which hide when everything fits. Nothing moves by itself.
+ *
+ * Tiles come in through the slot as <li> elements. `per` sets how many tiles show at once:
+ * [phone, tablet, desktop]; a fraction on phones lets the next tile peek in.
+ */
+import Icon from '../Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  /** the last words of the heading, shown in lime */
+  accent?: string;
+  lede?: string;
+  href?: string;
+  linkText?: string;
+  per?: [number, number, number];
+  label?: string;
+  class?: string;
+  /** extra attributes for the section (id, data-*) */
+  attrs?: Record<string, string | undefined>;
+}
+const { id, title, accent, lede, href, linkText = 'View all', per = [2.3, 4, 6], label, class: cls, attrs = {} } = Astro.props;
+const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
+---
+<section class:list={['rail wrap', cls]} data-rail data-reveal aria-labelledby={id} {...attrs}>
+  <div class="rail-head">
+    <div class="rail-titles">
+      <h2 id={id} class="t-section">{title}{accent && <> <span class="hl">{accent}</span></>}</h2>
+      {lede && <p class="rail-lede">{lede}</p>}
+    </div>
+    <div class="rail-ctl">
+      {href && <a class="link-arrow rail-all" href={href}>{linkText} <Icon name="arrow-right" size={18} /></a>}
+      <span class="rail-btns" data-rail-btns hidden>
+        <button type="button" class="rail-btn" data-rail-prev aria-label={`Previous ${label ?? title}`} disabled>
+          <Icon name="arrow-left" size={20} />
+        </button>
+        <button type="button" class="rail-btn" data-rail-next aria-label={`More ${label ?? title}`}>
+          <Icon name="arrow-right" size={20} />
+        </button>
+      </span>
+    </div>
+  </div>
+  <slot name="extra" />
+  <ul class="rail-track" role="list" data-rail-track style={style} aria-label={label ?? title}>
+    <slot />
+  </ul>
+  {href && <a class="link-arrow rail-all-m" href={href}>{linkText} <Icon name="arrow-right" size={18} /></a>}
+</section>
+
+<script>
+  import '../../scripts/rail';
+</script>
+
+<style>
+  .rail { padding-top: var(--home-gap, 48px); content-visibility: auto; contain-intrinsic-size: auto 360px; scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
+  .rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .rail-titles { min-width: 0; }
+  .hl { color: var(--accent); }
+  .rail-lede { margin: 10px 0 0; max-width: 46ch; color: var(--text-2); }
+  .rail-ctl { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .rail-all { display: none; }
+  .rail-all-m { margin-top: 14px; font-weight: 500; }
+  .rail-btns { display: none; gap: 8px; }
+  .rail-btn {
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--surface-1); border: 1px solid var(--line-strong); color: var(--text); cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+  }
+  .rail-btn:disabled { opacity: 0.35; cursor: default; }
+  @media (hover: hover) { .rail-btn:not(:disabled):hover { border-color: var(--accent); color: var(--accent); } }
+
+  .rail-track {
+    --gap: 10px;
+    list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 14px;
+    display: flex; gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .rail-track::-webkit-scrollbar { display: none; }
+  .rail-track > :global(li) {
+    flex: 0 0 calc((100% - var(--gutter) * 2 - var(--gap) * (var(--per-p) - 1)) / var(--per-p));
+    scroll-snap-align: start; display: flex; min-width: 0;
+  }
+  .rail-track > :global(li > *) { flex: 1; min-width: 0; }
+
+  @media (min-width: 768px) {
+    .rail-head { margin-bottom: 24px; }
+    .rail-all { display: inline-flex; }
+    .rail-all-m { display: none; }
+    .rail-btns:not([hidden]) { display: inline-flex; }
+    .rail-track { --gap: 12px; margin: 0; padding: 4px 0 16px; scroll-padding-inline: 0; }
+    .rail-track > :global(li) { flex-basis: calc((100% - var(--gap) * (var(--per-t) - 1)) / var(--per-t)); }
+  }
+  @media (min-width: 1100px) {
+    .rail-track > :global(li) { flex-basis: calc((100% - var(--gap) * (var(--per-d) - 1)) / var(--per-d)); }
+  }
+</style>
