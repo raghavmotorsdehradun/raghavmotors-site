@@ -86,8 +86,11 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
       border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out);
   }
   .rail-btn[hidden] { display: none; }
-  .rail-btn.prev { left: 8px; }
-  .rail-btn.next { right: 8px; }
+  /* phones: at the screen edge, level with the empty top of the tiles, so no logo or picture is covered */
+  .rail-btn { width: 34px; height: 34px; top: 12px; transform: none; }
+  .rail-btn:active { transform: scale(0.94); }
+  .rail-btn.prev { left: calc(var(--gutter) * -1 + 3px); }
+  .rail-btn.next { right: calc(var(--gutter) * -1 + 3px); }
   .rail-btn:active { transform: translateY(-50%) scale(0.94); }
   @media (hover: hover) { .rail-btn:hover { background: rgba(212, 245, 66, 0.9); color: var(--accent-ink); border-color: var(--accent); } }
 
@@ -109,9 +112,11 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
     .rail-all { display: inline-flex; }
     .rail-all-m { display: none; }
     .rail-foot { display: none; }
-    .rail-btn { width: 52px; height: 52px; top: calc(50% - 8px); }
-    .rail-btn.prev { left: 14px; }
-    .rail-btn.next { right: 14px; }
+    /* wider screens: centred on the row's outer edge, half in the margin, never over a logo or picture */
+    .rail-btn { width: 46px; height: 46px; top: calc(50% - 8px); transform: translateY(-50%); }
+    .rail-btn:active { transform: translateY(-50%) scale(0.94); }
+    .rail-btn.prev { left: -23px; }
+    .rail-btn.next { right: -23px; }
     .rail-track { --gap: 12px; margin: 0; padding: 4px 0 16px; scroll-padding-inline: 0; }
     .rail-track > :global(li) { flex-basis: calc((100% - var(--gap) * (var(--per-t) - 1)) / var(--per-t)); }
   }
