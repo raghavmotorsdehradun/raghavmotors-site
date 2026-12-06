@@ -58,6 +58,11 @@ const extraLogos: readonly BrandLogo[] = [
   { name: 'Galio', slug: 'galio', aspect: 1.556, scale: 1.6 },
   { name: 'Optibelt', slug: 'optibelt', aspect: 1.812, scale: 1.6 },
   { name: 'Servo', slug: 'servo', aspect: 3.188, scale: 1.0 },
+  // 6 Dec 2026, from the makers' own material in the shop's folder (no usable official site):
+  // KK Lighting's badge from the cover of its product list (dark lettering swapped to off-white),
+  // Waxpol's wordmark panel from its 2025 product leaflet (kept as its own white panel).
+  { name: 'KK Lighting', slug: 'kk-lighting', aspect: 1.194, scale: 2.3 },
+  { name: 'Waxpol', slug: 'waxpol', aspect: 3.925, scale: 0.95 },
 ];
 const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
 

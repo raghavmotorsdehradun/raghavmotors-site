@@ -120,6 +120,22 @@ ABBR = [
 ]
 
 
+
+def _r5_sources() -> set[str]:
+    """Source ids of the round-5 research files (research/r5-*.jsonl): treated like round 4 (must name a car)."""
+    out: set[str] = set()
+    for f in sorted(CAT.glob("research/r5-*.jsonl")):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                try:
+                    out.add(str(json.loads(line).get("source") or ""))
+                except ValueError:
+                    pass
+    return out
+
+
+R5_SOURCES = _r5_sources()
+
 def load_raw_index() -> dict:
     """(brand-ish, part number key) and raw name -> raw records, to recover fitment_raw text."""
     idx = defaultdict(list)
@@ -664,7 +680,8 @@ def run() -> dict:
             p["specs"] = {**(p.get("specs") or {}), "side": r["side"]}
         # items that come only from the round-4 web sources must name a car we list, unless they suit any car
         if (not fits and sub not in ANY_CAR_SUBS and sub != "Car Batteries"
-                and all(str(s_.get("source") or "").startswith("r4-") for s_ in p.get("sources") or [])):
+                and all(str(s_.get("source") or "").startswith("r4-") or str(s_.get("source") or "") in R5_SOURCES
+                        for s_ in p.get("sources") or [])):
             keymap[p["key"]] = {"removed": "new source item with no car we list"}
             removed["new source item with no car we list"] += 1
             continue
