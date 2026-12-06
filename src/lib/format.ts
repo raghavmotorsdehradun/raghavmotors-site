@@ -1,4 +1,5 @@
 import type { Fitment, ShopSettings, StockStatus } from './data/types';
+import { extraPhones } from '../content/shop';
 
 /** Digits only. */
 export const digits = (s: string) => s.replace(/\D+/g, '');
@@ -117,4 +118,21 @@ export function mapsHref(s: Pick<ShopSettings, 'map_url' | 'shop_name' | 'addres
 export function altPhone(s: ShopSettings): string | null {
   const v = (s as ShopSettings & { phone_alt?: string | null }).phone_alt;
   return v && digits(v).length >= 10 ? v : null;
+}
+
+/**
+ * Every call-only shop number after the main one: the second number from settings, then the
+ * extra numbers from src/content/shop.ts (garv, 6 Dec 2026), without repeats.
+ */
+export function altPhones(s: ShopSettings): string[] {
+  const out: string[] = [];
+  const seen = new Set([digits(s.phone).slice(-10)]);
+  for (const p of [altPhone(s), ...extraPhones]) {
+    if (!p) continue;
+    const key = digits(p).slice(-10);
+    if (key.length < 10 || seen.has(key)) continue;
+    seen.add(key);
+    out.push(p);
+  }
+  return out;
 }

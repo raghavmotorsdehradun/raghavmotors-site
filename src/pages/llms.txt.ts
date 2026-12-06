@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getData } from '../lib/data';
 import { absoluteUrl } from '../lib/config';
 import { routes } from '../lib/routes';
-import { altPhone, displayPhone, mapsHref } from '../lib/format';
+import { altPhones, displayPhone, mapsHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
 import { story, delivery, rangeLine, jumpStart, services } from '../content/shop';
 import { getArticles, guidesAbsolute, ARTICLE_TOPICS, TOPIC_ORDER, byTopic } from '../lib/articles';
@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
     data.getBrands(),
   ]);
   const link = (label: string, path: string, note?: string) => `- [${label}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`;
-  const alt = altPhone(s);
+  const alts = altPhones(s);
   const guides = await getArticles();
   const towns = delivery.sentTo.join(', ');
 
@@ -49,7 +49,7 @@ export const GET: APIRoute = async () => {
     `- Name: ${s.shop_name}`,
     `- Address: ${s.address}`,
     `- Map: ${mapsHref(s)}`,
-    `- Phone and WhatsApp: ${displayPhone(s.phone)}${alt ? ` (second number for calls: ${displayPhone(alt)})` : ''}`,
+    `- Phone and WhatsApp: ${displayPhone(s.phone)}${alts.length ? ` (more numbers for calls: ${alts.map(displayPhone).join(', ')})` : ''}`,
     `- WhatsApp chat: ${waHref(s.whatsapp, GENERAL_MESSAGE)}`,
     `- Hours: ${s.hours_text}. Help 24x7 on call or WhatsApp.`,
     `- Sells: car spare parts, car accessories, car care products and car batteries. Mainly for cars (four-wheelers).`,
