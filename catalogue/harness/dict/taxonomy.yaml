@@ -17,6 +17,7 @@ categories:
       - {name: Oil Filters, noun: Oil Filter, keywords: [oil filter, oil filter cap, oil cooler cap]}
       - {name: Air Filters, noun: Air Filter, keywords: [air filter, air cleaner element]}
       - {name: Fuel Filters, noun: Fuel Filter, keywords: [fuel filter, diesel filter, petrol filter]}
+      - {name: CNG Filters, noun: CNG Filter, keywords: [cng filter, cng fuel filter, cng gas filter, cng low pressure filter, cng high pressure filter, lpg filter]}
       - {name: Cabin Filters, noun: Cabin Filter, keywords: [cabin filter, cabin air filter, ac filter, a c filter, pollen filter, ac cabin filter]}
   - name: Brakes
     subs:
@@ -122,7 +123,7 @@ categories:
       - {name: Bumpers & Grilles, noun: Bumper, keywords: [front bumper, rear bumper, bumper assembly, radiator grille, front grille, bumper bracket]}
       - {name: Body Panels, noun: Body Panel, keywords: [bonnet panel, bonnet assembly, hood panel, fender panel, front fender, door panel, door shell, tailgate panel, boot lid]}
       - {name: Windshields & Glass, noun: Windshield, keywords: [windshield glass, windscreen glass, front windshield, rear windshield, door glass, quarter glass, back glass]}
-      - {name: Window Regulators, noun: Window Regulator, keywords: [window regulator, power window regulator, window machine, window lifter, window motor]}
+      - {name: Power Window Machines & Motors, noun: Power Window Machine, keywords: [window regulator, power window regulator, window machine, power window machine, window lifter, window motor, power window motor, window regulator motor]}
       - {name: Door Locks & Handles, noun: Door Lock, keywords: [door lock, lock actuator, door lock actuator, door handle, central lock, central locking]}
   - name: Car Accessories
     subs:

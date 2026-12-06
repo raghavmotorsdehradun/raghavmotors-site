@@ -72,7 +72,7 @@ FALLBACK = {
     "clutch concentric slave cylinder (csc)": ("Clutch", [], "Clutch Cables & Cylinders"),
     "clutch release cylinder": ("Clutch", [], "Clutch Cables & Cylinders"),
     "in-car entertainment": ("Car Audio", [], "Music Systems"),
-    "transmission filter": ("Filters", [], "Other Filters"), "cng filter": ("Filters", [], "Other Filters"),
+    "transmission filter": ("Filters", [], "Other Filters"), "cng filter": ("Filters", [], "CNG Filters"),
     "fuel strainer": ("Filters", [], "Fuel Filters"), "cabin air purifier filter": ("Filters", [], "Cabin Filters"),
     "oil cooler cap": ("Filters", [], "Other Filters"),
 }
@@ -92,7 +92,7 @@ SINGULAR = {
     "Pulleys & Tensioners": "Tensioner", "Brake Cylinders & Calipers": "Brake Cylinder", "Brake Discs": "Brake Disc",
     "Brake Hoses & Cables": "Brake Hose", "Brake Pads": "Brake Pads", "Brake Shoes": "Brake Shoes", "Car Covers": "Car Cover",
     "Floor Mats": "Floor Mats", "Rain Visors": "Rain Visors", "Horns": "Horn", "Air Filters": "Air Filter",
-    "Cabin Filters": "Cabin Filter", "Fuel Filters": "Fuel Filter", "Oil Filters": "Oil Filter", "Other Filters": "Filter",
+    "Cabin Filters": "Cabin Filter", "Fuel Filters": "Fuel Filter", "Oil Filters": "Oil Filter", "Other Filters": "Filter", "CNG Filters": "CNG Filter",
     "Spark Plugs": "Spark Plug", "Bulbs": "Bulb", "LED Bulbs": "LED Bulb", "Fog Lamps": "Fog Lamp", "Headlights": "Headlight",
     "Tail Lights": "Tail Light", "Indicators & Other Lamps": "Lamp", "Lamp Lenses & Reflectors": "Lamp Lens",
     "Side Mirrors": "Side Mirror", "Ball Joints": "Ball Joint", "Bushes": "Bush", "Control Arms": "Control Arm",

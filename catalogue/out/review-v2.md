@@ -64,7 +64,8 @@
 | Filters | Cabin Filters | 357 |
 | Filters | Oil Filters | 276 |
 | Filters | Fuel Filters | 235 |
-| Filters | Other Filters | 23 |
+| Filters | Other Filters | 21 |
+| Filters | CNG Filters | 2 |
 | Brakes | Brake Pads | 627 |
 | Brakes | Brake Cylinders & Calipers | 117 |
 | Brakes | Brake Parts | 76 |

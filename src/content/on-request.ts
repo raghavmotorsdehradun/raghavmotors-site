@@ -12,5 +12,5 @@ export const ON_REQUEST: OnRequest[] = [
   { name: 'Cooling & AC', slug: 'cooling-ac', types: ['Radiators', 'Water Pumps', 'Thermostats', 'Cooling Fans', 'AC Parts', 'Cooling Hoses'] },
   { name: 'Clutch', slug: 'clutch', types: ['Clutch Plates', 'Clutch Covers', 'Clutch Kits', 'Clutch Bearings'] },
   { name: 'Cables', slug: 'cables', types: ['Accelerator', 'Bonnet & Boot', 'Fuel Lid', 'Gear Shift', 'Speedometer'] },
-  { name: 'Body Parts', slug: 'body-parts', types: ['Bumpers & Grilles', 'Body Panels', 'Windshields & Glass', 'Window Regulators', 'Door Locks & Handles'] },
+  { name: 'Body Parts', slug: 'body-parts', types: ['Bumpers & Grilles', 'Body Panels', 'Windshields & Glass', 'Power Window Machines & Motors', 'Door Locks & Handles'] },
 ];

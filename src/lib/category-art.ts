@@ -21,6 +21,7 @@ const BY_SLUG: Record<string, string> = {
   'oil-filters': 'oil-filter',
   'fuel-filters': 'fuel-filter',
   'other-filters': 'other-filters',
+  'cng-filters': 'cng-filter',
   // brakes
   brakes: 'brakes',
   'brake-pads': 'brake-pads',
@@ -121,6 +122,7 @@ const BY_SLUG: Record<string, string> = {
   'body-panels': 'body-panels',
   'windshields-glass': 'windshields-glass',
   'window-regulators': 'window-regulators',
+  'power-window-machines-motors': 'window-regulators',
   'door-locks-handles': 'door-locks-handles',
   // the rest
   'more-parts': 'more-parts',
@@ -142,7 +144,7 @@ const RULES: [RegExp, string][] = [
   [/turbo|supercharger/, 'turbochargers'], [/(engine|crank|rod|main)-?bearing|bearing-?shell|half-?shell/, 'engine-bearings'],
   [/spark/, 'spark-plugs'], [/glow/, 'glow-plugs'], [/coil/, 'ignition-coils'], [/ignition/, 'ignition'],
   [/caliper|cylinder/, 'brake-calipers'], [/pad/, 'brake-pads'], [/disc|rotor/, 'brake-disc'], [/shoe/, 'brake-shoes'], [/drum/, 'brake-drum'], [/hose|pipe|cable/, 'brake-hoses'], [/brake/, 'brakes'],
-  [/air-?filter/, 'air-filter'], [/cabin/, 'cabin-filter'], [/oil-?filter/, 'oil-filter'], [/fuel/, 'fuel-filter'], [/filter/, 'filters'],
+  [/cng|lpg/, 'cng-filter'], [/air-?filter/, 'air-filter'], [/cabin/, 'cabin-filter'], [/oil-?filter/, 'oil-filter'], [/fuel/, 'fuel-filter'], [/filter/, 'filters'],
   [/coolant|antifreeze/, 'coolant'], [/gear-?oil|transmission/, 'gear-oil'], [/fluid/, 'brake-fluid'], [/additive|cleaner-fuel/, 'additives'], [/oil|lubric/, 'engine-oil'],
   [/batter/, 'battery'],
   [/strut/, 'struts'], [/shock|damper/, 'shock-absorbers'], [/spring/, 'springs'], [/bush/, 'bushes'], [/mount/, 'mounts'], [/tie-?rod/, 'tie-rod-ends'], [/arm|wishbone/, 'control-arms'],

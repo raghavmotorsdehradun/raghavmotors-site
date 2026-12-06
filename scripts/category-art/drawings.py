@@ -194,6 +194,36 @@ def fuel_filter():
     shade = '<rect x="-48" y="-22" width="96" height="44" rx="6" fill="#000" opacity=".0"/>'
     return floor(100, 160, 70, 8) + g(body + shade, 100, 104, 1, -18)
 
+@drawing('cng-filter')
+def cng_filter():
+    # inline CNG filter: anodised aluminium canister with brass high-pressure fittings and a filter bowl below
+    out = [floor(100, 178, 60, 8)]
+    # brass inlet / outlet on the head, left and right
+    for x0, x1 in ((26, 56), (144, 174)):
+        out.append(f'<rect x="{x0}" y="56" width="{x1-x0}" height="16" rx="2" fill="url(#gold)"/>')
+        out.append(threads(x0 + 2, 58, x1 - x0 - 4, 12, 3.4, '#6E5418', .55))
+    out.append(hexnut(41, 52, 14, 24, '#F2D48A', '#C9A04A', '#7A5C1E'))
+    out.append(hexnut(159, 52, 14, 24, '#F2D48A', '#C9A04A', '#7A5C1E'))
+    # square machined head
+    out.append('<rect x="54" y="40" width="92" height="48" rx="5" fill="url(#steelL)"/>')
+    out.append('<rect x="54" y="40" width="92" height="7" rx="3" fill="#F4F5F6" opacity=".55"/>')
+    out.append('<rect x="54" y="82" width="92" height="6" fill="#55595F" opacity=".55"/>')
+    out.append('<circle cx="66" cy="52" r="3" fill="#2E3135"/><circle cx="134" cy="52" r="3" fill="#2E3135"/>')
+    # filter bowl (anodised blue-grey aluminium)
+    out.append(cyl(66, 88, 68, 74, 'cylAl', 'none', 11))
+    out.append('<rect x="66" y="88" width="68" height="8" fill="#3E4247" opacity=".55"/>')
+    for k in range(7):
+        y = 104 + k * 7
+        out.append(f'<path d="M66 {y} H134" stroke="#2E3135" stroke-width="1" opacity=".22"/>')
+    # drain screw at the bottom
+    out.append('<path d="M92 170 h16 v8 h-16 z" fill="url(#steelD)"/>')
+    # label band with lime accent
+    out.append('<rect x="72" y="116" width="56" height="22" rx="2" fill="#141517" opacity=".9"/>')
+    out.append('<rect x="72" y="116" width="4" height="22" fill="#D4F542"/>')
+    out.append('<text x="103" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#FFFFFF" opacity=".92">CNG</text>')
+    out.append(hl(72, 96, 6, 62, .2))
+    return ''.join(out)
+
 @drawing('other-filters')
 def other_filters():
     # round air filter element seen from above: polyurethane rings with radial pleats
