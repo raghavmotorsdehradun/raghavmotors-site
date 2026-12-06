@@ -4,9 +4,11 @@ compatibility_date = "2026-11-01"
 # Cron only: no public *.workers.dev address (its fetch handler answers 404 anyway).
 workers_dev = false
 
-# Sunday 03:00 IST = Saturday 21:30 UTC.
+# Full job: Sunday 03:00 IST = Saturday 21:30 UTC.
+# Keep-alive ping only: Wednesday 03:00 IST = Tuesday 21:30 UTC (src/index.ts KEEP_ALIVE_CRON), so
+# Supabase is never more than 4 days without a request (free projects pause after 7 idle days).
 [triggers]
-crons = ["30 21 * * 6"]
+crons = ["30 21 * * 6", "30 21 * * 2"]
 
 [vars]
 # Placeholder: set to the project URL, e.g. "https://<project-ref>.supabase.co",

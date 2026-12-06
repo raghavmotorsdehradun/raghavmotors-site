@@ -267,17 +267,18 @@ async function storage(c: Client, env: Env, deps: Deps): Promise<StepResult> {
 }
 
 /** Runs all steps. Exported for tests. Throws only for config errors; step failures are in the result. */
-export async function runJob(env: Env, deps: Deps = {}) {
+export async function runJob(env: Env, deps: Deps = {}, only: 'all' | 'keepAlive' = 'all') {
   const f = deps.fetch ?? fetch;
   const now = (deps.now ?? Date.now)();
   const c = makeClient(env, f);
-  const steps: Array<[string, () => Promise<StepResult>]> = [
+  const all: Array<[string, () => Promise<StepResult>]> = [
     ['keepAlive', () => keepAlive(c)],
     ['purge', () => purge(c)],
     ['orphans', () => orphans(c)],
     ['enquiryPhotos', () => enquiryPhotos(c)],
     ['storage', () => storage(c, env, deps)],
   ];
+  const steps = only === 'keepAlive' ? all.slice(0, 1) : all;
   const results: StepResult[] = [];
   for (const [name, fn] of steps) {
     try {
@@ -292,10 +293,16 @@ export async function runJob(env: Env, deps: Deps = {}) {
   return summary;
 }
 
+/** Keep-alive only run; must match the second cron in wrangler.toml. */
+export const KEEP_ALIVE_CRON = '30 21 * * 2';
+
 export default {
-  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    // Two crons (wrangler.toml): the full job on Saturday, and a keep-alive ping alone on Tuesday, so
+    // Supabase never goes more than 4 days without a request (free projects pause after 7 idle days).
+    const only = controller.cron === KEEP_ALIVE_CRON ? 'keepAlive' : 'all';
     const work = (async () => {
-      const summary = await runJob(env);
+      const summary = await runJob(env, {}, only);
       if (!summary.ok) {
         const failed = summary.steps.filter((s) => !s.ok).map((s) => s.step);
         throw new Error(`weekly job failed in: ${failed.join(', ')}`);
