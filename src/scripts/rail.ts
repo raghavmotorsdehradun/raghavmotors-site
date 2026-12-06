@@ -1,25 +1,27 @@
 export {};
 /**
- * Home shelves (components/home/Rail.astro): previous / next buttons for the scroll-snap rows on wide
- * screens. The buttons show only when the row overflows, and each one goes dark at its end. Phones
- * just swipe. Nothing scrolls by itself.
+ * Home shelves (components/home/Rail.astro): previous / next buttons at the ends of the scroll-snap rows.
+ * Next shows while there is more to the right, back once the row has moved. Nothing scrolls by itself.
  */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
   const track = rail.querySelector<HTMLElement>('[data-rail-track]');
-  const btns = rail.querySelector<HTMLElement>('[data-rail-btns]');
   const prev = rail.querySelector<HTMLButtonElement>('[data-rail-prev]');
   const next = rail.querySelector<HTMLButtonElement>('[data-rail-next]');
-  if (!track || !btns || !prev || !next) return;
+  if (!track || !prev || !next) return;
 
   let raf = 0;
   const update = () => {
     raf = 0;
     const max = track.scrollWidth - track.clientWidth;
-    btns.hidden = max <= 2;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max - 2;
+    // keep focus on the row when the pressed button disappears at its end
+    const hidePrev = track.scrollLeft <= 2;
+    const hideNext = max <= 2 || track.scrollLeft >= max - 2;
+    if (hidePrev && document.activeElement === prev && !hideNext) next.focus();
+    if (hideNext && document.activeElement === next && !hidePrev) prev.focus();
+    prev.hidden = hidePrev;
+    next.hidden = hideNext;
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
 

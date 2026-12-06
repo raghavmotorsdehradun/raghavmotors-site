@@ -4,7 +4,7 @@
  * shop by category, shop by car brand, brands we trust, bestsellers, each a sideways row of tiles).
  * A heading with its last words in lime, a "View all" link, and a scroll-snap row of tiles. Phones
  * swipe (the next tile peeks in); wide screens also get previous / next buttons (src/scripts/rail.ts),
- * which hide when everything fits. Nothing moves by itself.
+ * each hidden at its own end. Nothing moves by itself.
  *
  * Tiles come in through the slot as <li> elements. `per` sets how many tiles show at once:
  * [phone, tablet, desktop]; a fraction on phones lets the next tile peek in.
@@ -42,19 +42,19 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
     </div>
   </div>
   <slot name="extra" />
-  <ul class="rail-track" role="list" data-rail-track style={style} aria-label={label ?? title}>
-    <slot />
-  </ul>
+  <div class="rail-view">
+    <ul class="rail-track" role="list" data-rail-track style={style} aria-label={label ?? title}>
+      <slot />
+    </ul>
+    <button type="button" class="rail-btn prev" data-rail-prev aria-label={`Previous ${label ?? title}`} hidden>
+      <Icon name="arrow-left" size={20} />
+    </button>
+    <button type="button" class="rail-btn next" data-rail-next aria-label={`More ${label ?? title}`} hidden>
+      <Icon name="arrow-right" size={20} />
+    </button>
+  </div>
   <div class="rail-foot">
     {href && <a class="link-arrow rail-all-m" href={href} {...ext}>{linkText} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={18} /></a>}
-    <span class="rail-btns" data-rail-btns hidden>
-        <button type="button" class="rail-btn" data-rail-prev aria-label={`Previous ${label ?? title}`} disabled>
-          <Icon name="arrow-left" size={20} />
-        </button>
-        <button type="button" class="rail-btn" data-rail-next aria-label={`More ${label ?? title}`}>
-          <Icon name="arrow-right" size={20} />
-        </button>
-      </span>
   </div>
 </section>
 
@@ -63,24 +63,28 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
 </script>
 
 <style>
-  .rail { padding-top: var(--home-gap, 48px); content-visibility: auto; contain-intrinsic-size: auto 360px; scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
+  .rail { padding-top: var(--home-gap, 48px); scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
   .rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
   .rail-titles { min-width: 0; }
   .hl { color: var(--accent); }
   .rail-lede { margin: 10px 0 0; max-width: 46ch; color: var(--text-2); }
   .rail-ctl { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
   .rail-all { display: none; }
-  .rail-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+  .rail-foot { display: flex; align-items: center; margin-top: 6px; }
   .rail-all-m { font-weight: 500; }
-  .rail-btns { display: inline-flex; gap: 8px; margin-left: auto; }
-  .rail-btns[hidden] { display: none; }
+  .rail-foot:empty { display: none; }
+  .rail-view { position: relative; }
   .rail-btn {
-    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface-1); border: 1px solid var(--line-strong); color: var(--text); cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+    position: absolute; top: calc(50% - 7px); z-index: 2; transform: translateY(-50%);
+    width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(19, 19, 21, 0.92); border: 1px solid var(--line-strong); color: var(--text); cursor: pointer;
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.8);
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
   }
-  .rail-btn:disabled { opacity: 0.35; cursor: default; }
-  @media (hover: hover) { .rail-btn:not(:disabled):hover { border-color: var(--accent); color: var(--accent); } }
+  .rail-btn[hidden] { display: none; }
+  .rail-btn.prev { left: calc(var(--gutter) * -1 + 6px); }
+  .rail-btn.next { right: calc(var(--gutter) * -1 + 6px); }
+  @media (hover: hover) { .rail-btn:hover { border-color: var(--accent); color: var(--accent); } }
 
   .rail-track {
     --gap: 10px;
@@ -99,10 +103,18 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
     .rail-head { margin-bottom: 24px; }
     .rail-all { display: inline-flex; }
     .rail-all-m { display: none; }
-    .rail-foot { justify-content: center; margin-top: 8px; }
-    .rail-btns { margin-left: 0; }
+    .rail-foot { display: none; }
+    .rail-btn { width: 44px; height: 44px; top: calc(50% - 8px); }
+    /* half over the row's edge on tablets and small laptops */
+    .rail-btn.prev { left: -22px; }
+    .rail-btn.next { right: -22px; }
     .rail-track { --gap: 12px; margin: 0; padding: 4px 0 16px; scroll-padding-inline: 0; }
     .rail-track > :global(li) { flex-basis: calc((100% - var(--gap) * (var(--per-t) - 1)) / var(--per-t)); }
+  }
+  @media (min-width: 1360px) {
+    /* wide screens: fully beside the row, just after the last tile and before the first */
+    .rail-btn.prev { left: -60px; }
+    .rail-btn.next { right: -60px; }
   }
   @media (min-width: 1100px) {
     .rail-track > :global(li) { flex-basis: calc((100% - var(--gap) * (var(--per-d) - 1)) / var(--per-d)); }
