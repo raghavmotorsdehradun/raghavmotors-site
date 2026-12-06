@@ -1,8 +1,8 @@
 # Catalogue harness report
 
-- Files read: 63 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
-- Records valid: 13235, rejected: 3303
-- Canonical products: 11470; in import.csv: 9751; kept out of import.csv: 1719
+- Files read: 64 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, r6-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
+- Records valid: 13352, rejected: 3305
+- Canonical products: 11587; in import.csv: 9869; kept out of import.csv: 1718
 
 ## Records per source
 
@@ -27,6 +27,8 @@
 | r4-ngk-india-charts | 13 | 13 | 0 |
 | r4-tvs-girling-brakesindia-newarrival | 95 | 95 | 0 |
 | r4-uno-minda-unomindakart | 317 | 317 | 0 |
+| r6-valeo-electrical-2025 | 76 | 74 | 2 |
+| r6-valeo-thermal-2025 | 43 | 43 | 0 |
 | sf-retailer-2026-10 | 70 | 70 | 0 |
 | unlinked | 779 | 0 | 779 |
 | valeo-india-brake_eu2026 | 27 | 27 | 0 |
@@ -78,7 +80,7 @@ Products backed by 2+ sources: 1316
 
 ## Rejected records
 
-3303 rejected. Prices are never accepted.
+3305 rejected. Prices are never accepted.
 
 - r3-bulb-applications.jsonl:1: source_type: Field required
 - r3-bulb-applications.jsonl:2: source_type: Field required
@@ -140,7 +142,7 @@ Products backed by 2+ sources: 1316
 - r3-bulb-applications.jsonl:58: source_type: Field required
 - r3-bulb-applications.jsonl:59: source_type: Field required
 - r3-bulb-applications.jsonl:60: source_type: Field required
-- ... and 3243 more
+- ... and 3245 more
 
 ## Products per brand
 
@@ -154,10 +156,10 @@ Products backed by 2+ sources: 1316
 | Bosch | 910 |
 | Lumax | 756 |
 | TVS Girling | 608 |
+| Valeo | 362 |
 | Galio | 343 |
 | Liqui Moly | 321 |
 | Motul | 271 |
-| Valeo | 245 |
 | Mahle | 238 |
 | Amaron Hi-Life | 184 |
 | Exide | 144 |
@@ -179,7 +181,7 @@ Products backed by 2+ sources: 1316
 
 | category | subcategory | products |
 |---|---|---|
-| (no category) |  | 943 |
+| (no category) |  | 942 |
 | Batteries | Car Batteries | 281 |
 | Belts & Pulleys | Fan & Drive Belts | 821 |
 | Belts & Pulleys | Pulleys & Tensioners | 3 |
@@ -199,9 +201,13 @@ Products backed by 2+ sources: 1316
 | Car Care | Air Fresheners | 3 |
 | Car Care | Cleaners & Polish | 23 |
 | Clutch | Clutch Cables & Cylinders | 49 |
+| Cooling & AC | AC Parts | 40 |
+| Cooling & AC | Cooling Fans | 3 |
+| Electricals | Alternators | 39 |
 | Electricals | Horns | 100 |
 | Electricals | Relays, Switches & Fuses | 5 |
 | Electricals | Sensors | 7 |
+| Electricals | Starter Motors | 35 |
 | Engine Oil & Fluids | Additives & Other Fluids | 174 |
 | Engine Oil & Fluids | Brake Fluid | 19 |
 | Engine Oil & Fluids | Coolant | 32 |
@@ -211,7 +217,7 @@ Products backed by 2+ sources: 1316
 | Filters | Air Filters | 692 |
 | Filters | Cabin Filters | 404 |
 | Filters | Fuel Filters | 285 |
-| Filters | Oil Filters | 358 |
+| Filters | Oil Filters | 359 |
 | Ignition | Glow Plugs | 8 |
 | Ignition | Ignition Coils | 5 |
 | Ignition | Spark Plugs | 235 |
@@ -245,7 +251,7 @@ Products backed by 2+ sources: 1316
 | cv | 161 |
 | tractor | 31 |
 
-Other products not in the CSV (811):
+Other products not in the CSV (810):
 
 - auto-koi-kfmf13900: no category (steering/suspension part)
 - auto-koi-kfof12019: no category (steering/suspension part)
@@ -307,7 +313,7 @@ Other products not in the CSV (811):
 - auto-koi-kmmf3052: no category (steering/suspension part)
 - auto-koi-kmmf3054: no category (steering/suspension part)
 - auto-koi-kmmf3055: no category (steering/suspension part)
-- ... and 751 more
+- ... and 750 more
 
 ## Unmatched brands (add to harness/dict/brands.yaml)
 
@@ -331,7 +337,6 @@ Other products not in the CSV (811):
 - `fork oil` x6
 - `cng filter` x6
 - `life style` x6
-- `oil cooler cap` x4
 - `desiccant pouch` x4
 - `tool` x3
 - `cabin air purifier filter` x3
@@ -411,7 +416,7 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 
 - `side` x1099
 - `klasse` x624
-- `f` x610
+- `f` x614
 - `driver` x551
 - `passenger` x542
 - `gfx` x527
@@ -419,19 +424,19 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `inch` x428
 - `i` x324
 - `size` x311
-- `l` x291
-- `1st` x276
+- `l` x295
+- `1st` x277
 - `suitable` x274
 - `cover` x257
 - `mats` x255
 - `body` x254
 - `td` x235
-- `2nd` x228
+- `2nd` x231
 - `d` x219
 - `coupe` x197
 - `p` x189
-- `s` x179
-- `m` x151
+- `s` x180
+- `m` x153
 - `c` x150
 - `4wd` x150
 - `long` x141
@@ -441,35 +446,35 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `ii` x126
 - `universal` x125
 - `fit` x117
-- `fluidic` x104
-- `g` x101
+- `fluidic` x113
+- `g` x102
 - `16v` x100
 - `invader` x99
 - `4i` x95
 - `2i` x95
 - `engine` x92
 - `0i` x92
+- `3rd` x91
 - `x` x88
-- `3rd` x86
 - `mat` x86
 - `use` x83
 - `adapter` x83
 - `maxx` x81
 - `c7` x80
-- `tt` x78
-- `gt` x76
+- `tt` x79
+- `gt` x78
 - `trunk` x72
+- `class` x71
 - `leyland` x71
 - `6i` x69
 - `4x4` x69
 - `4g` x69
-- `class` x66
 - `r` x66
 - `8i` x66
 - `cabrio` x66
 - `cls` x64
-- `active` x61
-- ... and 1752 more
+- `active` x64
+- ... and 1756 more
 
 Ambiguous model names (first make taken):
 
@@ -548,7 +553,7 @@ Ambiguous model names (first make taken):
 - bosch-f002h26323: 11 other part numbers, first 10 written
 - mahle-na: 17 other part numbers, first 10 written
 
-## Importable products without images (5332 of 9751)
+## Importable products without images (5449 of 9869)
 
 - amaron-aambl0bl600lmf (Amaron Black Car Battery, BL600L)
 - amaron-aambl0bl600rmf (Amaron Black Car Battery, BL600R)
@@ -610,9 +615,9 @@ Ambiguous model names (first make taken):
 - amaron-hi-life-ahlafzzabfdot30100 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.1 L)
 - amaron-hi-life-ahlafzzabfdot30250 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.25 L)
 - amaron-hi-life-ahlafzzahoat000c131000 (Amaron Hi-Life Automotive Fluid Coolant, 1 L)
-- ... and 5272 more
+- ... and 5389 more
 
-## Names still shared by importable products (625 names)
+## Names still shared by importable products (635 names)
 
 Names are made distinct with series, specs, then fitment (never the part number). What remains:
 
@@ -676,7 +681,7 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - Auto Koi Front Bush for Chevrolet x4
 - Auto Koi Strut x4
 - Auto Koi Right Mount x4
-- ... and 565 more
+- ... and 575 more
 
 ## Product type corrected from the part-number prefix (2)
 

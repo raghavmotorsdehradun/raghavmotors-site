@@ -1,0 +1,178 @@
+---
+/**
+ * The part request form, shared by /request (one part) and /order-service (personalised order
+ * service: a parts list, chassis number, collect or deliver). Works without JS: a GET to its own
+ * page that re-renders the preview and a ready wa.me link. src/scripts/request-form.ts drives it.
+ */
+import Icon from '../Icon.astro';
+import ContactLink from '../ContactLink.astro';
+import FormStep from './FormStep.astro';
+import EnquiryFields from './EnquiryFields.astro';
+import ModelField from './ModelField.astro';
+import PhotoPicker from './PhotoPicker.astro';
+import { requestMessage, withEnquiry, type RequestFields } from './message';
+import { altPhones, displayPhone } from '../../lib/format';
+import { waHref } from '../../lib/whatsapp';
+import type { CarChoice, ShopSettings } from '../../lib/data/types';
+
+interface Props {
+  settings: ShopSettings;
+  cars: CarChoice[];
+  /** Page the no-JS form posts back to. */
+  action: string;
+  kind?: 'request' | 'order';
+  sp: URLSearchParams;
+}
+const { settings, cars, action, kind = 'request', sp } = Astro.props;
+const order = kind === 'order';
+const get = (k: string, max = 120) => (sp.get(k) ?? '').trim().slice(0, max);
+const g = get('get', 8);
+const f: RequestFields & { name: string } = {
+  make: get('make'),
+  model: get('model', 60).replace(/^__other$/, ''),
+  year: get('year', 4).replace(/\D/g, ''),
+  part: get('part', 600) || get('q', 600) || get('category', 600),
+  pn: get('pn', 60),
+  name: get('name', 60),
+  vin: get('vin', 20).toUpperCase().replace(/[^A-Z0-9]/g, ''),
+  get: g === 'collect' || g === 'deliver' ? g : '',
+};
+const message = withEnquiry(requestMessage(f, kind), { name: f.name });
+const ready = f.part.length > 0;
+const sendHref = ready ? waHref(settings.whatsapp, message) : '#part';
+const submitted = sp.has('make') || sp.has('part') || sp.has('model');
+const alts = altPhones(settings);
+---
+<form
+  method="get"
+  action={`${action}#send`}
+  class="form"
+  data-enter
+  data-request-form
+  data-wa={settings.whatsapp}
+  data-kind={kind}
+>
+  <div class="steps">
+    <FormStep n={1} title={order ? 'Your car and parts list' : 'Your car and part'} id="st-car">
+      <div class="pair">
+        <div class="field">
+          <label class="field-label" for="make">Car make</label>
+          <select id="make" name="make" class="input sel">
+            <option value="">Make</option>
+            {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+            <option value="Other" selected={f.make === 'Other'}>Other</option>
+          </select>
+        </div>
+        <ModelField cars={cars} make={f.make} model={f.model} />
+        <div class="field year">
+          <label class="field-label" for="year">Year</label>
+          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="YYYY" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+        </div>
+      </div>
+      {order && (
+        <div class="field">
+          <label class="field-label" for="vin">Chassis number (VIN)</label>
+          <input id="vin" name="vin" class="input mono" value={f.vin} maxlength="20" placeholder="17 letters and numbers" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        </div>
+      )}
+      <div class="field">
+        <label class="field-label" for="part">{order ? 'Your parts list' : 'Part you need'}</label>
+        <textarea id="part" name="part" class="input" rows={order ? 5 : 3} maxlength="600" placeholder={order ? 'e.g. Oil filter, air filter, front brake pads' : 'e.g. Front brake pads'} required aria-describedby="part-err">{f.part}</textarea>
+        <p id="part-err" class="err" role="alert" hidden>{order ? 'Write the parts you need.' : 'Tell us which part you need.'}</p>
+      </div>
+      {order && (
+        <fieldset class="get">
+          <legend class="field-label">How you want them</legend>
+          <label class="opt"><input type="radio" name="get" value="collect" checked={f.get !== 'deliver'} /><span>Collect from the shop</span></label>
+          <label class="opt"><input type="radio" name="get" value="deliver" checked={f.get === 'deliver'} /><span>Deliver to me</span></label>
+        </fieldset>
+      )}
+      <input id="pn" name="pn" type="hidden" value={f.pn} />
+      <PhotoPicker />
+    </FormStep>
+
+  </div>
+
+  <div class="side">
+    <FormStep n={2} title="Your details" id="st-you" class="you send-step">
+      <EnquiryFields prefix="rq" nameValue={f.name} showLegend={false} />
+      <div class="preview" aria-live="polite" hidden={!ready}>
+        <span class="eyebrow">WhatsApp will open with</span>
+        <span class="msg" data-preview>{ready ? message : ''}</span>
+      </div>
+      <div class="actions">
+        <p class="status" data-send-status role="status" aria-live="polite"></p>
+        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
+          <Icon name="whatsapp" size={22} stroke={1.8} /><span data-send-label>Send on WhatsApp</span>
+        </a>
+        <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>
+      </div>
+      <div class="or" aria-hidden="true"><span>or call</span></div>
+      <div class="call-list" aria-label="Or call">
+        <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
+        {alts.map((alt) => <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />)}
+      </div>
+      <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
+    </FormStep>
+  </div>
+</form>
+<script>import '../../scripts/request-form';</script>
+<style>
+  /* Owner, 1 Dec 2026: two numbered panels, 01 car + part, 02 details + send + call.
+     Phones: one stack. Desktop: 01 left, 02 right, side by side. */
+  .form { display: grid; gap: 12px; padding-block: 14px 28px; }
+  .steps, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  /* Make, model and a narrow year on one row; phones under 420px put the year under them, so
+     "Maruti Suzuki" is never cut to "Maruti Suz..." (UI review 3 Dec 2026). */
+  .pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 72px; gap: 14px 10px; }
+  .pair .year .input { padding-inline: 10px; text-align: center; }
+  @media (max-width: 419.98px) {
+    .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pair .year { grid-column: 1; }
+    .pair .year .input { text-align: left; padding-inline: 14px; }
+  }
+  /* Your details in two rows: name and mobile, then email. */
+  :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
+  :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; align-items: start; }
+  :global(.fstep.you) :global(.enq-field) { justify-content: flex-start; }
+  :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
+  :global(html:not(.js) .fstep.you) :global(.enq-field:first-child) { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .mono { font-family: var(--font-mono, ui-monospace, monospace); letter-spacing: 0.04em; text-transform: uppercase; }
+  .get { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .get legend { grid-column: 1 / -1; padding: 0; margin-bottom: 8px; }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 15px; color: var(--text-2); }
+  .opt:has(input:checked) { border-color: var(--accent); color: var(--text); }
+  .opt input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  @media (max-width: 359px) { .get { grid-template-columns: 1fr; } }
+  textarea.input { line-height: 1.45; resize: vertical; min-height: 96px; }
+  .err { margin: 8px 0 0; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--danger); }
+  .err[hidden] { display: none; }
+  .preview[hidden] { display: none; }
+  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow-inset); padding: 14px 16px; }
+  .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  .send { min-height: 64px; font-size: 18px; gap: 10px; }
+  .send[aria-disabled='true'] { background: var(--wa); }
+  .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
+  .status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
+  .status:empty { display: none; }
+  .nojs-only { display: none; justify-content: center; }
+  :global(html:not(.js)) .nojs-only { display: flex; }
+
+  .send-step :global(.fstep-body) { gap: 14px; }
+  .or { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .a-t { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
+  .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* three numbers (6 Dec 2026): the odd last button takes the full row */
+  .call-list > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+  .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
+  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
+
+  @media (min-width: 900px) {
+    .form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 24px 64px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
+    .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px; }
+  }
+</style>

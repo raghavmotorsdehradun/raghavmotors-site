@@ -19,6 +19,8 @@ export const routes = {
   model: (make: string, model: string) => `/cars/${make}/${model}`,
   product: (slug: string) => `/part/${slug}`,
   request: '/request',
+  /** Personalised order service: a parts list or chassis number, luxury cars, collect next day or delivery (garv, 6 Dec 2026). */
+  orderService: '/order-service',
   workshops: '/workshops',
   contact: '/contact',
   /** Built by package C (review round 2). */
@@ -50,6 +52,7 @@ export const NAV = [
   { href: routes.categories, label: 'All categories' },
   { href: routes.cars, label: 'Shop by car' },
   { href: routes.request, label: 'Request a part' },
+  { href: routes.orderService, label: 'Order service: send your list' },
   { href: routes.workshops, label: 'Workshops and garages' },
   { href: routes.jumpStart, label: 'Jump start' },
   { href: routes.services, label: 'Car services' },

@@ -10,6 +10,7 @@
  * with each unknown word replaced by the closest known word (swfit -> swift, pds -> pads).
  */
 import raw from './catalogue.gen.json?raw';
+import BESTSELLERS from './bestsellers.json';
 import { SAMPLE_SETTINGS } from './sample-data';
 import { carChoices, countCarParts } from './types';
 import { keySpecOf } from '../specs';
@@ -771,6 +772,15 @@ function createBaseSource(): DataSource {
         if (out.length >= limit) break;
       }
       autoFeatured.set(limit, out);
+      return out.map(summary);
+    },
+    async getBestsellers(limit = 12) {
+      const out: P[] = [];
+      for (const sl of BESTSELLERS.slugs) {
+        const p = bySlug.get(sl);
+        if (p && PRODUCTS.includes(p) && !out.includes(p)) out.push(p);
+        if (out.length >= limit) break;
+      }
       return out.map(summary);
     },
     async listProducts(query: ProductQuery) {

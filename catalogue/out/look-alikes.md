@@ -4,8 +4,8 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 521 (4599 products)
-- Groups where the car list is also the same: 75 (1244 products)
+- Groups: 537 (4701 products)
+- Groups where the car list is also the same: 80 (1305 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
@@ -21,6 +21,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Uno Minda | Headlights | 44 |
 | Uno Minda | Cabin Filters | 43 |
 | Gabriel | Struts | 37 |
+| Valeo | AC Parts | 37 |
 | Gabriel | Control Arms | 36 |
 | Optibelt | Fan & Drive Belts | 36 |
 | Galio | Car Covers | 35 |
@@ -29,6 +30,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Lumax | Indicators & Other Lamps | 29 |
 | Auto Koi | Bushes | 26 |
 | Gabriel | Stabiliser Links | 25 |
+| Valeo | Starter Motors | 22 |
 | Uno Minda | Bulbs | 20 |
 | TVS Girling | Brake Cylinders & Calipers | 19 |
 | Lumax | Fog Lamps | 16 |
@@ -38,6 +40,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Auto Koi | Mounts | 2 |
 | TVS Girling | Brake Parts | 2 |
 | Uno Minda | Horns | 2 |
+| Valeo | Cooling Fans | 2 |
 
 ## Groups (same cars)
 
@@ -116,3 +119,8 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Head Light: HL-5194, HL-55001, HL-55007AW, HL-55007AY, HL-55007BY, HL-55007CY, HL-55007W, HL-55007Y, HL-55013, HL-5547AMD, HL-5547AMDI, HL-5548M
 - Uno Minda Tail Light: TL-65001, TL-65007, TL-65011, TL-65017, TL-65019, TL-65019A, TL-6511, TL-6515A, TL-6527, TL-6527MB, TL-6529M, TL-6529MB
 - Uno Minda Wedge Bulb: WDG-6001, WDG-6002, WDG-6003
+- Valeo 12V Starter Motor, Petrol: 406500, 406501, 406502, 406503, 406505, 406515, 406519, 406525, 406526, 406528, 406529, 406531
+- Valeo Ac compressor: 716688, 813137, 813157, 814537, 814709, 815021, 815022, 815151, 815263
+- Valeo Condenser: 814004, 814012, 814044, 814077, 814301, 814370, 814386, 814410, 814419, 814468, 814805, 814806
+- Valeo Cooling Fan: 696349, 696350
+- Valeo Evaporator: 559497, 559498, 559499, 559760, 560086, 715332, 814551, 814640, 815096, 815117, 815118, 815231
