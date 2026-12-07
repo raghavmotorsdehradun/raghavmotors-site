@@ -69,8 +69,8 @@
 | Filters | CNG Filters | 2 |
 | Brakes | Brake Pads | 852 |
 | Brakes | Brake Cylinders & Calipers | 326 |
+| Brakes | Brake Shoes | 157 |
 | Brakes | Brake Discs | 151 |
-| Brakes | Brake Shoes | 142 |
 | Brakes | Brake Parts | 82 |
 | Brakes | Brake Hoses & Cables | 54 |
 | Batteries | Car Batteries | 211 |
@@ -118,7 +118,6 @@
 | Car Care | Cleaners & Polish | 90 |
 | Car Care | Air Fresheners | 4 |
 | More Parts | Other Parts | 55 |
-| Engine Parts | Pistons & Rings | 15 |
 | Cooling & AC | AC Parts | 39 |
 | Cooling & AC | Cooling Fans | 3 |
 

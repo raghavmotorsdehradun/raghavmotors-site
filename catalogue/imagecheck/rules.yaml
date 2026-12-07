@@ -14,7 +14,7 @@ canvas:
 # A photo may only come from its brand's own site or the brand's own catalogue file.
 brand_sources:
   Amaron: [amaron-prod-images.s3.ap-south-1.amazonaws.com/, amaron.in/, www.amaron.in/]
-  Auto Koi: [www.autokoi.com/, autokoi.com/]
+  Auto Koi: [www.autokoi.com/, autokoi.com/, imagepipe/raw/auto-koi/]
   Bardahl: [bardahl.com/, elvibardahl.com/, www.elvibardahl.com/]
   Blaupunkt: [www.blaupunkt.com/, blaupunkt.com/]
   Castrol: [www.castrol.com/, castrol.com/]
@@ -28,10 +28,10 @@ brand_sources:
   NGK: [ngk.com.au/wp-content/]
   Hella: [www.hella.com/techworld/]
   Shell: [www.shell.in/]
-  TVS Girling: [partscatalogue.brakesindia.com/, www.tvsgirling.com/wp-content/, tvsgirling.com/]
+  TVS Girling: [imagepipe/raw/tvs-girling/, partscatalogue.brakesindia.com/, www.tvsgirling.com/wp-content/, tvsgirling.com/]
   Uno Minda: [unomindakart.com/]
   ZIP: [cache/zip/, zipfilters.com/wp-content/uploads/, www.zipfilters.com/]
-  Lumax: [cache/groupa/lumax/, imagepipe/raw/lumax/, www.lumaxworld.in/]
+  Lumax: [cdn.shopify.com/s/files/1/0930/6914/8524/, cache/groupa/lumax/, imagepipe/raw/lumax/, www.lumaxworld.in/]
   Liqui Moly: [cache/liquimoly/, www.liqui-moly.com/media/]
   # family images (one official brand photo per product type)
   Bosch: [www.boschaftermarket.com/, ap.boschaftermarket.com/, imagepipe/raw/bosch/]
@@ -47,6 +47,9 @@ brand_sources:
 
   # round 8 (2026-12-07): photos cut from UFI Filters' own Sofima India catalogue in the shop folder
   Sofima: [imagepipe/raw/sofima/, inputs/r8/]
+
+  # round 9 (2026-12-07): last lookup; motrparts crops are local (owners agreed), lumaxestore = Lumax's own store
+  Super Circle: [imagepipe/raw/super-circle/]
 
 # Unbranded photos of a part type (family.yaml scope: generic), free licence, no logo visible.
 generic_sources: [upload.wikimedia.org/]
