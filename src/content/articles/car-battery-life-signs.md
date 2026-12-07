@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Most car batteries last roughly 3 to 5 years, and less where summers are very hot or trips are short. Slow cranking, dim lights at idle, a battery warning light, a swollen case or white crust on the terminals all point to a battery near the end. If yours is more than three years old and any of these show up, get it tested before the next cold morning or long trip."
 hero:
   src: /articles/img/car-battery-life-signs-1200.webp
-  alt: "Illustration of a car battery lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Twelve-volt car battery with its two terminals on top"
+  credit: "Rainer Kamenz"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Starterbatterie_Blei-Calcium.jpg"
 tags: ["battery life", "slow cranking", "battery test", "weak battery"]
 shopCategories: ["car-batteries"]
 shopLink: "/services/battery-replacement"
@@ -73,6 +73,8 @@ This guide explains how long a battery usually lasts in India, the signs that on
 | Warning light | While driving | Battery or alternator, see [battery warning light](/articles/battery-warning-light) |
 | Swollen case | After hot weather | Heat damage, replace the battery |
 | Starts fine for months, then fails suddenly | Often after a hot summer | Worn plates, failing without warning |
+
+![Illustration of a car battery lit on a dark stage](/articles/img/car-battery-life-signs-art-1200.webp "Drawing: Raghav Motors")
 
 ## How long does a car battery last in India?
 

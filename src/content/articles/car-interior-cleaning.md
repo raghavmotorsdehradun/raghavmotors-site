@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Empty the car, vacuum everything including under the seats, wipe plastics with a microfibre cloth and a mild interior cleaner, clean fabric with a gentle upholstery cleaner and soft brush, treat leather only with leather products, clean the glass last, and let everything dry fully. Smells are removed by finding and cleaning the source, not by hiding them."
 hero:
   src: /articles/img/car-interior-cleaning-1200.webp
-  alt: "Illustration of a car care sponge and spray and car polish and wax lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Clean modern car interior with leather seats and centre console"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_interior_view_showing_gear_shift_and_remote_on_console_in_modern_vehicle.jpg"
 tags: ["interior cleaning", "upholstery", "car smell", "dashboard"]
 shopCategories: ["cleaners-polish", "floor-mats", "air-fresheners", "cabin-filters"]
 related: ["car-cleaning-products", "car-air-freshener-guide", "ac-bad-smell", "car-seat-covers-buying"]
@@ -57,6 +57,8 @@ This guide explains how to clean seats, dashboard, glass and mats in a sensible 
 - An interior cleaner for plastics that does not leave a greasy shine
 - Ammonia-free glass cleaner
 - A bin bag for the clutter
+
+![Illustration of a car care sponge and spray and car polish and wax lit on a dark stage](/articles/img/car-interior-cleaning-art-1200.webp "Drawing: Raghav Motors")
 
 ## In what order should you clean the interior?
 
