@@ -8,7 +8,7 @@
  * Search is the FIRST tool at the very top of every page: a link to /search (works with no JS);
  * with JS it opens the search overlay (<dialog>) with the field focused.
  * Menu is a <details> overlay: works with no JS, closes on Escape / outside tap with JS.
- * Sections (Categories, Request a part, Jump start): inline nav from 1180px; below that a second
+ * Sections (Categories, Request a part, Car won't start? = jump start): inline nav from 1180px; below that a second
  * row under the logo row, part of the header so it sticks with it (--header-h covers both rows).
  * Call and WhatsApp buttons sit in the logo row from 1024px (the phone menu carries them below that).
  * Very short screens (max-height 480px: landscape phone, 400% zoom): the header scrolls with the page.
@@ -44,7 +44,7 @@ const path = Astro.url.pathname;
 const sections = [
   { href: routes.categories, label: 'Categories', match: ['/categories', '/category'], bolt: false },
   { href: routes.request, label: 'Request a part', match: ['/request'], bolt: false },
-  { href: routes.jumpStart, label: 'Jump start', match: ['/jump-start'], bolt: true },
+  { href: routes.jumpStart, label: "Car won't start?", match: ['/jump-start'], bolt: true }, // garv, 7 Dec 2026: plainer than "Jump start" for a new visitor
 ];
 const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/'));
 ---
@@ -350,7 +350,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   /* ---- phone / tablet: fixed section row under the logo row ---- */
   .sub-nav {
     height: var(--subnav-h); flex-shrink: 0;
-    display: grid; grid-template-columns: 1fr 1.25fr 1fr;
+    display: grid; grid-template-columns: 0.85fr 1.15fr 1.4fr; /* the third link is the longest ("Car won't start?") */
     box-shadow: inset 0 1px 0 var(--line);
     background: #0b0b0c;
   }
@@ -365,6 +365,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   .sub-nav a + a::before {
     content: ''; position: absolute; left: 0; top: 13px; bottom: 13px; width: 1px; background: var(--line-strong);
   }
+  @media (max-width: 349.98px) { .sub-nav a { font-size: 13px; gap: 3px; letter-spacing: -0.2px; } }
   .sub-nav a:active { color: var(--text); }
   .sub-nav a[aria-current='page'] { color: var(--text); }
   .sub-nav a[aria-current='page']::after {
@@ -423,6 +424,11 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     }
     .desk-wa:hover { color: var(--wa-ink); background: var(--wa-hover); }
     .menu { display: none; }
+  }
+  /* 1180 to 1299: the three links run tighter so "Car won't start?" fits beside the Call and WhatsApp buttons */
+  @media (min-width: 1180px) and (max-width: 1299.98px) {
+    .site-header .desk-nav { margin-left: 8px; }
+    .site-header .desk-nav a { padding-inline: 9px; font-size: 13px; gap: 4px; }
   }
   /* 1180 and up: the section links sit inline in the logo row (they do not fit beside the buttons below that) */
   @media (min-width: 1180px) {

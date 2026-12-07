@@ -1,6 +1,6 @@
 ---
 /**
- * HOME: "Shop by car brand" shelf (garv, 6 Dec 2026, after autodecode.in: square badge tiles in a sideways row, see Rail.astro).
+ * HOME: "Find parts for your car" (garv, 7 Dec 2026: first section after the hero's three steps; was "Shop by car brand") shelf (garv, 6 Dec 2026, after autodecode.in: square badge tiles in a sideways row, see Rail.astro).
  * Earlier notes: "Shop by car" (first after the hero, then Shop by category, then Reviews; owner, 3 Dec 2026).
  * Head: the title, and beside it Make / Model / Show parts for people who know their model (after
  * Boodmo's "Search by vehicle"; no frame, no glow). Then the chrome maker badges with names and the
@@ -24,7 +24,7 @@ const homeFirst = home.map((h) => withBadge.find((m) => m.slug === h.slug)).filt
 const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))];
 ---
 {makes.length > 0 && (
-  <Rail id="fbc-h" title="Shop by" accent="car brand" href={routes.cars} linkText="All cars" per={[2.4, 4, 7]} label="car brands" class="fbc-sec"
+  <Rail id="fbc-h" title="Find parts for" accent="your car" href={routes.cars} linkText="All cars" per={[2.4, 4, 7]} label="car brands" class="fbc-sec"
     attrs={{ id: 'find-car', 'data-find-car': '', tabindex: '-1' }}>
     <form slot="extra" class="finder" action="/cars/go" method="get" data-fbc-form aria-label="Find parts by make and model">
       <label class="sr-only" for="fbc-make">Make</label>

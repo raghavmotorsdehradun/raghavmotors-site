@@ -1,7 +1,8 @@
 ---
 /**
- * The part request form, shared by /request (one part) and /order-service (personalised order
- * service: a parts list, chassis number, collect or deliver). Works without JS: a GET to its own
+ * The part request form on /request. Since 7 Dec 2026 (garv: one page for a part or a list) /request uses
+ * kind="order": one part or a whole list, optional chassis number, optional collect or deliver; /order-service
+ * redirects there. kind="request" (one part, no extras) is kept for reuse. Works without JS: a GET to its own
  * page that re-renders the preview and a ready wa.me link. src/scripts/request-form.ts drives it.
  */
 import Icon from '../Icon.astro';
@@ -53,7 +54,7 @@ const alts = altPhones(settings);
   data-kind={kind}
 >
   <div class="steps">
-    <FormStep n={1} title={order ? 'Your car and parts list' : 'Your car and part'} id="st-car">
+    <FormStep n={1} title={order ? 'Your car and parts' : 'Your car and part'} id="st-car">
       <div class="pair">
         <div class="field">
           <label class="field-label" for="make">Car make</label>
@@ -71,19 +72,19 @@ const alts = altPhones(settings);
       </div>
       {order && (
         <div class="field">
-          <label class="field-label" for="vin">Chassis number (VIN)</label>
+          <label class="field-label" for="vin">Chassis number <span class="opt-l">(optional)</span></label>
           <input id="vin" name="vin" class="input mono" value={f.vin} maxlength="20" placeholder="17 letters and numbers" autocomplete="off" autocapitalize="characters" spellcheck="false" />
         </div>
       )}
       <div class="field">
-        <label class="field-label" for="part">{order ? 'Your parts list' : 'Part you need'}</label>
-        <textarea id="part" name="part" class="input" rows={order ? 5 : 3} maxlength="600" placeholder={order ? 'e.g. Oil filter, air filter, front brake pads' : 'e.g. Front brake pads'} required aria-describedby="part-err">{f.part}</textarea>
-        <p id="part-err" class="err" role="alert" hidden>{order ? 'Write the parts you need.' : 'Tell us which part you need.'}</p>
+        <label class="field-label" for="part">{order ? 'Part or parts list' : 'Part you need'}</label>
+        <textarea id="part" name="part" class="input" rows={order ? 4 : 3} maxlength="600" placeholder={order ? 'e.g. Front brake pads, or your whole list' : 'e.g. Front brake pads'} required aria-describedby="part-err">{f.part}</textarea>
+        <p id="part-err" class="err" role="alert" hidden>Tell us which part you need.</p>
       </div>
       {order && (
         <fieldset class="get">
-          <legend class="field-label">How you want them</legend>
-          <label class="opt"><input type="radio" name="get" value="collect" checked={f.get !== 'deliver'} /><span>Collect from the shop</span></label>
+          <legend class="field-label">How you want them <span class="opt-l">(optional)</span></legend>
+          <label class="opt"><input type="radio" name="get" value="collect" checked={f.get === 'collect'} /><span>Collect from the shop</span></label>
           <label class="opt"><input type="radio" name="get" value="deliver" checked={f.get === 'deliver'} /><span>Deliver to me</span></label>
         </fieldset>
       )}
@@ -141,6 +142,7 @@ const alts = altPhones(settings);
   :global(html:not(.js) .fstep.you) :global(.enq-field:first-child) { grid-column: 1 / -1; }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .mono { font-family: var(--font-mono, ui-monospace, monospace); letter-spacing: 0.04em; text-transform: uppercase; }
+  .opt-l { color: var(--text-muted); font-weight: 400; }
   .get { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .get legend { grid-column: 1 / -1; padding: 0; margin-bottom: 8px; }
   .opt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 15px; color: var(--text-2); }

@@ -4,20 +4,16 @@
  * order, like send us your list, collect the part next day"). Words are garv's: luxury and imported car
  * parts on order; send your chassis number or your parts list; collect your parts the next day.
  * Never say where parts come from (owner rule).
- * The button opens /order-service#order (the order service page, built by the catalogue thread) once it exists;
- * until then it opens WhatsApp with a ready message.
+ * The button opens /request#order (one page for a part or a list since 7 Dec 2026).
  */
 import Icon from '../IconUse.astro';
 import { makeBadge } from '../../content/make-logos';
-import { waHref } from '../../lib/whatsapp';
+import { routes } from '../../lib/routes';
 import { telHref, displayPhone } from '../../lib/format';
 import type { ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings }
 const { settings: s } = Astro.props;
-const MESSAGE = 'Hi Raghav Motors, I need parts for my luxury car. Sending my chassis number / parts list:';
-// the personalised order service page (catalogue thread, routes.orderService) once it is on main
-const hasPage = Object.keys(import.meta.glob('../../pages/order-service*')).length > 0;
 const badges = ['mercedes-benz', 'bmw', 'audi'].map((slug) => ({ slug, b: makeBadge(slug) })).filter((x) => x.b);
 const steps = [
   { n: '01', t: 'Send your chassis no.', d: 'Or your parts list, or a photo of the old part.' },
@@ -39,9 +35,7 @@ const steps = [
       </div>
       <p class="lux-lede">Send your chassis number or your parts list. Collect your parts the next day.</p>
       <div class="lux-acts">
-        {hasPage
-          ? <a class="btn-primary" href="/order-service#order">Send your list <Icon name="arrow-right" size={18} /></a>
-          : <a class="btn-wa" href={waHref(s.whatsapp, MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-luxury"><span class="lg">Send your list on WhatsApp</span><span class="sm">WhatsApp your list</span></a>}
+        <a class="btn-primary" href={`${routes.request}#order`}>Send your list <Icon name="arrow-right" size={18} /></a>
         <a class="lux-call" href={telHref(s.phone)} data-tap="call" data-source="home-luxury"><Icon name="phone" size={18} /> Call {displayPhone(s.phone)}</a>
       </div>
     </div>

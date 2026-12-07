@@ -35,7 +35,7 @@ const cats = tree
 const listed = new Set(cats.map((c) => c.artSlug));
 const onOrder = ON_REQUEST.filter((c) => !listed.has(c.slug)).map((c) => ({
   name: c.name,
-  href: `${routes.orderService}?part=${encodeURIComponent(c.name)}#order`,
+  href: `${routes.request}?part=${encodeURIComponent(c.name)}#order`,
   count: null,
   artSlug: c.slug,
   types: c.types,
@@ -56,7 +56,7 @@ const onOrder = ON_REQUEST.filter((c) => !listed.has(c.slug)).map((c) => ({
   {onOrder.length > 0 && (
     <section class="wrap block more" aria-labelledby="h-more">
       <h2 id="h-more" class="t-section">More parts, on order</h2>
-      <p class="more-t">Not listed yet, but we can help. Send your list or chassis number and collect your parts the next day. <a href={routes.orderService}>How the order service works <span aria-hidden="true">→</span></a></p>
+      <p class="more-t">Not listed yet, but we can help. Send your list or chassis number and collect your parts the next day. <a href={`${routes.request}#how`}>How it works <span aria-hidden="true">→</span></a></p>
       <RangeGrid items={onOrder} label="More parts, on order" numbered={false} />
     </section>
   )}

@@ -12,6 +12,7 @@ import Chips, { type Chip } from '../catalogue/Chips.astro';
 import FilterSheet from '../catalogue/FilterSheet.astro';
 import FilterRail from './FilterRail.astro';
 import MyCar from '../car/MyCar.astro';
+import Icon from '../Icon.astro';
 import TypeRail, { type TypeStop } from '../catalogue/TypeRail.astro';
 import type { FilterSpec } from './FilterGroups.astro';
 
@@ -40,6 +41,9 @@ interface Props {
 }
 const { spec, action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, car, carClearHref, tabs = [], typeRail = [], typeTitle, heading, count, active } = Astro.props;
 const activeCount = active.length;
+// A long list with no car chosen asks for the car first (garv, 7 Dec 2026: 852 near-identical brake pads overwhelm a new visitor).
+const ASK_CAR_OVER = 50;
+const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
 ---
 {typeRail.length > 0
   ? <div class="wrap rail-top"><TypeRail items={typeRail} label="Type" /></div>
@@ -50,7 +54,7 @@ const activeCount = active.length;
   </div>
 </div>
 
-<div class="wrap mc"><MyCar wideOnly showAction /></div>
+<div class="wrap mc"><MyCar wideOnly showAction prompt={askCar ? `to see only the ones that fit, out of ${total!.toLocaleString('en-IN')} parts` : undefined} /></div>
 <div class="wrap listing">
   <FilterRail action={action} hidden={hidden} clearHref={clearHref} activeCount={activeCount} {...spec}>
     {typeRail.length > 0 && <TypeRail slot="top" items={typeRail} label="Type" variant="list" title={typeTitle} />}
@@ -66,6 +70,12 @@ const activeCount = active.length;
         </div>
       )}
     </div>
+    {askCar && (
+      <div class="carask">
+        <p class="carask-t"><b>{total!.toLocaleString('en-IN')} parts.</b> Pick your car to see only the ones that fit.</p>
+        <button type="button" class="btn-primary carask-b" data-car-change>Pick your car <Icon name="arrow-right" size={18} /></button>
+      </div>
+    )}
     <slot />
   </div>
 </div>
@@ -94,7 +104,16 @@ const activeCount = active.length;
   .clear { font-size: 14px; color: var(--text-2); text-underline-offset: 4px; min-height: var(--target); display: inline-flex; align-items: center; }
   .clear:hover { color: var(--accent); }
 
+  .carask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; padding: 14px 16px;
+    border: 1px solid var(--accent); background: var(--tint-lime), rgba(212, 245, 66, 0.03); }
+  .carask-t { margin: 0; flex: 1 1 220px; font-size: 16px; line-height: 1.35; color: var(--text); }
+  .carask-t b { font-weight: 600; color: var(--accent); font-variant-numeric: var(--num); }
+  .carask-b { flex: 0 0 auto; }
+  @media (max-width: 479.98px) { .carask-b { width: 100%; justify-content: center; } }
+
   @media (min-width: 1000px) {
+    /* desktop: the My car strip above the list asks instead (its prompt carries the count) */
+    .carask { display: none; }
     .lbar, .tabs, .rail-top { display: none; }
     .mc { padding-top: 32px; }
     .mc + .listing { padding-top: 24px; }

@@ -1,6 +1,6 @@
 ---
 /**
- * Home page section "Car guides": a scroll-snap row of featured articles (featured: true first, then the
+ * Home page section "Car guides": a scroll-snap row of three featured articles, no intro line (garv, 7 Dec 2026: smaller) (featured: true first, then the
  * newest), with a link to all guides. Every link opens the guides in a new tab (the shop page stays put).
  * Renders nothing when there are no articles yet. Styles are scoped here; the shop pages load nothing else.
  */
@@ -8,15 +8,12 @@ import Icon from '../Icon.astro';
 import { ARTICLE_TOPICS, featured, getArticles, heroSet, readingMinutes } from '../../lib/articles';
 import { routes } from '../../lib/routes';
 
-const picks = featured(await getArticles(), 5);
+const picks = featured(await getArticles(), 3);
 ---
 {picks.length > 0 && (
   <section class="gc wrap" data-reveal aria-labelledby="h-guides">
     <div class="sec-head">
-      <div>
-        <h2 id="h-guides" class="t-section">Car guides</h2>
-        <p class="gc-lede">Simple, practical guides on brakes, batteries, oil, cooling and more, written for Indian roads and the hills around Dehradun.</p>
-      </div>
+      <h2 id="h-guides" class="t-section">Car guides</h2>
       <a class="link-arrow gc-all" href={routes.articles.home()} target="_blank" rel="noopener">View all guides <Icon name="arrow-right" size={18} /></a>
     </div>
     <ul class="gc-row" role="list" tabindex="0" aria-label="Featured car guides">
@@ -26,7 +23,7 @@ const picks = featured(await getArticles(), 5);
           <li>
             <a class="gc-card" href={routes.articles.article(a.id)} target="_blank" rel="noopener">
               <span class="gc-img">
-                <img src={img.small} srcset={img.srcset} sizes="(min-width: 1024px) 300px, 72vw" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+                <img src={img.small} srcset={img.srcset} sizes="(min-width: 1024px) 440px, 58vw" width="1200" height="800" alt="" loading="lazy" decoding="async" />
               </span>
               <span class="gc-k">{ARTICLE_TOPICS[a.data.topic].name}</span>
               <span class="gc-t">{a.data.title}</span>
@@ -42,7 +39,6 @@ const picks = featured(await getArticles(), 5);
 
 <style>
   .gc { padding-top: var(--home-gap, 48px); content-visibility: auto; contain-intrinsic-size: auto 480px; }
-  .gc-lede { margin: 0; max-width: 46ch; color: var(--text-2); font-size: var(--t-body); line-height: 1.5; }
   .gc-all { display: none; }
   .gc-all-m { margin-top: 16px; }
   .gc-row {
@@ -51,12 +47,12 @@ const picks = featured(await getArticles(), 5);
     overscroll-behavior-x: contain; scrollbar-width: none;
   }
   .gc-row::-webkit-scrollbar { display: none; }
-  .gc-row li { flex: 0 0 72vw; max-width: 300px; scroll-snap-align: start; }
+  .gc-row li { flex: 0 0 58vw; max-width: 240px; scroll-snap-align: start; }
   .gc-card { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--text); }
   .gc-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--stage); border: 1px solid var(--line); }
   .gc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
   .gc-k { margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .gc-t { font-stretch: 88%; font-weight: 600; font-size: 19px; line-height: 1.2; text-wrap: balance; }
+  .gc-t { font-stretch: 88%; font-weight: 600; font-size: 17px; line-height: 1.2; text-wrap: balance; }
   .gc-m { font-size: var(--t-small); color: var(--text-muted); }
   @media (hover: hover) {
     .gc-card:hover .gc-img img { transform: scale(1.04); }
@@ -68,7 +64,8 @@ const picks = featured(await getArticles(), 5);
     .gc-all-m { display: none; }
   }
   @media (min-width: 1024px) {
-    .gc-row { overflow: visible; margin-inline: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+    .gc-row { overflow: visible; margin-inline: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .gc-img { aspect-ratio: 2 / 1; }
     .gc-row li { flex: none; max-width: none; }
     .gc-t { font-size: 18px; }
   }

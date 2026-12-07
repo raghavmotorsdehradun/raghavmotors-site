@@ -2,7 +2,7 @@
 /**
  * "Get the price on WhatsApp" pop-up: a bottom sheet on phones, a small dialog on laptops.
  * Rendered once on product pages (ContactBar). Hidden until src/scripts/lead-sheet.ts opens it from a
- * "Get price on WhatsApp" button. Everything in it is optional, and both buttons open WhatsApp:
+ * "Get price on WhatsApp" button. Everything in it is optional, and both buttons (equal size) open WhatsApp:
  * the page's WhatsApp link stays a plain link, so with JavaScript off the visitor still reaches WhatsApp.
  */
 import Icon from './Icon.astro';
@@ -29,7 +29,7 @@ import Icon from './Icon.astro';
       <a class="btn-wa lead-send" data-lead-send href="#" target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} stroke={1.8} /><span>Send and open WhatsApp</span>
       </a>
-      <a class="lead-skip" data-lead-skip href="#" target="_blank" rel="noopener">Skip, just open WhatsApp</a>
+      <a class="btn-ghost lead-skip" data-lead-skip href="#" target="_blank" rel="noopener">Just open WhatsApp</a>
     </form>
   </div>
 </div>
@@ -56,11 +56,8 @@ import Icon from './Icon.astro';
   .lead-form { display: grid; gap: 12px; }
   .lead-field { min-width: 0; }
   .lead-send { margin-top: 4px; }
-  .lead-skip {
-    display: flex; align-items: center; justify-content: center; min-height: var(--target);
-    color: var(--text-2); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-input);
-  }
-  .lead-skip:hover { color: var(--text); }
+  /* the skip is a full button, level with the send button (garv, 7 Dec 2026: nobody should feel the form is a must) */
+  .lead-skip { justify-content: center; width: 100%; }
   :global(html.lead-open) { overflow: hidden; }
   @media (min-width: 640px) {
     .lead { align-items: center; }

@@ -60,7 +60,7 @@ const facts = [
 const steps = [
   { title: 'Message us on WhatsApp', text: `Send your car's make, model and year, and the part you need. Or call ${phones}.` },
   { title: 'Send a photo of the old part', text: 'Not sure of the name? Send a photo on the request page.', href: routes.request, link: 'Request a part' },
-  { title: 'Send a parts list', text: 'Need several parts? Send the whole list in one go.', href: routes.orderService, link: 'Send your list' },
+  { title: 'Send a parts list', text: 'Need several parts? Send the whole list in one go.', href: `${routes.request}#order`, link: 'Send your list' },
 ];
 const faqs = [
   { q: `Do you send parts to ${town.name}?`, a: `Yes. We send parts to ${town.name} from our shop at ${address}. Tell us the part, your car and where it should go, and we sort out the delivery with you.` },

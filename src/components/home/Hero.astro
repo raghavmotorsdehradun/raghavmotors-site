@@ -37,6 +37,10 @@ const { settings: s, tree } = Astro.props;
 const street = s.address.split(',')[0]?.trim();
 // one quiet seasonal line (src/content/seasonal.ts), picked at render time; none when no entry matches
 const season = seasonalFor();
+// One clear line each (garv, 7 Dec 2026): the shop has fixed hours, and parts can be asked for at any time.
+// The hero no longer says "Shop closed now" beside "24x7": that read as a contradiction (the footer keeps the live line).
+const shopOpen = `Shop open ${s.hours_text.replace(/^Open\s+/i, '')}`;
+const anytime = 'For parts, call or WhatsApp us 24x7';
 
 // Where on the car each kind of part lives (drawing units), in priority order: the first
 // COMPACT_MAX that exist are shown on phones and tablets, up to six on wide screens.
@@ -91,10 +95,10 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     <h1 id="hero-title" class="t-hero">Car parts, <span class="nw">accessories</span> <span class="nw">and batteries.</span></h1>
     <p class="proof desk">Third-generation family shop on Rajpur Road. <a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google ({googleRating.count} reviews)</a></p>
     <div class="acts desk">
-      <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
-      <a class="link-arrow" href="#find-car">Shop by car <Icon name="arrow-right" size={18} /></a>
+      <a class="btn-primary" href="#find-car">Find parts for your car <Icon name="arrow-right" size={18} /></a>
+      <a class="link-arrow" href={routes.categories}>Browse categories <Icon name="arrow-right" size={18} /></a>
     </div>
-    <p class="hours desk"><span data-open-now>{s.hours_text}.</span><span>{s.supply_note}.</span></p>
+    <p class="hours desk"><span>{shopOpen}.</span><span>{anytime}.</span></p>
     {season && <p class:list={['season', 'desk']}>{season.text}{season.href && <> <a href={season.href}>{season.linkText ?? 'Have a look'} <Icon name="arrow-right" size={14} /></a></>}</p>}
   </div>
 
@@ -180,26 +184,22 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
 
   <div class="foot wrap">
     <div class="acts">
-      <a class="btn-primary" href={routes.categories}>Shop by category <Icon name="arrow-right" size={18} /></a>
-      <a class="link-arrow" href="#find-car">Shop by car <Icon name="arrow-right" size={18} /></a>
+      <a class="btn-primary" href="#find-car">Find parts for your car <Icon name="arrow-right" size={18} /></a>
+      <a class="link-arrow" href={routes.categories}>Browse categories <Icon name="arrow-right" size={18} /></a>
     </div>
     <p class="proof">Third-generation family shop on Rajpur Road. <a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google ({googleRating.count} reviews)</a></p>
-    <p class="hours"><span><span data-open-now>{s.hours_text}.</span> <a class="dir" href={mapsHref(s)} target="_blank" rel="noopener">Directions <Icon name="arrow-up-right" size={13} /></a></span><span>{s.supply_note}.</span></p>
+    <p class="hours"><span>{shopOpen}.</span><span>{anytime}.</span></p>
   </div>
 
   <!-- Desktop only (1024+): three shop facts along the foot of the hero, over the reflection,
        so the space under the words is not empty. Replaces the hours line in the copy there. -->
   <ul class="facts wrap" aria-label="At the shop">
-    <li><span class="fk">Shop hours<span class="fnow" data-open-tag></span></span><span class="fv">{s.hours_text.replace(/^Open\s+/i, '')}</span></li>
-    <li><span class="fk">Parts 24x7</span><span class="fv">{s.supply_note}</span></li>
+    <li><span class="fk">Shop hours</span><span class="fv">{s.hours_text.replace(/^Open\s+/i, '')}</span></li>
+    <li><span class="fk">Parts, 24x7</span><span class="fv">Call or WhatsApp us any time</span></li>
     <li><span class="fk">Delivery</span><span class="fv">{delivery.short.replace(/\.$/, '')}</span></li>
   </ul>
 </section>
 
-<script is:inline>
-  // "Open now, closes 8 PM" in India time: the shared rmOpenNow() (components/OpenNowScript.astro). Without JS the owner's hours line stays.
-  window.rmOpenNow && window.rmOpenNow();
-</script>
 
 <style>
   /*
@@ -267,11 +267,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* hours and the 24x7 line on one line, split by a lime dot; they wrap at the dot only if a phone is too narrow */
   .hours { font-size: var(--t-small); color: var(--text-2); display: flex; flex-wrap: wrap; column-gap: 10px; }
   .hours span { white-space: nowrap; }
-  .hours .is-open { color: var(--text); font-weight: 500; }
-  .fnow:not(:empty) { margin-left: 10px; padding: 0 6px; line-height: 1.5; border: 1px solid var(--line-strong); color: var(--text-2); }
-  .fnow.is-open { border-color: var(--accent); color: var(--accent); }
-  .hours .dir { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-weight: 600; text-decoration: none; margin-left: 10px; white-space: nowrap; }
-  .hours .dir:hover { text-decoration: underline; }
   .hours span + span::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); vertical-align: middle; margin: 0 10px 2px 0; }
   /* phones: the two lines never fit side by side, so stack them cleanly instead of leaving the dot as a stray bullet */
   @media (max-width: 519.98px) { .hours { flex-direction: column; } .hours span + span::before { display: none; } }

@@ -1,0 +1,44 @@
+---
+/**
+ * HOME: how buying works here, in three steps, straight under the hero (garv, 7 Dec 2026, after a
+ * first-time-visitor review: parts show no price and no cart, so the page must say what to do).
+ * Plain facts only: find the part, the price comes on WhatsApp (or a call), collect or delivery.
+ * Styles are global and prefixed .hiw (see llm.md, "Weight").
+ */
+const steps = [
+  { t: 'Find your part', d: 'By your car or by category.' },
+  { t: 'Get the price on WhatsApp', d: 'Or call the shop.' },
+  { t: 'Collect or get it delivered', d: 'From Rajpur Road, or we send it to you.' },
+];
+---
+<section class="hiw wrap" aria-labelledby="hiw-h">
+  <h2 id="hiw-h" class="sr-only">How it works</h2>
+  <ol class="hiw-list" role="list">
+    {steps.map((s, i) => (
+      <li class="hiw-step">
+        <span class="hiw-n" aria-hidden="true">{i + 1}</span>
+        <span class="hiw-b"><span class="hiw-t">{s.t}</span><span class="hiw-d">{s.d}</span></span>
+      </li>
+    ))}
+  </ol>
+</section>
+<style is:global>
+  .hiw { padding-top: 20px; }
+  .hiw-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .hiw-step { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .hiw-step + .hiw-step { border-top: var(--rule); }
+  .hiw-n { flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent);
+    color: var(--accent); font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 15px; font-weight: 600; }
+  .hiw-b { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .hiw-t { font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--text); }
+  .hiw-d { font-size: 14px; line-height: 1.35; color: var(--text-2); }
+  @media (min-width: 768px) {
+    .hiw { padding-top: 40px; }
+    .hiw-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hiw-step { padding: 22px 24px 22px 0; gap: 16px; }
+    .hiw-step + .hiw-step { border-top: 0; border-left: var(--rule); padding-left: 24px; }
+    .hiw-n { width: 40px; height: 40px; font-size: 17px; }
+    .hiw-t { font-size: 18px; }
+    .hiw-d { font-size: 15px; }
+  }
+</style>
