@@ -10,7 +10,7 @@ quickAnswer: "Fill the tank, charge the battery or connect a maintainer, inflate
 hero:
   src: /articles/img/car-not-used-for-long-1200.webp
   alt: "Car parked under a fitted protective cover"
-  credit: "Alexander Baranov from Montpellier, France"
+  credit: "Alexander Baranov"
   license: "CC BY 2.0"
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Covered_parked_car_on_Phuket_Island.jpg"
 tags: ["car storage", "parked car", "flat battery", "restarting"]

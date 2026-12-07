@@ -10,7 +10,7 @@ quickAnswer: "A silent horn is most often a blown fuse, then a bad relay, a fail
 hero:
   src: /articles/img/car-horn-not-working-1200.webp
   alt: "Pair of disc-type car horns mounted on a car's front frame"
-  credit: "Brian Snelson from Hockley, Essex, England"
+  credit: "Brian Snelson"
   license: "CC BY 2.0"
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Caterham_Roadsport_building_-_028_-_Horns_-_Flickr_-_exfordy.jpg"
 tags: ["horn not working", "horn relay", "horn fuse", "clock spring"]

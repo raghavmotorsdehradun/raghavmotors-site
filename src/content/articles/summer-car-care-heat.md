@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Heat attacks the battery, coolant, tyres and AC first. Before summer, get the battery tested, check the coolant level when cold, set tyre pressure to the manual figure, have the AC checked, and park in shade with a windscreen sunshade. Watch the temperature gauge on long climbs."
 hero:
   src: /articles/img/summer-car-care-heat-1200.webp
-  alt: "Illustration of a fitted car cover lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Sun blind drawn across a car's rear window to keep the cabin cool"
+  credit: "Yutaka Tsutano"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/23208360@N07/3929438559"
 tags: ["summer", "heat", "overheating", "AC"]
 shopCategories: ["coolant", "car-batteries", "cabin-filters", "car-covers"]
 shopLink: "/services/car-service"
@@ -56,6 +56,8 @@ This guide explains what heat does to each part of your car, what to check befor
 - **Oil and fluids:** Hot oil thins slightly and fluids carry heat away, so low levels increase overheating and wear.
 - **Rubber:** Belts and hoses crack and soften with heat.
 - **AC:** It has to work harder, and a weak system shows itself first.
+
+![Illustration of a fitted car cover lit on a dark stage](/articles/img/summer-car-care-heat-art-1200.webp "Drawing: Raghav Motors")
 
 ## What should you check before summer?
 

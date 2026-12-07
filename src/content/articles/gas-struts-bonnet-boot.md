@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Gas struts use pressurised nitrogen to hold up a bonnet or boot lid. Over several years the seals leak, the lid lifts slowly, sags or drops, and then it will not stay open at all. Replace both together with parts that match the original length and force, support the lid while you work, and never cut, heat or puncture a strut."
 hero:
   src: /articles/img/gas-struts-bonnet-boot-1200.webp
-  alt: "Illustration of a gas spring, a cylinder with a rod and end fittings, on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Pair of gas struts used to hold up a car bonnet or boot lid"
+  credit: "Public Domain Photos"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/28958738@N06/7007481933"
 tags: ["gas strut", "gas spring", "bonnet", "boot lid", "tailgate"]
 shopCategories: ["gas-springs"]
 related: ["suspension-parts-explained", "car-noises-guide", "car-maintenance-checklist"]
@@ -52,6 +52,8 @@ A gas strut is a sealed steel cylinder with a rod that slides in and out. Inside
 Natrad describes the same principle: the gas works like a spring that helps lift, lower and hold a heavy lid. The strut is fitted between the body and the lid, with a ball socket at each end.
 
 Some cars use a simple prop rod on the bonnet and gas struts on the boot or tailgate. Others have struts on both.
+
+![Illustration of a gas spring, a cylinder with a rod and end fittings, on a dark background](/articles/img/gas-struts-bonnet-boot-art-1200.webp "Drawing: Raghav Motors")
 
 ## How do gas struts fail?
 
