@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Thin white vapour that disappears as the engine warms up is usually condensation. Thick white smoke that lingers suggests coolant is burning. Blue or blue-grey smoke means engine oil is burning. Black smoke means too much fuel or too little air, and on a diesel a short puff under load can be normal. Smoke that persists needs a workshop check, and thick white smoke with a rising temperature gauge means stop."
 hero:
   src: /articles/img/exhaust-smoke-colours-1200.webp
-  alt: "Illustration of a diesel glow plug and a petrol spark plug side by side on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Smoke coming from a car's exhaust tailpipe"
+  credit: "Ruben de Rijcke"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Automobile_exhaust_gas.jpg"
 tags: ["exhaust smoke", "white smoke", "blue smoke", "black smoke", "engine burning oil", "head gasket"]
 shopCategories: ["engine-oil", "glow-plugs"]
 related: ["engine-burning-oil", "engine-overheating", "diesel-glow-plugs", "check-engine-light"]
@@ -56,6 +56,8 @@ This guide explains each colour, what normally causes it, and when it is a reaso
 | Grey | Oil burning, a breather fault or fluid being drawn in | Soon, have it checked |
 
 Kwik Fit, RAC and Auto Express broadly agree on these meanings, and all say persistent smoke deserves a professional check.
+
+![Illustration of a diesel glow plug and a petrol spark plug side by side on a dark background](/articles/img/exhaust-smoke-colours-art-1200.webp "Drawing: Raghav Motors")
 
 ## White smoke
 

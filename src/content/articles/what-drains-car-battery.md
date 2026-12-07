@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A healthy car draws only a trickle of current when parked, roughly 20 to 50 milliamps. Anything over about 100 milliamps can flatten a battery in a week or two, and sooner if the battery is weak. The usual causes are a light or module that never switches off, badly wired accessories such as dash cams and alarms, a failing battery, or a diode fault in the alternator."
 hero:
   src: /articles/img/what-drains-car-battery-1200.webp
-  alt: "Illustration of a car battery and wiring connector lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car interior roof light switched on"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Interior_of_a_car_showing_a_ceiling_light_and_a_rearview_mirror_in_low_light_conditions.jpg"
 tags: ["battery drain", "parasitic draw", "flat battery", "dash cam"]
 shopCategories: ["car-batteries", "relays-switches-fuses"]
 related: ["car-battery-life-signs", "car-battery-maintenance", "alternator-problems", "how-to-jump-start-car"]
@@ -61,6 +61,8 @@ Once the modules have gone to sleep (20 to 30 minutes after locking), a car typi
 | Flat soon after a new accessory | Within days of fitting | Dash cam, amplifier or alarm wired to constant power |
 | Battery tests fine, goes flat again | After recharge | Parasitic drain, not the battery |
 | Goes flat only sometimes | Random | Light or module that sometimes stays awake |
+
+![Illustration of a car battery and wiring connector lit on a dark stage](/articles/img/what-drains-car-battery-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a car battery to drain overnight?
 

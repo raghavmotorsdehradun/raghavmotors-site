@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Use the gearbox oil grade and API rating your owner's manual specifies, often a 75W or 80W grade with GL-4 for a synchromesh manual gearbox. GL-5 is not a safe substitute unless the maker approves it, and mixing types is best avoided. Follow the manual's change schedule, and have the level checked if you see leaks or the gears turn notchy."
 hero:
   src: /articles/img/manual-gearbox-oil-1200.webp
-  alt: "Illustration of a gear oil can on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Pail of gear oil for manual gearboxes"
+  credit: "Mj-bird"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Shell_GELCO_POWER_GEAR_(Gear_Oil).png"
 tags: ["gear oil", "manual transmission", "GL-4", "GL-5", "gearbox oil change"]
 shopCategories: ["gear-oil"]
 related: ["gear-shift-hard", "clutch-problems", "oil-leak-under-car", "atf-cvt-dct-fluids"]
@@ -50,6 +50,8 @@ This guide explains how to choose the right oil, what a proper change involves, 
 Castrol lists the jobs its manual transmission fluids are designed for: wear protection, synchroniser performance, resistance to oxidation and heat, and smooth shifting. A gearbox has gears under heavy load and synchroniser rings that match gear speeds. The oil has to protect the first without making the second slip.
 
 Not every gearbox uses the same fluid. Castrol's range includes oils for synchronised manual gearboxes, a universal oil for gearboxes and final drives that take GL-4 or GL-5, and a heavy-duty non-synchromesh type for trucks.
+
+![Illustration of a gear oil can on a dark background](/articles/img/manual-gearbox-oil-art-1200.webp "Drawing: Raghav Motors")
 
 ## How do you read the oil label?
 

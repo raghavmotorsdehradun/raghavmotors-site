@@ -12,7 +12,7 @@ const { product: p, settings, eager = false, chips = 2 } = Astro.props;
 const showBrand = !!p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase());
 ---
 <a class="card" href={routes.product(p.slug)}>
-  <PartImage image={p.thumb} eager={eager} />
+  <PartImage image={p.thumb} product={p} eager={eager} />
   <span class="facts">
     <span class="top">
       <span class="name">{p.name}</span>

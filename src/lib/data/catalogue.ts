@@ -137,6 +137,11 @@ function fitment(f: RawFit): Fitment {
   return { make: m.makeName, makeSlug: m.makeSlug, model: m.name, modelSlug: m.slug, yearFrom: f[1], yearTo: f[2], note: f[3] };
 }
 
+function kindOf(sub: CategoryRow): ProductSummary['kind'] {
+  const parent = sub.parent_id ? catById.get(sub.parent_id) : undefined;
+  return { slug: sub.slug, name: sub.name, parentSlug: parent?.slug ?? null };
+}
+
 function summary(p: P): ProductSummary {
   const r = p.r;
   const img = drawing(SUBS[r[4]]!.name);
@@ -159,6 +164,7 @@ function summary(p: P): ProductSummary {
     fitNote: r[11] === null ? null : (data.notes[r[11]] ?? null),
     packLabel: r[13],
     keySpec: keySpecOf(r[15]),
+    kind: kindOf(SUBS[r[4]]!),
   };
 }
 

@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A jerk between gears is the nature of an AMT to some degree, since a computer works the clutch and gear lever for you. A sudden change, such as harsh shifts, delayed response or a gearbox warning, usually means a software, sensor or actuator fault, or a worn clutch. Driving habits matter too: avoid holding the car on a slope with the accelerator, and book a scan if the warning stays on."
 hero:
   src: /articles/img/amt-problems-1200.webp
-  alt: "Illustration of a clutch cylinder with a fluid reservoir next to a sensor and a small connector, on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Automatic gear selector lever in a car centre console"
+  credit: "Hatsukari715"
+  license: "Public Domain"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Volkswagen_6Speed_DSG.JPG"
 tags: ["AMT", "AGS", "jerky gear shift", "clutch actuator", "transmission warning", "automatic car"]
 shopCategories: ["gear-oil", "clutch-cables-cylinders"]
 related: ["automatic-gearbox-types", "clutch-problems", "gear-shift-hard", "car-jerking-acceleration"]
@@ -59,6 +59,8 @@ Treat these as signs of a developing problem:
 | Burning smell | After long crawls or hill starts | Overheated or slipping clutch |
 | Wrong gear shown, or stuck in neutral | Random | Sensor or wiring fault |
 | Warning light or limp mode | Any time | Stored fault code |
+
+![Illustration of a clutch cylinder with a fluid reservoir next to a sensor and a small connector, on a dark background](/articles/img/amt-problems-art-1200.webp "Drawing: Raghav Motors")
 
 ## Common causes of AMT problems
 

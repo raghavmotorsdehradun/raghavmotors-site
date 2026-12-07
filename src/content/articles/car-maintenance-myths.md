@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Most car care myths are half true for older cars or for other countries. Modern engines need only a short warm-up, the tyre sidewall number is a maximum rather than a target, and premium fuel only helps if your manual asks for it. Your owner's manual is the best guide for oil intervals, fuel grade and tyre pressure."
 hero:
   src: /articles/img/car-maintenance-myths-1200.webp
-  alt: "Illustration of a spray bottle with a sponge beside a bottle and a tin of polish on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Mechanic's workbench with tools in a car workshop"
+  credit: "AJ  Yorio lightninghorse"
+  license: "CC0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_mechanic%27s_workbench_(Unsplash).jpg"
 tags: ["car care myths", "engine warm up", "oil change", "premium fuel", "nitrogen tyres", "tyre pressure"]
 shopCategories: ["engine-oil"]
 related: ["engine-oil-change-interval", "tyre-pressure-guide", "car-maintenance-checklist", "poor-fuel-mileage"]
@@ -57,6 +57,8 @@ This guide checks seven common ones against reliable sources. Most of the source
 | Nitrogen keeps tyres at pressure | Little practical benefit |
 | Air conditioning always costs more fuel than open windows | Partly true, depends on speed |
 | Servicing must wait for a warning | False, follow the schedule |
+
+![Illustration of a spray bottle with a sponge beside a bottle and a tin of polish on a dark background](/articles/img/car-maintenance-myths-art-1200.webp "Drawing: Raghav Motors")
 
 ## Myth 1: you must warm up the engine for several minutes
 

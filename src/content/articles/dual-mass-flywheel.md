@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A dual-mass flywheel is a two-part flywheel with springs that absorbs engine vibration before it reaches the gearbox. When it wears you may hear a rattle or clatter at idle, rumbling when changing gear, or feel a shudder when pulling away. It is a workshop job, and the clutch is usually replaced at the same time."
 hero:
   src: /articles/img/dual-mass-flywheel-1200.webp
-  alt: "Illustration of a clutch pressure plate and friction disc lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Sectioned dual-mass flywheel and clutch showing the springs inside"
+  credit: "Cschirp"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Zweimassenschwungrad_und_kupplung_aufgeschnitten.jpg"
 tags: ["dual mass flywheel", "DMF", "clutch", "diesel", "gear rattle", "vibration"]
 shopCategories: ["clutch-cables-cylinders"]
 related: ["clutch-problems", "engine-mounts-worn", "steering-wheel-vibration", "gear-shift-hard"]
@@ -48,6 +48,8 @@ This guide explains where you find one, the signs of wear, what causes it, wheth
 ## Which cars have a dual-mass flywheel?
 
 RAC says it is common in modern diesels and turbocharged petrol cars. Parkers explains why: turbocharged engines, diesels especially, produce more vibration, so the flywheel works harder. Some Indian manual cars have one, others use a simple solid flywheel, and cars with dual-clutch or CVT gearboxes are controlled electronically. Whether yours has one depends on the model and engine, so ask the workshop to confirm by part number, or check the manual and the parts catalogue.
+
+![Illustration of a clutch pressure plate and friction disc lit on a dark stage](/articles/img/dual-mass-flywheel-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the signs of a worn dual-mass flywheel?
 

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Use the oil type your owner's manual specifies, because some engines need fully synthetic and others are happy on semi-synthetic or mineral. Synthetic resists heat and cold better and suits turbo engines, hard use and hill driving. It does not let you ignore the maker's change interval."
 hero:
   src: /articles/img/synthetic-vs-mineral-oil-1200.webp
-  alt: "Illustration of a engine oil bottle lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Shop aisle stocked with engine oils in many grades and brands"
+  credit: "Pittigrilli"
+  license: "CC0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Motor_oil_for_cars_and_motorcycles_from_various_producers_in_German_hardware_store.jpg"
 tags: ["synthetic oil", "mineral oil", "semi-synthetic", "engine oil"]
 shopCategories: ["engine-oil", "oil-filters"]
 related: ["engine-oil-grades-explained", "engine-oil-change-interval", "fake-car-parts-spot", "check-engine-oil-level"]
@@ -59,6 +59,8 @@ All engine oil starts with a base oil, which is mixed with additives for cleanin
 - **Fully synthetic oil** uses base oil that is engineered chemically for uniform molecules and predictable behaviour.
 
 Because the terms are loose, the additive package and the approvals on the label matter as much as the word on the front. Always read the back label for the API or ACEA code and any maker approval.
+
+![Illustration of a engine oil bottle lit on a dark stage](/articles/img/synthetic-vs-mineral-oil-art-1200.webp "Drawing: Raghav Motors")
 
 ## How do the three types compare?
 

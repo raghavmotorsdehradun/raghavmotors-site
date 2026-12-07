@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "The steering rack turns your steering wheel movement into the sideways push that turns the front wheels. Warning signs are heavy or notchy steering, wandering at straight-ahead, knocks or grinding when turning, torn rubber boots and oily fluid around the rack. Several worn front-end parts feel the same, so have the car checked on a lift. Steering faults are safety-critical, so do not delay."
 hero:
   src: /articles/img/steering-rack-problems-1200.webp
-  alt: "Illustration of a steering rack with its two rubber boots, ball ends and fluid port on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Rack and pinion steering assembly under the front of a car on axle stands"
+  credit: "Ryan Frost"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/10666258@N07/2903004997"
 tags: ["steering rack", "rack and pinion", "power steering", "heavy steering", "steering knock"]
 shopCategories: ["steering-parts", "tie-rod-ends"]
 related: ["power-steering-problems", "tie-rod-ends-vs-ball-joints", "steering-wheel-vibration", "steering-pulls-one-side"]
@@ -52,6 +52,8 @@ Most cars sold in India use rack and pinion steering. A small gear (the pinion) 
 Power assistance is added on top. Older and many current cars use a hydraulic rack, with a pump driven by the engine and fluid pressure helping the bar move. Newer cars use electric power steering, where a motor does the assisting and there is no fluid. Check your owner's manual if you are not sure which type you have.
 
 Rubber boots cover both ends of the rack and keep dirt and water away from the moving parts. The rack is held to the body or subframe by rubber bushes.
+
+![Illustration of a steering rack with its two rubber boots, ball ends and fluid port on a dark background](/articles/img/steering-rack-problems-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the signs of a steering rack problem?
 

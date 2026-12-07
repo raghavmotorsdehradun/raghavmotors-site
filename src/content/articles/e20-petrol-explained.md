@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "E20 is petrol blended with 20 per cent ethanol. Government and carmaker statements say newer cars are built for it and older cars have shown no widespread damage, though some vehicles may lose a few per cent in mileage and some older ones may need rubber parts replaced during routine service. Check your fuel flap or owner's manual, and have an older car's fuel system inspected at service time."
 hero:
   src: /articles/img/e20-petrol-explained-1200.webp
-  alt: "Illustration of an inline fuel filter next to an additive bottle on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Fuel station pump dispensing ethanol-blended petrol"
+  credit: "Tony Webster"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:E-85_(85%25_Ethanol)_Gas_Station_Pump_for_Flex-Fuel_E85_Vehicles_(28822296738).jpg"
 tags: ["E20", "ethanol petrol", "fuel economy", "fuel system", "older cars"]
 shopCategories: ["fuel-filters", "additives-other-fluids"]
 related: ["fuel-filter-symptoms", "poor-fuel-mileage", "fuel-injector-cleaner", "car-not-used-for-long"]
@@ -53,6 +53,8 @@ This guide explains what E20 is, what official sources and carmakers say about i
 Ethanol is an alcohol made from plant sources, mixed into petrol. E10 has 10 per cent ethanol, E20 has 20 per cent. India's government promotes ethanol blending as a way to cut emissions. A PIB-hosted FAQ says E20 can reduce lifecycle carbon emissions by nearly 40 per cent, and gives its research octane number as about 108.5, against 84.4 for petrol. These are the government's figures, not independent tests.
 
 Autocar India reports that the nationwide rollout finished in 2025 and E20 is now the standard petrol grade. Availability of E10 at your pump may differ. We do not have an official source on that, so ask at the pump.
+
+![Illustration of an inline fuel filter next to an additive bottle on a dark background](/articles/img/e20-petrol-explained-art-1200.webp "Drawing: Raghav Motors")
 
 ## Is my car compatible?
 

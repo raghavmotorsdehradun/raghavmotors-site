@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "On a long descent, select a low gear before the slope steepens so the engine holds your speed, and use the brakes only in short, firm applications to trim it. Resting your foot on the pedal builds heat, which can cause brake fade or boil the brake fluid. If the pedal goes soft or the car stops slowing, ease off safely and let the brakes cool."
 hero:
   src: /articles/img/brakes-hill-descents-1200.webp
-  alt: "Illustration of a ventilated brake disc lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Cars on a winding hairpin bend of a hill road"
+  credit: "Yoxem (talk)"
+  license: "CC BY 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Hairpin_Turn_of_Dongshan_Road,_Sec._2_(2).JPG"
 tags: ["hill driving", "engine braking", "brake fade", "downhill"]
 shopCategories: ["brake-pads", "brake-fluid", "brake-discs"]
 related: ["brake-fluid-change", "brake-pads-wear-signs", "brake-pedal-soft-spongy", "brake-noise-causes"]
@@ -54,6 +54,8 @@ Brake fade is the loss of stopping power from too much heat. The driver manual o
 NAPA explains one reason. When the friction material gets very hot, it can release gas between the pad and the disc. That layer keeps them from gripping, so the pedal may feel firm while the car barely slows.
 
 A second danger is boiling brake fluid. Fluid is nearly incompressible, which is how it moves force to the wheels. If it boils, bubbles form that compress easily, and the pedal may sink with little braking effect. Fluid that has absorbed water boils at a lower temperature, so follow the change interval in your manual.
+
+![Illustration of a ventilated brake disc lit on a dark stage](/articles/img/brakes-hill-descents-art-1200.webp "Drawing: Raghav Motors")
 
 ## What is engine braking?
 

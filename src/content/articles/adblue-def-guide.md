@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "AdBlue is a 32.5 per cent urea solution in water that a diesel car injects into its exhaust to cut nitrogen oxides. It has its own tank, separate from the fuel tank, and you top it up when the low-level warning appears. Use only automotive-grade fluid that meets your carmaker's specification, and never pour it into the diesel tank."
 hero:
   src: /articles/img/adblue-def-guide-1200.webp
-  alt: "Illustration of a blue fluid can and a pink bottle on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Passenger car being filled from an AdBlue pump at a fuel station"
+  credit: "Alexander Noé"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Passenger_car_using_an_AdBlue_pump.jpg"
 tags: ["AdBlue", "DEF", "diesel exhaust fluid", "SCR", "BS6 diesel", "urea"]
 shopCategories: ["additives-other-fluids"]
 related: ["bs6-cars-explained", "dpf-diesel-particulate-filter", "poor-fuel-mileage", "diesel-vs-petrol-engine-oil"]
@@ -55,6 +55,8 @@ AdBlue is the trade name for diesel exhaust fluid (DEF). Per BASF, it is a high-
 The car injects it into the exhaust of an SCR (Selective Catalytic Reduction) system. There it releases ammonia, which reacts with nitrogen oxides on a catalyst and turns them into nitrogen and water, according to BASF.
 
 It is not a fuel additive, and it does not make the engine more powerful. It simply helps the exhaust meet BS6 limits. Autocar India notes that Phase 2 of BS6, from April 2023, pushed most new diesel cars to adopt SCR with an AdBlue tank.
+
+![Illustration of a blue fluid can and a pink bottle on a dark background](/articles/img/adblue-def-guide-art-1200.webp "Drawing: Raghav Motors")
 
 ## Does your car need it?
 

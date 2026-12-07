@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A genuine part comes in the carmaker's own box and branding. OE or OES parts are made by the supplier that built the original part, often sold in the supplier's box. Aftermarket parts are made by other companies, and quality ranges from excellent to poor. The brand, the part number match and a proper bill matter more than the label alone."
 hero:
   src: /articles/img/genuine-vs-aftermarket-parts-1200.webp
-  alt: "Illustration of a set of brake pads and oil filter lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Boxed genuine replacement oil filter element"
+  credit: "Hugo-90"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/32109282@N00/4582464080"
 tags: ["genuine parts", "OEM", "OES", "aftermarket"]
 shopCategories: ["brake-pads", "oil-filters", "air-filters", "spark-plugs"]
 shopLink: "/request"
@@ -52,6 +52,8 @@ This guide explains what genuine, OEM, OES and aftermarket mean, how to compare 
 ## What is a genuine part?
 
 A genuine part is sold under the carmaker's own brand, in its packaging, with the carmaker's part number. The carmaker did not necessarily manufacture it. Usually a supplier makes it to the carmaker's specification, and it goes into the carmaker's box. It is the closest you can get to the part your car was built with, and it normally comes with the carmaker's backing.
+
+![Illustration of a set of brake pads and oil filter lit on a dark stage](/articles/img/genuine-vs-aftermarket-parts-art-1200.webp "Drawing: Raghav Motors")
 
 ## What do OEM and OES mean?
 

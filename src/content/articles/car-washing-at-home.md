@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Wash in shade on a cool panel. Rinse off loose dirt first, wash from the roof down with a soft mitt and proper car shampoo, use two buckets so grit stays out of the clean water, rinse well and dry with a microfibre towel. Never use dish soap or a dry cloth on dusty paint."
 hero:
   src: /articles/img/car-washing-at-home-1200.webp
-  alt: "Illustration of a car polish and wax lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Washing a car with a hose on a home driveway"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_washing_activity_at_a_residential_driveway.jpg"
 tags: ["car wash", "two bucket method", "swirl marks", "microfibre"]
 shopCategories: ["cleaners-polish", "gadgets-tools", "car-covers"]
 related: ["car-paint-protection", "car-cleaning-products", "car-interior-cleaning", "car-covers-buying"]
@@ -57,6 +57,8 @@ This guide explains what you need, the order to wash in, how to dry the car, and
 - Ammonia-free glass cleaner and a clean cloth for windows.
 
 A grit guard, a plastic grid that sits at the bottom of the rinse bucket, traps dirt below it and helps keep the mitt clean. It is optional.
+
+![Illustration of a car polish and wax lit on a dark stage](/articles/img/car-washing-at-home-art-1200.webp "Drawing: Raghav Motors")
 
 ## When and where should you wash?
 

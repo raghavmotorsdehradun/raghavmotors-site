@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A silent horn is most often a blown fuse, then a bad relay, a failed horn unit, or a wiring fault. Check the horn fuse first, then swap the relay with an identical one, and listen for a click when you press the horn. If the airbag light is on or steering wheel buttons also fail, the clock spring or switch needs a workshop."
 hero:
   src: /articles/img/car-horn-not-working-1200.webp
-  alt: "Illustration of a car horn lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Pair of disc-type car horns mounted on a car's front frame"
+  credit: "Brian Snelson"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Caterham_Roadsport_building_-_028_-_Horns_-_Flickr_-_exfordy.jpg"
 tags: ["horn not working", "horn relay", "horn fuse", "clock spring"]
 shopCategories: ["horns", "relays-switches-fuses"]
 related: ["fuses-and-relays", "headlight-not-working", "power-window-not-working", "dashboard-warning-lights"]
@@ -55,6 +55,8 @@ This guide explains the likely causes in order, how to check the fuse, relay and
 | Works only when the wheel is in certain positions | While turning | Worn clock spring |
 | Horn dead and airbag light on | Always | Clock spring fault |
 | Horn sounds on its own | Randomly | Stuck switch or relay |
+
+![Illustration of a car horn lit on a dark stage](/articles/img/car-horn-not-working-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a horn to fail?
 

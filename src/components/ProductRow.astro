@@ -13,7 +13,7 @@ const fits = p.isUniversal ? GENERAL_FIT : fitSummary(p.fitments, { show: 3 });
 const showBrand = !!p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase());
 ---
 <a class="row" href={routes.product(p.slug)}>
-  <PartImage image={p.thumb} eager={eager} class="thumb" />
+  <PartImage image={p.thumb} product={p} eager={eager} class="thumb" />
   <span class="body">
     <span class="name">{p.name}</span>
     {showBrand && <span class="meta mono">{p.brand}</span>}

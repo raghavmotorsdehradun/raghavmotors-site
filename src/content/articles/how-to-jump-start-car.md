@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Connect red to the flat battery's positive, red to the helper battery's positive, black to the helper battery's negative, and the last black clamp to bare metal on the stalled car's engine, away from its battery. Start the helper car, wait a few minutes, start the stalled car, then remove the clamps in reverse order. Drive for at least 20 to 30 minutes afterwards."
 hero:
   src: /articles/img/how-to-jump-start-car-1200.webp
-  alt: "Illustration of a car battery and portable air pump lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Two cars parked nose to nose with bonnets open for a jump start"
+  credit: "Longhair"
+  license: "CC BY 2.5"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Jump_starting.jpg"
 tags: ["jump start", "jumper cables", "dead battery", "roadside help"]
 shopCategories: ["car-batteries", "gadgets-tools"]
 shopLink: "/jump-start"
@@ -54,6 +54,8 @@ This guide explains what you need, the exact clamp order, the mistakes to avoid 
 - A second car with a healthy battery of the same 12-volt system, or a portable jump starter
 - Gloves and eye protection
 - Your owner's manual, which may show a particular order or a special jump point
+
+![Illustration of a car battery and portable air pump lit on a dark stage](/articles/img/how-to-jump-start-car-art-1200.webp "Drawing: Raghav Motors")
 
 ## What should you check before you start?
 

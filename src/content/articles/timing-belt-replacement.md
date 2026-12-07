@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A timing belt keeps the valves and pistons in step and must be replaced at the distance or age in your manual, often together with the water pump. A timing chain usually lasts much longer but its tensioners and guides can wear. If a belt snaps on an interference engine, the valves can be bent and the engine badly damaged."
 hero:
   src: /articles/img/timing-belt-replacement-1200.webp
-  alt: "Illustration of a belt and pulley lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Mechanic fitting a new toothed timing belt on a car engine"
+  credit: "Petar Milošević"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Replacing_a_timing_belt.jpg"
 tags: ["timing belt", "timing chain", "interference engine", "water pump"]
 shopCategories: ["fan-drive-belts", "coolant"]
 related: ["water-pump-failure", "drive-belt-squeal", "engine-overheating", "car-maintenance-checklist"]
@@ -58,6 +58,8 @@ This guide explains how to tell which one your car has, when each should be repl
 | Replacement | Scheduled maintenance item | Only when worn or noisy |
 
 Belts and chains are not interchangeable, and some newer belts run in oil. NAPA notes that belts are quieter, while chains typically last longer.
+
+![Illustration of a belt and pulley lit on a dark stage](/articles/img/timing-belt-replacement-art-1200.webp "Drawing: Raghav Motors")
 
 ## How do you know which one your car has?
 

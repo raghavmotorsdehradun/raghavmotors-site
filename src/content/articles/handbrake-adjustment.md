@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A handbrake that travels too far or lets the car roll usually has a stretched or seized cable, worn rear shoes or pads, or needs adjusting. Count the clicks and compare them with your manual. The right number of clicks differs from car to car. If adjusting does not fix it, or the car still moves when pushed, take it to a workshop."
 hero:
   src: /articles/img/handbrake-adjustment-1200.webp
-  alt: "Illustration of a brake hose and cable lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Handbrake lever between the front seats of a car"
+  credit: "Wikimedia Commons contributor"
+  license: "CC BY-SA 2.5"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:P997_carrera_s_alu_handbremsehebel_P1010086.JPG"
 tags: ["handbrake", "parking brake", "handbrake cable", "rear brakes"]
 shopCategories: ["brake-hoses-cables", "brake-shoes", "brake-pads"]
 related: ["drum-brakes-shoes", "brake-pads-wear-signs", "brake-pedal-soft-spongy", "brake-noise-causes"]
@@ -50,6 +50,8 @@ This guide explains why a handbrake stops holding, how to test it safely, how th
 ## How does a handbrake work?
 
 When you pull the lever, cables transfer the force to the rear brakes. On cars with rear drums, the cable pulls a lever inside the drum that spreads the two shoes against the drum. On cars with rear discs, each caliper has a small mechanical lever that pushes the piston and pad onto the disc. A nut or bolt near the lever sets the cable tension.
+
+![Illustration of a brake hose and cable lit on a dark stage](/articles/img/handbrake-adjustment-art-1200.webp "Drawing: Raghav Motors")
 
 ## Signs your handbrake needs attention
 

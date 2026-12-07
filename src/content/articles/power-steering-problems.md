@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A whine or groan when you turn, a damp pump or a puddle of reddish fluid points to a hydraulic system short of fluid, with a leak or a slipping belt. Sudden heavy steering with a warning light on a newer car points to the electric system, which needs a diagnostic check. Heavy steering is a control risk, so slow down and get it checked."
 hero:
   src: /articles/img/power-steering-problems-1200.webp
-  alt: "Illustration of a steering part lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Steering wheel and dashboard of a car seen from the driver's door"
+  credit: "Expandinglight5"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:1989_Pontiac_Grand_Prix_SE_Steering_Wheel.jpg"
 tags: ["power steering", "steering fluid", "electric power steering", "EPS warning light", "heavy steering"]
 shopCategories: ["steering-parts", "fan-drive-belts", "additives-other-fluids"]
 related: ["drive-belt-squeal", "steering-pulls-one-side", "dashboard-warning-lights", "battery-warning-light"]
@@ -59,6 +59,8 @@ This guide explains how to tell which system your car has, what each sign means,
 | Maintenance | Fluid and belt checks | No fluid, but sensors and wiring can need checks |
 
 Royal Sundaram notes that a hydraulic pump places a constant load of about 2 to 3 horsepower on the engine, which is one reason makers moved to electric systems.
+
+![Illustration of a steering part lit on a dark stage](/articles/img/power-steering-problems-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the signs of power steering trouble?
 

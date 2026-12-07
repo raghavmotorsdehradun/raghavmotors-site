@@ -131,7 +131,7 @@ for (const x of services) {
       {featured.map((p) => (
         <li>
           <a class="feat" href={routes.product(p.slug)}>
-            <span class="f-photo"><PartImage image={p.thumb} /></span>
+            <span class="f-photo"><PartImage image={p.thumb} product={p} /></span>
             <span class="f-body">
               {p.brand && <span class="brand">{p.brand}</span>}
               <span class="fname">{p.name}</span>

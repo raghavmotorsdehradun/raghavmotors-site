@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A repair estimate should list the work, each part with its part number and make, the labour, and any consumables and taxes. Ask for it in writing, ask the workshop to call you before doing anything extra, and ask for the old parts back. Vague lines such as 'check noise' or 'miscellaneous' are worth clarifying before you sign."
 hero:
   src: /articles/img/workshop-estimate-explained-1200.webp
-  alt: "Illustration of a small tyre inflator with a pressure dial and a coiled hose on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car with its bonnet open being repaired in a workshop"
+  credit: "Nenad Stojkovic"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Peugeot_205_cabrio_with_open_hood_in_auto_repair_shop.jpg"
 tags: ["workshop estimate", "repair bill", "labour charges", "GST", "old parts", "genuine parts"]
 shopCategories: []
 related: ["genuine-vs-aftermarket-parts", "find-right-part-number", "fake-car-parts-spot", "car-service-schedule-explained"]
@@ -59,6 +59,8 @@ AAA recommends insisting on a written estimate even where the law does not requi
 | Consumables | Oil, grease, cleaners, sealant, small fasteners | Is this included in labour or listed separately? |
 | Diagnostic or inspection | Time spent finding the fault | Is it adjusted if you go ahead with the repair? |
 | Taxes | GST | Is the workshop GST-registered, and is GST shown line by line? |
+
+![Illustration of a small tyre inflator with a pressure dial and a coiled hose on a dark background](/articles/img/workshop-estimate-explained-art-1200.webp "Drawing: Raghav Motors")
 
 ## Parts: part numbers and quality
 
