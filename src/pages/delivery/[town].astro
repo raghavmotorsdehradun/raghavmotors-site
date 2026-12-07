@@ -1,0 +1,241 @@
+---
+/**
+ * /delivery/<town>: one page per place parts are sent to (owner approved town pages, 7 Dec 2026).
+ * Same clean head and numbered panels as /delivery and the service pages: 01 how to order, 02 the
+ * shared Ask us panel; then what the shop has (categories, bestsellers, popular makes, brands),
+ * pointers for workshops, batteries and jump start, the other places in the same group, and an FAQ.
+ * Places and groups come from content/towns.ts (derived from delivery in content/shop.ts). No
+ * delivery times, charges or couriers: none are known. Never says parts are sourced from anywhere.
+ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import FormStep from '../../components/enquiry/FormStep.astro';
+import AskPanel from '../../components/services/AskPanel.astro';
+import Faq from '../../components/seo/Faq.astro';
+import BestsellerRail from '../../components/towns/BestsellerRail.astro';
+import { getData } from '../../lib/data';
+import { routes } from '../../lib/routes';
+import { altPhones, displayPhone, shortAddress } from '../../lib/format';
+import { breadcrumbSchema } from '../../components/seo/schema';
+import { clip } from '../../components/seo/meta';
+import { faqPage } from '../../content/seo-copy';
+import { delivery, jumpStart, rangeLine } from '../../content/shop';
+import { townBySlug, siblingsOf } from '../../content/towns';
+
+const town = townBySlug(Astro.params.town);
+if (!town) return Astro.rewrite('/404');
+
+const data = getData();
+const [settings, tree, makes, counts, bestsellers] = await Promise.all([
+  data.getSettings(),
+  data.getCategoryTree(),
+  data.getMakes(),
+  data.getCarPartCounts(),
+  data.getBestsellers(8),
+]);
+const here = routes.deliveryTown(town.slug);
+const address = shortAddress(settings);
+const phone = displayPhone(settings.phone);
+const phoneList = [settings.phone, ...altPhones(settings)].map((p) => displayPhone(p));
+const phones = phoneList.length > 1 ? `${phoneList.slice(0, -1).join(', ')} or ${phoneList[phoneList.length - 1]}` : phone;
+const siblings = siblingsOf(town);
+
+// Bestsellers: a real photo only (the same rule as the home shelf), the shop's own list first.
+const shelf = data.mode === 'sample' ? bestsellers : bestsellers.filter((p) => p.thumb && !p.thumb.src.startsWith('/sample/'));
+// Popular makes: the ones with the most listed parts, same source as /cars.
+const topMakes = makes
+  .map((m, i) => ({ m, n: counts.makes.get(m.id) ?? 0, i }))
+  .filter((x) => x.m.models.length > 0 && x.n > 0)
+  .sort((a, b) => b.n - a.n || a.i - b.i)
+  .slice(0, 8)
+  .map((x) => x.m);
+
+const title = `Car parts in ${town.name}, sent from Dehradun`;
+const description = clip(`Car parts sent to ${town.name} from the Raghav Motors shop on Rajpur Road, Dehradun. ${town.geo ?? ''} Tell us the part and your car on WhatsApp ${phone}.`);
+const facts = [
+  { value: 'Sent from Dehradun', icon: 'pin' },
+  { value: 'Order on WhatsApp', icon: 'phone' },
+  { value: settings.hours_text.replace(/^Open /, '').replace(/,.*$/, ''), icon: 'clock' },
+] as const;
+const steps = [
+  { title: 'Message us on WhatsApp', text: `Send your car's make, model and year, and the part you need. Or call ${phones}.` },
+  { title: 'Send a photo of the old part', text: 'Not sure of the name? Send a photo on the request page.', href: routes.request, link: 'Request a part' },
+  { title: 'Send a parts list', text: 'Need several parts? Send the whole list in one go.', href: routes.orderService, link: 'Send your list' },
+];
+const faqs = [
+  { q: `Do you send parts to ${town.name}?`, a: `Yes. We send parts to ${town.name} from our shop at ${address}. ${town.geo ? town.geo + ' ' : ''}Tell us the part, your car and where it should go, and we sort out the delivery with you.` },
+  { q: `How do I order parts for ${town.name}?`, a: `Message us on WhatsApp at ${phone} with your car's make, model and year and the part you need, or call ${phones}. You can also send a photo of the old part or a parts list. We check the part and sort out the delivery with you.` },
+  { q: 'Which brands do you keep?', a: `${rangeLine} See the brands page for the full list, or ask us about a brand you want.` },
+  { q: 'Can I send a photo of the part?', a: `Yes. Send a photo of the old part on WhatsApp or on the request page, with your car's make, model and year, and we will tell you if we have it.` },
+];
+const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make, model, year):`;
+---
+<Base settings={settings} title={title} description={description} path={here}
+  jsonLd={[
+    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Delivery', path: routes.delivery }, { name: town.name, path: here }]),
+    faqPage(faqs),
+  ]}>
+  <div class="town-page">
+    <div class="wrap head">
+      <h1 class="t-page">Car parts sent to {town.name}</h1>
+      <p class="lead">We send car parts to {town.name} from our shop at {address}.{town.geo ? ` ${town.geo}` : ''} Tell us the part, your car and where it should go. We check the part and sort out the delivery with you.</p>
+      <ul class="facts" role="list">
+        {facts.map((x) => <li class="fact"><span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span></li>)}
+      </ul>
+    </div>
+
+    <div class="wrap">
+      <div class="grid" data-enter>
+        <FormStep n={1} title="How to order" id="st-order">
+          <ol class="steps" role="list">
+            {steps.map((s, i) => (
+              <li>
+                <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}{s.href && <> <a class="link-arrow" href={s.href}>{s.link} <Icon name="arrow-right" size={14} /></a></>}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </FormStep>
+        <div class="side">
+          <AskPanel settings={settings} message={wa} />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap what" aria-labelledby="h-what">
+    <div class="what-head">
+      <h2 id="h-what" class="t-section">What you can get</h2>
+      <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={16} /></a>
+    </div>
+    {tree.length > 0 && (
+      <ul class="chips" role="list">
+        {tree.map((c) => <li><a class="chip" href={routes.category(c.slug)}>{c.name}<Icon name="arrow-right" size={14} /></a></li>)}
+      </ul>
+    )}
+  </section>
+
+  <BestsellerRail items={shelf} id="h-town-feat" />
+
+  <section class="wrap what" aria-labelledby="h-cars">
+    <div class="what-head">
+      <h2 id="h-cars" class="t-section">Parts for your car</h2>
+      <a class="link-arrow" href={routes.cars}>All makes <Icon name="arrow-right" size={16} /></a>
+    </div>
+    {topMakes.length > 0 && (
+      <ul class="chips" role="list">
+        {topMakes.map((m) => <li><a class="chip" href={routes.make(m.slug)}>{m.name}<Icon name="arrow-right" size={14} /></a></li>)}
+        <li><a class="chip" href={routes.brands}>Browse by brand<Icon name="arrow-right" size={14} /></a></li>
+      </ul>
+    )}
+    <p class="note">{rangeLine}</p>
+  </section>
+
+  <section class="wrap also" aria-label={`More for ${town.name}`}>
+    <ul class="notes" role="list">
+      <li>
+        <h3>Workshops and taxi operators</h3>
+        <p>Running a workshop or a fleet in {town.name}? Send one parts list for the day.</p>
+        <a class="link-arrow" href={routes.workshops}>For workshops <Icon name="arrow-right" size={16} /></a>
+      </li>
+      <li>
+        <h3>Car batteries</h3>
+        <p>Amaron, Exide, Bosch and more. Ask us which battery your car needs.</p>
+        <a class="link-arrow" href={routes.carBattery}>Car batteries <Icon name="arrow-right" size={16} /></a>
+      </li>
+      <li>
+        <h3>Jump start</h3>
+        <p>Jump start help is in Dehradun only ({jumpStart.coverage}). For {town.name}, parts are sent.</p>
+        <a class="link-arrow" href={routes.jumpStart}>About jump start <Icon name="arrow-right" size={16} /></a>
+      </li>
+    </ul>
+  </section>
+
+  <Faq items={faqs} split="1.15fr 1fr" />
+
+  <section class="wrap places" aria-labelledby="h-places">
+    <h2 id="h-places" class="eyebrow">{siblings.length ? `Also sent to ${town.phrase}` : 'Delivery'}</h2>
+    <ul class="pills" role="list">
+      {siblings.map((t) => <li><a href={routes.deliveryTown(t.slug)}>{t.name}</a></li>)}
+      <li><a class="all" href={routes.delivery}>All places we send parts to <Icon name="arrow-right" size={14} /></a></li>
+    </ul>
+    <p class="note">{delivery.localText} {delivery.otherText}</p>
+  </section>
+</Base>
+<style>
+  .town-page {
+    background:
+      radial-gradient(60% 420px at 100% 0%, rgba(212, 245, 66, 0.07), transparent 70%),
+      radial-gradient(50% 360px at 0% 0%, rgba(242, 240, 235, 0.04), transparent 70%);
+    padding-bottom: 8px;
+  }
+  .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
+  .head h1 { margin: 0; }
+  .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
+  .fact > * {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
+    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap;
+    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
+  }
+  .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
+
+  .grid { display: grid; gap: 14px; padding-block: 20px 8px; }
+  .side { min-width: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+  .n { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); padding-top: 3px; }
+  .steps h3 { margin: 0; font-size: 17px; color: var(--text); }
+  .steps p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .steps .link-arrow { white-space: nowrap; }
+
+  .what { padding-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .what-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .what-head h2 { margin: 0; }
+  .what-head a { white-space: nowrap; flex-shrink: 0; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none;
+    background: var(--grad-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) {
+    .chip:hover { border-color: var(--accent); }
+    .chip:hover :global(svg) { color: var(--accent); transform: translateX(2px); }
+  }
+  .note { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+  .also { padding-top: 40px; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .notes li { background: var(--surface-1); padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .notes h3 { margin: 0; font-size: 17px; color: var(--text); }
+  .notes p { margin: 0 0 4px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+  .places { padding-top: 40px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 14px; }
+  .places h2 { margin: 0; }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills a {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; font-size: 14px; color: var(--text); text-decoration: none;
+    border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(242, 240, 235, 0.03);
+  }
+  .pills a.all { color: var(--accent); border-color: var(--accent-line); }
+  @media (hover: hover) { .pills a:hover { border-color: var(--accent); } }
+
+  @media (min-width: 768px) {
+    .what, .also { padding-top: 56px; }
+    .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .head { padding-block: 36px 0; gap: 14px; }
+    .lead { font-size: 18px; }
+    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 28px 8px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
+    .places { padding-bottom: 72px; }
+  }
+</style>

@@ -40,3 +40,11 @@ Astro components for the public site (and the guides section). Top-level files h
 - `product/`: product page parts. See product/llm.md.
 - `seo/`: JSON-LD, FAQ, meta helpers. See seo/llm.md.
 - `services/`: service tiles, photo, icon, ask panel. See services/llm.md.
+- `towns/BestsellerRail.astro`: bestseller shelf (home Rail + framed card) used by the delivery town pages.
+
+## Added 7 Dec 2026 (home weight, open now)
+- `IconUse.astro`: same props as `Icon.astro`, but a `<use href="#ic-<name>">` of a sprite symbol; for icons that repeat many times on a page (home). Registers the name in `Astro.locals.__icons`; `IconSprite.astro` (rendered by `Footer.astro`, after the page content) writes the symbols once. Needs the footer, so only use it inside `Base` pages. Style is the zero-specificity `svg.ic` rule. Do not use above the fold (the symbols arrive with the footer).
+- `icon-paths.ts`: the icon path map (moved out of `Icon.astro`; add new icons here). `camera` added.
+- `OpenNowScript.astro`: head script defining `window.rmOpenNow()`, the one place that decides "Open now, closes 8 PM" / "Closed now, opens 10 AM" (India time, `shopHours`). Callers: Hero (right after its markup) and Footer's status row. Hooks `[data-open-now]`, `[data-open-tag]`.
+- `Footer.astro`: slim status row on every page except home (the hero has it): dot + live line + `supply_note` (existing copy). Static hours text without JS. The old hours line under the address is gone (the row replaces it).
+

@@ -9,7 +9,14 @@ Developer and build helper scripts. Only `check-assets.mjs` and `subset-fonts.py
 - `shoot.cjs`: screenshot and audit helper. For each page in `PAGES` (default only `/`) at 360x800 and 1440x900 it saves full-page PNGs and reports horizontal overflow, the lowest text-contrast pairs and console errors; home also gets scroll shots, a reduced-motion pass, search overlay and phone menu. Env: `PW` (playwright path), `BASE`, `OUT`, `PAGES` (default just `/`). Uses pre-installed Chromium; never run `playwright install`.
 - `sample-art.py`: generates the SAMPLE product drawings in `public/sample/` (SVG on a grey stage), stand-ins used by `PartImage.astro`/`NoPhoto` when a product has no photo.
 - `test-overlay.mjs`: tests for `src/lib/data/overlay-merge.ts` against the real bundled catalogue. Run `node --experimental-strip-types scripts/test-overlay.mjs`.
+- `test-swr.mjs`: unit tests of `src/lib/cache/swr.ts` (stale-while-revalidate decision, refresh guard). Run `node --experimental-strip-types scripts/test-swr.mjs`.
+- `test-swr-e2e.mjs`: end-to-end cache checks against a LOCAL `wrangler dev --var RM_CACHE_TEST:1` of the built Worker (header block of the file has the exact steps). Never point it at the live site.
+- `warm-cache.mjs`: optional post-deploy warm-up. `node scripts/warm-cache.mjs <site url> [--n 150] [--rps 2] [--dry-run]`: reads the sitemaps, requests the most important URLs slowly with User-Agent `raghavmotors-cache-warmer/1.0`, stops on any 403/429. Warms only the Cloudflare location nearest to where it runs (docs/caching.md).
 - `local-backend.sh`: starts, stops, resets and smoke-tests a local Supabase-shaped backend, see local-backend/llm.md. Sources `supabase/tests/lib/pgcluster.sh`.
+
+- `seo-audit.mjs`: `node scripts/seo-audit.mjs <base-url> [--limit N] [--concurrency N] [--json file]`. Fetches every product page in `/sitemap-parts.xml` (read-only) and reports duplicate titles, descriptions and H1s, long titles, short descriptions, and thin pages (no photo, fitment or specs, from the page's own JSON-LD). Keep the concurrency low on a shared server.
+- `indexnow.mjs`: `node scripts/indexnow.mjs https://<domain> [/path ...] [--send]`. Dry run unless `--send`. Same key as `seo/indexnow.mjs` (one key file in `public/`). Checklist in `docs/seo-submit.md`.
+- `stamp-catalogue-date.mjs`: writes the last commit date of `catalogue.gen.json` into `src/lib/seo/catalogue-date.ts` (sitemap lastmod). Run after the catalogue is rebuilt and committed.
 
 ## Gotchas and rules
 - Generated outputs (`public/fonts`, `public/og-default.png`, `public/sample`, `public/cat-art`) are committed; regenerate with these scripts rather than editing by hand.

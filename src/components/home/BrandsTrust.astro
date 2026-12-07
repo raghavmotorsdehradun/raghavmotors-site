@@ -30,26 +30,26 @@ const known = new Set(brands.map((b) => b.slug));
   </Rail>
 )}
 
-<style>
-  .b-tile {
+<style is:global>
+  .bt-sec .b-tile {
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
     aspect-ratio: 1 / 1.05; padding: 12px 12px 14px;
     background: radial-gradient(70% 55% at 50% 40%, rgba(242, 240, 235, 0.07), transparent 72%), var(--surface-1) var(--grad-panel);
     border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; text-align: center;
     transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
-  .b-stage { --h: 36px; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
-  .b-stage img {
+  .bt-sec .b-stage { --h: 36px; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .bt-sec .b-stage img {
     height: calc(var(--h) * var(--s)); width: auto; max-width: 88%; object-fit: contain;
     transform: translateY(calc(var(--dy) * var(--h) * var(--s)));
     filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65));
     color: transparent; transition: transform var(--dur) var(--ease-out);
   }
-  .b-name { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+  .bt-sec .b-name { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
   @media (hover: hover) {
-    a.b-tile:hover { border-color: var(--accent-line); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
-    a.b-tile:hover .b-name { color: var(--accent); }
+    .bt-sec a.b-tile:hover { border-color: var(--accent-line); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .bt-sec a.b-tile:hover .b-name { color: var(--accent); }
   }
-  @media (prefers-reduced-motion: reduce) { a.b-tile:hover { transform: none; } }
-  @media (min-width: 768px) { .b-stage { --h: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .bt-sec a.b-tile:hover { transform: none; } }
+  @media (min-width: 768px) { .bt-sec .b-stage { --h: 40px; } }
 </style>

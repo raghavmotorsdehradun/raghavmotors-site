@@ -21,3 +21,9 @@ Sections of the home page (`src/pages/index.astro`) plus the geometry used by th
 - Facts shown here come only from `content/shop.ts`, `content/reviews.ts` and the data layer. Never invent numbers or claims.
 - Scroll effects: transform/opacity only, nothing under `prefers-reduced-motion`; hero static frame must still read well without JS.
 - `reveal.ts` skips `[data-hero]`, `[data-df]`, `[data-band]`, `[data-feat]`, dialogs and `[data-no-reveal]`.
+
+## Added 7 Dec 2026
+- Weight: `GoogleReviews`, `Rail`, `FindByCar`, `BrandsTrust` and `pages/index.astro` use `<style is:global>` with every selector prefixed by a root (`.grv`, `.rail`, `.fbc-sec`, `.bt-sec`, `main`) instead of scoped styles, which removed about 1,200 `data-astro-cid-*` attributes (about 25 KB). New class names must be prefixed the same way and stay unique inside that root. The review stars and Google "G" in the cards are CSS masks/backgrounds (`.c-stars`, `.g-ico`), not SVG; the "Read more" buttons are created by `scripts/reviews-row.ts` only on clamped cards.
+- Home icons use `IconUse` (see components/llm.md); the hero keeps inline `Icon`.
+- "Send a photo of your part" (camera icon, `btn-ghost`) sits beside "Request a part" in the "Can't find your part" block and links to `/request#photos` (`id="photos"` on `enquiry/PhotoPicker.astro`).
+

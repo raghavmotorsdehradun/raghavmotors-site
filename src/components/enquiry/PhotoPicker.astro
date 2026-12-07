@@ -6,7 +6,7 @@
 interface Props { max?: number }
 const { max = 5 } = Astro.props;
 ---
-<div class="photos" data-photo-picker>
+<div class="photos" id="photos" data-photo-picker>
   <p class="field-label" id="photos-label">Photos of the old part <span class="opt">(optional, up to {max})</span></p>
   <p class="nojs-note">You can add photos of the part in WhatsApp.</p>
   <div class="js-only photos-js">
@@ -21,7 +21,7 @@ const { max = 5 } = Astro.props;
   </div>
 </div>
 <style>
-  .photos { display: flex; flex-direction: column; }
+  .photos { display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
   .opt { color: var(--text-muted); }
   .nojs-note { margin: 0; font-size: var(--t-small); color: var(--text-muted); }
   :global(html.js) .nojs-note { display: none; }

@@ -42,6 +42,7 @@ const description = clip(`${c.lead} ${settings.hours_text}. Call or WhatsApp ${d
 const parts = [
   ...cats.map((x) => ({ href: routes.category(x.slug), label: x.name })),
   ...brandLinks.map((b) => ({ href: routes.brand(b.slug), label: `${b.name} batteries` })),
+  ...(c.slug === 'battery-replacement' ? [{ href: routes.carBattery, label: 'Find a battery for your car' }] : []),
 ];
 const facts = [
   { label: 'Where', value: 'Rajpur Road', icon: 'pin' },

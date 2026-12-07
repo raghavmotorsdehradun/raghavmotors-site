@@ -1,0 +1,35 @@
+---
+/**
+ * Same props and same look as Icon.astro, but the drawing is a <use> of a sprite symbol instead of a copy
+ * of the paths. Used where an icon repeats many times on one page (home: about 45 arrows and pins), which
+ * saved about 12 KB of HTML. The first use of a name on a page registers it; IconSprite.astro (in the
+ * footer, so after all the page content) writes the symbols once. Presentation (no fill, current colour,
+ * square caps) is the zero-specificity `svg.ic` rule below; a non-default `stroke` is an inline style.
+ * Use Icon.astro for one-off icons and in the header; this needs the footer to render (every Base page).
+ */
+import type { IconName } from './icon-paths';
+interface Props {
+  name: IconName;
+  size?: number;
+  stroke?: number;
+  class?: string;
+  label?: string;
+}
+const { name, size = 20, stroke = 1.6, class: cls, label } = Astro.props;
+const used = ((Astro.locals as Record<string, unknown>).__icons ??= new Set<string>()) as Set<string>;
+used.add(name);
+---
+<svg
+  class:list={['ic', cls]}
+  width={size}
+  height={size}
+  style={stroke === 1.6 ? undefined : `stroke-width:${stroke}`}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+><use href={`#ic-${name}`} /></svg>
+
+<style is:global>
+  :where(svg.ic) { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+</style>

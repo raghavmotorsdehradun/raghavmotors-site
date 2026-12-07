@@ -1,0 +1,20 @@
+---
+/**
+ * The one place that decides "Open now, closes 8 PM" / "Closed now, opens 10 AM" (India time, hours from
+ * shopHours in content/shop.ts). Pages are edge-cached, so it runs in the browser. Inline and in the head so
+ * it exists before the page body; each spot calls `rmOpenNow()` right after its own markup (home hero,
+ * footer), so the text is final before first paint. Without JS the static hours text stays.
+ * Hooks: [data-open-now] (whole line, toggles .is-open), [data-open-tag] (short "Open now" / "Closed now").
+ * Used by: layouts/Base.astro. Callers: components/home/Hero.astro, components/Footer.astro.
+ */
+import { shopHours } from '../content/shop';
+---
+<script is:inline define:vars={{ h: shopHours }}>
+  window.rmOpenNow = function () {
+    var mins = (Math.floor(Date.now() / 60000) + 330) % 1440;
+    var open = mins >= h.open * 60 && mins < h.close * 60;
+    var line = open ? 'Open now, closes ' + h.closeText + '.' : 'Closed now, opens ' + h.openText + '.';
+    document.querySelectorAll('[data-open-now]').forEach(function (el) { el.textContent = line; el.classList.toggle('is-open', open); });
+    document.querySelectorAll('[data-open-tag]').forEach(function (el) { el.textContent = open ? 'Open now' : 'Closed now'; el.classList.toggle('is-open', open); });
+  };
+</script>

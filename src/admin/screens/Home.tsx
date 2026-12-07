@@ -66,6 +66,7 @@ export function Home({ newLeads }: { newLeads: number | null }) {
         {queue ? <a class="a-btn is-big" href="#/photos"><Icon name="camera" size={20} />Add photos ({queue.toLocaleString('en-IN')} to go)</a> : null}
         <a class="a-btn is-big" href="#/bestsellers"><Icon name="star" size={20} />Edit bestsellers</a>
         <a class="a-btn is-big" href="#/asked"><Icon name="trend" size={20} />Most asked</a>
+        <a class="a-btn is-big" href="#/sources"><Icon name="pin" size={20} />Where enquiries come from</a>
       </div>
 
       {FollowUps && <FollowUps />}

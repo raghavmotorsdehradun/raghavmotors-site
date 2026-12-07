@@ -6,6 +6,7 @@ export function MoreScreen({ email, onSignOut }: { email: string; onSignOut: () 
   const items: { href: string; label: string; hint: string; icon: IconName; ext?: boolean }[] = [
     { href: '#/low', label: 'Running low', hint: 'Counted parts that need restocking', icon: 'low' },
     { href: '#/asked', label: 'Most asked', hint: 'What customers ask about most', icon: 'trend' },
+    { href: '#/sources', label: 'Where enquiries come from', hint: 'Which pages and buttons bring WhatsApp and calls', icon: 'pin' },
     { href: '#/photos', label: 'Photo queue', hint: 'Take photos for products that have none', icon: 'camera' },
     { href: '#/replies', label: 'Saved replies', hint: 'Ready WhatsApp messages for leads', icon: 'reply' },
     { href: '#/categories', label: 'Categories', hint: 'Add, rename, hide and reorder', icon: 'grid' },

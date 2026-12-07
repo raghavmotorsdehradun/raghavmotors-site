@@ -212,6 +212,11 @@ export interface DataSource {
    */
   getCarPartCounts(): Promise<CarPartCounts>;
   /**
+   * Per model id, top-level category id -> live parts linked to that model (memoised, one pass).
+   * Optional: a source without it simply adds no model + category URLs to the cars sitemap.
+   */
+  getModelCategoryCounts?(): Promise<Map<string, Record<string, number>>>;
+  /**
    * The one car model a search names ("swift brake pads" -> Swift's model id), so the site can
    * remember it as the visitor's car. Null when no model or several are named. Optional: a source
    * without a query parser leaves it out and search simply does not remember the car.

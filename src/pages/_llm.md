@@ -60,3 +60,8 @@ Each holds route files only; details of the routes are above and in each folder'
 - `img/`: [img/_llm.md](img/_llm.md)
 - `part/`: [part/_llm.md](part/_llm.md)
 - `services/`: [services/_llm.md](services/_llm.md)
+- `delivery/[town].astro`: `/delivery/<town>`, one page per place in `content/towns.ts` (unknown slug rewrites to 404). Uses `components/towns/BestsellerRail.astro`. `/delivery` lists the towns as links.
+
+- `car-battery.astro`: `/car-battery`, the battery finder (H1, grouped car select as a GET to `/cars/go?car=make/model&category=<battery slug>`, battery brands linking to `/brands/<slug>?category=`, 8 batteries mixed by brand, jump start pointer, `AskPanel`, FAQ). Copy in `content/seo-copy.ts` `carBatteryCopy`. Battery category found by slug regex /batter/ in the tree.
+
+- `/` also has a "Send a photo of your part" button linking to `/request#photos`.

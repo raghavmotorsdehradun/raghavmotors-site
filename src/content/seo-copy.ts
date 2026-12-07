@@ -6,7 +6,7 @@
  * (src/lib/data/catalogue.gen.json) has products of that brand in that category; re-check
  * when the catalogue changes. Keyed by category slug (top categories and key types).
  */
-import { delivery, rangeLine, services } from './shop';
+import { delivery, rangeLine, services, jumpStart } from './shop';
 
 export interface Faq { q: string; a: string }
 export interface CategoryCopy { intro: string; faqs: Faq[] }
@@ -269,3 +269,24 @@ export function faqPage(items: readonly Faq[]): Record<string, unknown> {
     mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 }
+
+/**
+ * /car-battery copy (battery finder page). Only confirmed facts, all from shop.ts: the shop changes the
+ * battery for you (mostly Amaron, Exide or Bosch, other brands on request), jump start help 24x7 anywhere
+ * in Dehradun, the jump-start team can test the battery and fit a new one on the spot, delivery.
+ * No prices, no fitting-is-free claim, no times, no warranty promise.
+ */
+export const carBatteryCopy = {
+  title: 'Car battery in Dehradun: Amaron, Exide, Bosch',
+  description: 'Car battery in Dehradun, fitted for you at Raghav Motors, Rajpur Road. Mostly Amaron, Exide and Bosch, other brands on request. Pick your car.',
+  h1: 'Car battery in Dehradun',
+  lead: 'Pick your car to see the batteries listed for it. We change the battery for you.',
+  faqs: [
+    { q: 'Which car battery fits my car?', a: `It depends on the car and its engine. Pick your car on this page to see the batteries listed for it. ${ask}` },
+    { q: 'Which battery brands do you have?', a: 'Mostly Amaron, Exide and Bosch, and other brands on request. Tell us if you want a particular brand, or send your car and we will help you pick.' },
+    { q: 'Can you fit the new battery?', a: `Yes. ${batteryService.text}` },
+    { q: 'My car will not start. Can you help?', a: `Yes. ${jumpStart.pointer} The jump-start team can test the battery and fit a new one on the spot. Call or WhatsApp the shop and tell us where you are.` },
+    deliver('car batteries'),
+    { q: 'How do I get the price?', a: 'Prices are not listed online. Send your car make, model and year on WhatsApp, or call the shop.' },
+  ] as Faq[],
+};

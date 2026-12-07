@@ -11,9 +11,10 @@ Project documents (markdown only, no code). Some are written for the project lea
 - `frontend-packages-r2.md`: frontend review round 2 (dark theme): research on dark car-maker sites, the design system (values live in `src/styles/tokens.css`), content sources, builder rules, package list and state after the foundation.
 - `go-to-market.md`: plan for the family (written 3 Dec 2026; points to `gtm/growth-plan.md`): ground rules, what the site is for, launch checklist, Google Business Profile, Justdial, Instagram and Facebook, WhatsApp, workshops, partnerships, measuring without analytics, 30/60/90 days.
 
-- `caching.md`: free-plan limits and how the site stays inside them: what is cached where (browser, Cloudflare, Worker, Supabase), the build guard `scripts/check-assets.mjs`, budget table (reviewed 7 Dec 2026).
+- `caching.md`: free-plan limits and how the site stays inside them: what is cached where (browser, Cloudflare, Worker, Supabase), the build guard `scripts/check-assets.mjs`, budget table (reviewed 7 Dec 2026). Also: what a cold page hit costs, the stale-while-revalidate design across site versions (one edge entry per URL, never stale across a deploy), and the optional `scripts/warm-cache.mjs` warm-up.
 - `security.md`: pre-launch security review (7 Dec 2026): what was checked and found sound, findings and fixes (see migration `20261207000200_security_hardening.sql`), what stays open.
 - `seo-launch.md`: launch-day SEO and AI search additions: why Bing matters (ChatGPT search, Copilot), IndexNow (`scripts/seo/indexnow.mjs`, key file in `public/`), steps after the real domain serves with `PUBLIC_INDEXABLE=true`. Google steps live outside the repo.
+- `seo-submit.md`: owner checklist for Google Search Console, Bing Webmaster Tools, Apple Business Connect and IndexNow after a release.
 - `gtm/growth-plan.md`: growth plan to triple revenue (7 Dec 2026): rules, targets, trade and hill-town engines, selling habits, repeat buying. Builds on `go-to-market.md`.
 
 ## Subfolders

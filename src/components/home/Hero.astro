@@ -27,7 +27,7 @@ import Icon from '../Icon.astro';
 import { CAR_LINES, KNOCKOUT, SPANNER, REAR_WHEEL, FRONT_WHEEL } from './car-geometry';
 import { routes } from '../../lib/routes';
 import { mapsHref } from '../../lib/format';
-import { delivery, shopHours } from '../../content/shop';
+import { delivery } from '../../content/shop';
 import { googleRating } from '../../content/reviews';
 import { seasonalFor } from '../../content/seasonal';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
@@ -196,14 +196,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   </ul>
 </section>
 
-<script define:vars={{ h: shopHours }}>
-  // "Open now, closes 8 PM" in India time (pages are cached, so this runs in the browser).
-  // Without JS the owner's hours line stays.
-  const mins = (Math.floor(Date.now() / 60000) + 330) % 1440;
-  const open = mins >= h.open * 60 && mins < h.close * 60;
-  const line = open ? `Open now, closes ${h.closeText}.` : `Closed now, opens ${h.openText}.`;
-  document.querySelectorAll('[data-open-now]').forEach((el) => { el.textContent = line; el.classList.toggle('is-open', open); });
-  document.querySelectorAll('[data-open-tag]').forEach((el) => { el.textContent = open ? 'Open now' : 'Closed now'; el.classList.toggle('is-open', open); });
+<script is:inline>
+  // "Open now, closes 8 PM" in India time: the shared rmOpenNow() (components/OpenNowScript.astro). Without JS the owner's hours line stays.
+  window.rmOpenNow && window.rmOpenNow();
 </script>
 
 <style>

@@ -12,7 +12,7 @@
  * 1 Dec 2026). With prefers-reduced-motion (or no JS) it is a plain swipeable row.
  * Script: src/scripts/reviews-row.ts.
  */
-import Icon from '../Icon.astro';
+import Icon from '../IconUse.astro';
 import { googleRating, justdial, writeReview, ratingLine, mixedReviews } from '../../content/reviews';
 
 interface Props {
@@ -36,7 +36,6 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   <section class:list={['grv', variant === 'compact' && 'is-compact', large && 'is-large']} data-reveal={variant === 'band' ? '' : undefined} aria-labelledby="h-grv">
     <svg class="grv-sprite" width="0" height="0" aria-hidden="true" focusable="false">
       <symbol id="grv-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z"/></symbol>
-      <symbol id="grv-stars5" viewBox="0 0 124 24"><use href="#grv-star" x="0" width="24" height="24" /><use href="#grv-star" x="25" width="24" height="24" /><use href="#grv-star" x="50" width="24" height="24" /><use href="#grv-star" x="75" width="24" height="24" /><use href="#grv-star" x="100" width="24" height="24" /></symbol>
       <symbol id="grv-g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
     </svg>
     {large ? (
@@ -112,16 +111,13 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
               </span>
               {r.source === 'justdial'
                 ? <span class="c-src"><span class="jd-logo is-sm" aria-hidden="true">Jd</span>Justdial</span>
-                : <span class="c-src"><svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#grv-g" /></svg>Google</span>}
+                : <span class="c-src"><span class="g-ico" aria-hidden="true"></span>Google</span>}
             </div>
             <div class="c-rate">
-              <span class="c-stars" role="img" aria-label={`5 out of 5 stars on ${r.source === 'justdial' ? 'Justdial' : 'Google'}`}>
-                <svg width="78" height="15" viewBox="0 0 124 24" aria-hidden="true"><use href="#grv-stars5" /></svg>
-              </span>
+              <span class="c-stars" role="img" aria-label={`5 out of 5 stars on ${r.source === 'justdial' ? 'Justdial' : 'Google'}`}></span>
               {r.when && <span class="c-when">{r.when}</span>}
             </div>
             <blockquote class="c-text" data-clamp><p>{r.quote}</p></blockquote>
-            <button type="button" class="c-more" data-more data-name={r.name} hidden aria-expanded="false" aria-label={`Read more of ${r.name}'s review`}>Read more</button>
           </li>
         ))}
       </ul>
@@ -134,145 +130,149 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   import '../../scripts/reviews-row';
 </script>
 
-<style>
+<style is:global>
   .grv { margin-top: var(--section-gap); padding-block: 48px 40px; background:
       radial-gradient(120% 80% at 15% 0%, rgba(212, 245, 66, 0.07), transparent 60%), var(--surface-1);
     border-top: var(--rule); border-bottom: var(--rule); }
-  .grv-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-  .grv-title { margin: 0; font-size: var(--t-h3, 22px); font-weight: 600; color: var(--text); line-height: 1.1; }
-  .grv-scores { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 16px 28px; width: 100%; }
-  .grv-score { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-  .grv-brand { display: inline-flex; align-items: center; gap: 8px; }
-  .grv-src { font-size: var(--t-small); font-weight: 600; color: var(--text); letter-spacing: 0; }
-  .grv-line { display: flex; align-items: center; gap: 10px; }
-  .grv-num { font-size: 30px; font-weight: 500; letter-spacing: -0.5px; line-height: 1; color: var(--text); }
-  .grv-meta { display: flex; flex-direction: column; gap: 4px; }
-  .grv-count { font-size: 13px; color: var(--text-2); font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+  .grv .grv-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .grv .grv-title { margin: 0; font-size: var(--t-h3, 22px); font-weight: 600; color: var(--text); line-height: 1.1; }
+  .grv .grv-scores { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 16px 28px; width: 100%; }
+  .grv .grv-score { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+  .grv .grv-brand { display: inline-flex; align-items: center; gap: 8px; }
+  .grv .grv-src { font-size: var(--t-small); font-weight: 600; color: var(--text); letter-spacing: 0; }
+  .grv .grv-line { display: flex; align-items: center; gap: 10px; }
+  .grv .grv-num { font-size: 30px; font-weight: 500; letter-spacing: -0.5px; line-height: 1; color: var(--text); }
+  .grv .grv-meta { display: flex; flex-direction: column; gap: 4px; }
+  .grv .grv-count { font-size: 13px; color: var(--text-2); font-weight: 400; letter-spacing: 0; white-space: nowrap; }
   /* Justdial mark: a plain "Jd" tile in Justdial orange, same footprint as the Google "G" */
-  .jd-logo { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px;
+  .grv .jd-logo { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px;
     background: #ff6e00; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: -0.2px; line-height: 1; }
-  .jd-logo.is-sm { width: 14px; height: 14px; border-radius: 3px; font-size: 7.5px; }
+  .grv .jd-logo.is-sm { width: 14px; height: 14px; border-radius: 3px; font-size: 7.5px; }
 
   /* rating stars: grey base with a yellow fill clipped to the rating */
-  .grv-stars { position: relative; display: inline-block; line-height: 0; }
+  .grv .grv-stars { position: relative; display: inline-block; line-height: 0; }
   /* one star and one Google "G" drawn once, reused with <use> (was ~1,000 SVG nodes on home) */
-  .grv-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .grv-stars svg { display: inline-block; margin-right: 1px; width: 14px; height: 14px; }
-  .st-base svg { fill: var(--line-strong); }
-  .st-fill { position: absolute; inset: 0; width: var(--fill); overflow: hidden; white-space: nowrap; }
-  .st-fill svg { fill: #fbbc04; }
+  .grv .grv-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .grv .grv-stars svg { display: inline-block; margin-right: 1px; width: 14px; height: 14px; }
+  .grv .st-base svg { fill: var(--line-strong); }
+  .grv .st-fill { position: absolute; inset: 0; width: var(--fill); overflow: hidden; white-space: nowrap; }
+  .grv .st-fill svg { fill: #fbbc04; }
 
-  .grv-links { display: contents; }
+  .grv .grv-links { display: contents; }
   /* home (large): a section head like the others (title left, one link right on the same line),
      then the two scores as one quiet line of links (owner, 3 Dec 2026) */
-  .lh-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-  .lh-write { display: none; }
-  .lh-scores { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
-  .lh-score { display: inline-flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--text); text-decoration: none; }
-  .lh-num { font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -0.4px; }
-  .lh-meta { font-size: var(--t-small); color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
-  .lh-score :global(.lh-go) { color: var(--text-muted); }
-  .lh-score:hover .lh-meta { text-decoration-color: var(--accent); }
-  .lh-score:hover :global(.lh-go) { color: var(--accent); }
-  .lh .grv-stars svg { width: 15px; height: 15px; }
-  .grv-link.grv-write { color: var(--text-2); margin-top: -14px; }
-  .grv-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); color: var(--text);
+  .grv .lh-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .grv .lh-write { display: none; }
+  .grv .lh-scores { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
+  .grv .lh-score { display: inline-flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--text); text-decoration: none; }
+  .grv .lh-num { font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -0.4px; }
+  .grv .lh-meta { font-size: var(--t-small); color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
+  .grv .lh-score .lh-go { color: var(--text-muted); }
+  .grv .lh-score:hover .lh-meta { text-decoration-color: var(--accent); }
+  .grv .lh-score:hover .lh-go { color: var(--accent); }
+  .grv .lh .grv-stars svg { width: 15px; height: 15px; }
+  .grv .grv-link.grv-write { color: var(--text-2); margin-top: -14px; }
+  .grv .grv-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); color: var(--text);
     text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 5px; font-size: 14px; line-height: 1.35; margin-top: -6px; }
-  .grv-link:hover { text-decoration-color: var(--accent); }
+  .grv .grv-link:hover { text-decoration-color: var(--accent); }
   @media (max-width: 767px) {
-    .grv-link { display: block; padding-block: 6px; }
-    .grv-link :global(svg) { display: inline; vertical-align: -3px; }
+    .grv .grv-link { display: block; padding-block: 6px; }
+    .grv .grv-link svg { display: inline; vertical-align: -3px; }
   }
 
   /* the row: native scroller held inside the page container (owner: no running past the gutters) */
-  .grv-row { --grv-fade: 20px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  .grv .grv-row { --grv-fade: 20px; margin-top: 28px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     scroll-padding-inline: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline-offset: -2px; }
-  .grv-row::-webkit-scrollbar { display: none; }
+  .grv .grv-row::-webkit-scrollbar { display: none; }
   /* ticker mode (set by the script; not with reduced motion): transform-driven, edges fade out */
-  .grv-row.is-ticker { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab;
+  .grv .grv-row.is-ticker { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--grv-fade), #000 calc(100% - var(--grv-fade)), transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0, #000 var(--grv-fade), #000 calc(100% - var(--grv-fade)), transparent 100%); }
-  .grv-row.is-ticker .grv-list { will-change: transform; }
-  .grv-row.is-ticker .grv-card { scroll-snap-align: none; }
-  .grv-row.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-  .grv-list { list-style: none; margin: 0; display: flex; align-items: stretch; gap: 14px; width: max-content;
+  .grv .grv-row.is-ticker .grv-list { will-change: transform; }
+  .grv .grv-row.is-ticker .grv-card { scroll-snap-align: none; }
+  .grv .grv-row.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  .grv .grv-list { list-style: none; margin: 0; display: flex; align-items: stretch; gap: 14px; width: max-content;
     padding: 2px 0 20px; }
   /* room under the cards for their shadow, without moving what follows */
-  .grv-row { margin-bottom: -18px; }
-  .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
+  .grv .grv-row { margin-bottom: -18px; }
+  .grv .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
     padding: 20px; background: var(--surface-2) var(--grad-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-1); }
-  .c-top { display: flex; align-items: center; gap: 12px; }
-  .c-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  .grv .c-top { display: flex; align-items: center; gap: 12px; }
+  .grv .c-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
     background: var(--surface-3); color: var(--accent); font-weight: 600; font-size: 17px; }
-  .c-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
-  .c-name { font-size: 15px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .c-stars { display: inline-flex; gap: 1px; line-height: 0; }
-  .c-stars svg { fill: #fbbc04; }
+  .grv .c-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+  .grv .c-name { font-size: 15px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* five stars in one element, drawn by CSS (a data-URI mask over a yellow fill): was an inline SVG in all cards */
+  .grv .c-stars { display: block; flex: none; width: 78px; height: 15px; background: #fbbc04;
+    -webkit-mask: var(--stars5) center / 78px 15px no-repeat; mask: var(--stars5) center / 78px 15px no-repeat;
+    --stars5: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 24'%3E%3Cpath transform='translate(0)' d='M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z'/%3E%3Cpath transform='translate(25)' d='M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z'/%3E%3Cpath transform='translate(50)' d='M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z'/%3E%3Cpath transform='translate(75)' d='M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z'/%3E%3Cpath transform='translate(100)' d='M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z'/%3E%3C/svg%3E"); }
+  /* the small Google "G" in the source badge, same drawing as the sprite symbol */
+  .grv .g-ico { flex: none; width: 14px; height: 14px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/%3E%3Cpath fill='%234285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/%3E%3Cpath fill='%23FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/%3E%3Cpath fill='%2334A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/%3E%3C/svg%3E"); }
   /* source badge, same pill for both: the source's mark, then its name */
-  .c-src { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+  .grv .c-src { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
     color: var(--text-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 9px 4px 6px; line-height: 1; }
-  .c-text { margin: 0; }
-  .c-lg { font-size: 12px; color: var(--text-muted); }
-  .c-rate { display: flex; align-items: center; gap: 10px; margin-top: -4px; }
-  .c-when { font-size: 13px; color: var(--text-muted); }
-  .c-text p { font-size: 16px; line-height: 1.5; color: var(--text-2); white-space: pre-line;
+  .grv .c-text { margin: 0; }
+  .grv .c-lg { font-size: 12px; color: var(--text-muted); }
+  .grv .c-rate { display: flex; align-items: center; gap: 10px; margin-top: -4px; }
+  .grv .c-when { font-size: 13px; color: var(--text-muted); }
+  .grv .c-text p { font-size: 16px; line-height: 1.5; color: var(--text-2); white-space: pre-line;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
-  .grv-card.is-open .c-text p { display: block; -webkit-line-clamp: unset; line-clamp: none; }
-  .c-more { align-self: flex-start; margin-top: auto; min-height: var(--target); padding: 0; background: none; border: 0;
+  .grv .grv-card.is-open .c-text p { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+  .grv .c-more { align-self: flex-start; margin-top: auto; min-height: var(--target); padding: 0; background: none; border: 0;
     color: var(--text); font: inherit; font-size: 14px; text-decoration: underline; text-decoration-color: var(--accent-line);
     text-underline-offset: 4px; cursor: pointer; }
-  .c-more:hover { text-decoration-color: var(--accent); }
-  .grv-note { margin-top: 18px; font-size: var(--t-label); color: var(--text-muted); }
+  .grv .c-more:hover { text-decoration-color: var(--accent); }
+  .grv .grv-note { margin-top: 18px; font-size: var(--t-label); color: var(--text-muted); }
 
   /* compact (contact page and home): no band background, scores in a row */
-  .is-compact { margin-top: 0; padding-block: 0; background: none; border: 0; }
-  .is-compact .grv-row { margin-top: 16px; }
-  .is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: var(--radius); }
-  .is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
-  .is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
-  .is-compact .c-more { min-height: var(--target); margin-block: auto -10px; }
-  .is-large .grv-card { border: 1px solid transparent;
+  .grv.is-compact { margin-top: 0; padding-block: 0; background: none; border: 0; }
+  .grv.is-compact .grv-row { margin-top: 16px; }
+  .grv.is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: var(--radius); }
+  .grv.is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
+  .grv.is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
+  .grv.is-compact .c-more { min-height: var(--target); margin-block: auto -10px; }
+  .grv.is-large .grv-card { border: 1px solid transparent;
     background: linear-gradient(180deg, #202024, #17171a) padding-box,
       linear-gradient(150deg, rgba(212, 245, 66, 0.45), rgba(242, 240, 235, 0.14) 35%, rgba(242, 240, 235, 0.04) 70%, rgba(212, 245, 66, 0.18)) border-box;
     box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(242, 240, 235, 0.06); }
-  .is-compact:not(.is-large) .grv-title { font-size: 20px; }
-  .is-large .grv-title { font-weight: inherit; }
+  .grv.is-compact:not(.is-large) .grv-title { font-size: 20px; }
+  .grv.is-large .grv-title { font-weight: inherit; }
 
   @media (min-width: 768px) {
     .grv { padding-block: 80px 64px; }
-    .is-compact { padding-block: 0; }
-    .grv-head { gap: 22px; }
-    .grv-scores { gap: 24px 72px; }
-    .grv-line { gap: 12px; }
-    .grv-count { font-size: 15px; }
-    .grv-link { font-size: 15px; }
-    .grv-num { font-size: 44px; }
-    .grv-stars svg { width: 22px; height: 22px; }
-    .grv-count { font-size: 15px; }
-    .is-compact:not(.is-large) .grv-num { font-size: 32px; }
-    .is-compact .grv-row { margin-top: 22px; }
-    .is-compact .grv-card { width: 340px; padding: 18px 20px; }
-    .is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
+    .grv.is-compact { padding-block: 0; }
+    .grv .grv-head { gap: 22px; }
+    .grv .grv-scores { gap: 24px 72px; }
+    .grv .grv-line { gap: 12px; }
+    .grv .grv-count { font-size: 15px; }
+    .grv .grv-link { font-size: 15px; }
+    .grv .grv-num { font-size: 44px; }
+    .grv .grv-stars svg { width: 22px; height: 22px; }
+    .grv .grv-count { font-size: 15px; }
+    .grv.is-compact:not(.is-large) .grv-num { font-size: 32px; }
+    .grv.is-compact .grv-row { margin-top: 22px; }
+    .grv.is-compact .grv-card { width: 340px; padding: 18px 20px; }
+    .grv.is-compact .c-text p { font-size: 15px; -webkit-line-clamp: 3; line-clamp: 3; }
     /* home (large): title on the left, the two scores as tiles filling the rest of the row (owner,
        3 Dec 2026: the scores sat in a small block on the left with the right side empty) */
-    .is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-start; justify-content: space-between; gap: 24px 48px; }
-    .is-large .grv-title { align-self: flex-start; margin-top: -4px; }
-    .is-large .grv-scores { grid-template-columns: repeat(2, max-content); gap: 24px 64px; width: auto; }
-    .is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
+    .grv.is-large .grv-head { display: flex; flex-flow: row wrap; align-items: flex-start; justify-content: space-between; gap: 24px 48px; }
+    .grv.is-large .grv-title { align-self: flex-start; margin-top: -4px; }
+    .grv.is-large .grv-scores { grid-template-columns: repeat(2, max-content); gap: 24px 64px; width: auto; }
+    .grv.is-large .grv-score { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'line' 'links'; align-content: start;
       gap: 10px; }
-    .is-large .grv-brand { grid-area: brand; }
-    .is-large .grv-line { grid-area: line; }
-    .is-large .grv-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 4px 24px; }
-    .is-large .grv-link { white-space: nowrap; }
-    .is-large .grv-link, .is-large .grv-link.grv-write { margin-top: 0; min-height: 32px; }
-    .is-large .grv-num { font-size: 52px; }
-    .lh-write { display: inline-flex; }
-    .lh-scores { margin-top: 18px; gap: 12px 48px; }
-    .lh-num { font-size: 30px; }
-    .lh .grv-stars svg { width: 18px; height: 18px; }
-    .grv-row { margin-top: 40px; --grv-fade: 56px; }
-    .grv-list { gap: 20px; }
-    .grv-card { width: 380px; padding: 26px; }
-    .c-text p { font-size: 17px; }
+    .grv.is-large .grv-brand { grid-area: brand; }
+    .grv.is-large .grv-line { grid-area: line; }
+    .grv.is-large .grv-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+    .grv.is-large .grv-link { white-space: nowrap; }
+    .grv.is-large .grv-link, .grv.is-large .grv-link.grv-write { margin-top: 0; min-height: 32px; }
+    .grv.is-large .grv-num { font-size: 52px; }
+    .grv .lh-write { display: inline-flex; }
+    .grv .lh-scores { margin-top: 18px; gap: 12px 48px; }
+    .grv .lh-num { font-size: 30px; }
+    .grv .lh .grv-stars svg { width: 18px; height: 18px; }
+    .grv .grv-row { margin-top: 40px; --grv-fade: 56px; }
+    .grv .grv-list { gap: 20px; }
+    .grv .grv-card { width: 380px; padding: 26px; }
+    .grv .c-text p { font-size: 17px; }
   }
 </style>

@@ -30,6 +30,10 @@ export const routes = {
   brand: (slug: string) => `/brands/${slug}`,
   /** Where parts are delivered and sent (SEO package). */
   delivery: '/delivery',
+  /** One page per place parts are sent to (garv approved town pages, 7 Dec 2026). Slugs from src/content/towns.ts. */
+  deliveryTown: (slug: string) => `/delivery/${slug}`,
+  /** Battery finder: pick the car, see the batteries that fit (7 Dec 2026). */
+  carBattery: '/car-battery',
   /** Short link the shop sends after a sale: Google and Justdial review buttons (noindex). */
   review: '/review',
   /** Service pages (SEO package). */
@@ -51,6 +55,7 @@ export const routes = {
 export const NAV = [
   { href: routes.categories, label: 'All categories' },
   { href: routes.cars, label: 'Shop by car' },
+  { href: routes.carBattery, label: 'Car batteries' },
   { href: routes.request, label: 'Request a part' },
   { href: routes.orderService, label: 'Order service: send your list' },
   { href: routes.workshops, label: 'Workshops and garages' },

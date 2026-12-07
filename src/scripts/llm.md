@@ -40,3 +40,5 @@ Pages are edge-cached and never vary per visitor, so personal state (car, detail
 - Transform/opacity only in scroll code; no layout reads while scrolling; respect `prefers-reduced-motion`.
 - A data attribute rename needs a matching change in the component and in CSS.
 - `nav-loader.ts` mentions `src/styles/transitions.css`, which does not exist; transitions are in `styles/motion.css`.
+
+- `reviews-row.ts` creates the "Read more" button on clamped cards (it is not in the page HTML). Open/closed text: `components/OpenNowScript.astro` (inline, not a module, so there is no flash).

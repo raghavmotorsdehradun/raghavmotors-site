@@ -572,6 +572,25 @@ const BASE_CAR_COUNTS = countCarParts(
 
 let CAR_COUNTS = BASE_CAR_COUNTS;
 
+/** Per model id: top-level category id -> linked live parts. One pass over the products, memoised
+ * until the shop's changes are applied (for the cars sitemap: model + category pages worth indexing). */
+let modelCatMemo: Map<string, Record<string, number>> | null = null;
+function modelCategoryCounts(): Map<string, Record<string, number>> {
+  if (modelCatMemo) return modelCatMemo;
+  const out = new Map<string, Record<string, number>>();
+  for (const p of PRODUCTS) {
+    const top = SUBS[p.r[4]]?.parent_id;
+    if (!top) continue;
+    for (const mi of p.models) {
+      const id = MODELS[mi]!.id;
+      const row = out.get(id) ?? {};
+      row[top] = (row[top] ?? 0) + 1;
+      out.set(id, row);
+    }
+  }
+  return (modelCatMemo = out);
+}
+
 export const CATALOGUE_SIZE = PRODUCTS.length;
 
 /* ---------- the shop's changes (overlay), applied as a patch ----------
@@ -711,6 +730,7 @@ function applyOverlay(ov: Overlay): void {
   searchMemo.clear();
   autoFeatured.clear();
   facetMemo.clear();
+  modelCatMemo = null;
   buildKind();
   appliedVersion = ov.version;
   if (import.meta.env.DEV) console.debug(`[overlay] applied v${ov.version}: ${changed.length} changed/new products in ${(performance.now() - t0).toFixed(1)} ms`);
@@ -765,6 +785,9 @@ function createBaseSource(): DataSource {
     },
     async getCarPartCounts() {
       return CAR_COUNTS;
+    },
+    async getModelCategoryCounts() {
+      return modelCategoryCounts();
     },
     async getHomeMakes() {
       return MAKES.filter((m) => m.show_on_home);

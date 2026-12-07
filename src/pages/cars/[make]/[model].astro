@@ -21,6 +21,7 @@ import { carFullName } from '../../../lib/format';
 import { contextMessage } from '../../../components/product/wa';
 import { breadcrumbSchema } from '../../../components/seo/schema';
 import { clip } from '../../../components/seo/meta';
+import { absoluteUrl } from '../../../lib/config';
 import { PAGE_SIZE, categoriesWithParts, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, withQuery, withoutTrailingSlash } from '../../../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
@@ -97,23 +98,44 @@ const catTiles = withParts.map((c) => ({
   artSlug: c.slug,
 }));
 const catHere = chosen ? withQuery(here, { category: chosen.slug }) : here;
-const catTitle = chosen ? (`${chosen.name} for ${car} in Dehradun`.length <= 60 ? `${chosen.name} for ${car} in Dehradun` : `${chosen.name} for ${car}`) : '';
-const title = `${categoryOnly ? catTitle : `${car} spare parts in Dehradun`}${page > 1 ? `, page ${page}` : ''}`;
+// A category view with no brand or size filter gets its own search title ("Maruti Suzuki Swift Brakes in Dehradun").
+// Base adds " | Raghav Motors" (16 characters) and shows about 62: long names drop "in Dehradun", then the make.
+const catWords = chosen && picked.length === 0 && sizes.length === 0 ? chosen.name : null;
+const TITLE_ROOM = 62 - 16;
+const catTitle = catWords
+  ? [`${car} ${catWords} in Dehradun`, `${car} ${catWords}`, `${model.name} ${catWords}`, `${catWords} for ${model.name}`].find((t) => t.length <= TITLE_ROOM) ?? `${catWords} for ${model.name}`
+  : '';
+const title = `${catTitle || `${car} spare parts in Dehradun`}${page > 1 ? `, page ${page}` : ''}`;
 const canonical = categoryOnly ? (page > 1 ? withQuery(here, { category: chosen!.slug, page }) : catHere) : (page > 1 && active.length === 0 ? withQuery(here, { page }) : here);
+// A real sentence from the data: how many parts, and which brands the facets actually hold.
+const brandNames = facets.brands.flatMap((x) => { const b = brandById.get(x.id); return b ? [b.name] : []; });
+const brandList = brandNames.length === 0 ? '' : brandNames.length <= 3
+  ? `, from ${brandNames.length > 1 ? `${brandNames.slice(0, -1).join(', ')} and ${brandNames[brandNames.length - 1]}` : brandNames[0]}`
+  : `, from ${brandNames.slice(0, 3).join(', ')} and ${brandNames.length - 3} more ${brandNames.length - 3 === 1 ? 'brand' : 'brands'}`;
+const intro = chosen && !noParts && total !== null && total > 0
+  ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'} listed under ${chosen.name} for the ${car}${brandList}.`
+  : null;
 const description = noParts
   ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we'll reply on WhatsApp.`
   : categoryOnly
-    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${chosen!.name} for the ${car}${countText ? `, ${countText} listed,` : ''} at Raghav Motors, Rajpur Road, Dehradun. Get the price on WhatsApp or call the shop.`)
+    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${intro} Raghav Motors, Rajpur Road, Dehradun.`)
     : clip(`${page > 1 ? `Page ${page}. ` : ''}Spare parts for the ${car}${countText ? `, ${countText} listed,` : ''} at Raghav Motors, Rajpur Road, Dehradun. Pick the part, then get the price on WhatsApp or call the shop.`);
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
 const noindex = !categoryOnly && (active.length > 0 || noParts);
 // Header and bottom-bar WhatsApp: the shop hears the car (and the part type, when one is picked).
+const itemList = categoryOnly && page === 1 && items.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${chosen!.name} for ${car}`,
+  numberOfItems: total,
+  itemListElement: items.slice(0, 12).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(routes.product(p.slug)), name: p.name })),
+} : null;
 const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
 ---
 <Base settings={settings} title={title} noindex={noindex} path={canonical} description={description} barText={barText}
-  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])])]}>
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])]), ...(itemList ? [itemList] : [])]}>
   <div data-set-car={setCar} hidden></div>
-  <PageBand title={car} noCrumbs badge={makeBadge(make.slug)} crumbs={crumbs} />
+  <PageBand title={chosen ? `${chosen.name} for ${car}` : car} text={chosen ? intro : null} noCrumbs badge={chosen ? null : makeBadge(make.slug)} crumbs={crumbs} />
   <Steps label="Shop by car steps" steps={[
     { label: 'Make', value: make.name, href: routes.cars },
     { label: 'Model', value: model.name, href: routes.make(make.slug) },
@@ -135,7 +157,7 @@ const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
     car={{ short: model.name, data: { makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key } }}
     carClearHref={routes.cars}
     tabs={showTiles ? [] : tabs}
-    heading={chosen ? `${chosen.name} for the ${car}` : showTiles ? `All parts for the ${car}` : `Parts for the ${car}`}
+    heading={chosen ? `${chosen.name} listed for the ${model.name}` : showTiles ? `All parts for the ${car}` : `Parts for the ${car}`}
     count={noParts ? null : countText}
     active={active}
   >
@@ -146,7 +168,7 @@ const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
           prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
           nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />
         <p class="more"><a class="link-arrow" href={withQuery(routes.search(), { model: key })} data-keep>Search within {car} <Icon name="arrow-right" size={18} /></a></p>
-        <div class="end" data-reveal><RequestBox part={chosen?.name} /></div>
+        <div class="end" data-reveal><RequestBox part={chosen ? `${chosen.name} for ${car}` : undefined} /></div>
       </>
     ) : (
       <div class="empty">

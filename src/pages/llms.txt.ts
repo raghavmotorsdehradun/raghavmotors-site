@@ -6,6 +6,7 @@ import { altPhones, displayPhone, mapsHref } from '../lib/format';
 import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
 import { story, delivery, rangeLine, jumpStart, services } from '../content/shop';
 import { getArticles, guidesAbsolute, ARTICLE_TOPICS, TOPIC_ORDER, byTopic } from '../lib/articles';
+import { towns as deliveryTowns } from '../content/towns';
 import { googleRating, justdial } from '../content/reviews';
 
 export const prerender = false;
@@ -82,11 +83,18 @@ export const GET: APIRoute = async () => {
     link('Services', routes.services),
     ...services.filter((x) => x.slug !== 'accessories').map((x) => `  ${link(x.name, routes.service(x.slug), x.text)}`),
     link('Jump start', routes.jumpStart, jumpStart.pointer),
+    link('Car battery', routes.carBattery, 'pick your car to see the batteries listed for it; the shop changes the battery for you'),
     link('Delivery areas', routes.delivery),
     link('Workshops and garages', routes.workshops, 'parts lists for mechanics and garages'),
     link('Order service', routes.orderService, 'send a parts list or chassis number, luxury and imported cars too, collect from the shop the next day'),
     link('Request a part', routes.request, "can't find a part? send the car and part and the shop replies on WhatsApp"),
     link('About and contact', routes.contact),
+    '',
+    '## Delivery places',
+    '',
+    `Parts are sent from the Dehradun shop to these places. ${delivery.otherText}`,
+    '',
+    ...deliveryTowns.map((t) => link(`Car parts sent to ${t.name}`, routes.deliveryTown(t.slug))),
     '',
     '## Categories',
     '',

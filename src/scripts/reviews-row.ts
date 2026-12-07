@@ -207,9 +207,18 @@ function initMore(row: HTMLElement) {
   row.dataset.grvMore = '1';
   row.querySelectorAll<HTMLElement>('.grv-card').forEach((card) => {
     const p = card.querySelector<HTMLElement>('[data-clamp] p');
-    const btn = card.querySelector<HTMLButtonElement>('[data-more]');
-    if (!p || !btn) return;
-    if (p.scrollHeight - p.clientHeight > 2) btn.hidden = false;
+    if (!p || p.scrollHeight - p.clientHeight <= 2) return;
+    // the button is made here, not in the page HTML (39 of them were about 8 KB of hidden markup)
+    const name = card.querySelector<HTMLElement>('.c-name')?.textContent?.trim() ?? '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'c-more';
+    btn.dataset.more = '';
+    btn.dataset.name = name;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', `Read more of ${name}'s review`);
+    btn.textContent = 'Read more';
+    card.appendChild(btn);
   });
   row.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-more]');

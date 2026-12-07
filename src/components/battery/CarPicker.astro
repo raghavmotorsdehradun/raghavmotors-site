@@ -1,0 +1,32 @@
+---
+/**
+ * "Your car" step of /car-battery: ONE native select, the car models grouped by make, and a GET form to
+ * /cars/go?car=<make>/<model>&category=<battery category slug>. It works without JavaScript and needs
+ * none: the list is in the HTML (grouped, so a phone shows its own picker). The visitor lands on the
+ * model page filtered to the battery category. Bare form: no helper lines.
+ */
+import Icon from '../Icon.astro';
+import type { MakeWithModels } from '../../lib/data/types';
+interface Props { makes: MakeWithModels[]; category: string; id?: string }
+const { makes, category, id = 'bp-car' } = Astro.props;
+const groups = makes.filter((m) => m.models.length > 0);
+---
+<form class="picker" action="/cars/go" method="get" aria-label="Find batteries for your car">
+  <input type="hidden" name="category" value={category} />
+  <div class="field">
+    <label class="field-label" for={id}>Your car</label>
+    <select id={id} name="car" class="input sel" required>
+      <option value="">Choose make and model</option>
+      {groups.map((m) => (
+        <optgroup label={m.name}>
+          {m.models.map((md) => <option value={`${m.slug}/${md.slug}`}>{md.name}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </div>
+  <button type="submit" class="btn-primary go">Show batteries <Icon name="arrow-right" size={18} /></button>
+</form>
+<style>
+  .picker { display: flex; flex-direction: column; gap: 14px; }
+  .go { width: 100%; justify-content: center; min-height: 54px; }
+</style>

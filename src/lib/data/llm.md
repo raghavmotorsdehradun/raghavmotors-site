@@ -25,3 +25,5 @@ Request: page -> `getData().listProducts(...)` -> `sync()` -> `getOverlay()` -> 
 - Nothing is linked to a car unless the catalogue says so; universal parts show "General fit, ask us".
 - No prices anywhere in these models. RM codes (`RM1001 + index`) exist in the data but are not shown to customers.
 - `getData()` result is shared across requests in an isolate; overlay application mutates module-level arrays (`CATS`, `SUBS`, `PRODUCTS`), so keep code synchronous inside `applyOverlay`.
+
+- `getModelCategoryCounts()` (optional on `DataSource`, catalogue source only): per model id, top-level category id to part count; one memoised pass, reset in `applyOverlay`. Used by the cars sitemap.

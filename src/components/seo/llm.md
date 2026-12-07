@@ -8,5 +8,7 @@ Structured data and meta helpers.
 - `Faq.astro`: visible FAQ as `<details>` (answers always in the HTML). Props: `items`, `heading?`, `id?`, `split?`. Pass the same items to `faqSchema`. Used by: pages/jump-start, category/[slug], services/[slug].
 - `meta.ts`: `clip(text, max=158)` trims descriptions. Used by: layouts and several pages.
 
+- Product titles, descriptions and the sitemap date helper live in `src/lib/seo/` (`product-meta.ts`, `catalogue-date.ts`), not here.
+
 ## Gotchas and rules
 - Founding year 2000 is the owner's fact. Do not add review markup (against Google's rules for self-serving reviews).

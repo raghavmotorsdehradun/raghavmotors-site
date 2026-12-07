@@ -9,7 +9,7 @@
  * list (scripts/find-by-car.ts, which also remembers the car as "My car" and pre-fills both fields).
  * Without JS the form is a GET to /cars/go. Nothing varies per visitor (edge-cacheable).
  */
-import Icon from '../Icon.astro';
+import Icon from '../IconUse.astro';
 import Rail from './Rail.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
@@ -53,11 +53,11 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
 <script>
   import '../../scripts/find-by-car';
 </script>
-<style>
+<style is:global>
   .fbc-sec:focus { outline: none; }
 
   /* square tiles: the maker's chrome badge on a lit stage, the name under it */
-  .make {
+  .fbc-sec .make {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
     aspect-ratio: 1 / 1.05; padding: 12px 10px 14px;
     background: radial-gradient(70% 55% at 50% 38%, rgba(242, 240, 235, 0.08), transparent 72%), var(--surface-1) var(--grad-panel);
@@ -65,36 +65,36 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
     color: var(--text); text-decoration: none; text-align: center;
     transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
-  .mk-stage { --box: 46px; position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
-  .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 6%; width: calc(var(--bw) * var(--box) * 0.9); height: 7px;
+  .fbc-sec .mk-stage { --box: 46px; position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .fbc-sec .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 6%; width: calc(var(--bw) * var(--box) * 0.9); height: 7px;
     transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent); }
-  .mk-stage img { position: relative; z-index: 1; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 92%;
+  .fbc-sec .mk-stage img { position: relative; z-index: 1; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 92%;
     object-fit: contain; transition: transform var(--dur) var(--ease-out); }
-  .mk-name { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 1.2; }
-  .make.all { justify-content: center; gap: 6px; border-color: var(--accent); background: var(--tint-lime), var(--surface-1); box-shadow: none; color: var(--accent); }
-  .all-n { font-stretch: 88%; font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -1px; }
-  .make.all .mk-name { font-weight: 600; }
-  .make.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-2); }
-  .make.is-picked .mk-name { color: var(--accent); }
+  .fbc-sec .mk-name { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 1.2; }
+  .fbc-sec .make.all { justify-content: center; gap: 6px; border-color: var(--accent); background: var(--tint-lime), var(--surface-1); box-shadow: none; color: var(--accent); }
+  .fbc-sec .all-n { font-stretch: 88%; font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -1px; }
+  .fbc-sec .make.all .mk-name { font-weight: 600; }
+  .fbc-sec .make.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-2); }
+  .fbc-sec .make.is-picked .mk-name { color: var(--accent); }
   @media (hover: hover) {
-    .make:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
-    .make:hover .mk-stage img { transform: translateY(-3px) scale(1.05); }
-    .make.all:hover { color: var(--accent); border-color: var(--accent); }
+    .fbc-sec .make:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .fbc-sec .make:hover .mk-stage img { transform: translateY(-3px) scale(1.05); }
+    .fbc-sec .make.all:hover { color: var(--accent); border-color: var(--accent); }
   }
-  @media (prefers-reduced-motion: reduce) { .make:hover, .make:hover .mk-stage img { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fbc-sec .make:hover, .fbc-sec .make:hover .mk-stage img { transform: none; } }
 
   /* for people who know their model: Make / Model / Show parts, under the heading */
-  .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
-  .finder .sel { box-shadow: none; }
-  .finder .sel:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
-  .finder .go, .finder .go:hover { box-shadow: none; }
-  .finder .go { background: transparent; grid-column: 1 / -1; justify-content: center; }
-  @media (hover: hover) { .finder .go:hover { background: var(--accent); } }
+  .fbc-sec .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
+  .fbc-sec .finder .sel { box-shadow: none; }
+  .fbc-sec .finder .sel:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+  .fbc-sec .finder .go, .fbc-sec .finder .go:hover { box-shadow: none; }
+  .fbc-sec .finder .go { background: transparent; grid-column: 1 / -1; justify-content: center; }
+  @media (hover: hover) { .fbc-sec .finder .go:hover { background: var(--accent); } }
 
   @media (min-width: 768px) {
-    .finder { grid-template-columns: minmax(0, 14rem) minmax(0, 14rem) auto; justify-content: start; gap: 10px; margin-bottom: 20px; }
-    .finder .go { grid-column: auto; padding-inline: 22px; }
-    .mk-stage { --box: 52px; }
-    .mk-name { font-size: 16px; }
+    .fbc-sec .finder { grid-template-columns: minmax(0, 14rem) minmax(0, 14rem) auto; justify-content: start; gap: 10px; margin-bottom: 20px; }
+    .fbc-sec .finder .go { grid-column: auto; padding-inline: 22px; }
+    .fbc-sec .mk-stage { --box: 52px; }
+    .fbc-sec .mk-name { font-size: 16px; }
   }
 </style>

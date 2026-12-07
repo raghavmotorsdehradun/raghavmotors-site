@@ -11,3 +11,7 @@ Shop by car. The folder `[make]/` (dynamic make and model routes) is covered her
 ## Gotchas and rules
 - When two makes share a model slug, filter values use `make~model` keys (`modelKey` in `components/catalogue/lib.ts`).
 - A part appears under a car only when the catalogue links it; nothing is guessed.
+
+## Model + category pages (Dec 2026)
+- `[make]/[model].astro` with a category (no brand/size filter) gets its own title (`<Car> <Category> in Dehradun`, degrades to fit 62 chars with the suffix), H1 `<Category> for <Car>`, a data-built intro (count + brands from facets) also used in the description, ItemList JSON-LD (page 1), BreadcrumbList. Indexable when one category, page 1 and >= 3 parts; self-canonical with `?category=`. The same URLs are in sitemap-cars.xml via `getModelCategoryCounts()` (top-level categories with >= 3 parts per model).
+- `go.ts` also takes `car=<make>/<model>` and an optional `category` (kept only if a real category slug).

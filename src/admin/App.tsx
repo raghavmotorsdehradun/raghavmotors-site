@@ -27,6 +27,7 @@ const toolMods: Record<string, { mods: Record<string, () => Promise<Mod>>; name:
   asked: { mods: import.meta.glob('./screens/Asked.tsx') as Record<string, () => Promise<Mod>>, name: 'AskedScreen' },
   photos: { mods: import.meta.glob('./screens/PhotoQueue.tsx') as Record<string, () => Promise<Mod>>, name: 'PhotoQueueScreen' },
   replies: { mods: import.meta.glob('./screens/Replies.tsx') as Record<string, () => Promise<Mod>>, name: 'RepliesScreen' },
+  sources: { mods: import.meta.glob('./screens/Sources.tsx') as Record<string, () => Promise<Mod>>, name: 'SourcesScreen' },
 };
 
 function useLazy(mods: Record<string, () => Promise<Mod>>, want = true): Mod | null | 'missing' {
@@ -77,11 +78,12 @@ const TABS: NavItem[] = [
   { href: '#/products', label: 'Products', icon: 'box', test: (r) => r === 'products' },
   { href: '#/bestsellers', label: 'Bestsellers', icon: 'star', test: (r) => r === 'bestsellers' || r === 'featured' },
   { href: '#/leads', label: 'Leads', icon: 'chat', test: (r) => r === 'leads' },
-  { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted', 'low', 'asked', 'photos', 'replies'].includes(r) },
+  { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted', 'low', 'asked', 'sources', 'photos', 'replies'].includes(r) },
 ];
 const RAIL_MORE: NavItem[] = [
   { href: '#/low', label: 'Running low', icon: 'low', test: (r) => r === 'low' },
   { href: '#/asked', label: 'Most asked', icon: 'trend', test: (r) => r === 'asked' },
+  { href: '#/sources', label: 'Where enquiries come from', icon: 'pin', test: (r) => r === 'sources' },
   { href: '#/photos', label: 'Photo queue', icon: 'camera', test: (r) => r === 'photos' },
   { href: '#/replies', label: 'Saved replies', icon: 'reply', test: (r) => r === 'replies' },
   { href: '#/categories', label: 'Categories', icon: 'grid', test: (r) => r === 'categories' },

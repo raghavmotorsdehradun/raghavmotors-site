@@ -1,0 +1,188 @@
+---
+/**
+ * /car-battery: the car battery finder (SEO: "car battery Dehradun", "car battery fitting Dehradun",
+ * "battery for <car>"). Pick your car (a plain GET to /cars/go, works without JavaScript) and land on the
+ * batteries listed for it; the battery brands that have parts, a few batteries, the jump start pointer,
+ * the ask panel and the FAQ. Facts from src/content/shop.ts and src/content/seo-copy.ts (carBatteryCopy);
+ * the battery category and brands come from the data, never named here. No prices, no times, no promises.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FormStep from '../components/enquiry/FormStep.astro';
+import AskPanel from '../components/services/AskPanel.astro';
+import ServicePhoto from '../components/services/ServicePhoto.astro';
+import ResultGrid from '../components/listing/ResultGrid.astro';
+import Faq from '../components/seo/Faq.astro';
+import CarPicker from '../components/battery/CarPicker.astro';
+import { getData } from '../lib/data';
+import { routes } from '../lib/routes';
+import { jumpStart, delivery } from '../content/shop';
+import { carBatteryCopy as copy, faqPage } from '../content/seo-copy';
+import { breadcrumbSchema } from '../components/seo/schema';
+import { withQuery } from '../components/catalogue/lib';
+
+const data = getData();
+const [settings, tree, makes, brands] = await Promise.all([data.getSettings(), data.getCategoryTree(), data.getMakes(), data.getBrands()]);
+const cat = tree.find((c) => /batter/.test(c.slug)) ?? null;
+const [facets, res] = cat
+  ? await Promise.all([data.getFacets({ q: '', categoryId: cat.id }), data.listProducts({ q: '', categoryId: cat.id, limit: 60 })])
+  : [null, null];
+const brandById = new Map(brands.map((b) => [b.id, b]));
+const brandLinks = (facets?.brands ?? []).flatMap((x) => {
+  const b = brandById.get(x.id);
+  // A brand with only a stray item in the category (e.g. a terminal spray) is not a battery brand.
+  return b && cat && (x.count ?? 0) >= 3 ? [{ name: b.name, count: x.count, href: withQuery(routes.brand(b.slug), { category: cat.slug }) }] : [];
+});
+// Eight batteries, a mix of brands: the first of each brand, then the rest in list order.
+// Only real batteries: they carry a size or capacity line; care products filed here do not.
+const all = (res?.items ?? []).filter((p) => !!p.keySpec);
+const firsts = all.filter((p, i) => all.findIndex((q) => q.brand === p.brand) === i);
+const items = [...firsts, ...all.filter((p) => !firsts.includes(p))].slice(0, 8);
+const total = typeof res?.total === 'number' ? res.total : null;
+const wa = 'Hi Raghav Motors, I need a car battery.\nMy car (make, model, year):';
+const facts = [
+  { label: 'Where', value: 'Rajpur Road', icon: 'pin' as const },
+  { label: 'Delivery', value: delivery.localText.replace(/\.$/, ''), icon: 'car' as const },
+  { label: 'Jump start', value: 'Jump start 24x7', icon: 'bolt' as const, href: routes.jumpStart },
+];
+---
+<Base settings={settings} title={copy.title} description={copy.description} path={routes.carBattery}
+  barText={wa}
+  jsonLd={[
+    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Car battery', path: routes.carBattery }]),
+    faqPage(copy.faqs),
+  ]}>
+  <div class="bp-page">
+    <div class="wrap hero">
+      <div class="head">
+        <p class="eyebrow">Batteries</p>
+        <h1 class="t-page">{copy.h1}</h1>
+        <p class="lead">{copy.lead}</p>
+        <ul class="facts" role="list">
+          {facts.map((x) => (
+            <li class="fact">
+              {x.href
+                ? <a href={x.href}><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</a>
+                : <span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ServicePhoto class="top-photo" name="battery-replacement" alt="A car battery in the engine bay" ratio="3 / 2" position="50% 50%" eager />
+    </div>
+
+    <div class="wrap">
+      <div class="grid" data-enter>
+        <div class="col">
+          {cat && (
+            <FormStep n={1} title="Your car" id="bp-st-car">
+              <CarPicker makes={makes} category={cat.slug} />
+            </FormStep>
+          )}
+        </div>
+        <div class="col side">
+          <AskPanel settings={settings} message={wa} n={cat ? 2 : 1} />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {brandLinks.length > 0 && cat && (
+    <section class="wrap block" aria-labelledby="bp-brands">
+      <h2 id="bp-brands" class="eyebrow">Battery brands</h2>
+      <ul class="chips" role="list">
+        {brandLinks.map((b) => (
+          <li><a class="chip" href={b.href}>{b.name}<span class="n">{(b.count ?? 0).toLocaleString('en-IN')}</span><Icon name="arrow-right" size={14} /></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {items.length > 0 && cat && (
+    <section class="wrap block" aria-labelledby="bp-list">
+      <div class="row-head">
+        <h2 id="bp-list" class="t-sub">Car batteries{total ? `, ${total.toLocaleString('en-IN')} listed` : ''}</h2>
+        <a class="link-arrow" href={routes.category(cat.slug)}>All car batteries <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <ResultGrid items={items} settings={settings} label="Car batteries" wide eagerFirst={0} />
+    </section>
+  )}
+
+  <section class="wrap block" aria-labelledby="bp-now">
+    <div class="now">
+      <div class="now-copy">
+        <h2 id="bp-now" class="t-sub">Battery dead right now?</h2>
+        <p>{jumpStart.pointer} The jump-start team can test the battery and fit a new one on the spot.</p>
+      </div>
+      <div class="now-links">
+        <a class="btn-primary" href={routes.jumpStart}><Icon name="bolt" size={18} stroke={1.8} /><span>Jump start</span></a>
+        <a class="link-arrow" href={routes.service('battery-replacement')}>Battery change service <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={copy.faqs} split="1.15fr 1fr" />
+</Base>
+<style>
+  .bp-page {
+    background:
+      radial-gradient(60% 420px at 100% 0%, rgba(212, 245, 66, 0.07), transparent 70%),
+      radial-gradient(50% 360px at 0% 0%, rgba(242, 240, 235, 0.04), transparent 70%);
+  }
+  .hero { display: flex; flex-direction: column; }
+  .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
+  .head h1, .head .eyebrow { margin: 0; }
+  .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
+  .fact > * {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
+    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; text-decoration: none;
+    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
+  }
+  .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
+  @media (hover: hover) { .fact a:hover { border-color: var(--accent); } }
+  .hero > :global(.top-photo) { margin-top: 18px; }
+  .grid { display: grid; gap: 14px; padding-block: 14px 8px; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .block { padding-top: 40px; }
+  .block > h2.eyebrow { margin: 0 0 14px; }
+  .row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+  .row-head h2 { margin: 0; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px;
+    font-size: 16px; font-weight: 500; color: var(--text); text-decoration: none;
+    background: var(--grad-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .chip .n { font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) {
+    .chip:hover { border-color: var(--accent); }
+    .chip:hover :global(svg) { color: var(--accent); transform: translateX(2px); }
+  }
+
+  .now {
+    display: flex; flex-direction: column; gap: 18px; padding: 24px 20px;
+    background: var(--tint-lime), var(--surface-1) var(--grad-panel); border: 1px solid var(--accent-line); box-shadow: var(--shadow-1);
+  }
+  .now-copy h2 { margin: 0 0 8px; }
+  .now-copy p { margin: 0; max-width: 56ch; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .now-links { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .now-links .btn-primary { width: 100%; justify-content: center; }
+
+  @media (min-width: 768px) { .block { padding-top: 56px; } .now { padding: 28px 36px; } }
+  @media (min-width: 900px) {
+    .head { padding-block: 36px 0; gap: 14px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; }
+    .hero > :global(.top-photo) { margin-top: 36px; aspect-ratio: 16 / 10; }
+    .lead { font-size: 18px; }
+    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 20px 8px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
+    .now { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+    .now-links { flex-direction: row; align-items: center; gap: 28px; flex: none; }
+    .now-links .btn-primary { width: auto; min-width: 200px; }
+  }
+</style>

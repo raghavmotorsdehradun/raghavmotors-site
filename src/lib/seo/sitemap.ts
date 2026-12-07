@@ -7,8 +7,10 @@ import { getData } from '../data';
 import { absoluteUrl } from '../config';
 import { routes } from '../routes';
 import { services } from '../../content/shop';
+import { towns } from '../../content/towns';
 import { getArticles, guidesAbsolute, isoDate, TOPIC_ORDER, byTopic } from '../articles';
 import { brandGroups, brandsWithParts } from '../../components/brand/lib';
+import { lastmodFor } from './catalogue-date';
 
 export const SITEMAPS = ['pages', 'categories', 'cars', 'brands', 'parts', 'articles'] as const;
 export type SitemapName = (typeof SITEMAPS)[number];
@@ -30,17 +32,24 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
   const data = getData();
   switch (name) {
     case 'pages':
-      return [routes.home, routes.categories, routes.cars, routes.brands, routes.jumpStart, routes.services, ...services.filter((x) => x.slug !== 'accessories').map((x) => routes.service(x.slug)), routes.delivery, routes.workshops, routes.orderService, routes.request, routes.contact].map((path) => ({ path }));
+      return [routes.home, routes.categories, routes.cars, routes.brands, routes.jumpStart, routes.carBattery, routes.services, ...services.filter((x) => x.slug !== 'accessories').map((x) => routes.service(x.slug)), routes.delivery, ...towns.map((t) => routes.deliveryTown(t.slug)), routes.workshops, routes.orderService, routes.request, routes.contact].map((path) => ({ path }));
     case 'categories': {
       const tree = await data.getCategoryTree();
-      return tree.flatMap((c) => [{ path: routes.category(c.slug) }, ...c.children.map((k) => ({ path: routes.category(k.slug) }))]);
+      const lastmod = lastmodFor(); // lists of catalogue parts: they change when the catalogue does
+      return tree.flatMap((c) => [{ path: routes.category(c.slug), lastmod }, ...c.children.map((k) => ({ path: routes.category(k.slug), lastmod }))]);
     }
     case 'cars': {
-      const [makes, counts] = await Promise.all([data.getMakes(), data.getCarPartCounts()]);
+      const [makes, counts, tree, perModel] = await Promise.all([data.getMakes(), data.getCarPartCounts(), data.getCategoryTree(), data.getModelCategoryCounts?.() ?? Promise.resolve(null)]);
       // model pages with no parts are noindexed, so they stay out; so does a make with no such model
       return makes.flatMap((m) => {
         const live = m.models.filter((md) => (counts.models.get(md.id) ?? 0) > 0);
-        return live.length ? [{ path: routes.make(m.slug) }, ...live.map((md) => ({ path: routes.model(m.slug, md.slug) }))] : [];
+        if (!live.length) return [];
+        // model + one top category with at least 3 parts: the same rule the model page uses to index itself
+        const typed = (md: (typeof live)[number]) => {
+          const row = perModel?.get(md.id);
+          return row ? tree.filter((c) => (row[c.id] ?? 0) >= 3).map((c) => ({ path: `${routes.model(m.slug, md.slug)}?category=${c.slug}` })) : [];
+        };
+        return [{ path: routes.make(m.slug) }, ...live.flatMap((md) => [{ path: routes.model(m.slug, md.slug) }, ...typed(md)])];
       });
     }
     case 'brands': {
@@ -48,9 +57,10 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
       const [brands, tree] = await Promise.all([data.getBrands(), data.getCategoryTree()]);
       const list = await brandsWithParts(data, brands);
       const groups = await brandGroups(data, tree, list);
+      const lastmod = lastmodFor();
       return [
-        ...list.map(({ brand }) => ({ path: routes.brand(brand.slug) })),
-        ...groups.flatMap((g) => g.brands.filter((b) => b.href.includes('?')).map((b) => ({ path: b.href }))),
+        ...list.map(({ brand }) => ({ path: routes.brand(brand.slug), lastmod })),
+        ...groups.flatMap((g) => g.brands.filter((b) => b.href.includes('?')).map((b) => ({ path: b.href, lastmod }))),
       ];
     }
     case 'articles': {
@@ -66,10 +76,9 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
     }
     case 'parts': {
       const products = await data.listProductSlugs();
-      // A lastmod that is the same for every part says nothing (search engines then ignore it):
-      // keep it only when the dates differ, i.e. when the source knows when each part really changed.
-      const varied = new Set(products.map((p) => p.updatedAt)).size > 1;
-      return products.map((p) => ({ path: routes.product(p.slug), lastmod: varied ? p.updatedAt : undefined }));
+      // lastmod: the later of the part's own updatedAt (shop edits in the admin) and the date the bundled
+      // catalogue was last regenerated (seo/catalogue-date.ts). Parts never edited share the catalogue date.
+      return products.map((p) => ({ path: routes.product(p.slug), lastmod: lastmodFor(p.updatedAt) }));
     }
   }
 }

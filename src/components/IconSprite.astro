@@ -1,0 +1,11 @@
+---
+/**
+ * Writes the sprite symbols for every icon that IconUse.astro registered during this request. Place it after
+ * the page content (Footer.astro does). Nothing is written on pages that used no IconUse.
+ */
+import { iconPaths, type IconName } from './icon-paths';
+const used = [...(((Astro.locals as Record<string, unknown>).__icons as Set<string> | undefined) ?? [])] as IconName[];
+---
+{used.length > 0 && (
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" set:html={used.map((n) => `<symbol id="ic-${n}" viewBox="0 0 24 24">${iconPaths[n]}</symbol>`).join('')} />
+)}
