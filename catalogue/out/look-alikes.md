@@ -4,8 +4,8 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 626 (5589 products)
-- Groups where the car list is also the same: 63 (1402 products)
+- Groups: 626 (5588 products)
+- Groups where the car list is also the same: 63 (1401 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
@@ -15,9 +15,9 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Super Circle | Brake Shoes | 78 |
 | Gabriel | Brake Pads | 72 |
 | Auto Koi | Control Arms | 60 |
-| Sofima | Fuel Filters | 60 |
 | Sofima | Cabin Filters | 60 |
 | Lumax | Headlights | 59 |
+| Sofima | Fuel Filters | 59 |
 | Uno Minda | Brake Pads | 59 |
 | Sofima | Oil Filters | 55 |
 | Bosch | Cabin Filters | 46 |
@@ -89,7 +89,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Sofima Air Filter: S 0344 A2, S 3077 A2, S 3265 A2, S 3287 A2, S 3289 A2, S 3307 A2, S 3342 A2, S 3404 A2, S 3451 A2, S 3456 A2, S 3468 A2, S 3469 A2
 - Sofima Antivirus Cabin Filter: S 3147 KN2, S 3190 KN2, S 3208 KN2, S 3249 KN2, S 3268 KN2, S 3269 KN2, S 3270 KN2, S 3272 KN2, S 3304 KN2, S 3306 KN2, S 3309 KN2, S 4199 CA2
 - Sofima Cabin Filter: S 3006 C2, S 3116 C2, S 3147 C2, S 3148 C2, S 3183 C2, S 3186 C2, S 3190 C2, S 3207 C2, S 3208 C2, S 3220 C2, S 3249 C2, S 3268 C2
-- Sofima Fuel Filter: S 0039 K2, S 0H2O NR2, S 0ONE NR, S 0ONE NR1, S 1052 NE2, S 1338 B, S 1740 B, S 1749 B2, S 1916 B2, S 1928 B2, S 1937 B2, S 1963 B2
+- Sofima Fuel Filter: S 0H2O NR2, S 0ONE NR, S 0ONE NR1, S 1052 NE2, S 1338 B, S 1740 B, S 1749 B2, S 1916 B2, S 1928 B2, S 1937 B2, S 1963 B2, S 1964 B2
 - Sofima Oil Filter: S 3253 R2, S 3255 R2, S 3255 R3, S 3265 R2, S 3418 R2, S 3493 R2, S 3545 R2, S 3550 R2, S 3551 R2, S 3552 R2, S 3553 R2, S 3560 R2
 - Super Circle Front Brake Pads: C2540, C2542, C2543, C2728, C2840, C2938, C3038, C3349, C3353, C3442, C3448, C3453
 - Super Circle Rear Brake Shoes: BA114, BA202, BA205, BA206, BA210, BA214, BA217, BA221, BA227, BA228, BA229, BA233

@@ -14,7 +14,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | TVS Girling | 571 | 159 | 132 | 399 | 13 |
 | Valeo | 354 | 274 | 274 | 0 | 80 |
 | Galio | 313 | 309 | 123 | 4 | 0 |
-| Sofima | 303 | 116 | 0 | 10 | 177 |
+| Sofima | 302 | 116 | 0 | 10 | 176 |
 | Liqui Moly | 293 | 274 | 212 | 9 | 10 |
 | Super Circle | 270 | 0 | 0 | 0 | 270 |
 | KK Lighting | 247 | 15 | 0 | 13 | 219 |
@@ -36,7 +36,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Champion | 25 | 25 | 25 | 0 | 0 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Delphi | 12 | 10 | 9 | 0 | 2 |
-| **Total** | 10999 | 7037 | 4869 | 2022 | 1940 |
+| **Total** | 10998 | 7037 | 4869 | 2022 | 1939 |
 
 ## Why photos were rejected (products affected)
 

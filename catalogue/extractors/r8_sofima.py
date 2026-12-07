@@ -213,6 +213,8 @@ def main():
         suit = (p or {}).get("suit", "")
         app = (c or {}).get("app", "")
         kind = kind_of((c or {}).get("type_text")) or kind_of((p or {}).get("desc")) or kind_from_suffix(pn)
+        if re.fullmatch(r"KT?\d", pn.split()[-1]):   # K2 / KT2 suffix = service kit
+            kind = "filter kit"
         fits = []
         if app:
             make = (c or {}).get("make")

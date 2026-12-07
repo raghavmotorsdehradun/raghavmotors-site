@@ -1,6 +1,6 @@
 # Catalogue review, stage 2 (unify)
 
-- Stage-1 items read: 13584
+- Stage-1 items read: 13583
 - Removed: 2855
   - new source item with no car we list: 502
   - two-wheeler: 487
@@ -47,9 +47,9 @@
   - checked: Fits only Land Rover, an import the shop does not serve.: 1
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
-- Sellable items kept: 10766
-- Products after unifying options: 9634 (925 have options, 1922 options in all)
-- Products linked to at least one car model: 7726; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1215
+- Sellable items kept: 10765
+- Products after unifying options: 9633 (925 have options, 1922 options in all)
+- Products linked to at least one car model: 7725; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1215
 - Car makes: 30; models: 323; models with at least one product: 280
 
 ## Products per category
@@ -64,7 +64,7 @@
 | Filters | Air Filters | 596 |
 | Filters | Cabin Filters | 434 |
 | Filters | Oil Filters | 332 |
-| Filters | Fuel Filters | 295 |
+| Filters | Fuel Filters | 294 |
 | Filters | Other Filters | 21 |
 | Filters | CNG Filters | 2 |
 | Brakes | Brake Pads | 852 |
@@ -136,7 +136,7 @@
 | TVS Girling | 476 | 461 |
 | Valeo | 353 | 342 |
 | Galio | 310 | 252 |
-| Sofima | 303 | 303 |
+| Sofima | 302 | 302 |
 | Super Circle | 270 | 270 |
 | KK Lighting | 247 | 247 |
 | Mahle | 228 | 228 |

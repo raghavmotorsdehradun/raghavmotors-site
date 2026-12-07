@@ -1,8 +1,8 @@
 # Catalogue harness report
 
 - Files read: 89 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, r5-auto-koi.jsonl, r5-bardahl-gaps.jsonl, r5-bosch-brakes.jsonl, r5-bosch-clutch.jsonl, r5-bosch-filters.jsonl, r5-bosch-horns.jsonl, r5-bosch-plugs.jsonl, r5-bosch-wipers.jsonl, r5-castrol-recommendations.jsonl, r5-castrol.jsonl, r5-champion.jsonl, r5-kk-lighting.jsonl, r5-liquimoly-gaps.jsonl, r5-lumax.jsonl, r5-ngk.jsonl, r5-qa-bosch-brakes.jsonl, r5-tvs-girling.jsonl, r5-uno-minda.jsonl, r5-waxpol.jsonl, r6-valeo.jsonl, r7-amaron-finder.jsonl, r7-brakes-suspension.jsonl, r7-exide-finder.jsonl, r7-filter-specs.jsonl, r8-sofima.jsonl, r8-super-circle.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
-- Records valid: 17322, rejected: 3855
-- Canonical products: 13584; in import.csv: 11730; kept out of import.csv: 1854
+- Records valid: 17321, rejected: 3855
+- Canonical products: 13583; in import.csv: 11729; kept out of import.csv: 1854
 
 ## Records per source
 
@@ -53,7 +53,7 @@
 | r7-filters-bosch-pc-catalogue | 213 | 213 | 0 |
 | r7-filters-mahle-anand-ecatalogue | 106 | 106 | 0 |
 | r7-filters-zip-catalogue | 5 | 5 | 0 |
-| r8-sofima | 332 | 332 | 0 |
+| r8-sofima | 331 | 331 | 0 |
 | r8-super-circle-pc-2026-04 | 295 | 295 | 0 |
 | sf-retailer-2026-10 | 70 | 70 | 0 |
 | unlinked | 779 | 0 | 779 |
@@ -187,7 +187,7 @@ Products backed by 2+ sources: 3028
 | TVS Girling | 700 |
 | Valeo | 362 |
 | Galio | 343 |
-| Sofima | 332 |
+| Sofima | 331 |
 | Liqui Moly | 325 |
 | KK Lighting | 313 |
 | Super Circle | 295 |
@@ -252,7 +252,7 @@ Products backed by 2+ sources: 3028
 | Filters | Air Filters | 821 |
 | Filters | CNG Filters | 2 |
 | Filters | Cabin Filters | 481 |
-| Filters | Fuel Filters | 351 |
+| Filters | Fuel Filters | 350 |
 | Filters | Oil Filters | 425 |
 | Ignition | Glow Plugs | 8 |
 | Ignition | Ignition Coils | 5 |
@@ -480,8 +480,8 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `body` x254
 - `p` x245
 - `coupe` x201
-- `s` x196
 - `ii` x194
+- `s` x193
 - `long` x191
 - `c` x164
 - `m` x160
@@ -494,7 +494,7 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `magic` x122
 - `fit` x117
 - `x` x106
-- `super` x106
+- `super` x104
 - `seater` x104
 - `g` x103
 - `maxx` x103
@@ -519,7 +519,7 @@ Words left over in otherwise matched fitment text (variants, trims or unknown mo
 - `4x4` x75
 - `extra` x75
 - `class` x74
-- ... and 1942 more
+- ... and 1938 more
 
 Ambiguous model names (first make taken):
 
@@ -602,7 +602,7 @@ Ambiguous model names (first make taken):
 - bosch-f002h26323: 11 other part numbers, first 10 written
 - mahle-na: 17 other part numbers, first 10 written
 
-## Importable products without images (7123 of 11730)
+## Importable products without images (7122 of 11729)
 
 - amaron-aambl0bl600lmf (Amaron Black Car Battery, BL600L)
 - amaron-aambl0bl600rmf (Amaron Black Car Battery, BL600R)
@@ -664,9 +664,9 @@ Ambiguous model names (first make taken):
 - amaron-hi-life-ahlafzzabfdot30100 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.1 L)
 - amaron-hi-life-ahlafzzabfdot30250 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.25 L)
 - amaron-hi-life-ahlafzzahoat000c131000 (Amaron Hi-Life Automotive Fluid Coolant, 1 L)
-- ... and 7063 more
+- ... and 7062 more
 
-## Names still shared by importable products (832 names)
+## Names still shared by importable products (831 names)
 
 Names are made distinct with series, specs, then fitment (never the part number). What remains:
 
@@ -730,7 +730,7 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - KK Lighting Tail Light for Force x5
 - KK Lighting Tail Light for Tata x5
 - KK Lighting Headlight for Mahindra Bolero x5
-- ... and 772 more
+- ... and 771 more
 
 ## Product type corrected from the part-number prefix (6)
 
