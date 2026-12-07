@@ -246,6 +246,8 @@ const faqs: FaqItem[] = [
   /* Details: name and mobile side by side, email under them. */
   :global(.fstep.you) :global(.enq) { border-top: 0; padding-top: 0; }
   :global(.fstep.you) :global(.enq-body) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 10px; align-items: start; }
+  /* phones under 360px (iPhone SE 1st gen, small Androids): one field per row, so the mobile number's placeholder is never cut */
+  @media (max-width: 359.98px) { :global(.fstep.you) :global(.enq-body) { grid-template-columns: minmax(0, 1fr); } }
   /* Top-aligned: a wrapped label or an error never moves a box relative to its neighbour. */
   :global(.fstep.you) :global(.enq-field) { justify-content: flex-start; }
   :global(.fstep.you) :global(.enq-field:last-child) { grid-column: 1 / -1; }
