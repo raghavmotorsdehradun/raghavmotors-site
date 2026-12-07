@@ -26,7 +26,20 @@ export const story = {
 export const delivery = {
   local: 'Dehradun',
   localText: 'Delivered across Dehradun.',
-  sentTo: ['Mussoorie', 'Doiwala', 'Haridwar', 'Rishikesh', 'Uttarkashi', 'Pauri Garhwal'],
+  /** garv, 7 Dec 2026: full list of places parts go to, grouped so it reads cleanly. */
+  groups: [
+    { name: 'Around Dehradun', phrase: 'nearby towns', places: ['Premnagar', 'Selaqui', 'Vikasnagar', 'Doiwala', 'Paonta Sahib'] },
+    { name: 'Hills', phrase: 'the hills', places: ['Mussoorie', 'Landour', 'Dhanaulti', 'Chamba', 'Tehri', 'Uttarkashi', 'Pauri Garhwal'] },
+    { name: 'Plains', phrase: 'the plains', places: ['Rishikesh', 'Haridwar'] },
+  ],
+  /** Every place above, in one flat list (schema areaServed, llms.txt, FAQ answers). */
+  sentTo: [
+    'Premnagar', 'Selaqui', 'Vikasnagar', 'Doiwala', 'Paonta Sahib',
+    'Mussoorie', 'Landour', 'Dhanaulti', 'Chamba', 'Tehri', 'Uttarkashi', 'Pauri Garhwal',
+    'Rishikesh', 'Haridwar',
+  ],
+  /** Short pick for search snippets and one-line mentions, where the full list would be too long. */
+  highlights: ['Mussoorie', 'Rishikesh', 'Haridwar', 'Vikasnagar', 'Tehri', 'Uttarkashi'],
   otherText: 'Other places on request.',
   /** One line for the home page (owner, review 3: don't list the towns there). */
   short: 'Across Dehradun, and further on request.',

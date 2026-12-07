@@ -45,7 +45,7 @@ const batteryService = services.find((s) => s.name === 'Battery change and repla
 const accessories = services.find((s) => s.name === 'Accessories and car care products')!;
 
 /** "Yes, we deliver in Dehradun. We also send parts to ... Other places on request." Built from shop.ts. */
-const deliverAnswer = `Yes, we deliver in ${delivery.local}. We also send parts to ${list(delivery.sentTo)}. ${delivery.otherText}`;
+const deliverAnswer = `Yes, we deliver in ${delivery.local}. We also send parts to ${list(delivery.groups.map((g) => `${g.phrase} (${list(g.places)})`))}. ${delivery.otherText}`;
 const ask = 'Send us your car model on WhatsApp or call the shop, and we will help you pick the right one.';
 const deliver = (what: string): Faq => ({ q: `Do you deliver ${what} in ${delivery.local}?`, a: deliverAnswer });
 const genuine = (what: string): Faq => ({

@@ -38,7 +38,7 @@ const steps = [
   showBar={false}
   settings={settings}
   title="Car parts for workshops and garages in Dehradun"
-  description={`Workshops and garages in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. Delivered across Dehradun; parts sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`}
+  description={`Workshops and garages in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. Delivered across Dehradun; parts sent to ${delivery.highlights.join(', ')} and more.`}
 >
   <PageBand
     eyebrow="For workshops, garages and fleets"
@@ -82,7 +82,7 @@ const steps = [
   <div class="wrap layout" id="list">
     <div class="intro">
       <h2 class="t-section">Send your list</h2>
-      <p class="reach">We deliver in Dehradun and send parts to {delivery.sentTo.slice(0, 4).join(', ').replace(/, ([^,]*)$/, ' and $1')}, and up into the hills to {delivery.sentTo.slice(4).join(' and ')}. Ask us about other places.</p>
+      <p class="reach">We deliver across Dehradun and send parts to nearby towns, the hills and the plains, from {delivery.highlights.slice(0, 3).join(', ')} to {delivery.highlights.at(-1)}. <a href={routes.delivery}>See all delivery areas</a>.</p>
       <section class="trust" aria-labelledby="trust-h">
         <h3 id="trust-h" class="eyebrow">Who you are dealing with</h3>
         <ul role="list">

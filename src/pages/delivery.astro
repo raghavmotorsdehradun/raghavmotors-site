@@ -1,7 +1,7 @@
 ---
 /**
- * /delivery: a short, plain page (garv, 3 Dec 2026: no list of towns; "we deliver across Dehradun
- * and nearby areas, and further on request"). Same clean head and two numbered panels as the
+ * /delivery: a short, plain page. garv, 7 Dec 2026: show the places parts go to, grouped
+ * (delivery.groups in content/shop.ts) so the list stays tidy, not one long line. Same clean head and two numbered panels as the
  * service pages: 01 how delivery works, 02 the shared Ask us panel. No delivery times, charges or
  * couriers: none are known. The BreadcrumbList stays in JSON-LD only.
  */
@@ -18,10 +18,8 @@ import { delivery } from '../content/shop';
 
 const settings = await getData().getSettings();
 const here = routes.delivery;
-// Search snippet names the towns parts are sent to (SEO, 7 Dec 2026: people in those towns search
-// "car parts <town>"); the page itself keeps garv's short no-list wording (3 Dec 2026).
-const towns = delivery.sentTo.slice(0, -1).join(', ') + ' and ' + delivery.sentTo.at(-1);
-const description = clip(`Car parts delivered across Dehradun and sent to ${towns}. ${delivery.otherText} WhatsApp ${displayPhone(settings.phone)}.`);
+// Search snippet names the main towns (people there search "car parts <town>"); the page lists all.
+const description = clip(`Car parts delivered across Dehradun and sent to ${delivery.highlights.join(', ')} and more. ${delivery.otherText} WhatsApp ${displayPhone(settings.phone)}.`);
 const facts = [
   { value: 'All of Dehradun', icon: 'pin' },
   { value: 'Nearby areas', icon: 'pin' },
@@ -29,8 +27,7 @@ const facts = [
 ] as const;
 const points = [
   'We deliver across Dehradun.',
-  'Nearby areas too.',
-  'Further away? Ask us and we will work it out.',
+  'We also send parts to these places:',
 ];
 const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, year):\nDeliver to:';
 ---
@@ -51,6 +48,15 @@ const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, yea
           <ul class="points" role="list">
             {points.map((p) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.4} /></span>{p}</li>)}
           </ul>
+          <dl class="areas">
+            {delivery.groups.map((g) => (
+              <div class="area">
+                <dt>{g.name}</dt>
+                <dd><ul role="list">{g.places.map((t) => <li>{t}</li>)}</ul></dd>
+              </div>
+            ))}
+          </dl>
+          <p class="further">Somewhere else? Ask us.</p>
           <p class="how">Tell us the part, your car and where it should go. We check the part and sort out the delivery with you.</p>
           <a class="link-arrow more" href={routes.categories}>Browse all parts <Icon name="arrow-right" size={16} /></a>
         </FormStep>
@@ -84,6 +90,16 @@ const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, yea
   .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .points li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: var(--text); }
   .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); }
+  .areas { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .area { display: flex; flex-direction: column; gap: 8px; }
+  .area dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+  .area dd { margin: 0; }
+  .area ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .area li {
+    font-size: 14px; line-height: 1; padding: 8px 12px; color: var(--text); white-space: nowrap;
+    border: 1px solid var(--line, rgba(242, 240, 235, 0.14)); border-radius: 999px; background: rgba(242, 240, 235, 0.03);
+  }
+  .further { margin: 0; font-size: 15px; color: var(--text); }
   .how { margin: 0; padding-top: 16px; border-top: var(--rule); max-width: 52ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
   .more { font-size: 15px; align-self: flex-start; }
 
