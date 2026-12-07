@@ -5,7 +5,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Brand | Live products | Verified photo | of which family photo | Photo rejected | No photo found |
 |---|---|---|---|---|---|
 | Gabriel | 1865 | 1847 | 1624 | 0 | 18 |
-| Auto Koi | 1256 | 219 | 182 | 763 | 274 |
+| Auto Koi | 1256 | 793 | 708 | 189 | 274 |
 | Bosch | 1198 | 940 | 933 | 50 | 208 |
 | Optibelt | 820 | 820 | 820 | 0 | 0 |
 | Lumax | 813 | 457 | 306 | 217 | 139 |
@@ -21,34 +21,32 @@ Verified = passed the script review, the separate visual review and the detail f
 | Mahle | 230 | 40 | 40 | 0 | 190 |
 | Osram | 104 | 84 | 2 | 12 | 8 |
 | Motul | 103 | 67 | 45 | 1 | 35 |
-| Exide | 99 | 0 | 0 | 68 | 31 |
+| Exide | 99 | 68 | 13 | 0 | 31 |
 | Castrol | 87 | 61 | 47 | 1 | 25 |
 | Amaron | 84 | 62 | 24 | 0 | 22 |
 | NGK | 84 | 84 | 84 | 0 | 0 |
 | Blaupunkt | 81 | 5 | 0 | 74 | 2 |
 | Bardahl | 80 | 72 | 28 | 8 | 0 |
 | Waxpol | 53 | 49 | 2 | 1 | 3 |
-| Mobil | 50 | 11 | 0 | 4 | 35 |
+| Mobil | 50 | 13 | 0 | 4 | 33 |
 | Amaron Hi-Life | 48 | 0 | 0 | 0 | 48 |
 | Philips | 43 | 32 | 0 | 11 | 0 |
 | Servo | 37 | 0 | 0 | 0 | 37 |
-| Shell | 37 | 21 | 21 | 2 | 14 |
+| Shell | 37 | 22 | 21 | 1 | 14 |
 | Champion | 25 | 25 | 25 | 0 | 0 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Delphi | 12 | 10 | 9 | 0 | 2 |
-| **Total** | 10998 | 7588 | 5397 | 1772 | 1638 |
+| **Total** | 10998 | 8233 | 5936 | 1129 | 1636 |
 
 ## Why photos were rejected (products affected)
 
 | Brand | Reason | Products |
 |---|---|---|
-| Auto Koi | low resolution source | 581 |
 | TVS Girling | visual review | 328 |
-| Auto Koi | visual review | 182 |
+| Auto Koi | visual review | 181 |
 | Lumax | low resolution source | 122 |
 | ZIP | visual review | 116 |
 | Blaupunkt | script review | 71 |
-| Exide | low resolution source | 68 |
 | ZIP | low resolution source | 51 |
 | Bosch | visual review | 50 |
 | Lumax | visual review | 48 |
@@ -59,6 +57,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | KK Lighting | visual review | 10 |
 | Liqui Moly | visual review | 9 |
 | Sofima | low resolution source | 9 |
+| Auto Koi | low resolution source | 8 |
 | Philips | visual review | 7 |
 | Bardahl | low resolution source | 6 |
 | Galio | visual review | 4 |
@@ -67,9 +66,9 @@ Verified = passed the script review, the separate visual review and the detail f
 | Blaupunkt | visual review | 3 |
 | KK Lighting | low resolution source | 3 |
 | Bardahl | script review | 2 |
-| Shell | script review | 2 |
 | Castrol | visual review | 1 |
 | Motul | visual review | 1 |
+| Shell | script review | 1 |
 | Sofima | visual review | 1 |
 | Uno Minda | low resolution source | 1 |
 | Waxpol | low resolution source | 1 |

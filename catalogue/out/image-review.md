@@ -1,14 +1,14 @@
 # Image review (independent check)
 
-Assets reviewed: 5330. Pass 5164, held for a second look 16, rejected 150.
+Assets reviewed: 5452. Pass 5286, held for a second look 16, rejected 150.
 
 | Brand | Live products | With a verified photo | Photo held or rejected | No photo |
 |---|---|---|---|---|
 | Gabriel | 1839 | 0 | 0 | 1839 |
 | Bosch | 1161 | 5 | 0 | 1156 |
-| Auto Koi | 1068 | 188 | 0 | 880 |
+| Auto Koi | 1068 | 570 | 0 | 498 |
 | Optibelt | 820 | 0 | 0 | 820 |
-| Uno Minda | 711 | 0 | 0 | 711 |
+| Uno Minda | 711 | 7 | 0 | 704 |
 | ZIP | 683 | 0 | 0 | 683 |
 | Lumax | 677 | 5 | 0 | 672 |
 | TVS Girling | 415 | 57 | 1 | 357 |
@@ -20,24 +20,24 @@ Assets reviewed: 5330. Pass 5164, held for a second look 16, rejected 150.
 | Mahle | 230 | 0 | 0 | 230 |
 | Liqui Moly | 117 | 6 | 0 | 111 |
 | Osram | 104 | 0 | 0 | 104 |
-| Exide | 99 | 0 | 0 | 99 |
+| Exide | 99 | 68 | 0 | 31 |
 | Motul | 94 | 1 | 1 | 92 |
 | Castrol | 86 | 0 | 0 | 86 |
 | Amaron | 84 | 0 | 0 | 84 |
 | NGK | 84 | 0 | 0 | 84 |
 | Bardahl | 80 | 0 | 0 | 80 |
 | Waxpol | 53 | 0 | 0 | 53 |
-| Mobil | 50 | 0 | 0 | 50 |
+| Mobil | 50 | 2 | 0 | 48 |
 | Amaron Hi-Life | 48 | 0 | 0 | 48 |
 | Philips | 43 | 0 | 0 | 43 |
 | Servo | 37 | 0 | 0 | 37 |
-| Shell | 37 | 0 | 0 | 37 |
+| Shell | 37 | 1 | 0 | 36 |
 | Champion | 25 | 0 | 0 | 25 |
 | Hella | 24 | 0 | 0 | 24 |
 | Blaupunkt | 22 | 0 | 0 | 22 |
 | Delphi | 12 | 0 | 0 | 12 |
 
-Total: 10085 live products, 544 with a verified photo.
+Total: 10085 live products, 1004 with a verified photo.
 
 ## Rejected and held photos
 
