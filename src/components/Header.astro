@@ -23,7 +23,7 @@ import ContactLink from './ContactLink.astro';
 import { NAV, routes } from '../lib/routes';
 import { getData } from '../lib/data';
 import { GENERAL_MESSAGE, waHref } from '../lib/whatsapp';
-import { displayPhone, telHref } from '../lib/format';
+import { displayPhone, mapsHref, telHref } from '../lib/format';
 import type { EnquirySource, ShopSettings } from '../lib/data/types';
 
 interface Props {
@@ -72,6 +72,9 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     <div class="tools">
       <a class="icon-btn search-btn" href={routes.search()} aria-label="Search parts" data-search-open>
         <Icon name="search" size={21} />
+      </a>
+      <a class="icon-btn map-btn" href={mapsHref(settings)} target="_blank" rel="noopener" aria-label="Shop location on Google Maps" title="Shop location">
+        <Icon name="pin" size={22} stroke={1.7} />
       </a>
       <a class="desk-call" href={telHref(settings.phone)} data-tap="call" data-source={tapSource} aria-label={`Call ${displayPhone(settings.phone)}`}>
         <Icon name="phone" size={16} stroke={1.8} /><span class="mono">{displayPhone(settings.phone)}</span>
@@ -307,7 +310,14 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   /* logo: two halves of one lockup. --lg-h is the lockup height, --car-w the car half's width at it. */
   .wordmark { --lg-h: 40px; --car-w: calc(var(--lg-h) * 321.50 / 83.73); overflow: hidden; margin-left: -2px; padding-left: 2px; }
   /* 320 to 359: the whole lockup (car shown) must fit beside search and menu */
-  @media (max-width: 359px) { .wordmark { --lg-h: 34px; } }
+  /* phones: the lockup steps down so it fits beside search, location and menu */
+  @media (max-width: 429px) { .wordmark { --lg-h: 36px; } }
+  @media (max-width: 399px) { .wordmark { --lg-h: 34px; } }
+  @media (max-width: 359px) { .wordmark { --lg-h: 28px; } }
+  @media (max-width: 1023px) {
+    .tools { gap: 0; }
+    .tools .icon-btn { width: 40px; }
+  }
   .lg { display: inline-flex; flex-shrink: 0; height: var(--lg-h); }
   .lg :global(.logo) { height: 100%; }
   .lg, .lg-car { transition: transform 700ms var(--ease-out), opacity 450ms var(--ease-out); }
@@ -394,7 +404,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       transition: color var(--dur-fast) var(--ease-out);
     }
     .sample-tag { margin-right: 0; margin-left: 12px; }
-    .search-btn { margin-right: 10px; }
+    .map-btn { margin-right: 10px; }
     .desk-call {
       display: inline-flex; align-items: center; gap: 8px;
       height: 40px; padding: 0 14px; margin-right: 10px;
