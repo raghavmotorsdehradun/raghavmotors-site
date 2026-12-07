@@ -17,7 +17,7 @@ Entry: `pages/admin/index.astro` and `pages/admin/enquiries/index.astro` render 
 ## Gotchas and rules
 - The admin is noindex, `Cache-Control: no-store`, Disallow in robots.txt, and on `admin.<domain>` it is served at `/` by the middleware.
 - Admin-only prices (`costPrice`, `sellPrice`) and shelf/quantity are private; they must never reach public pages.
-- Uses `body.a-app` (not `body.admin`) so light overrides in `tokens.css` do not apply.
+- Uses `body.a-app`. `tokens.css` has no light admin theme any more (the `body.admin` block was removed); admin is dark.
 - No secrets in this folder; only the public anon key via `lib/config.ts`.
 
 ## Subfolders

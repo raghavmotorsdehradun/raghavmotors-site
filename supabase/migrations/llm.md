@@ -18,6 +18,7 @@ SQL migrations in application order (filename timestamp). They create the tables
 13. `20261203000200_lead_followups.sql`: `enquiries.follow_up_at`, saved WhatsApp replies `shop_replies`, RPC `admin_most_asked(since)`, views gain follow-up columns.
 14. `20261203000300_lead_flood_split.sql`: replaces `enquiry_before_insert` so suspect and real leads are rate-limited and de-duplicated separately (a bot cannot lock out real customers).
 15. `20261207000100_tap_flood_guard.sql`: `enquiry_tap_before_insert` trigger keeps at most 120 taps per minute overall, extras skipped silently.
+16. `20261207000200_security_hardening.sql`: from the pre-launch security review (`docs/security.md`). Turns `lead_gate_settings.require_gate` on, only when a gate secret hash is stored, so anonymous direct inserts into `enquiries` are refused and only `/api/lead` (`submit_enquiry`) can add leads; then revokes EXECUTE on trigger functions (`products_search_trigger`, `fitments_search_trigger`, `rename_search_trigger`, `touch_row`, `fill_slug`, `check_category_depth`, `check_image_limit`, `shop_stock_stamp`) from public, anon and authenticated (triggers keep working). Safe to run twice. Send one test lead through the live site first.
 
 ## Gotchas and rules
 - Functions are `security definer set search_path = ''`; always schema-qualify objects inside them.

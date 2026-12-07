@@ -12,8 +12,7 @@ Always loaded (from `layouts/Base.astro`; the first four also from `layouts/Arti
 - `my-car.ts` (Base): fills `[data-my-car]` strips and the `CarDialog`; handles `[data-car-change]` and `[data-car-remove]`; after change navigates per page type (cars page, `[data-car-listing]`/`?model=`, otherwise reload).
 Page or component specific:
 - `home-motion.ts` (`pages/index.astro`): scroll choreography for hero (`[data-hero]`, `[data-car]`, `[data-bp]`, `[data-labels]`, `[data-fl]`, `[data-hero-copy]`, `[data-scan]`), brake assembly (`[data-df*]`, `[data-ly]`, `[data-tag]`, geometry from `components/home/brake-geometry.ts`), workshop band (`[data-band]`) and featured image (`[data-feat]`). Nothing attached under reduced motion.
-- `scroll-engine.ts` (library): one passive scroll listener, one rAF per frame. Exports `onScroll(el, frame, measure?)`, `reduced`, `prog`, `docTop`, `f1`, `f3`, type `Frame`. Used by home-motion, parallax, scroll-fx, marquee.
-- `marquee.ts` (loaded by `components/Marquee.astro`): slides `[data-mq]` bands by `data-mq-rate`; adds a Pause/Play switch.
+- `scroll-engine.ts` (library): one passive scroll listener, one rAF per frame. Exports `onScroll(el, frame, measure?)`, `reduced`, `prog`, `docTop`, `f1`, `f3`, type `Frame`. Used by home-motion, parallax, scroll-fx.
 - `rail.ts` (`components/home/Rail.astro`): prev/next buttons on `[data-rail]` rows.
 - `reviews-row.ts` (`components/home/GoogleReviews.astro`): looping review ticker on `[data-grv]`; clones cards, tap/drag control, Read more (`[data-more]`, `[data-clamp]`).
 - `find-by-car.ts` (`components/home/FindByCar.astro`): Make/Model/Show parts on `[data-fbc-*]`; goes to `/cars/<make>/<model>`; falls back to the plain GET `/cars/go`.
@@ -26,7 +25,7 @@ Page or component specific:
 - `lead-sheet.ts` (`components/LeadSheet.astro`): price pop-up; buttons are real links, the save is a keepalive `saveEnquiry`; two Skips switch it off for 30 days.
 - `request-form.ts` (`enquiry/RequestForm.astro`): live message preview, models follow make, check, shrink and upload photos, save, open WhatsApp.
 - `jump-start.ts` (`pages/jump-start.astro`): live message, models follow make, "Use my location".
-- `workshops-form.ts` (`pages/workshops.astro`): name and mobile required, save, open WhatsApp.
+- `workshops-form.ts` (`pages/workshops.astro`): name and mobile required, save, open WhatsApp. Message is `<form data-intro>, this is <name>. <form data-tail>` (tail "Parts list for my workshop / my fleet:"), else `data-message`.
 Libraries (imported by the above, no direct page import):
 - `car-context.ts`: remembered car in localStorage. Exports `CarContext`, `getCar`, `setCar`, `carKey`, `carLabel`, `carRemovedThisVisit`, `markCarRemoved`, `FitRow`, `fitsCar`. Wrapped in try/catch (private mode).
 - `cars-list.ts`: `loadMakes()` fetches `/api/cars`, cached in localStorage per `<html data-v>`; type `Make`.
