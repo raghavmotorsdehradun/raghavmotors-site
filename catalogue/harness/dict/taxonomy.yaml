@@ -11,12 +11,13 @@ categories:
       - {name: Gear Oil, noun: Gear Oil, template: "{brand} {series} {viscosity} {noun}[, {pack_size}]", keywords: [gear oil, transmission oil, atf, gearbox oil, transmission fluid, differential oil, mtf, cvt fluid, automatic transmission fluid]}
       - {name: Coolant, noun: Coolant, keywords: [coolant, antifreeze, radiator coolant]}
       - {name: Brake Fluid, noun: Brake Fluid, keywords: [brake fluid, clutch fluid, dot 3, dot 4, dot 5.1]}
-      - {name: Additives & Other Fluids, noun: "", keywords: [diesel exhaust fluid, adblue, additive, fuel additive, injector cleaner, engine flush, oil treatment, power steering fluid, grease, stop leak, radiator flush, fuel system cleaner, diesel additive, petrol additive]}
+      - {name: Additives & Other Fluids, noun: "", keywords: [diesel exhaust fluid, adblue, additive, fuel additive, injector cleaner, engine flush, oil treatment, power steering fluid, grease, stop leak, radiator flush, fuel system cleaner, diesel additive, petrol additive, radiator cleaner, radiator sealer, radiator stop leak]}
   - name: Filters
     subs:
-      - {name: Oil Filters, noun: Oil Filter, keywords: [oil filter]}
+      - {name: Oil Filters, noun: Oil Filter, keywords: [oil filter, oil filter cap, oil cooler cap]}
       - {name: Air Filters, noun: Air Filter, keywords: [air filter, air cleaner element]}
       - {name: Fuel Filters, noun: Fuel Filter, keywords: [fuel filter, diesel filter, petrol filter]}
+      - {name: CNG Filters, noun: CNG Filter, keywords: [cng filter, cng fuel filter, cng gas filter, cng low pressure filter, cng high pressure filter, lpg filter]}
       - {name: Cabin Filters, noun: Cabin Filter, keywords: [cabin filter, cabin air filter, ac filter, a c filter, pollen filter, ac cabin filter]}
   - name: Brakes
     subs:
@@ -46,7 +47,7 @@ categories:
       - {name: Steering Parts, noun: Steering Part, keywords: [steering rack, steering column, steering box, power steering pump, steering pump, steering gear]}
       - {name: Gas Springs, noun: Gas Spring, keywords: [gas spring, bonnet strut, tailgate strut, boot strut, dickey strut, hood gas spring, gas strut]}
       - {name: Drive Shafts, noun: Drive Shaft, keywords: [drive shaft, driveshaft, axle shaft, cv axle, cv joint, half shaft]}
-      - {name: Springs, noun: Coil Spring, keywords: [coil spring, suspension spring, spring]}
+      - {name: Springs, noun: Coil Spring, keywords: [coil spring, suspension spring, spring, spring buffer, coil spring buffer, bump stop]}
       - {name: Mounts, noun: Mount, keywords: [engine mount, gearbox mount, strut mount, shock absorber mount, top mount, mounting]}
   - name: Belts & Pulleys
     subs:
@@ -77,7 +78,8 @@ categories:
       - {name: Horns, noun: Horn, keywords: [horn, car horn, disc horn, air horn, snail horn]}
       - {name: Sensors, noun: Sensor, keywords: [sensor, oxygen sensor, o2 sensor, map sensor, crank sensor, abs sensor, lambda sensor, parking sensor, camshaft sensor, throttle position sensor]}
       - {name: "Relays, Switches & Fuses", noun: Switch, keywords: [relay, switch, flasher, fuse, combination switch, flasher relay]}
-      - {name: Starters & Alternators, noun: Starter Motor, keywords: [starter motor, alternator, self starter, starter, dynamo]}
+      - {name: Starter Motors, noun: Starter Motor, keywords: [starter motor, self starter, starter]}
+      - {name: Alternators, noun: Alternator, keywords: [alternator, dynamo]}
       - {name: Fuel Pumps, noun: Fuel Pump, keywords: [fuel pump, electric fuel pump]}
   - name: Wipers
     subs:
@@ -91,6 +93,38 @@ categories:
     subs:
       - {name: Silencers, noun: Silencer, keywords: [silencer, muffler, resonator]}
       - {name: Exhaust Pipes & Parts, noun: Exhaust Pipe, keywords: [exhaust pipe, tail pipe, exhaust manifold, catalytic converter, flex pipe, exhaust gasket, exhaust]}
+  - name: Cooling & AC
+    subs:
+      - {name: Radiators, noun: Radiator, keywords: [radiator, radiator assembly, radiator core]}
+      - {name: Water Pumps, noun: Water Pump, keywords: [water pump, coolant pump]}
+      - {name: Thermostats, noun: Thermostat, keywords: [thermostat, thermostat valve, thermostat housing]}
+      - {name: Cooling Fans, noun: Cooling Fan, keywords: [radiator fan, cooling fan, fan motor, condenser fan, fan assembly]}
+      - {name: AC Parts, noun: "", keywords: [ac compressor, a c compressor, condenser, evaporator, expansion valve, ac gas, refrigerant, blower motor, cooling coil]}
+      - {name: Cooling Hoses, noun: Hose, keywords: [radiator hose, heater hose, coolant hose, ac hose, bypass hose]}
+  - name: Engine Parts
+    subs:
+      - {name: Gaskets & Seals, noun: Gasket, keywords: [gasket, head gasket, cylinder head gasket, oil seal, valve cover gasket, gasket kit, gasket set, crankshaft seal]}
+      - {name: Pistons & Rings, noun: Piston, keywords: [piston, piston ring, piston rings, cylinder liner, liner]}
+      - {name: Valves & Camshafts, noun: Engine Valve, keywords: [engine valve, inlet valve, exhaust valve, intake valve, camshaft, rocker arm, tappet, valve guide, valve lifter]}
+      - {name: Fuel Injectors, noun: Fuel Injector, keywords: [fuel injector, injector, injector nozzle, common rail injector]}
+      - {name: Turbochargers, noun: Turbocharger, keywords: [turbocharger, turbo charger, turbo assembly]}
+      - {name: Engine Bearings, noun: Engine Bearing, keywords: [main bearing, con rod bearing, connecting rod bearing, crankshaft bearing, thrust washer]}
+      - {name: Oil Coolers, noun: Oil Cooler, keywords: [oil cooler, engine oil cooler]}
+  - name: Cables
+    subs:
+      - {name: Accelerator Cables, noun: Accelerator Cable, keywords: [accelerator cable, throttle cable, accelerator wire]}
+      - {name: Bonnet & Boot Cables, noun: Release Cable, keywords: [bonnet release cable, bonnet cable, hood release cable, boot release cable, back door opener cable, dicky cable, dickey cable, tailgate cable, boot opener cable]}
+      - {name: Fuel Lid Cables, noun: Fuel Lid Cable, keywords: [fuel lid cable, fuel lid opener cable, fuel door cable, petrol tank lid cable]}
+      - {name: Gear Shift Cables, noun: Gear Shift Cable, keywords: [gear shift cable, gear shifter cable, gear cable, gear selector cable, gear control cable, transmission cable]}
+      - {name: Speedometer Cables, noun: Speedometer Cable, keywords: [speedometer cable, odometer cable, speedo cable]}
+      - {name: Other Cables, noun: Cable, keywords: [seat recliner cable, choke cable, window cable, stepney cable, spare wheel cable, blower cable, remote control cable]}
+  - name: Body Parts
+    subs:
+      - {name: Bumpers & Grilles, noun: Bumper, keywords: [front bumper, rear bumper, bumper assembly, radiator grille, front grille, bumper bracket]}
+      - {name: Body Panels, noun: Body Panel, keywords: [bonnet panel, bonnet assembly, hood panel, fender panel, front fender, door panel, door shell, tailgate panel, boot lid]}
+      - {name: Windshields & Glass, noun: Windshield, keywords: [windshield glass, windscreen glass, front windshield, rear windshield, door glass, quarter glass, back glass]}
+      - {name: Power Window Machines & Motors, noun: Power Window Machine, keywords: [window regulator, power window regulator, window machine, power window machine, window lifter, window motor, power window motor, window regulator motor]}
+      - {name: Door Locks & Handles, noun: Door Lock, keywords: [door lock, lock actuator, door lock actuator, door handle, central lock, central locking]}
   - name: Car Accessories
     subs:
       - {name: Floor Mats, noun: Floor Mats, keywords: [floor mat, car mat, mat, foot mat, carpet mat, boot mat]}

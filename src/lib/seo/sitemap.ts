@@ -30,7 +30,7 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
   const data = getData();
   switch (name) {
     case 'pages':
-      return [routes.home, routes.categories, routes.cars, routes.brands, routes.jumpStart, routes.services, ...services.filter((x) => x.slug !== 'accessories').map((x) => routes.service(x.slug)), routes.delivery, routes.workshops, routes.request, routes.contact].map((path) => ({ path }));
+      return [routes.home, routes.categories, routes.cars, routes.brands, routes.jumpStart, routes.services, ...services.filter((x) => x.slug !== 'accessories').map((x) => routes.service(x.slug)), routes.delivery, routes.workshops, routes.orderService, routes.request, routes.contact].map((path) => ({ path }));
     case 'categories': {
       const tree = await data.getCategoryTree();
       return tree.flatMap((c) => [{ path: routes.category(c.slug) }, ...c.children.map((k) => ({ path: routes.category(k.slug) }))]);

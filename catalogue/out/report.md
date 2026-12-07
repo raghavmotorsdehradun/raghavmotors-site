@@ -1,8 +1,8 @@
 # Catalogue harness report
 
-- Files read: 63 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
-- Records valid: 13235, rejected: 3303
-- Canonical products: 11470; in import.csv: 9751; kept out of import.csv: 1719
+- Files read: 82 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, r5-auto-koi.jsonl, r5-bardahl-gaps.jsonl, r5-bosch-brakes.jsonl, r5-bosch-clutch.jsonl, r5-bosch-filters.jsonl, r5-bosch-horns.jsonl, r5-bosch-plugs.jsonl, r5-bosch-wipers.jsonl, r5-castrol-recommendations.jsonl, r5-castrol.jsonl, r5-champion.jsonl, r5-kk-lighting.jsonl, r5-liquimoly-gaps.jsonl, r5-lumax.jsonl, r5-ngk.jsonl, r5-tvs-girling.jsonl, r5-uno-minda.jsonl, r5-waxpol.jsonl, r6-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
+- Records valid: 14954, rejected: 3855
+- Canonical products: 12942; in import.csv: 11088; kept out of import.csv: 1854
 
 ## Records per source
 
@@ -10,13 +10,16 @@
 |---|---|---|---|
 | amaron-dealer-2026-06 | 69 | 69 | 0 |
 | amaron-lubes-2026-10 | 184 | 184 | 0 |
+| kk-lighting-list-2023 | 313 | 313 | 0 |
 | liquimoly-2w-2026-10 | 31 | 31 | 0 |
-| liquimoly-additives-brochure-2025-04 | 70 | 70 | 0 |
+| liquimoly-additives-brochure-2025-04 | 74 | 74 | 0 |
 | liquimoly-car-2026-10 | 125 | 125 | 0 |
 | liquimoly-oil-brochure-2025-04 | 128 | 128 | 0 |
 | liquimoly-special-tec-2026-10 | 11 | 11 | 0 |
 | lumax-4w-bulb-catalogue-application-chart | 446 | 0 | 446 |
+| lumax-pv-lighting-2025 | 228 | 228 | 0 |
 | motul-india-2026-07 | 249 | 249 | 0 |
+| pdf-castrol-r5 | 61 | 61 | 0 |
 | r3-oil-recommendations | 2078 | 0 | 2078 |
 | r4-amaron-site | 62 | 62 | 0 |
 | r4-bardahl-elvi-india | 43 | 43 | 0 |
@@ -26,7 +29,19 @@
 | r4-mahle-anand-ecatalogue | 238 | 238 | 0 |
 | r4-ngk-india-charts | 13 | 13 | 0 |
 | r4-tvs-girling-brakesindia-newarrival | 95 | 95 | 0 |
-| r4-uno-minda-unomindakart | 317 | 317 | 0 |
+| r4-uno-minda-unomindakart | 337 | 337 | 0 |
+| r5-bosch-brakes-pdf | 503 | 503 | 0 |
+| r5-bosch-cabin-leaflet-1078 | 28 | 28 | 0 |
+| r5-bosch-clutch-catalogue | 21 | 21 | 0 |
+| r5-bosch-horn-sheet | 17 | 17 | 0 |
+| r5-bosch-imported-filters | 25 | 25 | 0 |
+| r5-bosch-plug-chart | 67 | 67 | 0 |
+| r5-bosch-standard-cabin-list-2025-03 | 12 | 12 | 0 |
+| r5-bosch-wiper-pdf | 49 | 49 | 0 |
+| r5-brakesindia-van-pickup | 149 | 149 | 0 |
+| r5-castrol-recommendations | 550 | 0 | 550 |
+| r6-valeo-electrical-2025 | 76 | 74 | 2 |
+| r6-valeo-thermal-2025 | 43 | 43 | 0 |
 | sf-retailer-2026-10 | 70 | 70 | 0 |
 | unlinked | 779 | 0 | 779 |
 | valeo-india-brake_eu2026 | 27 | 27 | 0 |
@@ -38,6 +53,7 @@
 | valeo-india-wiper_mc2025 | 10 | 10 | 0 |
 | web-amaron-finder | 53 | 53 | 0 |
 | web-autokoi-catalogue-2025 | 1367 | 1367 | 0 |
+| web-autokoi-media-2026-12 | 12 | 12 | 0 |
 | web-bardahl-com | 23 | 23 | 0 |
 | web-blaupunkt-india | 110 | 110 | 0 |
 | web-bosch-india-pdf | 185 | 185 | 0 |
@@ -49,6 +65,7 @@
 | web-champion-india-r3 | 17 | 17 | 0 |
 | web-delphi-apac | 2 | 2 | 0 |
 | web-delphi-apac-r3 | 10 | 10 | 0 |
+| web-elvibardahl-r5 | 23 | 23 | 0 |
 | web-exide-finder | 64 | 64 | 0 |
 | web-gabriel-gil-catalogue-2025 | 1453 | 1453 | 0 |
 | web-galioindia | 562 | 562 | 0 |
@@ -70,15 +87,16 @@
 | web-shell-in-r3 | 11 | 11 | 0 |
 | web-shell-lubematch-in-r3 | 21 | 21 | 0 |
 | web-unomindakart | 828 | 828 | 0 |
+| web-waxpol-com-r5 | 70 | 70 | 0 |
 | zip-cabin-2026-01 | 194 | 194 | 0 |
 | zip-catalogue-2026-03 | 969 | 969 | 0 |
 | zip-pricelist-2026-03 | 836 | 836 | 0 |
 
-Products backed by 2+ sources: 1316
+Products backed by 2+ sources: 1447
 
 ## Rejected records
 
-3303 rejected. Prices are never accepted.
+3855 rejected. Prices are never accepted.
 
 - r3-bulb-applications.jsonl:1: source_type: Field required
 - r3-bulb-applications.jsonl:2: source_type: Field required
@@ -140,55 +158,57 @@ Products backed by 2+ sources: 1316
 - r3-bulb-applications.jsonl:58: source_type: Field required
 - r3-bulb-applications.jsonl:59: source_type: Field required
 - r3-bulb-applications.jsonl:60: source_type: Field required
-- ... and 3243 more
+- ... and 3795 more
 
 ## Products per brand
 
 | brand | products |
 |---|---|
 | Gabriel | 2040 |
+| Bosch | 1440 |
 | Auto Koi | 1367 |
+| Uno Minda | 1154 |
 | Optibelt | 1149 |
-| Uno Minda | 1134 |
+| Lumax | 984 |
 | ZIP | 973 |
-| Bosch | 910 |
-| Lumax | 756 |
-| TVS Girling | 608 |
+| TVS Girling | 700 |
+| Valeo | 362 |
 | Galio | 343 |
-| Liqui Moly | 321 |
+| Liqui Moly | 325 |
+| KK Lighting | 313 |
 | Motul | 271 |
-| Valeo | 245 |
 | Mahle | 238 |
 | Amaron Hi-Life | 184 |
 | Exide | 144 |
 | Amaron | 131 |
 | Osram | 117 |
+| Castrol | 104 |
+| Bardahl | 89 |
+| NGK | 86 |
 | Blaupunkt | 82 |
-| NGK | 81 |
-| Bardahl | 66 |
+| Waxpol | 70 |
 | Mobil | 61 |
 | Philips | 51 |
 | Servo | 49 |
-| Castrol | 43 |
 | Shell | 43 |
 | Hella | 34 |
-| Champion | 17 |
+| Champion | 26 |
 | Delphi | 12 |
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| (no category) |  | 943 |
-| Batteries | Car Batteries | 281 |
+| (no category) |  | 1041 |
+| Batteries | Car Batteries | 282 |
 | Belts & Pulleys | Fan & Drive Belts | 821 |
 | Belts & Pulleys | Pulleys & Tensioners | 3 |
 | Belts & Pulleys | Timing Belts & Kits | 328 |
-| Brakes | Brake Cylinders & Calipers | 155 |
-| Brakes | Brake Discs | 62 |
-| Brakes | Brake Hoses & Cables | 59 |
-| Brakes | Brake Pads | 737 |
-| Brakes | Brake Shoes | 61 |
+| Brakes | Brake Cylinders & Calipers | 435 |
+| Brakes | Brake Discs | 174 |
+| Brakes | Brake Hoses & Cables | 76 |
+| Brakes | Brake Pads | 777 |
+| Brakes | Brake Shoes | 67 |
 | Car Accessories | Car Covers | 35 |
 | Car Accessories | Floor Mats | 293 |
 | Car Accessories | Gadgets & Tools | 5 |
@@ -197,31 +217,38 @@ Products backed by 2+ sources: 1316
 | Car Audio | Music Systems | 1 |
 | Car Audio | Speakers | 6 |
 | Car Care | Air Fresheners | 3 |
-| Car Care | Cleaners & Polish | 23 |
-| Clutch | Clutch Cables & Cylinders | 49 |
-| Electricals | Horns | 100 |
+| Car Care | Cleaners & Polish | 77 |
+| Clutch | Clutch Cables & Cylinders | 74 |
+| Clutch | Clutch Kits | 21 |
+| Cooling & AC | AC Parts | 40 |
+| Cooling & AC | Cooling Fans | 3 |
+| Electricals | Alternators | 39 |
+| Electricals | Horns | 101 |
 | Electricals | Relays, Switches & Fuses | 5 |
 | Electricals | Sensors | 7 |
-| Engine Oil & Fluids | Additives & Other Fluids | 174 |
-| Engine Oil & Fluids | Brake Fluid | 19 |
-| Engine Oil & Fluids | Coolant | 32 |
-| Engine Oil & Fluids | Engine Oil | 630 |
-| Engine Oil & Fluids | Gear Oil | 84 |
+| Electricals | Starter Motors | 35 |
+| Engine Oil & Fluids | Additives & Other Fluids | 189 |
+| Engine Oil & Fluids | Brake Fluid | 31 |
+| Engine Oil & Fluids | Coolant | 39 |
+| Engine Oil & Fluids | Engine Oil | 662 |
+| Engine Oil & Fluids | Gear Oil | 96 |
+| Engine Parts | Pistons & Rings | 23 |
 | Exhaust | Silencers | 2 |
 | Filters | Air Filters | 692 |
-| Filters | Cabin Filters | 404 |
-| Filters | Fuel Filters | 285 |
+| Filters | CNG Filters | 2 |
+| Filters | Cabin Filters | 409 |
+| Filters | Fuel Filters | 287 |
 | Filters | Oil Filters | 358 |
 | Ignition | Glow Plugs | 8 |
 | Ignition | Ignition Coils | 5 |
-| Ignition | Spark Plugs | 235 |
+| Ignition | Spark Plugs | 250 |
 | Lighting | Bulbs | 318 |
-| Lighting | Fog Lamps | 96 |
-| Lighting | Headlights | 398 |
-| Lighting | Indicators & Other Lamps | 157 |
+| Lighting | Fog Lamps | 165 |
+| Lighting | Headlights | 533 |
+| Lighting | Indicators & Other Lamps | 336 |
 | Lighting | LED Bulbs | 52 |
-| Lighting | Tail Lights | 469 |
-| Mirrors | Side Mirrors | 72 |
+| Lighting | Tail Lights | 655 |
+| Mirrors | Side Mirrors | 76 |
 | Suspension & Steering | Ball Joints | 104 |
 | Suspension & Steering | Bushes | 341 |
 | Suspension & Steering | Control Arms | 353 |
@@ -229,23 +256,23 @@ Products backed by 2+ sources: 1316
 | Suspension & Steering | Gas Springs | 128 |
 | Suspension & Steering | Mounts | 345 |
 | Suspension & Steering | Shock Absorbers | 218 |
-| Suspension & Steering | Springs | 13 |
+| Suspension & Steering | Springs | 14 |
 | Suspension & Steering | Stabiliser Links | 115 |
 | Suspension & Steering | Steering Parts | 32 |
 | Suspension & Steering | Struts | 710 |
 | Suspension & Steering | Tie Rod Ends | 319 |
-| Wipers | Wiper Blades | 178 |
+| Wipers | Wiper Blades | 179 |
 
 ## Kept out of import.csv
 
 | vehicle segment (not four-wheeler) | products |
 |---|---|
 | 2w | 463 |
-| 3w | 31 |
-| cv | 161 |
+| 3w | 33 |
+| cv | 199 |
 | tractor | 31 |
 
-Other products not in the CSV (811):
+Other products not in the CSV (906):
 
 - auto-koi-kfmf13900: no category (steering/suspension part)
 - auto-koi-kfof12019: no category (steering/suspension part)
@@ -307,7 +334,7 @@ Other products not in the CSV (811):
 - auto-koi-kmmf3052: no category (steering/suspension part)
 - auto-koi-kmmf3054: no category (steering/suspension part)
 - auto-koi-kmmf3055: no category (steering/suspension part)
-- ... and 751 more
+- ... and 846 more
 
 ## Unmatched brands (add to harness/dict/brands.yaml)
 
@@ -315,12 +342,13 @@ Other products not in the CSV (811):
 
 ## Unmatched categories (add keywords to harness/dict/taxonomy.yaml)
 
-- `steering/suspension part` x253
-- `brake part` x147
+- `steering/suspension part` x256
+- `brake part` x197
 - `lighting` x140
+- `car care` x52
 - `universal` x52
-- `car care` x50
 - `clutch concentric slave cylinder (CSC)` x41
+- `brake system part` x38
 - `car accessory` x32
 - `in-car entertainment` x30
 - `clutch release cylinder` x27
@@ -328,20 +356,27 @@ Other products not in the CSV (811):
 - `suspension part` x26
 - `warning light` x20
 - `kit` x8
+- `lubricant spray` x8
+- `brake pressure valve` x7
+- `rubbing compound` x7
 - `fork oil` x6
-- `cng filter` x6
 - `life style` x6
-- `oil cooler cap` x4
+- `car care accessory` x6
 - `desiccant pouch` x4
 - `tool` x3
 - `cabin air purifier filter` x3
 - `fuel strainer` x3
 - `accessory` x3
 - `drum brake assembly` x2
+- `maintenance spray` x2
 - `car finger guard` x1
 - `other fluid` x1
 - `disc brake kit` x1
 - `kit high performance system` x1
+- `underbody protection` x1
+- `tyre care` x1
+- `glass care` x1
+- `car care kit` x1
 
 ## Unmatched fitment text, four-wheeler records (kept in products.jsonl as fitment_unmatched, not in the CSV)
 
@@ -405,71 +440,71 @@ Other products not in the CSV (811):
 - `ASK LYD GURU / PARTNER NEW` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p13; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p38)
 - `SUPER CARRY CNG` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p48)
 - `CAV TYPE PUMP` (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p12; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p34; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p44)
-- ... and 272 more
+- ... and 314 more
 
 Words left over in otherwise matched fitment text (variants, trims or unknown models):
 
 - `side` x1099
-- `klasse` x624
-- `f` x610
+- `klasse` x626
+- `f` x614
 - `driver` x551
 - `passenger` x542
 - `gfx` x527
-- `e` x453
+- `e` x464
 - `inch` x428
-- `i` x324
+- `i` x354
 - `size` x311
-- `l` x291
-- `1st` x276
+- `l` x295
+- `1st` x280
 - `suitable` x274
+- `td` x263
 - `cover` x257
 - `mats` x255
 - `body` x254
-- `td` x235
-- `2nd` x228
-- `d` x219
-- `coupe` x197
-- `p` x189
-- `s` x179
-- `m` x151
-- `c` x150
-- `4wd` x150
-- `long` x141
+- `d` x246
+- `2nd` x234
+- `coupe` x201
+- `p` x193
+- `long` x191
+- `s` x189
+- `c` x158
+- `m` x154
+- `4wd` x153
 - `floor` x141
 - `life` x138
+- `ii` x136
+- `universal` x129
 - `motors` x128
-- `ii` x126
-- `universal` x125
 - `fit` x117
-- `fluidic` x104
-- `g` x101
-- `16v` x100
+- `fluidic` x116
+- `magic` x114
+- `seater` x104
+- `g` x103
+- `maxx` x103
+- `16v` x103
+- `engine` x101
 - `invader` x99
-- `4i` x95
-- `2i` x95
-- `engine` x92
-- `0i` x92
-- `x` x88
-- `3rd` x86
+- `2i` x98
+- `0i` x97
+- `4i` x96
+- `x` x94
+- `super` x93
+- `3rd` x93
+- `pik` x92
+- `xenon` x89
 - `mat` x86
 - `use` x83
 - `adapter` x83
-- `maxx` x81
+- `tt` x81
+- `pickup` x81
+- `gt` x80
 - `c7` x80
-- `tt` x78
-- `gt` x76
-- `trunk` x72
-- `leyland` x71
-- `6i` x69
-- `4x4` x69
-- `4g` x69
-- `class` x66
-- `r` x66
-- `8i` x66
-- `cabrio` x66
-- `cls` x64
-- `active` x61
-- ... and 1752 more
+- `active` x75
+- `4x4` x75
+- `extra` x75
+- `class` x74
+- `di` x72
+- ... and 1884 more
 
 Ambiguous model names (first make taken):
 
@@ -477,27 +512,39 @@ Ambiguous model names (first make taken):
 
 ## Conflicting specs / categories between sources
 
-- bosch-09863201918f8: spec `current` '4.8 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.8 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
-- bosch-3397005291: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397005293: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397005295: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-0241229980: spec `pack_size` 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/pdf_47/spark_plug_catalogue.pdf) vs 'pack of 3' (Updated_PC Spark Plug Application Chart.pdf)
+- bosch-0242129531: spec `type_code` 'YR8MCT' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/pdf_47/spark_plug_catalogue.pdf) vs 'YR8MEU' (Updated_PC Spark Plug Application Chart.pdf)
+- bosch-0242135808: spec `pack_size` 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/pdf_47/spark_plug_catalogue.pdf) vs 'pack of 3' (Updated_PC Spark Plug Application Chart.pdf)
+- bosch-0242135809: spec `pack_size` 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/pdf_47/spark_plug_catalogue.pdf) vs 'pack of 4' (Updated_PC Spark Plug Application Chart.pdf)
+- bosch-0242236810: spec `pack_size` 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/pdf_47/spark_plug_catalogue.pdf) vs 'pack of 4' (Updated_PC Spark Plug Application Chart.pdf)
+- bosch-0242240870: spec `pack_size` 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/spark_plugs_2/pdf_47/spark_plug_catalogue.pdf) vs 'pack of 4' (Updated_PC Spark Plug Application Chart.pdf)
+- bosch-09863201918f8: spec `series` 'Europa / FC4 Disc' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs 'FC4 Disc' (bosch-vehicle-horns-india-catalogue.pdf#p1)
+- bosch-09863201918f8: spec `current` '4.8 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.8 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
+- bosch-3397005291: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397005293: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397005295: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
 - bosch-3397005295: categories differ: [('Filters', 'Oil Filters'), ('Wipers', 'Wiper Blades')]
-- bosch-3397005296: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397010051: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-wiper-blades-india-catalogue.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397010053: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397010055: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397010057: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397010060: spec `pack_size` 'set (driver + passenger)' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
-- bosch-3397011642: spec `size_inches` '12' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf) vs '13' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf)
-- bosch-f002h100288f8: spec `current` '5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '5 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
-- bosch-f002h102578f8: spec `current` '3 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '3 A X 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
-- bosch-f002h509048f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
-- bosch-f002h509098f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
-- bosch-f002h509108f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
-- bosch-f002h509118f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
-- bosch-f002h509418f8: spec `current` '3 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '3 A x 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
-- bosch-f002h509508f8: spec `current` '4 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4 A X 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
-- bosch-f002h509538f8: spec `current` '5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '5 A X 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
+- bosch-3397005296: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397010051: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-wiper-blades-india-catalogue.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397010053: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397010055: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397010057: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397010060: spec `pack_size` 'set (driver + passenger)' (Wiper Blades.pdf#p2, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf) vs 'set' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf)
+- bosch-3397011642: spec `size_inches` '12' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/wipers/pdf_73/wiper_blade_catalogue_06-05-2025.pdf, Wiper Blades.pdf#p2) vs '13' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/new_wiper_blade_catalogue_2023.pdf)
+- bosch-f002h100288f8: spec `current` '5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '5 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
+- bosch-f002h102578f8: spec `current` '3 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '3 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1) vs '3 A X 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
+- bosch-f002h509048f8: spec `series` 'Europa / FC4 Disc' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs 'Europa' (bosch-vehicle-horns-india-catalogue.pdf#p1)
+- bosch-f002h509048f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
+- bosch-f002h509098f8: spec `series` 'Europa / FC4 Disc' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs 'Europa' (bosch-vehicle-horns-india-catalogue.pdf#p1)
+- bosch-f002h509098f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
+- bosch-f002h509108f8: spec `series` 'Europa / FC4 Disc' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs 'Europa' (bosch-vehicle-horns-india-catalogue.pdf#p1)
+- bosch-f002h509108f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
+- bosch-f002h509118f8: spec `series` 'Europa / FC4 Disc' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs 'Europa' (bosch-vehicle-horns-india-catalogue.pdf#p1)
+- bosch-f002h509118f8: spec `current` '4.5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4.5 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
+- bosch-f002h509418f8: spec `series` 'Europa / FC4 Disc' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs 'FC4 Disc' (bosch-vehicle-horns-india-catalogue.pdf#p1)
+- bosch-f002h509418f8: spec `current` '3 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '3 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1, https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block2)
+- bosch-f002h509508f8: spec `current` '4 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '4 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1) vs '4 A X 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
+- bosch-f002h509538f8: spec `current` '5 A' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/horns/pdf_74/horns_retailer_poster.pdf) vs '5 A x 2' (bosch-vehicle-horns-india-catalogue.pdf#p1) vs '5 A X 2' (https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/pdf_8/bosch-vehicle-horns-india-catalogue.pdf#block1)
 - champion-l92yc: spec `engine_type` 'petrol / CNG' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'petrol' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
 - champion-n10yc: spec `series` 'Copper+ (as printed in the catalogue's list)' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'Copper+' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
 - champion-n10yc: spec `engine_type` 'petrol / CNG' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'petrol' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
@@ -525,19 +572,7 @@ Ambiguous model names (first make taken):
 - champion-rn9yc4: spec `series` 'Copper+ (as printed in the catalogue's list)' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'Copper+' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
 - champion-rn9yc4: spec `engine_type` 'petrol / CNG' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Catalogue.pdf#p4) vs 'petrol' (https://www.championautoparts.com/content/dam/marketing/apac/champion-india/Ingition.pdf#p3-5)
 - exide-agmidin50: spec `series` 'AGMi' (https://www.exidecare.com/find-exide/products/exide-agmi/agmidin50) vs 'EXIDE AGMI' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-agmi/agmidin50)
-- exide-agmidin60: spec `series` 'AGMi' (https://www.exidecare.com/find-exide/products/exide-agmi/agmidin60) vs 'EXIDE AGMI' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-agmi/agmidin60)
-- exide-dr40lbh: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/dr40lbh) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/dr40lbh)
-- exide-dr700f: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/dr700f) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/dr700f)
-- exide-drdin50: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/drdin50) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/drdin50)
-- exide-drdin60: spec `series` 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/drdin60) vs 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/drdin60)
-- exide-drdin66: spec `series` 'Dare' (https://www.exidecare.com/find-exide/products/exide-dare/drdin66) vs 'EXIDE DARE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-dare/drdin66)
-- exide-drive35l: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive35l) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive35l)
-- exide-drive40lbh: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive40lbh) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive40lbh)
-- exide-drive45l: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive45l) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive45l)
-- exide-drive45r: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive45r) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive45r)
-- exide-drive700r: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive700r) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive700r)
-- exide-drive700rf: spec `series` 'Drive' (https://www.exidecare.com/find-exide/products/exide-drive/drive700rf) vs 'EXIDE DRIVE' (https://www.exidecare.com/find-exide/batteries-for-car-suv-muv (battery finder form) ; https://www.exidecare.com/find-exide/products/exide-drive/drive700rf)
-- ... and 162 more
+- ... and 174 more
 
 ## Text removed or fields over the CSV limits
 
@@ -545,10 +580,14 @@ Ambiguous model names (first make taken):
 - Additives Brochure_250415_112506.pdf#p16: description dropped (sourcing / vendor wording)
 - Additives Brochure_250415_112506.pdf#p23: description dropped (sourcing / vendor wording)
 - https://galioindia.com/products/gfx-premium-car-trunk-mat-for-toyota-fortuner-2016-onwards: description dropped (sourcing / vendor wording)
+- bosch-0241145523: 12 other part numbers, first 10 written
+- bosch-0241145525: 11 other part numbers, first 10 written
+- bosch-0241245673: 14 other part numbers, first 10 written
+- bosch-0242235668: 11 other part numbers, first 10 written
 - bosch-f002h26323: 11 other part numbers, first 10 written
 - mahle-na: 17 other part numbers, first 10 written
 
-## Importable products without images (5332 of 9751)
+## Importable products without images (6481 of 11088)
 
 - amaron-aambl0bl600lmf (Amaron Black Car Battery, BL600L)
 - amaron-aambl0bl600rmf (Amaron Black Car Battery, BL600R)
@@ -610,9 +649,9 @@ Ambiguous model names (first make taken):
 - amaron-hi-life-ahlafzzabfdot30100 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.1 L)
 - amaron-hi-life-ahlafzzabfdot30250 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.25 L)
 - amaron-hi-life-ahlafzzahoat000c131000 (Amaron Hi-Life Automotive Fluid Coolant, 1 L)
-- ... and 5272 more
+- ... and 6421 more
 
-## Names still shared by importable products (625 names)
+## Names still shared by importable products (786 names)
 
 Names are made distinct with series, specs, then fitment (never the part number). What remains:
 
@@ -623,10 +662,13 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - Uno Minda Bulb x26
 - Auto Koi Front Mount x25
 - Uno Minda Tail Light for Tata Indica x25
+- Lumax Right Headlight x24
 - Uno Minda Air Filter x23
+- Lumax Left Headlight x22
 - Uno Minda Tail Light for Mahindra Bolero x17
 - Uno Minda Tail Light for Maruti Suzuki WagonR x14
 - Auto Koi Tie Rod End for Mahindra x13
+- Lumax Left Tail Light x12
 - Uno Minda Head Light Headlight for Tata Indigo x12
 - Uno Minda Tail Light for Toyota Innova x12
 - Uno Minda Tail Light for Mahindra Scorpio x12
@@ -636,7 +678,12 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - Auto Koi Strut for Renault x10
 - Auto Koi Tie Rod End for Maruti Suzuki x9
 - Auto Koi Ball Joint for Maruti Suzuki x9
+- KK Lighting Tail Light for Mahindra Bolero x9
+- Lumax Left Lamp x9
+- Lumax Right Lamp x9
+- Lumax Right Tail Light x9
 - Lumax LED Bulb x9
+- KK Lighting Tail Light for Mahindra Scorpio x8
 - Uno Minda Tail Light for Mahindra x8
 - Amaron Car Battery, 36-month warranty, Left or right terminal x7
 - Lumax Headlight, without motor for Tata Indigo x7
@@ -647,8 +694,9 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - ZIP Air Filter x7
 - Auto Koi Ball Joint, Endeavour Type Assy x6
 - Auto Koi Front Bush x6
+- KK Lighting Tail Light for Toyota Innova x6
+- KK Lighting Lamp for Toyota Innova x6
 - Lumax Left Tail Light, with wire for Tata x6
-- TVS Girling Booster TMC Assembly Brake Cylinder for Mahindra (MUV / SUV) x6
 - Uno Minda Head Light Headlight for Mahindra x6
 - Uno Minda Head Light Headlight x6
 - Uno Minda Head Light Headlight for Renault Kwid x6
@@ -657,31 +705,26 @@ Names are made distinct with series, specs, then fitment (never the part number)
 - ZIP Air Filter for Mahindra x6
 - Amaron Car Battery, 12-month warranty x5
 - Auto Koi Ball Joint for Tata x5
+- Bosch Brake Cylinder for Mahindra x5
+- Bosch Front Brake Cylinder x5
 - Bosch Element Engine Air Filter for BMW x5
 - Bosch Activated Carbon Cabin Filter for BMW x5
 - Hella Horn x5
-- Lumax Lamp for Maruti Suzuki Zen x5
-- Lumax Right Tail Light, with wire for Tata x5
-- TVS Girling Booster TMC Assembly Brake Cylinder for Tata Indica x5
-- Uno Minda Head Light Headlight for Hyundai Santro x5
-- Uno Minda Head Light Headlight for Maruti Suzuki Swift x5
-- Uno Minda Tail Light for Maruti Suzuki x5
-- ZIP Oil Filter x5
-- ZIP Fuel Filter, Petrol for Maruti Suzuki x5
-- Auto Koi Tie Rod End for Hyundai x4
-- Auto Koi 800 Cc Assy Tie Rod End x4
-- Auto Koi Tie Rod End, Alto Zen Assy x4
-- Auto Koi Bush x4
-- Auto Koi Front Bush for Ford x4
-- Auto Koi Front Bush for Chevrolet x4
-- Auto Koi Strut x4
-- Auto Koi Right Mount x4
-- ... and 565 more
+- KK Lighting Tail Light for Maruti Suzuki Maruti 800 x5
+- KK Lighting Lamp for Maruti Suzuki Maruti 800 x5
+- KK Lighting Tail Light for Maruti Suzuki WagonR x5
+- KK Lighting Tail Light for Force x5
+- KK Lighting Tail Light for Tata x5
+- ... and 726 more
 
-## Product type corrected from the part-number prefix (2)
+## Product type corrected from the part-number prefix (6)
 
 - ZIP ZC-6077: product_type 'air filter' -> 'cabin filter' (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p35)
 - ZIP ZC-6326: product_type 'oil filter' -> 'cabin filter' (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p30)
+- ZIP ZP-2022: product_type 'cng filter' -> 'fuel filter' (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p25; ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p33)
+- ZIP ZP-2075: product_type 'cng filter' -> 'fuel filter' (ZIP-CATALOUGE-MARCH-2026-1_compressed.pdf#p19)
+- ZIP ZP-2022: product_type 'cng filter' -> 'fuel filter' (Price-List-Zip-MARCH-2026_compressed-2.pdf#p9)
+- ZIP ZP-2075: product_type 'cng filter' -> 'fuel filter' (Price-List-Zip-MARCH-2026_compressed-2.pdf#p5)
 
 ## Excluded: not a car product
 

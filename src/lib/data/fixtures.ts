@@ -198,6 +198,10 @@ export function createFixtureSource(): DataSource {
         .slice(0, limit)
         .map(summary);
     },
+    async getBestsellers(limit = 12) {
+      // No bestseller list in the SAMPLE data: the featured pick stands in.
+      return live().filter((p) => p.is_featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, limit).map(summary);
+    },
     async listProducts({ q = '', categoryId, brandId, brandIds, modelId, limit = 24, offset = 0 }: ProductQuery) {
       const brandSet = brandIds?.length ? new Set(brandIds) : brandId ? new Set([brandId]) : null;
       const lim = Math.min(Math.max(limit, 1), 60);

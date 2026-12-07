@@ -13,6 +13,7 @@ import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
 import { breadcrumbSchema } from '../components/seo/schema';
 import { sampleDrawing, withoutTrailingSlash } from '../components/catalogue/lib';
+import { ON_REQUEST } from '../content/on-request';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -30,6 +31,15 @@ const cats = tree
     artSlug: c.slug,
     types: c.children.filter((k) => !counted || (facets.types[k.id] ?? 1) > 0).map((k) => k.name),
   }));
+// Families the shop helps with on order that have no listed parts yet: shown after the listed ones.
+const listed = new Set(cats.map((c) => c.artSlug));
+const onOrder = ON_REQUEST.filter((c) => !listed.has(c.slug)).map((c) => ({
+  name: c.name,
+  href: `${routes.orderService}?part=${encodeURIComponent(c.name)}#order`,
+  count: null,
+  artSlug: c.slug,
+  types: c.types,
+}));
 ---
 <Base settings={settings} title="Car parts by category in Dehradun"
   description="Every kind of car part at Raghav Motors, Rajpur Road, Dehradun: brakes, filters, lighting, suspension, batteries, oils and accessories. See which cars each part fits."
@@ -43,11 +53,23 @@ const cats = tree
       ? <p class="none">No categories are listed yet. Can't find your part? Ask us on WhatsApp.</p>
       : <RangeGrid items={cats} label="Categories" />}
   </section>
+  {onOrder.length > 0 && (
+    <section class="wrap block more" aria-labelledby="h-more">
+      <h2 id="h-more" class="t-section">More parts, on order</h2>
+      <p class="more-t">Not listed yet, but we can help. Send your list or chassis number and collect your parts the next day. <a href={routes.orderService}>How the order service works <span aria-hidden="true">→</span></a></p>
+      <RangeGrid items={onOrder} label="More parts, on order" numbered={false} />
+    </section>
+  )}
   <section class="wrap end"><RequestBox /></section>
 </Base>
 <style>
   .block { padding-top: 16px; }
   .none { padding: 16px 0; color: var(--text-muted); }
+  .more { padding-top: 40px; }
+  .more h2 { margin: 0; }
+  .more-t { margin: 8px 0 16px; color: var(--text-2); line-height: 1.5; max-width: 60ch; }
+  .more-t a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .more-t a:hover { text-decoration: underline; }
   .end { padding-top: 40px; }
   @media (min-width: 768px) {
     .block { padding-top: 24px; }

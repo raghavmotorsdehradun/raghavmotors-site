@@ -31,7 +31,7 @@ def engine_oil():
         # label
         + '<rect x="64" y="92" width="72" height="66" rx="3" fill="url(#gold)"/>'
         + '<rect x="64" y="92" width="72" height="14" rx="3" fill="#141416"/>'
-        + '<text x="100" y="138" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#141416" letter-spacing="-.5">5W-30</text>'
+        + '<text x="100" y="138" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#141416" letter-spacing="-.5">OIL</text>'
         + '<rect x="72" y="146" width="56" height="3" fill="#141416" opacity=".5"/>'
         + hl(64, 92, 72, 4, .25))
 
@@ -58,7 +58,7 @@ def brake_fluid():
         + '<path d="M88 64v24M93 64v24M98 64v24M103 64v24M108 64v24M113 64v24" stroke="#8A6A00" stroke-width="1" opacity=".55"/>'
         + '<rect x="66" y="118" width="68" height="44" fill="#1E4FA8"/>'
         + '<rect x="66" y="118" width="68" height="44" fill="url(#cylB)" opacity=".7"/>'
-        + '<text x="100" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">DOT 4</text>'
+        + '<text x="100" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">DOT</text>'
         + '<rect x="66" y="152" width="68" height="3" fill="#F2C230"/>')
 
 @drawing('gear-oil')
@@ -72,7 +72,7 @@ def gear_oil():
         + '<path d="M70 92 Q70 74 90 68 L110 68 Q130 74 130 92 L130 172 Q130 180 122 180 L78 180 Q70 180 70 172 Z" fill="url(#cylR)"/>'
         + '<rect x="70" y="112" width="60" height="50" fill="url(#cylS)"/>'
         + '<text x="100" y="135" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#5A0E0B">GEAR</text>'
-        + '<text x="100" y="152" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#1A1B1E">80W-90</text>'
+        + '<text x="100" y="152" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#1A1B1E">OIL</text>'
         + hl(80, 76, 5, 100, .2, 2))
 
 @drawing('additives')
@@ -193,6 +193,36 @@ def fuel_filter():
     # shade the round body with vertical light: use a horizontal-axis cylinder look via a second overlay
     shade = '<rect x="-48" y="-22" width="96" height="44" rx="6" fill="#000" opacity=".0"/>'
     return floor(100, 160, 70, 8) + g(body + shade, 100, 104, 1, -18)
+
+@drawing('cng-filter')
+def cng_filter():
+    # inline CNG filter: anodised aluminium canister with brass high-pressure fittings and a filter bowl below
+    out = [floor(100, 178, 60, 8)]
+    # brass inlet / outlet on the head, left and right
+    for x0, x1 in ((26, 56), (144, 174)):
+        out.append(f'<rect x="{x0}" y="56" width="{x1-x0}" height="16" rx="2" fill="url(#gold)"/>')
+        out.append(threads(x0 + 2, 58, x1 - x0 - 4, 12, 3.4, '#6E5418', .55))
+    out.append(hexnut(41, 52, 14, 24, '#F2D48A', '#C9A04A', '#7A5C1E'))
+    out.append(hexnut(159, 52, 14, 24, '#F2D48A', '#C9A04A', '#7A5C1E'))
+    # square machined head
+    out.append('<rect x="54" y="40" width="92" height="48" rx="5" fill="url(#steelL)"/>')
+    out.append('<rect x="54" y="40" width="92" height="7" rx="3" fill="#F4F5F6" opacity=".55"/>')
+    out.append('<rect x="54" y="82" width="92" height="6" fill="#55595F" opacity=".55"/>')
+    out.append('<circle cx="66" cy="52" r="3" fill="#2E3135"/><circle cx="134" cy="52" r="3" fill="#2E3135"/>')
+    # filter bowl (anodised blue-grey aluminium)
+    out.append(cyl(66, 88, 68, 74, 'cylAl', 'none', 11))
+    out.append('<rect x="66" y="88" width="68" height="8" fill="#3E4247" opacity=".55"/>')
+    for k in range(7):
+        y = 104 + k * 7
+        out.append(f'<path d="M66 {y} H134" stroke="#2E3135" stroke-width="1" opacity=".22"/>')
+    # drain screw at the bottom
+    out.append('<path d="M92 170 h16 v8 h-16 z" fill="url(#steelD)"/>')
+    # label band with lime accent
+    out.append('<rect x="72" y="116" width="56" height="22" rx="2" fill="#141517" opacity=".9"/>')
+    out.append('<rect x="72" y="116" width="4" height="22" fill="#D4F542"/>')
+    out.append('<text x="103" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#FFFFFF" opacity=".92">CNG</text>')
+    out.append(hl(72, 96, 6, 62, .2))
+    return ''.join(out)
 
 @drawing('other-filters')
 def other_filters():
@@ -389,7 +419,7 @@ def battery():
     out.append('<path d="M80 124 L180 102 L180 132 L80 154 Z" fill="#E9EAE8"/>')
     out.append('<path d="M80 124 L180 102 L180 108 L80 130 Z" fill="#9FB83A"/>')
     out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#141416" transform="matrix(1 -.22 0 1 92 150)">12V</text>')
-    out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#55585C" transform="matrix(1 -.22 0 1 128 142)">65Ah</text>')
+    out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#55585C" transform="matrix(1 -.22 0 1 128 142)"></text>')
     # terminals
     for (x, y, col) in ((52, 82, '#C9332A'), (140, 72, '#1A1B1E')):
         out.append(cyl(x - 9, y - 10, 18, 10, 'cylS', 'steelL', 4))
@@ -587,7 +617,7 @@ def gas_springs():
         '<rect x="22" y="-3" width="56" height="2" fill="#FFFFFF"/>'
         '<rect x="76" y="-6" width="8" height="12" fill="url(#steelD)"/>'
         '<circle cx="90" cy="0" r="8" fill="url(#steelD)"/><circle cx="90" cy="0" r="3.4" fill="#0E0F10"/>'
-        '<text x="-50" y="4" font-family="Arial" font-size="8" font-weight="700" fill="#8E9298">400N</text>'
+        '<text x="-50" y="4" font-family="Arial" font-size="8" font-weight="700" fill="#8E9298"></text>'
     )
     return floor(100, 164, 74, 7) + g(body, 100, 96, 1, -32) + g(body, 108, 128, .7, -32).replace('400N', '')
 
@@ -1324,3 +1354,693 @@ def more_parts():
         gear.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="4" fill="#1A1B1E"/>')
     return floor(100, 184, 76, 7) + g(''.join(gear), 74, 84) + g(part().replace(floor(100, 184, 72, 7), ''), 70, 40, .6)
 
+
+
+# =====================================================================================
+# Cooling and AC
+# =====================================================================================
+def _rad(x=0, y=0, cap=True):
+    """Radiator, front view: black plastic side tanks, aluminium louvered core, hose necks, filler cap."""
+    o = []
+    o.append(f'<rect x="{x+49}" y="{y+60}" width="108" height="92" fill="#0A0B0C" transform="translate(3 4)"/>')
+    # core: dark tube bed with bright louvers
+    o.append(f'<rect x="{x+46}" y="{y+56}" width="110" height="94" fill="#2B2E32"/>')
+    rows = ''.join(f'M{x+46} {y+58+k*3.2:.1f} H{x+156}' for k in range(28))
+    o.append(f'<path d="{rows}" stroke="#C4C8CC" stroke-width="1.7" opacity=".85"/>')
+    cols = ''.join(f'M{x+46+k*11} {y+56} V{y+150}' for k in range(1, 10))
+    o.append(f'<path d="{cols}" stroke="#7B8086" stroke-width=".9" opacity=".5"/>')
+    o.append(f'<rect x="{x+46}" y="{y+56}" width="110" height="94" fill="url(#sheen)"/>')
+    o.append(f'<rect x="{x+46}" y="{y+56}" width="110" height="3" fill="#E9EBED" opacity=".5"/>')
+    # side tanks
+    o.append(f'<rect x="{x+22}" y="{y+50}" width="26" height="106" rx="7" fill="url(#cylD)"/>')
+    o.append(f'<rect x="{x+154}" y="{y+50}" width="26" height="106" rx="7" fill="url(#cylD)"/>')
+    for tx in (x+24, x+156):
+        o.append(f'<path d="M{tx} {y+66}h22M{tx} {y+82}h22M{tx} {y+98}h22M{tx} {y+114}h22M{tx} {y+130}h22" stroke="#000" stroke-width="1" opacity=".5"/>')
+    o.append(hl(x+26, y+56, 4, 94, .12, 2))
+    # crimp seam
+    o.append(f'<rect x="{x+46}" y="{y+54}" width="3" height="98" fill="#8A8F95"/><rect x="{x+153}" y="{y+54}" width="3" height="98" fill="#8A8F95"/>')
+    # inlet neck (top left) and outlet neck (bottom right)
+    o.append(f'<rect x="{x+26}" y="{y+34}" width="18" height="20" rx="2" fill="url(#cylD)"/>'
+             f'<rect x="{x+23}" y="{y+34}" width="24" height="5" rx="2" fill="url(#cylS)"/>')
+    o.append(f'<rect x="{x+176}" y="{y+120}" width="18" height="18" rx="2" fill="url(#plastic)"/>'
+             f'<rect x="{x+190}" y="{y+117}" width="5" height="24" rx="2" fill="url(#steel)"/>')
+    if cap:
+        o.append(f'<rect x="{x+152}" y="{y+40}" width="20" height="14" rx="2" fill="url(#cylD)"/>'
+                 f'<rect x="{x+149}" y="{y+30}" width="26" height="12" rx="3" fill="url(#cylG)"/>'
+                 f'<path d="M{x+154} {y+32}v8M{x+158} {y+32}v8M{x+162} {y+32}v8M{x+166} {y+32}v8M{x+170} {y+32}v8" stroke="#6B5016" stroke-width=".9" opacity=".6"/>')
+    # mounting pins
+    o.append(f'<rect x="{x+98}" y="{y+42}" width="8" height="14" rx="2" fill="url(#steelD)"/><rect x="{x+98}" y="{y+150}" width="8" height="12" rx="2" fill="url(#steelD)"/>')
+    return ''.join(o)
+
+@drawing('radiators')
+def radiators():
+    return floor(100, 180, 78, 7) + g(_rad(), -2, 0, 1)
+
+def _fan(cx, cy, R=46, blades=7, shroud=True):
+    """Electric cooling fan in its plastic shroud, seen from the front."""
+    o = []
+    S = R + 10
+    if shroud:
+        o.append(f'<rect x="{cx-S+4}" y="{cy-S+5}" width="{2*S}" height="{2*S}" rx="10" fill="#050606"/>')
+        o.append(f'<rect x="{cx-S}" y="{cy-S}" width="{2*S}" height="{2*S}" rx="10" fill="url(#plastic)"/>')
+        o.append(f'<rect x="{cx-S+1}" y="{cy-S+1}" width="{2*S-2}" height="3" rx="1.5" fill="#6E7278" opacity=".5"/>')
+        for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+            o.append(f'<circle cx="{cx+sx*(S-6)}" cy="{cy+sy*(S-6)}" r="3" fill="#0A0B0C"/><circle cx="{cx+sx*(S-6)}" cy="{cy+sy*(S-6)}" r="1.2" fill="#6E7278"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R+2}" fill="#030404"/>')
+    # stator spokes behind the blades
+    for k in range(4):
+        a = math.radians(k * 90 + 45)
+        o.append(f'<path d="M{f(cx)} {f(cy)} L{f(cx+(R)*math.cos(a))} {f(cy+(R)*math.sin(a))}" stroke="#25272B" stroke-width="5"/>')
+    inner = []
+    for k in range(blades):
+        a = k * 360 / blades
+        inner.append(f'<g transform="rotate({f(a)})">'
+                     f'<path d="M10 -5 C26 -16 {R-14} -17 {R-3} -8 C{R+1} -2 {R-2} 6 {R-8} 8 C{R-24} 6 24 10 10 7 Z" fill="url(#carbon)" stroke="#8A8F95" stroke-width=".6" stroke-opacity=".5"/>'
+                     f'<path d="M14 -4 C28 -13 {R-16} -14 {R-8} -9" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".28"/></g>')
+    o.append(f'<g transform="translate({cx} {cy})">' + ''.join(inner) + '</g>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#2D3035" stroke-width="3.4"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R-1.5}" fill="none" stroke="#9AA0A6" stroke-width=".8" opacity=".5"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="13" fill="url(#cylD)"/><circle cx="{cx}" cy="{cy}" r="13" fill="none" stroke="#5C6066" stroke-width="1.4"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="5" fill="url(#steelL)"/>')
+    return ''.join(o)
+
+@drawing('cooling-fans')
+def cooling_fans():
+    return floor(100, 182, 70, 7) + _fan(100, 98, 52, 7)
+
+@drawing('cooling-ac')
+def cooling_ac():
+    return (floor(100, 182, 80, 7)
+        + g(_rad(), -4, 8, .86)
+        + g(_fan(0, 0, 40, 7), 128, 120, .94))
+
+@drawing('water-pumps')
+def water_pumps():
+    cx, cy = 98, 104
+    o = [floor(100, 184, 70, 7)]
+    # cast housing with ears and inlet snout
+    ears = ''.join(f'<circle cx="{f(cx+66*math.cos(math.radians(a)))}" cy="{f(cy+66*math.sin(math.radians(a)))}" r="12" fill="url(#cylAl)"/>' for a in (-60, 60, 180))
+    o.append(f'<circle cx="{cx+4}" cy="{cy+5}" r="62" fill="#0A0B0C"/>')
+    o.append(ears)
+    o.append(f'<path d="M{cx+30} {cy+38} L{cx+66} {cy+52} L{cx+72} {cy+34} L{cx+40} {cy+16} Z" fill="url(#cylAl)"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="60" fill="url(#discFace)"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="60" fill="none" stroke="#E9EBED" stroke-width="1.2" opacity=".6"/>')
+    for a in (-60, 60, 180):
+        x, y = polar(cx, cy, 66, a)
+        o.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="5" fill="#16181A"/><circle cx="{f(x)}" cy="{f(y)}" r="3" fill="url(#steelL)"/>')
+    # gasket face, bolts and dark cavity
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="52" fill="url(#iron)" opacity=".9"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="46" fill="#08090A"/>')
+    for a in range(0, 360, 45):
+        x, y = polar(cx, cy, 54.5, a + 22)
+        o.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="2.6" fill="url(#steelL)" stroke="#2A2D31" stroke-width=".6"/>')
+    # impeller: back plate plus curved vanes
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="38" fill="url(#steelD)"/>')
+    vanes = []
+    for k in range(8):
+        vanes.append(f'<g transform="rotate({k*45})"><path d="M7 -3 C16 -4 24 -13 36 -22 L40 -16 C30 -8 22 4 8 5 Z" fill="url(#steel)" stroke="#2E3236" stroke-width=".7"/></g>')
+    o.append(f'<g transform="translate({cx} {cy})">' + ''.join(vanes) + '</g>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="38" fill="none" stroke="#C3C7CB" stroke-width="1.6" opacity=".8"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="9" fill="url(#cylC)"/><circle cx="{cx}" cy="{cy}" r="3.4" fill="#16181A"/>')
+    # pipe outlet
+    o.append(f'<rect x="{cx+60}" y="{cy+24}" width="18" height="20" rx="3" transform="rotate(24 {cx+60} {cy+34})" fill="url(#cylAl)"/>')
+    return ''.join(o)
+
+@drawing('thermostats')
+def thermostats():
+    o = [floor(100, 184, 54, 6)]
+    # brass capsule and spring below the flange
+    o.append(coil(100, 88, 142, 21, 4.6, 5, '#C5C9CD', '#4A4E53', 4.4))
+    o.append('<rect x="88" y="136" width="24" height="34" rx="3" fill="url(#cylG)"/>')
+    o.append('<path d="M88 146h24M88 154h24" stroke="#6B5016" stroke-width="1" opacity=".6"/>')
+    o.append('<rect x="95" y="168" width="10" height="9" rx="2" fill="url(#cylG)"/>')
+    # frame arms rising from the flange to the valve cap
+    o.append('<path d="M52 82 C58 52 74 40 100 38 C126 40 142 52 148 82" fill="none" stroke="#1B1D20" stroke-width="9"/>')
+    o.append('<path d="M52 82 C58 52 74 40 100 38 C126 40 142 52 148 82" fill="none" stroke="url(#steel)" stroke-width="6"/>')
+    o.append('<path d="M56 76 C62 52 76 44 98 42" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".5"/>')
+    o.append('<ellipse cx="100" cy="40" rx="15" ry="5" fill="url(#cylC)"/>')
+    # rubber seal ring and flange
+    o.append('<ellipse cx="100" cy="90" rx="66" ry="17" fill="#07080A"/>')
+    o.append('<ellipse cx="100" cy="86" rx="66" ry="17" fill="url(#rubber)"/>')
+    o.append('<ellipse cx="100" cy="84" rx="58" ry="14" fill="url(#steel)"/>')
+    o.append('<ellipse cx="100" cy="84" rx="40" ry="9" fill="url(#steelD)"/>')
+    o.append('<ellipse cx="100" cy="82" rx="26" ry="6" fill="#0A0B0C"/>')
+    o.append('<rect x="56" y="80" width="88" height="3" fill="#FFFFFF" opacity="0"/>')
+    o.append('<circle cx="62" cy="84" r="2.4" fill="#16181A"/><circle cx="138" cy="84" r="2.4" fill="#16181A"/>')
+    o.append('<path d="M64 74 Q100 66 136 74" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".4"/>')
+    return ''.join(o)
+
+@drawing('ac-parts')
+def ac_parts():
+    o = [floor(100, 184, 72, 7)]
+    # compressor body: ribbed aluminium cylinder lying on its side, pulley and clutch plate on the left
+    o.append('<rect x="76" y="62" width="82" height="86" rx="12" fill="#0A0B0C" transform="translate(4 5)"/>')
+    o.append('<rect x="76" y="62" width="82" height="86" rx="12" fill="url(#cylAl)" transform="rotate(90 117 105) translate(0 0)" opacity="0"/>')
+    o.append('<rect x="76" y="62" width="82" height="86" rx="12" fill="url(#steel)"/>')
+    o.append('<path d="M92 62v86M104 62v86M116 62v86M128 62v86M140 62v86" stroke="#3E4247" stroke-width="2" opacity=".55"/>')
+    o.append('<path d="M94 62v86M106 62v86M118 62v86M130 62v86M142 62v86" stroke="#FFFFFF" stroke-width="1" opacity=".5"/>')
+    o.append('<rect x="150" y="72" width="14" height="66" rx="5" fill="url(#steelD)"/>')
+    # mounting ears
+    o.append('<path d="M80 62 L68 50 L84 46 L96 62 Z" fill="url(#steelD)"/><circle cx="76" cy="52" r="4" fill="#0E0F10"/>')
+    o.append('<path d="M80 148 L68 160 L84 164 L96 148 Z" fill="url(#steelD)"/><circle cx="76" cy="158" r="4" fill="#0E0F10"/>')
+    # port block on top with two O-ring ports
+    o.append('<rect x="104" y="40" width="46" height="26" rx="4" fill="url(#steel)"/>')
+    o.append('<rect x="104" y="40" width="46" height="5" rx="2" fill="#FFFFFF" opacity=".45"/>')
+    for px in (116, 138):
+        o.append(f'<circle cx="{px}" cy="52" r="7" fill="#0A0B0C"/><circle cx="{px}" cy="52" r="5" fill="url(#steelD)"/><circle cx="{px}" cy="52" r="7" fill="none" stroke="#5B4636" stroke-width="2"/>')
+    # clutch assembly: grooved pulley, then the clutch plate and centre nut
+    o.append('<rect x="42" y="56" width="36" height="98" rx="5" fill="url(#steelD)"/>')
+    o.append(''.join(f'<rect x="{44+k*5}" y="56" width="2.4" height="98" fill="#0E0F10" opacity=".7"/>' for k in range(7)))
+    o.append('<rect x="42" y="56" width="36" height="5" fill="#FFFFFF" opacity=".3"/>')
+    o.append('<rect x="28" y="68" width="16" height="74" rx="4" fill="url(#steel)"/>')
+    o.append('<rect x="20" y="92" width="10" height="26" rx="3" fill="url(#cylS)"/>')
+    o.append('<rect x="28" y="68" width="16" height="4" fill="#FFFFFF" opacity=".5"/>')
+    o.append('<path d="M96 108 h50" stroke="#D4F542" stroke-width="3" stroke-linecap="round" opacity=".9"/>')
+    return ''.join(o)
+
+@drawing('cooling-hoses')
+def cooling_hoses():
+    path = 'M36 58 C36 134 78 162 110 130 C136 104 168 98 168 152'
+    o = [floor(100, 184, 70, 7)]
+    # steel pipe stubs
+    o.append('<rect x="24" y="36" width="24" height="26" rx="2" fill="url(#cylS)"/><rect x="21" y="36" width="30" height="5" rx="2" fill="url(#cylC)"/>')
+    o.append('<rect x="156" y="146" width="24" height="26" rx="2" fill="url(#cylS)"/><rect x="153" y="168" width="30" height="5" rx="2" fill="url(#cylC)"/>')
+    o.append(f'<path d="{path}" fill="none" stroke="#050606" stroke-width="28" transform="translate(3 4)"/>')
+    o.append(f'<path d="{path}" fill="none" stroke="#17181B" stroke-width="26"/>')
+    o.append(f'<path d="{path}" fill="none" stroke="#2F3237" stroke-width="18" transform="translate(-2 -2)"/>')
+    o.append(f'<path d="{path}" fill="none" stroke="#08090A" stroke-width="26" stroke-dasharray="1.6 8" opacity=".75"/>')
+    o.append(f'<path d="{path}" fill="none" stroke="#9AA0A6" stroke-width="2.4" opacity=".45" transform="translate(-6 -3)"/>')
+    # worm-drive hose clamps
+    for (x, y) in ((36, 66), (168, 140)):
+        o.append(f'<rect x="{x-16}" y="{y-5}" width="32" height="10" rx="2" fill="url(#steel)"/>'
+                 f'<path d="M{x-14} {y-1}h28M{x-14} {y+2}h28" stroke="#5E636A" stroke-width=".7" opacity=".7"/>'
+                 f'<rect x="{x+9}" y="{y-9}" width="12" height="18" rx="2" fill="url(#steelD)"/>'
+                 f'<circle cx="{x+15}" cy="{y}" r="3.2" fill="url(#steelL)" stroke="#2A2D31" stroke-width=".6"/>')
+    return ''.join(o)
+
+
+# =====================================================================================
+# Engine parts
+# =====================================================================================
+def _piston(cx, top, w=72, h=84, rings=True):
+    """Piston in side view: crown, ring lands with rings, skirt and the gudgeon pin bore. Axis vertical."""
+    x = cx - w / 2
+    o = []
+    o.append(f'<path d="M{f(x)} {f(top+8)} L{f(x)} {f(top+h-6)} Q{f(x)} {f(top+h)} {f(x+8)} {f(top+h)} L{f(x+w-8)} {f(top+h)} Q{f(x+w)} {f(top+h)} {f(x+w)} {f(top+h-6)} L{f(x+w)} {f(top+8)} Z" fill="url(#cylAl)"/>')
+    # crown face
+    o.append(f'<ellipse cx="{f(cx)}" cy="{f(top+8)}" rx="{f(w/2)}" ry="{f(w*.15)}" fill="url(#steelL)"/>')
+    o.append(f'<ellipse cx="{f(cx)}" cy="{f(top+8)}" rx="{f(w/2-9)}" ry="{f(w*.15-4)}" fill="#8F959B"/>')
+    o.append(f'<ellipse cx="{f(cx-8)}" cy="{f(top+7)}" rx="{f(w*.2)}" ry="{f(w*.05)}" fill="#14161A" opacity=".7"/>')
+    if rings:
+        for k in range(3):
+            y = top + 20 + k * 8.5
+            o.append(f'<rect x="{f(x-.5)}" y="{f(y)}" width="{f(w+1)}" height="5.4" rx="2.4" fill="url(#steelD)"/>'
+                     f'<rect x="{f(x+2)}" y="{f(y)}" width="{f(w-4)}" height="1.6" fill="#FFFFFF" opacity=".45"/>')
+    # skirt with pin boss, graphite-coloured stripe
+    o.append(f'<rect x="{f(x+4)}" y="{f(top+h*.52)}" width="{f(w-8)}" height="{f(h*.46)}" rx="4" fill="#3C3F44" opacity=".35"/>')
+    o.append(f'<ellipse cx="{f(cx)}" cy="{f(top+h*.66)}" rx="{f(w*.15)}" ry="{f(w*.15)}" fill="#0C0D0F"/>')
+    o.append(f'<ellipse cx="{f(cx)}" cy="{f(top+h*.66)}" rx="{f(w*.15)}" ry="{f(w*.15)}" fill="none" stroke="#C3C7CB" stroke-width="1.6"/>')
+    o.append(f'<circle cx="{f(cx)}" cy="{f(top+h*.66)}" r="{f(w*.1)}" fill="url(#cylS)"/>')
+    o.append(hl(x + 5, top + 14, 5, h - 22, .22, 2))
+    return ''.join(o)
+
+def _conrod(cx, y0, y1, big=22):
+    """Connecting rod pointing down from a small end at y0 to a big end at y1."""
+    o = []
+    o.append(f'<path d="M{cx-9} {y0} L{cx+9} {y0} L{cx+12} {y1-big+4} L{cx-12} {y1-big+4} Z" fill="url(#cylS)"/>')
+    # I-beam web recess
+    o.append(f'<rect x="{cx-4}" y="{y0+10}" width="8" height="{y1-big-y0-8}" rx="3" fill="#2B2E32"/>')
+    o.append(f'<rect x="{cx-4}" y="{y0+10}" width="2" height="{y1-big-y0-8}" fill="#9AA0A6" opacity=".5"/>')
+    # big end with bearing cap and two bolts
+    o.append(f'<circle cx="{cx}" cy="{y1}" r="{big}" fill="url(#steel)"/>')
+    o.append(f'<circle cx="{cx}" cy="{y1}" r="{big-8}" fill="#0A0B0C"/>')
+    o.append(f'<circle cx="{cx}" cy="{y1}" r="{big-8}" fill="none" stroke="#B26B45" stroke-width="2.6"/>')
+    o.append(f'<path d="M{cx-big} {y1+6} H{cx+big}" stroke="#2A2D31" stroke-width="1.2"/>')
+    for sx in (-1, 1):
+        o.append(f'<rect x="{cx+sx*(big-6)-3.5}" y="{y1+6}" width="7" height="{big-4}" rx="2" fill="url(#steelD)"/>'
+                 f'<circle cx="{cx+sx*(big-6)}" cy="{y1+big+1}" r="4.6" fill="url(#steelL)" stroke="#2A2D31" stroke-width=".7"/>')
+    return ''.join(o)
+
+@drawing('engine-parts')
+def engine_parts():
+    rod = _conrod(0, -27, 58, 21)
+    # small end sits inside the piston, so draw the rod first
+    body = rod + _piston(0, -80, 68, 80, True)
+    return floor(100, 184, 54, 6) + g(body, 98, 92, .98, 14)
+
+@drawing('pistons-rings')
+def pistons_rings():
+    o = [floor(100, 184, 72, 7)]
+    o.append(g(_piston(0, 0, 70, 84, True), 66, 40, 1, -6))
+    # a ring set lying flat: three open rings stacked in perspective
+    for k, (yy, c) in enumerate(((150, 'steelD'), (140, 'steel'), (130, 'steelL'))):
+        pass
+    for yy in (162, 152, 142):
+        o.append(f'<ellipse cx="142" cy="{yy+3}" rx="34" ry="11" fill="none" stroke="#050606" stroke-width="5"/>')
+        o.append(f'<ellipse cx="142" cy="{yy}" rx="34" ry="11" fill="none" stroke="#9AA0A6" stroke-width="4.4"/>')
+        o.append(f'<ellipse cx="142" cy="{yy-1}" rx="34" ry="11" fill="none" stroke="#F2F3F4" stroke-width="1.4" opacity=".8"/>')
+        o.append(f'<path d="M168 {yy-5} l5 -1" stroke="#0A0B0C" stroke-width="3.4"/>')
+    return ''.join(o)
+
+@drawing('gaskets-seals')
+def gaskets_seals():
+    o = [floor(100, 178, 80, 7)]
+    gx, gy, gw, gh = 14, 44, 160, 82
+    # multi-layer steel head gasket: thickness edge, face, bores with eyelets
+    o.append(f'<rect x="{gx}" y="{gy+5}" width="{gw}" height="{gh}" rx="12" fill="#2E3236"/>')
+    o.append(f'<rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="12" fill="url(#steel)"/>')
+    o.append(f'<rect x="{gx+3}" y="{gy+3}" width="{gw-6}" height="{gh-6}" rx="10" fill="none" stroke="#6E7278" stroke-width="1" opacity=".7"/>')
+    for i, bx in enumerate((42, 80, 118, 156)):
+        by = gy + gh / 2
+        o.append(f'<circle cx="{bx}" cy="{by}" r="19" fill="url(#steelD)"/>')
+        o.append(f'<circle cx="{bx}" cy="{by}" r="15" fill="#0A0B0C"/>')
+        o.append(f'<circle cx="{bx}" cy="{by}" r="16.5" fill="none" stroke="#D5D8DB" stroke-width="2.2"/>')
+        o.append(f'<circle cx="{bx}" cy="{by}" r="19" fill="none" stroke="#2E3236" stroke-width=".8"/>')
+        for sy in (-1, 1):
+            o.append(f'<circle cx="{bx+19}" cy="{by+sy*26}" r="3.6" fill="#0A0B0C"/>' if bx < 156 else '')
+    for bx in (24, 61, 99, 137, 172):
+        for by in (gy + 12, gy + gh - 12):
+            o.append(f'<circle cx="{bx}" cy="{by}" r="4" fill="#0A0B0C"/><circle cx="{bx}" cy="{by}" r="4" fill="none" stroke="#CDD0D3" stroke-width="1.2"/>')
+    # small coolant / oil passages
+    for px in (61, 99, 137):
+        o.append(f'<ellipse cx="{px}" cy="{gy+gh/2}" rx="4" ry="6" fill="#0A0B0C"/>')
+    o.append(f'<path d="M26 {gy+7} H172" stroke="#FFFFFF" stroke-width="1.4" opacity=".55"/>')
+    # radial lip seal in front, rubber with a steel case
+    sx, sy = 148, 148
+    o.append(f'<ellipse cx="{sx+3}" cy="{sy+5}" rx="30" ry="24" fill="#050606"/>')
+    o.append(f'<circle cx="{sx}" cy="{sy}" r="27" fill="url(#rubber)"/>')
+    o.append(f'<circle cx="{sx}" cy="{sy}" r="22" fill="url(#steel)"/>')
+    o.append(f'<circle cx="{sx}" cy="{sy}" r="15" fill="url(#plastic)"/>')
+    o.append(f'<circle cx="{sx}" cy="{sy}" r="11" fill="#07080A"/>')
+    o.append(f'<circle cx="{sx}" cy="{sy}" r="13" fill="none" stroke="#9AA0A6" stroke-width="1.6"/>')
+    o.append(f'<circle cx="{sx}" cy="{sy}" r="27" fill="none" stroke="#5C6066" stroke-width=".8" opacity=".6"/>')
+    return ''.join(o)
+
+def _valve(cx, top, L=84):
+    o = []
+    o.append(f'<path d="M{cx-2.8} {top} L{cx-2.8} {top+L-20} C{cx-3} {top+L-10} {cx-9} {top+L-6} {cx-21} {top+L} L{cx-21} {top+L+5} Q{cx} {top+L+10} {cx+21} {top+L+5} L{cx+21} {top+L} C{cx+9} {top+L-6} {cx+3} {top+L-10} {cx+2.8} {top+L-20} L{cx+2.8} {top} Z" fill="url(#cylS)"/>')
+    o.append(f'<ellipse cx="{cx}" cy="{top+L+4}" rx="21" ry="5" fill="url(#steelD)"/>')
+    o.append(f'<path d="M{cx-21} {top+L+5} Q{cx} {top+L+10} {cx+21} {top+L+5}" fill="none" stroke="#F2F3F4" stroke-width="1" opacity=".6"/>')
+    # keeper grooves and chamfered tip
+    for k in range(3):
+        o.append(f'<rect x="{cx-3.2}" y="{top+5+k*3.4}" width="6.4" height="1.6" fill="#2A2D31"/>')
+    o.append(f'<rect x="{cx-2.8}" y="{top}" width="5.6" height="3" fill="#F2F3F4" opacity=".6"/>')
+    # hardened stem tip band
+    o.append(f'<rect x="{cx-3}" y="{top+30}" width="6" height="2" fill="#B26B45" opacity=".9"/>')
+    return ''.join(o)
+
+@drawing('valves-camshafts')
+def valves_camshafts():
+    o = [floor(100, 184, 72, 7)]
+    # camshaft along the top, tilted slightly
+    cam = []
+    cam.append('<rect x="-84" y="-5" width="168" height="10" rx="3" fill="url(#steel)"/>')
+    for jx in (-70, -20, 30, 76):
+        cam.append(f'<rect x="{jx-6}" y="-8" width="12" height="16" rx="2" fill="url(#steelD)"/><rect x="{jx-6}" y="-8" width="12" height="3" fill="#FFFFFF" opacity=".4"/>')
+    for lx, ry, off in ((-50, 15, -5), (-38, 13, 4), (0, 16, -6), (12, 12, 5), (52, 15, -4), (64, 14, 5)):
+        cam.append(f'<ellipse cx="{lx}" cy="{off}" rx="4.6" ry="{ry}" fill="#1A1C1F" transform="translate(1.5 2)"/>')
+        cam.append(f'<ellipse cx="{lx}" cy="{off}" rx="4.6" ry="{ry}" fill="url(#cylS)"/>')
+    # drive gear / sprocket on the end
+    cam.append('<rect x="82" y="-14" width="10" height="28" rx="3" fill="url(#steelD)"/>')
+    cam.append('<rect x="92" y="-3" width="8" height="6" rx="1" fill="url(#steel)"/>')
+    o.append(g(''.join(cam), 98, 52, .86, -5))
+    o.append(_valve(70, 82, 82))
+    o.append(_valve(128, 76, 82))
+    return ''.join(o)
+
+@drawing('fuel-injectors')
+def fuel_injectors():
+    b = []
+    # spray fan from the nozzle
+    # nozzle tip and lower o-ring
+    b.append('<rect x="-4.5" y="36" width="9" height="26" rx="2" fill="url(#cylG)"/>')
+    b.append('<rect x="-6.5" y="30" width="13" height="8" rx="3" fill="#3B2B1D"/><rect x="-6.5" y="30" width="13" height="2" rx="1" fill="#8B6B4A" opacity=".7"/>')
+    # body
+    b.append('<rect x="-8.5" y="-34" width="17" height="66" rx="2" fill="url(#cylS)"/>')
+    b.append('<rect x="-8.5" y="-6" width="17" height="3" fill="#2A2D31"/><rect x="-8.5" y="8" width="17" height="3" fill="#2A2D31"/>')
+    b.append('<rect x="-8.5" y="-22" width="17" height="10" fill="url(#cylD)"/>')
+    # top o-ring and fuel inlet neck
+    b.append('<rect x="-7.5" y="-46" width="15" height="14" rx="2" fill="url(#cylC)"/>')
+    b.append('<rect x="-9.5" y="-52" width="19" height="8" rx="3.5" fill="#3B2B1D"/><rect x="-9.5" y="-52" width="19" height="2" rx="1" fill="#8B6B4A" opacity=".7"/>')
+    # electrical connector: black plastic shroud with two pins
+    b.append('<path d="M-15 -38 L-34 -38 L-34 -62 L-15 -62 Z" fill="url(#cylD)" transform="translate(0 0)"/>')
+    b.append('<rect x="-34" y="-62" width="20" height="24" rx="3" fill="url(#plastic)"/>')
+    b.append('<rect x="-32" y="-59" width="16" height="18" rx="2" fill="#050607"/>')
+    b.append('<rect x="-30" y="-55" width="2.6" height="10" fill="#C79B3C"/><rect x="-23" y="-55" width="2.6" height="10" fill="#C79B3C"/>')
+    b.append('<rect x="-36" y="-52" width="3" height="10" rx="1" fill="#6E7278"/>')
+    b.append('<rect x="-34" y="-62" width="20" height="2.6" rx="1" fill="#8A8F95" opacity=".6"/>')
+    b.append('<rect x="-14" y="-40" width="10" height="5" fill="#16181A"/>')
+    return floor(100, 184, 40, 5) + g(''.join(b), 98, 98, 1.12, 28)
+
+@drawing('turbochargers')
+def turbochargers():
+    o = [floor(100, 184, 72, 7)]
+    # exhaust outlet pipe and turbine housing (cast iron, behind and to the right)
+    o.append('<rect x="118" y="132" width="44" height="40" rx="3" fill="url(#iron)" transform="rotate(-8 140 150)"/>')
+    o.append('<rect x="112" y="166" width="56" height="9" rx="2" fill="url(#steelD)" transform="rotate(-8 140 170)"/>')
+    o.append('<circle cx="124" cy="96" r="44" fill="#07080A" transform="translate(4 5)"/>')
+    o.append('<circle cx="124" cy="96" r="44" fill="url(#iron)"/>')
+    o.append('<path d="M124 96 m0 -40 a40 40 0 1 1 -40 40 a30 30 0 0 1 30 -30 a20 20 0 0 1 20 20" fill="none" stroke="#8C5C3E" stroke-width="1.6" opacity=".5"/>')
+    o.append('<circle cx="124" cy="96" r="44" fill="none" stroke="#9A6A4A" stroke-width="2" opacity=".5"/>')
+    for a in range(0, 360, 72):
+        x, y = polar(124, 96, 36, a + 20)
+        o.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="2.6" fill="url(#steelD)"/>')
+    # compressor volute (aluminium) with tangential outlet
+    o.append('<path d="M82 52 C42 50 24 84 30 112 C36 144 64 158 92 154 C120 150 134 128 132 102 C130 86 124 70 120 60 L160 40 L172 66 L134 82 Z" fill="#050606" transform="translate(4 5)"/>')
+    o.append('<path d="M82 52 C42 50 24 84 30 112 C36 144 64 158 92 154 C120 150 134 128 132 102 C130 86 124 70 120 60 L160 40 L172 66 L134 82 C130 70 108 52 82 52 Z" fill="url(#discFace)"/>')
+    o.append('<path d="M82 52 C42 50 24 84 30 112" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".7"/>')
+    o.append('<path d="M40 100 C44 74 64 62 86 64" fill="none" stroke="#6E7278" stroke-width="1.2" opacity=".6"/>')
+    # outlet flange
+    o.append('<path d="M150 36 L178 66 L170 72 L142 42 Z" fill="url(#steel)" stroke="#3E4247" stroke-width=".8"/>')
+    # inlet bore and compressor wheel
+    o.append('<circle cx="82" cy="104" r="40" fill="url(#steelD)"/>')
+    o.append('<circle cx="82" cy="104" r="35" fill="#050607"/>')
+    wheel = []
+    for k in range(10):
+        wheel.append(f'<g transform="rotate({k*36})"><path d="M5 -2 C14 -4 24 -12 31 -22 L35 -17 C28 -8 20 3 6 5 Z" fill="url(#steel)" stroke="#2E3236" stroke-width=".6"/></g>')
+    o.append('<g transform="translate(82 104)">' + ''.join(wheel) + '</g>')
+    o.append('<circle cx="82" cy="104" r="35" fill="none" stroke="#C3C7CB" stroke-width="1.4" opacity=".7"/>')
+    o.append('<circle cx="82" cy="104" r="9" fill="url(#cylC)"/><circle cx="82" cy="104" r="3.5" fill="#16181A"/>')
+    for a in range(0, 360, 60):
+        x, y = polar(82, 104, 44, a + 30)
+        o.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="2.3" fill="url(#steelL)" stroke="#2A2D31" stroke-width=".5"/>')
+    return ''.join(o)
+
+@drawing('engine-bearings')
+def engine_bearings():
+    def shell(cx, cy):
+        # a half-shell resting on its split face, seen from above the front: thickness edge, steel back, lining
+        t = [f'<g transform="translate({cx} {cy}) scale(1 .66)">']
+        t.append(f'<g transform="translate(0 12)">{arc_band(0, 0, 38, 58, 0, 180, "#0C0D0F")}</g>')
+        t.append(f'<g transform="translate(0 6)">{arc_band(0, 0, 38, 58, 0, 180, "url(#steelD)")}</g>')
+        t.append(arc_band(0, 0, 38, 58, 0, 180, 'url(#steel)'))
+        t.append(arc_band(0, 0, 38, 49, 0, 180, 'url(#copper)'))
+        t.append(arc_band(0, 0, 40, 43, 6, 174, '#F2C9A8'))
+        t.append('<path d="M-40 0 H-30 M30 0 H40" stroke="#E9EBED" stroke-width="2"/>')
+        t.append('</g>')
+        # locating tab and oil hole on the lining
+        t.append(f'<rect x="{cx-61}" y="{cy-2}" width="9" height="6" rx="1" fill="url(#steel)"/>')
+        t.append(f'<ellipse cx="{cx}" cy="{cy+31}" rx="4.4" ry="2.6" fill="#14100C"/>')
+        return ''.join(t)
+    return floor(100, 182, 74, 7) + shell(80, 82) + shell(116, 138)
+
+@drawing('oil-coolers')
+def oil_coolers():
+    o = [floor(100, 178, 74, 7)]
+    o.append('<rect x="40" y="62" width="130" height="84" rx="6" fill="#050606" transform="translate(4 5)"/>')
+    # braided hose stubs and fittings (left side)
+    for yy in (84, 124):
+        o.append(f'<rect x="12" y="{yy-9}" width="38" height="18" rx="4" fill="#0B0C0D"/>')
+        o.append(f'<rect x="12" y="{yy-7}" width="38" height="14" rx="3" fill="#C3C7CB" stroke-dasharray="1.6 1.6" stroke="#0B0C0D" stroke-width="14" opacity="0"/>')
+        o.append(f'<rect x="14" y="{yy-6}" width="30" height="12" rx="3" fill="url(#steelD)"/>')
+        o.append(f'<path d="M16 {yy-6}v12M20 {yy-6}v12M24 {yy-6}v12M28 {yy-6}v12M32 {yy-6}v12M36 {yy-6}v12M40 {yy-6}v12" stroke="#C3C7CB" stroke-width=".9" opacity=".7"/>')
+        o.append(f'<rect x="42" y="{yy-11}" width="12" height="22" rx="3" fill="url(#red)"/><rect x="42" y="{yy-11}" width="12" height="3" rx="1" fill="#FFFFFF" opacity=".4"/>')
+    # core with end plates
+    o.append('<rect x="52" y="58" width="108" height="92" rx="5" fill="#2B2E32"/>')
+    rows = ''.join(f'M52 {60+k*3.4:.1f} H160' for k in range(27))
+    o.append(f'<path d="{rows}" stroke="#C4C8CC" stroke-width="1.8" opacity=".9"/>')
+    o.append('<rect x="52" y="58" width="108" height="92" rx="5" fill="url(#sheen)"/>')
+    o.append('<rect x="48" y="54" width="116" height="7" rx="3" fill="url(#steel)"/><rect x="48" y="147" width="116" height="7" rx="3" fill="url(#steelD)"/>')
+    o.append('<rect x="48" y="54" width="7" height="100" rx="3" fill="url(#cylAl)"/><rect x="157" y="54" width="7" height="100" rx="3" fill="url(#cylAl)"/>')
+    # mounting brackets
+    o.append('<path d="M164 70 h18 v10 h-18 Z M164 130 h18 v10 h-18 Z" fill="url(#steelD)"/><circle cx="176" cy="75" r="2.4" fill="#0E0F10"/><circle cx="176" cy="135" r="2.4" fill="#0E0F10"/>')
+    return ''.join(o)
+
+
+# =====================================================================================
+# Cables (one coiled-cable base, different end fittings)
+# =====================================================================================
+_LOOP = 'M38 130 C38 100 20 62 68 46 C116 30 172 56 158 106 C148 142 92 150 84 114 C80 92 106 80 122 96'
+_LOOP_A0, _LOOP_A1 = 90, 49          # outward direction (degrees) at the start and the end of _LOOP
+
+def _sheath(path, w=9, col='#2B2E32'):
+    return (f'<path d="{path}" fill="none" stroke="#050606" stroke-width="{w+2}" stroke-linecap="round" transform="translate(2.5 3.5)"/>'
+            f'<path d="{path}" fill="none" stroke="#08090A" stroke-width="{w+1}" stroke-linecap="round"/>'
+            f'<path d="{path}" fill="none" stroke="{col}" stroke-width="{w-2.5}" stroke-linecap="round" transform="translate(-.8 -.9)"/>'
+            f'<path d="{path}" fill="none" stroke="#08090A" stroke-width="{w-2}" stroke-dasharray="1 2.6" opacity=".55"/>'
+            f'<path d="{path}" fill="none" stroke="#9AA0A6" stroke-width="1.2" stroke-linecap="round" opacity=".45" transform="translate(-2.2 -2.4)"/>')
+
+def _wire(L, w=2.2):
+    return f'<rect x="0" y="{-w/2}" width="{L}" height="{w}" fill="url(#steel)"/>'
+
+def _ferrule(x, L=12, h=13):
+    return (f'<rect x="{x}" y="{-h/2}" width="{L}" height="{h}" rx="2" fill="url(#steel)"/>'
+            f'<rect x="{x}" y="{-h/2}" width="{L}" height="2.4" fill="#FFFFFF" opacity=".5"/>'
+            f'<rect x="{x+2}" y="{-h/2}" width="1.4" height="{h}" fill="#2A2D31" opacity=".6"/>')
+
+def _nipple(x, L=10, h=9, fill='gold'):
+    return (f'<rect x="{x}" y="{-h/2}" width="{L}" height="{h}" rx="2.4" fill="url(#{fill})"/>'
+            f'<rect x="{x}" y="{-h/2}" width="{L}" height="1.8" rx="1" fill="#FFFFFF" opacity=".5"/>')
+
+def _nut(x, L=7, h=16):
+    return (f'<rect x="{x}" y="{-h/2}" width="{L}" height="{h}" rx="1.4" fill="url(#steel)" stroke="#2E3236" stroke-width=".7"/>'
+            f'<rect x="{x}" y="{-h/2+4}" width="{L}" height=".9" fill="#2E3236" opacity=".7"/><rect x="{x}" y="{h/2-4.5}" width="{L}" height=".9" fill="#2E3236" opacity=".7"/>')
+
+def _threaded(x, L=26, h=9):
+    return (f'<rect x="{x}" y="{-h/2}" width="{L}" height="{h}" fill="url(#steelD)"/>'
+            + ''.join(f'<path d="M{x+k*2.8+1} {-h/2}l1.6 {h}" stroke="#D5D8DB" stroke-width=".9" opacity=".8"/>' for k in range(int(L/2.8))))
+
+def _end_adjuster():
+    return _ferrule(0, 10, 13) + _threaded(10, 24) + _nut(15) + _nut(25) + _wire(8).replace('<rect x="0"', '<rect x="34"') + _nipple(40, 10, 9)
+
+def _end_barrel():
+    return _wire(30) + _ferrule(0, 11, 13) + _nipple(26, 10, 10)
+
+def _end_tpull():
+    # T-handle pull, oxide red grip
+    return (_ferrule(0, 11, 13) + _wire(26) + '<rect x="24" y="-14" width="10" height="28" rx="4" fill="url(#cylR)" transform="rotate(0)"/>'
+            .replace('url(#cylR)', 'url(#red)') + '<rect x="25" y="-14" width="3" height="28" rx="1.4" fill="#FFFFFF" opacity=".35"/>'
+            + '<rect x="34" y="-3" width="6" height="6" fill="#3A3D42"/>')
+
+def _end_hook():
+    return (_ferrule(0, 11, 13) + _wire(18)
+            + '<path d="M18 0 L30 0 C40 0 40 -13 30 -13 C25 -13 24 -8 27 -6" fill="none" stroke="#111214" stroke-width="5.6" stroke-linecap="round"/>'
+            + '<path d="M18 0 L30 0 C40 0 40 -13 30 -13 C25 -13 24 -8 27 -6" fill="none" stroke="#C3C7CB" stroke-width="3.4" stroke-linecap="round"/>')
+
+def _end_ball():
+    # plastic ball socket on a threaded rod, rubber boot behind
+    boot = ''.join(f'<rect x="{1+k*4}" y="{-8+k*.3}" width="3.2" height="{16-k*.6}" rx="1.4" fill="url(#rubber)"/>' for k in range(5))
+    return (boot + _ferrule(20, 8, 12) + _threaded(28, 14, 6)
+            + '<circle cx="52" cy="0" r="11" fill="url(#plastic)"/><circle cx="52" cy="0" r="11" fill="none" stroke="#6E7278" stroke-width=".9" opacity=".7"/>'
+            + '<rect x="42" y="-4" width="12" height="8" fill="#17181B"/><circle cx="55" cy="0" r="7.4" fill="url(#steelL)" stroke="#3E4247" stroke-width=".8"/><circle cx="55" cy="0" r="2.4" fill="#0E0F10"/>')
+
+def _end_lever():
+    # push-in clip and a small pull lever, for the fuel lid release
+    return (_ferrule(0, 9, 11) + _wire(14)
+            + '<path d="M14 0 L34 -9 L40 -2 L22 6 Z" fill="url(#plastic)" stroke="#6E7278" stroke-width=".8"/>'
+            + '<circle cx="36" cy="-5" r="2.2" fill="url(#steelL)"/>'
+            + '<rect x="42" y="-8" width="16" height="16" rx="3" fill="url(#plastic)"/><path d="M45 -4h10M45 0h10M45 4h10" stroke="#8A8F95" stroke-width=".9" opacity=".7"/>')
+
+def _end_knurled():
+    # speedometer cable: knurled steel nut and the square drive tip
+    kn = ''.join(f'<rect x="{3+k*2}" y="-9" width=".9" height="18" fill="#2E3236" opacity=".7"/>' for k in range(5))
+    return (_ferrule(0, 3, 9) + '<rect x="2" y="-9" width="14" height="18" rx="2" fill="url(#steel)"/>' + kn
+            + '<rect x="16" y="-5" width="8" height="10" fill="url(#steelD)"/>'
+            + '<rect x="24" y="-2.8" width="12" height="5.6" fill="url(#steel)"/><rect x="24" y="-2.8" width="12" height="1.4" fill="#FFFFFF" opacity=".6"/>')
+
+def _end_plain():
+    return _wire(24) + _ferrule(0, 10, 12) + _nipple(20, 8, 8, 'steelD')
+
+def _place(end, x, y, ang):
+    return f'<g transform="translate({f(x)} {f(y)}) rotate({f(ang)})">{end}</g>'
+
+def _cable_art(end_a, end_b, w=9, extra='', path=_LOOP, a0=_LOOP_A0, a1=_LOOP_A1, p0=(38, 130), p1=(122, 96)):
+    return (floor(100, 182, 70, 7) + _sheath(path, w) + extra
+            + _place(end_a, p0[0], p0[1], a0) + _place(end_b, p1[0], p1[1], a1))
+
+@drawing('cables')
+def cables():
+    return _cable_art(_end_adjuster(), _end_barrel(), 9)
+
+@drawing('accelerator-cables')
+def accelerator_cables():
+    # throttle end: adjuster; pedal end: wire with a barrel nipple
+    return _cable_art(_end_adjuster(), _end_barrel(), 8)
+
+@drawing('bonnet-boot-cables')
+def bonnet_boot_cables():
+    return _cable_art(_end_tpull(), _end_hook(), 9)
+
+@drawing('fuel-lid-cables')
+def fuel_lid_cables():
+    short = 'M30 108 C30 74 50 52 92 52 C130 52 148 74 148 100'
+    return _cable_art(_end_lever(), _end_hook(), 8, path=short, a0=90, a1=90, p0=(30, 108), p1=(148, 100))
+
+@drawing('gear-shift-cables')
+def gear_shift_cables():
+    pa = 'M40 122 C40 90 28 56 68 44 C108 32 156 54 148 92 C142 118 112 124 102 106'
+    pb = 'M70 132 C70 102 60 76 90 66 C118 58 140 76 132 98'
+    out = floor(100, 182, 70, 7)
+    out += _sheath(pa, 11) + _place(_end_ball(), 40, 122, 90) + _place(_end_ball(), 102, 106, 62)
+    out += _sheath(pb, 11) + _place(_end_ball(), 70, 132, 90) + _place(_end_ball(), 132, 98, 110)
+    return out
+
+@drawing('speedometer-cables')
+def speedometer_cables():
+    return _cable_art(_end_knurled(), _end_knurled(), 6)
+
+@drawing('other-cables')
+def other_cables():
+    clips = ''.join(f'<rect x="{x-6}" y="{y-3}" width="12" height="6" rx="2" fill="#E9EBED" opacity=".0"/>' for x, y in ())
+    ties = (f'<g transform="translate(66 46) rotate(-18)"><rect x="-3" y="-8" width="6" height="16" rx="2" fill="url(#steelL)" stroke="#6E7278" stroke-width=".6"/></g>'
+            f'<g transform="translate(158 106) rotate(-12)"><rect x="-3" y="-8" width="6" height="16" rx="2" fill="url(#steelL)" stroke="#6E7278" stroke-width=".6"/></g>')
+    return _cable_art(_end_plain(), _end_plain(), 8, extra=ties)
+
+# =====================================================================================
+# Body parts
+# =====================================================================================
+def _paint_gloss(path, tx=0, ty=0):
+    return f'<path d="{path}" fill="url(#sheen)"/>'
+
+@drawing('bumpers-grilles')
+def bumpers_grilles():
+    shell = 'M10 108 C10 84 24 70 46 66 L154 66 C176 70 190 84 190 108 L190 138 C190 150 182 156 170 156 L30 156 C18 156 10 150 10 138 Z'
+    o = [floor(100, 178, 84, 7)]
+    o.append(f'<path d="{shell}" fill="#050606" transform="translate(3 5)"/>')
+    o.append(f'<path d="{shell}" fill="url(#paintS)"/>')
+    # upper grille: dark opening, chrome surround, horizontal slats
+    o.append('<rect x="56" y="76" width="88" height="34" rx="8" fill="url(#cylC)" opacity="1"/>')
+    o.append('<rect x="60" y="80" width="80" height="26" rx="6" fill="#08090A"/>')
+    o.append(''.join(f'<rect x="62" y="{82+k*6}" width="76" height="3" rx="1.4" fill="url(#steel)"/>' for k in range(4)))
+    o.append('<path d="M60 80 H140" stroke="#FFFFFF" stroke-width="1" opacity=".5"/>')
+    # lower intake with mesh
+    o.append('<path d="M58 122 L142 122 L152 148 L48 148 Z" fill="#08090A"/>')
+    o.append('<path d="M58 122 L142 122 L152 148 L48 148 Z" fill="none" stroke="#5C6066" stroke-width="1.4"/>')
+    mesh = ''.join(f'M{52+k*8} 122 L{44+k*9} 148' for k in range(0, 12)) + ''.join(f'M54 {y} H146' for y in (130, 138))
+    o.append(f'<path d="{mesh}" stroke="#4A4E53" stroke-width="1"/>')
+    # fog lamp recesses and side intake slots
+    for cx in (28, 172):
+        o.append(f'<circle cx="{cx}" cy="124" r="12" fill="#0A0B0C"/><circle cx="{cx}" cy="124" r="10" fill="url(#reflector)"/><circle cx="{cx}" cy="124" r="12" fill="none" stroke="#C3C7CB" stroke-width="1.6"/>')
+    # badge and the crease line, and a lower lip
+    o.append('<ellipse cx="100" cy="72" rx="7" ry="3.6" fill="url(#steel)" stroke="#3E4247" stroke-width=".7"/>')
+    o.append(f'<path d="M24 94 C44 86 60 84 70 84" stroke="#FFFFFF" stroke-width="1.6" opacity=".7" fill="none"/>')
+    o.append('<path d="M18 150 L182 150 L176 158 C172 160 28 160 24 158 Z" fill="#17181B"/>')
+    o.append(f'<path d="{shell}" fill="url(#sheen)"/>')
+    return ''.join(o)
+
+@drawing('body-parts')
+def body_parts():
+    # a car door in oxide-red paint with its window, handle and mirror
+    door = 'M26 84 C26 70 36 62 50 60 L134 54 C150 54 166 66 172 82 L178 98 L178 160 C178 166 174 170 168 170 L36 170 C30 170 26 166 26 160 Z'
+    o = [floor(100, 184, 78, 7)]
+    o.append(f'<path d="{door}" fill="#050606" transform="translate(4 5)"/>')
+    o.append(f'<path d="{door}" fill="url(#paintR)"/>')
+    # window opening with tinted glass and a black frame
+    win = 'M42 84 C42 76 46 72 54 71 L132 66 C142 66 152 74 156 88 L42 92 Z'
+    o.append(f'<path d="{win}" fill="#08090A"/>')
+    o.append('<path d="M46 86 L50 76 L130 71 C138 71 146 78 150 88 Z" fill="url(#glassT)"/>')
+    o.append('<path d="M60 86 L74 74 L84 73 L70 87 Z M88 86 L102 72 L108 72 L94 86 Z" fill="#FFFFFF" opacity=".28"/>')
+    # character line, panel gaps and the handle
+    o.append('<path d="M30 118 L176 108" stroke="#FFFFFF" stroke-width="1.6" opacity=".45" fill="none"/>')
+    o.append('<path d="M30 121 L176 111" stroke="#000" stroke-width="1.6" opacity=".4" fill="none"/>')
+    o.append('<path d="M176 98 V164" stroke="#1A0705" stroke-width="2.4"/>')
+    o.append('<path d="M28 160 H176" stroke="#1A0705" stroke-width="1.2" opacity=".6"/>')
+    o.append('<rect x="108" y="100" width="34" height="8" rx="4" fill="#0A0B0C"/><rect x="110" y="99" width="30" height="7" rx="3.5" fill="url(#steel)"/>')
+    o.append('<circle cx="146" cy="104" r="3" fill="url(#steelD)"/>')
+    # mirror
+    o.append('<path d="M34 78 L22 74 Q16 74 16 82 L16 92 Q16 100 24 98 L36 92 Z" fill="url(#paintR)" stroke="#1A0705" stroke-width=".8"/>')
+    o.append('<path d="M16 80 Q15 88 20 94" stroke="#FFFFFF" stroke-width="1.2" opacity=".5" fill="none"/>')
+    o.append(f'<path d="{door}" fill="url(#sheen)"/>')
+    return ''.join(o)
+
+@drawing('body-panels')
+def body_panels():
+    # front fender in muted deep-blue paint, with the wheel arch and side-marker opening
+    fender = 'M16 152 L16 112 C16 84 36 66 64 60 L128 48 C154 44 178 58 184 84 L184 150 C184 154 180 156 176 156 L112 156 C108 128 80 112 60 126 C50 134 48 144 48 156 L22 156 C18 156 16 154 16 152 Z'
+    o = [floor(100, 182, 78, 7)]
+    o.append(f'<path d="{fender}" fill="#050606" transform="translate(4 5)"/>')
+    o.append(f'<path d="{fender}" fill="url(#paintB)"/>')
+    # wheel arch lip (rolled edge)
+    o.append('<path d="M48 156 C48 144 50 134 60 126 C80 112 108 128 112 156" fill="none" stroke="#0E1625" stroke-width="5"/>')
+    o.append('<path d="M52 152 C52 142 54 136 62 130 C80 118 104 130 108 152" fill="none" stroke="#9FB4D2" stroke-width="1.2" opacity=".6"/>')
+    # character line and a highlight along the top
+    o.append('<path d="M20 110 C40 98 70 92 100 90 L180 96" stroke="#FFFFFF" stroke-width="1.6" opacity=".4" fill="none"/>')
+    o.append('<path d="M20 114 C40 102 70 96 100 94 L180 100" stroke="#000" stroke-width="1.6" opacity=".4" fill="none"/>')
+    o.append('<path d="M34 86 C48 72 72 66 100 62 L132 56" stroke="#FFFFFF" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>')
+    # side marker / indicator opening
+    o.append('<rect x="62" y="104" width="24" height="9" rx="4.5" fill="#08090A"/><rect x="64" y="106" width="20" height="5" rx="2.5" fill="url(#lensAmber)"/>')
+    # panel gap where the fender meets the door
+    o.append('<path d="M172 82 V152" stroke="#0A1020" stroke-width="2.2"/><path d="M174 82 V152" stroke="#FFFFFF" stroke-width=".8" opacity=".35"/>')
+    o.append(''.join(f'<circle cx="182" cy="{y}" r="0" />' for y in ()))
+    o.append(f'<path d="{fender}" fill="url(#sheen)"/>')
+    return ''.join(o)
+
+@drawing('windshields-glass')
+def windshields_glass():
+    shape = 'M30 56 C60 46 140 46 170 56 L190 144 C190 150 186 152 180 152 C150 142 50 142 20 152 C14 152 10 150 10 144 Z'
+    o = [floor(100, 178, 84, 7)]
+    o.append(f'<path d="{shape}" fill="#050606" transform="translate(3 6)" opacity=".6"/>')
+    # black ceramic frit border, then the glass
+    o.append(f'<path d="{shape}" fill="#0B0C0E"/>')
+    inner = 'M40 66 C66 58 134 58 160 66 L178 138 C150 130 50 130 22 138 Z'
+    o.append(f'<path d="{inner}" fill="url(#glassT)"/>')
+    o.append(f'<path d="{inner}" fill="url(#sky)" opacity=".28"/>')
+    # frit dot fade at the top edge
+    dots = ''.join(f'<circle cx="{44+i*8+(j%2)*4}" cy="{61+j*3}" r="{1.4-j*.25:.2f}" fill="#0B0C0E"/>' for j in range(4) for i in range(15))
+    o.append(dots)
+    # tinted band at the top of the glass
+    o.append('<path d="M42 70 C68 62 132 62 158 70 L162 82 C136 74 64 74 38 82 Z" fill="#2F6B5C" opacity=".5"/>')
+    # reflections
+    o.append('<path d="M52 128 L84 66 L98 66 L66 128 Z" fill="#FFFFFF" opacity=".32"/>')
+    o.append('<path d="M106 130 L128 66 L136 66 L118 130 Z" fill="#FFFFFF" opacity=".2"/>')
+    # rear-view mirror mount, sensor patch and sticker
+    o.append('<rect x="94" y="62" width="14" height="10" rx="3" fill="#050607"/><rect x="96" y="72" width="10" height="6" rx="2" fill="#17181B"/>')
+    o.append('<rect x="146" y="112" width="14" height="9" fill="#EDEDEB" opacity=".75"/><path d="M148 116h10" stroke="#0B0C0E" stroke-width="1.2"/>')
+    o.append(f'<path d="{shape}" fill="none" stroke="#C9D2D6" stroke-width="1.2" opacity=".55"/>')
+    return ''.join(o)
+
+@drawing('window-regulators')
+def window_regulators():
+    o = [floor(100, 182, 74, 7)]
+    # top and bottom channels
+    o.append('<rect x="22" y="30" width="152" height="12" rx="3" fill="#050606" transform="translate(3 4)"/>')
+    o.append('<rect x="22" y="30" width="152" height="12" rx="3" fill="url(#steel)"/>')
+    o.append('<rect x="30" y="34" width="136" height="4" fill="#202226"/>')
+    o.append('<rect x="22" y="152" width="152" height="12" rx="3" fill="#050606" transform="translate(3 4)"/>')
+    o.append('<rect x="22" y="152" width="152" height="12" rx="3" fill="url(#steel)"/>')
+    o.append('<rect x="30" y="156" width="136" height="4" fill="#202226"/>')
+    # scissor arms crossing at the pivot
+    for (x0, y0, x1, y1) in ((40, 152, 160, 42), (160, 152, 40, 42)):
+        o.append(f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#050606" stroke-width="13" stroke-linecap="round" transform="translate(2.5 3.5)"/>')
+        o.append(f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#2E3236" stroke-width="12" stroke-linecap="round"/>')
+        o.append(f'<path d="M{x0} {y0} L{x1} {y1}" stroke="url(#steelD)" stroke-width="9" stroke-linecap="round"/>')
+        o.append(f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(-2 -2.4)"/>')
+        o.append(f'<path d="M{x0} {y0} L{x1} {y1}" stroke="#0E0F10" stroke-width="3" stroke-linecap="round" opacity=".7" stroke-dasharray="14 8"/>')
+    for (x, y) in ((40, 152), (160, 152), (40, 42), (160, 42)):
+        o.append(f'<circle cx="{x}" cy="{y}" r="7" fill="url(#steel)"/><circle cx="{x}" cy="{y}" r="2.6" fill="#0E0F10"/>')
+    o.append('<circle cx="100" cy="97" r="9.5" fill="url(#cylC)"/><circle cx="100" cy="97" r="3.6" fill="#0E0F10"/>')
+    # motor with a worm drive housing on the lower left, and a toothed sector gear
+    o.append('<rect x="36" y="104" width="52" height="30" rx="8" fill="#050606" transform="translate(3 4)"/>')
+    o.append('<rect x="36" y="104" width="52" height="30" rx="8" fill="url(#plastic)"/>')
+    o.append('<rect x="40" y="108" width="44" height="3" rx="1.5" fill="#8A8F95" opacity=".5"/>')
+    o.append('<rect x="20" y="108" width="20" height="22" rx="5" fill="url(#steelD)"/><rect x="20" y="108" width="20" height="3" fill="#FFFFFF" opacity=".4"/>')
+    o.append('<circle cx="62" cy="119" r="7" fill="url(#cylC)"/><circle cx="62" cy="119" r="2.4" fill="#0E0F10"/>')
+    o.append('<path d="M92 112 h12 v6 h-12 Z" fill="#B8541A" opacity="0"/>')
+    o.append('<path d="M84 126 H100" stroke="#D4F542" stroke-width="3" stroke-linecap="round"/>')
+    return ''.join(o)
+
+@drawing('door-locks-handles')
+def door_locks_handles():
+    o = [floor(100, 182, 74, 7)]
+    # exterior pull handle on its base plate, with the key cylinder at one end
+    o.append('<rect x="22" y="38" width="140" height="42" rx="12" fill="#050606" transform="translate(3 5)"/>')
+    o.append('<rect x="22" y="38" width="140" height="42" rx="12" fill="url(#paintS)"/>')
+    o.append('<rect x="34" y="52" width="104" height="16" rx="8" fill="#08090A"/>')
+    o.append('<rect x="36" y="45" width="100" height="16" rx="8" fill="#050606" transform="translate(2 3)"/>')
+    o.append('<rect x="36" y="45" width="100" height="16" rx="8" fill="url(#steel)"/>')
+    o.append('<rect x="42" y="47" width="88" height="3" rx="1.5" fill="#FFFFFF" opacity=".7"/>')
+    o.append('<circle cx="148" cy="60" r="11" fill="#0A0B0C"/><circle cx="148" cy="60" r="9" fill="url(#cylC)"/>'
+             '<rect x="145.5" y="53" width="5" height="14" rx="2.4" fill="#0A0B0C"/><circle cx="148" cy="60" r="11" fill="none" stroke="#3E4247" stroke-width=".9"/>')
+    # lock actuator below: black housing, gear, connector and the link rod with a clip
+    o.append('<rect x="52" y="100" width="76" height="56" rx="8" fill="#050606" transform="translate(3 5)"/>')
+    o.append('<rect x="52" y="100" width="76" height="56" rx="8" fill="url(#plastic)"/>')
+    o.append('<rect x="56" y="103" width="68" height="3" rx="1.5" fill="#8A8F95" opacity=".5"/>')
+    o.append('<circle cx="90" cy="130" r="17" fill="#0A0B0C"/><circle cx="90" cy="130" r="14" fill="url(#steelD)"/>')
+    o.append(''.join(f'<rect x="88" y="113" width="4" height="7" fill="url(#steel)" transform="rotate({k*30} 90 130)"/>' for k in range(12)))
+    o.append('<circle cx="90" cy="130" r="7" fill="url(#steelL)"/><circle cx="90" cy="130" r="2.4" fill="#0E0F10"/>')
+    o.append('<rect x="128" y="116" width="26" height="22" rx="4" fill="url(#plastic)"/><rect x="132" y="121" width="18" height="12" rx="2" fill="#050607"/>'
+             '<rect x="136" y="125" width="2.4" height="5" fill="#C79B3C"/><rect x="142" y="125" width="2.4" height="5" fill="#C79B3C"/>')
+    o.append('<rect x="22" y="110" width="30" height="5" rx="2.4" fill="url(#steel)"/><rect x="22" y="110" width="30" height="1.4" fill="#FFFFFF" opacity=".6"/>')
+    o.append('<path d="M22 112 C14 112 14 130 24 132" fill="none" stroke="#C3C7CB" stroke-width="3.4" stroke-linecap="round"/>')
+    o.append('<circle cx="62" cy="108" r="2.6" fill="#16181A"/><circle cx="118" cy="148" r="2.6" fill="#16181A"/>')
+    return ''.join(o)

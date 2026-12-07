@@ -15,10 +15,10 @@ export const googleRating = {
   linkText: 'Read all reviews on Google',
 } as const;
 
-/** The shop's Justdial profile and rating (read from Justdial on 1 Dec 2026: 5.0 from 713 ratings). */
+/** The shop's Justdial profile and rating (read from Justdial on 6 Dec 2026: 5.0 from 729 ratings). */
 export const justdial = {
   rating: '5.0',
-  count: 713,
+  count: 729,
   asOf: 'December 2026',
   url: 'https://www.justdial.com/Dehradun/Raghav-Motors-Near-Madhuban-Hotel-And-Vishal-Mega-Mart-Dilaram-Bazar/9999PX135-X135-141121133343-L6R4_BZDET',
   label: 'Justdial',

@@ -1,20 +1,20 @@
 # Catalogue review, stage 2 (unify)
 
-- Stage-1 items read: 11470
-- Removed: 2383
+- Stage-1 items read: 12942
+- Removed: 2794
   - two-wheeler: 487
+  - new source item with no car we list: 458
   - checked: timing belt with no size or car data from Optibelt: 327
+  - truck or bus: 271
   - same part listed twice: 270
-  - truck or bus: 225
-  - new source item with no car we list: 190
-  - not a car part: 166
-  - fits only pick-ups, mini trucks or vans: 129
+  - fits only pick-ups, mini trucks or vans: 212
+  - not a car part: 173
   - segment not stated by the source: 85
   - checked: Not a four-wheeler car part: commercial vehicle: 84
-  - fits only luxury imports the shop does not serve: 81
+  - fits only luxury imports the shop does not serve: 82
   - drum or bulk pack: 76
   - no product name in the source: 37
-  - three-wheeler: 31
+  - three-wheeler: 33
   - tractor: 31
   - checked: Goods carrier / pickup / mini truck: 31
   - checked: Fits only luxury or imported models the shop does not serve: 29
@@ -23,6 +23,7 @@
   - checked: Commercial-vehicle warning light: 17
   - checked: Industrial hydraulic oil or industrial grease sold in 18-20 litre pails, not a c: 10
   - checked: Fits only Volvo or Land Rover, imports the shop does not serve: 5
+  - checked: checked: MGO/MGDO printed without a full product name; held until the shop confi: 4
   - checked: Exide Autorider series is a light-commercial-vehicle battery, not a car battery: 4
   - checked: Exide Xpress is a light/heavy commercial vehicle battery, not a car battery: 4
   - checked: UTTO tractor transmission oil, not a car oil: 3
@@ -46,32 +47,33 @@
   - checked: Fits only Land Rover, an import the shop does not serve.: 1
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
-- Sellable items kept: 9124
-- Products after unifying options: 8060 (867 have options, 1803 options in all)
-- Products linked to at least one car model: 6233; marked 'any car' (oils, bulbs by type, horns...): 600; no car link: 1227
+- Sellable items kept: 10185
+- Products after unifying options: 9052 (926 have options, 1924 options in all)
+- Products linked to at least one car model: 7140; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1219
 - Car makes: 30; models: 323; models with at least one product: 279
 
 ## Products per category
 
 | category | subcategory | products |
 |---|---|---|
-| Engine Oil & Fluids | Engine Oil | 205 |
-| Engine Oil & Fluids | Additives & Other Fluids | 104 |
-| Engine Oil & Fluids | Gear Oil | 36 |
-| Engine Oil & Fluids | Coolant | 18 |
-| Engine Oil & Fluids | Brake Fluid | 12 |
+| Engine Oil & Fluids | Engine Oil | 215 |
+| Engine Oil & Fluids | Additives & Other Fluids | 119 |
+| Engine Oil & Fluids | Gear Oil | 46 |
+| Engine Oil & Fluids | Coolant | 25 |
+| Engine Oil & Fluids | Brake Fluid | 16 |
 | Filters | Air Filters | 481 |
-| Filters | Cabin Filters | 357 |
+| Filters | Cabin Filters | 362 |
 | Filters | Oil Filters | 276 |
 | Filters | Fuel Filters | 235 |
-| Filters | Other Filters | 23 |
-| Brakes | Brake Pads | 627 |
-| Brakes | Brake Cylinders & Calipers | 117 |
-| Brakes | Brake Parts | 76 |
-| Brakes | Brake Shoes | 57 |
-| Brakes | Brake Discs | 52 |
-| Brakes | Brake Hoses & Cables | 49 |
-| Batteries | Car Batteries | 210 |
+| Filters | Other Filters | 21 |
+| Filters | CNG Filters | 2 |
+| Brakes | Brake Pads | 660 |
+| Brakes | Brake Cylinders & Calipers | 313 |
+| Brakes | Brake Discs | 151 |
+| Brakes | Brake Parts | 84 |
+| Brakes | Brake Shoes | 64 |
+| Brakes | Brake Hoses & Cables | 54 |
+| Batteries | Car Batteries | 211 |
 | Suspension & Steering | Struts | 419 |
 | Suspension & Steering | Bushes | 384 |
 | Suspension & Steering | Mounts | 316 |
@@ -84,25 +86,28 @@
 | Suspension & Steering | Steering Parts | 86 |
 | Suspension & Steering | Drive Shafts | 73 |
 | Suspension & Steering | Suspension Kits | 43 |
+| Suspension & Steering | Springs | 6 |
 | Suspension & Steering | Suspension Parts | 5 |
-| Suspension & Steering | Springs | 5 |
-| Lighting | Tail Lights | 255 |
-| Lighting | Headlights | 244 |
+| Lighting | Tail Lights | 382 |
+| Lighting | Headlights | 314 |
 | Lighting | Bulbs | 199 |
-| Lighting | Indicators & Other Lamps | 81 |
-| Lighting | Fog Lamps | 80 |
+| Lighting | Indicators & Other Lamps | 172 |
+| Lighting | Fog Lamps | 116 |
 | Lighting | LED Bulbs | 45 |
 | Lighting | Lamp Lenses & Reflectors | 6 |
-| Ignition | Spark Plugs | 211 |
+| Ignition | Spark Plugs | 225 |
 | Ignition | Glow Plugs | 8 |
 | Ignition | Ignition Coils | 5 |
-| Clutch | Clutch Cables & Cylinders | 118 |
+| Clutch | Clutch Cables & Cylinders | 134 |
+| Clutch | Clutch Kits | 21 |
 | Belts & Pulleys | Fan & Drive Belts | 820 |
 | Wipers | Wiper Blades | 128 |
-| Electricals | Horns | 51 |
+| Electricals | Horns | 52 |
+| Electricals | Alternators | 38 |
+| Electricals | Starter Motors | 34 |
 | Electricals | Sensors | 4 |
 | Electricals | Relays, Switches & Fuses | 2 |
-| Mirrors | Side Mirrors | 11 |
+| Mirrors | Side Mirrors | 14 |
 | Car Accessories | Floor Mats | 272 |
 | Car Accessories | Other Accessories | 88 |
 | Car Accessories | Car Covers | 35 |
@@ -110,39 +115,44 @@
 | Car Audio | Music Systems | 30 |
 | Car Audio | Amplifiers & Subwoofers | 3 |
 | Car Audio | Speakers | 1 |
-| Car Care | Cleaners & Polish | 44 |
+| Car Care | Cleaners & Polish | 90 |
 | Car Care | Air Fresheners | 4 |
-| More Parts | Other Parts | 18 |
+| More Parts | Other Parts | 55 |
+| Engine Parts | Pistons & Rings | 15 |
+| Cooling & AC | AC Parts | 39 |
+| Cooling & AC | Cooling Fans | 3 |
 
 ## Products per brand
 
 | brand | products | with car link |
 |---|---|---|
 | Gabriel | 1461 | 1434 |
+| Bosch | 1177 | 1146 |
 | Auto Koi | 1146 | 1114 |
 | Optibelt | 820 | 0 |
-| Bosch | 751 | 717 |
 | ZIP | 692 | 664 |
-| Uno Minda | 521 | 437 |
-| Lumax | 502 | 459 |
-| TVS Girling | 452 | 430 |
+| Lumax | 567 | 524 |
+| Uno Minda | 530 | 445 |
+| TVS Girling | 478 | 461 |
+| Valeo | 353 | 342 |
 | Galio | 310 | 252 |
-| Valeo | 239 | 228 |
+| KK Lighting | 247 | 247 |
 | Mahle | 228 | 228 |
-| Liqui Moly | 162 | 0 |
+| Liqui Moly | 166 | 0 |
 | Osram | 103 | 32 |
 | Exide | 99 | 56 |
 | Amaron | 84 | 52 |
+| NGK | 84 | 84 |
 | Blaupunkt | 81 | 0 |
-| NGK | 80 | 80 |
+| Bardahl | 59 | 0 |
 | Motul | 52 | 0 |
-| Bardahl | 47 | 0 |
+| Waxpol | 51 | 0 |
+| Castrol | 47 | 1 |
 | Philips | 43 | 27 |
 | Servo | 37 | 6 |
 | Mobil | 34 | 0 |
 | Shell | 33 | 0 |
-| Castrol | 22 | 1 |
+| Champion | 25 | 25 |
 | Hella | 20 | 0 |
-| Champion | 16 | 16 |
 | Amaron Hi-Life | 15 | 0 |
 | Delphi | 10 | 0 |

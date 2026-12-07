@@ -84,6 +84,7 @@ export const GET: APIRoute = async () => {
     link('Jump start', routes.jumpStart, jumpStart.pointer),
     link('Delivery areas', routes.delivery),
     link('Workshops and garages', routes.workshops, 'parts lists for mechanics and garages'),
+    link('Order service', routes.orderService, 'send a parts list or chassis number, luxury and imported cars too, collect from the shop the next day'),
     link('Request a part', routes.request, "can't find a part? send the car and part and the shop replies on WhatsApp"),
     link('About and contact', routes.contact),
     '',

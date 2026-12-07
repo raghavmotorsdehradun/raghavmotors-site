@@ -7,8 +7,12 @@
  * SAMPLE drawings carry their own graphite background and sit the same way.
  * No image -> the graphite stage with "Photo coming", never a broken icon.
  */
-import type { ImageRef } from '../lib/data/types';
+import type { ImageRef, ProductSummary } from '../lib/data/types';
+import NoPhoto from './NoPhoto.astro';
 interface Props {
+  /** The product, so a missing photo gets its placeholder (part drawing and brand) instead of a bare stage. */
+  product?: Pick<ProductSummary, 'kind' | 'brand'> | null;
+  noPhotoSize?: 'tile' | 'page';
   image: ImageRef | null;
   /** CSS size hint for the browser, e.g. "96px" or "(min-width: 768px) 50vw, 100vw" */
   sizes?: string;
@@ -16,8 +20,15 @@ interface Props {
   class?: string;
   alt?: string;
 }
-const { image, eager = false, class: cls, alt } = Astro.props;
+const { image, eager = false, class: cls, alt, product, noPhotoSize = 'tile' } = Astro.props;
+const missing = !image || image.src.startsWith('/sample/');
+const placeholder = missing && !!product?.kind;
 ---
+{placeholder ? (
+  <div class:list={['stage', 'np-stage', cls]}>
+    <NoPhoto size={noPhotoSize} typeSlug={product!.kind!.slug} parentSlug={product!.kind!.parentSlug} typeName={product!.kind!.name} brand={product!.brand} />
+  </div>
+) : (
 <div class:list={['stage', cls]}>
   {image ? (
     <img
@@ -33,6 +44,7 @@ const { image, eager = false, class: cls, alt } = Astro.props;
     <span class="none">Photo coming</span>
   )}
 </div>
+)}
 <style>
   .stage {
     position: relative;
@@ -42,6 +54,7 @@ const { image, eager = false, class: cls, alt } = Astro.props;
     display: flex; align-items: center; justify-content: center;
   }
   .stage:has(img) { background: var(--photo-plate); }
+  .np-stage, .stage.np-stage:has(img) { background: var(--stage); display: block; }
   .stage:has(img[src^='/sample/']) { background: var(--stage); }
   .stage::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;

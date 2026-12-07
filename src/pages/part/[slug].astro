@@ -104,7 +104,7 @@ if (p && carCounts) {
     barWaLabel={PRICE_LABEL}
   >
     <div class="wrap product">
-      <div class="media"><ProductGallery images={p.images} name={p.name} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}
+      <div class="media"><ProductGallery images={p.images} name={p.name} product={p} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}
         {realPhotos.length === 0 && <a class="row-link photoask" href={photoRequest(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}><span>Ask for a photo on WhatsApp</span><Icon name="arrow-right" size={18} class="arrow" /></a>}</div>
 
       <div class="info">

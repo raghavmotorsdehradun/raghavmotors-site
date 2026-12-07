@@ -64,6 +64,8 @@ export interface ProductSummary {
   keySpec?: string | null;
   /** Caption under the photo when it is shared by a product family (e.g. "Representative photo"). */
   photoNote?: string | null;
+  /** The part type (subcategory) and its category, for the no-photo placeholder. */
+  kind?: { slug: string; name: string; parentSlug: string | null } | null;
 }
 
 /** Maker's facts as a flat object: { warranty: "36 months", voltage: "12 V", ... }. Empty or null fields are
@@ -216,6 +218,11 @@ export interface DataSource {
    */
   carInQuery?(q: string): string | null;
   getFeatured(limit?: number): Promise<ProductSummary[]>;
+  /**
+   * Home page "Our bestsellers": a hand-kept list of popular products (src/lib/data/bestsellers.json),
+   * live ones only, in order. A source without the list returns its featured pick.
+   */
+  getBestsellers(limit?: number): Promise<ProductSummary[]>;
   /** search_products semantics: q '' lists everything matching the filters. */
   listProducts(query: ProductQuery): Promise<ProductPage>;
   /** Filter counts for a listing (see Facets). */

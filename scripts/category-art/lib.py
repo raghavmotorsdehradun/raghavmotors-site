@@ -24,6 +24,14 @@ def _d(*stops):
     return ('linear', 'x1="0" y1="0" x2="1" y2="1"', [(i / n, c) for i, c in enumerate(stops)])
 
 GRADS = {
+    'copper': _v('#E2A27A', '#B26B45', '#5E3220'),                          # muted copper
+    'cylCu': _cyl('#3E2012', '#A5623D', '#DDA07C', '#8A4E2F', '#2E170C'),
+    'paintR': _d('#C4574A', '#8E2A22', '#4A100C'),                           # oxide red paint
+    'paintB': _d('#6C86A8', '#33496A', '#141F33'),                           # muted deep blue paint
+    'paintS': _d('#F3F4F5', '#B9BEC3', '#6A7077'),                           # silver paint
+    'glassT': _d('#CFE4E6|.55', '#8FB8BE|.45', '#3E6670|.55'),               # lightly tinted glass
+    'sheen': _d('#FFFFFF|.30', '#FFFFFF|.06', '#FFFFFF|0'),
+    'cone2': ('radial', 'cx=".5" cy=".5" r=".5"', [(0, '#050607'), (.55, '#15171A'), (1, '#3A3D42')]),
     'shadow': ('radial', 'cx=".5" cy=".5" r=".5"', [(0, '#000|.62'), (1, '#000|0')]),
     'cylS': ('linear', 'x1="0" y1="0" x2="1" y2="0"', [(0, '#3A3E43'), (.12, '#9A9FA5'), (.26, '#E8EAEC'), (.34, '#FAFBFB'), (.46, '#A7ACB2'), (.62, '#C4C8CC'), (.8, '#6E737A'), (1, '#2E3236')]),
     'cylC': ('linear', 'x1="0" y1="0" x2="1" y2="0"', [(0, '#1E2124'), (.15, '#8A9096'), (.28, '#FFFFFF'), (.36, '#5A6066'), (.55, '#D9DCDF'), (.75, '#4A4F55'), (1, '#1A1C1F')]),     # chrome

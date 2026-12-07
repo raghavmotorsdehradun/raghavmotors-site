@@ -45,6 +45,9 @@ brands:
   - {name: NGK, aliases: [NGK Spark Plugs, NGK Sparkplugs]}
   - {name: Osram, aliases: [OSRAM, Osram Automotive]}
   - {name: ZIP, aliases: [Zip Filters, Zip Auto, Zip Autoparts]}
+  - {name: KK Lighting, aliases: [KK, KK Lighting India, KK Lighting India Pvt. Ltd.]}
+  - {name: Waxpol, aliases: [WAXPOL, Waxpol Industries]}
+  - {name: Purolator, aliases: [PUROLATOR, Purolator India]}
   # Car makers' own genuine-parts labels (flag only; the owner confirms what the shop stocks).
   - {name: Maruti Suzuki Genuine Parts, aliases: [MGP, Maruti Genuine Parts, Maruti Suzuki Genuine Part], genuine: true}
   - {name: Hyundai Mobis, aliases: [Mobis, Hyundai Genuine Parts, Hyundai Genuine], genuine: true}

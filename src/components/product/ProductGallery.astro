@@ -4,15 +4,17 @@
  * under the photo, mono "1 / 4"). Works with no JS (swipe); gallery.ts adds the counter, indicators and arrow keys.
  */
 import PartImage from '../PartImage.astro';
-import type { ImageRef } from '../../lib/data/types';
+import type { ImageRef, ProductSummary } from '../../lib/data/types';
 
-interface Props { images: ImageRef[]; name: string }
-const { images, name } = Astro.props;
+interface Props { images: ImageRef[]; name: string; product?: Pick<ProductSummary, 'kind' | 'brand'> | null }
+const { images: all, name, product = null } = Astro.props;
+// old SAMPLE drawings count as no photo: the placeholder (part drawing and brand) shows instead
+const images = product ? all.filter((i) => !i.src.startsWith('/sample/')) : all;
 const many = images.length > 1;
 ---
 <div class="gallery" data-gallery data-img-reveal="load">
   {images.length === 0 ? (
-    <PartImage image={null} />
+    <PartImage image={null} product={product} noPhotoSize="page" eager />
   ) : (
     <ul
       class="track"

@@ -4,7 +4,7 @@
  * with the brand's name in it, even sizes, best-known brands first). Every brand here is on the
  * shop's stocked list (catalogue thread, 29 Nov 2026).
  *
- * Files: public/brands/<slug>.webp (lossless, 160 px tall, transparent), the brands' own
+ * Files: public/brands/<slug>.webp (160 px tall, transparent; lossless, or lossy q90 with full alpha where that is under 80% of the size), the brands' own
  * full-colour artwork (official sites, Wikimedia Commons, worldvectorlogo), cut out with clean
  * edges and self-hosted so none can break. Only black or near-black lettering is swapped to the
  * site's off-white so it reads on black (as the brands' own reversed versions do). Logos that are
@@ -58,6 +58,11 @@ const extraLogos: readonly BrandLogo[] = [
   { name: 'Galio', slug: 'galio', aspect: 1.556, scale: 1.6 },
   { name: 'Optibelt', slug: 'optibelt', aspect: 1.812, scale: 1.6 },
   { name: 'Servo', slug: 'servo', aspect: 3.188, scale: 1.0 },
+  // 6 Dec 2026, from the makers' own material in the shop's folder (no usable official site):
+  // KK Lighting's badge from the cover of its product list (dark lettering swapped to off-white),
+  // Waxpol's wordmark panel from its 2025 product leaflet (kept as its own white panel).
+  { name: 'KK Lighting', slug: 'kk-lighting', aspect: 1.194, scale: 2.3 },
+  { name: 'Waxpol', slug: 'waxpol', aspect: 3.925, scale: 0.95 },
 ];
 const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
 

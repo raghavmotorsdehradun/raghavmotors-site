@@ -10,6 +10,7 @@
  * with each unknown word replaced by the closest known word (swfit -> swift, pds -> pads).
  */
 import raw from './catalogue.gen.json?raw';
+import BESTSELLERS from './bestsellers.json';
 import { SAMPLE_SETTINGS } from './sample-data';
 import { carChoices, countCarParts } from './types';
 import { keySpecOf } from '../specs';
@@ -136,6 +137,11 @@ function fitment(f: RawFit): Fitment {
   return { make: m.makeName, makeSlug: m.makeSlug, model: m.name, modelSlug: m.slug, yearFrom: f[1], yearTo: f[2], note: f[3] };
 }
 
+function kindOf(sub: CategoryRow): ProductSummary['kind'] {
+  const parent = sub.parent_id ? catById.get(sub.parent_id) : undefined;
+  return { slug: sub.slug, name: sub.name, parentSlug: parent?.slug ?? null };
+}
+
 function summary(p: P): ProductSummary {
   const r = p.r;
   const img = drawing(SUBS[r[4]]!.name);
@@ -158,6 +164,7 @@ function summary(p: P): ProductSummary {
     fitNote: r[11] === null ? null : (data.notes[r[11]] ?? null),
     packLabel: r[13],
     keySpec: keySpecOf(r[15]),
+    kind: kindOf(SUBS[r[4]]!),
   };
 }
 
@@ -225,6 +232,8 @@ const KIND_WORDS: [string, string][] = [
   ['amplifier', 'Amplifiers & Subwoofers'], ['car stereo', 'Music Systems'], ['android player', 'Music Systems'],
   ['ac belt', 'Fan & Drive Belts'], ['clutch cable', 'Clutch Cables & Cylinders'],
   ['link', 'Stabiliser Links'], ['links', 'Stabiliser Links'], ['tie rod end', 'Tie Rod Ends'], ['axle', 'Drive Shafts'],
+  ['cng filter', 'CNG Filters'], ['cng filters', 'CNG Filters'], ['gas filter', 'CNG Filters'], ['ignition', 'Ignition'],
+  ['ignition coils', 'Ignition Coils'], ['coil pack', 'Ignition Coils'], ['pipe hooter', 'Horns'],
   ['relay', 'Relays, Switches & Fuses'], ['fuse', 'Relays, Switches & Fuses'], ['sensor', 'Sensors'], ['sensors', 'Sensors'],
 ];
 const KIND = new Map<string, CategoryRow>();
@@ -481,7 +490,24 @@ function sizeRank(v: string): number {
   return Number.parseFloat(m[1]!) * (UNIT[m[2]!.toLowerCase()] ?? 1);
 }
 
+/**
+ * Browse facets (no typed words: category, brand and car pages, /brands) depend only on the catalogue,
+ * so they are worked out once per isolate and overlay. /brands alone asks for ~300 of them per render
+ * (about 40 ms of CPU uncached, against the free plan's 10 ms). Typed searches are not kept.
+ */
+const facetMemo = new Map<string, Facets>();
+const FACET_MEMO_MAX = 2000;
 function facets(query: FacetQuery): Facets {
+  if (query.q && query.q.trim()) return computeFacets(query);
+  const key = JSON.stringify(query);
+  const hit = facetMemo.get(key);
+  if (hit) return hit;
+  const out = computeFacets(query);
+  if (facetMemo.size >= FACET_MEMO_MAX) facetMemo.clear();
+  facetMemo.set(key, out);
+  return out;
+}
+function computeFacets(query: FacetQuery): Facets {
   const brandCount = new Map<number, number>();
   for (const p of search({ ...query, brandId: null, brandIds: [] })) brandCount.set(p.r[3], (brandCount.get(p.r[3]) ?? 0) + 1);
   const sizeCount = new Map<string, number>();
@@ -668,6 +694,7 @@ function applyOverlay(ov: Overlay): void {
   VOCAB = null;
   searchMemo.clear();
   autoFeatured.clear();
+  facetMemo.clear();
   buildKind();
   appliedVersion = ov.version;
   if (import.meta.env.DEV) console.debug(`[overlay] applied v${ov.version}: ${changed.length} changed/new products in ${(performance.now() - t0).toFixed(1)} ms`);
@@ -771,6 +798,15 @@ function createBaseSource(): DataSource {
         if (out.length >= limit) break;
       }
       autoFeatured.set(limit, out);
+      return out.map(summary);
+    },
+    async getBestsellers(limit = 12) {
+      const out: P[] = [];
+      for (const sl of BESTSELLERS.slugs) {
+        const p = bySlug.get(sl);
+        if (p && PRODUCTS.includes(p) && !out.includes(p)) out.push(p);
+        if (out.length >= limit) break;
+      }
       return out.map(summary);
     },
     async listProducts(query: ProductQuery) {

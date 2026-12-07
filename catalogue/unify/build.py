@@ -72,7 +72,7 @@ FALLBACK = {
     "clutch concentric slave cylinder (csc)": ("Clutch", [], "Clutch Cables & Cylinders"),
     "clutch release cylinder": ("Clutch", [], "Clutch Cables & Cylinders"),
     "in-car entertainment": ("Car Audio", [], "Music Systems"),
-    "transmission filter": ("Filters", [], "Other Filters"), "cng filter": ("Filters", [], "Other Filters"),
+    "transmission filter": ("Filters", [], "Other Filters"), "cng filter": ("Filters", [], "CNG Filters"),
     "fuel strainer": ("Filters", [], "Fuel Filters"), "cabin air purifier filter": ("Filters", [], "Cabin Filters"),
     "oil cooler cap": ("Filters", [], "Other Filters"),
 }
@@ -92,7 +92,7 @@ SINGULAR = {
     "Pulleys & Tensioners": "Tensioner", "Brake Cylinders & Calipers": "Brake Cylinder", "Brake Discs": "Brake Disc",
     "Brake Hoses & Cables": "Brake Hose", "Brake Pads": "Brake Pads", "Brake Shoes": "Brake Shoes", "Car Covers": "Car Cover",
     "Floor Mats": "Floor Mats", "Rain Visors": "Rain Visors", "Horns": "Horn", "Air Filters": "Air Filter",
-    "Cabin Filters": "Cabin Filter", "Fuel Filters": "Fuel Filter", "Oil Filters": "Oil Filter", "Other Filters": "Filter",
+    "Cabin Filters": "Cabin Filter", "Fuel Filters": "Fuel Filter", "Oil Filters": "Oil Filter", "Other Filters": "Filter", "CNG Filters": "CNG Filter",
     "Spark Plugs": "Spark Plug", "Bulbs": "Bulb", "LED Bulbs": "LED Bulb", "Fog Lamps": "Fog Lamp", "Headlights": "Headlight",
     "Tail Lights": "Tail Light", "Indicators & Other Lamps": "Lamp", "Lamp Lenses & Reflectors": "Lamp Lens",
     "Side Mirrors": "Side Mirror", "Ball Joints": "Ball Joint", "Bushes": "Bush", "Control Arms": "Control Arm",
@@ -119,6 +119,22 @@ ABBR = [
     (r"\bCOMB\.?\b", "Combination"), (r"\bINDCTR\b", "Indicator"), (r"\bREF\.?\b", "Reflector"), (r"\bHSG\b", "Housing"),
 ]
 
+
+
+def _r5_sources() -> set[str]:
+    """Source ids of the round-5 research files (research/r5-*.jsonl): treated like round 4 (must name a car)."""
+    out: set[str] = set()
+    for f in sorted(CAT.glob("research/r5-*.jsonl")):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                try:
+                    out.add(str(json.loads(line).get("source") or ""))
+                except ValueError:
+                    pass
+    return out
+
+
+R5_SOURCES = _r5_sources()
 
 def load_raw_index() -> dict:
     """(brand-ish, part number key) and raw name -> raw records, to recover fitment_raw text."""
@@ -664,7 +680,8 @@ def run() -> dict:
             p["specs"] = {**(p.get("specs") or {}), "side": r["side"]}
         # items that come only from the round-4 web sources must name a car we list, unless they suit any car
         if (not fits and sub not in ANY_CAR_SUBS and sub != "Car Batteries"
-                and all(str(s_.get("source") or "").startswith("r4-") for s_ in p.get("sources") or [])):
+                and all(str(s_.get("source") or "").startswith("r4-") or str(s_.get("source") or "") in R5_SOURCES
+                        for s_ in p.get("sources") or [])):
             keymap[p["key"]] = {"removed": "new source item with no car we list"}
             removed["new source item with no car we list"] += 1
             continue

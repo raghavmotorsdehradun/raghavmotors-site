@@ -10,7 +10,7 @@ import mark from '../assets/logo/mark-small-dark.svg?raw';
  */
 interface Props { variant?: 'horizontal' | 'stacked' | 'mark' | 'car' | 'name'; class?: string; name?: string }
 const { variant = 'horizontal', class: cls, name = 'Raghav Motors' } = Astro.props;
-const CROP = { car: '5.71 20.57 312.29 82.63', name: '318 20.57 163.96 82.63' } as const;
+const CROP = { car: '2.78 23.57 321.5 83.73', name: '324.28 23.57 178.83 83.73' } as const;
 const half = variant === 'car' || variant === 'name';
 const src = half ? horizontal.replace(/viewBox="[^"]+"/, `viewBox="${CROP[variant]}"`) : { horizontal, stacked, mark }[variant];
 const svg = src

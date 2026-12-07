@@ -1,0 +1,52 @@
+---
+/**
+ * HOME: four plain facts about the shop in one ruled strip (garv, 6 Dec 2026, after autodecode.in's
+ * row under the reviews). Only facts the owner gave (CLAUDE.md, 28 Nov 2026): genuine and branded parts
+ * from budget to premium, delivery in Dehradun and beyond, help 24x7 on call or WhatsApp, a
+ * third-generation family shop. No made-up numbers.
+ */
+const items = [
+  { k: 'genuine', t: 'Genuine and branded parts', d: 'From budget to premium, for most cars.' },
+  { k: 'delivery', t: 'Delivered to you', d: 'Dehradun, Mussoorie, Haridwar and more.' },
+  { k: 'help', t: 'Help 24x7', d: 'On call or WhatsApp, day or night.' },
+  { k: 'family', t: 'Three generations', d: 'A family shop on Rajpur Road.' },
+];
+---
+<section class="ts wrap" aria-label="Why buy from Raghav Motors">
+  <ul class="ts-list" role="list" data-reveal data-stagger>
+    {items.map((x) => (
+      <li class="ts-item rv-kid">
+        <span class="ts-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            {x.k === 'genuine' && <><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z" /><path d="M8.8 12.2l2.2 2.2 4.4-4.6" /></>}
+            {x.k === 'delivery' && <><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></>}
+            {x.k === 'help' && <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>}
+            {x.k === 'family' && <><path d="M4 20V10l8-6 8 6v10" /><path d="M9.5 20v-6h5v6" /></>}
+          </svg>
+        </span>
+        <span class="ts-t">{x.t}</span>
+        <span class="ts-d">{x.d}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .ts { padding-top: var(--home-gap, 48px); }
+  .ts-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .ts-item { display: flex; flex-direction: column; gap: 4px; padding: 18px 14px 20px 0; }
+  .ts-item:nth-child(even) { padding-left: 14px; border-left: var(--rule); }
+  .ts-item:nth-child(n + 3) { border-top: var(--rule); }
+  .ts-ico { width: 40px; height: 40px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--accent-line); color: var(--accent); }
+  .ts-t { font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .ts-d { font-size: 14px; line-height: 1.4; color: var(--text-2); }
+  @media (min-width: 900px) {
+    .ts-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ts-item, .ts-item:nth-child(even) { padding: 28px 24px 30px; border-left: var(--rule); border-top: 0; }
+    .ts-item:first-child { border-left: 0; padding-left: 0; }
+    .ts-t { font-size: 18px; }
+    .ts-d { font-size: 15px; }
+  }
+</style>

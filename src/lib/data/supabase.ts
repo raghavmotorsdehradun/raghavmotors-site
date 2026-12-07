@@ -192,6 +192,11 @@ export function createSupabaseSource(): DataSource {
       const res = await db.from('products').select(LIST_SELECT).eq('is_featured', true).order('featured_order').limit(limit);
       return (must(res, 'featured') as unknown as ListRow[]).map(toSummary);
     },
+    async getBestsellers(limit = 12) {
+      // No bestseller column in the database yet: the featured pick stands in.
+      const res = await db.from('products').select(LIST_SELECT).eq('is_featured', true).order('featured_order').limit(limit);
+      return (must(res, 'featured') as unknown as ListRow[]).map(toSummary);
+    },
     async listProducts({ q = '', categoryId, brandId, brandIds, modelId, limit = 24, offset = 0 }) {
       const lim = Math.min(Math.max(limit, 1), 59);
       const ids = brandIds?.length ? brandIds : [brandId ?? null];
