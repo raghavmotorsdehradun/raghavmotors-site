@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Fakes copy the box well, so check several things together: the brand's printing, spelling and security features, a part number that matches your old part, a sealed pack and batch details, a proper bill, and an asking price that is not suspiciously low. If the part or oil looks or behaves differently from the old one, do not fit it."
 hero:
   src: /articles/img/fake-car-parts-spot-1200.webp
-  alt: "Illustration of a gear, bolt and washers lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A roadside auto spare parts stall with fan belts, inner tubes and jacks hanging and stacked out front"
+  credit: "Johnnybam"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Auto_Spare_Parts_Shop_on_the_Roadside.jpg"
 tags: ["fake parts", "spurious parts", "counterfeit oil", "genuine parts"]
 shopCategories: ["engine-oil", "oil-filters", "brake-pads", "spark-plugs"]
 shopLink: "/request"
@@ -65,6 +65,8 @@ Industry campaigns list many categories, and the ones that matter most for safet
 - Bulbs, relays and horns
 
 These are also the parts that wear and get replaced often, so there is a lot of trade in them, genuine and fake.
+
+![Illustration of a gear, bolt and washers lit on a dark stage](/articles/img/fake-car-parts-spot-art-800.webp "Illustration: Raghav Motors")
 
 ## What is the difference between fake, spurious and low-quality?
 
