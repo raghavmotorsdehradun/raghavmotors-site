@@ -166,6 +166,28 @@ export function placeProduct(co: Cutout, size: number, st: Style = STYLE): Place
 
 // ------------------------------------------------------------------ shadow
 
+/**
+ * Where the product's lowest edge jumps by more than this share of the canvas between neighbouring columns
+ * (a second part above the first, a bracket, two pads side by side), the contact line is smoothed on each side
+ * separately. Smoothing across the jump swept the contact shadow up the whole step and drew a thin vertical
+ * streak between the parts.
+ */
+const JUMP = 0.012;
+
+/** Gaussian smoothing of a 1-D profile that never mixes values across a jump larger than `jump`. */
+export function smoothBySegment(v: Float32Array, sigma: number, jump: number): Float32Array {
+  const out = new Float32Array(v.length);
+  let a = 0;
+  for (let x = 1; x <= v.length; x++) {
+    if (x === v.length || Math.abs((v[x] as number) - (v[x - 1] as number)) > jump) {
+      const seg = v.subarray(a, x);
+      out.set(seg.length > 1 ? gaussian1d(seg, sigma) : seg, a);
+      a = x;
+    }
+  }
+  return out;
+}
+
 export function shadowLayer(p: Placed, st: Style = STYLE): Plane {
   const sh = st.shadow;
   const S = p.size;
@@ -204,7 +226,7 @@ export function shadowLayer(p: Placed, st: Style = STYLE): Plane {
       yb[x] = (ybRaw[xa] as number) * (1 - t) + (ybRaw[xb] as number) * t;
     }
   }
-  const ybs = gaussian1d(yb, 0.006 * S);
+  const ybs = smoothBySegment(yb, 0.006 * S, JUMP * S);
   const cwid = sh.contact_width * S;
   let contact: Plane = new Float32Array(S * S);
   const reach = Math.ceil(cwid * 4);
