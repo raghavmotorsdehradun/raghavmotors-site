@@ -1524,6 +1524,8 @@ code,name,category,subcategory,brand,part_number,other_part_numbers,fits,fits_al
 ,Bosch Assembly Brake Cylinder for Mahindra Quanto,Brakes,Brake Cylinders & Calipers,Bosch,0 204 719 327-4AR,,Mahindra Quanto,no,,on order,no,yes
 ,"Bosch Brake Cylinder, Tandem Master with Assembly for Maruti Suzuki Dzire, Ritz, Swift",Brakes,Brake Cylinders & Calipers,Bosch,0 204 742 230-4AR,,Maruti Suzuki Dzire; Maruti Suzuki Ritz; Maruti Suzuki Swift,no,,on order,no,yes
 ,"Bosch Brake Cylinder, Tandem Assembly without Reservoir for Maruti Suzuki Swift",Brakes,Brake Cylinders & Calipers,Bosch,0 204 744 295-4AR,,Maruti Suzuki Swift,no,,on order,no,yes
+,"Bosch Brake Cylinder, Assembly Petrol",Brakes,Brake Cylinders & Calipers,Bosch,0 204 745 486-4AR,,Toyota Etios (Petrol),no,,on order,no,yes
+,"Bosch Brake Cylinder, Assembly Diesel",Brakes,Brake Cylinders & Calipers,Bosch,0 204 745 487-4AR,,Toyota Etios (Diesel),no,,on order,no,yes
 ,Bosch Brake Cylinder for Maruti Suzuki A-Star,Brakes,Brake Cylinders & Calipers,Bosch,0 204 745 642-4AR,,Maruti Suzuki A-Star,no,,on order,no,yes
 ,Bosch Brake Cylinder for Tata Ace,Brakes,Brake Cylinders & Calipers,Bosch,0 204 748 205-4AR,,Tata Ace,no,,on order,no,yes
 ,"Bosch Brake Cylinder, Tandem Assembly with Reservoir for Maruti Suzuki Swift (Diesel)",Brakes,Brake Cylinders & Calipers,Bosch,0 204 775 008-4AR,,Maruti Suzuki Swift (Diesel),no,,on order,no,yes
@@ -1543,6 +1545,14 @@ code,name,category,subcategory,brand,part_number,other_part_numbers,fits,fits_al
 ,Bosch Tandem Minor Repair Brake Cylinder for Tata Ace,Brakes,Brake Cylinders & Calipers,Bosch,0 204 800 730-4AR,,Tata Ace,no,,on order,no,yes
 ,Bosch Tandem Major Repair Brake Cylinder for Tata Ace,Brakes,Brake Cylinders & Calipers,Bosch,0 204 800 731-4AR,,Tata Ace,no,,on order,no,yes
 ,"Bosch Brake Cylinder, with Tandem Master Assembly for Mahindra Thar",Brakes,Brake Cylinders & Calipers,Bosch,0 204 816 755-4AR,,Mahindra Thar,no,,on order,no,yes
+,"Bosch Brake Cylinder, Tandem Assembly without Clutch",Brakes,Brake Cylinders & Calipers,Bosch,0 204 820 029-4AR,,Maruti Suzuki Baleno,no,,on order,no,yes
+,"Bosch Brake Cylinder, Tandem Assembly with Clutch",Brakes,Brake Cylinders & Calipers,Bosch,0 204 820 046-4AR,,Maruti Suzuki Baleno,no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Mahindra Scorpio (mHawk),Brakes,Brake Cylinders & Calipers,Bosch,0 204 832 592-4AR,,Mahindra Scorpio (mHawk),no,,on order,no,yes
+,"Bosch Brake Cylinder, Tandem Assembly with Reservoir for Mahindra Scorpio (mHawk)",Brakes,Brake Cylinders & Calipers,Bosch,0 204 832 593-4AR,,Mahindra Scorpio (mHawk),no,,on order,no,yes
+,Bosch Brake Fluid,Engine Oil & Fluids,Brake Fluid,Bosch,0 204 832 595-4AR,,Mahindra Scorpio (mHawk),no,,on order,no,yes
+,Bosch Tandem Major Repair Brake Cylinder for Mahindra Scorpio (mHawk),Brakes,Brake Cylinders & Calipers,Bosch,0 204 832 596-4AR,,Mahindra Scorpio (mHawk),no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Maruti Suzuki Baleno,Brakes,Brake Cylinders & Calipers,Bosch,0 204 842 219-4AR,,Maruti Suzuki Baleno,no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Maruti Suzuki A-Star,Brakes,Brake Cylinders & Calipers,Bosch,0 204 E25 852-4AR,,Maruti Suzuki A-Star,no,,on order,no,yes
 ,"Bosch Premium Spark Plug, single, Evo VA SIP",Ignition,Spark Plugs,Bosch,0 241 140 537,NISSAN 2240100Q0P; RENAULT 224019185R; RENAULT 224015847R; CHEVROLET 24113395,Mercedes-Benz ([213]); Mercedes-Benz ([207] Cabrio); Mercedes-Benz ([177] Limousine); Mercedes-Benz ([205]); Mercedes-Benz; Mercedes-Benz ([C190]); Mercedes-Benz ([246]); Mercedes-Benz ([172]); Mercedes-Benz ([212]); Mercedes-Benz ([190] Roadster); Mercedes-Benz ([222] Maybach); Mercedes-Benz ([176]); Mercedes-Benz ([222]); Mercedes-Benz ([463]); Mercedes-Benz CLA ([117]); Mercedes-Benz GLA ([156]); Mercedes-Benz GLA ([247]); Mercedes-Benz GLC ([253]); Mercedes-Benz GLC ([253]Coupe); Mercedes-Benz GLE ([166]); Mercedes-Benz GLS ([167]); Mercedes-Benz GLS ([166]),no,,on order,no,yes
 ,"Bosch Premium Spark Plug, single, Double Platinum Y KPP 332",Ignition,Spark Plugs,Bosch,0 241 145 523,VW (VOLKSWAGEN) 04E905602A; VW (VOLKSWAGEN) 04C905612C; VW (VOLKSWAGEN) 04E905601B; VW (VOLKSWAGEN) 04E905602; VW (VOLKSWAGEN) 04E905612G; VW (VOLKSWAGEN) 04E905612D; VW (VOLKSWAGEN) 04E905612B; VW (VOLKSWAGEN) 04E905612; VW (VOLKSWAGEN) 04E905601; VW (VOLKSWAGEN) 04E905612C,Skoda Kushaq; Skoda Octavia (1.4 TSI); Skoda Octavia (TSI); Volkswagen ([5C1]); Volkswagen; Volkswagen Polo (BS-6); Volkswagen Vento,no,,on order,no,yes
 ,"Bosch Premium Spark Plug, single, Evo YA NII 3320",Ignition,Spark Plugs,Bosch,0 241 145 525,VW (VOLKSWAGEN) 05E905602A; VW (VOLKSWAGEN) 05E905602B; VW (VOLKSWAGEN) 05E905612; VW (VOLKSWAGEN) 05E905602; VW (VOLKSWAGEN) 05E905602C; VW (VOLKSWAGEN) 05E905626; SKODA 05E905602A; SKODA 05E905602B; SKODA 05E905612; SKODA 05E905602,Volkswagen (BS6); Volkswagen (BS-6),no,,on order,no,yes
@@ -1864,12 +1874,17 @@ code,name,category,subcategory,brand,part_number,other_part_numbers,fits,fits_al
 ,Bosch Assembly Brake Cylinder for Maruti Suzuki Esteem,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 129-4AR,,Maruti Suzuki Esteem (TDI); Tata Indigo (TDI),no,,on order,no,yes
 ,Bosch Assembly Brake Cylinder for Toyota Innova,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 131-E7A,,Toyota Innova,no,,on order,no,yes
 ,"Bosch Assembly Brake Cylinder for Hyundai Verna, Xcent, i10",Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 132-E7A,,Hyundai Verna; Hyundai Xcent; Hyundai i10; Hyundai i20,no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Hyundai Santro,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 552-E7A,,Hyundai Santro,no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Hyundai i10,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 553-E7A,,Hyundai i10,no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Hyundai Accent (Diesel),Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 555-E7A,,Hyundai Accent (Diesel),no,,on order,no,yes
+,Bosch Assembly Brake Cylinder for Hyundai Accent (Petrol),Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 556-E7A,,Hyundai Accent (Petrol),no,,on order,no,yes
 ,"Bosch Assembly Brake Cylinder for Skoda Fabia, Rapid",Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 557-E7A,,Skoda Fabia; Skoda Rapid; Volkswagen Polo; Volkswagen Vento,no,,on order,no,yes
 ,"Bosch Assembly Brake Cylinder for Maruti Suzuki Brezza, Ertiga, S-Cross",Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 558-E7A,,Maruti Suzuki Brezza; Maruti Suzuki Ertiga; Maruti Suzuki S-Cross; Maruti Suzuki SX4,no,,on order,no,yes
 ,Bosch Assembly Brake Cylinder for Honda Brio,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 559-E7A,,Honda Brio,no,,on order,no,yes
 ,Bosch Assembly Brake Cylinder for Ford Ikon,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 560-E7A,,Ford Ikon,no,,on order,no,yes
 ,Bosch Assembly Brake Cylinder for Chevrolet Spark,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 561-E7A,,Chevrolet Spark,no,,on order,no,yes
 ,Bosch Assembly Brake Cylinder for Force,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 562-E7A,,Force,no,,on order,no,yes
+,Bosch Clutch Part for Mahindra Bolero,Clutch,Clutch Cables & Cylinders,Bosch,0 986 AB8 563-E7A,,Mahindra Bolero,no,,on order,no,yes
 ,Bosch Assembly Brake Cylinder for Mahindra Bolero,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 564-E7A,,Mahindra Bolero,no,,on order,no,yes
 ,Bosch Assembly Right Brake Cylinder for Maruti Suzuki Eeco,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 565-E7A,,Maruti Suzuki Eeco,no,,on order,no,yes
 ,Bosch Assembly Left Brake Cylinder for Maruti Suzuki Eeco,Brakes,Brake Cylinders & Calipers,Bosch,0 986 AB8 566-E7A,,Maruti Suzuki Eeco,no,,on order,no,yes

@@ -4,8 +4,8 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 596 (5256 products)
-- Groups where the car list is also the same: 113 (1836 products)
+- Groups: 600 (5264 products)
+- Groups where the car list is also the same: 113 (1837 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
@@ -27,9 +27,9 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Lumax | Indicators & Other Lamps | 42 |
 | TVS Girling | Brake Hoses & Cables | 40 |
 | KK Lighting | Headlights | 39 |
+| Bosch | Brake Cylinders & Calipers | 37 |
 | Gabriel | Struts | 37 |
 | Valeo | AC Parts | 37 |
-| Bosch | Brake Cylinders & Calipers | 36 |
 | Gabriel | Control Arms | 36 |
 | Optibelt | Fan & Drive Belts | 36 |
 | Galio | Car Covers | 35 |
@@ -68,7 +68,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Bosch Load Sensing Valve: 0 204 318 997-4AR, 0 204 318 998-4AR, 0 204 328 003-4AR
 - Bosch Oil Reservoir Sub Assembly (with LIS): 0 204 744 191-4AR, 0 204 744 192-4AR
 - Bosch Rear Brake Discs: F 002 H23 934-8F8, F 002 H23 935-8F8, F 002 H23 936-8F8, F 002 H23 937-8F8, F 002 H23 938-8F8, F 002 H26 004-8F8, F 002 H26 009-8F8, F 002 H26 012-8F8, F 002 H26 013-8F8, F 002 H26 027-KC8, F 002 H26 028-8F8, F 002 H26 029-8F8
-- Bosch Tandem Master Cylinder Major Repair Kit: 0 204 782 987-4AR, 0 986 AB7 047-4AR, 0 986 AB7 411-4AR, 0 986 AB7 489-4AR, 0 986 AB7 498-4AR, 0 986 AB7 501-4AR, 0 986 AB7 508-4AR, 0 986 AB7 524-4AR, 0 986 AB7 558-4AR, 0 986 AB7 569-4AR, 0 986 AB7 582-4AR, 0 986 AB7 590-4AR
+- Bosch Tandem Master Cylinder Major Repair Kit: 0 204 782 987-4AR, 0 204 832 596-4AR, 0 986 AB7 047-4AR, 0 986 AB7 411-4AR, 0 986 AB7 489-4AR, 0 986 AB7 498-4AR, 0 986 AB7 501-4AR, 0 986 AB7 508-4AR, 0 986 AB7 524-4AR, 0 986 AB7 558-4AR, 0 986 AB7 569-4AR, 0 986 AB7 582-4AR
 - Bosch Tandem Master Cylinder Minor Repair Kit: 0 204 782 988-4AR, 0 986 AB7 023-4AR, 0 986 AB7 048-4AR, 0 986 AB7 421-4AR, 0 986 AB7 490-4AR, 0 986 AB7 499-4AR, 0 986 AB7 540-4AR, 0 986 AB7 544-4AR, 0 986 AB7 567-4AR, 0 986 AB7 572-4AR, 0 986 AB7 583-4AR, 0 986 AB7 591-4AR
 - Bosch Tandem Master Cylinder with Booster Assembly 6”: 0 204 714 315-4AR, 0 204 794 090-4AR
 - Bosch Wheel Cylinder Assembly: 0 204 318 598-4AR, 0 986 AB8 030-E7A, 0 986 AB8 031-E7A, 0 986 AB8 128-4AR, 0 986 AB8 129-4AR, 0 986 AB8 132-E7A

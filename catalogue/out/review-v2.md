@@ -1,6 +1,6 @@
 # Catalogue review, stage 2 (unify)
 
-- Stage-1 items read: 12942
+- Stage-1 items read: 12957
 - Removed: 2794
   - two-wheeler: 487
   - new source item with no car we list: 458
@@ -47,9 +47,9 @@
   - checked: Fits only Land Rover, an import the shop does not serve.: 1
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
-- Sellable items kept: 10185
-- Products after unifying options: 9052 (926 have options, 1924 options in all)
-- Products linked to at least one car model: 7140; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1219
+- Sellable items kept: 10200
+- Products after unifying options: 9067 (926 have options, 1924 options in all)
+- Products linked to at least one car model: 7155; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1219
 - Car makes: 30; models: 323; models with at least one product: 279
 
 ## Products per category
@@ -68,7 +68,7 @@
 | Filters | Other Filters | 21 |
 | Filters | CNG Filters | 2 |
 | Brakes | Brake Pads | 660 |
-| Brakes | Brake Cylinders & Calipers | 313 |
+| Brakes | Brake Cylinders & Calipers | 327 |
 | Brakes | Brake Discs | 151 |
 | Brakes | Brake Parts | 84 |
 | Brakes | Brake Shoes | 64 |
@@ -98,7 +98,7 @@
 | Ignition | Spark Plugs | 225 |
 | Ignition | Glow Plugs | 8 |
 | Ignition | Ignition Coils | 5 |
-| Clutch | Clutch Cables & Cylinders | 134 |
+| Clutch | Clutch Cables & Cylinders | 135 |
 | Clutch | Clutch Kits | 21 |
 | Belts & Pulleys | Fan & Drive Belts | 820 |
 | Wipers | Wiper Blades | 128 |
@@ -127,7 +127,7 @@
 | brand | products | with car link |
 |---|---|---|
 | Gabriel | 1461 | 1434 |
-| Bosch | 1177 | 1146 |
+| Bosch | 1192 | 1161 |
 | Auto Koi | 1146 | 1114 |
 | Optibelt | 820 | 0 |
 | ZIP | 692 | 664 |

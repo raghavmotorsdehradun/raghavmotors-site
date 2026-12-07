@@ -1,8 +1,8 @@
 # Catalogue harness report
 
-- Files read: 82 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, r5-auto-koi.jsonl, r5-bardahl-gaps.jsonl, r5-bosch-brakes.jsonl, r5-bosch-clutch.jsonl, r5-bosch-filters.jsonl, r5-bosch-horns.jsonl, r5-bosch-plugs.jsonl, r5-bosch-wipers.jsonl, r5-castrol-recommendations.jsonl, r5-castrol.jsonl, r5-champion.jsonl, r5-kk-lighting.jsonl, r5-liquimoly-gaps.jsonl, r5-lumax.jsonl, r5-ngk.jsonl, r5-tvs-girling.jsonl, r5-uno-minda.jsonl, r5-waxpol.jsonl, r6-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
-- Records valid: 14954, rejected: 3855
-- Canonical products: 12942; in import.csv: 11088; kept out of import.csv: 1854
+- Files read: 83 (amaron_battery.jsonl, amaron_lubes.jsonl, liquimoly-2w.jsonl, liquimoly-additives-brochure.jsonl, liquimoly-oil-brochure.jsonl, liquimoly-special-tec.jsonl, liquimoly.jsonl, motul.jsonl, sf_battery.jsonl, zip-cabin-2026-01.jsonl, zip-catalogue-2026-03.jsonl, zip-pricelist-2026-03.jsonl, amaron.jsonl, auto-koi.jsonl, bardahl.jsonl, blaupunkt.jsonl, bosch.jsonl, castrol.jsonl, champion.jsonl, delphi.jsonl, exide.jsonl, gabriel.jsonl, galio.jsonl, hella.jsonl, lumax.jsonl, mobil.jsonl, ngk.jsonl, optibelt.jsonl, osram.jsonl, philips.jsonl, r3-bosch.jsonl, r3-bulb-applications.jsonl, r3-castrol.jsonl, r3-champion.jsonl, r3-delphi.jsonl, r3-hella.jsonl, r3-mobil.jsonl, r3-motul.jsonl, r3-ngk.jsonl, r3-oil-recommendations.jsonl, r3-servo.jsonl, r3-shell.jsonl, r4-amaron.jsonl, r4-bardahl.jsonl, r4-bosch-filters.jsonl, r4-continental.jsonl, r4-exedy.jsonl, r4-exide.jsonl, r4-fenner.jsonl, r4-gabriel.jsonl, r4-luk.jsonl, r4-mahle.jsonl, r4-ngk.jsonl, r4-philips.jsonl, r4-tvs-girling.jsonl, r4-uno-minda.jsonl, r4-valeo.jsonl, r5-auto-koi.jsonl, r5-bardahl-gaps.jsonl, r5-bosch-brakes.jsonl, r5-bosch-clutch.jsonl, r5-bosch-filters.jsonl, r5-bosch-horns.jsonl, r5-bosch-plugs.jsonl, r5-bosch-wipers.jsonl, r5-castrol-recommendations.jsonl, r5-castrol.jsonl, r5-champion.jsonl, r5-kk-lighting.jsonl, r5-liquimoly-gaps.jsonl, r5-lumax.jsonl, r5-ngk.jsonl, r5-qa-bosch-brakes.jsonl, r5-tvs-girling.jsonl, r5-uno-minda.jsonl, r5-waxpol.jsonl, r6-valeo.jsonl, servo.jsonl, shell.jsonl, tvs-girling.jsonl, unlinked.jsonl, uno-minda.jsonl, valeo.jsonl)
+- Records valid: 14969, rejected: 3855
+- Canonical products: 12957; in import.csv: 11103; kept out of import.csv: 1854
 
 ## Records per source
 
@@ -40,6 +40,7 @@
 | r5-bosch-wiper-pdf | 49 | 49 | 0 |
 | r5-brakesindia-van-pickup | 149 | 149 | 0 |
 | r5-castrol-recommendations | 550 | 0 | 550 |
+| r5-qa-bosch-brakes-pdf | 15 | 15 | 0 |
 | r6-valeo-electrical-2025 | 76 | 74 | 2 |
 | r6-valeo-thermal-2025 | 43 | 43 | 0 |
 | sf-retailer-2026-10 | 70 | 70 | 0 |
@@ -165,7 +166,7 @@ Products backed by 2+ sources: 1447
 | brand | products |
 |---|---|
 | Gabriel | 2040 |
-| Bosch | 1440 |
+| Bosch | 1455 |
 | Auto Koi | 1367 |
 | Uno Minda | 1154 |
 | Optibelt | 1149 |
@@ -204,7 +205,7 @@ Products backed by 2+ sources: 1447
 | Belts & Pulleys | Fan & Drive Belts | 821 |
 | Belts & Pulleys | Pulleys & Tensioners | 3 |
 | Belts & Pulleys | Timing Belts & Kits | 328 |
-| Brakes | Brake Cylinders & Calipers | 435 |
+| Brakes | Brake Cylinders & Calipers | 448 |
 | Brakes | Brake Discs | 174 |
 | Brakes | Brake Hoses & Cables | 76 |
 | Brakes | Brake Pads | 777 |
@@ -218,7 +219,7 @@ Products backed by 2+ sources: 1447
 | Car Audio | Speakers | 6 |
 | Car Care | Air Fresheners | 3 |
 | Car Care | Cleaners & Polish | 77 |
-| Clutch | Clutch Cables & Cylinders | 74 |
+| Clutch | Clutch Cables & Cylinders | 75 |
 | Clutch | Clutch Kits | 21 |
 | Cooling & AC | AC Parts | 40 |
 | Cooling & AC | Cooling Fans | 3 |
@@ -228,7 +229,7 @@ Products backed by 2+ sources: 1447
 | Electricals | Sensors | 7 |
 | Electricals | Starter Motors | 35 |
 | Engine Oil & Fluids | Additives & Other Fluids | 189 |
-| Engine Oil & Fluids | Brake Fluid | 31 |
+| Engine Oil & Fluids | Brake Fluid | 32 |
 | Engine Oil & Fluids | Coolant | 39 |
 | Engine Oil & Fluids | Engine Oil | 662 |
 | Engine Oil & Fluids | Gear Oil | 96 |
@@ -587,7 +588,7 @@ Ambiguous model names (first make taken):
 - bosch-f002h26323: 11 other part numbers, first 10 written
 - mahle-na: 17 other part numbers, first 10 written
 
-## Importable products without images (6481 of 11088)
+## Importable products without images (6496 of 11103)
 
 - amaron-aambl0bl600lmf (Amaron Black Car Battery, BL600L)
 - amaron-aambl0bl600rmf (Amaron Black Car Battery, BL600R)
@@ -649,7 +650,7 @@ Ambiguous model names (first make taken):
 - amaron-hi-life-ahlafzzabfdot30100 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.1 L)
 - amaron-hi-life-ahlafzzabfdot30250 (Amaron Hi-Life Automotive DOT3 DOT3 Brake Fluid, 0.25 L)
 - amaron-hi-life-ahlafzzahoat000c131000 (Amaron Hi-Life Automotive Fluid Coolant, 1 L)
-- ... and 6421 more
+- ... and 6436 more
 
 ## Names still shared by importable products (786 names)
 

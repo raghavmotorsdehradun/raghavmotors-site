@@ -108,12 +108,18 @@ def _engines(v: str | None) -> str | None:
     return ", ".join(out) or None
 
 
-def _pieces(v: str | None) -> str | None:
+def _pieces(v: str | None, sub: str | None = None) -> str | None:
     if not v:
         return None
     s = v.lower()
-    if s.startswith("set") or "pair" in s or "2" in s:
+    m = re.search(r"\b(?:set|pack) of (\d+)", s)
+    if m:
+        return "Single" if m.group(1) == "1" else f"Set of {m.group(1)}"
+    if "pair" in s or re.search(r"\b2\b", s) or "driver + passenger" in s:
         return "Set of 2"
+    if s.startswith("set"):
+        # a wiper or horn "set" is a pair; a spark plug "set" does not say how many (QA 2026-12-07)
+        return "Set" if sub == "Spark Plugs" else "Set of 2"
     if s.startswith("single"):
         return "Single"
     return None
@@ -200,7 +206,7 @@ def site_specs(p: dict, sub: str, option_name: str | None) -> dict:
     put("current", s.get("current"))
     if sub != "Car Batteries":
         put("voltage", _unit(s.get("voltage") or s.get("nominal_voltage") or s.get("voltage_current"), "V"))
-    put("pieces", _pieces(s.get("pieces") or s.get("set_or_single") or (s.get("pack_size") if brand == "Bosch" and sub in ("Horns", "Wiper Blades", "Spark Plugs") else None)))
+    put("pieces", _pieces(s.get("pieces") or s.get("set_or_single") or (s.get("pack_size") if brand == "Bosch" and sub in ("Horns", "Wiper Blades", "Spark Plugs") else None), sub))
 
     # wipers
     size_in = s.get("size_inches") or s.get("length")

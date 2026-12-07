@@ -7795,6 +7795,14 @@
 "product_id": "bosch-02047442954ar",
 "variant_key": "bosch-02047442954ar"
 },
+"bosch-02047454864ar": {
+"product_id": "bosch-02047454864ar",
+"variant_key": "bosch-02047454864ar"
+},
+"bosch-02047454874ar": {
+"product_id": "bosch-02047454874ar",
+"variant_key": "bosch-02047454874ar"
+},
 "bosch-02047456424ar": {
 "product_id": "bosch-02047456424ar",
 "variant_key": "bosch-02047456424ar"
@@ -7877,6 +7885,38 @@
 "bosch-02048167554ar": {
 "product_id": "bosch-02048167554ar",
 "variant_key": "bosch-02048167554ar"
+},
+"bosch-02048200294ar": {
+"product_id": "bosch-02048200294ar",
+"variant_key": "bosch-02048200294ar"
+},
+"bosch-02048200464ar": {
+"product_id": "bosch-02048200464ar",
+"variant_key": "bosch-02048200464ar"
+},
+"bosch-02048325924ar": {
+"product_id": "bosch-02048325924ar",
+"variant_key": "bosch-02048325924ar"
+},
+"bosch-02048325934ar": {
+"product_id": "bosch-02048325934ar",
+"variant_key": "bosch-02048325934ar"
+},
+"bosch-02048325954ar": {
+"product_id": "bosch-02048325954ar",
+"variant_key": "bosch-02048325954ar"
+},
+"bosch-02048325964ar": {
+"product_id": "bosch-02048325964ar",
+"variant_key": "bosch-02048325964ar"
+},
+"bosch-02048422194ar": {
+"product_id": "bosch-02048422194ar",
+"variant_key": "bosch-02048422194ar"
+},
+"bosch-0204e258524ar": {
+"product_id": "bosch-0204e258524ar",
+"variant_key": "bosch-0204e258524ar"
 },
 "bosch-0241140537": {
 "product_id": "bosch-0241140537",
@@ -9191,6 +9231,22 @@
 "product_id": "bosch-0986ab8132e7a",
 "variant_key": "bosch-0986ab8132e7a"
 },
+"bosch-0986ab8552e7a": {
+"product_id": "bosch-0986ab8552e7a",
+"variant_key": "bosch-0986ab8552e7a"
+},
+"bosch-0986ab8553e7a": {
+"product_id": "bosch-0986ab8553e7a",
+"variant_key": "bosch-0986ab8553e7a"
+},
+"bosch-0986ab8555e7a": {
+"product_id": "bosch-0986ab8555e7a",
+"variant_key": "bosch-0986ab8555e7a"
+},
+"bosch-0986ab8556e7a": {
+"product_id": "bosch-0986ab8556e7a",
+"variant_key": "bosch-0986ab8556e7a"
+},
 "bosch-0986ab8557e7a": {
 "product_id": "bosch-0986ab8557e7a",
 "variant_key": "bosch-0986ab8557e7a"
@@ -9213,6 +9269,10 @@
 },
 "bosch-0986ab8562e7a": {
 "removed": "new source item with no car we list"
+},
+"bosch-0986ab8563e7a": {
+"product_id": "bosch-0986ab8563e7a",
+"variant_key": "bosch-0986ab8563e7a"
 },
 "bosch-0986ab8564e7a": {
 "product_id": "bosch-0986ab8564e7a",
