@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect } from 'preact/hooks';
 import { AppError } from '../data/errors';
 
 export function PageHead({ title, sub, actions }: { title: string; sub?: string; actions?: ComponentChildren }) {
@@ -27,20 +27,6 @@ export function writeQuery(p: URLSearchParams) {
 }
 
 export const errText = (e: unknown) => (e instanceof AppError ? e.message : 'Something went wrong. Nothing was lost. Try again.');
-
-/** Run an async admin action; show its error as a toast. Returns true when it worked. */
-export function useBusy() {
-  const [busy, setBusy] = useState(false);
-  return {
-    busy,
-    async run(fn: () => Promise<void>, onError: (m: string) => void): Promise<boolean> {
-      setBusy(true);
-      try { await fn(); return true; }
-      catch (e) { onError(errText(e)); return false; }
-      finally { setBusy(false); }
-    },
-  };
-}
 
 export function useTitle(t: string) {
   useEffect(() => { document.title = `${t} | Raghav Motors admin`; }, [t]);

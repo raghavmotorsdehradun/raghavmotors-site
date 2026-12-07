@@ -10,7 +10,7 @@
  */
 
 /* ---- headings ---- */
-html:root :is(.t-hero, .t-d1, .t-d2, .t-page, .t-section, .b-head, #pname, .mq-item, .grv-num, h1.t-sub) {
+html:root :is(.t-hero, .t-d1, .t-d2, .t-page, .t-section, .b-head, #pname, .grv-num, h1.t-sub) {
   font-stretch: var(--wd-display); font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.005em; line-height: 0.9;
 }

@@ -113,21 +113,6 @@
      Builders: replace these with the names above in the files you own. Do not add new uses. */
   --ink: var(--text);
   --ink-2: var(--text-2);
-  --muted: var(--text-muted);
-  --white: var(--bg);
-  --tile: var(--surface-1);
-  --hairline: var(--line);
-  --hairline-strong: var(--line-strong);
-  --hover-ink: var(--text-2);
-  --hero-bg: var(--bg);
-  --hero-ink: var(--text);
-  --hero-muted: var(--text-2);
-  --hero-label: var(--text-muted);
-  --band-bg: var(--surface-1);
-  --band-ink: var(--text);
-  --band-muted: var(--text-2);
-  --band-label: var(--text-muted);
-  --focus-on-dark: var(--accent);
 
   /* ---- type ---- */
   --font-sans: 'Saira', 'Saira Fallback', system-ui, sans-serif;
@@ -138,7 +123,6 @@
   /* width axis: display headings run condensed (Pit Lane), text stays normal */
   --wd-display: 75%;
   --wd-label: 100%;
-  --w-display: 500;
 
   /* size / tracking pairs: display tight, body near zero, mono labels open */
   --t-hero: 46px;    --tr-hero: -1.2px;
@@ -159,17 +143,10 @@
   --lh-body: 1.55;
 
   /* ---- space (4px base) ---- */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
   --s-4: 16px;
   --s-5: 20px;
   --s-6: 24px;
-  --s-8: 32px;
   --s-10: 40px;
-  --s-12: 48px;
-  --s-16: 64px;
-  --s-24: 96px;
   --gutter: 16px;
   --section-gap: 64px;
   --max-w: 1240px;
@@ -235,61 +212,4 @@
    don't sit in a narrow strip between two wide empty margins */
 @media (min-width: 1600px) {
   :root { --max-w: 1400px; --gutter: 64px; }
-}
-
-/*
- * ADMIN stays a LIGHT, dense working tool (decision in docs/frontend-packages-r2.md, package D):
- * the owner's brother uses it on an iPhone, often in daylight. Same names, light values.
- * Custom properties that reference others resolve where they are declared, so the legacy
- * names are redeclared here too.
- */
-body.admin {
-  color-scheme: light;
-  --bg: #ffffff;
-  --surface-1: #f5f5f4;
-  --surface-2: #ffffff;
-  --surface-3: #ededeb;
-  --text: #0a0a0a;
-  --text-2: #333333;
-  --text-muted: #4d4d4d;
-  --line: #dadada;
-  --line-strong: #cfcfcf;
-  --line-input: #8a8a8a;
-  --accent: #0a0a0a;          /* no lime on white: it fails contrast. Lime appears only in the admin top bar. */
-  --accent-ink: #ffffff;
-  --accent-line: #0a0a0a;
-  --danger: #b3261e;
-  --stage: #ededeb;
-  --stage-glow: transparent;
-  --photo-dim: 1;
-  --focus: #0a0a0a;
-  /* depth: light, plain versions for the admin tool */
-  --sheen: inset 0 0 0 transparent;
-  --sheen-strong: inset 0 0 0 transparent;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.1);
-  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.18);
-  --shadow-photo: none;
-  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-  --grad-panel: linear-gradient(var(--surface-1), var(--surface-1));
-  --grad-raised: linear-gradient(#ffffff, #ffffff);
-  --grad-band: linear-gradient(var(--surface-1), var(--surface-1));
-  --lit: linear-gradient(transparent, transparent);
-  --glow-lime: none;
-  --glow-lime-hover: none;
-  --tint-lime: linear-gradient(transparent, transparent);
-  --lift: 0px;
-  --brand-lime: #d4f542;      /* for the dark admin top bar only */
-  --brand-dark: #0b0b0c;
-
-  --ink: #0a0a0a;
-  --ink-2: #333333;
-  --muted: #4d4d4d;
-  --white: #ffffff;
-  --tile: #f5f5f4;
-  --hairline: #dadada;
-  --hairline-strong: #cfcfcf;
-  --hover-ink: #555555;
-  --rule: 1px solid #dadada;
-  --focus-on-dark: #f2f0eb;
 }

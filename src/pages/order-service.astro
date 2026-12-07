@@ -67,7 +67,7 @@ const names: Record<string, string> = { 'mercedes-benz': 'Mercedes-Benz', bmw: '
   <section class="wrap perks" aria-labelledby="h-perks">
     <h2 id="h-perks" class="sr-only">What you get</h2>
     <ul class="grid" data-enter>
-      {perks.map((p, i) => (
+      {perks.map((p) => (
         <li class="perk">
           <span class:list={['ic', { wa: p.icon === 'whatsapp' }]} aria-hidden="true"><Icon name={p.icon} size={22} stroke={1.8} /></span>
           <h3>{p.title}</h3>

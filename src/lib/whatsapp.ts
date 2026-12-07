@@ -66,11 +66,6 @@ export function searchMessage(q: string): string {
   return `Hi Raghav Motors, I'm looking for: ${q}.\nMy car (make, model, year):`;
 }
 
-/** Category page: names the category, asks for the car. */
-export function categoryMessage(name: string): string {
-  return `Hi Raghav Motors, I'm looking for ${name}.\nMy car (make, model, year):`;
-}
-
 /** "Can't find your part?" message (WirePublic.dc.html, page 5). */
 export function requestPartMessage(v: { make?: string; model?: string; year?: string; part?: string; partNumber?: string }): string {
   const car = [v.year, v.make, v.model].map((s) => (s || '').trim()).filter(Boolean).join(' ');
