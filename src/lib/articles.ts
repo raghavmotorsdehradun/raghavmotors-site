@@ -6,6 +6,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { ARTICLE_TOPICS, type ArticleTopic } from './article-topics';
 import { ARTICLES_URL, absoluteUrl } from './config';
+import { img } from './img';
 
 export { ARTICLE_TOPICS };
 export type { ArticleTopic };
@@ -70,8 +71,9 @@ export function relatedTo(all: Article[], a: Article, n = 4): Article[] {
 
 /** Hero srcset from the -1200 path: -400, -800 and -1200 files exist for every photo. */
 export function heroSet(src: string) {
-  const at = (w: number) => src.replace(/-1200\.webp$/, `-${w}.webp`);
-  return { src, srcset: `${at(400)} 400w, ${at(800)} 800w, ${src} 1200w`, small: at(400) };
+  const at = (w: number) => img(src.replace(/-1200\.webp$/, `-${w}.webp`));
+  const big = img(src);
+  return { src: big, srcset: `${at(400)} 400w, ${at(800)} 800w, ${big} 1200w`, small: at(400) };
 }
 
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -81,7 +83,7 @@ export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 /** Absolute address of a guides page for canonical links and structured data. */
 export const guidesAbsolute = (sub: string) => (ARTICLES_URL ? ARTICLES_URL + (sub || '/') : absoluteUrl('/articles' + sub));
 /** Absolute address of a file under /articles (photos). Files are served by whichever host the page is on. */
-export const guidesFile = (path: string) => (ARTICLES_URL ? ARTICLES_URL + path : absoluteUrl(path));
+export const guidesFile = (path: string) => (img(path) !== path ? img(path) : ARTICLES_URL ? ARTICLES_URL + path : absoluteUrl(path));
 
 /** Small JSON for the client-side search: one row per article. */
 export function searchRows(all: Article[], href: (slug: string) => string) {

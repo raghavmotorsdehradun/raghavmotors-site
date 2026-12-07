@@ -11,6 +11,7 @@
  */
 import raw from './catalogue.gen.json?raw';
 import BESTSELLERS from './bestsellers.json';
+import { img as cdnImg } from '../img';
 import { SAMPLE_SETTINGS } from './sample-data';
 import { carChoices, countCarParts } from './types';
 import { keySpecOf } from '../specs';
@@ -156,8 +157,8 @@ function summary(p: P): ProductSummary {
     stock: r[16] === 'in_stock' ? 'in_stock' : 'on_order',
     brand: data.brands[r[3]] ?? null,
     isUniversal: (r[10] & 2) === 2,
-    thumb: ph ? { src: ph[1], width: 400, height: 400, alt } : { ...img, alt },
-    cover: ph ? { src: ph[0], width: 800, height: 800, alt } : { ...img, alt },
+    thumb: ph ? { src: cdnImg(ph[1]), width: 400, height: 400, alt } : { ...img, alt },
+    cover: ph ? { src: cdnImg(ph[0]), width: 800, height: 800, alt } : { ...img, alt },
     photoNote: ph && ph[2] === 1 ? 'Representative photo' : null,
     fitments: r[12].map(fitment),
     options: r[8].length ? { name: r[7] ?? 'Option', values: r[8].map(([label, partNumber]) => ({ label: label ?? '', partNumber })) } : null,
@@ -857,7 +858,7 @@ function createBaseSource(): DataSource {
         brandIsOem: (p.r[10] & 4) === 4,
         category: { id: sub.id, name: sub.name, slug: sub.slug },
         parentCategory: { id: parent.id, name: parent.name, slug: parent.slug },
-        images: sm.cover ? [sm.cover, ...(p.r[17] ?? []).map(([full]) => ({ src: full, width: 800, height: 800, alt: sm.cover!.alt }))] : [],
+        images: sm.cover ? [sm.cover, ...(p.r[17] ?? []).map(([full]) => ({ src: cdnImg(full), width: 800, height: 800, alt: sm.cover!.alt }))] : [],
         ...(p.gone ? { discontinued: true } : {}),
         modelIds: p.r[12].map((f) => MODELS[f[0]]!.id),
         updatedAt: p.updatedAt ?? T0,

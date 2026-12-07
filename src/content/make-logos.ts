@@ -14,6 +14,7 @@
  * Sizes: `w`/`h` are the file's pixels. `badgeSize` gives a display size, in units of the box
  * height, so a square emblem and a long wordmark carry about the same visual weight.
  */
+import { img } from '../lib/img';
 const FILES: Record<string, [number, number, number, number]> = {
   'ashok-leyland': [360, 66, 520, 99],
   'audi': [360, 140, 520, 207],
@@ -51,7 +52,7 @@ export interface MakeBadge { src: string; srcSm: string; srcXl: string; w: numbe
 
 export function makeBadge(slug: string): MakeBadge | null {
   const f = FILES[slug];
-  return f ? { src: `/makes/${slug}.webp`, srcSm: `/makes/${slug}-sm.webp`, srcXl: `/makes/${slug}-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
+  return f ? { src: img(`/makes/${slug}.webp`), srcSm: img(`/makes/${slug}-sm.webp`), srcXl: img(`/makes/${slug}-xl.webp`), w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
 }
 
 /** Display size as fractions of the box height, for a box `ratio` times wider than tall. */

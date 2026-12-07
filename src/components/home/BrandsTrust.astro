@@ -9,6 +9,7 @@ import Rail from './Rail.astro';
 import { brandLogos } from '../../content/brands';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
+import { img } from '../../lib/img';
 
 const brands = await getData().getBrands();
 const known = new Set(brands.map((b) => b.slug));
@@ -19,7 +20,7 @@ const known = new Set(brands.map((b) => b.slug));
       const inner = (
         <>
           <span class="b-stage" style={`--s:${l.scale};--dy:${l.shift ?? 0}`}>
-            <img src={`/brands/${l.file ?? l.slug}.webp`} alt="" width={Math.round(96 * l.aspect)} height="96" loading="lazy" decoding="async" />
+            <img src={img(`/brands/${l.file ?? l.slug}.webp`)} alt="" width={Math.round(96 * l.aspect)} height="96" loading="lazy" decoding="async" />
           </span>
           <span class="b-name">{l.name}</span>
         </>

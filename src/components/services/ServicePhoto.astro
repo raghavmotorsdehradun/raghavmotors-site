@@ -7,13 +7,14 @@
  * `ratio` is the shown crop (object-fit cover).
  */
 interface Props { name: string; alt: string; ratio?: string; eager?: boolean; class?: string; position?: string }
+import { img } from '../../lib/img';
 const { name, alt, ratio = '3 / 2', eager = false, class: cls, position = '50% 50%' } = Astro.props;
 ---
 <figure class:list={['sphoto', cls]} style={`--ratio: ${ratio}; --pos: ${position}`}>
   <span class="in">
     <img
-      src={`/photos/${name}-720.webp`}
-      srcset={`/photos/${name}-720.webp 720w, /photos/${name}-1200.webp 1200w, /photos/${name}-1600.webp 1600w`}
+      src={img(`/photos/${name}-720.webp`)}
+      srcset={`${img(`/photos/${name}-720.webp`)} 720w, ${img(`/photos/${name}-1200.webp`)} 1200w, ${img(`/photos/${name}-1600.webp`)} 1600w`}
       sizes="(min-width: 1340px) 1240px, 100vw"
       width="1200" height="800" alt={alt}
       loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}

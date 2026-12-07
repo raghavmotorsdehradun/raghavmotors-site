@@ -6,6 +6,7 @@
  * Lookup order: the slug itself, then keyword rules on the slug (so a type the shop adds later, such as
  * "wheel-bearings", still gets a fitting picture), then the parent category's drawing, then a bolt-and-nut.
  */
+import { img } from './img';
 const BY_SLUG: Record<string, string> = {
   // engine oil and fluids
   'engine-oil-fluids': 'engine-oil-fluids',
@@ -168,5 +169,5 @@ function lookup(slug: string | null | undefined): string | null {
 
 /** URL of the drawing for a category or type slug (optionally its parent's slug). Never empty. */
 export function categoryArt(slug: string, parentSlug?: string | null): string {
-  return `/cat-art/${lookup(slug) ?? lookup(parentSlug) ?? 'part'}.svg`;
+  return img(`/cat-art/${lookup(slug) ?? lookup(parentSlug) ?? 'part'}.svg`);
 }

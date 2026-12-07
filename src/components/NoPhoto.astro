@@ -8,6 +8,7 @@
  */
 import { categoryArt } from '../lib/category-art';
 import { brandLogoFor } from '../content/brands';
+import { img } from '../lib/img';
 
 export interface NoPhotoInfo { typeSlug: string; parentSlug?: string | null; typeName: string; brand: string | null }
 interface Props extends NoPhotoInfo { size?: 'tile' | 'page' }
@@ -23,7 +24,7 @@ const logoStyle = logo ? `--lh:${logo.scale.toFixed(3)};aspect-ratio:${logo.aspe
 <div class:list={['np', `s-${size}`]} role="img" aria-label={`${brand ? brand + ' ' : ''}${single}, photo coming soon`}>
   <img class="art" src={art} alt="" width="200" height="200" loading="lazy" decoding="async" />
   <span class="id">
-    {logo ? <img class="logo" src={`/brands/${logo.file}.webp`} alt="" style={logoStyle} loading="lazy" decoding="async" /> : brand && <span class="word">{brand}</span>}
+    {logo ? <img class="logo" src={img(`/brands/${logo.file}.webp`)} alt="" style={logoStyle} loading="lazy" decoding="async" /> : brand && <span class="word">{brand}</span>}
     <span class="type">{single}</span>
   </span>
   <span class="tag">Photo coming soon</span>

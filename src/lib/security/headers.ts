@@ -16,6 +16,7 @@
  *    domain set in PUBLIC_SUPABASE_URL is added automatically here (add it to _headers by hand).
  */
 import { SUPABASE_URL } from '../config';
+import { IMG_BASE } from '../img';
 
 const TURNSTILE = 'https://challenges.cloudflare.com';
 const SUPABASE = 'https://*.supabase.co';
@@ -30,11 +31,16 @@ function extraSupabaseOrigin(): string {
 }
 const SUPA = SUPABASE + extraSupabaseOrigin();
 
+/** The image CDN (PUBLIC_IMG_BASE, src/lib/img.ts). public/_headers lists the same origin. */
+function imgOrigin(): string {
+  try { return IMG_BASE ? ` ${new URL(IMG_BASE).origin}` : ''; } catch { return ''; }
+}
+
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${TURNSTILE}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${SUPA}`,
+  `img-src 'self' data: blob: ${SUPA}${imgOrigin()}`,
   "font-src 'self'",
   `connect-src 'self' data: blob: ${SUPA} wss://*.supabase.co ${TURNSTILE}`,
   `frame-src ${TURNSTILE}`,

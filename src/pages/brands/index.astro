@@ -23,6 +23,7 @@ import { breadcrumbSchema, brandListSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
 import { brandLogoFor, brandRank } from '../../content/brands';
 import { brandGroups, brandsWithParts, joinNames } from '../../components/brand/lib';
+import { img } from '../../lib/img';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -87,7 +88,7 @@ const description = list.length
                       <a class="tile" href={href} tabindex={live ? undefined : -1}>
                         <span class="stage" aria-hidden="true">
                           {logo
-                            ? <img src={`/brands/${logo.file}.webp`} alt="" width={Math.round(40 * logo.scale * logo.aspect)} height={Math.round(40 * logo.scale)} loading={gi < 3 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async"
+                            ? <img src={img(`/brands/${logo.file}.webp`)} alt="" width={Math.round(40 * logo.scale * logo.aspect)} height={Math.round(40 * logo.scale)} loading={gi < 3 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async"
                                 style={`--h:${logo.scale};${logo.shift ? `--shift:${logo.shift};` : ''}`} />
                             : <span class="word">{brand.name}</span>}
                         </span>
