@@ -36,23 +36,19 @@ jobs:
           test -n "$SUPABASE_DB_URL" || { echo "::error::Add the SUPABASE_DB_URL repository secret"; exit 1; }
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
 
-      - uses: supabase/setup-cli@v1
+      - uses: actions/setup-node@v4
         with:
-          version: latest
+          node-version: 22
 
       - name: Dump roles, schema and data
         run: |
           mkdir -p out
-          supabase db dump --db-url "$SUPABASE_DB_URL" --role-only -f out/roles.sql
-          supabase db dump --db-url "$SUPABASE_DB_URL" -f out/schema.sql
-          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only --use-copy -f out/data.sql
+          npx --yes supabase@2 db dump --db-url "$SUPABASE_DB_URL" --role-only -f out/roles.sql
+          npx --yes supabase@2 db dump --db-url "$SUPABASE_DB_URL" -f out/schema.sql
+          npx --yes supabase@2 db dump --db-url "$SUPABASE_DB_URL" --data-only --use-copy -f out/data.sql
           for f in out/*.sql; do test -s "$f" || { echo "::error::$f is empty"; exit 1; }; done
           gzip -9 out/*.sql
           ls -l out
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
 
       - name: Upload to R2
         run: |
