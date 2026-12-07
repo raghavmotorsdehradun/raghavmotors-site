@@ -15,16 +15,9 @@ export interface SeasonalLine {
   linkText?: string;
 }
 
-export const seasonal: SeasonalLine[] = [
-  // PLACEHOLDER copy until the go-to-market thread fills it in.
-  {
-    id: 'winter-battery',
-    months: [12, 1, 2],
-    text: 'Cold mornings are hard on batteries.',
-    href: '/category/batteries',
-    linkText: 'Check batteries',
-  },
-];
+// garv, 7 Dec 2026: the winter line ("Cold mornings are hard on batteries.") was removed; he did not want it.
+// Leave this empty unless he asks for a seasonal line.
+export const seasonal: SeasonalLine[] = [];
 
 /** The line for a date's month in India time, or null. */
 export function seasonalFor(date: Date = new Date()): SeasonalLine | null {
