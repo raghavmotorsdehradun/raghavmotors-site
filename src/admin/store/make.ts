@@ -31,14 +31,19 @@ export interface Persist {
 export const HISTORY_PAGE = 50;
 const REFRESH_MS = 20_000;
 
-/** Base catalogue: the site's own route, with the bundled file as the fallback while the route does not exist. */
+/**
+ * Base catalogue: the bundled file as a content-hashed /_astro chunk (a static file, cached a year by
+ * the phone, no Worker call), with the site's /api/admin/base.json route as the fallback if the chunk
+ * cannot be loaded. Both come from the same build, so they are always the same data.
+ */
 async function fetchBase(): Promise<unknown> {
   try {
-    const r = await fetch('/api/admin/base.json');
-    if (r.ok && (r.headers.get('content-type') || '').includes('json')) return await r.json();
+    const m = await import('../../lib/data/catalogue.gen.json');
+    return (m as { default?: unknown }).default ?? m;
   } catch { /* fall through */ }
-  const m = await import('../../lib/data/catalogue.gen.json');
-  return (m as { default?: unknown }).default ?? m;
+  const r = await fetch('/api/admin/base.json');
+  if (!r.ok) throw new Error(`catalogue: HTTP ${r.status}`);
+  return await r.json();
 }
 
 export function makeStore(parts: {

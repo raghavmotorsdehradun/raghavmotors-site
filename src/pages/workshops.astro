@@ -1,8 +1,15 @@
 ---
-/** Workshops and bulk (WirePublic page 6). Delivery areas given by the owner on 28 Nov 2026. */
+/**
+ * Workshops and bulk (WirePublic page 6). Delivery areas given by the owner on 28 Nov 2026.
+ * UI review 7 Dec 2026: same template as /order-service (dark band, "who it's for" panels, numbered
+ * steps, then the form card); audience widened to cab and taxi operators and mechanics outside
+ * Dehradun (go-to-market plan, 7 Dec 2026). WhatsApp message: "my workshop / my fleet".
+ */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import PageBand from '../components/catalogue/PageBand.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
+import { sampleDrawing } from '../components/catalogue/lib';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { telHref, displayPhone, altPhones } from '../lib/format';
@@ -12,13 +19,19 @@ import { googleRating, justdial } from '../content/reviews';
 
 const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
-const INTRO = `Hi ${settings.shop_name}, I run a workshop`;
-const MESSAGE = `${INTRO}. Sending my parts list:`;
+const INTRO = `Hi ${settings.shop_name}`;
+const TAIL = 'Parts list for my workshop / my fleet:';
+const MESSAGE = `${INTRO}. ${TAIL}`;
 const alts = altPhones(settings);
+const audience = [
+  { icon: 'list', title: 'Workshops and garages', text: 'The day\'s parts in one message. Order again on the same chat.' },
+  { icon: 'car', title: 'Cab and taxi operators', text: 'Oils, filters, brakes, bulbs and batteries for the cars in your fleet.' },
+  { icon: 'pin', title: 'Mechanics outside Dehradun', text: 'We send parts out of Dehradun too. Tell us where.' },
+] as const;
 const steps = [
-  'Send your list on WhatsApp: part numbers, part names, or a photo of the old part or your written list.',
-  'We reply on the same chat. Tell us if you want genuine, a particular brand, budget or premium.',
-  'Collect from the shop, or we send the parts to you.',
+  { title: 'Send your list', text: 'Part numbers, part names, or a photo of the old part or your written list.' },
+  { title: 'We reply on the same chat', text: 'Tell us if you want genuine, a particular brand, budget or premium.' },
+  { title: 'Collect or get it delivered', text: 'Collect from the shop, or we send the parts to you. Ordering again? Use the same chat.' },
 ];
 ---
 <Base
@@ -27,22 +40,51 @@ const steps = [
   title="Car parts for workshops and garages in Dehradun"
   description={`Workshops and garages in Dehradun: send your parts list to ${settings.shop_name} on WhatsApp. Delivered across Dehradun; parts sent to ${delivery.sentTo.slice(0, -1).join(', ')} and ${delivery.sentTo[delivery.sentTo.length - 1]}.`}
 >
-  <div class="wrap layout">
+  <PageBand
+    eyebrow="For workshops, garages and fleets"
+    title="Send us your list. We'll pack it and deliver."
+    text="Part numbers, part names or a photo of your written list. Collect from the shop, or we send the parts to you."
+    crumbs={[{ label: 'Home', href: routes.home }, { label: 'Workshops' }]}
+    noCrumbs
+    tall
+    art={['brake-pads', 'oil-filters', 'spark-plugs', 'engine-oil', 'air-filters'].map((s) => sampleDrawing(s))}
+  />
+
+  <div class="wrap cta-row">
+    <a class="btn-primary go" href="#list"><span>Send your list</span><Icon name="arrow-down" size={18} /></a>
+  </div>
+
+  <section class="wrap who" aria-labelledby="h-who">
+    <h2 id="h-who" class="eyebrow">Who it's for</h2>
+    <ul class="grid" role="list" data-enter>
+      {audience.map((a) => (
+        <li class="perk">
+          <span class="ic" aria-hidden="true"><Icon name={a.icon} size={22} stroke={1.8} /></span>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap how" aria-labelledby="h-how">
+    <h2 id="h-how" class="t-section">How it works</h2>
+    <ol class="steps" role="list" data-enter>
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{s.title}</h3><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="wrap layout" id="list">
     <div class="intro">
-      <p class="eyebrow">For workshops and garages</p>
-      <h1 class="t-page">Send us your list. We'll pack it and deliver.</h1>
-      <ol class="steps" role="list" data-reveal data-stagger>
-        {steps.map((s, i) => (
-          <li>
-            <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
-            <span>{s}</span>
-          </li>
-        ))}
-      </ol>
-      <p class="repeat">Ordering again? Send the next list on the same WhatsApp chat.</p>
-      <p class="reach" data-reveal>We deliver in Dehradun and send parts to Mussoorie, Doiwala and Haridwar, and up into the hills to Uttarkashi and Pauri Garhwal. Ask us about other places.</p>
+      <h2 class="t-section">Send your list</h2>
+      <p class="reach">We deliver in Dehradun and send parts to {delivery.sentTo.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' and $1')}, and up into the hills to {delivery.sentTo.slice(3).join(' and ')}. Ask us about other places.</p>
       <section class="trust" aria-labelledby="trust-h">
-        <h2 id="trust-h" class="eyebrow">Who you are dealing with</h2>
+        <h3 id="trust-h" class="eyebrow">Who you are dealing with</h3>
         <ul role="list">
           <li>{story.short} It began about 50 years ago as Das Sons.</li>
           <li><a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google from {googleRating.count} reviews</a> and <a href={justdial.url} target="_blank" rel="noopener">{justdial.rating} on Justdial from {justdial.count} ratings</a>.</li>
@@ -52,7 +94,7 @@ const steps = [
       {tree.length > 0 && (
         <section class="supply" aria-labelledby="sup-h">
           <div class="sup-head">
-            <h2 id="sup-h" class="eyebrow">What we supply</h2>
+            <h3 id="sup-h" class="eyebrow">What we supply</h3>
             <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={16} /></a>
           </div>
           <ul class="chips" role="list" data-stagger>
@@ -61,15 +103,16 @@ const steps = [
         </section>
       )}
     </div>
-    <form class="cta" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-intro={INTRO} data-message={MESSAGE}>
+    <form class="cta" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-intro={INTRO} data-tail={TAIL} data-message={MESSAGE}>
       <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
       <p class="status" data-send-status role="status" aria-live="polite"></p>
       <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} stroke={1.8} /><span data-send-label>Send your list on WhatsApp</span>
       </a>
+      <p class="or" aria-hidden="true"><span>Or call</span></p>
       <div class="calls">
-        <a class="call" href={telHref(settings.phone)} data-tap="call" data-source="workshops">Or call the shop <span class="mono">{displayPhone(settings.phone)}</span></a>
-        {alts.map((alt) => <a class="call call-alt" href={telHref(alt)} data-tap="call" data-source="workshops"><span class="mono">{displayPhone(alt)}</span></a>)}
+        <a class="btn-call call" href={telHref(settings.phone)} data-tap="call" data-source="workshops"><Icon name="phone" size={16} stroke={1.8} />Call {displayPhone(settings.phone)}</a>
+        {alts.map((alt) => <a class="btn-call call" href={telHref(alt)} data-tap="call" data-source="workshops"><Icon name="phone" size={16} stroke={1.8} />Call {displayPhone(alt)}</a>)}
       </div>
       <p class="t-label hrs">{settings.supply_note}.</p>
     </form>
@@ -77,48 +120,69 @@ const steps = [
   <script>import '../scripts/workshops-form';</script>
 </Base>
 <style>
-  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; padding-bottom: 32px; }
+  .cta-row { padding-top: 4px; }
+  .go { display: inline-flex; align-items: center; gap: 10px; }
+
+  /* who it's for: the same lit panels as /order-service */
+  .who { padding-top: 32px; }
+  .who h2 { margin: 0 0 14px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .perk { background: var(--surface, var(--bg)); padding: 20px 18px; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
+  .ic { grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--accent); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.08), transparent 60%), var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 18px rgba(0,0,0,0.35); }
+  .perk h3 { margin: 2px 0 0; font-size: 17px; line-height: 1.25; color: var(--text); }
+  .perk p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+  .how { padding-top: 40px; }
+  .steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+  .n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); padding-top: 3px; }
+  .step h3 { margin: 0; font-size: 18px; color: var(--text); }
+  .step p { margin: 4px 0 0; color: var(--text-2); line-height: 1.5; }
+
+  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 40px; padding-bottom: 40px; scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
   .intro { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-  .steps { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
-  .steps li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: var(--rule); font-size: 17px; line-height: 1.4; }
-  .n { color: var(--text-muted); padding-top: 3px; font-size: 13px; }
-  .repeat { margin: 0; color: var(--text); line-height: var(--lh-body); }
+  .intro h2 { margin: 0; }
   .trust { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: var(--rule); }
-  .trust h2 { margin: 0; }
+  .trust h3 { margin: 0; }
   .trust ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); line-height: 1.5; font-size: 15px; }
   .trust a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; }
   .reach { max-width: 60ch; line-height: var(--lh-body); margin: 0; color: var(--text-2); }
-  .cta { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .cta { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 20px 16px; background: var(--lit), var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
   .enq-wrap { display: none; }
   :global(html.js) .enq-wrap { display: block; margin-bottom: 4px; }
+  .cta :global(.enq) { border-top: 0; padding-top: 0; }
   .send { min-height: 60px; font-size: 17px; gap: 10px; }
   .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
   .status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
   .status:empty { display: none; }
-  .calls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; }
-  .call { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; text-decoration: none; color: var(--text-2); gap: 8px; }
-  .call .mono { font-size: 15px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 2px 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .calls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .calls .call { gap: 8px; font-size: 15px; min-width: 0; }
+  .calls .call:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .hrs { line-height: 1.45; margin: 0; text-align: center; }
-  .supply { display: flex; flex-direction: column; gap: 14px; }
+  .supply { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: var(--rule); }
   .sup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-  .sup-head h2 { margin: 0; }
+  .sup-head h3 { margin: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); text-decoration: none; font-size: 14px; color: var(--text); transition: border-color var(--dur-fast), color var(--dur-fast); }
   @media (hover: hover) { .chips a:hover { border-color: var(--accent); color: var(--accent); } }
-  h1 { overflow-wrap: anywhere; }
+  @media (max-width: 359.98px) { .calls { grid-template-columns: 1fr; } }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (min-width: 900px) {
+    .who { padding-top: 48px; }
+    .perk { padding: 26px 24px; }
+    .how { padding-top: 64px; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .layout {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
       gap: clamp(48px, 7vw, 112px); align-items: start;
-      padding-top: 56px; padding-bottom: 64px;
+      padding-top: 64px; padding-bottom: 72px;
     }
     .intro { gap: 20px; }
-    .steps li { padding: 14px 0; }
-    .supply { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; padding-top: 22px; border-top: var(--rule); }
-    .cta {
-      position: sticky; top: calc(var(--header-h) + 24px);
-      padding: 32px; background: var(--lit), var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-2);
-    }
-    .cta :global(.enq) { border-top: 0; padding-top: 0; }
+    .cta { position: sticky; top: calc(var(--header-h) + 24px); padding: 28px; }
   }
+  @media (prefers-reduced-motion: reduce) { .go { transition: none; } }
 </style>

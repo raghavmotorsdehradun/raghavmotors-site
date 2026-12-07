@@ -116,6 +116,14 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
     .stage.group { width: 128px; height: 104px; right: 10px; }
     .has-group h1 { max-width: calc(100% - 132px); overflow-wrap: normal; }
   }
+  /* phones, tall band with a long title and a paragraph (order service): beside the parts the words
+     were squeezed into a narrow column (six lines of title). The words take the full width and the
+     parts stand on their lit floor under them, on the right. */
+  @media (max-width: 639.98px) {
+    .tall.has-group .inner { padding-bottom: 124px; }
+    .tall.has-group h1, .tall.has-group .text { max-width: 100%; }
+    .tall.has-group .stage { top: auto; bottom: 14px; margin-top: 0; transform: none; }
+  }
   @media (max-width: 359.98px) {
     .stage.group { width: 108px; height: 92px; right: 6px; }
     .has-group h1 { max-width: calc(100% - 110px); font-size: 34px; }

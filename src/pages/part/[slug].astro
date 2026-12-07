@@ -18,6 +18,7 @@ import ProductGallery from '../../components/product/ProductGallery.astro';
 import PartDetails from '../../components/product/PartDetails.astro';
 import MyCar from '../../components/car/MyCar.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
+import BoughtWith from '../../components/product/BoughtWith.astro';
 import { productLinks, fitQuestion, fitQuestionWithCar, photoRequest, PRICE_LABEL } from '../../components/product/wa';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
 import { getData } from '../../lib/data';
@@ -157,6 +158,7 @@ if (p && carCounts) {
             <span>Not sure it fits? Tell us your car and we'll check.</span>
             <Icon name="arrow-right" size={18} class="arrow" />
           </a>
+          <BoughtWith p={p} data={data} />
         </section>
 
       </div>

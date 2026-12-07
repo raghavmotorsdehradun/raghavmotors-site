@@ -1,5 +1,5 @@
 ---
-/** Tile grid for listings: 2 columns on phones, 3 beside the desktop filter rail, 4 on wide pages without one. */
+/** Tile grid for listings: 2 columns on phones, 3 beside the desktop filter rail (4 from 1360px), 4 on wide pages without one. */
 import ProductTile from './ProductTile.astro';
 import type { ProductSummary, ShopSettings } from '../../lib/data/types';
 interface Props { items: ProductSummary[]; settings: ShopSettings; eagerFirst?: number; label: string; wide?: boolean; car?: { slug: string; name: string } | null }
@@ -14,4 +14,6 @@ const { items, settings, eagerFirst = 2, label, wide = false, car = null } = Ast
   @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
   @media (min-width: 1000px) { .grid { gap: 16px; } }
   @media (min-width: 1000px) { .grid.wide { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* beside the filter rail: 4 columns once each tile still gets about 220px (laptops and up) */
+  @media (min-width: 1360px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>

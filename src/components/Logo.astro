@@ -1,24 +1,39 @@
 ---
-/** Inline brand logo (Spanner Wheels). One accessible name; the drawing itself is decorative. */
-import horizontal from '../assets/logo/lockup-horizontal-dark.svg?raw';
-import stacked from '../assets/logo/lockup-stacked-dark.svg?raw';
-import mark from '../assets/logo/mark-small-dark.svg?raw';
 /**
- * 'car' and 'name' are the two halves of the horizontal lockup (same drawing, cropped viewBox), so the
- * header can show the name alone and bring the car in beside it. Placed side by side at one height they
- * rebuild the lockup exactly. Both halves are decorative: the link around them carries the name.
+ * Brand logo (Spanner Wheels) as a cached image file, not inline SVG.
+ *
+ * Why a file (7 Dec 2026, free-tier review): the logo drawing is ~13 KB of path data. Inlined, the header
+ * (car + name halves, each the whole drawing) and the footer (twice) put ~53 KB into every page's HTML,
+ * close to half of a product page, re-sent and re-rendered on every view. As hashed files under /_astro
+ * they download once per phone, are cached for a year, and cost the Worker nothing.
+ *
+ * 'car' and 'name' are the two halves of the horizontal lockup (same drawing, cropped viewBox: the
+ * lockup-car/-name files), so the header can show the name alone and bring the car in beside it. Placed
+ * side by side at one height they rebuild the lockup exactly. Both halves are decorative: the link
+ * around them carries the name. Regenerate the halves if the horizontal lockup changes (copy it and
+ * set viewBox to the CROP values below).
  */
+import horizontal from '../assets/logo/lockup-horizontal-dark.svg?url';
+import stacked from '../assets/logo/lockup-stacked-dark.svg?url';
+import mark from '../assets/logo/mark-small-dark.svg?url';
+import car from '../assets/logo/lockup-car-dark.svg?url';
+import nameHalf from '../assets/logo/lockup-name-dark.svg?url';
+
 interface Props { variant?: 'horizontal' | 'stacked' | 'mark' | 'car' | 'name'; class?: string; name?: string }
 const { variant = 'horizontal', class: cls, name = 'Raghav Motors' } = Astro.props;
-const CROP = { car: '2.78 23.57 321.5 83.73', name: '324.28 23.57 178.83 83.73' } as const;
+// viewBox width x height of each file, so the image keeps its shape before it loads (no layout shift)
+const FILES = {
+  horizontal: { src: horizontal, w: 500.33, h: 83.73 },
+  stacked: { src: stacked, w: 316.13, h: 117.92 },
+  mark: { src: mark, w: 100, h: 100 },
+  car: { src: car, w: 321.5, h: 83.73 }, // CROP 2.78 23.57 321.5 83.73
+  name: { src: nameHalf, w: 178.83, h: 83.73 }, // CROP 324.28 23.57 178.83 83.73
+} as const;
+const f = FILES[variant];
 const half = variant === 'car' || variant === 'name';
-const src = half ? horizontal.replace(/viewBox="[^"]+"/, `viewBox="${CROP[variant]}"`) : { horizontal, stacked, mark }[variant];
-const svg = src
-  .replace(/<title>.*?<\/title>/, '')
-  .replace('<svg ', half ? '<svg aria-hidden="true" focusable="false" ' : `<svg role="img" aria-label="${name}" focusable="false" `);
 ---
-<span class:list={['logo', `logo-${variant}`, cls]} set:html={svg} />
+<span class:list={['logo', `logo-${variant}`, cls]}><img src={f.src} width={Math.round(f.w)} height={Math.round(f.h)} alt={half ? '' : name} decoding="async" /></span>
 <style>
   .logo { display: inline-flex; line-height: 0; }
-  .logo :global(svg) { height: 100%; width: auto; display: block; }
+  .logo :global(img) { height: 100%; width: auto; display: block; }
 </style>

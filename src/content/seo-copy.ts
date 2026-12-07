@@ -17,6 +17,8 @@ export interface CategoryCopy { intro: string; faqs: Faq[] }
  * do not get "for cars" again; a few names get the wording people actually search for.
  */
 const TITLE_WORDS: Record<string, string> = {
+  // the brands named here are the ones the battery category copy names (Amaron, Exide, Bosch)
+  'batteries': 'Amaron, Exide and Bosch car batteries',
   'car-care': 'Car care products',
   'cleaners-polish': 'Car polish and cleaners',
   'other-accessories': 'More car accessories',
