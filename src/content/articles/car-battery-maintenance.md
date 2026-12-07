@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Keep the battery top clean and dry, the terminals clean and tight with a thin coat of petroleum jelly or terminal grease, and the battery firmly clamped. Clean corrosion with a baking soda and water paste, disconnecting negative first. If the car will stand for weeks, disconnect the battery and recharge it about every six weeks."
 hero:
-  src: /articles/img/car-battery-maintenance-1200.webp
+  src: /articles/img/car-battery-maintenance-ph-1200.webp
   alt: "Hands checking the battery terminals in a car engine bay"
   credit: "Azorbli"
   license: "CC BY-SA 4.0"

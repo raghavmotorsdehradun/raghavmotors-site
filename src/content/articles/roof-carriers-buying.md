@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Check your car's roof load limit in the owner's manual first. Subtract the weight of the rack or box itself, and what remains is what you can carry. Choose crossbars and a carrier that are made for your exact car, fit them firmly, and drive slower with a load. A Gujarat transport department letter says the Motor Vehicles Act does not prohibit luggage carriers on private cars, but ask your RTO about local rules."
 hero:
-  src: /articles/img/roof-carriers-buying-1200.webp
+  src: /articles/img/roof-carriers-buying-ph-1200.webp
   alt: "Estate car with a roof rack carrying bicycles"
   credit: "Matti Blume"
   license: "CC BY-SA 4.0"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Most car care myths are half true for older cars or for other countries. Modern engines need only a short warm-up, the tyre sidewall number is a maximum rather than a target, and premium fuel only helps if your manual asks for it. Your owner's manual is the best guide for oil intervals, fuel grade and tyre pressure."
 hero:
-  src: /articles/img/car-maintenance-myths-1200.webp
+  src: /articles/img/car-maintenance-myths-ph-1200.webp
   alt: "Mechanic's workbench with tools in a car workshop"
   credit: "AJ  Yorio lightninghorse"
   license: "CC0"

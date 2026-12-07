@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "If the engine stalled in water, do not try to restart it, because water drawn into the engine can wreck it. Get the car out of the water by pushing or towing, check the oil dipstick for milky or high oil, and have a workshop inspect it before it runs. Take photos for your insurer."
 hero:
-  src: /articles/img/car-driven-through-water-1200.webp
+  src: /articles/img/car-driven-through-water-ph-1200.webp
   alt: "Car driving slowly through a flooded street past a high water warning sign"
   credit: "Marvin Nauman"
   license: "Public Domain"

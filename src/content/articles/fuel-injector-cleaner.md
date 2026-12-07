@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Some additives do a clear job: fuel stabilisers for storage, and anti-gel for diesel in severe cold. Injector cleaners have patchy evidence and are most likely to help older, high-mileage or neglected engines, not a healthy new one. A rough idle or poor mileage needs a diagnosis, because an additive will not fix a failing part."
 hero:
-  src: /articles/img/fuel-injector-cleaner-1200.webp
+  src: /articles/img/fuel-injector-cleaner-ph-1200.webp
   alt: "Petrol fuel injector with its spray nozzle"
   credit: "Europartsgiant"
   license: "CC0"

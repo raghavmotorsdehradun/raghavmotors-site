@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "Use the gearbox oil grade and API rating your owner's manual specifies, often a 75W or 80W grade with GL-4 for a synchromesh manual gearbox. GL-5 is not a safe substitute unless the maker approves it, and mixing types is best avoided. Follow the manual's change schedule, and have the level checked if you see leaks or the gears turn notchy."
 hero:
-  src: /articles/img/manual-gearbox-oil-1200.webp
+  src: /articles/img/manual-gearbox-oil-ph-1200.webp
   alt: "Pail of gear oil for manual gearboxes"
   credit: "Mj-bird"
   license: "CC BY-SA 4.0"

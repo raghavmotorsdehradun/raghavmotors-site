@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "Start with the pad type your car's maker specified, then choose within what fits. Ceramic suits quiet everyday driving, semi-metallic handles heavy loads and heat better but is noisier and dustier, and organic is soft and quiet but wears fastest. Always have the discs checked when pads are changed."
 hero:
-  src: /articles/img/brake-pads-buying-guide-1200.webp
+  src: /articles/img/brake-pads-buying-guide-ph-1200.webp
   alt: "Car disc brake rotor and caliper that holds the brake pads"
   credit: "Tiia Monto"
   license: "CC BY-SA 4.0"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A dual-mass flywheel is a two-part flywheel with springs that absorbs engine vibration before it reaches the gearbox. When it wears you may hear a rattle or clatter at idle, rumbling when changing gear, or feel a shudder when pulling away. It is a workshop job, and the clutch is usually replaced at the same time."
 hero:
-  src: /articles/img/dual-mass-flywheel-1200.webp
+  src: /articles/img/dual-mass-flywheel-ph-1200.webp
   alt: "Sectioned dual-mass flywheel and clutch showing the springs inside"
   credit: "Cschirp"
   license: "CC BY-SA 3.0"

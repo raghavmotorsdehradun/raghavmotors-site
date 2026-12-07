@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "Both a timing belt and a timing chain keep the crankshaft and camshaft in step so the valves open at the right moment. A belt is rubber, runs dry behind a cover and has a replacement interval in the service schedule. A chain is metal, runs in engine oil and usually has no fixed interval, but it can stretch. Which one your car has depends on the engine, so check the owner's manual."
 hero:
-  src: /articles/img/timing-chain-vs-belt-1200.webp
+  src: /articles/img/timing-chain-vs-belt-ph-1200.webp
   alt: "Engine timing chain running over the camshaft sprockets"
   credit: "Kolossos"
   license: "CC BY-SA 3.0"

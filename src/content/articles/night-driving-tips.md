@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "At night you see far less than you think, so slow down until you can stop within the distance your headlights show. Keep the glass and lenses clean, check that every light works, avoid staring at oncoming beams, and take breaks before you feel sleepy. On unlit highways and hill roads, leave a bigger gap, dip for oncoming traffic and take bends slowly."
 hero:
-  src: /articles/img/night-driving-tips-1200.webp
+  src: /articles/img/night-driving-tips-ph-1200.webp
   alt: "Headlight and tail-light trails of cars on a city road at night"
   credit: "PattayaPatrol"
   license: "CC BY-SA 4.0"

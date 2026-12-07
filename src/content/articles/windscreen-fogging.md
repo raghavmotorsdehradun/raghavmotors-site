@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Switch on the demister, turn the air conditioning on, turn recirculation off so drier outside air comes in, aim the vents at the glass and, if you can, crack a window. Do not wipe the inside with your hand or sleeve. Do not move off until the glass is fully clear. To stop it returning, keep the glass clean inside and out and keep the cabin dry."
 hero:
-  src: /articles/img/windscreen-fogging-1200.webp
+  src: /articles/img/windscreen-fogging-ph-1200.webp
   alt: "Misted-up car windscreen with blurred city lights outside"
   credit: "AhmadElq"
   license: "CC BY-SA 4.0"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A failing alternator shows up as a battery warning light, dim or flickering lights, a battery that keeps going flat, whining or grinding noises, or a burning smell. With the engine running, a healthy system reads about 13.5 to 14.5 volts at the battery. If the reading stays near 12 volts, the alternator, its belt or its wiring is not charging."
 hero:
-  src: /articles/img/alternator-problems-1200.webp
+  src: /articles/img/alternator-problems-ph-1200.webp
   alt: "Car alternator with its cooling fins and drive pulley on a garage workbench"
   credit: "Shixart1985"
   license: "CC BY 2.0"

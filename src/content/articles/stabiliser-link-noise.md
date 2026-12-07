@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A stabiliser link (drop link) joins the anti-roll bar to the suspension. When its ball joints or bushes wear, you hear a light rattle or knock over small bumps and broken roads, sometimes with more body roll in corners. The car is usually safe to drive for a short time, but a snapped link should be replaced promptly."
 hero:
-  src: /articles/img/stabiliser-link-noise-1200.webp
+  src: /articles/img/stabiliser-link-noise-ph-1200.webp
   alt: "Front suspension of a car with the anti-roll bar labelled"
   credit: "RB30DE"
   license: "Public Domain"

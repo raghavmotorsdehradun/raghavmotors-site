@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "If only one headlight is out, it is almost always the bulb, so check its connector and replace it. If both are out, suspect the fuse, relay, switch or wiring and not the bulbs. If only high or only low beam fails, the dimmer switch is the usual cause. Fit the correct bulb type and never touch the glass of a halogen bulb."
 hero:
-  src: /articles/img/headlight-not-working-1200.webp
+  src: /articles/img/headlight-not-working-ph-1200.webp
   alt: "Hand holding a new halogen bulb beside a car's headlight unit"
   credit: "Marek Ślusarczyk (Tupungato)"
   license: "CC BY 3.0"

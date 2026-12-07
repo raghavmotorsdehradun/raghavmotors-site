@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "Note when the shake happens. At idle it is usually the engine or its mounts. At steady highway speed it is most often wheels and tyres. Under acceleration look at the drive shafts, CV joints and mounts, and when braking suspect the brake discs. Shaking while braking, or with a loose-feeling wheel, should be checked straight away."
 hero:
-  src: /articles/img/car-shaking-causes-1200.webp
+  src: /articles/img/car-shaking-causes-ph-1200.webp
   alt: "Car tyre mounted on a wheel balancing machine"
   credit: "ProjectManhattan"
   license: "CC BY-SA 3.0"

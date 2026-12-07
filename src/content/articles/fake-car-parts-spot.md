@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Fakes copy the box well, so check several things together: the brand's printing, spelling and security features, a part number that matches your old part, a sealed pack and batch details, a proper bill, and an asking price that is not suspiciously low. If the part or oil looks or behaves differently from the old one, do not fit it."
 hero:
-  src: /articles/img/fake-car-parts-spot-1200.webp
+  src: /articles/img/fake-car-parts-spot-ph-1200.webp
   alt: "A roadside auto spare parts stall with fan belts, inner tubes and jacks hanging and stacked out front"
   credit: "Johnnybam"
   license: "CC BY-SA 4.0"

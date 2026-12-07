@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "E20 is petrol blended with 20 per cent ethanol. Government and carmaker statements say newer cars are built for it and older cars have shown no widespread damage, though some vehicles may lose a few per cent in mileage and some older ones may need rubber parts replaced during routine service. Check your fuel flap or owner's manual, and have an older car's fuel system inspected at service time."
 hero:
-  src: /articles/img/e20-petrol-explained-1200.webp
+  src: /articles/img/e20-petrol-explained-ph-1200.webp
   alt: "Fuel station pump dispensing ethanol-blended petrol"
   credit: "Tony Webster"
   license: "CC BY 2.0"

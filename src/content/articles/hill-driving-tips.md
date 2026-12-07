@@ -8,11 +8,11 @@ featured: true
 difficulty: "Anyone can check"
 quickAnswer: "Climb and descend in the same low gear, let the engine hold you back on descents, brake early and gently before bends, give way to uphill traffic and larger vehicles, and never overtake near a bend or crest. Check brakes, tyres, coolant and fuel before you start the climb."
 hero:
-  src: /articles/img/hill-driving-tips-1200.webp
-  alt: "Mountain road winding through a rocky river valley in the Himalayas"
-  credit: "Shamitaksha"
-  license: "CC BY-SA 4.0"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:On_the_Way_to_Nathula.jpg"
+  src: /articles/img/hill-driving-tips-ph-1200.webp
+  alt: "Winding road through forested mountain ridges at sunset"
+  credit: "Rajarshi Mitra"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Radiant!_(8248298687).jpg"
 tags: ["hill driving", "mountain roads", "gears", "Mussoorie"]
 shopCategories: ["brake-pads", "brake-fluid", "coolant", "clutch-cables-cylinders"]
 shopLink: "/services/car-service"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A timing belt keeps the valves and pistons in step and must be replaced at the distance or age in your manual, often together with the water pump. A timing chain usually lasts much longer but its tensioners and guides can wear. If a belt snaps on an interference engine, the valves can be bent and the engine badly damaged."
 hero:
-  src: /articles/img/timing-belt-replacement-1200.webp
+  src: /articles/img/timing-belt-replacement-ph-1200.webp
   alt: "Mechanic fitting a new toothed timing belt on a car engine"
   credit: "Petar Milošević"
   license: "CC BY-SA 3.0"

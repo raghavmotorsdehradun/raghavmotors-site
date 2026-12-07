@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Use the oil type your owner's manual specifies, because some engines need fully synthetic and others are happy on semi-synthetic or mineral. Synthetic resists heat and cold better and suits turbo engines, hard use and hill driving. It does not let you ignore the maker's change interval."
 hero:
-  src: /articles/img/synthetic-vs-mineral-oil-1200.webp
+  src: /articles/img/synthetic-vs-mineral-oil-ph-1200.webp
   alt: "Shop aisle stocked with engine oils in many grades and brands"
   credit: "Pittigrilli"
   license: "CC0"

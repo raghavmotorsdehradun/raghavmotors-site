@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A drum brake presses two curved brake shoes outward against the inside of a spinning drum. Many cars use discs at the front and drums at the rear, because the front wheels do most of the braking. The shoes should be changed when the lining is nearly down to the rivets or the metal."
 hero:
-  src: /articles/img/drum-brakes-shoes-1200.webp
+  src: /articles/img/drum-brakes-shoes-ph-1200.webp
   alt: "Drum brake backing plate with the brake shoes and springs exposed"
   credit: "Palauenc05"
   license: "CC BY-SA 4.0"

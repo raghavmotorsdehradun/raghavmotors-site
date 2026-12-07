@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "BS6 is India's Bharat Stage VI emission standard, in force for new cars since 1 April 2020. Phase 2, from 1 April 2023, added real-road emission testing and tighter on-board diagnostics. For owners it means cleaner exhausts, more sensors and, on most diesels, a particulate filter and an AdBlue tank, so correct fuel, oil and servicing matter more."
 hero:
-  src: /articles/img/bs6-cars-explained-1200.webp
+  src: /articles/img/bs6-cars-explained-ph-1200.webp
   alt: "Rear of a modern saloon car showing its twin exhaust tailpipes"
   credit: "DeFacto"
   license: "CC BY-SA 3.0"

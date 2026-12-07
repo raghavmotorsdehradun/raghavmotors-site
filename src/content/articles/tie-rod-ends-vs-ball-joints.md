@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A tie rod end connects the steering rack to the wheel and turns it left or right. A ball joint connects the suspension arm to the wheel hub carrier and lets it move up and down while it steers. Both wear from movement and dirt, both are safety-critical, and an alignment is needed after either is replaced."
 hero:
-  src: /articles/img/tie-rod-ends-vs-ball-joints-1200.webp
+  src: /articles/img/tie-rod-ends-vs-ball-joints-ph-1200.webp
   alt: "New ball joints and tie rod ends fitted to a car's front suspension"
   credit: "Craig Howell"
   license: "CC BY 2.0"

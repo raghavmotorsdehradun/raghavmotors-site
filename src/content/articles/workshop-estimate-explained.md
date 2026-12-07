@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A repair estimate should list the work, each part with its part number and make, the labour, and any consumables and taxes. Ask for it in writing, ask the workshop to call you before doing anything extra, and ask for the old parts back. Vague lines such as 'check noise' or 'miscellaneous' are worth clarifying before you sign."
 hero:
-  src: /articles/img/workshop-estimate-explained-1200.webp
+  src: /articles/img/workshop-estimate-explained-ph-1200.webp
   alt: "Car with its bonnet open being repaired in a workshop"
   credit: "Nenad Stojkovic"
   license: "CC BY 2.0"

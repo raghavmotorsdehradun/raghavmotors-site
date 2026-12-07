@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A car that jerks when accelerating usually has a misfire from worn spark plugs or a weak coil, a fuel delivery problem such as a clogged fuel filter or dirty injectors, or an air metering fault such as a clogged air filter or dirty MAF sensor. On a manual car, a worn clutch can cause judder as you pull away. Note whether the check engine light is on and have it scanned."
 hero:
-  src: /articles/img/car-jerking-acceleration-1200.webp
+  src: /articles/img/car-jerking-acceleration-ph-1200.webp
   alt: "Clutch, brake and accelerator pedals in a car footwell"
   credit: "Tckma at English Wikipedia"
   license: "Public Domain"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A handbrake that travels too far or lets the car roll usually has a stretched or seized cable, worn rear shoes or pads, or needs adjusting. Count the clicks and compare them with your manual. The right number of clicks differs from car to car. If adjusting does not fix it, or the car still moves when pushed, take it to a workshop."
 hero:
-  src: /articles/img/handbrake-adjustment-1200.webp
+  src: /articles/img/handbrake-adjustment-ph-1200.webp
   alt: "Handbrake lever between the front seats of a car"
   credit: "Wikimedia Commons contributor"
   license: "CC BY-SA 2.5"

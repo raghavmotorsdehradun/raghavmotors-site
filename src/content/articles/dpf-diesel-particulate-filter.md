@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A diesel particulate filter (DPF) traps soot from a diesel's exhaust and burns it off from time to time in a process called regeneration. That needs sustained heat, which short city trips rarely give. If the DPF light appears, drive steadily on an open road for around 20 minutes or as your manual advises. If it stays on or turns red, have the car checked, and never remove or tamper with the filter."
 hero:
-  src: /articles/img/dpf-diesel-particulate-filter-1200.webp
+  src: /articles/img/dpf-diesel-particulate-filter-ph-1200.webp
   alt: "Cut-open diesel particulate filter showing its honeycomb core"
   credit: "Michael KR"
   license: "CC BY-SA 4.0"

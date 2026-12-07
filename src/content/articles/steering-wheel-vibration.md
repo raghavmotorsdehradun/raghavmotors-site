@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A steering wheel that shakes at certain speeds is most often an unbalanced or damaged front tyre. If it shakes only when you brake, suspect the brake discs. A shake while turning, or with a clunk, points to worn steering or suspension parts or a wheel bearing. Do not ignore it, because some causes affect steering and stopping."
 hero:
-  src: /articles/img/steering-wheel-vibration-1200.webp
+  src: /articles/img/steering-wheel-vibration-ph-1200.webp
   alt: "Driver's hand on a car steering wheel with the instrument cluster behind"
   credit: "Shixart1985"
   license: "CC BY 2.0"

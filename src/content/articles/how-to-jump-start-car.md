@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Connect red to the flat battery's positive, red to the helper battery's positive, black to the helper battery's negative, and the last black clamp to bare metal on the stalled car's engine, away from its battery. Start the helper car, wait a few minutes, start the stalled car, then remove the clamps in reverse order. Drive for at least 20 to 30 minutes afterwards."
 hero:
-  src: /articles/img/how-to-jump-start-car-1200.webp
+  src: /articles/img/how-to-jump-start-car-ph-1200.webp
   alt: "Two cars parked nose to nose with bonnets open for a jump start"
   credit: "Longhair"
   license: "CC BY 2.5"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Plastic headlight lenses cloud over when sun wears away their clear protective coating. You can restore most of them by washing, masking the paint, wet sanding from coarse to fine grit, polishing with a plastic polish and, most importantly, sealing with a clear UV-resistant coating. If moisture is inside the lamp or the beam pattern is wrong, restoration will not be enough."
 hero:
-  src: /articles/img/foggy-headlights-restore-1200.webp
+  src: /articles/img/foggy-headlights-restore-ph-1200.webp
   alt: "Close-up of a car headlamp lens and projector"
   credit: "Anslaton"
   license: "CC BY 3.0"

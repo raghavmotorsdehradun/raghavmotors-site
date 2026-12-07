@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A whine or groan when you turn, a damp pump or a puddle of reddish fluid points to a hydraulic system short of fluid, with a leak or a slipping belt. Sudden heavy steering with a warning light on a newer car points to the electric system, which needs a diagnostic check. Heavy steering is a control risk, so slow down and get it checked."
 hero:
-  src: /articles/img/power-steering-problems-1200.webp
+  src: /articles/img/power-steering-problems-ph-1200.webp
   alt: "Steering wheel and dashboard of a car seen from the driver's door"
   credit: "Expandinglight5"
   license: "CC BY-SA 4.0"

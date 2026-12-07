@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A jerk between gears is the nature of an AMT to some degree, since a computer works the clutch and gear lever for you. A sudden change, such as harsh shifts, delayed response or a gearbox warning, usually means a software, sensor or actuator fault, or a worn clutch. Driving habits matter too: avoid holding the car on a slope with the accelerator, and book a scan if the warning stays on."
 hero:
-  src: /articles/img/amt-problems-1200.webp
+  src: /articles/img/amt-problems-ph-1200.webp
   alt: "Automatic gear selector lever in a car centre console"
   credit: "Hatsukari715"
   license: "Public Domain"

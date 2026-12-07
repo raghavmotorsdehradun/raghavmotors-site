@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Diesel engines load their oil with soot and acids, so diesel oils carry more detergent and dispersant additives. Petrol oils are tuned for cleaner combustion and are often thinner. Use the oil that meets the specification in your owner's manual: some passenger car oils are approved for both fuels, but a petrol-only oil is not a safe choice for a diesel."
 hero:
-  src: /articles/img/diesel-vs-petrol-engine-oil-1200.webp
+  src: /articles/img/diesel-vs-petrol-engine-oil-ph-1200.webp
   alt: "Bottles of engine oil in different grades on a shop shelf"
   credit: "Mike Mozart"
   license: "CC BY 2.0"

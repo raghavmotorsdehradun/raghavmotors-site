@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "The strut mount holds the top of the front strut to the body, and on most cars it contains a bearing that lets the strut turn as you steer. When it wears you hear clunks over bumps and creaks or crackles while turning, and the steering may feel stiff or fail to self-centre. Replacement is a workshop job because the coil spring is under heavy load."
 hero:
-  src: /articles/img/strut-mount-bearing-1200.webp
+  src: /articles/img/strut-mount-bearing-ph-1200.webp
   alt: "Complete front suspension strut with coil spring, hub and brake disc"
   credit: "Bukk"
   license: "Public Domain"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "The steering rack turns your steering wheel movement into the sideways push that turns the front wheels. Warning signs are heavy or notchy steering, wandering at straight-ahead, knocks or grinding when turning, torn rubber boots and oily fluid around the rack. Several worn front-end parts feel the same, so have the car checked on a lift. Steering faults are safety-critical, so do not delay."
 hero:
-  src: /articles/img/steering-rack-problems-1200.webp
+  src: /articles/img/steering-rack-problems-ph-1200.webp
   alt: "Rack and pinion steering assembly under the front of a car on axle stands"
   credit: "Ryan Frost"
   license: "CC BY 2.0"

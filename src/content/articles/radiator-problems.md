@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A leaking, blocked or poorly cooled radiator shows as coolant loss, a temperature gauge that climbs in traffic, steam, or a fan that does not run when it should. Check the coolant level when cold, look for leaks and a blocked front grille or fins, and check the fan fuse. Radiator repair and replacement is a workshop job."
 hero:
-  src: /articles/img/radiator-problems-1200.webp
+  src: /articles/img/radiator-problems-ph-1200.webp
   alt: "Open car radiator filler neck with green coolant inside"
   credit: "EvelynGiggles"
   license: "CC BY 2.0"

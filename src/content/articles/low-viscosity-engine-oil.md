@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Thin oils such as 0W-20 and 0W-16 flow quickly and cut internal friction, which can help fuel economy and cold starts. They are specified only for engines built with the tight clearances and oil pumps to suit them. Use the grade in your owner's manual: a thin oil in an engine designed for a thicker one, or the reverse, is not a safe experiment."
 hero:
-  src: /articles/img/low-viscosity-engine-oil-1200.webp
+  src: /articles/img/low-viscosity-engine-oil-ph-1200.webp
   alt: "Bottles of 0W-20 low-viscosity synthetic engine oil on a shelf"
   credit: "JeepersMedia"
   license: "CC BY 2.0"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Tyre makers and the RAC give 1.6 mm as the minimum tread depth, and Apollo quotes the same as the legal minimum in India. Apollo advises replacing sooner, at about 2.3 mm, because grip on wet roads falls as the grooves wear. Find the tread wear indicators in the grooves, and check depth across the whole tyre, not just one spot. Confirm the legal position with your RTO."
 hero:
-  src: /articles/img/tyre-tread-depth-1200.webp
+  src: /articles/img/tyre-tread-depth-ph-1200.webp
   alt: "Steel tyre tread depth gauge with a millimetre scale and a green foot"
   credit: "Simon Speed"
   license: "CC0"

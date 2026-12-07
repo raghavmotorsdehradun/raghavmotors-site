@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A car that starts and dies within seconds is usually short of fuel pressure (a clogged fuel filter or weak pump), being shut down by the immobiliser, or losing air or idle control (dirty throttle body or idle valve, a vacuum leak). Check the anti-theft light first, then the basics, and have fuel and sensor faults diagnosed by a mechanic."
 hero:
-  src: /articles/img/car-starts-then-dies-1200.webp
+  src: /articles/img/car-starts-then-dies-ph-1200.webp
   alt: "Car keys hanging from the ignition switch"
   credit: "Wilfredo Rodríguez (Wilfredor)"
   license: "CC0"

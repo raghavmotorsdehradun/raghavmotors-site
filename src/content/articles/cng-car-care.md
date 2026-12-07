@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A CNG car needs regular kit checks, clean filters, healthy spark plugs and a cylinder that is tested on schedule. India's gas cylinder rules, as quoted by PNGRB, call for re-examination every three years, though some guides quote other intervals, so check your cylinder plate and ask the kit workshop. If you smell gas, switch off, keep flames away, get out and call a CNG kit workshop."
 hero:
-  src: /articles/img/cng-car-care-1200.webp
+  src: /articles/img/cng-car-care-ph-1200.webp
   alt: "A CNG filling station forecourt in India with cars parked under the canopy"
   credit: "K.Venkataramana"
   license: "CC0"

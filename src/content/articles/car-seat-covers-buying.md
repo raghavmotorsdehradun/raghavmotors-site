@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Check first whether your front seats contain side airbags. If they do, use only covers made and tested to be airbag compatible, or skip covers. Then choose a material for heat and cleaning, and a model-specific, snug fit that does not slide or block seat controls, sensors or seat belt buckles."
 hero:
-  src: /articles/img/car-seat-covers-buying-1200.webp
+  src: /articles/img/car-seat-covers-buying-ph-1200.webp
   alt: "Leather-covered front seats in a car interior"
   credit: "The Car Spy"
   license: "CC BY 2.0"

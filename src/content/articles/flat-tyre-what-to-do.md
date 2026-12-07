@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Slow down gently, stop on flat, firm ground away from traffic, switch on hazard lights and apply the handbrake. Loosen the wheel nuts before jacking, lift only at the jacking points, fit the spare, tighten the nuts in a star pattern and re-check them once the car is on the ground. Call for help if the ground slopes, traffic is close or you are unsure."
 hero:
-  src: /articles/img/flat-tyre-what-to-do-1200.webp
+  src: /articles/img/flat-tyre-what-to-do-ph-1200.webp
   alt: "Car with a flat rear tyre parked on gravel"
   credit: "Shixart1985"
   license: "CC BY 2.0"

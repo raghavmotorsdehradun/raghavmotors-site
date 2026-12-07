@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A failing water pump shows up as coolant leaking near the front of the engine, a whine or grinding from the belt area, or an engine that overheats. Stop driving if the temperature rises, and have the pump replaced at a workshop. If it is driven by the timing belt, the pump is usually replaced together with the belt."
 hero:
-  src: /articles/img/water-pump-failure-1200.webp
+  src: /articles/img/water-pump-failure-ph-1200.webp
   alt: "Car engine water pump with its impeller housing"
   credit: "Maly LOLek"
   license: "CC BY-SA 3.0"

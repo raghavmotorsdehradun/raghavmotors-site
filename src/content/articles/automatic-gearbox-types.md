@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Four kinds of automatic are common in India. A torque-converter AT is smooth and robust, an AMT is a manual gearbox with a robotic clutch, a CVT uses a belt and pulleys for seamless acceleration, and a DCT uses two clutches for fast shifts. Each has its own driving feel and care needs, so follow your manual's fluid and service advice."
 hero:
-  src: /articles/img/automatic-gearbox-types-1200.webp
+  src: /articles/img/automatic-gearbox-types-ph-1200.webp
   alt: "Cutaway of a nine-speed automatic car gearbox showing its gear sets and clutch packs"
   credit: "Morio"
   license: "CC BY-SA 3.0"

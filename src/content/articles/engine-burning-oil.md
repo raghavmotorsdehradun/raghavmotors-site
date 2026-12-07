@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Some oil use between changes is normal, and makers differ on how much they accept. A level that keeps dropping, blue-white smoke from the exhaust, or fresh oil under the car points to burning or leaking. Check the level regularly, confirm you are using the right grade, and have a workshop find the cause."
 hero:
-  src: /articles/img/engine-burning-oil-1200.webp
+  src: /articles/img/engine-burning-oil-ph-1200.webp
   alt: "Car blowing thick exhaust smoke on a street"
   credit: "Duke Makangila"
   license: "CC BY-SA 4.0"

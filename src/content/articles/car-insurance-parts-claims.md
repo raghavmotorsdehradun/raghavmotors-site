@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "When a claim needs replacement parts, many insurers deduct depreciation from the cost of each part, and you pay the difference. A zero-depreciation add-on removes that deduction, and a consumables add-on covers items like oil, nuts and bolts. Rules, limits and rates differ between insurers, so read the policy wording before you buy and again before you claim."
 hero:
-  src: /articles/img/car-insurance-parts-claims-1200.webp
+  src: /articles/img/car-insurance-parts-claims-ph-1200.webp
   alt: "Car with a crumpled front end after a collision"
   credit: "Shixart1985"
   license: "CC BY 2.0"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "The battery light means the charging system is not keeping up, so the car is running on stored battery power. Pull over safely, switch off non-essential electrics, check the drive belt and connections, and avoid long drives. If the temperature rises or the steering gets heavy, stop and call for help."
 hero:
-  src: /articles/img/battery-warning-light-1200.webp
+  src: /articles/img/battery-warning-light-ph-1200.webp
   alt: "Car dashboard with warning lights glowing on the instrument cluster"
   credit: "Shixart1985"
   license: "CC BY 2.0"

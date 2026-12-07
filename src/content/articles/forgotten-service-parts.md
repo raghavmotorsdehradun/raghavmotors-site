@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Oil and the oil filter get attention, but brake fluid, coolant, the cabin filter, wiper blades, drive belts, tyres and the battery are often skipped until something fails. Check your owner's manual for each interval, then ask for these items by name at your next service. Brake fluid and coolant are tied to age as much as to distance."
 hero:
-  src: /articles/img/forgotten-service-parts-1200.webp
+  src: /articles/img/forgotten-service-parts-ph-1200.webp
   alt: "Dirty, clogged cabin air filter taken out of a car"
   credit: "UnifiedFunctionality"
   license: "CC BY-SA 4.0"

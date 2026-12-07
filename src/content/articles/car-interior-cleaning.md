@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Empty the car, vacuum everything including under the seats, wipe plastics with a microfibre cloth and a mild interior cleaner, clean fabric with a gentle upholstery cleaner and soft brush, treat leather only with leather products, clean the glass last, and let everything dry fully. Smells are removed by finding and cleaning the source, not by hiding them."
 hero:
-  src: /articles/img/car-interior-cleaning-1200.webp
+  src: /articles/img/car-interior-cleaning-ph-1200.webp
   alt: "Clean modern car interior with leather seats and centre console"
   credit: "Shixart1985"
   license: "CC BY 2.0"

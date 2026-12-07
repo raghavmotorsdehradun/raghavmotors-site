@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "AdBlue is a 32.5 per cent urea solution in water that a diesel car injects into its exhaust to cut nitrogen oxides. It has its own tank, separate from the fuel tank, and you top it up when the low-level warning appears. Use only automotive-grade fluid that meets your carmaker's specification, and never pour it into the diesel tank."
 hero:
-  src: /articles/img/adblue-def-guide-1200.webp
+  src: /articles/img/adblue-def-guide-ph-1200.webp
   alt: "Passenger car being filled from an AdBlue pump at a fuel station"
   credit: "Alexander Noé"
   license: "CC BY-SA 4.0"

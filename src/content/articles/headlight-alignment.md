@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Park the car on level ground facing a plain wall, mark the centre of each low beam with tape, reverse to about 7.5 metres (25 feet) and use the adjusting screws so the brightest part of each beam sits just at or below the height of the headlight centre, with the beam straight ahead. If you are unsure, or the car has automatic levelling, have a workshop set it with a beam setter."
 hero:
-  src: /articles/img/headlight-alignment-1200.webp
+  src: /articles/img/headlight-alignment-ph-1200.webp
   alt: "Car with its headlights on driving along a wet road at dusk"
   credit: "Bright Kwame Ayisi (Kwameghana)"
   license: "CC BY-SA 4.0"

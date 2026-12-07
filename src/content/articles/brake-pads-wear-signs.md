@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Brake pads need replacing when the friction material is down to about 3 mm, or sooner if your car's manual says so. A metallic squeal when braking, a brake warning light, a longer stopping distance or a pad you can see is thin are all signs. Do not wait for grinding, because by then the discs are being damaged."
 hero:
-  src: /articles/img/brake-pads-wear-signs-1200.webp
+  src: /articles/img/brake-pads-wear-signs-ph-1200.webp
   alt: "Car front disc brake with the wheel removed, showing the rotor and caliper"
   credit: "Riley from Christchurch, New Zealand"
   license: "CC BY 2.0"

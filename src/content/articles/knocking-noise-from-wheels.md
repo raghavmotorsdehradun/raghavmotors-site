@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A hum or growl that rises with speed and changes when you steer is usually a wheel bearing. Clicking on turns often points to a CV joint, a knock over bumps to suspension parts, and a noise only when braking to the brakes. A failing bearing should not be driven on for long, because in bad cases the wheel can come loose."
 hero:
-  src: /articles/img/knocking-noise-from-wheels-1200.webp
+  src: /articles/img/knocking-noise-from-wheels-ph-1200.webp
   alt: "Torn rubber boot on a car's CV joint drive shaft"
   credit: "Ildar Sagdejev (Specious)"
   license: "CC BY-SA 4.0"

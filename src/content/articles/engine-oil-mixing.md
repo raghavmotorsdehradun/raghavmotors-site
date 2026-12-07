@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A small top-up with a different brand of oil is unlikely to hurt, as long as it has the same viscosity grade and meets the specification in your owner's manual. Mixing different grades, or mixing regularly, gives a blend nobody has tested and can weaken protection. If you have topped up with the wrong oil, book a full oil change soon."
 hero:
-  src: /articles/img/engine-oil-mixing-1200.webp
+  src: /articles/img/engine-oil-mixing-ph-1200.webp
   alt: "Engine oil being poured into the filler opening of a car engine"
   credit: "Santeri Viinamäki"
   license: "CC BY-SA 4.0"

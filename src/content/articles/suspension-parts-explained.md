@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Springs carry the car and absorb bumps, dampers (shock absorbers) stop the bouncing, arms and joints hold each wheel in position, the anti-roll bar limits lean, and bushes and mounts cushion every connection. When one part wears, the others work harder, so noises and uneven tyre wear are worth checking early."
 hero:
-  src: /articles/img/suspension-parts-explained-1200.webp
+  src: /articles/img/suspension-parts-explained-ph-1200.webp
   alt: "Car front suspension with the MacPherson strut, steering knuckle, lower wishbone and brake labelled"
   credit: "Atharv Chandel"
   license: "CC BY-SA 4.0"

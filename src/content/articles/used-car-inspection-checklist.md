@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Start with the papers, then inspect the car in daylight: panel gaps and paint for past accidents, tyres, fluids and leaks, interior wear against the odometer, and any damp or musty smell. Finish with a long test drive from a cold start. If you are not sure, take an experienced mechanic along before you pay."
 hero:
-  src: /articles/img/used-car-inspection-checklist-1200.webp
+  src: /articles/img/used-car-inspection-checklist-ph-1200.webp
   alt: "Rows of used cars for sale on a dealer's lot"
   credit: "G. Edward Johnson"
   license: "CC BY 4.0"

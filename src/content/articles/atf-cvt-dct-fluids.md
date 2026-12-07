@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "ATF, CVT fluid and DCT oil are three different fluids, each built for a different way of transmitting power. ATF lets clutches slip smoothly, CVT fluid helps a steel belt grip its pulleys, and DCT oil has to suit a dual-clutch design. Use only the fluid and specification named in your owner's manual, because the wrong one can cause slipping, shudder and expensive damage."
 hero:
-  src: /articles/img/atf-cvt-dct-fluids-1200.webp
+  src: /articles/img/atf-cvt-dct-fluids-ph-1200.webp
   alt: "Two bottles of automatic transmission fluid on a wooden shelf"
   credit: "Andshel"
   license: "CC BY-SA 3.0"

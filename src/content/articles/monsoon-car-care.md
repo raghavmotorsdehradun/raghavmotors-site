@@ -8,7 +8,7 @@ featured: true
 difficulty: "Basic tools"
 quickAnswer: "Before the rains, check tyre tread and pressure, wiper blades, all lights, the brakes, the battery and its wiring, door and sunroof seals, and the cabin drain holes. On the road, slow down before puddles, never enter water you cannot judge, and if the engine stalls in water do not restart it."
 hero:
-  src: /articles/img/monsoon-car-care-1200.webp
+  src: /articles/img/monsoon-car-care-ph-1200.webp
   alt: "Raindrops on a car window with another car blurred outside"
   credit: "Shixart1985"
   license: "CC BY 2.0"

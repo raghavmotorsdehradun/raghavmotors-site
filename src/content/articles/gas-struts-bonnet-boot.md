@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Gas struts use pressurised nitrogen to hold up a bonnet or boot lid. Over several years the seals leak, the lid lifts slowly, sags or drops, and then it will not stay open at all. Replace both together with parts that match the original length and force, support the lid while you work, and never cut, heat or puncture a strut."
 hero:
-  src: /articles/img/gas-struts-bonnet-boot-1200.webp
+  src: /articles/img/gas-struts-bonnet-boot-ph-1200.webp
   alt: "Pair of gas struts used to hold up a car bonnet or boot lid"
   credit: "Public Domain Photos"
   license: "CC BY 2.0"

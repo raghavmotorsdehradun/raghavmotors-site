@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Worn shock absorbers let the car keep bouncing after a bump, dip the nose when braking, lean in corners, wear tyres unevenly and sometimes leak oily fluid. A push-down check at each corner and a look for leaks give a first idea, but a mechanic should confirm. Life varies with the car and the roads, and rough roads shorten it."
 hero:
-  src: /articles/img/shock-absorbers-worn-signs-1200.webp
+  src: /articles/img/shock-absorbers-worn-signs-ph-1200.webp
   alt: "Coil-over shock absorber fitted to a car's rear suspension"
   credit: "Dietmar Rabich"
   license: "CC BY-SA 4.0"

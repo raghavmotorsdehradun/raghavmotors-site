@@ -8,7 +8,7 @@ featured: false
 difficulty: "Workshop job"
 quickAnswer: "A clogged fuel filter starves the engine of fuel, causing hesitation, poor pickup, rough idle, stalling, hard starting and worse mileage. In diesels, water in the fuel is a common cause and may trigger a warning light. Follow the maker's replacement schedule, and have a suspect filter changed promptly."
 hero:
-  src: /articles/img/fuel-filter-symptoms-1200.webp
+  src: /articles/img/fuel-filter-symptoms-ph-1200.webp
   alt: "Inline fuel filter fitted in a car's fuel line"
   credit: "Diego Torres Silvestre"
   license: "CC BY 2.0"

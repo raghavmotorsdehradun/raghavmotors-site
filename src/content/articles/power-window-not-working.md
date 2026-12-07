@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "If every window is dead, check the power window fuse first. If only one window fails, listen as you press the switch: a humming motor with no movement points to the regulator, silence points to the switch, wiring or motor. A window that drops into the door or lowers but will not rise has usually come off its track or has a broken regulator."
 hero:
-  src: /articles/img/power-window-not-working-1200.webp
+  src: /articles/img/power-window-not-working-ph-1200.webp
   alt: "Car door with its inner panel removed, showing the window regulator mechanism"
   credit: "Christopher Ziemnowicz (CZmarlin)"
   license: "CC0"

@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "On a long descent, select a low gear before the slope steepens so the engine holds your speed, and use the brakes only in short, firm applications to trim it. Resting your foot on the pedal builds heat, which can cause brake fade or boil the brake fluid. If the pedal goes soft or the car stops slowing, ease off safely and let the brakes cool."
 hero:
-  src: /articles/img/brakes-hill-descents-1200.webp
+  src: /articles/img/brakes-hill-descents-ph-1200.webp
   alt: "Cars on a winding hairpin bend of a hill road"
   credit: "Yoxem (talk)"
   license: "CC BY 3.0"

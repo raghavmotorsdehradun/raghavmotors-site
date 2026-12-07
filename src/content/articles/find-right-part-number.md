@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Note your car's make, model, variant, fuel type, year and chassis (VIN) number, which is printed on the registration certificate and on the car itself. Then match the number printed on the old part, or the number in the maker's parts catalogue. Photographs of the old part and the car's details help a seller confirm the fit."
 hero:
-  src: /articles/img/find-right-part-number-1200.webp
+  src: /articles/img/find-right-part-number-ph-1200.webp
   alt: "Shelves of boxed car parts in an auto parts store"
   credit: "Visitor7"
   license: "CC BY-SA 3.0"

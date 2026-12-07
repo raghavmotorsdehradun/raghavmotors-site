@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Match the smell to the cause. Burning rubber points to tyres, brakes or a belt, hot oil to a leak on the exhaust, sweet steam to coolant, sharp plastic or wiring to an electrical fault. Plastic or electrical smells and thick oil smoke are the most urgent: stop, switch off, and do not keep driving."
 hero:
-  src: /articles/img/burning-smell-from-car-1200.webp
+  src: /articles/img/burning-smell-from-car-ph-1200.webp
   alt: "Open bonnet showing a modern car engine bay"
   credit: "Hip~commonswiki"
   license: "CC BY-SA 4.0"

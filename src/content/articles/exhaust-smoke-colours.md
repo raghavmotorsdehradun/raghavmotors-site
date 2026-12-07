@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Thin white vapour that disappears as the engine warms up is usually condensation. Thick white smoke that lingers suggests coolant is burning. Blue or blue-grey smoke means engine oil is burning. Black smoke means too much fuel or too little air, and on a diesel a short puff under load can be normal. Smoke that persists needs a workshop check, and thick white smoke with a rising temperature gauge means stop."
 hero:
-  src: /articles/img/exhaust-smoke-colours-1200.webp
+  src: /articles/img/exhaust-smoke-colours-ph-1200.webp
   alt: "Smoke coming from a car's exhaust tailpipe"
   credit: "Ruben de Rijcke"
   license: "CC BY-SA 3.0"

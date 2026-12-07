@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A genuine part comes in the carmaker's own box and branding. OE or OES parts are made by the supplier that built the original part, often sold in the supplier's box. Aftermarket parts are made by other companies, and quality ranges from excellent to poor. The brand, the part number match and a proper bill matter more than the label alone."
 hero:
-  src: /articles/img/genuine-vs-aftermarket-parts-1200.webp
+  src: /articles/img/genuine-vs-aftermarket-parts-ph-1200.webp
   alt: "Boxed genuine replacement oil filter element"
   credit: "Hugo-90"
   license: "CC BY 2.0"

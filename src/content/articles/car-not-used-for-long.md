@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "Fill the tank, charge the battery or connect a maintainer, inflate the tyres, wash the car, park it somewhere dry and covered, and keep rodents out. Before restarting, check for pests and leaks, tyres, fluids, brakes and the battery, then drive gently and let the brakes clean themselves."
 hero:
-  src: /articles/img/car-not-used-for-long-1200.webp
+  src: /articles/img/car-not-used-for-long-ph-1200.webp
   alt: "Car parked under a fitted protective cover"
   credit: "Alexander Baranov"
   license: "CC BY 2.0"

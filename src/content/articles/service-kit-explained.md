@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A basic service kit usually has engine oil, an oil filter and a drain plug washer. Larger services add the air filter, cabin filter, fuel filter, spark plugs and brake fluid, depending on your car and its schedule. The exact list and the intervals are in your owner's manual, so check it before you buy anything."
 hero:
-  src: /articles/img/service-kit-explained-1200.webp
+  src: /articles/img/service-kit-explained-ph-1200.webp
   alt: "Cut-open engine oil filter showing its pleated paper element"
   credit: "Harrikkamies"
   license: "Public Domain"

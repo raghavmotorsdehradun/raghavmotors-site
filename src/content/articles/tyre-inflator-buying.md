@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A portable 12V inflator is worth having if you want to check and correct tyre pressure at home, deal with slow leaks, or top up on hill and night trips. Look for an accurate gauge, enough pressure and airflow for your tyres, a good duty cycle, a thermal cut-out and clip-on battery leads or a firm socket plug."
 hero:
-  src: /articles/img/tyre-inflator-buying-1200.webp
+  src: /articles/img/tyre-inflator-buying-ph-1200.webp
   alt: "Portable tyre inflator connected to a car's spare wheel"
   credit: "Tony Webster"
   license: "CC BY 2.0"

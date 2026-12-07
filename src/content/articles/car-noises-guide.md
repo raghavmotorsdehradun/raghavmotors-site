@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Note when the noise happens, braking, turning, accelerating, over bumps or at idle, and what it sounds like: squeal, click, grind, knock or rattle. That pair of clues points to the likely part. Grinding from the brakes, a loud knock from the engine, chirping from a wheel or any noise with a warning light needs a prompt workshop visit. Do not wait for it to go away."
 hero:
-  src: /articles/img/car-noises-guide-1200.webp
+  src: /articles/img/car-noises-guide-ph-1200.webp
   alt: "Car on a wheel alignment ramp in a workshop, with sensors clamped to the wheels"
   credit: "Mike Peel"
   license: "CC BY-SA 4.0"

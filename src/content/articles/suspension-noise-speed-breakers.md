@@ -8,7 +8,7 @@ featured: false
 difficulty: "Basic tools"
 quickAnswer: "A clunk over speed breakers most often comes from worn anti-roll bar (sway bar) links or bushes, followed by worn strut mounts, shocks, control arm bushes and ball joints. Ball joints and loose steering are the serious ones. Note where the sound comes from, check for play, and have it inspected soon, especially if the steering feels vague."
 hero:
-  src: /articles/img/suspension-noise-speed-breakers-1200.webp
+  src: /articles/img/suspension-noise-speed-breakers-ph-1200.webp
   alt: "Car passing over a raised speed bump on a city street"
   credit: "Wikimedia Commons contributor"
   license: "Public Domain"

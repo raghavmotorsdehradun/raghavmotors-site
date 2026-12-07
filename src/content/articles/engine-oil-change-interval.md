@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Follow the distance and the time limit in your owner's manual, whichever comes first. Many cars sold in India list 10,000 km or one year, while some list more. If your driving is mostly short trips, heavy traffic, dust or hill climbs, the manual's severe-use schedule, or an earlier change, is the safer choice."
 hero:
-  src: /articles/img/engine-oil-change-interval-1200.webp
+  src: /articles/img/engine-oil-change-interval-ph-1200.webp
   alt: "Fresh engine oil being poured through a funnel during an oil change"
   credit: "Tony Webster"
   license: "CC BY 2.0"

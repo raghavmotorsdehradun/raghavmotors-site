@@ -8,7 +8,7 @@ featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A basic kit is car shampoo, two buckets, a wash mitt, a few microfibre towels, a wheel brush, glass cleaner, an interior cleaner and a wax or sealant. Polish, clay, compound and coatings are optional extras for specific problems. Avoid dish soap, rough sponges and dry wiping."
 hero:
-  src: /articles/img/car-cleaning-products-1200.webp
+  src: /articles/img/car-cleaning-products-ph-1200.webp
   alt: "Shop shelves stocked with car shampoos, polishes and cleaning sprays"
   credit: "Pittigrilli"
   license: "CC0"
