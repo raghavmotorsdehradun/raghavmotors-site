@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A tie rod end connects the steering rack to the wheel and turns it left or right. A ball joint connects the suspension arm to the wheel hub carrier and lets it move up and down while it steers. Both wear from movement and dirt, both are safety-critical, and an alignment is needed after either is replaced."
 hero:
   src: /articles/img/tie-rod-ends-vs-ball-joints-1200.webp
-  alt: "Illustration of a tie rod end and a ball joint side by side on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "New ball joints and tie rod ends fitted to a car's front suspension"
+  credit: "Craig Howell"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:New_upper_and_lower_ball_joints,_tie_rod_ends,_boots,_shocks_and_brake_pads._(3517829024).jpg"
 tags: ["tie rod end", "ball joint", "steering", "front suspension", "wheel alignment"]
 shopCategories: ["tie-rod-ends", "ball-joints", "control-arms", "steering-parts"]
 related: ["steering-rack-problems", "suspension-bushes-mounts", "wheel-alignment-balancing", "steering-pulls-one-side"]
@@ -53,6 +53,8 @@ This guide explains where each part is, how they fail, and why neither is a part
 The tie rod end is the outer end of the steering linkage. When you turn the steering wheel, the steering rack pushes or pulls a rod on each side. The outer tie rod end connects that rod to the wheel's hub carrier (the knuckle) and swings the wheel to the left or right. MOOG describes the inner end as attached to the rack and the outer end to the wheel spindle.
 
 It has a ball-and-socket joint so the wheel can still move up and down while being steered. On most cars the outer end has a threaded body that lets the workshop adjust the toe angle during alignment, as JEGS notes.
+
+![Illustration of a tie rod end and a ball joint side by side on a dark background](/articles/img/tie-rod-ends-vs-ball-joints-art-1200.webp "Drawing: Raghav Motors")
 
 ## What is a ball joint?
 

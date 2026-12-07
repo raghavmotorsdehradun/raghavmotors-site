@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "The strut mount holds the top of the front strut to the body, and on most cars it contains a bearing that lets the strut turn as you steer. When it wears you hear clunks over bumps and creaks or crackles while turning, and the steering may feel stiff or fail to self-centre. Replacement is a workshop job because the coil spring is under heavy load."
 hero:
   src: /articles/img/strut-mount-bearing-1200.webp
-  alt: "Illustration of a car strut top mount with its rubber body and bearing plate on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Complete front suspension strut with coil spring, hub and brake disc"
+  credit: "Bukk"
+  license: "Public Domain"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Federbein.JPG"
 tags: ["strut mount", "strut bearing", "top mount", "steering noise", "front suspension"]
 shopCategories: ["struts", "mounts"]
 related: ["suspension-bushes-mounts", "shock-absorbers-worn-signs", "suspension-noise-speed-breakers", "wheel-alignment-balancing"]
@@ -60,6 +60,8 @@ The mount has to do several things at once:
 - Help the steering wheel return to centre after a turn
 
 Delphi describes the front mount as often including a bearing that acts as the steering pivot, and ZF Lemforder says the mount must damp forces while rotating freely so the steering returns to centre.
+
+![Illustration of a car strut top mount with its rubber body and bearing plate on a dark background](/articles/img/strut-mount-bearing-art-1200.webp "Drawing: Raghav Motors")
 
 ## How does a strut mount wear out?
 
