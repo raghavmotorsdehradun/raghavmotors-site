@@ -56,6 +56,19 @@ const fitsData = p ? JSON.stringify(p.fitments.map((f) => [f.makeSlug, f.modelSl
 const long = !!p && p.name.length > 48;
 const specs = p ? specRows(p.specs) : [];
 // The makers it fits, in A-Z order, for the line under the name (the models are in the list below).
+// garv, 7 Dec 2026: each chip names the models too ("Chevrolet Enjoy", "Maruti Swift, Dzire +3"), not only the maker.
+const makerModels = new Map<string, string[]>();
+if (p) for (const f of p.fitments) {
+  const list = makerModels.get(f.makeSlug) ?? [];
+  if (f.model && !list.includes(f.model)) list.push(f.model);
+  makerModels.set(f.makeSlug, list);
+}
+const MODELS_SHOWN = 2;
+const fitLabel = (slug: string, maker: string) => {
+  const models = makerModels.get(slug) ?? [];
+  if (!models.length) return maker;
+  return `${maker} ${models.slice(0, MODELS_SHOWN).join(', ')}${models.length > MODELS_SHOWN ? ` +${models.length - MODELS_SHOWN}` : ''}`;
+};
 const makers = p ? [...new Map(p.fitments.map((f) => [f.makeSlug, shortMake(f.make)])).entries()].sort((a, b) => a[1].localeCompare(b[1])) : [];
 const MAKERS_SHOWN = 6;
 // The part number may sit in the <title> (this is the product page); it tells apart parts with one name.
@@ -110,7 +123,7 @@ if (p && carCounts) {
               <span class="t-label">Fits</span>
               <ul class="makers" role="list">
                 {p.isUniversal && <li class="general">{GENERAL_FIT}</li>}
-                {makers.slice(0, MAKERS_SHOWN).map(([slug, m]) => <li><a class="maker" href="#fits" data-open-make={slug}>{m}</a></li>)}
+                {makers.slice(0, MAKERS_SHOWN).map(([slug, m]) => <li><a class="maker" href="#fits" data-open-make={slug}>{fitLabel(slug, m)}</a></li>)}
                 {makers.length > MAKERS_SHOWN && <li><a class="more" href="#fits">+{makers.length - MAKERS_SHOWN} more</a></li>}
               </ul>
             </div>

@@ -3,7 +3,7 @@ import { requestPartMessage } from '../../lib/whatsapp';
 
 export interface RequestFields {
   make: string; model: string; year: string; part: string; pn: string;
-  /** Personalised order service only: chassis number (VIN) and collect / deliver. */
+  /** Optional: chassis number (VIN) and collect / deliver. */
   vin?: string;
   get?: '' | 'collect' | 'deliver';
 }
@@ -12,9 +12,14 @@ export interface RequestFields {
 export function requestMessage(v: RequestFields, kind: 'request' | 'order' = 'request'): string {
   const make = /^other$/i.test(v.make.trim()) ? '' : v.make;
   if (kind === 'request') return requestPartMessage({ make, model: v.model, year: v.year, part: v.part, partNumber: v.pn });
-  // Order service: the visitor's list as written, then chassis number and how they want the parts.
+  // One page for a part or a list (garv, 7 Dec 2026). A single short part reads as the plain request
+  // ("I need front brake pads for my 2018 Maruti Swift."); a list goes as written. Then chassis number and collect / deliver.
   const car = [v.year, make, v.model].map((x) => (x || '').trim()).filter(Boolean).join(' ');
-  const lines = [`Hi Raghav Motors, I'd like to order parts${car ? ` for my ${car}` : ''}:`, v.part.trim() || '(list to follow)'];
+  const part = v.part.trim();
+  const single = part.length > 0 && part.length <= 60 && !/[\n,;]/.test(part);
+  const lines = single
+    ? [requestPartMessage({ make, model: v.model, year: v.year, part, partNumber: v.pn })]
+    : [`Hi Raghav Motors, I need these parts${car ? ` for my ${car}` : ''}:`, part || '(list to follow)'];
   const vin = (v.vin || '').trim();
   if (vin) lines.push(`Chassis number: ${vin}`);
   if (v.get === 'collect') lines.push("I'll collect them from the shop.");

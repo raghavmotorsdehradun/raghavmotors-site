@@ -2,7 +2,8 @@
 /**
  * Listing tile (category, search, shop-by-car grids). Modelled on the Platinum Wheels result card:
  * a framed tile, square photo stage on top with the brand in its corner, then name, a key spec line
- * (never the part number), what it fits, and a foot row (stock + "View part") pinned to the bottom so tiles in a row line up.
+ * (never the part number), what it fits, and a foot row (stock + "Get price", in lime, so the next step shows
+ * before the part is opened; garv, 7 Dec 2026) pinned to the bottom so tiles in a row line up.
  * The whole tile is one link (no nested buttons): WhatsApp and Call stay in the page's bottom bar
  * and on the product page, so they are not repeated on every tile.
  */
@@ -52,7 +53,7 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
     {!sizes.length && p.packLabel && <span class="sizes"><span class="sz">{p.packLabel}</span></span>}
     <span class="foot">
       <StockLabel stock={p.stock} settings={settings} />
-      <span class="go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
+      <span class="go">Get price <Icon name="arrow-right" size={16} /></span>
     </span>
   </span>
 </a>
@@ -93,21 +94,21 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   .body > :nth-last-child(2) { margin-bottom: 6px; }
   .foot .go { margin-left: auto; }
   .go {
-    width: 32px; height: 32px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
-    border: 1px solid var(--line-strong); color: var(--text);
-    transition: box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    font-size: 14px; font-weight: 600; color: var(--accent);
   }
+  .go :global(svg) { transition: transform var(--dur) var(--ease-out); }
   /* narrow tiles (2-up phones, 3-up beside the rail at 1000-1200px): the stock words keep one line */
   @container (max-width: 239.98px) {
-    .go { display: none; }
+    .go { font-size: 13px; gap: 4px; }
     .foot :global(.stock) { font-size: 12px; white-space: nowrap; }
-    .foot { min-height: 40px; padding: 8px 0 10px; }
+    .foot { min-height: 40px; padding: 8px 0 10px; flex-wrap: wrap; gap: 2px 8px; }
   }
   .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   @media (hover: hover) {
     .tile:hover { border-color: var(--line-strong); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
     .tile:hover .media :global(.stage img) { transform: scale(1.03); }
-    .tile:hover .go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: var(--glow-lime); }
+    .tile:hover .go :global(svg) { transform: translateX(3px); }
   }
   @media (min-width: 768px) {
     .body { padding: 16px 16px 0; gap: 8px; }

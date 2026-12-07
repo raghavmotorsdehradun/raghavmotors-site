@@ -27,3 +27,9 @@ Sections of the home page (`src/pages/index.astro`) plus the geometry used by th
 - Home icons use `IconUse` (see components/llm.md); the hero keeps inline `Icon`.
 - "Send a photo of your part" (camera icon, `btn-ghost`) sits beside "Request a part" in the "Can't find your part" block and links to `/request#photos` (`id="photos"` on `enquiry/PhotoPicker.astro`).
 
+
+## Added 7 Dec 2026 (first-time-visitor review, garv)
+- `HowItWorks.astro`: three steps straight under the hero (find your part, get the price on WhatsApp, collect or delivery). Global styles prefixed `.hiw`. Used by: pages/index.
+- Home order is now hero -> HowItWorks -> FindByCar ("Find parts for your car") -> Shop by category -> the rest as before.
+- Hero: one main button "Find parts for your car" (`#find-car`) and a quiet "Browse categories" link. Its hours are two fixed lines ("Shop open 10 AM to 8 PM, all 7 days." / "For parts, call or WhatsApp us 24x7."); it no longer uses `data-open-now` / `rmOpenNow` (the footer still does), because "Shop closed now" beside "24x7" read as a contradiction.
+- Bestseller cards say "Get price" (lime), not "View part".

@@ -88,9 +88,7 @@ if (form) {
           name: d.values.name,
           phone: d.values.phone,
           email: d.values.email,
-          message: kind === 'order'
-            ? ['Order service: ' + f.part, f.vin ? `Chassis number: ${f.vin}` : '', f.get ? `Wants: ${f.get}` : ''].filter(Boolean).join('\n')
-            : f.pn.trim() ? `${f.part} (part no. ${f.pn.trim()})` : f.part,
+          message: [f.pn.trim() ? `${f.part} (part no. ${f.pn.trim()})` : f.part, f.vin ? `Chassis number: ${f.vin}` : '', f.get ? `Wants: ${f.get}` : ''].filter(Boolean).join('\n'),
           car_make: /^other$/i.test(f.make) ? '' : f.make,
           car_model: f.model,
           car_year: f.year,
