@@ -19,7 +19,7 @@ async function makeEtag(): Promise<string> {
 
 export const GET: APIRoute = async ({ request }) => {
   etag ??= await makeEtag();
-  const headers = { ETag: etag, 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' };
+  const headers = { ETag: etag, 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' };
   const inm = request.headers.get('if-none-match');
   if (inm && inm.split(',').some((t) => t.trim().replace(/^W\//, '') === etag)) return new Response(null, { status: 304, headers });
   return new Response(raw, { status: 200, headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' } });
