@@ -31,7 +31,10 @@ A changed picture gets a new key, so the year-long cache never shows an old one.
 Use `--dry` to see what would go. `--extra <dir> --prefix masters/` uploads a folder as is (for example the
 1200 px product masters), without recording it.
 
-## One-time setup (7 Dec 2026)
+## One-time setup (7 Dec 2026, done)
+- First upload 7 Dec 2026: all 6,723 site images, plus 1,433 r5 product masters under `masters/` (1200 px, not used by pages).
+- The script paces itself under the Cloudflare API limit (1,200 calls per 5 minutes): about 4 files a second.
+- No Cache Rule needed: the edge caches GET requests for these file types (cf-cache-status HIT).
 - Bucket `rm-photos` (private, Asia Pacific) created 6 Dec 2026.
 - Custom domain: `POST /accounts/<acct>/r2/buckets/rm-photos/domains/custom` with
   `{"domain":"img.raghavmotors.in","zoneId":"<raghavmotors.in zone>","enabled":true,"minTLS":"1.2"}`.
