@@ -820,6 +820,7 @@ def run() -> dict:
                 "fit_note": FIT_NOTE.get(first["sub"]) if not fits else None,
                 "image_urls": (p.get("image_urls") or [])[:3],
                 "sources": sorted({s["source"] for s in p.get("sources") or []}),
+                "_raw": [n for i in g for n in (i["p"].get("name_raw") or [])],   # maker's own wording, for tell_apart
             })
 
     # ---------------------------------------------------------------- no two products with the same name
@@ -840,8 +841,10 @@ def run() -> dict:
     # ---------------------------------------------------------------- look-alikes get a telling spec; then slugs
     # slugs come from the title before the telling spec is added, so links stay put when specs are filled in later
     base_names = {id(pr): pr["name"] for pr in products}
-    alike = review.tell_apart(products)
+    alike = review.tell_apart(products, cars)
     review.report(alike, OUT / "look-alikes.md")
+    for pr in products:
+        pr.pop("_raw", None)
     for pr in products:
         nm = base_names[id(pr)]
         slug = slugify(nm if pr.pop("_grp") or not pr["part_number"] else f"{nm} {pr['part_number']}")

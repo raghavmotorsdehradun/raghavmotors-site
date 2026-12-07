@@ -110,14 +110,6 @@
    "bosch-f002h26050kc8"
   ],
   [
-   "bosch-f002h239178f8",
-   "bosch-f002h26047kc8"
-  ],
-  [
-   "bosch-f002h239258f8",
-   "bosch-f002h260528f8"
-  ],
-  [
    "bosch-f002h239318f8",
    "bosch-f002h239328f8"
   ],
@@ -149,10 +141,6 @@
   [
    "tvs-girling-29046141",
    "tvs-girling-29046405"
-  ],
-  [
-   "gabriel-ambp363145f",
-   "gabriel-ambp363148f"
   ],
   [
    "gabriel-ambp363158f",
@@ -313,28 +301,12 @@
    "uno-minda-wdg6003"
   ],
   [
-   "kk-lighting-kr11003",
-   "kk-lighting-kr11003b"
-  ],
-  [
-   "kk-lighting-kr2311007w",
-   "kk-lighting-lg11007w"
-  ],
-  [
    "kk-lighting-kr11010",
    "kk-lighting-lg11010"
   ],
   [
    "kk-lighting-kr11001a",
    "kk-lighting-kr11001ab"
-  ],
-  [
-   "lumax-046bzlblkl",
-   "lumax-046bzlcroml"
-  ],
-  [
-   "lumax-047fflbrwocy",
-   "lumax-047fflbry"
   ],
   [
    "lumax-039ffldrlset",
@@ -360,81 +332,24 @@
    "uno-minda-rf6005ma"
   ],
   [
-   "kk-lighting-kk041190",
-   "kk-lighting-kk311191"
-  ],
-  [
-   "kk-lighting-kk06112",
-   "kk-lighting-kk0613001"
-  ],
-  [
    "kk-lighting-kk09110",
    "kk-lighting-kk10110"
   ],
   [
-   "kk-lighting-kk13114",
-   "kk-lighting-kk14118"
-  ],
-  [
-   "kk-lighting-kk20124",
-   "kk-lighting-kk21126"
-  ],
-  [
-   "kk-lighting-kk25102",
-   "kk-lighting-kk26104",
-   "kk-lighting-kk276044",
-   "kk-lighting-kk291222"
-  ],
-  [
-   "kk-lighting-kk38130b",
-   "kk-lighting-kk38130w"
-  ],
-  [
-   "kk-lighting-kk42106b",
-   "kk-lighting-kk43106"
-  ],
-  [
-   "kk-lighting-kk61128",
    "kk-lighting-kk61128aa",
-   "kk-lighting-kk61128aaw",
-   "kk-lighting-kk62128a"
-  ],
-  [
-   "kk-lighting-kk68150",
-   "kk-lighting-kk68150a",
-   "kk-lighting-kk68150ah",
-   "kk-lighting-kk68150h",
-   "kk-lighting-lg68240"
-  ],
-  [
-   "kk-lighting-lg236049",
-   "kk-lighting-lg236050"
-  ],
-  [
-   "lumax-046hlasnhvml",
-   "lumax-046hlasnlvml"
+   "kk-lighting-kk61128aaw"
   ],
   [
    "lumax-047hlabphml",
    "lumax-047hlabphwml"
   ],
   [
-   "lumax-131hlasw18oeml",
-   "lumax-131hluswt18l"
-  ],
-  [
-   "lumax-409hlazsasmr",
-   "lumax-409hlazsastrml"
-  ],
-  [
    "lumax-031hla",
-   "lumax-031hlamn",
-   "lumax-031hlamnp"
+   "lumax-031hlamn"
   ],
   [
    "lumax-047hlabdrl",
-   "lumax-047hlabdrlind",
-   "lumax-047hlabmfr"
+   "lumax-047hlabdrlind"
   ],
   [
    "lumax-011hlaml",
@@ -445,11 +360,6 @@
    "lumax-030hlut"
   ],
   [
-   "lumax-039hladml",
-   "lumax-039hlaml"
-  ],
-  [
-   "lumax-447hlakmt1bkl",
    "lumax-447hlakvdmt1l",
    "lumax-447hlakvdmt2l"
   ],
@@ -462,10 +372,6 @@
    "lumax-013hlanwm"
   ],
   [
-   "lumax-028hlal",
-   "lumax-028hlawml"
-  ],
-  [
    "lumax-034hlal",
    "lumax-034hlaml",
    "lumax-034hlamwml"
@@ -475,19 +381,10 @@
    "lumax-046hlalcl"
   ],
   [
-   "lumax-046hlat3clrl",
-   "lumax-070hlacdn"
-  ],
-  [
    "lumax-046hlavbwml",
    "lumax-046hlavcwml"
   ],
   [
-   "lumax-047hlab",
-   "lumax-047hlabmw"
-  ],
-  [
-   "lumax-047hlabrndal",
    "lumax-047hlabrndwml",
    "lumax-047hlabrwml",
    "lumax-047hlabrwmldrl"
@@ -499,10 +396,6 @@
   [
    "lumax-013hlucsylbk",
    "lumax-013hlucsyrbk"
-  ],
-  [
-   "lumax-029hlunwmbkl",
-   "lumax-029hlunwml"
   ],
   [
    "uno-minda-hl55001",
@@ -521,7 +414,6 @@
    "uno-minda-hl5547amdi",
    "uno-minda-hl5548m",
    "uno-minda-hl5641am",
-   "uno-minda-hl5652m",
    "uno-minda-hl57003mn"
   ],
   [
@@ -558,17 +450,11 @@
   ],
   [
    "kk-lighting-kk051225",
-   "kk-lighting-kk051227",
-   "kk-lighting-kk051229"
+   "kk-lighting-kk051227"
   ],
   [
    "kk-lighting-kk061226",
-   "kk-lighting-kk061236",
    "kk-lighting-kk061239"
-  ],
-  [
-   "kk-lighting-kk081226",
-   "kk-lighting-kk081238"
   ],
   [
    "kk-lighting-kk121240",
@@ -578,41 +464,27 @@
    "kk-lighting-kk251253",
    "kk-lighting-kk251254",
    "kk-lighting-kk251261",
-   "kk-lighting-kk261257",
-   "kk-lighting-kk261259",
    "kk-lighting-kk271261"
-  ],
-  [
-   "kk-lighting-kk311651",
-   "kk-lighting-kk31412"
-  ],
-  [
-   "kk-lighting-kk42173",
-   "kk-lighting-kk43174",
-   "kk-lighting-kk44174"
-  ],
-  [
-   "kk-lighting-kk47305",
-   "kk-lighting-kk47306",
-   "kk-lighting-kk47408"
   ],
   [
    "kk-lighting-kk61959",
    "kk-lighting-kk62959"
   ],
   [
-   "kk-lighting-kk631051",
-   "kk-lighting-kk631053"
-  ],
-  [
    "kk-lighting-kk631052",
    "kk-lighting-kk631054"
   ],
   [
-   "kk-lighting-kk631057",
-   "kk-lighting-kk631059",
+   "kk-lighting-kk261257",
+   "kk-lighting-kk261259"
+  ],
+  [
    "kk-lighting-kk681057a",
    "kk-lighting-kk681057ay"
+  ],
+  [
+   "kk-lighting-kk631057",
+   "kk-lighting-kk631059"
   ],
   [
    "kk-lighting-kk091160",
@@ -629,7 +501,6 @@
    "lumax-ot1llalr"
   ],
   [
-   "lumax-011blal",
    "lumax-011blll",
    "lumax-o11blal",
    "lumax-011siam"
@@ -643,10 +514,6 @@
    "lumax-034siam"
   ],
   [
-   "lumax-047siab",
-   "lumax-047siaby"
-  ],
-  [
    "lumax-o11bllr",
    "lumax-011bllcr",
    "lumax-o11bllcl"
@@ -654,10 +521,6 @@
   [
    "lumax-034sil",
    "lumax-034silm"
-  ],
-  [
-   "lumax-046rcalednhvl",
-   "lumax-046rcalednlvl"
   ],
   [
    "lumax-147rcaledx7bsl",
@@ -684,63 +547,17 @@
    "uno-minda-il7092m"
   ],
   [
-   "kk-lighting-kk04117",
-   "kk-lighting-kk0412001",
-   "kk-lighting-kk046041"
-  ],
-  [
-   "kk-lighting-kk0412002",
-   "kk-lighting-kk046042",
-   "kk-lighting-kk046042a"
-  ],
-  [
-   "kk-lighting-kk051152",
-   "kk-lighting-kk051158"
-  ],
-  [
    "kk-lighting-kk061156",
    "kk-lighting-kk075012"
   ],
   [
    "kk-lighting-kk091154",
-   "kk-lighting-kk101108a",
-   "kk-lighting-kk101109a",
-   "kk-lighting-kk101154a",
    "kk-lighting-kk111148a"
   ],
   [
-   "kk-lighting-kk121153",
-   "kk-lighting-kk121153aa"
-  ],
-  [
-   "kk-lighting-kk1239144",
-   "kk-lighting-kk1249143"
-  ],
-  [
-   "kk-lighting-kk132002",
-   "kk-lighting-kk142004",
-   "kk-lighting-kk172008",
-   "kk-lighting-kk172008a"
-  ],
-  [
-   "kk-lighting-kk201501",
-   "kk-lighting-kk211505"
-  ],
-  [
    "kk-lighting-kk251251",
-   "kk-lighting-kk261258",
    "kk-lighting-kk271271",
-   "kk-lighting-kk281271a",
-   "kk-lighting-kk292014",
    "kk-lighting-kk292018"
-  ],
-  [
-   "kk-lighting-kk311278",
-   "kk-lighting-kk311279"
-  ],
-  [
-   "kk-lighting-kk37197",
-   "kk-lighting-kk38195"
   ],
   [
    "kk-lighting-kk41407",
@@ -748,54 +565,28 @@
   ],
   [
    "kk-lighting-kk42211",
-   "kk-lighting-kk43172",
-   "kk-lighting-kk44182"
-  ],
-  [
-   "kk-lighting-kk61958",
-   "kk-lighting-kk61958h",
-   "kk-lighting-kk62905",
-   "kk-lighting-kk62958a",
-   "kk-lighting-kk62958aar",
-   "kk-lighting-kk62958aaw",
-   "kk-lighting-kk62958aay",
-   "kk-lighting-kk62958ah"
-  ],
-  [
-   "kk-lighting-kk63902",
-   "kk-lighting-kk63903",
-   "kk-lighting-kk63954",
-   "kk-lighting-kk63955"
-  ],
-  [
-   "kk-lighting-kk64940",
-   "kk-lighting-kk64941"
-  ],
-  [
-   "kk-lighting-kk68906",
-   "kk-lighting-kk68907",
-   "kk-lighting-kk68907a",
-   "kk-lighting-kk68907ah",
-   "kk-lighting-kk68907aw",
-   "kk-lighting-kk68907ay",
-   "kk-lighting-kk68907h",
-   "kk-lighting-kk68909",
-   "kk-lighting-kk68909h"
-  ],
-  [
-   "kk-lighting-kk93800",
-   "kk-lighting-kk93802",
-   "kk-lighting-kk93850"
-  ],
-  [
-   "kk-lighting-kk091106",
-   "kk-lighting-kk091108",
-   "kk-lighting-kk091109",
-   "kk-lighting-kk101106a"
+   "kk-lighting-kk43172"
   ],
   [
    "kk-lighting-kk41406",
    "kk-lighting-kk47154"
+  ],
+  [
+   "kk-lighting-kk93800",
+   "kk-lighting-kk93801",
+   "kk-lighting-kk93802"
+  ],
+  [
+   "kk-lighting-kk261258",
+   "kk-lighting-kk281271a"
+  ],
+  [
+   "kk-lighting-kk68907",
+   "kk-lighting-kk68907a"
+  ],
+  [
+   "kk-lighting-kk68907ah",
+   "kk-lighting-kk68907h"
   ],
   [
    "lumax-115rcaaltzbsl",
@@ -806,20 +597,12 @@
    "lumax-081rcur"
   ],
   [
-   "lumax-132rcaxl619upl",
-   "lumax-132rcaxl6nmupl"
-  ],
-  [
    "lumax-032rcal",
    "lumax-032rcaml"
   ],
   [
    "lumax-046rcaswll",
    "lumax-046rcaswul"
-  ],
-  [
-   "lumax-047rcadbla",
-   "lumax-047tlal"
   ],
   [
    "lumax-115rcatgrbs20l",
@@ -832,14 +615,6 @@
   [
    "lumax-046rcas11rdl",
    "lumax-046rcas6rbl"
-  ],
-  [
-   "lumax-013rcucsl",
-   "lumax-013rcuil"
-  ],
-  [
-   "lumax-028rcunl",
-   "lumax-028rcunla"
   ],
   [
    "lumax-046rcus6clrl",
@@ -958,55 +733,29 @@
    "auto-koi-krpf14272"
   ],
   [
-   "gabriel-amg105250",
-   "gabriel-amg105282",
-   "gabriel-amg115025",
-   "gabriel-amg115026"
-  ],
-  [
    "gabriel-amg115020",
    "gabriel-amg115030",
    "gabriel-amg115031"
   ],
   [
-   "gabriel-amg105142",
-   "gabriel-amg115079"
+   "gabriel-amg115025",
+   "gabriel-amg115026"
   ],
   [
-   "gabriel-amg105149",
-   "gabriel-amg105293"
+   "gabriel-amg105250",
+   "gabriel-amg105282"
   ],
   [
    "gabriel-amg105152",
    "gabriel-amg105264"
   ],
   [
-   "gabriel-amg105245",
-   "gabriel-amg115080"
-  ],
-  [
    "gabriel-amg105251",
    "gabriel-amg115004"
   ],
   [
-   "gabriel-amg105253",
-   "gabriel-amg105292"
-  ],
-  [
-   "gabriel-amg105258",
-   "gabriel-amg105261"
-  ],
-  [
-   "gabriel-amg105284",
-   "gabriel-amg105322"
-  ],
-  [
    "gabriel-amg115002",
    "gabriel-amg115003"
-  ],
-  [
-   "gabriel-amg115048",
-   "gabriel-amg105321"
   ],
   [
    "gabriel-amg115055",
@@ -1034,10 +783,6 @@
    "gabriel-amca357082p"
   ],
   [
-   "gabriel-am1321114506",
-   "gabriel-amg81572"
-  ],
-  [
    "gabriel-amg815011",
    "gabriel-amg81526"
   ],
@@ -1052,19 +797,6 @@
   [
    "auto-koi-krpf14567",
    "auto-koi-krpf14582"
-  ],
-  [
-   "gabriel-amg101149",
-   "gabriel-amg105046"
-  ],
-  [
-   "gabriel-amg1011821",
-   "gabriel-amg105393"
-  ],
-  [
-   "gabriel-amg101223",
-   "gabriel-amg105229",
-   "gabriel-amg105389"
   ],
   [
    "gabriel-amg105041",
