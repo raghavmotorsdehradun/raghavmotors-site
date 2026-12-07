@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Follow the distance and the time limit in your owner's manual, whichever comes first. Many cars sold in India list 10,000 km or one year, while some list more. If your driving is mostly short trips, heavy traffic, dust or hill climbs, the manual's severe-use schedule, or an earlier change, is the safer choice."
 hero:
   src: /articles/img/engine-oil-change-interval-1200.webp
-  alt: "Illustration of a engine oil bottle and oil filter lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Fresh engine oil being poured through a funnel during an oil change"
+  credit: "Tony Webster"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_Oil_Change_(17218054110).jpg"
 tags: ["oil change", "service interval", "engine oil", "severe use"]
 shopCategories: ["engine-oil", "oil-filters"]
 shopLink: "/services/car-service"
@@ -56,6 +56,8 @@ This guide explains what makers actually say, what counts as severe use on India
 Engine oil lubricates, cools, carries away dirt and protects against corrosion. It wears out in two ways. Distance covered matters, because the oil is heated and sheared millions of times. Time matters too, because oil absorbs moisture and combustion by-products even while the car sits.
 
 That is why makers give two limits, a distance and a period, and ask you to change at whichever comes first. Castrol's guidance makes the same point: light drivers should follow the calendar, since oil breaks down while a car is parked.
+
+![Illustration of a engine oil bottle and oil filter lit on a dark stage](/articles/img/engine-oil-change-interval-art-1200.webp "Drawing: Raghav Motors")
 
 ## What intervals do makers give?
 

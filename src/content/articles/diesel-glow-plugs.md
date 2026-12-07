@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A diesel engine ignites fuel by compression heat, and in the cold it needs help from glow plugs that pre-heat each cylinder. Failing plugs cause hard cold starts, rough idle, white smoke and a flashing glow plug light. Replace them as a set, and have it done carefully, since a seized plug can snap off in the engine."
 hero:
   src: /articles/img/diesel-glow-plugs-1200.webp
-  alt: "Illustration of a glow plug lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Diesel engine glow plugs laid out on a table"
+  credit: "Johann H. Addicks"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Gl%C3%BChkerzen_Diesel_Direkteinspritzer_PKW.jpg"
 tags: ["glow plugs", "diesel", "cold start", "white smoke"]
 shopCategories: ["glow-plugs", "car-batteries", "fuel-filters"]
 related: ["fuel-filter-symptoms", "car-wont-start", "car-battery-life-signs", "winter-car-care-hills"]
@@ -50,6 +50,8 @@ This guide explains how glow plugs work, the signs of failure, whether you can k
 ## How do glow plugs work?
 
 When you switch on the ignition, the glow plugs heat up. The dashboard shows a "wait to start" light, either as words or a symbol like a coil. Wait for it to go out before starting the engine. On some newer diesels the heating is so quick you barely notice. In newer engines the plugs can also run while driving to help fuel burn more completely and reduce emissions.
+
+![Illustration of a glow plug lit on a dark stage](/articles/img/diesel-glow-plugs-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the signs of failing glow plugs?
 

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A small top-up with a different brand of oil is unlikely to hurt, as long as it has the same viscosity grade and meets the specification in your owner's manual. Mixing different grades, or mixing regularly, gives a blend nobody has tested and can weaken protection. If you have topped up with the wrong oil, book a full oil change soon."
 hero:
   src: /articles/img/engine-oil-mixing-1200.webp
-  alt: "Illustration of an engine oil can on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Engine oil being poured into the filler opening of a car engine"
+  credit: "Santeri Viinamäki"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pouring_engine_oil_to_motor.jpg"
 tags: ["engine oil", "mixing oil", "oil top-up", "viscosity", "synthetic oil"]
 shopCategories: ["engine-oil"]
 related: ["engine-oil-grades-explained", "engine-oil-change-interval", "check-engine-oil-level", "engine-burning-oil"]
@@ -50,6 +50,8 @@ This guide explains what changes when oils are mixed, which mixes are tolerable,
 Modern oils that meet the same industry standard are generally compatible. They will not curdle or form lumps in the sump. The concern is quieter. Each brand's detergents, dispersants and anti-wear additives are designed to work together, and a blend may not deliver the protection either oil would give on its own, according to both Repsol and Motul.
 
 The effect of one top-up is small. The effect of repeated mixing is what manufacturers worry about: faster ageing of the oil, more deposits and less cleaning of the engine, in Repsol's description.
+
+![Illustration of an engine oil can on a dark background](/articles/img/engine-oil-mixing-art-1200.webp "Drawing: Raghav Motors")
 
 ## Brand, grade and type: which matters most?
 
