@@ -266,7 +266,27 @@ def site_specs(p: dict, sub: str, option_name: str | None) -> dict:
         put("dimensions", _dims(s.get("dimensions_mm")))
 
     put("warranty", _unit(s.get("warranty_months"), "months"))
+    if "position" not in out and sub not in NO_POSITION:
+        put("position", _name_position(p.get("name") or ""))
     return {k: v for k, v in out.items() if v}
+
+
+# round 9 (QA): position read from the maker's own product name when the data has no position field
+NO_POSITION = {"Engine Oil", "Gear Oil", "Coolant", "Brake Fluid", "Additives & Other Fluids", "Cleaners & Polish",
+               "Car Batteries", "Spark Plugs", "Bulbs", "LED Bulbs", "Floor Mats", "Car Covers", "Music Systems"}
+
+
+def _name_position(n: str) -> str | None:
+    n = " " + re.sub(r"[()\[\],/&-]", " ", n.lower()) + " "
+    fr = [w for w in ("front", "rear") if f" {w} " in n]
+    lr = [w for w, pats in (("left", (" left ", " lh ", " l h ")), ("right", (" right ", " rh ", " r h "))) if any(x in n for x in pats)]
+    if len(fr) != 1 and len(lr) == 0:
+        return None
+    a = fr[0].title() if len(fr) == 1 else None
+    b = None if not lr else ("left and right" if len(lr) == 2 else lr[0])
+    if a and b:
+        return f"{a}, {b}"
+    return a or (b[0].upper() + b[1:] if b else None)
 
 
 # --------------------------------------------------------------------------- titles
@@ -454,9 +474,83 @@ WHAT = {
 }
 
 
+# round 9 (QA): what the part is, read from the product name, for mixed subcategories that have no single sentence.
+# First match wins; plain facts only.
+KIND = [
+    (r"\babs\b|ehcu|modulator", "Anti-lock brake unit that stops the wheels locking under hard braking."),
+    (r"master cyl", "Turns pedal pressure into brake fluid pressure for the brakes."),
+    (r"booster", "Uses engine vacuum to make the brake pedal lighter to press."),
+    (r"wheel cyl", "Pushes the brake shoes against the drum on drum brakes."),
+    (r"caliper", "Holds the brake pads and presses them onto the disc."),
+    (r"slave cyl|clutch cyl", "Works the clutch from the pedal through hydraulic pressure."),
+    (r"brake hose|hose", "Flexible line that carries fluid to the wheel."),
+    (r"sliding pin|guide pin|carrier kit|hardware kit|anti.?rattle|clip|spring kit", "Small fitting parts that keep the brakes quiet and sliding freely. Usually replaced with the pads or shoes."),
+    (r"repair kit|seal kit|cup kit|rubber kit", "Seals and small parts to rebuild a worn unit."),
+    (r"valve", "Valve that controls brake fluid pressure."),
+    (r"sensor", "Sensor that reports to the car's control unit."),
+    (r"power steering|steering pump", "Part of the power steering that makes the steering light to turn."),
+    (r"steering rack|rack and pinion|rack assy|steering gear", "Turns the steering wheel's movement into the wheels' movement."),
+    (r"rack end|inner tie rod|axial", "Inner steering joint between the steering rack and the tie rod end."),
+    (r"steering column|intermediate shaft|steering shaft", "Shaft that connects the steering wheel to the steering rack."),
+    (r"evaporator", "The AC's cooling coil behind the dashboard."),
+    (r"condenser", "The AC's radiator at the front of the car that releases the heat."),
+    (r"compressor", "Pumps refrigerant around the AC system."),
+    (r"blower", "Fan that pushes air through the AC and heater vents."),
+    (r"expansion valve|receiver.?drier|\bdrier", "Part of the AC system that controls and cleans the refrigerant."),
+    (r"alternator", "Charges the battery and powers the electricals while the engine runs."),
+    (r"starter", "Turns the engine over to start it."),
+    (r"clutch (?:kit|set)|clutch plate|pressure plate|release bearing", "Clutch parts that connect and disconnect the engine from the gearbox."),
+    (r"piston ring|\brings?\b", "Seals the piston in the cylinder to keep compression and control oil."),
+    (r"piston", "Moves in the cylinder and turns combustion into motion."),
+    (r"side repeater|repeater", "Side indicator lamp on the wing or mirror."),
+    (r"indicator|blinker|turn (?:signal|lamp|light)", "Flashing turn indicator lamp."),
+    (r"parking (?:lamp|light)", "Front parking and position lamp."),
+    (r"reverse lamp|reversing", "Lights up behind the car when reverse is selected."),
+    (r"number plate|licen[cs]e", "Lights the rear number plate."),
+    (r"brake light|stop lamp|high mount", "Extra stop lamp that lights when braking."),
+    (r"drl|day ?time", "Daytime running lamp."),
+    (r"reflector", "Reflector that makes the car visible in other cars' lights."),
+    (r"side mirror|rear view mirror|\bmirror\b|orvm", "Outside rear view mirror."),
+    (r"horn", "Electric horn."),
+    (r"wiper", "Clears rain from the windscreen. Match the blade length to your car."),
+    (r"music system|stereo|receiver|media player|head unit", "In-dash music system for the car."),
+    (r"speaker|tweeter", "Car speaker."),
+    (r"amplifier|subwoofer|woofer", "Adds power and bass to the car's sound system."),
+    (r"camera", "Camera that shows the view behind the car on a screen."),
+    (r"charger|usb", "In-car charger that runs from the car's 12 V socket."),
+    (r"fuel system|injector clean|fuel additive|petrol|diesel (?:purge|treat|additive)", "Fuel additive that keeps the fuel system clean."),
+    (r"engine flush|oil flush", "Cleans out old oil deposits before an oil change."),
+    (r"oil (?:treat|additive|stop|leak)|engine (?:treat|protect)|ceratec|mos2", "Additive mixed into the engine oil."),
+    (r"radiator|cool(?:ant|ing) system|leak stop", "Additive or cleaner for the cooling system."),
+    (r"grease", "Grease for lubricating joints, bearings and contacts."),
+    (r"wash|shampoo", "Car wash shampoo for the paint."),
+    (r"polish|wax|shine|gloss", "Polish or wax that cleans and protects the paint."),
+    (r"dashboard|interior|upholster|leather|plastic", "Cleans and refreshes the interior."),
+    (r"tyre|tire", "Cleans and shines the tyres."),
+    (r"glass|windscreen|screen wash", "Keeps the glass clean and clear."),
+    (r"brake clean|parts clean|contact clean|degreas|cleaner", "Spray cleaner for parts and surfaces."),
+    (r"rust|penetrat|multi.?purpose spray|lubricant spray", "Spray that loosens rust and lubricates."),
+    (r"spring", "Spring that carries the car's weight and soaks up bumps."),
+    (r"air freshener|perfume|fragrance", "Air freshener for the cabin."),
+    (r"seat cover", "Covers and protects the seats."),
+    (r"steering cover", "Grip cover for the steering wheel."),
+    (r"cushion|pillow", "Comfort cushion for the seat."),
+]
+
+
+def _kind(name: str) -> str | None:
+    n = name.lower()
+    for pat, text in KIND:
+        if re.search(pat, n):
+            return text
+    return None
+
+
 def description(name: str, p: dict, sub: str, specs: dict, n_fits: int) -> str | None:
     bits = []
     what = WHAT.get(sub)
+    if not what and sub not in ("Car Batteries", "Engine Oil", "Gear Oil"):
+        what = _kind(name)
     if sub == "Oil Filters" and re.search(r"steering|transmission|gear", name, re.I):
         what = None
     if what:

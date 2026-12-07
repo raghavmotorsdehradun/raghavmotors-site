@@ -1,0 +1,38 @@
+# Round 9 lane A family photos. Each is one photo of that brand's product type; no part number, size or car shape readable.
+families:
+- brand: Super Circle
+  subcategories:
+  - Brake Pads
+  url: imagepipe/raw/super-circle/r9_family_brake_pad.png
+  page: https://exhibitorsearch.messefrankfurt.com/images/original/document_downloads/10000007202401/385104/1722416371014_3601810768.pdf (Super Circle Auto Ltd export brochure, Disc Brake Pads page 1, embedded photo 578x480)
+  shows: Super Circle Auto pair of passenger-car disc brake pads, product only on white, no label or number; product 560 px wide
+  size:
+  - 604
+  - 604
+- brand: Super Circle
+  subcategories:
+  - Brake Shoes
+  url: imagepipe/raw/super-circle/r9_BA438.png
+  page: https://www.motrparts.com/shop/super-circle-hyundai-creta-rear-brake-shoe-ba438/ (motrparts.com, cleared by owners; cropped, site logo removed)
+  shows: Super Circle rear brake shoe set (4 shoes, two pairs), product only on white, no text; product 846 px wide
+  size:
+  - 947
+  - 947
+- brand: TVS Girling
+  subcategories:
+  - Brake Discs
+  url: imagepipe/raw/tvs-girling/r9_family_brake_disc.png
+  page: https://www.tvsgirling.com/ (wp-content/uploads/2024/06/Elite-Rotor-gallery.jpg, TVS Girling Elite rotor gallery)
+  shows: one vented brake disc (rotor), product only on white, no text or part number; product 449 px high
+  size:
+  - 484
+  - 484
+- brand: Auto Koi
+  subcategories:
+  - Tie Rod Ends
+  url: imagepipe/raw/auto-koi/r9_KREF9021.png
+  page: https://www.motrparts.com/shop/autokoi-renault-triber-tie-rod-end-lh-rh-kref9021/ (motrparts.com, cleared by owners; cropped, site logo removed)
+  shows: Auto Koi outer tie rod end with orange boot, single part on white, no text or part number; product 427 px high (1000 px source)
+  size:
+  - 478
+  - 478

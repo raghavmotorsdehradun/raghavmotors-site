@@ -4,23 +4,23 @@ Verified = passed the script review, the separate visual review and the detail f
 
 | Brand | Live products | Verified photo | of which family photo | Photo rejected | No photo found |
 |---|---|---|---|---|---|
-| Gabriel | 1865 | 1841 | 1624 | 0 | 24 |
-| Auto Koi | 1256 | 31 | 0 | 951 | 274 |
-| Bosch | 1198 | 935 | 929 | 54 | 209 |
+| Gabriel | 1865 | 1847 | 1624 | 0 | 18 |
+| Auto Koi | 1256 | 219 | 182 | 763 | 274 |
+| Bosch | 1198 | 940 | 933 | 50 | 208 |
 | Optibelt | 820 | 820 | 820 | 0 | 0 |
-| Lumax | 813 | 452 | 304 | 217 | 144 |
+| Lumax | 813 | 457 | 306 | 217 | 139 |
 | Uno Minda | 718 | 644 | 98 | 16 | 58 |
 | ZIP | 697 | 521 | 2 | 167 | 9 |
-| TVS Girling | 571 | 159 | 132 | 399 | 13 |
-| Valeo | 354 | 274 | 274 | 0 | 80 |
+| TVS Girling | 571 | 220 | 193 | 341 | 10 |
+| Valeo | 354 | 286 | 286 | 0 | 68 |
 | Galio | 313 | 309 | 123 | 4 | 0 |
 | Sofima | 302 | 116 | 0 | 10 | 176 |
-| Liqui Moly | 293 | 274 | 212 | 9 | 10 |
-| Super Circle | 270 | 0 | 0 | 0 | 270 |
+| Liqui Moly | 293 | 277 | 212 | 9 | 7 |
+| Super Circle | 270 | 270 | 267 | 0 | 0 |
 | KK Lighting | 247 | 15 | 0 | 13 | 219 |
 | Mahle | 230 | 40 | 40 | 0 | 190 |
 | Osram | 104 | 84 | 2 | 12 | 8 |
-| Motul | 103 | 66 | 45 | 1 | 36 |
+| Motul | 103 | 67 | 45 | 1 | 35 |
 | Exide | 99 | 0 | 0 | 68 | 31 |
 | Castrol | 87 | 61 | 47 | 1 | 25 |
 | Amaron | 84 | 62 | 24 | 0 | 22 |
@@ -36,24 +36,25 @@ Verified = passed the script review, the separate visual review and the detail f
 | Champion | 25 | 25 | 25 | 0 | 0 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Delphi | 12 | 10 | 9 | 0 | 2 |
-| **Total** | 10998 | 7037 | 4869 | 2022 | 1939 |
+| **Total** | 10998 | 7588 | 5397 | 1772 | 1638 |
 
 ## Why photos were rejected (products affected)
 
 | Brand | Reason | Products |
 |---|---|---|
-| Auto Koi | low resolution source | 768 |
-| TVS Girling | visual review | 396 |
-| Auto Koi | visual review | 183 |
+| Auto Koi | low resolution source | 581 |
+| TVS Girling | visual review | 328 |
+| Auto Koi | visual review | 182 |
 | Lumax | low resolution source | 122 |
 | ZIP | visual review | 116 |
 | Blaupunkt | script review | 71 |
 | Exide | low resolution source | 68 |
-| Bosch | visual review | 54 |
 | ZIP | low resolution source | 51 |
+| Bosch | visual review | 50 |
 | Lumax | visual review | 48 |
 | Lumax | script review | 47 |
 | Uno Minda | visual review | 15 |
+| TVS Girling | script review | 13 |
 | Osram | visual review | 12 |
 | KK Lighting | visual review | 10 |
 | Liqui Moly | visual review | 9 |
@@ -65,7 +66,6 @@ Verified = passed the script review, the separate visual review and the detail f
 | Philips | low resolution source | 4 |
 | Blaupunkt | visual review | 3 |
 | KK Lighting | low resolution source | 3 |
-| TVS Girling | script review | 3 |
 | Bardahl | script review | 2 |
 | Shell | script review | 2 |
 | Castrol | visual review | 1 |
