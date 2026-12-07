@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Switch on the demister, turn the air conditioning on, turn recirculation off so drier outside air comes in, aim the vents at the glass and, if you can, crack a window. Do not wipe the inside with your hand or sleeve. Do not move off until the glass is fully clear. To stop it returning, keep the glass clean inside and out and keep the cabin dry."
 hero:
   src: /articles/img/windscreen-fogging-1200.webp
-  alt: "Illustration of a cabin filter lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Misted-up car windscreen with blurred city lights outside"
+  credit: "AhmadElq"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Foggy_car_window.jpg"
 tags: ["windscreen fogging", "demister", "rain", "winter driving"]
 shopCategories: ["wiper-blades", "cleaners-polish"]
 related: ["wiper-blades-replace", "night-driving-tips", "fog-lamps-use", "winter-car-care-hills"]
@@ -60,6 +60,8 @@ Follow these steps, drawn from Auto Express, NRMA and AAA.
 7. Do not set off until the glass is clear.
 
 NRMA says leaving the AC on with the heater at a comfortable temperature clears fog faster than people expect. Do not wipe with your hand. It leaves streaks and oils that make fogging worse.
+
+![Illustration of a cabin filter lit on a dark stage](/articles/img/windscreen-fogging-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a windscreen to fog up?
 

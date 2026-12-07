@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A portable 12V inflator is worth having if you want to check and correct tyre pressure at home, deal with slow leaks, or top up on hill and night trips. Look for an accurate gauge, enough pressure and airflow for your tyres, a good duty cycle, a thermal cut-out and clip-on battery leads or a firm socket plug."
 hero:
   src: /articles/img/tyre-inflator-buying-1200.webp
-  alt: "Illustration of a portable tyre inflator with pressure gauge lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Portable tyre inflator connected to a car's spare wheel"
+  credit: "Tony Webster"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Inflating_Temporary_Spare_-_Tire_Inflator_-_Air_Compressor_(54122728542).jpg"
 tags: ["tyre inflator", "air compressor", "tyre pressure", "puncture"]
 shopCategories: ["gadgets-tools"]
 related: ["tyre-pressure-guide", "flat-tyre-what-to-do", "emergency-kit-for-car", "long-road-trip-checklist"]
@@ -50,6 +50,8 @@ This guide explains whether an inflator is worth it, what the specifications mea
 ## Why does tyre pressure matter?
 
 Correct pressure helps handling, braking, tyre life, fuel economy and safety. Under-inflated tyres wear faster, run hotter and are more likely to fail. Tyre pressure monitoring systems, where fitted, only warn you when pressure is a quarter or more below the recommended figure, which is well below the ideal. Check pressures at least once a month, on cold tyres, and include the spare. See our guide on tyre pressure.
+
+![Illustration of a portable tyre inflator with pressure gauge lit on a dark stage](/articles/img/tyre-inflator-buying-art-1200.webp "Drawing: Raghav Motors")
 
 ## Are portable inflators worth it?
 

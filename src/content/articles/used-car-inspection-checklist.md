@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Start with the papers, then inspect the car in daylight: panel gaps and paint for past accidents, tyres, fluids and leaks, interior wear against the odometer, and any damp or musty smell. Finish with a long test drive from a cold start. If you are not sure, take an experienced mechanic along before you pay."
 hero:
   src: /articles/img/used-car-inspection-checklist-1200.webp
-  alt: "Illustration of a gear wheel, a bolt, a nut and a washer on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Rows of used cars for sale on a dealer's lot"
+  credit: "G. Edward Johnson"
+  license: "CC BY 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:USA_Motorcars_Inc_Tulsa_OK_2025-10-23_17-19-57.jpg"
 tags: ["used car", "second-hand car", "car inspection", "flood damaged car", "test drive"]
 shopCategories: []
 related: ["car-insurance-parts-claims", "tyre-tread-depth", "car-driven-through-water", "check-engine-oil-level"]
@@ -54,6 +54,8 @@ If the papers are not in order, the condition of the car does not matter.
 - Ownership transfer requires specific forms and a time limit. Ask your RTO for the current list rather than relying on a seller's word.
 
 > **Safety:** Never pay in full before the transfer papers are signed and the documents are in your hands.
+
+![Illustration of a gear wheel, a bolt, a nut and a washer on a dark background](/articles/img/used-car-inspection-checklist-art-1200.webp "Drawing: Raghav Motors")
 
 ## Step 2: walk around the body
 

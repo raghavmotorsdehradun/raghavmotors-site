@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Both a timing belt and a timing chain keep the crankshaft and camshaft in step so the valves open at the right moment. A belt is rubber, runs dry behind a cover and has a replacement interval in the service schedule. A chain is metal, runs in engine oil and usually has no fixed interval, but it can stretch. Which one your car has depends on the engine, so check the owner's manual."
 hero:
   src: /articles/img/timing-chain-vs-belt-1200.webp
-  alt: "Illustration of a toothed timing belt wrapped around three pulleys with a tensioner on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Engine timing chain running over the camshaft sprockets"
+  credit: "Kolossos"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Nockenwellenantrieb.jpg"
 tags: ["timing chain", "timing belt", "cambelt", "engine timing", "tensioner"]
 shopCategories: ["fan-drive-belts"]
 related: ["timing-belt-replacement", "drive-belt-squeal", "water-pump-failure", "engine-oil-change-interval"]
@@ -50,6 +50,8 @@ This guide explains how belts and chains differ, how they wear, and what to ask 
 In a four-stroke engine, the crankshaft turns with the pistons, and the camshaft opens the valves. The timing drive links them so the camshaft turns once for every two turns of the crankshaft, and always in the right position. If the link slips by even a few teeth, the engine runs badly or not at all.
 
 SKF describes belt and chain as doing the same job and differing mainly in shape and materials. NAPA describes a belt as rubber reinforced with synthetic fibres, usually with teeth, and a chain as metal and working like a heavy-duty bicycle chain.
+
+![Illustration of a toothed timing belt wrapped around three pulleys with a tensioner on a dark background](/articles/img/timing-chain-vs-belt-art-1200.webp "Drawing: Raghav Motors")
 
 ## Timing belt and timing chain compared
 
