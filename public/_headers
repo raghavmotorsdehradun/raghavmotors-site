@@ -60,3 +60,13 @@
 # Car guides photos (named by article slug; replace by renaming).
 /articles/img/*
   Cache-Control: public, max-age=2592000
+
+# Category drawings and car maker badges (renamed when replaced).
+/cat-art/*
+  Cache-Control: public, max-age=2592000
+/makes/*
+  Cache-Control: public, max-age=2592000
+
+# Instagram tiles (refreshed now and then).
+/instagram/*
+  Cache-Control: public, max-age=604800

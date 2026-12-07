@@ -12,6 +12,12 @@
  * No promise is shared between requests on purpose: workerd cancels continuations that belong to
  * another (finished) request, so each request that finds the value stale does its own small fetch.
  *
+ * Shared per location (lib/cache/shared.ts): a fresh isolate first reads the version another isolate in
+ * the same Cloudflare location stored in the Cache API in the last 20 s, and only asks Supabase when
+ * there is none. So a quiet site makes about one version call per location per 20 s of traffic instead
+ * of one per new isolate, and a first visit no longer waits on Supabase. Worst case an admin save shows
+ * after ~50 s (20 s shared + 30 s in the isolate), inside the admin's "within a minute".
+ *
  * Stale-while-revalidate: once a good value is known, a request that finds it stale does not wait
  * for Supabase. It answers with the value it has and hands the refresh to its own waitUntil (the
  * `defer` argument; the middleware passes it), so no page view and no edge-cache hit ever waits on
@@ -19,6 +25,7 @@
  * request later, as before give or take that one request.
  */
 import { DB_ENABLED, SUPABASE_URL, supabaseKeyHeaders } from '../config';
+import { setSharedOrigin, sharedGet, sharedPut } from './shared';
 
 declare const __BUILD_ID__: string;
 export const BUILD_ID: string = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';
@@ -26,6 +33,8 @@ export const BUILD_ID: string = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ 
 const DB = DB_ENABLED;
 const FRESH_MS = 30_000;
 const TIMEOUT_MS = 1_500;
+const SHARED_TTL_S = 20;
+const SHARED_KEY = 'site-version';
 
 let dbVersion = '';
 let checkedAt = 0;
@@ -46,6 +55,18 @@ async function fetchDbVersion(): Promise<string | null> {
   }
 }
 
+/** The location's shared copy if another isolate stored one recently, else Supabase (then shared). */
+async function refreshVersion(defer?: Defer): Promise<void> {
+  const shared = await sharedGet(SHARED_KEY);
+  if (shared) { dbVersion = shared; return; }
+  const v = await fetchDbVersion();
+  if (!v) return;
+  dbVersion = v;
+  const put = sharedPut(SHARED_KEY, v, SHARED_TTL_S);
+  if (defer) defer(put);
+  else await put;
+}
+
 /** Keeps a promise running after the response is sent (the request's ctx.waitUntil). */
 export type Defer = (p: Promise<unknown>) => void;
 
@@ -55,7 +76,7 @@ export async function catalogueVersion(defer?: Defer): Promise<string> {
   const now = Date.now();
   if (now - checkedAt >= FRESH_MS) {
     checkedAt = now; // other requests keep using the last value while this one asks
-    const refresh = fetchDbVersion().then((v) => { if (v) dbVersion = v; });
+    const refresh = refreshVersion(defer);
     if (dbVersion && defer) defer(refresh); // answer now with the last good value
     else await refresh; // nothing good yet (cold isolate) or no waitUntil: wait for it
   }
@@ -63,7 +84,8 @@ export async function catalogueVersion(defer?: Defer): Promise<string> {
 }
 
 /** Full site version: `<build id>` or `<build id>.<catalogue version>`. Safe in a URL and an ETag. */
-export async function siteVersion(defer?: Defer): Promise<string> {
+export async function siteVersion(defer?: Defer, origin?: string): Promise<string> {
+  if (origin) setSharedOrigin(origin);
   const c = await catalogueVersion(defer);
   return c ? `${BUILD_ID}.${c}` : BUILD_ID;
 }

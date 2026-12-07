@@ -21,6 +21,16 @@ import { ARTICLES_HOST, INDEXABLE_FLAG, SITE_HOST, isIndexable, isPreviewHost } 
 import { securityHeaders } from './lib/security/headers';
 
 const HTML_BROWSER = 'public, max-age=0, must-revalidate';
+/**
+ * Browser copies of the two JSON APIs. Their answers only change with a deploy or an admin save, and a
+ * few minutes' lag there is harmless (the pages themselves still revalidate every view), so a phone that
+ * types "brake pad" again, or opens the filter sheet on the next page, asks nobody: no Worker request.
+ * /api/cars is also kept in localStorage per site version by scripts/cars-list.ts.
+ */
+const API_BROWSER: Record<string, string> = {
+  '/api/search': 'public, max-age=300',
+  '/api/cars': 'public, max-age=3600',
+};
 const EDGE_TTL = 'public, max-age=86400';
 const CACHED_STATUS = new Set([200, 301, 308, 404]);
 const TRACKING = /^(utm_[a-z]+|fbclid|gclid|gbraid|wbraid|msclkid|igshid|mc_[a-z]+|_ga|ref)$/i;
@@ -47,7 +57,8 @@ function cacheKey(url: URL, version: string): Request {
 }
 
 /** Browser Cache-Control for a response: HTML revalidates every time; others keep their max-age, minus edge-only parts. */
-function browserCacheControl(res: Response): string {
+function browserCacheControl(res: Response, path: string): string {
+  if (API_BROWSER[path] && res.status === 200) return API_BROWSER[path];
   const type = res.headers.get('Content-Type') || '';
   if (type.includes('text/html')) return HTML_BROWSER;
   const cc = res.headers.get('Cache-Control');
@@ -114,7 +125,7 @@ const handle = defineMiddleware(async (ctx, nextRaw) => {
   }
 
   const waiter = (ctx.locals as unknown as { runtime?: { ctx?: WaitUntil } }).runtime?.ctx;
-  const version = await siteVersion(waiter ? (p) => waiter.waitUntil(p) : undefined);
+  const version = await siteVersion(waiter ? (p) => waiter.waitUntil(p) : undefined, ctx.url.origin);
   const etag = `W/"${version}"`;
   const cache = edgeCache();
   const key = cacheKey(ctx.url, version);
@@ -135,7 +146,7 @@ const handle = defineMiddleware(async (ctx, nextRaw) => {
 
   // 2. Browser already has this version: no render at all. (Only for routes that answered 200 before;
   //    a 304 to a request that would now be a redirect or 404 is harmless: the browser shows its copy.)
-  if (matchesEtag(ctx.request, etag)) return notModified(etag, HTML_BROWSER);
+  if (matchesEtag(ctx.request, etag)) return notModified(etag, API_BROWSER[path] || HTML_BROWSER);
 
   // 3. Render
   const res = await next();
@@ -145,7 +156,7 @@ const handle = defineMiddleware(async (ctx, nextRaw) => {
   const store = CACHED_STATUS.has(res.status) && !h.has('Set-Cookie') && !/no-store|private/i.test(cc);
   if (!store) return res;
 
-  const browser = browserCacheControl(res);
+  const browser = browserCacheControl(res, path);
   h.set('Cache-Control', browser);
   if (res.status === 200) h.set('ETag', etag);
   h.set('X-Edge-Cache', cache ? 'MISS' : 'OFF');

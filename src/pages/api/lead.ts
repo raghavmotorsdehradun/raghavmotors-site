@@ -81,6 +81,8 @@ async function readCapped(request: Request, max: number): Promise<string | null>
 
 /** A browser always sends Origin on a POST; when it names another site, refuse. No Origin (curl, old browsers): allowed. */
 function foreignOrigin(request: Request): boolean {
+  // Browsers that send Fetch Metadata say outright when a page on another site made the request.
+  if (request.headers.get('Sec-Fetch-Site') === 'cross-site') return true;
   const origin = request.headers.get('Origin');
   if (!origin || origin === 'null') return origin === 'null';
   try {
