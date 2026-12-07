@@ -18,7 +18,7 @@ const settings = await getData().getSettings();
   description={`Tell other drivers how ${settings.shop_name} did. Write a review on Google or Justdial.`}
   noindex
 >
-  <div class="wrap page">
+  <div class="wrap"><div class="page">
     <p class="eyebrow">Reviews</p>
     <h1 class="t-page">How did we do?</h1>
     <p class="lede">Bought a part, a battery or had a jump start from us? Tell other drivers how it went. It takes a minute.</p>
@@ -39,10 +39,12 @@ const settings = await getData().getSettings();
         <p class="meta">{justdial.rating} from {justdial.count} ratings</p>
       </li>
     </ul>
-  </div>
+  </div></div>
 </Base>
 <style>
+  /* left-aligned on the site's column like every other page (it used to sit centred on desktop) */
   .page { padding-block: 28px 16px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+  @media (min-width: 900px) { .page { padding-bottom: 64px; } }
   h1 { margin: 0; }
   .lede { margin: 0; color: var(--text-2); line-height: 1.55; font-size: 16px; max-width: 46ch; }
   .choices { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 18px; }
