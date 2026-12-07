@@ -29,11 +29,14 @@ import { routes } from '../../lib/routes';
 import { mapsHref } from '../../lib/format';
 import { delivery, shopHours } from '../../content/shop';
 import { googleRating } from '../../content/reviews';
+import { seasonalFor } from '../../content/seasonal';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings; tree: CategoryNode[] }
 const { settings: s, tree } = Astro.props;
 const street = s.address.split(',')[0]?.trim();
+// one quiet seasonal line (src/content/seasonal.ts), picked at render time; none when no entry matches
+const season = seasonalFor();
 
 // Where on the car each kind of part lives (drawing units), in priority order: the first
 // COMPACT_MAX that exist are shown on phones and tablets, up to six on wide screens.
@@ -92,6 +95,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
       <a class="link-arrow" href="#find-car">Shop by car <Icon name="arrow-right" size={18} /></a>
     </div>
     <p class="hours desk"><span data-open-now>{s.hours_text}.</span><span>{s.supply_note}.</span></p>
+    {season && <p class:list={['season', 'desk']}>{season.text}{season.href && <> <a href={season.href}>{season.linkText ?? 'Have a look'} <Icon name="arrow-right" size={14} /></a></>}</p>}
   </div>
 
 
@@ -276,6 +280,12 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .hours span + span::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); vertical-align: middle; margin: 0 10px 2px 0; }
   /* phones: the two lines never fit side by side, so stack them cleanly instead of leaving the dot as a stray bullet */
   @media (max-width: 519.98px) { .hours { flex-direction: column; } .hours span + span::before { display: none; } }
+  /* the seasonal line (src/content/seasonal.ts): small and quiet, under the actions, from 768px.
+     Not on phones: any extra line in the phone foot pushes the actions up into the car. */
+  .season { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+  .season a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  @media (hover: hover) { .season a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+  .season.desk { display: none; }
 
   /* ---- stage: everything that sits on the ground line ---- */
   .stage { position: absolute; left: 0; right: 0; top: var(--g); height: 0; z-index: 2; will-change: transform; }
@@ -463,6 +473,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .proof.desk { display: block; }
     .acts.desk { display: flex; margin-top: 32px; }
     .hours.desk { display: flex; margin-top: 20px; }
+    .season.desk { display: block; margin-top: 12px; }
     .foot { display: none; }
     .ln, .refl path { stroke-width: 1.2; }
     .lab a { font-size: 15px; }
@@ -475,7 +486,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
      under the copy block (--copy-h is its measured height with a margin) plus half the plate. */
   @media (min-width: 768px) and (max-width: 1023px) {
     .hero {
-      --copy-h: 400px;
+      --copy-h: 428px;
       --pw: min(66vw, 560px); --pl: calc((100% - var(--pw)) / 2);
       --cx: 50%;
       --g: calc(var(--header-h) + 72px + var(--copy-h) + 16px + var(--pw) / 2);
@@ -508,6 +519,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .proof.desk { max-width: 30ch; margin-top: 10px; }
     .acts.desk { margin-top: 16px; }
     .hours.desk { display: none; }
+    .season.desk { display: none; }
     .hero :global(.hero-band) { display: none; }
   }
   /* small laptops and landscape tablets: keep the copy clear of the car */
@@ -516,6 +528,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   }
   @media (min-width: 1024px) {
     .hours.desk { display: none; }
+    .season.desk { margin-top: 22px; }
     .facts {
       position: absolute; left: 0; right: 0; bottom: 40px; z-index: 3;
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px;
@@ -548,12 +561,14 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .eyebrow { margin-bottom: 12px; }
     .acts.desk { margin-top: 20px; }
     .hours.desk { margin-top: 12px; }
+    .season.desk { margin-top: 12px; }
   }
   /* Intro order (owner, 1 Dec 2026, confirmed again 3 Dec): the page starts dark and empty, the car
      drives in first, and only once it has braked do the words, the header and the Call / WhatsApp bar
      appear. Nothing is shown before the car. Pure CSS (works without JS); fill mode backwards only, so
      the scroll script takes over. Reduced motion: everything shows at once (below). */
-  .t-hero, .eyebrow, .proof, .acts, .hours { animation: rise-in 0.7s var(--ease-out) backwards; }
+  .t-hero, .eyebrow, .proof, .acts, .hours, .season { animation: rise-in 0.7s var(--ease-out) backwards; }
+  .season { animation-delay: 1.86s; }
   .eyebrow { animation-delay: 1.3s; }
   .t-hero { animation-delay: 1.38s; }
   .proof.desk { animation-delay: 1.5s; }
@@ -568,7 +583,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .t-hero, .eyebrow, .proof, .acts, .hours { animation: none; }
+    .t-hero, .eyebrow, .proof, .acts, .hours, .season { animation: none; }
     :global(.site-header[data-mode='hero']), :global(body:has([data-hero]) .contact-bar) { animation: none; }
     .light, .grain, .floor, .stage, .hero :global(.hero-band) { animation: none; }
     .ln { stroke-dashoffset: 0; opacity: 1; animation: none; }
