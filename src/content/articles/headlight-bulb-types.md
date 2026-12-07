@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Halogen is the standard bulb in most Indian cars and is the safest replacement. HID and LED can be brighter and longer lasting, but fitting them as bulbs in a housing designed for halogen often scatters light into oncoming eyes. Indian motor vehicle law restricts altering a car away from the maker's specification, and no clear rule welcomes plug-in LED or HID bulbs in halogen lamps. The sensible route is the same type of bulb, or a complete approved lamp assembly fitted properly."
 hero:
   src: /articles/img/headlight-bulb-types-1200.webp
-  alt: "Illustration of a headlight bulb and LED bulb lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "H4 halogen headlight bulb with its three-pin base"
+  credit: "MattiPaavola"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:H4_Philips_Premium_used.JPG"
 tags: ["halogen", "LED headlights", "HID", "headlight legality"]
 shopCategories: ["headlights", "bulbs", "led-bulbs"]
 related: ["headlight-not-working", "headlight-alignment", "foggy-headlights-restore", "night-driving-tips"]
@@ -65,6 +65,8 @@ This guide explains how halogen, HID and LED differ, what the Indian rules say a
 | **LED** | Light-emitting diodes on a heat sink | Tens of thousands of hours | Instant on, efficient, tiny light source that is hard to focus in a housing built for a filament |
 
 Life figures vary by source and product. The Drive gives about 2,000 hours for halogen, 10,000 for HID and 50,000 for LED. Treat them as rough guides, since heat, vibration and quality all change the real figure.
+
+![Illustration of a headlight bulb and LED bulb lit on a dark stage](/articles/img/headlight-bulb-types-art-1200.webp "Drawing: Raghav Motors")
 
 ## Is brighter always better?
 

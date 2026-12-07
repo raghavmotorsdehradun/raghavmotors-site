@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A hum or growl that rises with speed and changes when you steer is usually a wheel bearing. Clicking on turns often points to a CV joint, a knock over bumps to suspension parts, and a noise only when braking to the brakes. A failing bearing should not be driven on for long, because in bad cases the wheel can come loose."
 hero:
   src: /articles/img/knocking-noise-from-wheels-1200.webp
-  alt: "Illustration of a ball joint and tie rod end lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Torn rubber boot on a car's CV joint drive shaft"
+  credit: "Ildar Sagdejev (Specious)"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:2008-04-23_Cracked_CV_boot.jpg"
 tags: ["wheel bearing", "humming noise", "knocking noise", "CV joint", "wheel noise"]
 shopCategories: ["drive-shafts", "ball-joints", "bushes", "brake-parts"]
 related: ["cv-joint-clicking", "brake-noise-causes", "suspension-noise-speed-breakers", "car-shaking-causes"]
@@ -56,6 +56,8 @@ This guide explains how to tell a wheel bearing from other wheel noises, what ea
 | Knock over bumps | Rough roads, speed breakers | Suspension bush, link, ball joint, top mount |
 | Squeal or grind only when braking | Pressing the pedal | Brake pads or discs |
 | Hum on certain road surfaces | Coarse tarmac | Tyre noise, uneven wear |
+
+![Illustration of a ball joint and tie rod end lit on a dark stage](/articles/img/knocking-noise-from-wheels-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a wheel bearing to hum or growl?
 

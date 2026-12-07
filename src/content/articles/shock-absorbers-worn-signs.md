@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Worn shock absorbers let the car keep bouncing after a bump, dip the nose when braking, lean in corners, wear tyres unevenly and sometimes leak oily fluid. A push-down check at each corner and a look for leaks give a first idea, but a mechanic should confirm. Life varies with the car and the roads, and rough roads shorten it."
 hero:
   src: /articles/img/shock-absorbers-worn-signs-1200.webp
-  alt: "Illustration of a shock absorber lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Coil-over shock absorber fitted to a car's rear suspension"
+  credit: "Dietmar Rabich"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Wiesmann_Sports_Cars,_Wiesmann_Spyder_Concept_--_2018_--_9574.jpg"
 tags: ["shock absorbers", "worn shocks", "suspension", "ride quality"]
 shopCategories: ["shock-absorbers", "struts", "bushes", "springs"]
 related: ["suspension-noise-speed-breakers", "wheel-alignment-balancing", "steering-pulls-one-side", "brake-noise-causes"]
@@ -52,6 +52,8 @@ This guide explains the signs of worn shock absorbers, how to check them, why it
 Springs soak up bumps but would keep bouncing without a damper. The shock absorber is a piston moving through oil inside a tube, which turns the up-and-down movement into heat and settles the car quickly. Many cars use struts, which combine the shock and a spring seat in one unit.
 
 When the shock is worn, damping weakens, which hurts ride control, stability and handling.
+
+![Illustration of a shock absorber lit on a dark stage](/articles/img/shock-absorbers-worn-signs-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the signs of worn shock absorbers?
 

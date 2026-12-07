@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Park the car on level ground facing a plain wall, mark the centre of each low beam with tape, reverse to about 7.5 metres (25 feet) and use the adjusting screws so the brightest part of each beam sits just at or below the height of the headlight centre, with the beam straight ahead. If you are unsure, or the car has automatic levelling, have a workshop set it with a beam setter."
 hero:
   src: /articles/img/headlight-alignment-1200.webp
-  alt: "Illustration of a headlight lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car with its headlights on driving along a wet road at dusk"
+  credit: "Bright Kwame Ayisi (Kwameghana)"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_headlight_beams_through_the_rain_01.jpg"
 tags: ["headlight aim", "headlight alignment", "glare", "night driving"]
 shopCategories: ["headlights", "bulbs"]
 related: ["headlight-bulb-types", "headlight-not-working", "foggy-headlights-restore", "night-driving-tips"]
@@ -63,6 +63,8 @@ This guide explains the signs of a poorly aimed headlight, how to check the aim 
 | Beam tilts up when loaded | Full boot or full rear seat | Load lifts the nose, levelling not set |
 | One beam higher than the other | Both lights | Uneven aim after a bump or repair |
 | Light pattern messy | After fitting a different bulb | Wrong bulb type for the housing |
+
+![Illustration of a headlight lit on a dark stage](/articles/img/headlight-alignment-art-1200.webp "Drawing: Raghav Motors")
 
 ## Can you keep driving with badly aimed headlights?
 
