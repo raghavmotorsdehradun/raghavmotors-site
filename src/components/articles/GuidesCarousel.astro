@@ -1,6 +1,6 @@
 ---
 /**
- * Home page section "Car guides": a scroll-snap row of three featured articles, no intro line (garv, 7 Dec 2026: smaller) (featured: true first, then the
+ * Home page section "Car guides": three featured articles as compact rows (small picture beside the words), no intro line (garv, 7 Dec 2026: smaller) (featured: true first, then the
  * newest), with a link to all guides. Every link opens the guides in a new tab (the shop page stays put).
  * Renders nothing when there are no articles yet. Styles are scoped here; the shop pages load nothing else.
  */
@@ -16,14 +16,14 @@ const picks = featured(await getArticles(), 3);
       <h2 id="h-guides" class="t-section">Car guides</h2>
       <a class="link-arrow gc-all" href={routes.articles.home()} target="_blank" rel="noopener">View all guides <Icon name="arrow-right" size={18} /></a>
     </div>
-    <ul class="gc-row" role="list" tabindex="0" aria-label="Featured car guides">
+    <ul class="gc-row" role="list" aria-label="Featured car guides">
       {picks.map((a) => {
         const img = heroSet(a.data.hero.src);
         return (
           <li>
             <a class="gc-card" href={routes.articles.article(a.id)} target="_blank" rel="noopener">
               <span class="gc-img">
-                <img src={img.small} srcset={img.srcset} sizes="(min-width: 1024px) 440px, 58vw" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+                <img src={img.small} srcset={img.srcset} sizes="140px" width="1200" height="800" alt="" loading="lazy" decoding="async" />
               </span>
               <span class="gc-k">{ARTICLE_TOPICS[a.data.topic].name}</span>
               <span class="gc-t">{a.data.title}</span>
@@ -38,22 +38,18 @@ const picks = featured(await getArticles(), 3);
 )}
 
 <style>
-  .gc { padding-top: var(--home-gap, 48px); content-visibility: auto; contain-intrinsic-size: auto 480px; }
+  /* Compact (garv, 7 Dec 2026: smaller): three rows on phones, three columns on desktop, each a small picture beside the words. */
+  .gc { padding-top: var(--home-gap, 48px); content-visibility: auto; contain-intrinsic-size: auto 320px; }
   .gc-all { display: none; }
-  .gc-all-m { margin-top: 16px; }
-  .gc-row {
-    list-style: none; margin: 0; padding: 0 var(--gutter) 6px; margin-inline: calc(var(--gutter) * -1);
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
-    overscroll-behavior-x: contain; scrollbar-width: none;
-  }
-  .gc-row::-webkit-scrollbar { display: none; }
-  .gc-row li { flex: 0 0 58vw; max-width: 240px; scroll-snap-align: start; }
-  .gc-card { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--text); }
-  .gc-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--stage); border: 1px solid var(--line); }
+  .gc-all-m { margin-top: 14px; }
+  .gc-row { list-style: none; margin: 0; padding: 0; display: grid; border-top: var(--rule); }
+  .gc-row li { border-bottom: var(--rule); }
+  .gc-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; row-gap: 3px; align-content: center; padding: 12px 0; text-decoration: none; color: var(--text); }
+  .gc-img { grid-row: 1 / span 3; align-self: center; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--stage); border: 1px solid var(--line); }
   .gc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
-  .gc-k { margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .gc-t { font-stretch: 88%; font-weight: 600; font-size: 17px; line-height: 1.2; text-wrap: balance; }
-  .gc-m { font-size: var(--t-small); color: var(--text-muted); }
+  .gc-k { align-self: end; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .gc-t { font-stretch: 88%; font-weight: 600; font-size: 16px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .gc-m { font-size: 13px; color: var(--text-muted); }
   @media (hover: hover) {
     .gc-card:hover .gc-img img { transform: scale(1.04); }
     .gc-card:hover .gc-t { color: var(--accent); }
@@ -64,9 +60,9 @@ const picks = featured(await getArticles(), 3);
     .gc-all-m { display: none; }
   }
   @media (min-width: 1024px) {
-    .gc-row { overflow: visible; margin-inline: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .gc-img { aspect-ratio: 2 / 1; }
-    .gc-row li { flex: none; max-width: none; }
-    .gc-t { font-size: 18px; }
+    .gc-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 0; }
+    .gc-row li { border: 0; }
+    .gc-card { grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; padding: 0; }
+    .gc-t { font-size: 17px; }
   }
 </style>
