@@ -177,7 +177,7 @@ export default function App() {
       <>
         {banner}
         <BrandBand />
-        <main class="a-login">
+        <main class="a-login" id="main">
           <h1 class="a-login-title">Admin</h1>
           <Notice tone="error" action={{ label: 'Retry', run: boot }}>No internet. Tap Retry when you are back online.</Notice>
         </main>

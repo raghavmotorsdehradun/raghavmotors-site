@@ -215,6 +215,10 @@ const ld = [
     const third = h2s[2];
     if (third) third.before(shop); else if (h2s.length === 2) proseEl.append(shop);
   }
+  // Wide tables scroll sideways on phones: make them reachable by keyboard (axe scrollable-region-focusable).
+  proseEl?.querySelectorAll<HTMLElement>('table').forEach((t) => {
+    if (t.scrollWidth > t.clientWidth) { t.tabIndex = 0; }
+  });
   // Gentle reveal: blocks of the text that start below the fold rise in as they arrive (opacity/transform only).
   if (proseEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const vh = innerHeight;
