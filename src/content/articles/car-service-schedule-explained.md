@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A service combines inspection, replacement of oils, filters and fluids, and adjustment of worn parts, at distance or time limits set by the maker. Early services are simple checks, the yearly service changes oil and filter, and larger services at around 20,000 to 40,000 km add brake fluid, coolant, spark plugs and filters. Your own car's service book is the final word."
 hero:
   src: /articles/img/car-service-schedule-explained-1200.webp
-  alt: "Illustration of a engine oil bottle and air filter lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car raised on a lift in a service workshop with its front wheel off"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_repair_in_an_auto_shop_with_tools_and_equipment_present_on_the_floor_and_a_partially_disassembled_vehicle_on_a_lift.jpg"
 tags: ["car service", "service schedule", "periodic maintenance"]
 shopCategories: ["engine-oil", "oil-filters", "air-filters", "cabin-filters"]
 shopLink: "/services/car-service"
@@ -57,6 +57,8 @@ A service is a set of maintenance jobs done at fixed distance or time intervals 
 3. **Adjustment**: things that wear in use, such as the handbrake cable, belt tension or door hinges that need lubrication.
 
 The result should be written in your service book or the maker's digital record. Keep it, because a stamped history helps with warranty and with resale.
+
+![Illustration of a engine oil bottle and air filter lit on a dark stage](/articles/img/car-service-schedule-explained-art-1200.webp "Drawing: Raghav Motors")
 
 ## What is done at each service stage?
 
