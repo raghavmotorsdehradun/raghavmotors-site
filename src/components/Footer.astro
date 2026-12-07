@@ -1,10 +1,11 @@
 ---
 /**
  * Footer: real shop facts only (shop_settings + src/content). Social links show only when set.
- * Layout (compact, owner 3 Dec 2026; 7 Dec: Visit + Call moved under the lists so the numbers sit on one line):
- * from 1280px brand | Shop (2 columns) | Help (2 columns), Visit | Call under Shop and Help;
- * 768 to 1279 brand | Visit + Call over Shop | Help; phones Shop | Help, one-line address,
- * numbers and WhatsApp in one row. Socials and the delivery line sit in the base row on every size.
+ * Layout (compact, owner 3 Dec 2026; 7 Dec: same grid on every page, garv found town pages jumbled):
+ * from 1280px brand (logo, line, open-now) | Shop (3 columns; 2 below 1440 when Call shows) | Help (2 columns), then Visit | Call
+ * on the Shop and Help column lines. 768 to 1279: brand strip, Shop | Help, Visit | Call.
+ * Phones: Shop | Help, open-now, one-line address, numbers 2 x 2 on the Shop | Help lines.
+ * Socials and the delivery line sit in the base row on every size.
  */
 import Icon from './Icon.astro';
 import IconSprite from './IconSprite.astro';
@@ -66,16 +67,14 @@ const help: { href: string; label: string; blank?: boolean }[] = [
 ];
 ---
 <footer class="site-footer">
-  {showStatus && (
-    <div class="wrap status">
-      <p class="open-line"><span class="open-dot" aria-hidden="true"></span><span class="open-txt" data-open-now>{s.hours_text}.</span> <span class="open-note">{s.supply_note}.</span></p>
-      <script is:inline>window.rmOpenNow && window.rmOpenNow();</script>
-    </div>
-  )}
-  <div class:list={['wrap grid', { 'no-facts': !facts }]}>
+  <div class:list={['wrap grid', { 'no-facts': !facts, 'no-status': !showStatus }]}>
     <div class="brand">
       <a href={routes.home} class="wordmark" aria-label={`${s.shop_name}, home`}><Logo variant="horizontal" name={s.shop_name} /></a>
       {!hideLine && <p class="line">{story.short}</p>}
+      {showStatus && (<>
+        <p class="open-line"><span class="open-dot" aria-hidden="true"></span><span class="open-txt" data-open-now>{s.hours_text}.</span> <span class="open-note">{s.supply_note}.</span></p>
+        <script is:inline>window.rmOpenNow && window.rmOpenNow();</script>
+      </>)}
     </div>
 
     <nav class="col links" aria-labelledby="ft-shop">
@@ -132,19 +131,23 @@ const help: { href: string; label: string; blank?: boolean }[] = [
     margin-top: 48px;
     background: var(--surface-1) var(--grad-band);
     border-top: var(--rule); box-shadow: var(--sheen);
-    padding-top: 24px;
+    padding-top: 20px;
     font-size: 15px; color: var(--text-2);
   }
   ul { padding: 0; margin: 0; list-style: none; }
 
-  /* Phone: Shop | Help, then Visit + Call; the brand lives in the base row as a small logo. */
-  .grid { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 20px 24px; }
-  .brand { display: none; }
+  /* Phone: Shop | Help on two equal columns, then open-now, Visit, Call on the same column lines;
+     the logo lives in the base row. */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; }
+  .brand { grid-column: 1 / -1; order: 1; }
+  .brand .wordmark, .brand .line { display: none; }
+  .grid.no-status .brand { display: none; }
+  .contact { order: 2; }
   .wordmark { display: inline-flex; text-decoration: none; }
   .wordmark :global(.logo) { height: 40px; }
   .line { margin: 0; color: var(--text-muted); font-size: var(--t-small); line-height: 1.5; }
   .col { min-width: 0; }
-  .col h2 { margin: 0 0 4px; }
+  .col h2 { margin: 0 0 2px; }
   .col a, .socials a {
     display: inline-flex; align-items: center; gap: 6px;
     min-height: var(--target);
@@ -154,19 +157,21 @@ const help: { href: string; label: string; blank?: boolean }[] = [
   .col a:hover, .socials a:hover, .deliv a:hover { color: var(--accent); }
   .col :global(.bolt) { color: var(--accent); }
 
-  /* open / closed line (one slim row above the lists, every page but home); the text is replaced in the browser, the static hours stay without JS */
-  .status { padding-bottom: 14px; }
-  .open-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
-  .open-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); align-self: center; flex: none; }
+  /* open / closed line; the text is replaced in the browser, the static hours stay without JS (OpenNowScript.astro) */
+  .open-line { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
+  .open-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 1px; border-radius: 50%; background: var(--text-muted); }
+  .open-txt { margin-right: 4px; }
+  .open-note { display: block; }
   .open-txt { color: var(--text-2); }
   .open-txt.is-open { color: var(--text); font-weight: 500; }
   .open-line:has(.is-open) .open-dot { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-line); }
-  .contact { grid-column: 1 / -1; display: grid; gap: 16px; }
-  .visit .addr { display: inline; min-height: 0; line-height: 1.5; white-space: normal; }
-  .visit .addr { display: inline-block; padding-block: 6px; }
+
+  .contact { grid-column: 1 / -1; display: grid; gap: 12px; }
+  .visit .addr { display: inline-block; min-height: 0; padding-block: 6px; line-height: 1.5; white-space: normal; }
   .addr-rest { display: none; }
   .visit :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--text-muted); }
-  .nums { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  /* numbers 2 x 2, second column on the Help line */
+  .nums { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
   .col a.mono { font-size: 15px; letter-spacing: 0; }
   .col a.wa { gap: 0; }
 
@@ -182,32 +187,39 @@ const help: { href: string; label: string; blank?: boolean }[] = [
   .city { display: none; }
 
   @media (min-width: 768px) {
-    .site-footer { margin-top: 64px; padding-top: 36px; }
-    .brand { display: flex; flex-direction: column; gap: 10px; }
+    .site-footer { margin-top: 64px; padding-top: 32px; }
     .base-logo { display: none; }
     .city { display: inline; }
     .col a, .socials a { min-height: 32px; }
-    /* 768 to 1279: brand strip, then Shop | Help as two-column lists, then Visit | Call */
-    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; gap: 28px 40px; }
-    .brand { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+    /* 768 to 1279: brand strip (logo, line, open-now), then Shop | Help, then Visit | Call on the same lines */
+    .grid { gap: 24px 40px; }
+    .brand, .grid.no-status .brand { order: 0; display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+    .brand .wordmark, .brand .line { display: revert; }
+    .brand .wordmark { display: inline-flex; }
     .links ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 32px; }
-    .contact { grid-template-columns: subgrid; gap: 28px 40px; }
+    .contact { grid-template-columns: subgrid; row-gap: 24px; column-gap: normal; }
+    .nums { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
+    .open-note { display: inline; }
     .addr-rest { display: inline; }
     .addr-l2 { display: block; }
     .addr :global(.ext-ph) { display: none; }
-    .base { margin-top: 24px; gap: 0; padding-bottom: 12px; }
+    .base { margin-top: 20px; gap: 0; padding-bottom: 12px; }
     .base-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding-top: 6px; }
     .deliv a { min-height: 32px; }
     .base-end { justify-content: flex-start; }
   }
   @media (min-width: 1280px) {
-    /* brand | Shop | Help, then Visit and Call side by side in one row under them, so the numbers sit on one line (garv, 7 Dec 2026) */
-    .grid { grid-template-columns: minmax(200px, 1fr) max-content max-content; justify-content: space-between; gap: 28px 72px; }
-    .grid.no-facts { grid-template-columns: minmax(260px, 1fr) max-content max-content; gap: 36px 72px; }
+    /* brand | Shop (3 columns) | Help (2 columns) on every page, as on home; Visit and Call sit under Shop and Help on their column lines */
+    .grid { grid-template-columns: minmax(200px, 1fr) max-content max-content; gap: 24px clamp(40px, 4.5vw, 72px); }
     .brand { grid-column: auto; flex-direction: column; align-items: flex-start; gap: 10px; }
-    .contact { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 14px 72px; }
     .links ul { gap: 0 28px; }
-    /* Home has no Visit/Call column: Shop spreads to three columns so both lists are three rows */
     .grid.no-facts .links:first-of-type ul { grid-template-columns: repeat(3, max-content); }
+    .contact { grid-column: 2 / -1; }
+    .open-note { display: block; }
+    .nums { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  }
+  @media (min-width: 1440px) {
+    /* room for Shop in three columns next to the one-line numbers, so every page matches home */
+    .links:first-of-type ul { grid-template-columns: repeat(3, max-content); }
   }
 </style>
