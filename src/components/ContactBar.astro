@@ -2,8 +2,8 @@
 /**
  * Fixed bottom bar on every public page (phone and tablet): Ask on WhatsApp (solid green) +
  * Call the shop (solid warm white). Desktop: the header carries both, so the bar goes.
- * Pages with their own WhatsApp/Call buttons mark them data-own-contact: the bar slides away
- * while those are on screen, so the same two buttons never show twice.
+ * The bar slides away while a WhatsApp button of the page itself (any `main .btn-wa`, or anything marked
+ * data-own-contact) is on screen, so the same buttons never show twice.
  */
 import ContactLink from './ContactLink.astro';
 import LeadSheet from './LeadSheet.astro';
@@ -62,7 +62,9 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
 
 <script>
   const bar = document.querySelector<HTMLElement>('.contact-bar');
-  const own = document.querySelectorAll<HTMLElement>('[data-own-contact]');
+  // any WhatsApp button in the page body counts (garv, 7 Dec 2026: the "Ask us" panels on delivery, services and contact
+  // pages showed the same buttons right above the bar), plus anything marked data-own-contact
+  const own = document.querySelectorAll<HTMLElement>('[data-own-contact], main .btn-wa');
   if (bar && own.length && 'IntersectionObserver' in window) {
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
