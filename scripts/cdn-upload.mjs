@@ -26,10 +26,20 @@ if (!TOKEN && !DRY) { console.error('CLOUDFLARE_API_TOKEN is not set'); process.
 const TYPES = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.gif': 'image/gif' };
 const CACHE = 'public, max-age=31536000, immutable';
 
+// The Cloudflare API allows 1,200 calls per 5 minutes per user: stay under 4 a second.
+let nextSlot = 0;
+async function slot() {
+  const now = Date.now();
+  const at = Math.max(now, nextSlot);
+  nextSlot = at + 260;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
 async function put(key, file) {
   const url = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/${BUCKET}/objects/${key.split('/').map(encodeURIComponent).join('/')}`;
   for (let attempt = 1; ; attempt++) {
     try {
+      await slot();
       const res = await fetch(url, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': CACHE },
@@ -40,8 +50,8 @@ async function put(key, file) {
       if (res.status < 500 && res.status !== 429) throw Object.assign(new Error(`${res.status} ${text.slice(0, 300)}`), { fatal: true });
       throw new Error(`${res.status}`);
     } catch (e) {
-      if (e.fatal || attempt >= 5) throw e;
-      await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+      if (e.fatal || attempt >= 8) throw e;
+      await new Promise((r) => setTimeout(r, e.message === '429' ? 30000 * attempt : 500 * 2 ** attempt));
     }
   }
 }
