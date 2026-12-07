@@ -12,5 +12,14 @@
     "binding": "ASSETS",
     "directory": "./dist"
   },
+  // Bot shield rate limits (src/lib/security/shield.ts). Free Workers rate-limit bindings: counted per
+  // visitor (IP, or IPv6 /64) per Cloudflare location, period 10 or 60 s only. namespace_id must be
+  // unique in the Cloudflare account; change the limits here and the comment in shield.ts together.
+  "ratelimits": [
+    { "name": "RL_PAGE", "namespace_id": "7101", "simple": { "limit": 240, "period": 60 } },
+    { "name": "RL_SEARCH", "namespace_id": "7102", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RL_LEAD", "namespace_id": "7103", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_CRAWL", "namespace_id": "7104", "simple": { "limit": 900, "period": 60 } }
+  ],
   "observability": { "enabled": true }
 }
