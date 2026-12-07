@@ -13,8 +13,8 @@ import { shopHours } from '../content/shop';
   window.rmOpenNow = function () {
     var mins = (Math.floor(Date.now() / 60000) + 330) % 1440;
     var open = mins >= h.open * 60 && mins < h.close * 60;
-    var line = open ? 'Open now, closes ' + h.closeText + '.' : 'Closed now, opens ' + h.openText + '.';
+    var line = open ? 'Shop open now, closes ' + h.closeText + '.' : 'Shop closed now, opens ' + h.openText + '.';
     document.querySelectorAll('[data-open-now]').forEach(function (el) { el.textContent = line; el.classList.toggle('is-open', open); });
-    document.querySelectorAll('[data-open-tag]').forEach(function (el) { el.textContent = open ? 'Open now' : 'Closed now'; el.classList.toggle('is-open', open); });
+    document.querySelectorAll('[data-open-tag]').forEach(function (el) { el.textContent = open ? 'Shop open now' : 'Shop closed now'; el.classList.toggle('is-open', open); });
   };
 </script>

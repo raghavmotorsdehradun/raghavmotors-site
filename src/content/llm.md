@@ -23,4 +23,4 @@ Typed content modules (real shop copy and facts) plus the article Markdown. Page
 - No prices; never say parts are sourced from vendors; never use "counter".
 - Reviews: keep wording exactly as written; 5-star only because cards show 5 stars.
 - Image files are cached long: a replaced image needs a new file name.
-- `towns.ts`: delivery town pages (`/delivery/<slug>`). `towns` is derived from `delivery.groups` in `shop.ts` (add a place there and its page appears; also in the sitemap and llms.txt). Only certain geographic lines in `GEO`; no distances, times or claims.
+- `towns.ts`: delivery town pages (`/delivery/<slug>`). `towns` is derived from `delivery.groups` in `shop.ts` (add a place there and its page appears; also in the sitemap and llms.txt). No filler lines about a town, no distances, times or claims.

@@ -280,7 +280,7 @@ export const carBatteryCopy = {
   title: 'Car battery in Dehradun: Amaron, Exide, Bosch',
   description: 'Car battery in Dehradun, fitted for you at Raghav Motors, Rajpur Road. Mostly Amaron, Exide and Bosch, other brands on request. Pick your car.',
   h1: 'Car battery in Dehradun',
-  lead: 'Pick your car to see the batteries listed for it. We change the battery for you.',
+  lead: 'Pick your car to see the batteries that fit it. We can fit the new one for you.',
   faqs: [
     { q: 'Which car battery fits my car?', a: `It depends on the car and its engine. Pick your car on this page to see the batteries listed for it. ${ask}` },
     { q: 'Which battery brands do you have?', a: 'Mostly Amaron, Exide and Bosch, and other brands on request. Tell us if you want a particular brand, or send your car and we will help you pick.' },

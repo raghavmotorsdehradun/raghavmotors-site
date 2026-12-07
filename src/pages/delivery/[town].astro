@@ -19,7 +19,7 @@ import { altPhones, displayPhone, shortAddress } from '../../lib/format';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { clip } from '../../components/seo/meta';
 import { faqPage } from '../../content/seo-copy';
-import { delivery, jumpStart, rangeLine } from '../../content/shop';
+import { delivery, rangeLine } from '../../content/shop';
 import { townBySlug, siblingsOf } from '../../content/towns';
 
 const town = townBySlug(Astro.params.town);
@@ -51,7 +51,7 @@ const topMakes = makes
   .map((x) => x.m);
 
 const title = `Car parts in ${town.name}, sent from Dehradun`;
-const description = clip(`Car parts sent to ${town.name} from the Raghav Motors shop on Rajpur Road, Dehradun. ${town.geo ?? ''} Tell us the part and your car on WhatsApp ${phone}.`);
+const description = clip(`Car parts sent to ${town.name} from the Raghav Motors shop on Rajpur Road, Dehradun. Tell us the part and your car on WhatsApp ${phone}.`);
 const facts = [
   { value: 'Sent from Dehradun', icon: 'pin' },
   { value: 'Order on WhatsApp', icon: 'phone' },
@@ -63,7 +63,7 @@ const steps = [
   { title: 'Send a parts list', text: 'Need several parts? Send the whole list in one go.', href: routes.orderService, link: 'Send your list' },
 ];
 const faqs = [
-  { q: `Do you send parts to ${town.name}?`, a: `Yes. We send parts to ${town.name} from our shop at ${address}. ${town.geo ? town.geo + ' ' : ''}Tell us the part, your car and where it should go, and we sort out the delivery with you.` },
+  { q: `Do you send parts to ${town.name}?`, a: `Yes. We send parts to ${town.name} from our shop at ${address}. Tell us the part, your car and where it should go, and we sort out the delivery with you.` },
   { q: `How do I order parts for ${town.name}?`, a: `Message us on WhatsApp at ${phone} with your car's make, model and year and the part you need, or call ${phones}. You can also send a photo of the old part or a parts list. We check the part and sort out the delivery with you.` },
   { q: 'Which brands do you keep?', a: `${rangeLine} See the brands page for the full list, or ask us about a brand you want.` },
   { q: 'Can I send a photo of the part?', a: `Yes. Send a photo of the old part on WhatsApp or on the request page, with your car's make, model and year, and we will tell you if we have it.` },
@@ -78,7 +78,7 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   <div class="town-page">
     <div class="wrap head">
       <h1 class="t-page">Car parts sent to {town.name}</h1>
-      <p class="lead">We send car parts to {town.name} from our shop at {address}.{town.geo ? ` ${town.geo}` : ''} Tell us the part, your car and where it should go. We check the part and sort out the delivery with you.</p>
+      <p class="lead">We send car parts to {town.name} from our shop at {address}. Tell us the part, your car and where it should go. We check the part and sort out the delivery with you.</p>
       <ul class="facts" role="list">
         {facts.map((x) => <li class="fact"><span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span></li>)}
       </ul>
@@ -148,7 +148,7 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
       </li>
       <li>
         <h3>Jump start</h3>
-        <p>Jump start help is in Dehradun only ({jumpStart.coverage}). For {town.name}, parts are sent.</p>
+        <p>Jump start help is for Dehradun only. To {town.name} we send batteries and parts.</p>
         <a class="link-arrow" href={routes.jumpStart}>About jump start <Icon name="arrow-right" size={16} /></a>
       </li>
     </ul>

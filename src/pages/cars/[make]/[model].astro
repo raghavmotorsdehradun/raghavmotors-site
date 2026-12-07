@@ -113,12 +113,12 @@ const brandList = brandNames.length === 0 ? '' : brandNames.length <= 3
   ? `, from ${brandNames.length > 1 ? `${brandNames.slice(0, -1).join(', ')} and ${brandNames[brandNames.length - 1]}` : brandNames[0]}`
   : `, from ${brandNames.slice(0, 3).join(', ')} and ${brandNames.length - 3} more ${brandNames.length - 3 === 1 ? 'brand' : 'brands'}`;
 const intro = chosen && !noParts && total !== null && total > 0
-  ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'} listed under ${chosen.name} for the ${car}${brandList}.`
+  ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${brandList}.`
   : null;
 const description = noParts
   ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we'll reply on WhatsApp.`
   : categoryOnly
-    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${intro} Raghav Motors, Rajpur Road, Dehradun.`)
+    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${chosen ? `${chosen.name} for the ${car}: ` : ''}${intro} Raghav Motors, Rajpur Road, Dehradun.`)
     : clip(`${page > 1 ? `Page ${page}. ` : ''}Spare parts for the ${car}${countText ? `, ${countText} listed,` : ''} at Raghav Motors, Rajpur Road, Dehradun. Pick the part, then get the price on WhatsApp or call the shop.`);
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
 const noindex = !categoryOnly && (active.length > 0 || noParts);
