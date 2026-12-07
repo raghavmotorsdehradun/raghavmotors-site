@@ -48,6 +48,9 @@ brands:
   - {name: KK Lighting, aliases: [KK, KK Lighting India, KK Lighting India Pvt. Ltd.]}
   - {name: Waxpol, aliases: [WAXPOL, Waxpol Industries]}
   - {name: Purolator, aliases: [PUROLATOR, Purolator India]}
+  # round 8 (2026-12-07): new files in the shop folder
+  - {name: Sofima, aliases: [SOFIMA, Sofima Filters, UFI Sofima, Sofima UFI]}
+  - {name: Super Circle, aliases: [SC, Super Circle Auto, Super Circle Auto Limited, SC Brakes]}
   # Car makers' own genuine-parts labels (flag only; the owner confirms what the shop stocks).
   - {name: Maruti Suzuki Genuine Parts, aliases: [MGP, Maruti Genuine Parts, Maruti Suzuki Genuine Part], genuine: true}
   - {name: Hyundai Mobis, aliases: [Mobis, Hyundai Genuine Parts, Hyundai Genuine], genuine: true}

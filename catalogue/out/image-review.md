@@ -1,41 +1,43 @@
 # Image review (independent check)
 
-Assets reviewed: 5168. Pass 5003, held for a second look 15, rejected 150.
+Assets reviewed: 5294. Pass 5129, held for a second look 15, rejected 150.
 
 | Brand | Live products | With a verified photo | Photo held or rejected | No photo |
 |---|---|---|---|---|
 | Gabriel | 1839 | 0 | 0 | 1839 |
-| Bosch | 1149 | 390 | 0 | 759 |
-| Auto Koi | 1068 | 940 | 0 | 128 |
+| Bosch | 1161 | 0 | 0 | 1161 |
+| Auto Koi | 1068 | 0 | 0 | 1068 |
 | Optibelt | 820 | 0 | 0 | 820 |
-| Uno Minda | 711 | 95 | 0 | 616 |
-| ZIP | 683 | 47 | 0 | 636 |
-| Lumax | 677 | 440 | 61 | 176 |
-| TVS Girling | 415 | 320 | 2 | 93 |
-| Valeo | 304 | 49 | 0 | 255 |
-| Galio | 259 | 36 | 0 | 223 |
-| KK Lighting | 247 | 28 | 69 | 150 |
-| Mahle | 230 | 40 | 0 | 190 |
-| Liqui Moly | 117 | 4 | 0 | 113 |
-| Osram | 104 | 16 | 0 | 88 |
-| Exide | 99 | 68 | 0 | 31 |
-| Motul | 94 | 0 | 1 | 93 |
-| Castrol | 86 | 22 | 0 | 64 |
-| Amaron | 84 | 17 | 0 | 67 |
-| NGK | 84 | 17 | 0 | 67 |
-| Bardahl | 80 | 55 | 2 | 23 |
-| Waxpol | 53 | 50 | 3 | 0 |
-| Mobil | 50 | 6 | 0 | 44 |
+| Uno Minda | 711 | 0 | 0 | 711 |
+| ZIP | 683 | 0 | 0 | 683 |
+| Lumax | 677 | 0 | 0 | 677 |
+| TVS Girling | 415 | 0 | 0 | 415 |
+| Valeo | 304 | 0 | 0 | 304 |
+| Sofima | 303 | 126 | 161 | 16 |
+| Super Circle | 270 | 0 | 0 | 270 |
+| Galio | 259 | 0 | 0 | 259 |
+| KK Lighting | 247 | 0 | 0 | 247 |
+| Mahle | 230 | 0 | 0 | 230 |
+| Liqui Moly | 117 | 0 | 0 | 117 |
+| Osram | 104 | 0 | 0 | 104 |
+| Exide | 99 | 0 | 0 | 99 |
+| Motul | 94 | 0 | 0 | 94 |
+| Castrol | 86 | 0 | 0 | 86 |
+| Amaron | 84 | 0 | 0 | 84 |
+| NGK | 84 | 0 | 0 | 84 |
+| Bardahl | 80 | 0 | 0 | 80 |
+| Waxpol | 53 | 0 | 0 | 53 |
+| Mobil | 50 | 0 | 0 | 50 |
 | Amaron Hi-Life | 48 | 0 | 0 | 48 |
-| Philips | 43 | 11 | 0 | 32 |
+| Philips | 43 | 0 | 0 | 43 |
 | Servo | 37 | 0 | 0 | 37 |
-| Shell | 37 | 0 | 1 | 36 |
-| Champion | 25 | 9 | 0 | 16 |
+| Shell | 37 | 0 | 0 | 37 |
+| Champion | 25 | 0 | 0 | 25 |
 | Hella | 24 | 0 | 0 | 24 |
-| Blaupunkt | 22 | 3 | 16 | 3 |
-| Delphi | 12 | 10 | 0 | 2 |
+| Blaupunkt | 22 | 0 | 0 | 22 |
+| Delphi | 12 | 0 | 0 | 12 |
 
-Total: 9501 live products, 2673 with a verified photo.
+Total: 10086 live products, 126 with a verified photo.
 
 ## Rejected and held photos
 

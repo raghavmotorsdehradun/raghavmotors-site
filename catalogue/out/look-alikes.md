@@ -4,16 +4,22 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 615 (5017 products)
-- Groups where the car list is also the same: 54 (845 products)
+- Groups: 626 (5589 products)
+- Groups where the car list is also the same: 63 (1402 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
+| Super Circle | Brake Pads | 189 |
+| Sofima | Air Filters | 115 |
 | Uno Minda | Tail Lights | 84 |
+| Super Circle | Brake Shoes | 78 |
 | Gabriel | Brake Pads | 72 |
 | Auto Koi | Control Arms | 60 |
+| Sofima | Fuel Filters | 60 |
+| Sofima | Cabin Filters | 60 |
 | Lumax | Headlights | 59 |
 | Uno Minda | Brake Pads | 59 |
+| Sofima | Oil Filters | 55 |
 | Bosch | Cabin Filters | 46 |
 | Uno Minda | Headlights | 45 |
 | Uno Minda | Cabin Filters | 43 |
@@ -80,6 +86,15 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Philips CrystalVision H11 Bulb: 12362CVB1, 12362CVSM
 - Philips CrystalVision H4 Bulb: 12342CVB1, 12342CVSM
 - Philips CrystalVision H7 Bulb: 12972CVB1, 12972CVSM
+- Sofima Air Filter: S 0344 A2, S 3077 A2, S 3265 A2, S 3287 A2, S 3289 A2, S 3307 A2, S 3342 A2, S 3404 A2, S 3451 A2, S 3456 A2, S 3468 A2, S 3469 A2
+- Sofima Antivirus Cabin Filter: S 3147 KN2, S 3190 KN2, S 3208 KN2, S 3249 KN2, S 3268 KN2, S 3269 KN2, S 3270 KN2, S 3272 KN2, S 3304 KN2, S 3306 KN2, S 3309 KN2, S 4199 CA2
+- Sofima Cabin Filter: S 3006 C2, S 3116 C2, S 3147 C2, S 3148 C2, S 3183 C2, S 3186 C2, S 3190 C2, S 3207 C2, S 3208 C2, S 3220 C2, S 3249 C2, S 3268 C2
+- Sofima Fuel Filter: S 0039 K2, S 0H2O NR2, S 0ONE NR, S 0ONE NR1, S 1052 NE2, S 1338 B, S 1740 B, S 1749 B2, S 1916 B2, S 1928 B2, S 1937 B2, S 1963 B2
+- Sofima Oil Filter: S 3253 R2, S 3255 R2, S 3255 R3, S 3265 R2, S 3418 R2, S 3493 R2, S 3545 R2, S 3550 R2, S 3551 R2, S 3552 R2, S 3553 R2, S 3560 R2
+- Super Circle Front Brake Pads: C2540, C2542, C2543, C2728, C2840, C2938, C3038, C3349, C3353, C3442, C3448, C3453
+- Super Circle Rear Brake Shoes: BA114, BA202, BA205, BA206, BA210, BA214, BA217, BA221, BA227, BA228, BA229, BA233
+- Super Circle Super Premium Front Brake Pads: C2112SP, C2332SP, C2539SP, C2540SP, C2542SP, C2836SP, C3030SP, C3149SP, C3150SP, C3153SP, C3440SP, C3441SP
+- Super Circle Super Premium Rear Brake Pads: C1721SP, C2124SP, C2126SP, C2128SP, C2131SP, C2152SP, C2247SP, C2328SP, C2330SP, C2423SP, C2429SP, C2435SP
 - TVS Girling Booster & Master Cylinder Assembly: 29049024, 29049040, 29049093, 29049099, 29049259, 29049265, 29049277, 29049282, 29049314, 29049326, 29049403, 29049448
 - TVS Girling Hose Assembly, Front: 29046134, 29046146, 29046197, 29046214, 29046218, 29046393, 29046404, 29046449, 29046456, 29046493, 29046501, 29046529
 - Uno Minda 12V K-90 High Tone Horn: 835198, 835260

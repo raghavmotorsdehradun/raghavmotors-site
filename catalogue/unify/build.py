@@ -122,9 +122,10 @@ ABBR = [
 
 
 def _r5_sources() -> set[str]:
-    """Source ids of the round-5 research files (research/r5-*.jsonl): treated like round 4 (must name a car)."""
+    """Source ids of the round-5 and round-8 research files (research/r5-*.jsonl, r8-*.jsonl): treated like
+    round 4 (must name a car)."""
     out: set[str] = set()
-    for f in sorted(CAT.glob("research/r5-*.jsonl")):
+    for f in sorted([*CAT.glob("research/r5-*.jsonl"), *CAT.glob("research/r8-*.jsonl")]):
         for line in f.read_text().splitlines():
             if line.strip():
                 try:

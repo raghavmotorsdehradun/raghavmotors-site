@@ -122,7 +122,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   'brake-pads': {
-    intro: 'Brake pads for cars in Dehradun from Bosch, TVS Girling, Gabriel, Valeo and Uno Minda. Pick your car, then check the front or rear position.',
+    intro: 'Brake pads for cars in Dehradun from Bosch, TVS Girling, SC (Super Circle), Gabriel, Valeo and Uno Minda. Pick your car, then check the front or rear position.',
     faqs: [
       fits('brake pad', ' Front and rear pads are different, so check the position on the part.'),
       genuine('brake pads'),
@@ -130,7 +130,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   filters: {
-    intro: 'Air, cabin, oil and fuel filters for cars in Dehradun, from ZIP, Bosch, Mahle and Uno Minda. Pick your car to see the filters listed for it.',
+    intro: 'Air, cabin, oil and fuel filters for cars in Dehradun, from ZIP, Bosch, Sofima, Mahle and Uno Minda. Pick your car to see the filters listed for it.',
     faqs: [
       fits('filter'),
       { q: 'Which filters does a car have?', a: 'Most cars use an air filter, a cabin filter, an oil filter and a fuel filter. Each has its own page here.' },
@@ -246,11 +246,11 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     faqs: [fits('shock absorber'), genuine('shock absorbers'), deliver('shock absorbers'), hours],
   },
   'air-filters': {
-    intro: 'Air filters for cars in Dehradun from ZIP, Bosch, Mahle and Uno Minda. Pick your car to see the filters listed for it.',
+    intro: 'Air filters for cars in Dehradun from ZIP, Bosch, Sofima, Mahle and Uno Minda. Pick your car to see the filters listed for it.',
     faqs: [fits('air filter'), deliver('air filters'), hours],
   },
   'cabin-filters': {
-    intro: 'Cabin and AC filters for cars in Dehradun from ZIP, Bosch, Uno Minda and Mahle. Pick your car to see the filters listed for it.',
+    intro: 'Cabin and AC filters for cars in Dehradun from ZIP, Bosch, Sofima, Uno Minda and Mahle. Pick your car to see the filters listed for it.',
     faqs: [fits('cabin filter'), deliver('cabin filters'), hours],
   },
   coolant: {

@@ -45,6 +45,9 @@ brand_sources:
   KK Lighting: [imagepipe/raw/kk-lighting/, inputs/r5/]
   Mahle: [www.mahle-aftermarket.com/, mahle-aftermarket.com/]
 
+  # round 8 (2026-12-07): photos cut from UFI Filters' own Sofima India catalogue in the shop folder
+  Sofima: [imagepipe/raw/sofima/, inputs/r8/]
+
 # Unbranded photos of a part type (family.yaml scope: generic), free licence, no logo visible.
 generic_sources: [upload.wikimedia.org/]
 
