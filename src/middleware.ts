@@ -17,7 +17,7 @@
  */
 import { defineMiddleware } from 'astro:middleware';
 import { siteVersion } from './lib/cache/version';
-import { ARTICLES_HOST, INDEXABLE_FLAG, SITE_HOST, isIndexable } from './lib/config';
+import { ARTICLES_HOST, INDEXABLE_FLAG, SITE_HOST, isIndexable, isPreviewHost } from './lib/config';
 import { securityHeaders } from './lib/security/headers';
 
 const HTML_BROWSER = 'public, max-age=0, must-revalidate';
@@ -83,6 +83,14 @@ function guidesPath(url: URL): string | null {
   if (/^\/(api|_astro|img|admin|dev|fonts|robots\.txt|sitemap|llms\.txt)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) return null;
   return p === '/' ? '/articles' : '/articles' + p.replace(/\/+$/, '');
 }
+
+/**
+ * Admin sub-site (garv, 7 Dec 2026): admin.<domain> opens the admin at "/" (served from /admin). Its own
+ * /admin/*, the API, assets and /img work as usual; any other public page goes to the main site.
+ * <domain>/admin (a static file served before the Worker) and the workers.dev preview's /admin keep working.
+ */
+const ADMIN_PASS = /^\/(admin|api|_astro|img|fonts|cdn-cgi)(\/|$)|\.[a-z0-9]{2,12}$/i;
+const onAdminHost = (url: URL) => url.hostname.toLowerCase().startsWith('admin.');
 
 const handle = defineMiddleware(async (ctx, nextRaw) => {
   const rewriteTo = guidesPath(ctx.url);
@@ -160,6 +168,24 @@ const handle = defineMiddleware(async (ctx, nextRaw) => {
  * domain (the workers.dev preview, localhost) gets X-Robots-Tag noindex on every response, HTML or not.
  */
 export const onRequest = defineMiddleware(async (ctx, next) => {
+  if (onAdminHost(ctx.url)) {
+    const p = ctx.url.pathname;
+    if (p === '/') {
+      // /admin/ is a prerendered static file, so it is fetched from the assets binding (no Astro rewrite).
+      const assets = (ctx.locals as unknown as { runtime?: { env?: { ASSETS?: { fetch(r: Request | string): Promise<Response> } } } }).runtime?.env?.ASSETS;
+      const res = assets ? await assets.fetch(new URL('/admin/', ctx.url).toString()).catch(() => null) : null;
+      if (!res || !res.ok) return Response.redirect(new URL('/admin/', ctx.url).toString(), 302);
+      const h = new Headers(res.headers);
+      securityHeaders(h);
+      h.set('Cache-Control', 'no-store');
+      h.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(res.body, { status: 200, headers: h });
+    }
+    if (!ADMIN_PASS.test(p)) {
+      const main = SITE_HOST && !isPreviewHost(SITE_HOST) ? SITE_HOST : ctx.url.hostname.slice('admin.'.length);
+      return Response.redirect(`https://${main}${p}${ctx.url.search}`, 302);
+    }
+  }
   if (INDEXABLE_FLAG && SITE_HOST && ctx.url.hostname.toLowerCase() === `www.${SITE_HOST}`) {
     const to = new URL(ctx.url);
     to.hostname = SITE_HOST;
