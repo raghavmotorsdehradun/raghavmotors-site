@@ -49,11 +49,13 @@ const facts = [
   { label: 'Hours', value: jumpStart.availability, icon: 'clock' },
   { label: 'Area', value: jumpStart.coverage, icon: 'pin' },
   { label: 'Charge', value: jumpStart.price, icon: 'bolt' },
+  { label: 'Battery', value: jumpStart.battery, icon: 'check' },
 ] as const;
 const faqs: FaqItem[] = [
   { q: 'Do you give jump starts at night?', a: `Yes. Jump start help is available 24x7, day and night.` },
   { q: 'Which areas do you cover?', a: `${jumpStart.coverage}.` },
   { q: 'How much does a jump start cost?', a: `${jumpStart.price}.` },
+  { q: 'Can you replace my battery on the spot?', a: `Yes. We can test your battery and, if it is finished, fit a new one on the spot.` },
   { q: 'What should I send?', a: `Send your car model and your location on WhatsApp, as the form above asks. You can also call the shop.` },
 ];
 ---
