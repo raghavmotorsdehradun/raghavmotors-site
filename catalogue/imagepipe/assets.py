@@ -277,7 +277,17 @@ def run_assets(args) -> int:
                 and (out / o["full"]).exists() and (out / o["thumb"]).exists():
             a.update({k: v for k, v in o.items() if k not in ("sources", "keys", "brands", "src_path")})
         else:
+            try:   # a source smaller than the detail floor can never be published: don't spend a cut-out on it
+                from PIL import Image as _I
+                with _I.open(a["src_path"]) as _im:
+                    src_long = max(_im.size)
+            except Exception:
+                src_long = 10 ** 6
+            if src_long < MIN_PRODUCT_PX:
+                a.update(status="too_small", source_size=None, product_px=src_long)
+                continue
             jobs.append((aid, a["src_path"], str(shared)))
+    jobs.sort(key=lambda j: -len(assets[j[0]]["keys"]))   # photos that serve the most products first
     print(f"{len(assets)} assets, {len(jobs)} to process, {len(source_fail)} sources failed", flush=True)
     done = 0
     with ProcessPoolExecutor(max_workers=args.jobs) as ex:

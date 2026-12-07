@@ -5,67 +5,67 @@ Verified = passed the script review, the separate visual review and the detail f
 | Brand | Live products | Verified photo | of which family photo | Photo rejected | No photo found |
 |---|---|---|---|---|---|
 | Gabriel | 1865 | 1841 | 1624 | 0 | 24 |
-| Auto Koi | 1256 | 28 | 0 | 60 | 1168 |
+| Auto Koi | 1256 | 31 | 0 | 951 | 274 |
+| Bosch | 1186 | 932 | 929 | 56 | 198 |
 | Optibelt | 820 | 820 | 820 | 0 | 0 |
-| Bosch | 755 | 599 | 596 | 144 | 12 |
-| Lumax | 713 | 20 | 0 | 642 | 51 |
-| Uno Minda | 708 | 559 | 21 | 56 | 93 |
+| Lumax | 813 | 324 | 304 | 339 | 150 |
+| Uno Minda | 718 | 638 | 100 | 16 | 64 |
 | ZIP | 697 | 520 | 2 | 168 | 9 |
-| TVS Girling | 544 | 91 | 70 | 413 | 40 |
-| Galio | 313 | 273 | 87 | 40 | 0 |
-| Liqui Moly | 289 | 274 | 212 | 9 | 6 |
-| Valeo | 240 | 194 | 194 | 0 | 46 |
-| Mahle | 230 | 0 | 0 | 0 | 230 |
+| TVS Girling | 575 | 157 | 136 | 398 | 20 |
+| Valeo | 354 | 274 | 274 | 0 | 80 |
+| Galio | 313 | 309 | 123 | 4 | 0 |
+| Liqui Moly | 293 | 274 | 212 | 9 | 10 |
+| KK Lighting | 247 | 0 | 0 | 0 | 247 |
+| Mahle | 230 | 40 | 40 | 0 | 190 |
 | Osram | 104 | 80 | 2 | 12 | 12 |
 | Motul | 103 | 66 | 45 | 1 | 36 |
 | Exide | 99 | 0 | 0 | 68 | 31 |
-| Amaron | 84 | 45 | 8 | 7 | 32 |
+| Castrol | 87 | 52 | 51 | 1 | 34 |
+| Amaron | 84 | 61 | 24 | 1 | 22 |
+| NGK | 84 | 84 | 84 | 0 | 0 |
 | Blaupunkt | 81 | 3 | 0 | 76 | 2 |
-| NGK | 80 | 67 | 67 | 0 | 13 |
-| Bardahl | 66 | 23 | 0 | 43 | 0 |
+| Bardahl | 80 | 72 | 28 | 8 | 0 |
+| Waxpol | 53 | 4 | 4 | 0 | 49 |
 | Mobil | 50 | 8 | 0 | 6 | 36 |
 | Amaron Hi-Life | 48 | 0 | 0 | 0 | 48 |
-| Castrol | 43 | 40 | 39 | 3 | 0 |
 | Philips | 43 | 32 | 0 | 11 | 0 |
 | Servo | 37 | 0 | 0 | 0 | 37 |
 | Shell | 37 | 21 | 21 | 2 | 14 |
+| Champion | 25 | 25 | 25 | 0 | 0 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
-| Champion | 16 | 16 | 16 | 0 | 0 |
-| Delphi | 12 | 0 | 0 | 10 | 2 |
-| **Total** | 9357 | 5644 | 3848 | 1771 | 1942 |
+| Delphi | 12 | 9 | 9 | 1 | 2 |
+| **Total** | 10418 | 6701 | 4881 | 2128 | 1589 |
 
 ## Why photos were rejected (products affected)
 
 | Brand | Reason | Products |
 |---|---|---|
-| Lumax | low resolution source | 535 |
-| TVS Girling | visual review | 410 |
-| Bosch | visual review | 144 |
+| Auto Koi | low resolution source | 768 |
+| TVS Girling | visual review | 357 |
+| Lumax | low resolution source | 231 |
+| Auto Koi | visual review | 183 |
 | ZIP | visual review | 103 |
 | Blaupunkt | script review | 73 |
+| Exide | low resolution source | 68 |
 | ZIP | low resolution source | 64 |
-| Exide | low resolution source | 58 |
-| Lumax | script review | 58 |
-| Auto Koi | low resolution source | 56 |
-| Uno Minda | visual review | 54 |
-| Lumax | visual review | 49 |
-| Bardahl | script review | 43 |
-| Galio | visual review | 40 |
+| Lumax | script review | 60 |
+| Bosch | visual review | 56 |
+| Lumax | visual review | 48 |
+| TVS Girling | script review | 41 |
+| Uno Minda | visual review | 15 |
 | Osram | visual review | 12 |
-| Delphi | script review | 10 |
-| Exide | waiting for the visual review | 10 |
 | Liqui Moly | visual review | 9 |
 | Philips | visual review | 7 |
+| Bardahl | low resolution source | 6 |
 | Mobil | low resolution source | 6 |
-| Amaron | waiting for the visual review | 5 |
-| Auto Koi | visual review | 4 |
+| Galio | visual review | 4 |
 | Philips | low resolution source | 4 |
 | Blaupunkt | visual review | 3 |
-| Castrol | visual review | 3 |
-| TVS Girling | script review | 3 |
+| Bardahl | script review | 2 |
 | Shell | script review | 2 |
-| Uno Minda | low resolution source | 2 |
 | Amaron | visual review | 1 |
-| Amaron | low resolution source | 1 |
+| Castrol | visual review | 1 |
+| Delphi | script review | 1 |
 | Motul | visual review | 1 |
+| Uno Minda | low resolution source | 1 |
 | ZIP | script review | 1 |
