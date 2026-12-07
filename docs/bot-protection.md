@@ -68,8 +68,9 @@ The anon key is public, so the database protects itself:
 - WhatsApp/Call tap counts: at most 120 kept a minute from everyone (migration 20261207000100_tap_flood_guard.sql). Before this, a bot could fill the 500 MB database.
 - Catalogue reads: the public site reads the bundled catalogue, not Supabase, so a page flood costs Supabase nothing.
 
-## What waits for launch
+## Status (7 Dec 2026, switched on with garv's OK)
 
-- Zone settings in layer 1 take effect only once raghavmotors.in serves the Worker.
-- Migration 20261207000100_tap_flood_guard.sql is applied with the other go-live database steps (same route as earlier migrations: Supabase SQL editor, plus a schema_migrations row).
-- `select public.set_lead_gate('<secret>', true);` (require_gate on) at go-live, as planned.
+- Worker shield live on the preview: python-requests gets 403, /wp-login.php 404, Googlebot 200; from one browser the 121st search in a minute got 429.
+- Database: tap flood guard applied (trigger enquiry_taps_flood_guard, recorded in schema_migrations).
+- raghavmotors.in: Bot Fight Mode on, custom rule "Block scanners and scraper tools" and rate limiting rule "Search and API flood" deployed. AI crawler blocking stays off. These act once the domain serves the site.
+- Still at launch: `set_lead_gate(..., true)`; consider `"workers_dev": false`.
