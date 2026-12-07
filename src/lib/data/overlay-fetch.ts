@@ -9,6 +9,7 @@
 import { DB_ENABLED, SUPABASE_URL, supabaseKeyHeaders } from '../config';
 import { EMPTY_OVERLAY, type Overlay } from './overlay-types';
 import { catalogueVersion } from '../cache/version';
+import { sharedGet, sharedPut } from '../cache/shared';
 
 const RETRY_AFTER_ERROR_MS = 10_000;
 const TIMEOUT_MS = 1500;
@@ -33,6 +34,8 @@ async function rpc<T>(name: string): Promise<T> {
  * The shop's changes now. The version comes from the shared, cached catalogueVersion() (one cheap RPC
  * at most every 30 s per isolate); the whole overlay is fetched only when that version moves.
  * No promise is shared between requests (workerd cancels work that belongs to a finished request).
+ * A fresh isolate first reads the overlay for this version from the location's Cache API (another
+ * isolate stored it; lib/cache/shared.ts), so only one isolate per location calls site_overlay().
  */
 export async function getOverlay(): Promise<Overlay> {
   if (!DB_ENABLED) return EMPTY_OVERLAY;
@@ -40,9 +43,22 @@ export async function getOverlay(): Promise<Overlay> {
   // '' = not configured; 't<n>' = the version RPC has not answered yet: keep what we have
   if (!v || v.startsWith('t') || v === current.version) return current;
   if (v === failedVersion && Date.now() - failedAt < RETRY_AFTER_ERROR_MS) return current;
+  const key = `overlay-${v}`;
+  try {
+    const shared = await sharedGet(key);
+    if (shared) {
+      const ov = JSON.parse(shared) as Overlay;
+      if (ov && Array.isArray(ov.products)) { current = ov; return current; }
+    }
+  } catch { /* bad shared copy: read Supabase */ }
   try {
     const ov = await rpc<Overlay>('site_overlay');
-    if (ov && Array.isArray(ov.products)) current = ov;
+    if (ov && Array.isArray(ov.products)) {
+      current = ov;
+      // Keyed by the version that was asked for (a save in between only makes the copy newer). Awaited:
+      // there is no waitUntil here, and the put is a local cache write of a few KB.
+      await sharedPut(key, JSON.stringify(ov), 86_400);
+    }
   } catch (e) {
     failedVersion = v;
     failedAt = Date.now();
