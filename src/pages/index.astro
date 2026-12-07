@@ -2,7 +2,9 @@
 /**
  * HOME (dark theme). Not search-first: search is the header icon.
  * Order (garv, 7 Dec 2026, after a first-time-visitor review): hero -> how it works (three steps) -> Find parts for
- * your car (make / model picker + car brands) -> Shop by category -> Brands we trust -> Our bestsellers (shelves, components/home/Rail.astro) -> Luxury car parts on
+ * your car (make / model picker + car brands) -> Shop by category -> Our bestsellers -> reviews -> four shop facts ->
+ * Brands we trust -> also at the shop (three tiles) -> luxury + workshops (two slim strips) -> Instagram reels ->
+ * car guides (three) -> Can't find your part. (Shorter home, garv 7 Dec 2026.) Before that: ... -> Brands we trust -> Our bestsellers (shelves, components/home/Rail.astro) -> Luxury car parts on
  * order -> reviews -> four shop facts -> also at the shop -> workshop band (with the brake disc animation) -> Instagram reels
  * -> car guides -> Can't find your part + contact cards.
  * Older order (owner, 1 Dec 2026, "compact the home page"): hero -> Google reviews (compact ticker) ->
@@ -18,11 +20,9 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import FindByCar from '../components/home/FindByCar.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
-import DiscFeature from '../components/home/DiscFeature.astro';
 import GoogleReviews from '../components/home/GoogleReviews.astro';
 import BrandsTrust from '../components/home/BrandsTrust.astro';
 import Rail from '../components/home/Rail.astro';
-import LuxuryBand from '../components/home/LuxuryBand.astro';
 import TrustStrip from '../components/home/TrustStrip.astro';
 import Instagram from '../components/home/Instagram.astro';
 import CategoryArt from '../components/home/CategoryArt.astro';
@@ -30,12 +30,9 @@ import Icon from '../components/IconUse.astro';
 import PartImage from '../components/PartImage.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { waHref } from '../lib/whatsapp';
-import { altPhones, displayPhone, mapsHref, shortAddress, telHref } from '../lib/format';
-import { delivery, services, story } from '../content/shop';
+import { story } from '../content/shop';
 import { googleRating } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
-import ServicePhoto from '../components/services/ServicePhoto.astro';
 import GuidesCarousel from '../components/articles/GuidesCarousel.astro';
 
 const data = getData();
@@ -47,17 +44,12 @@ const [settings, tree, featuredList] = await Promise.all([
   ds.getBestsellers ? ds.getBestsellers(12) : data.getFeatured(12),
 ]);
 const s = settings;
-const alts = altPhones(s);
-const WORKSHOP_MESSAGE = 'Hi Raghav Motors. Parts list for my workshop / my fleet:';
 
 // Accessories and batteries are things the shop sells: surface their REAL categories when they
 // exist (top level or subcategory). Nothing shows if the shop has no such category.
 const flat: CategoryRow[] = tree.flatMap((c) => [c, ...c.children]);
 const findCat = (re: RegExp) => flat.find((c) => re.test(c.slug));
-const accessories = findCat(/accessor/);
 const batteries = findCat(/batter/);
-const svcIcon = (name: string) =>
-  /batter/i.test(name) ? 'battery' : /dent|paint/i.test(name) ? 'paint' : /roadside/i.test(name) ? 'road' : /accessor|care/i.test(name) ? 'care' : 'wrench';
 // every main category, accessories and batteries included (garv, 6 Dec 2026: a full "Shop by category" shelf)
 const cats = tree;
 
@@ -70,18 +62,12 @@ const banner = s.banner_title ? { title: s.banner_title, text: s.banner_text, hr
 // one grid of tiles. Jump start first and lit; the shop's accessory and battery categories are
 // links and stand in for the matching service lines, so nothing is said twice.
 type Tile = { name: string; text: string | null; href: string | null; icon: string; js?: boolean; plain?: boolean };
-const tiles: Tile[] = [{ name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', js: true }];
-// Roadside help sits next to Jump start (owner, 1 Dec 2026: the two road-help tiles side by side on phones).
-const road = services.find((x) => /roadside/i.test(x.name));
-if (road) tiles.push({ name: road.name, text: road.short, href: routes.service(road.slug), icon: 'road', plain: true });
-if (accessories) tiles.push({ name: accessories.name, text: 'Mats, visors, horns, car care.', href: routes.category(accessories.slug), icon: 'care' });
-if (batteries) tiles.push({ name: batteries.name, text: 'Amaron, Exide, Bosch and more, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' });
-for (const x of services) {
-  if (x === road) continue;
-  if (accessories && /accessor/i.test(x.name)) continue;
-  if (batteries && /batter/i.test(x.name)) continue;
-  tiles.push({ name: x.name, text: x.short, href: routes.service(x.slug), icon: svcIcon(x.name), plain: true });
-}
+// garv, 7 Dec 2026 (shorter home): three tiles only. Accessories are in Shop by category; every service is on /services.
+const tiles: Tile[] = [
+  { name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', js: true },
+  ...(batteries ? [{ name: batteries.name, text: 'Amaron, Exide, Bosch and more, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' }] : []),
+  { name: 'Car services', text: 'Servicing, denting and painting, roadside help.', href: routes.services, icon: 'wrench' },
+];
 ---
 <Base
   settings={settings}
@@ -128,7 +114,6 @@ for (const x of services) {
   )}
 
 
-  <BrandsTrust />
 
   {featured.length > 0 && (
     <Rail id="h-feat" title="Our" accent="bestsellers" href={routes.categories} linkText="Browse all parts" per={[1.7, 3, Math.min(5, Math.max(featured.length, 3))]} label="bestsellers">
@@ -147,17 +132,17 @@ for (const x of services) {
     </Rail>
   )}
 
+
   <div class="grv-home"><GoogleReviews variant="compact" large /></div>
 
   <TrustStrip />
+
+  <BrandsTrust />
 
   <section class="svcs cv" data-reveal data-fx-echo aria-labelledby="h-svc">
     <div class="wrap svcs-in">
       <div class="svcs-head" data-parallax="0.06">
         <h2 id="h-svc" class="t-section">Also at the shop<span class="accent">.</span></h2>
-        <p class="svcs-lede">Accessories and batteries, service and repairs, and help on the road when your car won't move.</p>
-        {/* Desktop only (owner, 3 Dec 2026: real photos for the services): fills the space under the lede. */}
-        <ServicePhoto class="svcs-photo" name="workshop-v3" alt="An SUV on a lift in a modern, well-lit workshop" ratio="2 / 1" position="60% 40%" />
       </div>
       <ul class="svc-grid" role="list">
         {tiles.map((t) => {
@@ -168,9 +153,6 @@ for (const x of services) {
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                     {t.icon === 'battery' && <><rect x="3" y="7" width="18" height="13" rx="1" /><path d="M7 7V5h3v2M14 7V5h3v2M7 13.5h3M15.5 12v3M14 13.5h3" /></>}
                     {t.icon === 'wrench' && <path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z" />}
-                    {t.icon === 'paint' && <><path d="M4 4h12v5H4z" /><path d="M16 6.5h3v5h-8.5V14" /><path d="M9.5 14h2v6h-2z" /></>}
-                    {t.icon === 'road' && <><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z" /><path d="M10 10.5l1.5 1.5 3-3" /></>}
-                    {t.icon === 'care' && <><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8z" /></>}
                   </svg>
                 )}
               </span>
@@ -188,24 +170,24 @@ for (const x of services) {
     </div>
   </section>
 
-  <LuxuryBand settings={settings} />
 
-  <section class="band cv" data-band data-fx-panel aria-labelledby="h-band">
-    <div class="wrap band-in">
-      <div class="b-left">
-        <h2 id="h-band" class="b-head" data-band-text>For workshops and garages<span class="accent">.</span></h2>
-        <div class="b-text">
-          <p class="b-sub">Send us your list. We'll pack it and deliver.</p>
-          <p class="b-copy">Part numbers, part names or a photo of your written list. Collect from the shop, or we send it to you.</p>
-        </div>
-        <div class="b-acts">
-          <a class="btn-wa" href={waHref(s.whatsapp, WORKSHOP_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-workshops">WhatsApp your list</a>
-          <a class="link-arrow" href={routes.workshops}>How workshop orders work <Icon name="arrow-right" size={18} /></a>
-        </div>
-      </div>
-      {/* the brake disc animation on the right (garv, 6 Dec 2026: "use the disc brake animation for workshops and garages") */}
-      <div class="b-art"><DiscFeature bare /></div>
-    </div>
+  {/* garv, 7 Dec 2026 (shorter home): luxury cars and workshops as two slim strips, one line and one link each.
+      The detail lives on /request and /workshops. */}
+  <section class="wrap duo" data-reveal aria-label="Luxury cars and workshops">
+    <a class="duo-i" href={`${routes.request}#order`} data-light>
+      <span class="duo-b">
+        <span class="duo-t">Luxury car parts, <span class="hl">on order</span></span>
+        <span class="duo-d">Send your chassis number or your parts list. Collect your parts the next day.</span>
+      </span>
+      <span class="duo-go">Send your list <Icon name="arrow-right" size={18} /></span>
+    </a>
+    <a class="duo-i" href={routes.workshops} data-light>
+      <span class="duo-b">
+        <span class="duo-t">For workshops <span class="hl">and garages</span></span>
+        <span class="duo-d">Send us your list. We'll pack it and deliver.</span>
+      </span>
+      <span class="duo-go">How it works <Icon name="arrow-right" size={18} /></span>
+    </a>
   </section>
 
   <Instagram settings={settings} />
@@ -223,32 +205,6 @@ for (const x of services) {
         <a class="btn-ghost photo-btn" href={`${routes.request}#photos`}><Icon name="camera" size={18} /> Send a photo of your part</a>
       </div>
     </div>
-    <ul class="cc" role="list" aria-label="Contact the shop">
-      <li class="cc-i">
-        <span class="cc-ico" aria-hidden="true"><Icon name="clock" size={22} /></span>
-        <span class="eyebrow">Shop hours</span>
-        <span class="cc-v">{s.hours_text}</span>
-      </li>
-      <li class="cc-i">
-        <span class="cc-ico" aria-hidden="true"><Icon name="phone" size={22} /></span>
-        <span class="eyebrow">Call us</span>
-        <span class="cc-v phones">
-          <a class="mono ph" href={telHref(s.phone)} data-tap="call" data-source="home">{displayPhone(s.phone)}</a>
-          {alts.map((alt) => <a class="mono ph" href={telHref(alt)} data-tap="call" data-source="home">{displayPhone(alt)}</a>)}
-        </span>
-      </li>
-      <li class="cc-i">
-        <span class="cc-ico wa" aria-hidden="true"><Icon name="whatsapp" size={22} /></span>
-        <span class="eyebrow">WhatsApp, 24x7</span>
-        <a class="cc-v cc-link" href={waHref(s.whatsapp, 'Hi Raghav Motors, ')} target="_blank" rel="noopener" data-tap="whatsapp" data-source="home-contact">Message us <Icon name="arrow-up-right" size={16} /></a>
-      </li>
-      <li class="cc-i">
-        <span class="cc-ico" aria-hidden="true"><Icon name="pin" size={22} /></span>
-        <span class="eyebrow">Visit us</span>
-        <a class="cc-v cc-link addr" href={mapsHref(s)} target="_blank" rel="noopener">{shortAddress(s)}</a>
-        <span class="cc-d">{delivery.short}</span>
-      </li>
-    </ul>
   </section>
 </Base>
 
@@ -263,7 +219,7 @@ for (const x of services) {
   main .head-link { display: none; }
   /* below-the-fold sections skip style, layout and paint until they near the screen, so the
      first paint (the hero headline, LCP) does not pay for the whole page */
-  main .svcs.cv, main .band.cv, main .hs.cv { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+  main .svcs.cv, main .hs.cv { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 
   /* ---- banner (shop_settings.banner_*) ---- */
   main .banner { display: block; background: var(--surface-2) var(--grad-raised); border-bottom: var(--rule); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; }
@@ -331,8 +287,6 @@ for (const x of services) {
     border-top: 1px solid var(--accent-line); border-bottom: var(--rule); }
   main .svcs-in { padding-top: 32px; padding-bottom: 32px; display: grid; gap: 24px; }
   main .svcs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  main .svcs-lede { color: var(--text-2); max-width: 36ch; }
-  main .svcs-head > .svcs-photo { display: none; }
   main .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   main .svc-box { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; min-height: 112px;
     background: linear-gradient(180deg, rgba(27, 27, 30, 0.75), rgba(11, 11, 12, 0.6)); border: 1px solid var(--line-strong);
@@ -357,53 +311,35 @@ for (const x of services) {
     main .svc-js a.svc-box:hover .svc-arrow { color: #0b0b0c; }
   }
 
-  /* ---- workshop band: the headline slides sideways on scroll ---- */
-  main .band { background: radial-gradient(70% 90% at 0% 0%, rgba(242, 240, 235, 0.05), transparent 70%), var(--surface-1) var(--grad-band); border-bottom: var(--rule); box-shadow: var(--sheen); overflow: hidden; }
-  main .band-in { padding-top: 32px; padding-bottom: 24px; }
-  main .band .eyebrow { margin-bottom: 16px; }
-  main .b-head { font-weight: 500; font-size: clamp(40px, 11vw, 56px); line-height: 1; letter-spacing: var(--tr-d1); text-wrap: balance; max-width: 14ch; will-change: transform; }
-  main .b-left { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-  /* phones: compact (garv, 6 Dec 2026): headline with a small disc beside it, one line of copy, the buttons */
-  @media (max-width: 767px) {
-    main .band-in { display: grid; grid-template-columns: minmax(0, 1fr) 132px; grid-template-areas: 'head art' 'text text' 'acts acts';
-      column-gap: 8px; row-gap: 14px; align-items: center; padding-top: 28px; padding-bottom: 28px; }
-    main .b-left { display: contents; }
-    main .b-head { grid-area: head; font-size: clamp(30px, 9vw, 38px); }
-    main .b-text { grid-area: text; }
-    main .b-acts { grid-area: acts; gap: 10px 20px; }
-    main .b-copy { display: none; }
-    main .b-sub { font-size: 17px; }
-    main .b-art { grid-area: art; }
-    main .b-art .art { height: 132px; margin-inline: 0; --d: 104px; }
-    main .b-art .tags { display: none; }
+
+  /* ---- luxury cars + workshops: two slim strips (garv, 7 Dec 2026) ---- */
+  main .duo { padding-top: var(--home-gap); display: grid; gap: 8px; }
+  main .duo-i { display: flex; flex-direction: column; gap: 12px; padding: 18px 16px; color: var(--text); text-decoration: none;
+    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); border-left: 2px solid var(--accent); box-shadow: var(--shadow-1);
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+  main .duo-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  main .duo-t { font-stretch: 88%; font-weight: 600; text-transform: uppercase; font-size: 24px; line-height: 1.05; letter-spacing: -0.3px; }
+  main .duo-d { font-size: 15px; line-height: 1.4; color: var(--text-2); }
+  main .duo-go { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  main .duo-go svg { transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) {
+    main .duo-i:hover { color: var(--text); border-color: var(--accent-line); border-left-color: var(--accent); box-shadow: var(--shadow-2); }
+    main .duo-i:hover .duo-go svg { transform: translateX(3px); }
   }
-  main .b-text { display: flex; flex-direction: column; gap: 8px; }
-  main .b-sub { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--text); max-width: 30ch; }
-  main .b-copy { max-width: 34ch; color: var(--text-2); }
+  @media (min-width: 900px) {
+    main .duo { grid-template-columns: 1fr 1fr; gap: 12px; }
+    main .duo-i { padding: 26px 28px; gap: 18px; justify-content: space-between; }
+    main .duo-t { font-size: 30px; }
+    main .duo-d { font-size: 16px; }
+  }
 
-  main .b-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-
-  /* ---- Can't find your part + four contact cards (garv, 6 Dec 2026, after autodecode.in's contact row) ---- */
+  /* ---- Can't find your part (the four contact cards were dropped on 7 Dec 2026: the footer has hours, phones and address) ---- */
   main .ask { display: grid; gap: 18px; padding: 24px 20px 26px; border: 1px solid var(--line); border-top: 2px solid var(--accent);
     background: var(--lit), var(--surface-1) var(--grad-panel);
     box-shadow: var(--shadow-1), 0 -12px 30px -18px rgba(212, 245, 66, 0.35); }
   main .lede { margin-top: 10px; color: var(--text-2); max-width: 44ch; }
   main .ask-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
   main .photo-btn { gap: 8px; }
-  main .cc { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  main .cc-i { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 16px 14px 18px;
-    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
-  main .cc-ico { width: 40px; height: 40px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center;
-    background: var(--accent); color: var(--accent-ink); }
-  main .cc-ico.wa { background: var(--wa, #25d366); color: #0b0b0c; }
-  main .cc-v { font-size: 15px; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
-  main .cc-d { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
-  main .cc-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); text-decoration: underline;
-    text-decoration-color: var(--line-strong); text-underline-offset: 4px; color: var(--text); }
-  main .cc-link.addr { display: inline; min-height: 0; }
-  @media (hover: hover) { main .cc-link:hover { color: var(--text); text-decoration-color: var(--accent); } }
-  main .phones { display: flex; flex-direction: column; }
-  main .ph { font-size: var(--t-small); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
   main .hs.last { padding-bottom: 8px; }
 
   /* ---- 768 and up ---- */
@@ -411,34 +347,18 @@ for (const x of services) {
     main { --home-gap: 80px; }
     main .cname { font-size: 16px; }
 
-    main .svcs-in { padding-top: 64px; padding-bottom: 64px; gap: 32px; }
-    main .svcs-lede { font-size: var(--t-lede); }
+    main .svcs-in { padding-top: 48px; padding-bottom: 48px; gap: 28px; }
     main .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     main .svc:last-child:nth-child(odd) { grid-column: auto; }
-    /* desktop: the three links (jump start, accessories, batteries) on top, the plain services below */
-    main .svc-plain { order: 1; }
-    main .svc-box { padding: 18px; min-height: 148px; }
+    main .svc-box { padding: 18px; min-height: 128px; }
     main .svc-name { font-size: 18px; }
 
-    main .band-in { padding-top: 72px; padding-bottom: 72px; }
-    main .band-in { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: center; }
-    main .b-left { gap: 24px; }
-    main .b-head { font-size: clamp(48px, 6vw, 84px); max-width: 12ch; }
-    main .b-art { margin-top: 0; }
-    main .b-copy { font-size: var(--t-lede); }
-    main .b-sub { font-size: 24px; }
 
     main .lede { font-size: var(--t-lede); }
   }
   @media (min-width: 1024px) {
-    main .svcs-in { padding-top: 72px; padding-bottom: 72px; grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; }
-    /* The photo fills the space under the lede, so its foot lines up with the last tile row. */
-    main .svcs-in { align-items: stretch; }
-    main .svcs-head > .sphoto.svcs-photo { display: block; width: 100%; flex: 1 1 0; min-height: 120px; aspect-ratio: auto; margin-top: 12px; }
+    main .svcs-in { padding-top: 56px; padding-bottom: 56px; grid-template-columns: 3fr 9fr; gap: 48px; align-items: center; }
     main .ask { grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: 32px 40px; }
-    main .cc { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    main .cc-i { padding: 22px 22px 24px; }
-    main .cc-v { font-size: 16px; }
   }
 
 </style>
