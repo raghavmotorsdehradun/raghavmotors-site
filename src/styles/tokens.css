@@ -231,6 +231,11 @@
     --t-sub: 24px;   --tr-sub: -0.4px;
   }
 }
+/* wide screens (1600px and up, e.g. 1920 x 1080 monitors): the content column grows so the pages
+   don't sit in a narrow strip between two wide empty margins */
+@media (min-width: 1600px) {
+  :root { --max-w: 1400px; --gutter: 64px; }
+}
 
 /*
  * ADMIN stays a LIGHT, dense working tool (decision in docs/frontend-packages-r2.md, package D):
