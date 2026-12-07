@@ -108,12 +108,18 @@ def _engines(v: str | None) -> str | None:
     return ", ".join(out) or None
 
 
-def _pieces(v: str | None) -> str | None:
+def _pieces(v: str | None, sub: str | None = None) -> str | None:
     if not v:
         return None
     s = v.lower()
-    if s.startswith("set") or "pair" in s or "2" in s:
+    m = re.search(r"\b(?:set|pack) of (\d+)", s)
+    if m:
+        return "Single" if m.group(1) == "1" else f"Set of {m.group(1)}"
+    if "pair" in s or re.search(r"\b2\b", s) or "driver + passenger" in s:
         return "Set of 2"
+    if s.startswith("set"):
+        # a wiper or horn "set" is a pair; a spark plug "set" does not say how many (QA 2026-12-07)
+        return "Set" if sub == "Spark Plugs" else "Set of 2"
     if s.startswith("single"):
         return "Single"
     return None
@@ -200,7 +206,7 @@ def site_specs(p: dict, sub: str, option_name: str | None) -> dict:
     put("current", s.get("current"))
     if sub != "Car Batteries":
         put("voltage", _unit(s.get("voltage") or s.get("nominal_voltage") or s.get("voltage_current"), "V"))
-    put("pieces", _pieces(s.get("pieces") or s.get("set_or_single") or (s.get("pack_size") if brand == "Bosch" and sub in ("Horns", "Wiper Blades", "Spark Plugs") else None)))
+    put("pieces", _pieces(s.get("pieces") or s.get("set_or_single") or (s.get("pack_size") if brand == "Bosch" and sub in ("Horns", "Wiper Blades", "Spark Plugs") else None), sub))
 
     # wipers
     size_in = s.get("size_inches") or s.get("length")
@@ -229,6 +235,24 @@ def site_specs(p: dict, sub: str, option_name: str | None) -> dict:
     put("position", _cap(pos.lower()) if pos else None)
     if s.get("damper_type"):
         put("damper", _cap(s["damper_type"]) + (" filled" if s["damper_type"].lower() == "gas" else ""))
+    # round 7 (QA): the maker's own printed words for brakes, suspension and filters
+    if s.get("model_version") and not s.get("version"):
+        put("version", _cap(s["model_version"]))
+    put("strut_type", _cap(s.get("strut_type")))
+    put("kit_type", _cap(s.get("kit_type")))
+    put("bearing", _cap(s.get("bearing")))
+    put("material", _cap(s.get("material")))
+    put("pad_type", _cap(s.get("pad_type")))
+    put("friction_material", _cap(s.get("friction_material")))
+    put("wear_indicator", _cap(s.get("wear_indicator")))
+    put("abs", _cap(s.get("abs")))
+    put("booster_size", s.get("booster_size"))
+    put("gas_spring_type", _cap(s.get("gas_spring_type")))
+    put("fitted_to", _cap(s.get("fitted_to")))
+    put("steering", _cap(s.get("steering")))
+    if sub.endswith("Filters"):
+        put("filter_design", _cap(s.get("filter_design")))
+        put("media", _cap(s.get("media")))
     for k, lab in (("width_mm", "width"), ("height_mm", "height"), ("thickness_mm", "thickness")):
         if s.get(k):
             put(lab, _unit(s[k], "mm"))

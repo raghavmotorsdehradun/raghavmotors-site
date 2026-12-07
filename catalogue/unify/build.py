@@ -735,9 +735,24 @@ def run() -> dict:
             split = [[i] for i in its]
         elif k[0] == "side" and len(its) > 2:
             # several lefts/rights that differ only by part number: pair them in order
+            # pair by part-number stem (the L/R or LH/RH letter removed), not by listing order (QA 2026-12-07)
+            def stem(i):
+                pk = re.sub(r"[^A-Z0-9]", "", str(i["p"].get("part_number") or i["p"]["key"]).upper())
+                return re.sub(r"(LH|RH|L|R)$", "", pk)
             ls = [i for i in its if i["label"] == "Left"]
             rs = [i for i in its if i["label"] == "Right"]
-            split = [[a, b] for a, b in zip(ls, rs)] + [[x] for x in ls[len(rs):] + rs[len(ls):]]
+            split, used_r = [], set()
+            for a in ls:
+                mate = next((r_ for r_ in rs if id(r_) not in used_r and stem(r_) == stem(a)), None)
+                if mate is not None:
+                    used_r.add(id(mate)); split.append([a, mate])
+                else:
+                    split.append([a])
+            # whatever has no stem mate pairs in listing order, as before
+            lone_l = [g_[0] for g_ in split if len(g_) == 1]
+            lone_r = [r_ for r_ in rs if id(r_) not in used_r]
+            split = [g_ for g_ in split if len(g_) == 2] + [[a, b] for a, b in zip(lone_l, lone_r)] + \
+                [[x] for x in lone_l[len(lone_r):] + lone_r[len(lone_l):]]
             for g in split:
                 if len(g) == 1:
                     g[0]["name"] = f"{g[0]['name']}, {g[0]['label']}"
@@ -820,6 +835,7 @@ def run() -> dict:
                 "fit_note": FIT_NOTE.get(first["sub"]) if not fits else None,
                 "image_urls": (p.get("image_urls") or [])[:3],
                 "sources": sorted({s["source"] for s in p.get("sources") or []}),
+                "_raw": [n for i in g for n in (i["p"].get("name_raw") or [])],   # maker's own wording, for tell_apart
             })
 
     # ---------------------------------------------------------------- no two products with the same name
@@ -840,8 +856,10 @@ def run() -> dict:
     # ---------------------------------------------------------------- look-alikes get a telling spec; then slugs
     # slugs come from the title before the telling spec is added, so links stay put when specs are filled in later
     base_names = {id(pr): pr["name"] for pr in products}
-    alike = review.tell_apart(products)
+    alike = review.tell_apart(products, cars)
     review.report(alike, OUT / "look-alikes.md")
+    for pr in products:
+        pr.pop("_raw", None)
     for pr in products:
         nm = base_names[id(pr)]
         slug = slugify(nm if pr.pop("_grp") or not pr["part_number"] else f"{nm} {pr['part_number']}")
