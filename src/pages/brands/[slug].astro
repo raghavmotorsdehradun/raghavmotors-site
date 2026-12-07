@@ -16,7 +16,7 @@ import { waHref } from '../../lib/whatsapp';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import { clip } from '../../components/seo/meta';
 import { PAGE_SIZE, pageNumber, pageOverflow, withQuery, withoutTrailingSlash } from '../../components/catalogue/lib';
-import { brandPath, brandsPath, joinNames } from '../../components/brand/lib';
+import { joinNames } from '../../components/brand/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -26,7 +26,7 @@ const [settings, brands, tree] = await Promise.all([data.getSettings(), data.get
 const brand = brands.find((b) => b.slug === Astro.params.slug);
 if (!brand) return Astro.rewrite('/404');
 
-const here = brandPath(brand.slug);
+const here = routes.brand(brand.slug);
 const facets = await data.getFacets({ q: '', brandIds: [brand.id] });
 const tops = tree.filter((c) => (facets.tops[c.id] ?? 0) > 0).sort((a, b) => (facets.tops[b.id] ?? 0) - (facets.tops[a.id] ?? 0));
 const catSlug = sp.get('category');
@@ -61,13 +61,13 @@ const tabs = [
   { label: 'All', href: here, active: !chosen },
   ...tops.map((c) => ({ label: c.name, href: withQuery(here, { category: c.slug }), active: chosen?.id === c.id || chosen?.parent_id === c.id })),
 ];
-const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands', href: brandsPath }, { label: brand.name }];
+const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands', href: routes.brands }, { label: brand.name }];
 const waText = `Hi Raghav Motors, I'm looking for ${brand.name}${chosen ? ' ' + chosen.name.toLowerCase() : ''}.\nMy car (make, model, year):`;
 const countText = total !== null ? `${fmt(total)} ${total === 1 ? 'part' : 'parts'}` : null;
 const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
 ---
 <Base settings={settings} title={title} description={desc} noindex={extra} path={canonical}
-  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: brandsPath }, { name: brand.name, path: here }])]}>
+  jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: routes.brands }, { name: brand.name, path: here }])]}>
   <PageBand title={brand.name} crumbs={crumbs} text={intro} />
   <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>
   {tops.length > 1 && <div class="wrap tabs"><Chips chips={tabs} label={`${brand.name} categories`} /></div>}

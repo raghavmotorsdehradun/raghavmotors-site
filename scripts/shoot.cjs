@@ -10,7 +10,7 @@
 const { chromium } = require(process.env.PW);
 const BASE = process.env.BASE || 'http://127.0.0.1:4400';
 const OUT = process.env.OUT || 'docs/screenshots';
-const pages = (process.env.PAGES || '/,/dev/kit').split(',');
+const pages = (process.env.PAGES || '/').split(',');
 const sizes = [[360, 800], [1440, 900]];
 (async () => {
   const browser = await chromium.launch();

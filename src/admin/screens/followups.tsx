@@ -24,10 +24,6 @@ export function FollowTag({ day, closed }: { day: string | null | undefined; clo
   return <span class={'fu-tag' + (late > 0 ? ' is-late' : late === 0 ? ' is-today' : '')}>{text}</span>;
 }
 
-export async function followUpsCount(): Promise<number> {
-  return (await leadsApi().followUps()).length;
-}
-
 /** Home section "Follow up today": due and overdue leads. Renders nothing when there are none (or it cannot load). */
 export function FollowUpsCard() {
   const [rows, setRows] = useState<LeadRow[] | null>(null);

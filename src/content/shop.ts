@@ -26,7 +26,7 @@ export const story = {
 export const delivery = {
   local: 'Dehradun',
   localText: 'Delivered across Dehradun.',
-  sentTo: ['Mussoorie', 'Doiwala', 'Haridwar', 'Uttarkashi', 'Pauri Garhwal'],
+  sentTo: ['Mussoorie', 'Doiwala', 'Haridwar', 'Rishikesh', 'Uttarkashi', 'Pauri Garhwal'],
   otherText: 'Other places on request.',
   /** One line for the home page (owner, review 3: don't list the towns there). */
   short: 'Across Dehradun, and further on request.',
@@ -58,6 +58,8 @@ export const jumpStart = {
   availability: '24x7',
   coverage: 'All of Dehradun',
   price: 'Starts at ₹600',
+  /** garv, 7 Dec 2026: the jump-start team can test the battery and fit a new one on the spot. */
+  battery: 'Battery test and fitting',
 } as const;
 
 /**

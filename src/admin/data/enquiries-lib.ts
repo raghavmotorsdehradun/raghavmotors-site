@@ -249,14 +249,6 @@ export function dayShort(day: string): string {
   return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(new Date(day + 'T00:00:00Z'));
 }
 
-/** "Follow up 5 Dec", "Follow up today", "Follow up tomorrow". */
-export function followText(day: string): string {
-  const late = daysLate(day);
-  if (late === 0) return 'Follow up today';
-  if (late === -1) return 'Follow up tomorrow';
-  return `Follow up ${dayShort(day)}`;
-}
-
 /** "2 days late", "1 day late", or '' when due today or later. */
 export const lateText = (day: string) => { const n = daysLate(day); return n > 0 ? `${n} ${n === 1 ? 'day' : 'days'} late` : ''; };
 

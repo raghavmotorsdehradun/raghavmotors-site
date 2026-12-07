@@ -32,8 +32,6 @@ let widgetId: string | null = null;
 let token: { value: string; at: number } | null = null;
 let waiters: Array<(t: string | null) => void> = [];
 
-export const turnstileConfigured = (): boolean => SITE_KEY.length > 0;
-
 const fresh = () => (token && Date.now() - token.at < MAX_AGE_MS ? token.value : null);
 
 function settle(t: string | null) {

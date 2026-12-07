@@ -198,7 +198,3 @@ export function runChecks(d: Draft, cat: AdminCatalogue, selfId: string | null):
   if (siteName(d.brand, d.name).length > SITE_NAME_MAX) warnings.push({ id: 'long', text: `The name is long. The site shows only the first ${SITE_NAME_MAX} characters.` });
   return { errors, warnings };
 }
-
-export function sameSet(a: string[], b: string[]) {
-  return a.length === b.length && a.every((x, i) => x === b[i]);
-}

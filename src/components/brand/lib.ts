@@ -1,9 +1,6 @@
-/** Brand page helpers. routes.brands / routes.brand live in src/lib/routes.ts (lead-owned); these mirror them until merged. */
+/** Brand page helpers (grouping and counting). Brand URLs come from routes.brands / routes.brand in src/lib/routes.ts. */
 import type { BrandRow, CategoryNode, DataSource } from '../../lib/data/types';
-
 import { routes } from '../../lib/routes';
-export const brandsPath = routes.brands;
-export const brandPath = routes.brand;
 
 /** Brands with at least one product, with their part count, in the order of the brand list. */
 export async function brandsWithParts(data: DataSource, brands: BrandRow[]): Promise<{ brand: BrandRow; count: number }[]> {
@@ -55,7 +52,7 @@ export async function brandGroups(data: DataSource, tree: CategoryNode[], list: 
       const types = f ? cat.children.filter((k) => (f.types[k.id] ?? 0) > 0).sort((a, b) => (f.types[b.id] ?? 0) - (f.types[a.id] ?? 0)).map((k) => k.name) : cat.children.map((k) => k.name);
       // A brand with parts in one category only: its own page already is that view.
       const only = Object.values(tops).filter((n) => n > 0).length <= 1;
-      return { brand, count: tops[cat.id] ?? 0, types, href: only ? brandPath(brand.slug) : `${brandPath(brand.slug)}?category=${encodeURIComponent(cat.slug)}` };
+      return { brand, count: tops[cat.id] ?? 0, types, href: only ? routes.brand(brand.slug) : `${routes.brand(brand.slug)}?category=${encodeURIComponent(cat.slug)}` };
     }));
     brands.sort((a, b) => b.count - a.count);
     groups.push({ cat, brands, count: brands.reduce((s, b) => s + b.count, 0) });

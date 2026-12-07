@@ -56,11 +56,11 @@ Supabase: Postgres + Auth + Storage. Schema in supabase/migrations. Photos serve
 | `supabase/` | Migrations, seed, SQL tests, setup | [supabase/llm.md](supabase/llm.md) |
 | `workers/weekly-job/` | Separate Cloudflare cron Worker (weekly housekeeping), not deployed yet | [workers/llm.md](workers/llm.md) |
 | `scripts/` | Dev tools: asset budget check, font subsetting, OG image, local backend, article and drawing generators | [scripts/llm.md](scripts/llm.md) |
-| `docs/` | Design notes, data contract, backend setup, caching, security, go-to-market | [docs/llm.md](docs/llm.md) |
+| `docs/` | Design notes, data contract, backend setup, caching, security, SEO launch, go-to-market and growth plan, print designs | [docs/llm.md](docs/llm.md) |
 
 ## Commands
 - `npm install` then `npm run dev`: local site. With no `.env` it runs without Supabase (catalogue from the bundled JSON, admin in demo mode, nothing saved).
-- `npm run build`: production build, then `scripts/check-assets.mjs` checks free-plan limits (20,000 static files, 3 MB gzipped Worker).
+- `npm run build`: production build, then `scripts/check-assets.mjs` checks free-plan limits (20,000 static files, 25 MiB per file, 64 MiB Worker, catalogue load time) and warns about public folders with no cache rule.
 - `npx astro check`: type check. Must stay at 0 errors and 0 warnings.
 - `npm run preview`: the built Worker in local wrangler on port 4321.
 - `node --experimental-strip-types scripts/test-overlay.mjs`: tests for the overlay merge on the real catalogue.

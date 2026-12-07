@@ -22,7 +22,7 @@ import { routes } from '../../lib/routes';
 import { breadcrumbSchema, brandListSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
 import { brandLogoFor, brandRank } from '../../content/brands';
-import { brandGroups, brandPath, brandsPath, brandsWithParts, joinNames } from '../../components/brand/lib';
+import { brandGroups, brandsWithParts, joinNames } from '../../components/brand/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -44,12 +44,12 @@ const description = list.length
   ? `${list.length} car part brands at Raghav Motors, Rajpur Road, Dehradun: ${joinNames(biggest)} and more, from budget to premium. See each brand's parts and the cars they fit.`
   : 'Car part brands at Raghav Motors, Rajpur Road, Dehradun.';
 ---
-<Base settings={settings} title={title} path={brandsPath} description={description}
+<Base settings={settings} title={title} path={routes.brands} description={description}
   jsonLd={[
-    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: brandsPath }]),
-    brandListSchema('Car part brands at Raghav Motors', brandsPath, az.map(({ brand }) => {
+    breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: routes.brands }]),
+    brandListSchema('Car part brands at Raghav Motors', routes.brands, az.map(({ brand }) => {
       const logo = brandLogoFor(brand.slug);
-      return { name: brand.name, path: brandPath(brand.slug), logo: logo ? `/brands/${logo.file}.webp` : null };
+      return { name: brand.name, path: routes.brand(brand.slug), logo: logo ? `/brands/${logo.file}.webp` : null };
     })),
   ]}>
   <PageBand title="Brands we stock" eyebrow={list.length ? `${list.length} brands` : undefined}
@@ -111,7 +111,7 @@ const description = list.length
     <section class="wrap az" aria-labelledby="h-az">
       <h2 id="h-az" class="t-sub">All brands, A to Z</h2>
       <ul role="list">
-        {az.map(({ brand, count }) => <li><a href={brandPath(brand.slug)}><span>{brand.name}</span><span class="n">{fmt(count)}</span></a></li>)}
+        {az.map(({ brand, count }) => <li><a href={routes.brand(brand.slug)}><span>{brand.name}</span><span class="n">{fmt(count)}</span></a></li>)}
       </ul>
     </section>
   )}

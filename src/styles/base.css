@@ -220,9 +220,7 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1
     scroll-behavior: auto !important;
   }
 }
-.sample-notice + .site-footer { margin-top: 0 !important; }
 body.no-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
-html:has(body.admin) { background: #ffffff; color-scheme: light; }
 
 /* ---- depth utilities (tokens in tokens.css). Add to any panel instead of writing one-off shadows. ---- */
 .panel { background: var(--surface-1) var(--grad-panel); box-shadow: var(--shadow-1); }

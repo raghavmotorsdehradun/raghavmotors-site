@@ -301,7 +301,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .fl-1 { top: 12px; opacity: 0.75; }
   .fl-2 { top: 30px; opacity: 0.45; }
   .fl-3 { top: 62px; opacity: 0.26; }
-  .hero :global(.hero-band) { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--g) + 62px); }
 
   .plate { position: absolute; left: var(--pl); width: var(--pw); top: calc(var(--pw) / -2); aspect-ratio: 320 / 166; }
   .bp, .car, .car-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -415,8 +414,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
      little higher and smaller to stay clear of them */
   @media (max-width: 374px) {
     .hero { --t-hero: 37px; --pw: 94vw; --pl: 3vw; --g: max(calc(var(--header-h) + 366px), 60%); }
-    .hero :global(.hero-band) { top: calc(var(--g) + 46px); }
-    .hero :global(.hero-band .mq-item) { font-size: 34px; letter-spacing: -1.2px; }
   }
   /* Lights on: the decorative layers fade in just after the first paint, so the headline (the LCP
      element) is painted on its own first and never waits for the drawing. Fill mode is backwards
@@ -426,7 +423,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .light, .grain { animation: lights-on 0.9s ease-out 0.05s backwards; }
   .floor { animation: lights-on 0.9s ease-out 1.35s backwards; }
   .stage { animation: lights-on 0.4s ease-out 0.1s backwards; }
-  .hero :global(.hero-band) { animation: lights-on 1s ease-out 1.6s backwards; }
   /* hidden (not painted at all) until the delay ends, then a plain fade */
   @keyframes lights-on { 0% { visibility: hidden; opacity: 0; } 1% { visibility: visible; opacity: 0; } }
 
@@ -444,7 +440,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   }
   /* very short phones: drop the band so the floor never runs under the buttons */
   @media (max-width: 767px) and (max-height: 700px) {
-    .hero :global(.hero-band) { display: none; }
     /* the car a little smaller and lower, so its call-outs clear "Shop by car" above it while
        the wheels stay above the call bar (360 x 640) */
     .hero { --pw: 80vw; --pl: 10vw; --g: max(calc(var(--header-h) + 440px), calc(100svh - var(--bar-h) - 12px)); }
@@ -479,7 +474,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .lab a { font-size: 15px; }
     .floor { height: 200px; }
     .fl-1 { top: 16px; } .fl-2 { top: 40px; } .fl-3 { top: 84px; }
-    .hero :global(.hero-band) { top: calc(var(--g) + 60px); }
   }
   /* Tablets (768 to 1023): the copy and the car do not fit side by side, so the car stands BELOW the
      words, centred, like on phones (it used to overlap the paragraph and the buttons). The ground sits
@@ -520,7 +514,6 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .acts.desk { margin-top: 16px; }
     .hours.desk { display: none; }
     .season.desk { display: none; }
-    .hero :global(.hero-band) { display: none; }
   }
   /* small laptops and landscape tablets: keep the copy clear of the car */
   @media (min-width: 1024px) and (max-width: 1199px) {
@@ -585,7 +578,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   @media (prefers-reduced-motion: reduce) {
     .t-hero, .eyebrow, .proof, .acts, .hours, .season { animation: none; }
     :global(.site-header[data-mode='hero']), :global(body:has([data-hero]) .contact-bar) { animation: none; }
-    .light, .grain, .floor, .stage, .hero :global(.hero-band) { animation: none; }
+    .light, .grain, .floor, .stage { animation: none; }
     .ln { stroke-dashoffset: 0; opacity: 1; animation: none; }
     .ld { stroke-dashoffset: 0; opacity: 1; animation: none; stroke: rgba(212, 245, 66, 0.7); }
     .aux, .dot, .lab { animation: none; opacity: 1; }

@@ -13,7 +13,6 @@
  *            frame before its roof could reach the header
  *   floor    three hairlines stream left at 0.9x / 1.6x / 2.6x the scroll
  *   (no grid: removed with the option A refresh)
- *   band     the category band (Marquee) fades out in the last 90px before the header
  *   words    lift at -0.18x and are faded out by the time the headline would reach the header
  * RANGE (DiscFeature.astro): a 3D brake assembly. Exploded parts close up along the axle as the
  *   block reaches the middle of the screen (disc spinning), then the pads clamp, the friction ring
@@ -46,8 +45,6 @@ if (hero) {
   }));
   const K = 0.18;
   const h1 = q('h1', hero);
-  const bandEl = q('.hero-band', hero);
-  let bandOut = 1e9; // scroll y at which the band reaches the header
   let release = 300; // scroll y by which the call-outs are gone
   let gone = 600;    // scroll y by which the car has left (before its roof reaches the header)
   let words = 300;   // scroll y by which the words have faded (headline clear of the header)
@@ -70,7 +67,6 @@ if (hero) {
     }
     if (labelsEl) { labelsEl.style.opacity = fade; labelsEl.style.transform = `translate3d(0,${f1(rel * -12)}px,0)`; }
     if (bp) bp.style.opacity = f3(1 - bpOut);
-    if (bandEl) bandEl.style.opacity = f3(1 - prog(y, bandOut - 90, bandOut));
     if (car) car.style.transform = `translate3d(${f1(drive * drive * vw * 1.05)}px,0,0)`;
     for (const f of fls) f.el.style.transform = `translate3d(${f1(-((y * f.v) % 120))}px,0,0)`;
     if (copy) {
@@ -96,8 +92,6 @@ if (hero) {
     // copy moves up at 0.18x: its headline's last line clears the header at (bottom - head) / 1.18
     const hb = h1 ? h1.getBoundingClientRect().bottom + window.scrollY * 1.18 : 0;
     words = Math.max(160, (hb - head) / 1.18);
-    // the band scrolls with the page: gone by the time it reaches the header
-    bandOut = bandEl ? bandEl.getBoundingClientRect().top + window.scrollY - head : 1e9;
   });
 }
 

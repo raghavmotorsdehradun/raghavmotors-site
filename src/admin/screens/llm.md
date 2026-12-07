@@ -9,13 +9,13 @@ One file per admin screen, mounted by `admin/App.tsx` from the hash route. Each 
 - `Categories.tsx`: `CategoriesScreen` add, rename, hide, reorder, remove (shop-made and empty only) for categories and subcategories.
 - `Featured.tsx`: `FeaturedScreen` (route `#/bestsellers`). Orders the home page "Our bestsellers" row (max 12). With nothing saved it starts from `lib/data/bestsellers.json`.
 - `Leads.tsx`: `LeadsScreen` and `LeadDetail`, plus `newLeadsCount()` for the tab badge. Two views: People (one row per person, CSV export) and Enquiries (one row per ask); filters, follow-up date, notes, status, WhatsApp reply with saved replies, photo view, delete. Uses `data/enquiries-api.ts`. Styles `leads.css`.
-- `followups.tsx`: `FollowTag`, `followUpsCount()`, `FollowUpsCard` (Home card of leads due today or late).
+- `followups.tsx`: `FollowTag`, `FollowUpsCard` (Home card of leads due today or late).
 - `Asked.tsx`: `AskedScreen` most asked products and part requests (30/90 days or all); exports `sinceOfSpan`, `shortName`.
 - `PhotoQueue.tsx`: `PhotoQueueScreen`, `buildQueue`, `photoQueueCount`. Products without own photo, most asked first; take or pick a photo, prepare it with `photos/pipeline.ts`, upload as cover.
 - `Replies.tsx`: `RepliesScreen` saved WhatsApp replies with `{name}` and `{part}` placeholders.
 - `LowStock.tsx`: `LowStockScreen`, `lowStockCount(cat)` products at or below their "running low at" number.
 - `History.tsx`: `HistoryScreen`, paged change log. `Deleted.tsx`: `DeletedScreen`, recently deleted (30 days) with restore. `More.tsx`: `MoreScreen`, menu of the rest plus sign out.
-- `common.tsx`: `PageHead`, `readQuery`, `writeQuery`, `errText`, `useBusy`, `useTitle`.
+- `common.tsx`: `PageHead`, `readQuery`, `writeQuery`, `errText`, `useTitle`.
 - `leads.css`, `extra.css`: styles for Leads and for follow-ups, replies, most asked and the photo queue. Tokens only (`src/styles/tokens.css`). WhatsApp green only on WhatsApp actions.
 
 ## How it fits together
