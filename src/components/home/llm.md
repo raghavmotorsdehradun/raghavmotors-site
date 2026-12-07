@@ -1,0 +1,23 @@
+# src/components/home
+
+Sections of the home page (`src/pages/index.astro`) plus the geometry used by the hero and the brake assembly. Motion for the hero and disc is in `src/scripts/home-motion.ts`.
+
+## Files
+- `Hero.astro`: hero where the logo car drives in and, on scroll, drives off; real category call-outs, scan line, floor lines, words. Props: `settings`, `tree: CategoryNode[]`. Marked `[data-hero]` (header tone switch); hooks `data-car`, `data-bp`, `data-fl`, `data-lab`, `data-labels`, `data-hero-copy`, `data-open-now`. Uses `car-geometry.ts`, `content/shop.ts`, `content/reviews.ts`. Inline script gets `shopHours` via `define:vars`. Used by: pages/index.
+- `car-geometry.ts`: logo car data. Exports `CAR_LINES` (centrelines), `SPANNER`, `KNOCKOUT` (path strings), `REAR_WHEEL`, `FRONT_WHEEL`. Exported from the logo build, do not hand edit.
+- `DiscFeature.astro`: "range" block with the 3D CSS brake assembly. Props: `names?`, `bare?` (assembly only, for the workshop band). Hooks `data-df*`, `data-ly`, `data-spin`, `data-tag`, `data-parallax`. Uses `brake-geometry.ts`, `DiscArt`, `content/brands.ts`. Used by: pages/index.
+- `DiscArt.astro`: static hero brake disc SVG (holes computed at build). Props: `uid?`. Used by: DiscFeature.
+- `brake-geometry.ts`: geometry shared by DiscFeature (static frame) and `scripts/home-motion.ts` (scroll). Exports `PERSP`, `LAYERS`, `LayerName`, `CLAMP`, `layerZ(name, e, c)`, `tilt(e)`, `TAGS`, `project(x,y,z,rx,ry)`, `STATIC_E`. All lengths are fractions of disc diameter.
+- `Rail.astro`: one sideways scroll-snap shelf with a heading (last words in lime), View all link and prev/next buttons. Props: `id`, `title`, `accent?`, `lede?`, `href?`, `linkText?`, `per?: [n,n,n]`, `label?`, `class?`, `attrs?`, `external?`. Loads `scripts/rail.ts`. Used by: BrandsTrust, Instagram, FindByCar, pages/index.
+- `FindByCar.astro`: "Shop by car brand" shelf with Make/Model/Show parts form (`data-fbc-*`, `data-find-car`). Loads `scripts/find-by-car.ts`. Uses `content/make-logos.ts`. Used by: pages/index.
+- `BrandsTrust.astro`: "Brands we trust" logo tiles from `content/brands.ts`; tile links to a brand page when the catalogue has one. Used by: pages/index.
+- `Instagram.astro`: shelf of reel cover frames from `content/instagram.ts`. Props: `settings`. Self-hosted covers, no embed. Used by: pages/index.
+- `GoogleReviews.astro`: Google reviews band with a looping ticker. Props: `variant?: 'band'|'compact'`, `large?`. Data from `content/reviews.ts`. Loads `scripts/reviews-row.ts`. Used by: pages/index, pages/contact.
+- `LuxuryBand.astro`: "luxury car parts on order" band. Props: `settings`. Used by: pages/index.
+- `TrustStrip.astro`: four plain facts in one ruled strip. Used by: pages/index, pages/part/[slug].
+- `CategoryArt.astro`: category drawing from `public/cat-art/` via `src/lib/category-art.ts`. Props: `slug`, `parent?`, `size=96`, `class?`. Used by: ArticlesHeader, catalogue/PickGrid, pages/index, articles pages.
+
+## Gotchas and rules
+- Facts shown here come only from `content/shop.ts`, `content/reviews.ts` and the data layer. Never invent numbers or claims.
+- Scroll effects: transform/opacity only, nothing under `prefers-reduced-motion`; hero static frame must still read well without JS.
+- `reveal.ts` skips `[data-hero]`, `[data-df]`, `[data-band]`, `[data-feat]`, dialogs and `[data-no-reveal]`.

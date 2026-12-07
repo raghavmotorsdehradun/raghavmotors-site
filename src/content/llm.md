@@ -1,0 +1,24 @@
+# src/content
+
+Typed content modules (real shop copy and facts) plus the article Markdown. Pages and components import from here instead of retyping facts. Anything not confirmed by the owner stays out.
+
+## Files
+- `shop.ts`: owner-confirmed facts. Exports `story` (short/long/timeline/range titles), `delivery` (local, `sentTo` places), `deliveryLine`, `rangeLine`, `services` (service list), `jumpStart`, `extraPhones`, `shopHours` (open 10, close 20). Used by: Footer, ArticlesFooter, Hero, DiscFeature, schema.ts, seo-copy, service-copy, `lib/format.ts`, `lib/seo/sitemap.ts`, pages jump-start, contact, llms.txt.
+- `reviews.ts`: real Google rating (`googleRating`), Justdial (`justdial`), `writeReview` links, `ReviewExcerpt`/`ReviewTopic`, `reviewExcerpts`, `justdialExcerpts`, `mixedReviews` (interleaved order for the ticker), `ratingLine`. Never invent or reword reviews; no aggregateRating in JSON-LD. Used by: Footer, RatingSummary, Hero, GoogleReviews, schema.ts, pages review, contact, workshops, index, llms.txt.
+- `brands.ts`: `BrandLogo` list `brandLogos` (file `public/brands/<slug>.webp`, `aspect`, `scale`, `shift`), `brandLogoFor(slug)`, `brandRank(slug)`. Used by: NoPhoto, BrandsTrust, DiscFeature, `lib/routes.ts`, pages/brands/index.
+- `make-logos.ts`: car maker chrome badges: `MakeBadge`, `makeBadge(slug)`, `badgeSize(b, ratio)`; files `public/makes/<slug>.webp`, `-sm`, `-xl`. Makers with no entry show the name only. Used by: LuxuryBand, FindByCar, PickGrid, PageBand, pages order-service and cars.
+- `on-request.ts`: `OnRequest` and `ON_REQUEST`: part families with no listed products, shown on /categories as "On order" tiles; a family leaves the row once the catalogue lists the same slug. Used by: pages/categories.
+- `instagram.ts`: `Reel`, `reels`, `reelHref(id)`; cover frames in `public/instagram/<id>.webp`. To add a reel add the id here and its cover image. Used by: home/Instagram.
+- `seo-copy.ts`: category intro text and FAQs (`categoryCopy` keyed by category slug), `categoryTitle(name, slug)`, `faqPage(items)`, types `Faq`, `CategoryCopy`. A brand is named only where the catalogue has products of it; recheck after catalogue changes. Used by: seo/Faq, service-copy, pages jump-start, category/[slug], services/[slug].
+- `service-copy.ts`: `ServiceCopy`, `serviceCopy` (per /services/<slug> page: h1, title, lead, points, photo, related categories/brands, faqs), `serviceBySlug`, `faqsFor(copy, ctx)`. Used by: pages/services.
+
+## Subfolders
+- `articles/`: car guide articles, one Markdown file per slug (about 130). No code; format below. Collection schema: `src/content.config.ts` (glob loader, base `./src/content/articles`). Helpers: `src/lib/articles.ts`. Writing template: `docs/articles/brief.md`. Images: `public/articles/img/<slug>-{400,800,1200}.webp`.
+
+### Article front matter
+`title`, `description`, `topic` (e.g. brakes), `type` (e.g. troubleshooting), `published` (date), `featured` (bool), `difficulty`, `quickAnswer`, `hero` {`src`, `alt`, `credit`, `license`, `sourceUrl`}, `tags[]`, `shopCategories[]` (category slugs used to link shop pages), `related[]` (article slugs), `faq[]` of {`q`,`a`}; then the Markdown body. Slug = file name. Check `src/content.config.ts` for the authoritative schema before adding fields.
+
+## Gotchas and rules
+- No prices; never say parts are sourced from vendors; never use "counter".
+- Reviews: keep wording exactly as written; 5-star only because cards show 5 stars.
+- Image files are cached long: a replaced image needs a new file name.
