@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "BS6 is India's Bharat Stage VI emission standard, in force for new cars since 1 April 2020. Phase 2, from 1 April 2023, added real-road emission testing and tighter on-board diagnostics. For owners it means cleaner exhausts, more sensors and, on most diesels, a particulate filter and an AdBlue tank, so correct fuel, oil and servicing matter more."
 hero:
   src: /articles/img/bs6-cars-explained-1200.webp
-  alt: "Illustration of an exhaust sensor and a can of 5W-30 engine oil on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Rear of a modern saloon car showing its twin exhaust tailpipes"
+  credit: "DeFacto"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_tailpipe_emissions_2.jpg"
 tags: ["BS6", "BS6 phase 2", "emission norms", "RDE", "OBD-II", "DPF", "AdBlue"]
 shopCategories: ["engine-oil", "sensors"]
 related: ["e20-petrol-explained", "check-engine-light", "dpf-diesel-particulate-filter", "adblue-def-guide"]
@@ -51,6 +51,8 @@ The limit shapes how the car is built, which parts it carries and how you should
 Bharat Stage is India's series of emission standards for vehicles. BS6, the sixth stage, replaced BS4 for new vehicles on 1 April 2020, according to Spinny's overview. The big step was a jump from BS4 straight to BS6, which meant much lower limits for pollutants and cleaner fuel to go with them.
 
 Spinny reports that nitrogen oxide (NOx) from diesel engines fell by nearly 70 per cent compared with BS4. It does not quote the exact limits, and neither do we here: for those, look at the official notifications from the Ministry of Road Transport and Highways.
+
+![Illustration of an exhaust sensor and a can of 5W-30 engine oil on a dark background](/articles/img/bs6-cars-explained-art-1200.webp "Drawing: Raghav Motors")
 
 ## What did BS6 Phase 2 add?
 

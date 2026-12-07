@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Four kinds of automatic are common in India. A torque-converter AT is smooth and robust, an AMT is a manual gearbox with a robotic clutch, a CVT uses a belt and pulleys for seamless acceleration, and a DCT uses two clutches for fast shifts. Each has its own driving feel and care needs, so follow your manual's fluid and service advice."
 hero:
   src: /articles/img/automatic-gearbox-types-1200.webp
-  alt: "Illustration of a clutch disc and pressure plate next to a bottle of gear oil on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Cutaway of a nine-speed automatic car gearbox showing its gear sets and clutch packs"
+  credit: "Morio"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:ZF_9-speed_automatic_transmission_front-right_2013_Tokyo_Motor_Show.jpg"
 tags: ["automatic gearbox", "AMT", "CVT", "DCT", "torque converter", "iMT"]
 shopCategories: ["gear-oil"]
 related: ["atf-cvt-dct-fluids", "amt-problems", "clutch-problems", "gear-shift-hard"]
@@ -70,6 +70,8 @@ Autocar India also separates two kinds:
 
 - **Dry clutch:** lighter and sharper, but can feel jerky at very low speeds and heat up in prolonged stop-and-go traffic.
 - **Wet clutch:** oil-cooled, so smoother at a crawl and better with high torque, though slightly heavier.
+
+![Illustration of a clutch disc and pressure plate next to a bottle of gear oil on a dark background](/articles/img/automatic-gearbox-types-art-1200.webp "Drawing: Raghav Motors")
 
 ## How do they compare?
 

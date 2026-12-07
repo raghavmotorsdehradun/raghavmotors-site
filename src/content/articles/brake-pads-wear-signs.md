@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Brake pads need replacing when the friction material is down to about 3 mm, or sooner if your car's manual says so. A metallic squeal when braking, a brake warning light, a longer stopping distance or a pad you can see is thin are all signs. Do not wait for grinding, because by then the discs are being damaged."
 hero:
   src: /articles/img/brake-pads-wear-signs-1200.webp
-  alt: "Illustration of a set of brake pads and ventilated brake disc lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car front disc brake with the wheel removed, showing the rotor and caliper"
+  credit: "Riley from Christchurch, New Zealand"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Alarm_bells!_(25681917701).jpg"
 tags: ["brake pads", "brake noise", "wear indicator", "brake inspection"]
 shopCategories: ["brake-pads", "brake-discs"]
 related: ["brake-noise-causes", "brake-pads-buying-guide", "brake-discs-replace-or-skim", "brakes-hill-descents"]
@@ -58,6 +58,8 @@ The signs usually arrive in a certain order. A quiet squeal comes first, then a 
 | Brake warning light | After starting or while braking | Electrical wear sensor reached its limit |
 | Pulsing pedal, shaking steering | Braking from speed | Scored or uneven discs, often caused by long-worn pads |
 | Car pulls to one side | Braking | One pad much more worn, or a sticking caliper |
+
+![Illustration of a set of brake pads and ventilated brake disc lit on a dark stage](/articles/img/brake-pads-wear-signs-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes brake pads to wear out quickly?
 
