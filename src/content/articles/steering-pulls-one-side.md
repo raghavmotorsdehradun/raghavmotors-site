@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A car that pulls to one side most often has wheels out of alignment, but uneven tyre pressure, uneven tyre wear and a sticking brake caliper can cause the same thing. Check the tyre pressures first, then see whether the pull happens only when braking. If it began after a hard knock or is getting worse, have it inspected soon."
 hero:
   src: /articles/img/steering-pulls-one-side-1200.webp
-  alt: "Illustration of a tie rod end lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Wheel alignment sensor clamped to a car's front wheel"
+  credit: "Mike Peel"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Wheel_alignment_on_a_Ford_Focus_2.jpg"
 tags: ["car pulls to one side", "wheel alignment", "tyre pressure", "sticking caliper"]
 shopCategories: ["steering-parts", "brake-cylinders-calipers", "tie-rod-ends"]
 related: ["wheel-alignment-balancing", "tyre-pressure-guide", "tyre-wear-patterns", "brake-pads-wear-signs"]
@@ -75,6 +75,8 @@ Rarely, a tyre is made slightly cone-shaped and steers the car in one direction.
 
 ### Road camber
 Roads slope to drain water, so every car drifts a little towards the edge. That is not a fault.
+
+![Illustration of a tie rod end lit on a dark stage](/articles/img/steering-pulls-one-side-art-1200.webp "Drawing: Raghav Motors")
 
 ## How can you check a pulling car yourself?
 

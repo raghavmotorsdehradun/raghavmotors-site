@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Diesel engines load their oil with soot and acids, so diesel oils carry more detergent and dispersant additives. Petrol oils are tuned for cleaner combustion and are often thinner. Use the oil that meets the specification in your owner's manual: some passenger car oils are approved for both fuels, but a petrol-only oil is not a safe choice for a diesel."
 hero:
   src: /articles/img/diesel-vs-petrol-engine-oil-1200.webp
-  alt: "Illustration of an engine oil can beside an oil filter on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Bottles of engine oil in different grades on a shop shelf"
+  credit: "Mike Mozart"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pennzoil_oil_bottles.jpg"
 tags: ["diesel oil", "petrol oil", "API", "ACEA", "oil specification"]
 shopCategories: ["engine-oil", "oil-filters"]
 related: ["engine-oil-grades-explained", "engine-oil-mixing", "oil-filter-guide", "engine-oil-change-interval"]
@@ -52,6 +52,8 @@ A diesel engine burns fuel in a way that produces far more soot than a petrol en
 To cope, diesel oils generally carry more detergent and dispersant additives. Detergents neutralise the acids, and dispersants keep soot particles suspended so they do not clump into sludge. Repsol and Machinery Lubrication both make this point. Diesel oils also tend to carry more anti-wear additive.
 
 Petrol engines are cleaner burning, so petrol oils get by with lower levels of these additives. Repsol adds that for modern petrol engines the oil makers also work on problems of their own, such as low-speed pre-ignition in turbocharged direct-injection engines, and use friction modifiers to help fuel consumption.
+
+![Illustration of an engine oil can beside an oil filter on a dark background](/articles/img/diesel-vs-petrol-engine-oil-art-1200.webp "Drawing: Raghav Motors")
 
 ## Is diesel oil thicker than petrol oil?
 

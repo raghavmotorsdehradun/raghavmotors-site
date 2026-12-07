@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "ATF, CVT fluid and DCT oil are three different fluids, each built for a different way of transmitting power. ATF lets clutches slip smoothly, CVT fluid helps a steel belt grip its pulleys, and DCT oil has to suit a dual-clutch design. Use only the fluid and specification named in your owner's manual, because the wrong one can cause slipping, shudder and expensive damage."
 hero:
   src: /articles/img/atf-cvt-dct-fluids-1200.webp
-  alt: "Illustration of a gear oil bottle and a blue fluid can side by side on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Two bottles of automatic transmission fluid on a wooden shelf"
+  credit: "Andshel"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:ATF_Automatic_transmission_fluid_Dextron_III.JPG"
 tags: ["ATF", "CVT fluid", "DCT oil", "automatic transmission", "gearbox oil", "transmission fluid"]
 shopCategories: ["gear-oil"]
 related: ["automatic-gearbox-types", "manual-gearbox-oil", "amt-problems", "car-service-schedule-explained"]
@@ -64,6 +64,8 @@ DCT fluid is for dual-clutch gearboxes. It has to meet the maker's own friction 
 | AMT gearbox oil | Automated manual gearboxes | Usually a manual-gearbox type oil; check your manual |
 
 An AMT is mechanically a manual gearbox with a robotic clutch and gear selector, which is why it uses a gear oil in most cases rather than ATF. Your manual names the exact product.
+
+![Illustration of a gear oil bottle and a blue fluid can side by side on a dark background](/articles/img/atf-cvt-dct-fluids-art-1200.webp "Drawing: Raghav Motors")
 
 ## Why can you not swap them?
 

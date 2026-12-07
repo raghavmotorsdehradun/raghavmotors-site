@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Check your car's roof load limit in the owner's manual first. Subtract the weight of the rack or box itself, and what remains is what you can carry. Choose crossbars and a carrier that are made for your exact car, fit them firmly, and drive slower with a load. A Gujarat transport department letter says the Motor Vehicles Act does not prohibit luggage carriers on private cars, but ask your RTO about local rules."
 hero:
   src: /articles/img/roof-carriers-buying-1200.webp
-  alt: "Illustration of a car cover and a set of tools on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Estate car with a roof rack carrying bicycles"
+  credit: "Matti Blume"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2024,_Meerbusch_(P1180013).jpg"
 tags: ["roof carrier", "roof box", "roof rack", "roof rails", "luggage carrier"]
 shopCategories: ["gadgets-tools"]
 related: ["long-road-trip-checklist", "emergency-kit-for-car", "hill-driving-tips", "tyre-pressure-guide"]
@@ -51,6 +51,8 @@ This guide explains what the options are, how to work out what your car can carr
 ## What does a roof carrier do?
 
 It moves bulky, light luggage from the cabin to the roof. It does not make the car stronger. The roof, the fixing points, the bars and the carrier all have limits, and the lowest one decides how much you can carry.
+
+![Illustration of a car cover and a set of tools on a dark background](/articles/img/roof-carriers-buying-art-1200.webp "Drawing: Raghav Motors")
 
 ## Types compared
 

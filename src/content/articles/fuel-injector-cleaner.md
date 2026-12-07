@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Some additives do a clear job: fuel stabilisers for storage, and anti-gel for diesel in severe cold. Injector cleaners have patchy evidence and are most likely to help older, high-mileage or neglected engines, not a healthy new one. A rough idle or poor mileage needs a diagnosis, because an additive will not fix a failing part."
 hero:
   src: /articles/img/fuel-injector-cleaner-1200.webp
-  alt: "Illustration of a fuel additive bottle lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Petrol fuel injector with its spray nozzle"
+  credit: "Europartsgiant"
+  license: "CC0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:06A906036F_Noozle_of_Fuel_Injector.jpg"
 tags: ["fuel additive", "injector cleaner", "fuel stabiliser", "anti-gel"]
 shopCategories: ["additives-other-fluids", "fuel-filters", "spark-plugs"]
 related: ["fuel-filter-symptoms", "poor-fuel-mileage", "ignition-coil-misfire", "diesel-glow-plugs"]
@@ -50,6 +50,8 @@ This guide explains the main types of additive, what they can and cannot do, and
 ## What are fuel additives?
 
 They are chemicals poured into the fuel tank, usually when it is full so they mix well. They are made for petrol or diesel and claim to clean injectors, valves and combustion chambers, remove water, protect against corrosion, or change how the fuel behaves.
+
+![Illustration of a fuel additive bottle lit on a dark stage](/articles/img/fuel-injector-cleaner-art-1200.webp "Drawing: Raghav Motors")
 
 ## What types are there, and do they work?
 

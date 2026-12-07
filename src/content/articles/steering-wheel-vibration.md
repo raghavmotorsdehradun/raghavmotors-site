@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A steering wheel that shakes at certain speeds is most often an unbalanced or damaged front tyre. If it shakes only when you brake, suspect the brake discs. A shake while turning, or with a clunk, points to worn steering or suspension parts or a wheel bearing. Do not ignore it, because some causes affect steering and stopping."
 hero:
   src: /articles/img/steering-wheel-vibration-1200.webp
-  alt: "Illustration of a steering part lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Driver's hand on a car steering wheel with the instrument cluster behind"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Driver_holding_key_near_steering_wheel_in_Volkswagen_car_while_starting_the_engine.jpg"
 tags: ["steering wheel shaking", "wheel balancing", "tie rod end", "wheel bearing"]
 shopCategories: ["tie-rod-ends", "steering-parts", "ball-joints", "bushes"]
 related: ["car-shaking-causes", "wheel-alignment-balancing", "steering-pulls-one-side", "knocking-noise-from-wheels"]
@@ -55,6 +55,8 @@ This guide explains what causes steering wheel vibration at different speeds and
 | Shake with a pull to one side, not braking | Sticking brake caliper | Check soon |
 | Shake or clunk when turning | Wheel bearing, CV joint, steering joint, steering rack play | Check now |
 | Shake at idle | Power steering pump, drive belt | Check soon |
+
+![Illustration of a steering part lit on a dark stage](/articles/img/steering-wheel-vibration-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes steering wheel vibration at speed?
 

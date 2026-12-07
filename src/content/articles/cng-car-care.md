@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A CNG car needs regular kit checks, clean filters, healthy spark plugs and a cylinder that is tested on schedule. India's gas cylinder rules, as quoted by PNGRB, call for re-examination every three years, though some guides quote other intervals, so check your cylinder plate and ask the kit workshop. If you smell gas, switch off, keep flames away, get out and call a CNG kit workshop."
 hero:
   src: /articles/img/cng-car-care-1200.webp
-  alt: "Illustration of a pleated filter element and a spark plug on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A CNG filling station forecourt in India with cars parked under the canopy"
+  credit: "K.Venkataramana"
+  license: "CC0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Compressed_Natural_Gas_(CNG)_Filling_Station,_Maharastra,_India_(1).jpg"
 tags: ["CNG car", "CNG cylinder", "hydro test", "CNG filter", "spark plugs"]
 shopCategories: ["fuel-filters", "spark-plugs"]
 related: ["spark-plugs-guide", "fuel-filter-symptoms", "poor-fuel-mileage", "long-road-trip-checklist"]
@@ -58,6 +58,8 @@ Gas arrives from the cylinder at high pressure. A regulator reduces it, and the 
 For you as an owner, three things matter: the cylinder and its fittings (safety), the filter that keeps contamination out of the system, and the engine parts that work harder on gas, such as spark plugs and valves.
 
 > **Safety:** If you smell gas, switch off the engine, keep flames and sparks away, get everyone out and stay clear of the car in open air. Do not drive. Call a workshop that fits CNG kits. Once the car is outside and the smell has gone, open the doors and bonnet to ventilate before it is inspected.
+
+![Illustration of a pleated filter element and a spark plug on a dark background](/articles/img/cng-car-care-art-800.webp "Illustration: Raghav Motors")
 
 ## Cylinder testing: what the rules say
 

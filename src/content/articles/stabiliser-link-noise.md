@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A stabiliser link (drop link) joins the anti-roll bar to the suspension. When its ball joints or bushes wear, you hear a light rattle or knock over small bumps and broken roads, sometimes with more body roll in corners. The car is usually safe to drive for a short time, but a snapped link should be replaced promptly."
 hero:
   src: /articles/img/stabiliser-link-noise-1200.webp
-  alt: "Illustration of a stabiliser link, a short rod with a ball joint at each end, on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Front suspension of a car with the anti-roll bar labelled"
+  credit: "RB30DE"
+  license: "Public Domain"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Radius_rod_sway_bar.jpg"
 tags: ["stabiliser link", "drop link", "anti-roll bar", "suspension rattle", "front suspension noise"]
 shopCategories: ["stabiliser-links", "bushes"]
 related: ["suspension-bushes-mounts", "suspension-noise-speed-breakers", "knocking-noise-from-wheels", "strut-mount-bearing"]
@@ -53,6 +53,8 @@ This guide explains what the link does, how to recognise its sound, how it diffe
 Your car has an anti-roll bar, also called a stabiliser or sway bar, running across the front (and on some cars the rear). It is a springy steel bar that resists the body leaning in corners. Wikipedia describes anti-roll bars as mechanical links between the wheels that control body roll.
 
 The bar reaches the suspension through two links, one per side. Each link has a ball joint or bush at both ends, so that the suspension can move up and down while the bar stays in place. RAC describes the same job: the link connects the bar to the suspension and its joints let the suspension travel over bumps.
+
+![Illustration of a stabiliser link, a short rod with a ball joint at each end, on a dark background](/articles/img/stabiliser-link-noise-art-1200.webp "Drawing: Raghav Motors")
 
 ## Why do stabiliser links wear out?
 

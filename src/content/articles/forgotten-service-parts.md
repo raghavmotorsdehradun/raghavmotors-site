@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Oil and the oil filter get attention, but brake fluid, coolant, the cabin filter, wiper blades, drive belts, tyres and the battery are often skipped until something fails. Check your owner's manual for each interval, then ask for these items by name at your next service. Brake fluid and coolant are tied to age as much as to distance."
 hero:
   src: /articles/img/forgotten-service-parts-1200.webp
-  alt: "Illustration of a pleated cabin air filter and a wiper blade side by side on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Dirty, clogged cabin air filter taken out of a car"
+  credit: "UnifiedFunctionality"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:A_dirty_cabin_filter.jpg"
 tags: ["car service", "brake fluid", "cabin filter", "wiper blades", "coolant", "maintenance"]
 shopCategories: ["cabin-filters", "wiper-blades", "brake-fluid"]
 related: ["brake-fluid-change", "air-filter-vs-cabin-filter", "coolant-guide", "wiper-blades-replace"]
@@ -55,6 +55,8 @@ Brake fluid transmits the push of your foot to the brakes. It is hygroscopic, me
 HELLA gives about every two years as a general guide and says your maker's interval comes first. A dark or cloudy colour is a clue, but colour alone does not prove the fluid is good, so a workshop can test it.
 
 On long descents in the hills, hot brakes make this more important. See our guide on brake fluid change and our guide on brakes on hill descents.
+
+![Illustration of a pleated cabin air filter and a wiper blade side by side on a dark background](/articles/img/forgotten-service-parts-art-1200.webp "Drawing: Raghav Motors")
 
 ## Coolant
 

@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Before the rains, check tyre tread and pressure, wiper blades, all lights, the brakes, the battery and its wiring, door and sunroof seals, and the cabin drain holes. On the road, slow down before puddles, never enter water you cannot judge, and if the engine stalls in water do not restart it."
 hero:
   src: /articles/img/monsoon-car-care-1200.webp
-  alt: "Illustration of a wiper blade lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Raindrops on a car window with another car blurred outside"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Close-up_of_the_rain_drops_on_a_car_window._Car_in_a_blurry_background.jpg"
 tags: ["monsoon", "rain", "wipers", "waterlogging"]
 shopCategories: ["wiper-blades", "bulbs", "car-batteries", "floor-mats"]
 shopLink: "/services/car-service"
@@ -71,6 +71,8 @@ Wipers, lights, the demister and the AC all draw current at once in heavy rain. 
 ### Seals, drains and rust
 
 Look at the door, window and sunroof seals for cracks. Clear the sunroof drain channels and the floor drain holes where fitted. Touch up chipped paint and scratches, since bare metal begins to rust quickly in the damp. An anti-rust treatment on the underbody is worth asking about if the car has not had one.
+
+![Illustration of a wiper blade lit on a dark stage](/articles/img/monsoon-car-care-art-1200.webp "Drawing: Raghav Motors")
 
 ## How should you drive in heavy rain?
 

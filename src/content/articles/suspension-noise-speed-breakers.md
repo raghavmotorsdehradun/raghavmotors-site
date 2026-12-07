@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A clunk over speed breakers most often comes from worn anti-roll bar (sway bar) links or bushes, followed by worn strut mounts, shocks, control arm bushes and ball joints. Ball joints and loose steering are the serious ones. Note where the sound comes from, check for play, and have it inspected soon, especially if the steering feels vague."
 hero:
   src: /articles/img/suspension-noise-speed-breakers-1200.webp
-  alt: "Illustration of a strut lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car passing over a raised speed bump on a city street"
+  credit: "Wikimedia Commons contributor"
+  license: "Public Domain"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Le%C5%BEe%C4%87i_policajac_016.jpg"
 tags: ["suspension noise", "clunking noise", "sway bar link", "ball joint"]
 shopCategories: ["stabiliser-links", "bushes", "ball-joints", "mounts"]
 related: ["shock-absorbers-worn-signs", "steering-pulls-one-side", "wheel-alignment-balancing", "knocking-noise-from-wheels"]
@@ -80,6 +80,8 @@ These are the pivot points of steering and suspension. Excess play can cause kno
 ### Other suspects
 
 Not every clunk is the suspension. Loose exhaust mounts, a spare wheel or tool that has come loose, and brake pads or calipers can also knock.
+
+![Illustration of a strut lit on a dark stage](/articles/img/suspension-noise-speed-breakers-art-1200.webp "Drawing: Raghav Motors")
 
 ## What do different sounds usually mean?
 

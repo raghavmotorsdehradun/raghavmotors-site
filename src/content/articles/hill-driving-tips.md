@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Climb and descend in the same low gear, let the engine hold you back on descents, brake early and gently before bends, give way to uphill traffic and larger vehicles, and never overtake near a bend or crest. Check brakes, tyres, coolant and fuel before you start the climb."
 hero:
   src: /articles/img/hill-driving-tips-1200.webp
-  alt: "Illustration of a brake disc and caliper lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Mountain road winding through a rocky river valley in the Himalayas"
+  credit: "Shamitaksha"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:On_the_Way_to_Nathula.jpg"
 tags: ["hill driving", "mountain roads", "gears", "Mussoorie"]
 shopCategories: ["brake-pads", "brake-fluid", "coolant", "clutch-cables-cylinders"]
 shopLink: "/services/car-service"
@@ -51,6 +51,8 @@ This guide explains how to use gears and brakes on climbs and descents, who give
 ## Why is hill driving harder on the car?
 
 Going uphill, gravity slows you down, and the steeper the road, the lower the gear you need to keep the engine pulling smoothly. Going downhill, gravity pushes the car faster, and the brakes become the only thing stopping it unless you use the engine to help. Brakes work by friction, friction makes heat, and too much heat causes brake fade, when the pedal is still there but the car does not slow as it should. Balance engine braking with the brakes, rather than relying on the pedal alone. For more depth, see our guide on hill descents.
+
+![Illustration of a brake disc and caliper lit on a dark stage](/articles/img/hill-driving-tips-art-1200.webp "Drawing: Raghav Motors")
 
 ## Which gear should you use on hills?
 

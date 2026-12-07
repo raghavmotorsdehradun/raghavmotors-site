@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Choose mats made for your car model, with raised edges for monsoon mud and dust, and make sure the driver's mat is held by the floor anchors and never stacked on another mat. Rubber or TPE suits wet and muddy use, carpet is quieter and softer, and 3D to 7D mats trade easy cleaning against thicker, softer layers."
 hero:
   src: /articles/img/car-floor-mats-buying-1200.webp
-  alt: "Illustration of a rubber floor mat lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Fitted rubber floor mat in the footwell of a car"
+  credit: "Keystones"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Fitted-rubber-car-mats-image.jpg"
 tags: ["floor mats", "rubber mats", "7D mats", "car accessories"]
 shopCategories: ["floor-mats", "cleaners-polish"]
 related: ["car-interior-cleaning", "car-seat-covers-buying", "monsoon-car-care", "car-covers-buying"]
@@ -53,6 +53,8 @@ This guide explains the main types of mats, how to compare them, how to choose o
 ## What does a floor mat do?
 
 A mat takes the wear from shoes, stops dirt and moisture reaching the original carpet, and makes cleaning quicker. Mats that fit properly and have raised edges also catch spilled drinks and muddy water. They do not make a car waterproof, so a wet cabin still needs drying.
+
+![Illustration of a rubber floor mat lit on a dark stage](/articles/img/car-floor-mats-buying-art-1200.webp "Drawing: Raghav Motors")
 
 ## What types of mats are there?
 

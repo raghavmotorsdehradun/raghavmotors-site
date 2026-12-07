@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A diesel particulate filter (DPF) traps soot from a diesel's exhaust and burns it off from time to time in a process called regeneration. That needs sustained heat, which short city trips rarely give. If the DPF light appears, drive steadily on an open road for around 20 minutes or as your manual advises. If it stays on or turns red, have the car checked, and never remove or tamper with the filter."
 hero:
   src: /articles/img/dpf-diesel-particulate-filter-1200.webp
-  alt: "Illustration of a round honeycomb-style filter element on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Cut-open diesel particulate filter showing its honeycomb core"
+  credit: "Michael KR"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Ibiden_Peugeot_DPF_0042.JPG"
 tags: ["DPF", "diesel particulate filter", "regeneration", "warning light", "diesel", "soot"]
 shopCategories: ["sensors", "additives-other-fluids"]
 related: ["bs6-cars-explained", "adblue-def-guide", "exhaust-smoke-colours", "diesel-glow-plugs"]
@@ -60,6 +60,8 @@ There are two kinds, as Haynes and Buyacar describe:
 Volvo says regeneration is automatic, needs the engine at normal operating temperature and usually takes 10 to 20 minutes, longer at low average speeds. Fuel use can rise slightly while it runs.
 
 Spinny lists the DPF among the equipment on BS6 diesel vehicles, so many Indian diesels carry one. Your owner's manual confirms whether yours does.
+
+![Illustration of a round honeycomb-style filter element on a dark background](/articles/img/dpf-diesel-particulate-filter-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the signs that the DPF is filling up?
 

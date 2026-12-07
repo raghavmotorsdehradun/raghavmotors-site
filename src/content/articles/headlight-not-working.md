@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "If only one headlight is out, it is almost always the bulb, so check its connector and replace it. If both are out, suspect the fuse, relay, switch or wiring and not the bulbs. If only high or only low beam fails, the dimmer switch is the usual cause. Fit the correct bulb type and never touch the glass of a halogen bulb."
 hero:
   src: /articles/img/headlight-not-working-1200.webp
-  alt: "Illustration of a headlight bulb lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Hand holding a new halogen bulb beside a car's headlight unit"
+  credit: "Marek Ślusarczyk (Tupungato)"
+  license: "CC BY 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:045_Replacing_car_headlight_bulb_-_HIR2_type_12V_halogen_lightbulb_for_Toyota_Auris.jpg"
 tags: ["headlight not working", "headlight bulb", "headlight fuse", "headlight relay"]
 shopCategories: ["headlights", "bulbs", "relays-switches-fuses"]
 related: ["headlight-bulb-types", "fuses-and-relays", "headlight-alignment", "night-driving-tips"]
@@ -57,6 +57,8 @@ This guide explains how to work out which part has failed, what you can fix your
 | Only low beam fails | Normal driving | Dimmer switch or low-beam bulb or fuse |
 | Light flickers | Over bumps | Loose connector or damaged wiring |
 | Headlight dim, not out | Always | Corroded socket, weak charging or aged bulb |
+
+![Illustration of a headlight bulb lit on a dark stage](/articles/img/headlight-not-working-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a headlight to stop working?
 

@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Start with the pad type your car's maker specified, then choose within what fits. Ceramic suits quiet everyday driving, semi-metallic handles heavy loads and heat better but is noisier and dustier, and organic is soft and quiet but wears fastest. Always have the discs checked when pads are changed."
 hero:
   src: /articles/img/brake-pads-buying-guide-1200.webp
-  alt: "Illustration of a set of brake pads lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car disc brake rotor and caliper that holds the brake pads"
+  credit: "Tiia Monto"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Brake_shoe.jpg"
 tags: ["brake pads", "ceramic pads", "semi-metallic pads", "buying guide"]
 shopCategories: ["brake-pads", "brake-discs", "brake-parts"]
 related: ["brake-pads-wear-signs", "brake-discs-replace-or-skim", "brake-noise-causes", "brakes-hill-descents"]
@@ -71,6 +71,8 @@ Strong stopping power and good heat handling, which is why they suit mountain dr
 ### Ceramic pads
 
 Quiet, low dust, gentle on discs and long lasting for daily driving. They can be less effective in extreme heat, so they are not always the choice for a car that is regularly driven hard downhill.
+
+![Illustration of a set of brake pads lit on a dark stage](/articles/img/brake-pads-buying-guide-art-1200.webp "Drawing: Raghav Motors")
 
 ## How do you pick the right pad for your car?
 

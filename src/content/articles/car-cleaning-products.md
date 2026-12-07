@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A basic kit is car shampoo, two buckets, a wash mitt, a few microfibre towels, a wheel brush, glass cleaner, an interior cleaner and a wax or sealant. Polish, clay, compound and coatings are optional extras for specific problems. Avoid dish soap, rough sponges and dry wiping."
 hero:
   src: /articles/img/car-cleaning-products-1200.webp
-  alt: "Illustration of a car polish and wax lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Shop shelves stocked with car shampoos, polishes and cleaning sprays"
+  credit: "Pittigrilli"
+  license: "CC0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Variety_of_car_cleaning_and_care_products_in_hardware_store_in_Germany.jpg"
 tags: ["car shampoo", "wax", "polish", "microfibre"]
 shopCategories: ["cleaners-polish", "gadgets-tools", "air-fresheners"]
 related: ["car-washing-at-home", "car-paint-protection", "car-interior-cleaning", "foggy-headlights-restore"]
@@ -70,6 +70,8 @@ This guide explains the products that matter, what you can skip, and how to avoi
 | Clay bar | Pulls bonded contamination off paint | Occasional extra |
 | Ceramic spray or coating | Longer-lasting protection | Optional. See our guide on paint protection |
 | Waterless wash | Lifts light dust where water is scarce | Optional for light dirt |
+
+![Illustration of a car polish and wax lit on a dark stage](/articles/img/car-cleaning-products-art-1200.webp "Drawing: Raghav Motors")
 
 ## What does each product do?
 
