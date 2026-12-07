@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "The battery light means the charging system is not keeping up, so the car is running on stored battery power. Pull over safely, switch off non-essential electrics, check the drive belt and connections, and avoid long drives. If the temperature rises or the steering gets heavy, stop and call for help."
 hero:
   src: /articles/img/battery-warning-light-1200.webp
-  alt: "Illustration of a car battery lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car dashboard with warning lights glowing on the instrument cluster"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Warning_lights_on_a_vehicle%27s_dashboard_glow_brightly,_indicating_possible_engine_problems._The_display_shows_the_time_as_1806_on_September_4,_2020,_creating_urgency.jpg"
 tags: ["battery light", "charging system", "alternator belt", "warning light"]
 shopCategories: ["car-batteries", "fan-drive-belts"]
 related: ["alternator-problems", "car-battery-life-signs", "dashboard-warning-lights", "how-to-jump-start-car"]
@@ -60,6 +60,8 @@ The battery-shaped light is the charging system light. It should glow briefly wh
 | Light on and temperature rising | Any time | Broken drive belt, stop at once |
 | Light on, car hard to start | Mornings | Battery not being charged or very weak |
 | Light never comes on at start | Ignition on | Bulb or circuit fault |
+
+![Illustration of a car battery lit on a dark stage](/articles/img/battery-warning-light-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes the battery light to come on?
 

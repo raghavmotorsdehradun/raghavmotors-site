@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Thin oils such as 0W-20 and 0W-16 flow quickly and cut internal friction, which can help fuel economy and cold starts. They are specified only for engines built with the tight clearances and oil pumps to suit them. Use the grade in your owner's manual: a thin oil in an engine designed for a thicker one, or the reverse, is not a safe experiment."
 hero:
   src: /articles/img/low-viscosity-engine-oil-1200.webp
-  alt: "Illustration of engine oil and fluid bottles on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Bottles of 0W-20 low-viscosity synthetic engine oil on a shelf"
+  credit: "JeepersMedia"
+  license: "CC BY 2.0"
+  sourceUrl: "https://www.flickr.com/photos/39160147@N03/14225103146"
 tags: ["0W-20", "0W-16", "low viscosity oil", "fuel economy", "engine oil grade"]
 shopCategories: ["engine-oil"]
 related: ["engine-oil-grades-explained", "engine-oil-mixing", "engine-oil-change-interval", "poor-fuel-mileage"]
@@ -53,6 +53,8 @@ A grade such as 0W-20 has two parts.
 - **The second number** relates to thickness at normal operating temperature. A smaller number means a thinner oil when hot.
 
 So 0W-20 is a thin oil when cold and a thin oil when hot. 0W-16 is a little thinner when hot. Our guide to engine oil grades goes through the full scale.
+
+![Illustration of engine oil and fluid bottles on a dark background](/articles/img/low-viscosity-engine-oil-art-1200.webp "Drawing: Raghav Motors")
 
 ## Why do some newer engines use thin oil?
 

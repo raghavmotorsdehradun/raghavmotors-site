@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Fog lamps are for seriously reduced visibility, such as dense fog, heavy rain or dust, not for ordinary night driving. A low, wide front beam lights the road surface, and a bright rear lamp helps drivers behind see you. Switch them off as soon as visibility improves, because they dazzle others and the rear one can hide your brake lights. Choose lamps made for your car and keep them aimed low."
 hero:
   src: /articles/img/fog-lamps-use-1200.webp
-  alt: "Illustration of a fog lamp lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car headlights glowing through thick fog at night"
+  credit: "Marek Ślusarczyk (Tupungato)"
+  license: "CC BY 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:07_Driving_in_fog_-_car_in_low_visibility_dangerous_weather_conditions.jpg"
 tags: ["fog lamps", "fog lights", "winter fog", "visibility"]
 shopCategories: ["fog-lamps", "bulbs", "indicators-other-lamps"]
 related: ["headlight-bulb-types", "night-driving-tips", "headlight-alignment", "windscreen-fogging"]
@@ -54,6 +54,8 @@ This guide explains what fog lamps do, when to switch them on and off, and how t
 - **Rear fog lamps** use very bright bulbs to make you visible to the vehicle behind in fog or heavy spray.
 
 Not every car has both. Many cars have front fog lamps only, and a rear fog lamp is less common, so check your owner's manual for what yours has and which switch controls it. Rules differ between countries (the RAC describes the UK rules), and we have not confirmed the Indian rules on fog lamp use, so follow your manual and local traffic rules.
+
+![Illustration of a fog lamp lit on a dark stage](/articles/img/fog-lamps-use-art-1200.webp "Drawing: Raghav Motors")
 
 ## When should you use fog lamps?
 

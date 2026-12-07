@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "A basic service kit usually has engine oil, an oil filter and a drain plug washer. Larger services add the air filter, cabin filter, fuel filter, spark plugs and brake fluid, depending on your car and its schedule. The exact list and the intervals are in your owner's manual, so check it before you buy anything."
 hero:
   src: /articles/img/service-kit-explained-1200.webp
-  alt: "Illustration of two rectangular pleated air filters with a blue oil filter canister in front of one, on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Cut-open engine oil filter showing its pleated paper element"
+  credit: "Harrikkamies"
+  license: "Public Domain"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Engine_oil_filter_cutaway.JPG"
 tags: ["service kit", "oil filter", "air filter", "cabin filter", "periodic service", "car servicing"]
 shopCategories: ["oil-filters", "air-filters", "cabin-filters", "engine-oil"]
 related: ["car-service-schedule-explained", "oil-filter-guide", "air-filter-vs-cabin-filter", "spark-plugs-guide"]
@@ -63,6 +63,8 @@ This guide explains the usual parts, how minor and major services differ, and ho
 | Coolant | Keeps the engine at the right temperature | Long intervals, by time and distance |
 
 Maruti Suzuki's parts catalogue lists air filter, oil filter, fuel filter, spark plug, glow plug and drain plug with gasket under periodic maintenance engine parts. Its page does not give intervals, so use the owner's manual.
+
+![Illustration of two rectangular pleated air filters with a blue oil filter canister in front of one, on a dark background](/articles/img/service-kit-explained-art-1200.webp "Drawing: Raghav Motors")
 
 ## Why each part matters
 

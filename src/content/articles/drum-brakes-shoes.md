@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "A drum brake presses two curved brake shoes outward against the inside of a spinning drum. Many cars use discs at the front and drums at the rear, because the front wheels do most of the braking. The shoes should be changed when the lining is nearly down to the rivets or the metal."
 hero:
   src: /articles/img/drum-brakes-shoes-1200.webp
-  alt: "Illustration of a brake drum and brake shoes lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Drum brake backing plate with the brake shoes and springs exposed"
+  credit: "Palauenc05"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Drum_brake_1950s_Beetle.jpg"
 tags: ["drum brakes", "brake shoes", "rear brakes", "wheel cylinder"]
 shopCategories: ["brake-shoes", "brake-cylinders-calipers", "brake-parts"]
 related: ["handbrake-adjustment", "brake-pads-wear-signs", "brake-fluid-change", "brake-noise-causes"]
@@ -54,6 +54,8 @@ The drum is bolted to the wheel hub and turns with the wheel. Inside it, fixed t
 When you press the pedal, brake fluid pressure reaches the wheel cylinder. Its pistons push the shoes outward against the inside of the drum, and the friction slows the wheel. When you lift your foot, return springs pull the shoes back so the wheel turns freely.
 
 Drum brakes are partly self-energising. Friction drags the shoe further into the drum, so the system needs less force than you might expect.
+
+![Illustration of a brake drum and brake shoes lit on a dark stage](/articles/img/drum-brakes-shoes-art-1200.webp "Drawing: Raghav Motors")
 
 ## What are the parts of a drum brake?
 

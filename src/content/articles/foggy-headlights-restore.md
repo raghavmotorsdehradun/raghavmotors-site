@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Plastic headlight lenses cloud over when sun wears away their clear protective coating. You can restore most of them by washing, masking the paint, wet sanding from coarse to fine grit, polishing with a plastic polish and, most importantly, sealing with a clear UV-resistant coating. If moisture is inside the lamp or the beam pattern is wrong, restoration will not be enough."
 hero:
   src: /articles/img/foggy-headlights-restore-1200.webp
-  alt: "Illustration of a red lamp lens and an amber indicator lens lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Close-up of a car headlamp lens and projector"
+  credit: "Anslaton"
+  license: "CC BY 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Xenon_Headlamp_Mercedes_S550_2009-12.jpg"
 tags: ["foggy headlights", "yellow headlights", "headlight restoration", "UV sealant"]
 shopCategories: ["headlights", "cleaners-polish"]
 related: ["headlight-bulb-types", "headlight-not-working", "headlight-alignment", "night-driving-tips"]
@@ -63,6 +63,8 @@ Bulbs also dim with age, so a dull beam is not always the lens.
 | Mist or droplets inside | Inside the lamp | Failed seal or gasket |
 | Dull beam, clear lens | Both sides | Old bulbs or weak charging |
 | Uneven beam | One side | Different bulb ages, or aim |
+
+![Illustration of a red lamp lens and an amber indicator lens lit on a dark stage](/articles/img/foggy-headlights-restore-art-1200.webp "Drawing: Raghav Motors")
 
 ## Should you restore or replace the headlight?
 

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "At night you see far less than you think, so slow down until you can stop within the distance your headlights show. Keep the glass and lenses clean, check that every light works, avoid staring at oncoming beams, and take breaks before you feel sleepy. On unlit highways and hill roads, leave a bigger gap, dip for oncoming traffic and take bends slowly."
 hero:
   src: /articles/img/night-driving-tips-1200.webp
-  alt: "Illustration of a LED bulb lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Headlight and tail-light trails of cars on a city road at night"
+  credit: "PattayaPatrol"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:DSCF1058_Nighttime_long-exposure_captures_streaking_headlights_as_cars_speed_through_an_empty_urban_interchange_beneath_glowing_streetlights.jpg"
 tags: ["night driving", "highway driving", "hill roads", "glare"]
 shopCategories: ["headlights", "bulbs", "wiper-blades"]
 related: ["headlight-alignment", "foggy-headlights-restore", "fog-lamps-use", "windscreen-fogging"]
@@ -66,6 +66,8 @@ This guide explains how to prepare the car, how to drive at night, and what to w
 | Drowsiness | Late night, after a long day | Breaks, rest, do not drive after usual bedtime |
 | Animals or pedestrians | Highways, village stretches | Slow down, use high beam when clear, do not swerve |
 | Dim or dead bulbs | Any time | Check lights regularly, replace in pairs |
+
+![Illustration of a LED bulb lit on a dark stage](/articles/img/night-driving-tips-art-1200.webp "Drawing: Raghav Motors")
 
 ## How should you prepare the car?
 

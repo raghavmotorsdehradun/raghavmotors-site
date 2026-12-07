@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "If every window is dead, check the power window fuse first. If only one window fails, listen as you press the switch: a humming motor with no movement points to the regulator, silence points to the switch, wiring or motor. A window that drops into the door or lowers but will not rise has usually come off its track or has a broken regulator."
 hero:
   src: /articles/img/power-window-not-working-1200.webp
-  alt: "Illustration of a wiring connector lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car door with its inner panel removed, showing the window regulator mechanism"
+  credit: "Christopher Ziemnowicz (CZmarlin)"
+  license: "CC0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Inside_Buick_drivers_door_showing_hydraulic_power_window_lift.jpg"
 tags: ["power window", "window regulator", "window motor", "window switch"]
 shopCategories: ["relays-switches-fuses"]
 related: ["fuses-and-relays", "car-horn-not-working", "alternator-problems", "windscreen-fogging"]
@@ -58,6 +58,8 @@ This guide explains how to tell the causes apart, what you can check yourself, w
 | Window slow | Hot or cold days | Worn motor, weak battery or alternator |
 | Glass drops or tilts | Suddenly | Regulator failure or window off track |
 | Works only from the master switch | Always | Faulty door switch |
+
+![Illustration of a wiring connector lit on a dark stage](/articles/img/power-window-not-working-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a power window to fail?
 

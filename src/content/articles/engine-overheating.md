@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "If the gauge goes into the red or steam appears, pull over as soon as it is safe, switch off, put on the hazard lights and let the engine cool for at least 30 minutes. Never open the radiator or coolant cap while hot. Once cool, check the coolant level and look for leaks, and do not continue driving if it overheats again."
 hero:
   src: /articles/img/engine-overheating-1200.webp
-  alt: "Illustration of a coolant bottle and drive belt lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Close-up of a car's coolant temperature gauge on the dashboard"
+  credit: "Ivan Radic"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Close-up_of_temperature_gauge_on_car_dashboard_(49006317368).jpg"
 tags: ["overheating", "coolant", "temperature gauge", "steam"]
 shopCategories: ["coolant", "fan-drive-belts", "sensors"]
 related: ["radiator-problems", "thermostat-stuck", "water-pump-failure", "coolant-guide"]
@@ -59,6 +59,8 @@ This guide explains what to do on the road, what the warning signs look like, th
 - The heater suddenly blows cold, or the engine loses power
 
 Normal operating temperature is a little under or around 100 degrees Celsius for most cars, which is why the needle usually rests near the middle.
+
+![Illustration of a coolant bottle and drive belt lit on a dark stage](/articles/img/engine-overheating-art-1200.webp "Drawing: Raghav Motors")
 
 ## What should you do if the engine overheats on the road?
 

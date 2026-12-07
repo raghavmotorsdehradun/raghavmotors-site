@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A car that jerks when accelerating usually has a misfire from worn spark plugs or a weak coil, a fuel delivery problem such as a clogged fuel filter or dirty injectors, or an air metering fault such as a clogged air filter or dirty MAF sensor. On a manual car, a worn clutch can cause judder as you pull away. Note whether the check engine light is on and have it scanned."
 hero:
   src: /articles/img/car-jerking-acceleration-1200.webp
-  alt: "Illustration of a ignition coil and spark plug lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Clutch, brake and accelerator pedals in a car footwell"
+  credit: "Tckma at English Wikipedia"
+  license: "Public Domain"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pedal_Locations_in_2007_Subaru_Legacy_cropped.jpg"
 tags: ["car jerking", "hesitation", "misfire", "spark plugs", "fuel filter"]
 shopCategories: ["spark-plugs", "ignition-coils", "air-filters", "fuel-filters"]
 related: ["car-pulling-low-power", "car-starts-then-dies", "clutch-problems", "dashboard-warning-lights"]
@@ -61,6 +61,8 @@ This guide explains the common causes, how to narrow them down, whether you can 
 | Jerks, check engine light on | Any time | Sensor or ignition fault, scan for codes |
 | Jerks with black smoke | Acceleration | Rich mixture, MAF sensor, air filter |
 | Rough, jerky gear changes | Automatic | Transmission fluid or control fault |
+
+![Illustration of a ignition coil and spark plug lit on a dark stage](/articles/img/car-jerking-acceleration-art-1200.webp "Drawing: Raghav Motors")
 
 ## What causes a car to jerk when accelerating?
 

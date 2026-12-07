@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Springs carry the car and absorb bumps, dampers (shock absorbers) stop the bouncing, arms and joints hold each wheel in position, the anti-roll bar limits lean, and bushes and mounts cushion every connection. When one part wears, the others work harder, so noises and uneven tyre wear are worth checking early."
 hero:
   src: /articles/img/suspension-parts-explained-1200.webp
-  alt: "Illustration of a car suspension kit with strut, coil spring and mounting parts on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Car front suspension with the MacPherson strut, steering knuckle, lower wishbone and brake labelled"
+  credit: "Atharv Chandel"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Basic_Construction_of_Single_Wishbone_Suspension_System.jpg"
 tags: ["suspension", "shock absorber", "strut", "control arm", "anti-roll bar", "ball joint"]
 shopCategories: ["struts", "control-arms", "shock-absorbers", "springs"]
 related: ["suspension-bushes-mounts", "shock-absorbers-worn-signs", "suspension-noise-speed-breakers", "wheel-alignment-balancing"]
@@ -54,6 +54,8 @@ This guide goes through each main part, what it does, how it shows wear and who 
 ## How does the suspension work as a system?
 
 Picture driving over a speed breaker. The tyre rises, the spring compresses and stores the shock, the damper stops the spring from bouncing, the arms guide the wheel up and down along a controlled path, and the bushes and mounts soften every joint along the way. If any one of these is worn, the rest take extra load.
+
+![Illustration of a car suspension kit with strut, coil spring and mounting parts on a dark background](/articles/img/suspension-parts-explained-art-1200.webp "Drawing: Raghav Motors")
 
 ## The main parts
 
