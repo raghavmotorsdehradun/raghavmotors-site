@@ -16,7 +16,7 @@
  * fraction of the image height to move it so the name, not the whole image, sits on the centre
  * line; the emblem rises above.
  */
-export interface BrandLogo { name: string; slug: string; aspect: number; scale: number; shift?: number }
+export interface BrandLogo { name: string; slug: string; aspect: number; scale: number; shift?: number; /** file name when it differs from the slug (a renamed file busts the 30-day image cache) */ file?: string }
 
 export const brandLogos: readonly BrandLogo[] = [
   { name: 'Bosch', slug: 'bosch', aspect: 4.481, scale: 0.98 },
@@ -35,7 +35,9 @@ export const brandLogos: readonly BrandLogo[] = [
   { name: 'Lumax', slug: 'lumax', aspect: 2.619, scale: 1.82, shift: -0.287 },
   { name: 'Uno Minda', slug: 'uno-minda', aspect: 2.331, scale: 1.55, shift: -0.245 },
   { name: 'Monroe', slug: 'monroe', aspect: 6.45, scale: 0.72 },
-  { name: 'Gabriel', slug: 'gabriel', aspect: 1.994, scale: 1.27 },
+  // 7 Dec 2026 (garv): Gabriel India's own mark, white italic GABRIEL on its blue panel (traced
+  // from the logo garv sent); replaces a wrong red script logo of another company.
+  { name: 'Gabriel', slug: 'gabriel', file: 'gabriel-blue', aspect: 4.044, scale: 0.95 },
   { name: 'Mahle', slug: 'mahle', aspect: 4.469, scale: 0.86 },
   { name: 'Continental', slug: 'continental', aspect: 5.494, scale: 0.8 },
   { name: 'Delphi', slug: 'delphi', aspect: 3.15, scale: 1.11 },
@@ -69,10 +71,10 @@ const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
 /** Logo for a brand slug (for /brands and schema): file name in public/brands/ plus sizing. */
 export function brandLogoFor(slug: string): (BrandLogo & { file: string }) | null {
   const own = [...brandLogos, ...extraLogos].find((b) => b.slug === slug);
-  if (own) return { ...own, file: own.slug };
+  if (own) return { ...own, file: own.file ?? own.slug };
   const from = borrowed[slug];
   const b = from ? brandLogos.find((x) => x.slug === from) : undefined;
-  return b ? { ...b, file: b.slug } : null;
+  return b ? { ...b, file: b.file ?? b.slug } : null;
 }
 
 /** Brand fame order for lists (the ticker's curated best-known-first order, then the extra logos); unknown brands last. */
