@@ -1,0 +1,13 @@
+# src/components/listing
+
+The shared product listing frame used by category, search and shop-by-car pages: sticky filter rail on desktop, filter sheet and type tabs on phones.
+
+## Files
+- `Listing.astro`: the frame. Props: `spec: FilterSpec`, `action`, `hidden?`, `clearHref`, `countQ?`, `countCategory?`, `countModel?`, `total?`, `car` (short + data) , `carClearHref`, `tabs?: Chip[]`, `typeRail?`, `typeTitle?`, `heading`, `count?`, `active: Chip[]`. Composes CarFilterBar, FilterSheet, FilterRail, TypeRail, MyCar, Chips and a slot for results. Loads `scripts/filter-sheet.ts`. Used by: pages/search, category/[slug], cars/[make]/[model].
+- `FilterRail.astro`: desktop (1000 px+) GET form rail. Props: `action`, `hidden?`, `clearHref`, `activeCount` + FilterSpec. Used by: Listing.
+- `FilterGroups.astro`: the filter groups (car make/model/year, one type, brands, sizes) drawn from one source for rail (`fold`) and sheet. Props: `idp`, `fold?`, `withYear?` + FilterSpec (`makes`, `model`, `types?`, `brands?`, `sizes?`). Field names equal the URL params (`model`, type param, `brand`, `size`). Used by: FilterRail, catalogue/FilterSheet, Listing.
+- `ResultGrid.astro`: 2-col phone, 3-col beside rail, 4-col wide grid of tiles. Props: `items`, `settings`, `eagerFirst=2`, `label`, `wide?`, `car?`. Used by: pages/search, category/[slug], cars/[make]/[model], brands/[slug].
+- `ProductTile.astro`: whole-tile link: square photo with brand, name, key spec, fit, stock and "View part". Props: `product`, `settings`, `eager?`, `car?`. Never shows the part number. Used by: ResultGrid.
+
+## Gotchas and rules
+- `FilterSpec` type lives in the filter components; keep field names equal to what `catalogue/lib.ts` `resolveFilters` reads.
