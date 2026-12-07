@@ -116606,40 +116606,6 @@
 "scope": "exact",
 "verified": false
 },
-"tvs-girling-29019715": {
-"brand": "TVS Girling",
-"images": [
-{
-"asset": "156cf09ba5a9",
-"bytes": 17422,
-"full": "/catalogue-img/156cf09ba5a99ed2-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/156cf09ba5a99ed2-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"tvs-girling-29019716": {
-"brand": "TVS Girling",
-"images": [
-{
-"asset": "156cf09ba5a9",
-"bytes": 17422,
-"full": "/catalogue-img/156cf09ba5a99ed2-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/156cf09ba5a99ed2-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
 "tvs-girling-29019731": {
 "brand": "TVS Girling",
 "images": [
@@ -117134,40 +117100,6 @@
 "verified": true
 },
 "tvs-girling-29022161": {
-"brand": "TVS Girling",
-"images": [
-{
-"asset": "156cf09ba5a9",
-"bytes": 17422,
-"full": "/catalogue-img/156cf09ba5a99ed2-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/156cf09ba5a99ed2-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"tvs-girling-29022162": {
-"brand": "TVS Girling",
-"images": [
-{
-"asset": "156cf09ba5a9",
-"bytes": 17422,
-"full": "/catalogue-img/156cf09ba5a99ed2-800.webp",
-"height": 800,
-"scope": "family",
-"thumb": "/catalogue-img/156cf09ba5a99ed2-400.webp",
-"verified": true,
-"width": 800
-}
-],
-"scope": "family",
-"verified": true
-},
-"tvs-girling-29022163": {
 "brand": "TVS Girling",
 "images": [
 {

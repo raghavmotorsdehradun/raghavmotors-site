@@ -1,0 +1,392 @@
+[
+ {
+  "pn": "ZA-4053",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Ashok Leyland",
+    "Stile"
+   ]
+  ],
+  "grid": [
+   "PUNTO/FIAT STILE/ INDICA VISTA DSL.",
+   "INDICA VISTA/PUNTO/ MANZA/STILE (DIESEL)"
+  ],
+  "pricelist": [
+   "PUNTO / STILE / INDICA VISTA (DIESEL)",
+   "INDICA VISTA DIESEL/PUNTO/ MANZA/STILE"
+  ]
+ },
+ {
+  "pn": "ZA-4066",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Tata",
+    "207 DI"
+   ]
+  ],
+  "grid": [
+   "207 DI/ WINGER"
+  ],
+  "pricelist": [
+   "207 Dl / WINGER"
+  ]
+ },
+ {
+  "pn": "ZA-4156",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Toyota",
+    "Etios"
+   ]
+  ],
+  "grid": [
+   "ETIOS/LIVA (DIESEL) / YARIS PETROL"
+  ],
+  "pricelist": [
+   "ETIOS-LIVA DIESEL / YARIS PETROL"
+  ]
+ },
+ {
+  "pn": "ZA-4157",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Toyota",
+    "Etios"
+   ]
+  ],
+  "grid": [
+   "ETIOS/LIVA (PETROL) (PU HANDLE TYPE)"
+  ],
+  "pricelist": [
+   "ETIOS-LIVA PETROL (PU HANDLE TYPE)"
+  ]
+ },
+ {
+  "pn": "ZA-4207",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Mahindra",
+    "Scorpio"
+   ]
+  ],
+  "grid": [
+   "LOGAN PETROL",
+   "SCORPIO CRDe 2014 (FOAM TYPE)"
+  ],
+  "pricelist": [
+   "LOGAN PETROL"
+  ]
+ },
+ {
+  "pn": "ZA-4227",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Mahindra",
+    "Bolero Pik-Up"
+   ]
+  ],
+  "grid": [
+   "BOLERO 2.5 LTR PICKUP BS-6 2019/ BOLERO CAMPER/ MAXI TRUCK/ MAXX PICKUPSCORPIO 1ST GEN"
+  ],
+  "pricelist": [
+   "BOLERO 2.5 LTR PICKUP BS-6"
+  ]
+ },
+ {
+  "pn": "ZA-4454",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Force",
+    "Traveller"
+   ]
+  ],
+  "grid": [
+   "TRAX 2018 (FM 2.0 CR ENGINE) 3 CYLINDER CRUISER/TOOFA / GURKHA/ /URBANIA VAN-MINI BUS"
+  ],
+  "pricelist": [
+   "TRAX 2018 (FM 2.0 CR ENGINE) 3 CYLINDER CRUISER / TOOFAN / GURKHA"
+  ]
+ },
+ {
+  "pn": "ZC-6077",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Toyota",
+    "Camry"
+   ]
+  ],
+  "grid": [
+   "CAMRY HYBRID CabinFilter COROLLA"
+  ],
+  "pricelist": [
+   "COROLLA"
+  ]
+ },
+ {
+  "pn": "ZC-6077",
+  "src": "zip-cabin-2026-01",
+  "extra": [
+   [
+    "Tata",
+    "Tiago"
+   ],
+   [
+    "Tata",
+    "Tigor"
+   ]
+  ],
+  "grid": [
+   "TIAGO EV / TIGOR EV / XPRES T EV PAPER TYPE CabinFilter COROLLA"
+  ],
+  "pricelist": [
+   "COROLLA"
+  ]
+ },
+ {
+  "pn": "ZC-6326",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Chevrolet",
+    "Aveo"
+   ],
+   [
+    "Chevrolet",
+    "Aveo U-VA"
+   ],
+   [
+    "Chevrolet",
+    "Optra"
+   ],
+   [
+    "Daewoo",
+    "Cielo"
+   ],
+   [
+    "Opel",
+    "Corsa"
+   ]
+  ],
+  "grid": [
+   "CORSA/ASTRA/ OPTRA / AVEO / CIELO/UVA CabinFilter ASTRA"
+  ],
+  "pricelist": [
+   "ASTRA"
+  ]
+ },
+ {
+  "pn": "ZC-6326",
+  "src": "zip-cabin-2026-01",
+  "extra": [
+   [
+    "Datsun",
+    "Go"
+   ],
+   [
+    "Datsun",
+    "Redi-Go"
+   ],
+   [
+    "Renault",
+    "Kiger"
+   ],
+   [
+    "Renault",
+    "Triber"
+   ]
+  ],
+  "grid": [
+   "DATSUN GO/ TRIBER REDI GO / KIGER CabinFilter ASTRA"
+  ],
+  "pricelist": [
+   "ASTRA"
+  ]
+ },
+ {
+  "pn": "ZC-6352",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Volkswagen",
+    "Vento"
+   ]
+  ],
+  "grid": [
+   "LAURA /PASSAT /JETTA / SUPERB T-2 /AUDI Q3",
+   "RAPID/VENTO (PETROL) CabinFilter LAURA / PASSAT /JETTA / SUPERB T-2 /AUDI Q3",
+   "LAURA / PASSAT /JETTA/ SUPERB T-2 /AUDI Q3"
+  ],
+  "pricelist": [
+   "LAURA / PASSAT / JETTA / SUPERB T-2/ AUDI Q3",
+   "LAURA / PASSAT / JETTA /SUPERB T-2 / AUDI -Q3"
+  ]
+ },
+ {
+  "pn": "ZC-6572C",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Hyundai",
+    "Creta"
+   ],
+   [
+    "Kia",
+    "Seltos"
+   ],
+   [
+    "MG",
+    "Hector"
+   ]
+  ],
+  "grid": [
+   "SELTOS / CRETA 2020 / VENUE / SONET / CARNIVAL / HECTOR / SYROS 2025",
+   "VENUE 2019/ VERNA 2017 5TH GEN /SONET / KIA CARENS /i20 2020/ SYROS 2025"
+  ],
+  "pricelist": [
+   "VENUE 2019/ VERNA VERNA 2017 5TH GEN/ SONET/ KIA CARENS / i 20 2020/ SYROS",
+   "VENUE 2019/ VERNA 2017 5TH GEN / SONET/ KIA CARENS / i 20"
+  ]
+ },
+ {
+  "pn": "ZD-3134",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Mahindra",
+    "XUV500"
+   ]
+  ],
+  "grid": [
+   "LOGAN/SUNNY/ MICRA/ DUSTER 3-PIPE",
+   "MICRA/SUNNY/ LOGAN/DUSTER (3-PIPE) XUV 500",
+   "DUSTER (3-PIPE) / LOGAN/MICRA / SUNNY/XUV 500"
+  ],
+  "pricelist": [
+   "LOGAN / SUNNY / MICRA / DUSTER (3-PIPE)",
+   "MICRA / SUNNY/ LOGAN /DUSTER XUV",
+   "DUSTER / LOGAN / MICRA / SUNNY / DUSTER (3PIPE) / XUV"
+  ]
+ },
+ {
+  "pn": "ZD-3136",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Mahindra",
+    "KUV100"
+   ]
+  ],
+  "grid": [
+   "M HAWK/ BOLERO 2013 (ZIG-ZAG)/ TUV 300/ KUV 100"
+  ],
+  "pricelist": [
+   "M HAWK / BOLERO 2013 (ZIG-ZAG) / TUV 300 / KUV"
+  ]
+ },
+ {
+  "pn": "ZD-3139",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Mahindra",
+    "XUV700"
+   ]
+  ],
+  "grid": [
+   "BOLERO BS-6/ XUV 700 S0305D020021N"
+  ],
+  "pricelist": [
+   "BOLERO BS-6 / XUV"
+  ]
+ },
+ {
+  "pn": "ZO-1037",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Tata",
+    "207 DI"
+   ]
+  ],
+  "grid": [
+   "SPACIO PAPER TYPE / 207 DI/ZETOR 5911"
+  ],
+  "pricelist": [
+   "SPACIO PAPER TYPE / 207 Dl / ZETOR"
+  ]
+ },
+ {
+  "pn": "ZO-1046",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Volkswagen",
+    "Vento"
+   ]
+  ],
+  "grid": [
+   "ACE DICOR / ACE MEGA/ INTRA V10 BS-VI",
+   "POLO / VENTO / ACE DICOR / ACE MEGA / INTRA V10 BS-VIEO"
+  ],
+  "pricelist": [
+   "ACE DICOR / ACE MEGA / INTRA V10 BS-VI",
+   "ACE DICOR /ACE MEGA / INTRA V10 BS-VI"
+  ]
+ },
+ {
+  "pn": "ZO-1140",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Mahindra",
+    "XUV700"
+   ]
+  ],
+  "grid": [
+   "THAR 2ND GEN/ SCORPIO S-11/ SCORPIO-N/ XUV 700"
+  ],
+  "pricelist": [
+   "THAR 2ND GEN / SCORPIO S-11/ SCORPIO N / XUV"
+  ]
+ },
+ {
+  "pn": "ZO-1911",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "BMW",
+    "1 Series"
+   ]
+  ],
+  "grid": [
+   "BMW 1 SERIES (F20)/ 3 SERIES (F30)/3 SERIES GT (F34)/5 SERIES (F10)/ X3 (F25) PETROL / DIESEL (11428575211)"
+  ],
+  "pricelist": [
+   "BMW1 SERIES (F20) / 3 SERIES (F30) / 3 SERIES GT(F34)/ 5 SERIES (F10) / X3(F25) PETROL / DIESEL ( 11428575211)"
+  ]
+ },
+ {
+  "pn": "ZP-2014",
+  "src": "zip-catalogue-2026-03",
+  "extra": [
+   [
+    "Maruti Suzuki",
+    "Alto 800"
+   ]
+  ],
+  "grid": [
+   "ALTO 800"
+  ],
+  "pricelist": [
+   "ALTO"
+  ]
+ }
+]

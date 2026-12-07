@@ -6,12 +6,12 @@ Verified = passed the script review, the separate visual review and the detail f
 |---|---|---|---|---|---|
 | Gabriel | 1865 | 1841 | 1624 | 0 | 24 |
 | Auto Koi | 1256 | 31 | 0 | 951 | 274 |
-| Bosch | 1186 | 935 | 929 | 54 | 197 |
+| Bosch | 1198 | 935 | 929 | 54 | 209 |
 | Optibelt | 820 | 820 | 820 | 0 | 0 |
 | Lumax | 813 | 452 | 304 | 217 | 144 |
 | Uno Minda | 718 | 644 | 98 | 16 | 58 |
 | ZIP | 697 | 521 | 2 | 167 | 9 |
-| TVS Girling | 575 | 163 | 136 | 399 | 13 |
+| TVS Girling | 571 | 159 | 132 | 399 | 13 |
 | Valeo | 354 | 274 | 274 | 0 | 80 |
 | Galio | 313 | 309 | 123 | 4 | 0 |
 | Liqui Moly | 293 | 274 | 212 | 9 | 10 |
@@ -34,7 +34,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Champion | 25 | 25 | 25 | 0 | 0 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Delphi | 12 | 10 | 9 | 0 | 2 |
-| **Total** | 10418 | 6925 | 4873 | 2012 | 1481 |
+| **Total** | 10426 | 6921 | 4869 | 2012 | 1493 |
 
 ## Why photos were rejected (products affected)
 
