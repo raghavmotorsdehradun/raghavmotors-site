@@ -60,87 +60,16 @@
  },
  "same_all": [
   [
-   "bosch-0986ab75084ar",
-   "bosch-0986ab75904ar"
-  ],
-  [
-   "bosch-0986ab70234ar",
-   "bosch-0986ab70484ar"
-  ],
-  [
    "bosch-0986ab75444ar",
-   "bosch-0986ab75674ar",
-   "bosch-0986ab75914ar"
-  ],
-  [
-   "bosch-02047143154ar",
-   "bosch-02047940904ar"
-  ],
-  [
-   "bosch-0986ab8030e7a",
-   "bosch-0986ab8031e7a"
-  ],
-  [
-   "bosch-0986ab81284ar",
-   "bosch-0986ab81294ar"
+   "bosch-0986ab75674ar"
   ],
   [
    "tvs-girling-29049040",
-   "tvs-girling-29049353",
-   "tvs-girling-29049354",
-   "tvs-girling-29049363",
    "tvs-girling-29049403"
   ],
   [
-   "tvs-girling-29049727",
-   "tvs-girling-29049836"
-  ],
-  [
-   "tvs-girling-29049394",
-   "tvs-girling-29049435"
-  ],
-  [
-   "tvs-girling-29049937",
-   "tvs-girling-29050032",
-   "tvs-girling-29050188"
-  ],
-  [
-   "bosch-f002h239048f8",
-   "bosch-f002h239118f8",
-   "bosch-f002h26050kc8"
-  ],
-  [
-   "bosch-f002h239318f8",
-   "bosch-f002h239328f8"
-  ],
-  [
-   "bosch-f002h239468f8",
-   "bosch-f002h239478f8"
-  ],
-  [
-   "bosch-f002h239498f8",
-   "bosch-f002h260188f8"
-  ],
-  [
-   "bosch-f002h260018f8",
-   "bosch-f002h260028f8"
-  ],
-  [
-   "bosch-f002h239348f8",
-   "bosch-f002h260128f8"
-  ],
-  [
-   "bosch-f002h239378f8",
-   "bosch-f002h239388f8"
-  ],
-  [
    "tvs-girling-29046134",
-   "tvs-girling-29046404",
-   "tvs-girling-29046585"
-  ],
-  [
-   "tvs-girling-29046141",
-   "tvs-girling-29046405"
+   "tvs-girling-29046404"
   ],
   [
    "gabriel-ambp363158f",
@@ -173,12 +102,6 @@
    "gabriel-ambp363169r"
   ],
   [
-   "uno-minda-br1206",
-   "uno-minda-br1206s",
-   "uno-minda-br1207",
-   "uno-minda-br1207s"
-  ],
-  [
    "uno-minda-br1407",
    "uno-minda-br1407s",
    "uno-minda-br1408"
@@ -201,52 +124,12 @@
    "uno-minda-br2003os"
   ],
   [
-   "tvs-girling-29067445",
-   "tvs-girling-29067791"
-  ],
-  [
-   "tvs-girling-29019715",
-   "tvs-girling-29022162"
-  ],
-  [
-   "galio-gfeb026",
-   "galio-gfeb027"
-  ],
-  [
-   "bardahl-lv02034018r",
-   "bardahl-lv01009007"
-  ],
-  [
-   "bosch-0986ab70404ar",
-   "bosch-0986ab70414ar"
-  ],
-  [
-   "tvs-girling-29067839",
-   "tvs-girling-29067859"
-  ],
-  [
-   "valeo-815021",
-   "valeo-815022"
-  ],
-  [
-   "valeo-814077",
-   "valeo-814806"
-  ],
-  [
-   "valeo-815117",
-   "valeo-815118"
+   "uno-minda-br1207",
+   "uno-minda-br1207s"
   ],
   [
    "uno-minda-835198",
    "uno-minda-835260"
-  ],
-  [
-   "valeo-406505",
-   "valeo-406526"
-  ],
-  [
-   "valeo-406528",
-   "valeo-406529"
   ],
   [
    "castrol-castrol-gtx-5w-30-engine-oil-191639",
@@ -305,15 +188,6 @@
    "kk-lighting-lg11010"
   ],
   [
-   "kk-lighting-kr11001a",
-   "kk-lighting-kr11001ab"
-  ],
-  [
-   "lumax-039ffldrlset",
-   "lumax-039fflm55wset",
-   "lumax-039fflmlrset"
-  ],
-  [
    "uno-minda-ff5002bktd",
    "uno-minda-ff5063am",
    "uno-minda-ff5063m"
@@ -340,28 +214,8 @@
    "kk-lighting-kk61128aaw"
   ],
   [
-   "lumax-047hlabphml",
-   "lumax-047hlabphwml"
-  ],
-  [
    "lumax-031hla",
    "lumax-031hlamn"
-  ],
-  [
-   "lumax-047hlabdrl",
-   "lumax-047hlabdrlind"
-  ],
-  [
-   "lumax-011hlaml",
-   "lumax-011hlamml"
-  ],
-  [
-   "lumax-030hlumnp",
-   "lumax-030hlut"
-  ],
-  [
-   "lumax-447hlakvdmt1l",
-   "lumax-447hlakvdmt2l"
   ],
   [
    "lumax-013hlacsylbk",
@@ -372,9 +226,9 @@
    "lumax-013hlanwm"
   ],
   [
-   "lumax-034hlal",
    "lumax-034hlaml",
-   "lumax-034hlamwml"
+   "lumax-034hlamwml",
+   "lumax-034hlal"
   ],
   [
    "lumax-046hlalbl",
@@ -449,42 +303,12 @@
    "uno-minda-hl57021mm"
   ],
   [
-   "kk-lighting-kk051225",
-   "kk-lighting-kk051227"
-  ],
-  [
-   "kk-lighting-kk061226",
-   "kk-lighting-kk061239"
-  ],
-  [
-   "kk-lighting-kk121240",
-   "kk-lighting-kk121244"
-  ],
-  [
-   "kk-lighting-kk251253",
-   "kk-lighting-kk251254",
-   "kk-lighting-kk251261",
-   "kk-lighting-kk271261"
-  ],
-  [
    "kk-lighting-kk61959",
    "kk-lighting-kk62959"
   ],
   [
-   "kk-lighting-kk631052",
-   "kk-lighting-kk631054"
-  ],
-  [
-   "kk-lighting-kk261257",
-   "kk-lighting-kk261259"
-  ],
-  [
    "kk-lighting-kk681057a",
    "kk-lighting-kk681057ay"
-  ],
-  [
-   "kk-lighting-kk631057",
-   "kk-lighting-kk631059"
   ],
   [
    "kk-lighting-kk091160",
@@ -501,7 +325,7 @@
    "lumax-ot1llalr"
   ],
   [
-   "lumax-011blll",
+   "lumax-011blal",
    "lumax-o11blal",
    "lumax-011siam"
   ],
@@ -521,10 +345,6 @@
   [
    "lumax-034sil",
    "lumax-034silm"
-  ],
-  [
-   "lumax-147rcaledx7bsl",
-   "lumax-147rcaledx7tsl"
   ],
   [
    "lumax-147rcaledx7bsr",
@@ -547,46 +367,13 @@
    "uno-minda-il7092m"
   ],
   [
-   "kk-lighting-kk061156",
-   "kk-lighting-kk075012"
-  ],
-  [
    "kk-lighting-kk091154",
    "kk-lighting-kk111148a"
-  ],
-  [
-   "kk-lighting-kk251251",
-   "kk-lighting-kk271271",
-   "kk-lighting-kk292018"
-  ],
-  [
-   "kk-lighting-kk41407",
-   "kk-lighting-kk47204"
-  ],
-  [
-   "kk-lighting-kk42211",
-   "kk-lighting-kk43172"
-  ],
-  [
-   "kk-lighting-kk41406",
-   "kk-lighting-kk47154"
   ],
   [
    "kk-lighting-kk93800",
    "kk-lighting-kk93801",
    "kk-lighting-kk93802"
-  ],
-  [
-   "kk-lighting-kk261258",
-   "kk-lighting-kk281271a"
-  ],
-  [
-   "kk-lighting-kk68907",
-   "kk-lighting-kk68907a"
-  ],
-  [
-   "kk-lighting-kk68907ah",
-   "kk-lighting-kk68907h"
   ],
   [
    "lumax-115rcaaltzbsl",
@@ -595,22 +382,6 @@
   [
    "lumax-081rcugndi10r",
    "lumax-081rcur"
-  ],
-  [
-   "lumax-032rcal",
-   "lumax-032rcaml"
-  ],
-  [
-   "lumax-046rcaswll",
-   "lumax-046rcaswul"
-  ],
-  [
-   "lumax-115rcatgrbs20l",
-   "lumax-115rcatgrts20l"
-  ],
-  [
-   "lumax-149blarrpjlh",
-   "lumax-149rcapjbslh"
   ],
   [
    "lumax-046rcas11rdl",
@@ -717,49 +488,8 @@
    "uno-minda-tl6687m"
   ],
   [
-   "bosch-02047171144ar",
-   "bosch-02047940884ar"
-  ],
-  [
-   "bosch-02043189984ar",
-   "bosch-02043280034ar"
-  ],
-  [
-   "bosch-02047441914ar",
-   "bosch-02047441924ar"
-  ],
-  [
    "auto-koi-krpf14097",
    "auto-koi-krpf14272"
-  ],
-  [
-   "gabriel-amg115020",
-   "gabriel-amg115030",
-   "gabriel-amg115031"
-  ],
-  [
-   "gabriel-amg115025",
-   "gabriel-amg115026"
-  ],
-  [
-   "gabriel-amg105250",
-   "gabriel-amg105282"
-  ],
-  [
-   "gabriel-amg105152",
-   "gabriel-amg105264"
-  ],
-  [
-   "gabriel-amg105251",
-   "gabriel-amg115004"
-  ],
-  [
-   "gabriel-amg115002",
-   "gabriel-amg115003"
-  ],
-  [
-   "gabriel-amg115055",
-   "gabriel-amg115056"
   ],
   [
    "auto-koi-khmf2033",
@@ -767,48 +497,15 @@
   ],
   [
    "gabriel-amca357077p",
-   "gabriel-amca357077p1",
-   "gabriel-amca357079s"
+   "gabriel-amca357077p1"
   ],
   [
    "gabriel-amca357080p",
    "gabriel-amca357080p1"
   ],
   [
-   "gabriel-amca357092p",
-   "gabriel-amca357103s"
-  ],
-  [
-   "gabriel-amca3570102s",
-   "gabriel-amca357082p"
-  ],
-  [
-   "gabriel-amg815011",
-   "gabriel-amg81526"
-  ],
-  [
-   "gabriel-amg815111",
-   "gabriel-amg81559"
-  ],
-  [
-   "gabriel-amg81520",
-   "gabriel-amg81557"
-  ],
-  [
    "auto-koi-krpf14567",
    "auto-koi-krpf14582"
-  ],
-  [
-   "gabriel-amg105041",
-   "gabriel-amg105107"
-  ],
-  [
-   "gabriel-amg01a1288",
-   "gabriel-amg01a1289"
-  ],
-  [
-   "gabriel-amg115024",
-   "gabriel-amg115039"
   ],
   [
    "gabriel-amg07862",

@@ -8796,8 +8796,7 @@
 "variant_key": "bosch-0986ab70224ar"
 },
 "bosch-0986ab70234ar": {
-"product_id": "bosch-0986ab70234ar",
-"variant_key": "bosch-0986ab70234ar"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-0986ab70324ar": {
 "removed": "truck or bus"
@@ -8815,12 +8814,10 @@
 "variant_key": "bosch-0986ab70394ar"
 },
 "bosch-0986ab70404ar": {
-"product_id": "bosch-0986ab70404ar",
-"variant_key": "bosch-0986ab70404ar"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-0986ab70414ar": {
-"product_id": "bosch-0986ab70414ar",
-"variant_key": "bosch-0986ab70414ar"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "bosch-0986ab70434ar": {
 "product_id": "bosch-0986ab70434ar",
@@ -25860,7 +25857,7 @@
 "variant_key": "lumax-008sil"
 },
 "lumax-011blacr": {
-"product_id": "lumax-011blal",
+"product_id": "lumax-011blll",
 "variant_key": "lumax-011blacr"
 },
 "lumax-011blacrl": {
@@ -25868,7 +25865,7 @@
 "variant_key": "lumax-011blacrl"
 },
 "lumax-011blacrr": {
-"product_id": "lumax-011blll",
+"product_id": "lumax-o11blal",
 "variant_key": "lumax-011blacrr"
 },
 "lumax-011blal": {
@@ -25876,7 +25873,7 @@
 "variant_key": "lumax-011blal"
 },
 "lumax-011blar": {
-"product_id": "lumax-o11blal",
+"product_id": "lumax-011blal",
 "variant_key": "lumax-011blar"
 },
 "lumax-011bllcr": {
@@ -26385,7 +26382,7 @@
 "variant_key": "lumax-028hlawmr"
 },
 "lumax-028rcakdl": {
-"product_id": "lumax-028rcukdl",
+"product_id": "lumax-028rcakdl",
 "variant_key": "lumax-028rcakdl"
 },
 "lumax-028rcakdr": {
@@ -26413,7 +26410,7 @@
 "variant_key": "lumax-028rcukdl"
 },
 "lumax-028rcukdr": {
-"product_id": "lumax-028rcukdr",
+"product_id": "lumax-028rcukdl",
 "variant_key": "lumax-028rcukdr"
 },
 "lumax-028rcul": {
@@ -26596,11 +26593,11 @@
 "variant_key": "lumax-032rcaml"
 },
 "lumax-032rcamr": {
-"product_id": "lumax-032rcal",
+"product_id": "lumax-032rcaml",
 "variant_key": "lumax-032rcamr"
 },
 "lumax-032rcar": {
-"product_id": "lumax-032rcaml",
+"product_id": "lumax-032rcal",
 "variant_key": "lumax-032rcar"
 },
 "lumax-032rla": {
@@ -26628,7 +26625,7 @@
 "variant_key": "lumax-033fcaledlgwl"
 },
 "lumax-033fcaledlgwr": {
-"product_id": "lumax-033fcal",
+"product_id": "lumax-033fcaledlgwl",
 "variant_key": "lumax-033fcaledlgwr"
 },
 "lumax-033fcaledr": {
@@ -26636,7 +26633,7 @@
 "variant_key": "lumax-033fcaledr"
 },
 "lumax-033fcar": {
-"product_id": "lumax-033fcaledlgwl",
+"product_id": "lumax-033fcal",
 "variant_key": "lumax-033fcar"
 },
 "lumax-033fcarb": {
@@ -26970,7 +26967,7 @@
 "variant_key": "lumax-044hlutvrt3l"
 },
 "lumax-044hlutvrt3r": {
-"product_id": "lumax-044hlatl",
+"product_id": "lumax-044hlutvrt3l",
 "variant_key": "lumax-044hlutvrt3r"
 },
 "lumax-044platl": {
@@ -27098,11 +27095,11 @@
 "variant_key": "lumax-046ftsthrledl"
 },
 "lumax-046ftsthrledr": {
-"product_id": "lumax-046ftsthrl",
+"product_id": "lumax-046ftsthrledl",
 "variant_key": "lumax-046ftsthrledr"
 },
 "lumax-046ftsthrr": {
-"product_id": "lumax-046ftsthrledl",
+"product_id": "lumax-046ftsthrl",
 "variant_key": "lumax-046ftsthrr"
 },
 "lumax-046hla510t3l": {
@@ -27277,7 +27274,7 @@
 "variant_key": "lumax-046rcas6clrl"
 },
 "lumax-046rcas6clrr": {
-"product_id": "lumax-046rcas6rbl",
+"product_id": "lumax-046rcus6clrl",
 "variant_key": "lumax-046rcas6clrr"
 },
 "lumax-046rcas6rbl": {
@@ -27285,7 +27282,7 @@
 "variant_key": "lumax-046rcas6rbl"
 },
 "lumax-046rcas6rbr": {
-"product_id": "lumax-046rcus11rdl",
+"product_id": "lumax-046rcas6rbl",
 "variant_key": "lumax-046rcas6rbr"
 },
 "lumax-046rcaswll": {
@@ -27321,7 +27318,7 @@
 "variant_key": "lumax-046rcaxrr"
 },
 "lumax-046rcu56clrr": {
-"product_id": "lumax-046rcus6clrl",
+"product_id": "lumax-046rcus6rbl",
 "variant_key": "lumax-046rcu56clrr"
 },
 "lumax-046rculol": {
@@ -27337,7 +27334,7 @@
 "variant_key": "lumax-046rcus11rdl"
 },
 "lumax-046rcus11rdr": {
-"product_id": "lumax-046rcus6rbl",
+"product_id": "lumax-046rcus11rdl",
 "variant_key": "lumax-046rcus11rdr"
 },
 "lumax-046rcus6clrl": {
@@ -27850,11 +27847,11 @@
 "variant_key": "lumax-072hluetosml"
 },
 "lumax-072hluetosmr": {
-"product_id": "lumax-072hluetosl",
+"product_id": "lumax-072hluetosmr",
 "variant_key": "lumax-072hluetosmr"
 },
 "lumax-072hluetosr": {
-"product_id": "lumax-072hluetosr",
+"product_id": "lumax-072hluetosl",
 "variant_key": "lumax-072hluetosr"
 },
 "lumax-072hluint3l": {
@@ -27918,7 +27915,7 @@
 "variant_key": "lumax-072rcayrslbsl"
 },
 "lumax-072rcayrslbsr": {
-"product_id": "lumax-072rcayrsltsl",
+"product_id": "lumax-072rcayrslbsr",
 "variant_key": "lumax-072rcayrslbsr"
 },
 "lumax-072rcayrsltsl": {
@@ -27926,7 +27923,7 @@
 "variant_key": "lumax-072rcayrsltsl"
 },
 "lumax-072rcayrsltsr": {
-"product_id": "lumax-072rcayrsltsr",
+"product_id": "lumax-072rcayrsltsl",
 "variant_key": "lumax-072rcayrsltsr"
 },
 "lumax-072rcucll": {
@@ -28194,7 +28191,7 @@
 "variant_key": "lumax-081rcaxcntl"
 },
 "lumax-081rcaxcntr": {
-"product_id": "lumax-081rcuxcntlh",
+"product_id": "lumax-081rcaxcntr",
 "variant_key": "lumax-081rcaxcntr"
 },
 "lumax-081rcugndi10l": {
@@ -28227,7 +28224,7 @@
 "variant_key": "lumax-081rcuxcntlh"
 },
 "lumax-081rcuxcntrh": {
-"product_id": "lumax-081rcuxcntrh",
+"product_id": "lumax-081rcuxcntlh",
 "variant_key": "lumax-081rcuxcntrh"
 },
 "lumax-082hlut2l": {
@@ -28812,7 +28809,7 @@
 "variant_key": "lumax-131hlusw18l"
 },
 "lumax-131hlusw18r": {
-"product_id": "lumax-131hlawmld",
+"product_id": "lumax-131hlusw18l",
 "variant_key": "lumax-131hlusw18r"
 },
 "lumax-131hluswt18l": {
@@ -29195,7 +29192,7 @@
 "variant_key": "lumax-148rcajzl"
 },
 "lumax-148rcajzr": {
-"product_id": "lumax-148rcajazuprl",
+"product_id": "lumax-148rcajzl",
 "variant_key": "lumax-148rcajzr"
 },
 "lumax-148rcal": {
@@ -29255,7 +29252,7 @@
 "variant_key": "lumax-148rcawv20tsl"
 },
 "lumax-148rcawv20tsr": {
-"product_id": "lumax-148rcuwrvl",
+"product_id": "lumax-148rcawv20tsr",
 "variant_key": "lumax-148rcawv20tsr"
 },
 "lumax-148rcuamzt3l": {
@@ -29287,7 +29284,7 @@
 "variant_key": "lumax-148rcujzl"
 },
 "lumax-148rcujzr": {
-"product_id": "lumax-148rcajzl",
+"product_id": "lumax-148rcujzl",
 "variant_key": "lumax-148rcujzr"
 },
 "lumax-148rcul": {
@@ -29311,7 +29308,7 @@
 "variant_key": "lumax-148rcuwrvl"
 },
 "lumax-148rcuwrvr": {
-"product_id": "lumax-148rcuwrvr",
+"product_id": "lumax-148rcuwrvl",
 "variant_key": "lumax-148rcuwrvr"
 },
 "lumax-148tlaledamzl": {
@@ -29343,7 +29340,7 @@
 "variant_key": "lumax-149rcapjbslh"
 },
 "lumax-149rcapjbsrh": {
-"product_id": "lumax-149blarrpjlh",
+"product_id": "lumax-149rcapjbslh",
 "variant_key": "lumax-149rcapjbsrh"
 },
 "lumax-149rcapjtslh": {
@@ -29351,7 +29348,7 @@
 "variant_key": "lumax-149rcapjtslh"
 },
 "lumax-149rcapjtsrh": {
-"product_id": "lumax-149rcapjbslh",
+"product_id": "lumax-149rcapjtslh",
 "variant_key": "lumax-149rcapjtsrh"
 },
 "lumax-24h44310090rl": {
@@ -37366,12 +37363,10 @@
 "variant_key": "tvs-girling-29019692"
 },
 "tvs-girling-29019715": {
-"product_id": "tvs-girling-29019715",
-"variant_key": "tvs-girling-29019715"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29019716": {
-"product_id": "tvs-girling-29019715",
-"variant_key": "tvs-girling-29019716"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29019731": {
 "product_id": "tvs-girling-29019731",
@@ -37506,12 +37501,10 @@
 "variant_key": "tvs-girling-29022161"
 },
 "tvs-girling-29022162": {
-"product_id": "tvs-girling-29022162",
-"variant_key": "tvs-girling-29022162"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29022163": {
-"product_id": "tvs-girling-29022162",
-"variant_key": "tvs-girling-29022163"
+"removed": "fits only pick-ups, mini trucks or vans"
 },
 "tvs-girling-29022383": {
 "removed": "fits only pick-ups, mini trucks or vans"

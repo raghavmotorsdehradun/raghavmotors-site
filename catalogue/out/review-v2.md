@@ -1,13 +1,13 @@
 # Catalogue review, stage 2 (unify)
 
 - Stage-1 items read: 12957
-- Removed: 2794
+- Removed: 2801
   - two-wheeler: 487
   - new source item with no car we list: 458
   - checked: timing belt with no size or car data from Optibelt: 327
   - truck or bus: 271
   - same part listed twice: 270
-  - fits only pick-ups, mini trucks or vans: 212
+  - fits only pick-ups, mini trucks or vans: 219
   - not a car part: 173
   - segment not stated by the source: 85
   - checked: Not a four-wheeler car part: commercial vehicle: 84
@@ -47,10 +47,10 @@
   - checked: Fits only Land Rover, an import the shop does not serve.: 1
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
-- Sellable items kept: 10200
-- Products after unifying options: 9067 (926 have options, 1924 options in all)
-- Products linked to at least one car model: 7155; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1219
-- Car makes: 30; models: 323; models with at least one product: 279
+- Sellable items kept: 10193
+- Products after unifying options: 9062 (924 have options, 1920 options in all)
+- Products linked to at least one car model: 7153; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1216
+- Car makes: 30; models: 323; models with at least one product: 280
 
 ## Products per category
 
@@ -68,9 +68,9 @@
 | Filters | Other Filters | 21 |
 | Filters | CNG Filters | 2 |
 | Brakes | Brake Pads | 660 |
-| Brakes | Brake Cylinders & Calipers | 327 |
+| Brakes | Brake Cylinders & Calipers | 326 |
 | Brakes | Brake Discs | 151 |
-| Brakes | Brake Parts | 84 |
+| Brakes | Brake Parts | 82 |
 | Brakes | Brake Shoes | 64 |
 | Brakes | Brake Hoses & Cables | 54 |
 | Batteries | Car Batteries | 211 |
@@ -98,7 +98,7 @@
 | Ignition | Spark Plugs | 225 |
 | Ignition | Glow Plugs | 8 |
 | Ignition | Ignition Coils | 5 |
-| Clutch | Clutch Cables & Cylinders | 135 |
+| Clutch | Clutch Cables & Cylinders | 133 |
 | Clutch | Clutch Kits | 21 |
 | Belts & Pulleys | Fan & Drive Belts | 820 |
 | Wipers | Wiper Blades | 128 |
@@ -127,20 +127,20 @@
 | brand | products | with car link |
 |---|---|---|
 | Gabriel | 1461 | 1434 |
-| Bosch | 1192 | 1161 |
+| Bosch | 1189 | 1158 |
 | Auto Koi | 1146 | 1114 |
 | Optibelt | 820 | 0 |
 | ZIP | 692 | 664 |
 | Lumax | 567 | 524 |
 | Uno Minda | 530 | 445 |
-| TVS Girling | 478 | 461 |
+| TVS Girling | 476 | 461 |
 | Valeo | 353 | 342 |
 | Galio | 310 | 252 |
 | KK Lighting | 247 | 247 |
 | Mahle | 228 | 228 |
 | Liqui Moly | 166 | 0 |
 | Osram | 103 | 32 |
-| Exide | 99 | 56 |
+| Exide | 99 | 57 |
 | Amaron | 84 | 52 |
 | NGK | 84 | 84 |
 | Blaupunkt | 81 | 0 |

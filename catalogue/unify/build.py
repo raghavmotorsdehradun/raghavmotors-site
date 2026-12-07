@@ -735,9 +735,24 @@ def run() -> dict:
             split = [[i] for i in its]
         elif k[0] == "side" and len(its) > 2:
             # several lefts/rights that differ only by part number: pair them in order
+            # pair by part-number stem (the L/R or LH/RH letter removed), not by listing order (QA 2026-12-07)
+            def stem(i):
+                pk = re.sub(r"[^A-Z0-9]", "", str(i["p"].get("part_number") or i["p"]["key"]).upper())
+                return re.sub(r"(LH|RH|L|R)$", "", pk)
             ls = [i for i in its if i["label"] == "Left"]
             rs = [i for i in its if i["label"] == "Right"]
-            split = [[a, b] for a, b in zip(ls, rs)] + [[x] for x in ls[len(rs):] + rs[len(ls):]]
+            split, used_r = [], set()
+            for a in ls:
+                mate = next((r_ for r_ in rs if id(r_) not in used_r and stem(r_) == stem(a)), None)
+                if mate is not None:
+                    used_r.add(id(mate)); split.append([a, mate])
+                else:
+                    split.append([a])
+            # whatever has no stem mate pairs in listing order, as before
+            lone_l = [g_[0] for g_ in split if len(g_) == 1]
+            lone_r = [r_ for r_ in rs if id(r_) not in used_r]
+            split = [g_ for g_ in split if len(g_) == 2] + [[a, b] for a, b in zip(lone_l, lone_r)] + \
+                [[x] for x in lone_l[len(lone_r):] + lone_r[len(lone_l):]]
             for g in split:
                 if len(g) == 1:
                     g[0]["name"] = f"{g[0]['name']}, {g[0]['label']}"
