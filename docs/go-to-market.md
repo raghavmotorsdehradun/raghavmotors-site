@@ -1,12 +1,16 @@
 # Raghav Motors: go-to-market plan
 
+> Growth plan to triple revenue (7 Dec 2026) builds on this file: see docs/gtm/growth-plan.md.
+> This file keeps the weekly channel habits; that one adds targets, trade and hill-town engines,
+> selling habits and repeat buying.
+
 Written 3 Dec 2026 for the family running the shop. It assumes little spare time: most of it is
 habits of 5 to 15 minutes, done from the phone, in the shop.
 
 ## Ground rules (these do not change)
 
 - Only real facts. Third-generation family business (Das Sons about 50 years ago, Raghav Motors
-  since 2000). Google 4.9 from 453 reviews, Justdial 5.0 from 713 ratings (update the numbers when
+  since 2000). Google 4.9 from 453 reviews, Justdial 5.0 from 729 ratings (update the numbers when
   they change). Genuine company parts and many other brands, budget to premium. Delivery in
   Dehradun; parts sent to Mussoorie, Doiwala, Haridwar, Uttarkashi, Pauri Garhwal and more on
   request. Jump start 24x7 across Dehradun, starts at ₹600. Open 10 AM to 8 PM every day.
@@ -108,7 +112,7 @@ Time: 10 minutes a week.
 - Reply to Justdial reviews, same as Google. Ask Justdial callers too: "Please rate us on
   Justdial."
 - Justdial sends enquiries as calls and SMS leads. Answer them fast; a slow answer is a lost sale.
-- Paid Justdial packages: not needed. The free listing with 713 ratings is already strong.
+- Paid Justdial packages: not needed. The free listing with 729 ratings is already strong.
 
 ## Instagram and Facebook
 
