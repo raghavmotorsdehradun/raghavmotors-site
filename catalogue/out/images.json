@@ -7704,6 +7704,23 @@
 "scope": "exact",
 "verified": true
 },
+"auto-koi-kmsf1064": {
+"brand": "Auto Koi",
+"images": [
+{
+"asset": "193cd8794c41",
+"bytes": 6878,
+"full": "/catalogue-img/193cd8794c419ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/193cd8794c419ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "auto-koi-kmsf1065": {
 "brand": "Auto Koi",
 "images": [
@@ -24087,6 +24104,23 @@
 }
 ],
 "scope": "family",
+"verified": true
+},
+"bosch-0986ab75784ar": {
+"brand": "Bosch",
+"images": [
+{
+"asset": "19b018e8674a",
+"bytes": 10992,
+"full": "/catalogue-img/19b018e8674a9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/19b018e8674a9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
 "verified": true
 },
 "bosch-0986ab8025e7a": {
@@ -74635,26 +74669,18 @@
 "brand": "Galio",
 "images": [
 {
-"asset": "4965b2fe5896",
-"reason": "visual review: NOT_CLEAN: stray line right",
+"asset": "9feb978ced0e",
+"bytes": 9036,
+"full": "/catalogue-img/9feb978ced0e9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "b55b7e72fe9b",
-"reason": "visual review: NOT_CLEAN: stray line right",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "9fd8ab873f9c",
-"reason": "visual review: leftover background rectangle (round 5, 2026-12-03, strong cut-out)",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/9feb978ced0e9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "galio-gfeb001": {
 "brand": "Galio",
@@ -75373,14 +75399,8 @@
 "brand": "Galio",
 "images": [
 {
-"asset": "4c4a4a88ff18",
-"reason": "visual review: NOT_CLEAN: white blob",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "b57dabf20f0b",
-"reason": "visual review: NOT_CLEAN: white drips",
+"asset": "7bd54dac61d3",
+"reason": "visual review: photo shows a white guard, product is the Silver one",
 "scope": "exact",
 "verified": false
 }
@@ -77347,26 +77367,18 @@
 "brand": "Galio",
 "images": [
 {
-"asset": "af0a9af1113e",
-"reason": "visual review: NOT_CLEAN: white plate under cushion",
+"asset": "22fd4e743935",
+"bytes": 9408,
+"full": "/catalogue-img/22fd4e7439359ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "4fa3563beefd",
-"reason": "visual review: NOT_CLEAN: white plate under cushion",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "35bfb1d42059",
-"reason": "visual review: NOT_CLEAN: white plate under cushion",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/22fd4e7439359ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "galio-gfxu041gb": {
 "brand": "Galio",
@@ -81660,20 +81672,8 @@
 "brand": "Galio",
 "images": [
 {
-"asset": "1e46bd568850",
-"reason": "visual review: NOT_CLEAN: red plate remains",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "4cbea96664ad",
-"reason": "visual review: BAD_QUALITY: unrecognisable texture",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "7cd5a1959c27",
-"reason": "visual review: MAYBE: grey haze behind handle (round 5, 2026-12-03, strong cut-out)",
+"asset": "fadc7cfc6982",
+"reason": "visual review: cut-out lost the product (white on white), too small",
 "scope": "exact",
 "verified": false
 }
@@ -82246,6 +82246,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/586caefab9269ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"kk-lighting-kk1249142": {
+"brand": "KK Lighting",
+"images": [
+{
+"asset": "ee09ae3947a5",
+"bytes": 17664,
+"full": "/catalogue-img/ee09ae3947a59ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/ee09ae3947a59ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -89207,8 +89224,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "e007ebcddf21",
-"reason": "low resolution source (product is 283 px)",
+"asset": "51e02c021a65",
+"reason": "low resolution source (product is 291 px)",
 "scope": "exact",
 "verified": false
 }
@@ -89233,8 +89250,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "bd1c843a098c",
-"reason": "visual review: POOR: torn clear lens, brown stains, broken cut-out (round 6, 2026-12-07)",
+"asset": "5109633485ef",
+"reason": "visual review: cut-out lost the lens",
 "scope": "family",
 "verified": false
 }
@@ -89246,8 +89263,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "bd1c843a098c",
-"reason": "visual review: POOR: torn clear lens, brown stains, broken cut-out (round 6, 2026-12-07)",
+"asset": "5109633485ef",
+"reason": "visual review: cut-out lost the lens",
 "scope": "family",
 "verified": false
 }
@@ -89319,39 +89336,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "790baa14351a",
-"reason": "visual review: torn white (round 5, 2026-12-04, strong cut-out)",
+"asset": "d682892e2f21",
+"bytes": 12458,
+"full": "/catalogue-img/d682892e2f219ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "da7a7d2ca4c1",
-"reason": "visual review: jagged torn cut-out, chunk missing (round 6, 2026-12-07)",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/d682892e2f219ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-007rcltr": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "01b0641963d1",
-"reason": "visual review: torn white (round 5, 2026-12-04, strong cut-out)",
+"asset": "7e7cba3e2f0c",
+"bytes": 12256,
+"full": "/catalogue-img/7e7cba3e2f0c9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "55860d0e0cdf",
-"reason": "visual review: jagged torn cut-out, chunk missing (round 6, 2026-12-07)",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/7e7cba3e2f0c9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-008hlal": {
 "brand": "Lumax",
@@ -89485,8 +89498,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "b025c7f7d3c1",
-"reason": "visual review: cut-out broken, mostly missing (round 6, 2026-12-07)",
+"asset": "50f2bc99583a",
+"reason": "visual review: cut-out lost the lens, only a sliver left",
 "scope": "exact",
 "verified": false
 }
@@ -89511,7 +89524,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "b40b9a5d1c7c",
+"asset": "3254fb3aebad",
 "reason": "script review: one photo shared across different product types: Headlights, None",
 "scope": "family",
 "verified": false
@@ -89609,8 +89622,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "24e08c3ffc14",
-"reason": "visual review: leftover white background block / unclear object (round 6, 2026-12-07)",
+"asset": "eaabe04809de",
+"reason": "visual review: white patch left under the lamp",
 "scope": "exact",
 "verified": false
 }
@@ -89741,8 +89754,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "339100e26ec8",
-"reason": "low resolution source (product is 269 px)",
+"asset": "cd952faf22a6",
+"reason": "low resolution source (product is 282 px)",
 "scope": "exact",
 "verified": false
 }
@@ -89754,7 +89767,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "f423b703cfad",
+"asset": "f327c986fbfe",
 "reason": "low resolution source (product is 280 px)",
 "scope": "exact",
 "verified": false
@@ -89767,8 +89780,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "9eddc6cf6d24",
-"reason": "low resolution source (product is 284 px)",
+"asset": "eadc07cd2f10",
+"reason": "low resolution source (product is 280 px)",
 "scope": "exact",
 "verified": false
 }
@@ -89793,8 +89806,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "27da7e7ea033",
-"reason": "script review: product too small in the frame (41% of the side)",
+"asset": "b00951c515e9",
+"reason": "low resolution source (product is 256 px)",
 "scope": "exact",
 "verified": false
 }
@@ -89887,8 +89900,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "b043f88ad1c1",
-"reason": "visual review: fuel tank cap, not a lamp (round 6, 2026-12-07)",
+"asset": "a8263fe6d93d",
+"reason": "visual review: cut-out damaged the cap",
 "scope": "exact",
 "verified": false
 }
@@ -90036,14 +90049,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3b30ef1120c1",
-"reason": "low resolution source (product is 195 px)",
+"asset": "4b48cdf6d98a",
+"bytes": 23322,
+"full": "/catalogue-img/4b48cdf6d98a9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/4b48cdf6d98a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-013hlanwml": {
 "brand": "Lumax",
@@ -90168,7 +90185,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "1ccd598216a1",
+"asset": "d8df31463feb",
 "reason": "low resolution source (product is 297 px)",
 "scope": "family",
 "verified": false
@@ -90181,7 +90198,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "1ccd598216a1",
+"asset": "d8df31463feb",
 "reason": "low resolution source (product is 297 px)",
 "scope": "family",
 "verified": false
@@ -90228,7 +90245,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "f668ec6b37be",
+"asset": "6ad0303378d9",
 "reason": "low resolution source (product is 297 px)",
 "scope": "family",
 "verified": false
@@ -90241,7 +90258,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "f668ec6b37be",
+"asset": "6ad0303378d9",
 "reason": "low resolution source (product is 297 px)",
 "scope": "family",
 "verified": false
@@ -90254,27 +90271,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "b04dd004631b",
-"reason": "visual review: POOR: white jagged halo at bottom (round 6, 2026-12-07)",
+"asset": "5a3e5c531b89",
+"bytes": 15150,
+"full": "/catalogue-img/5a3e5c531b899ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/5a3e5c531b899ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-013rcuir": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "b04dd004631b",
-"reason": "visual review: POOR: white jagged halo at bottom (round 6, 2026-12-07)",
+"asset": "5a3e5c531b89",
+"bytes": 15150,
+"full": "/catalogue-img/5a3e5c531b899ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/5a3e5c531b899ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-013rcunl": {
 "brand": "Lumax",
@@ -90314,7 +90339,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "7fb82d716480",
+"asset": "aea5d30495e1",
 "reason": "low resolution source (product is 265 px)",
 "scope": "exact",
 "verified": false
@@ -90545,7 +90570,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "151df2a06b39",
+"asset": "821cde9e14af",
 "reason": "script review: one photo shared across different product types: Headlights, None",
 "scope": "family",
 "verified": false
@@ -90558,7 +90583,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "151df2a06b39",
+"asset": "821cde9e14af",
 "reason": "script review: one photo shared across different product types: Headlights, None",
 "scope": "family",
 "verified": false
@@ -90759,7 +90784,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "5fe1ab32c21a",
+"asset": "59aebd6ae439",
 "reason": "low resolution source (product is 299 px)",
 "scope": "family",
 "verified": false
@@ -90772,7 +90797,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "5fe1ab32c21a",
+"asset": "59aebd6ae439",
 "reason": "low resolution source (product is 299 px)",
 "scope": "family",
 "verified": false
@@ -90832,8 +90857,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "84a8066340b5",
-"reason": "script review: product too small in the frame (44% of the side)",
+"asset": "8e0f65a902a1",
+"reason": "low resolution source (product is 268 px)",
 "scope": "exact",
 "verified": false
 }
@@ -91531,7 +91556,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3c82e55c1444",
+"asset": "b0563d7b7b7b",
 "reason": "low resolution source (product is 298 px)",
 "scope": "family",
 "verified": false
@@ -91544,7 +91569,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3c82e55c1444",
+"asset": "b0563d7b7b7b",
 "reason": "low resolution source (product is 298 px)",
 "scope": "family",
 "verified": false
@@ -91835,14 +91860,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "ecff9b1ed596",
-"reason": "script review: one photo shared across different product types: Indicators & Other Lamps, None",
-"scope": "family",
-"verified": false
+"asset": "5e05c4109d60",
+"bytes": 12406,
+"full": "/catalogue-img/5e05c4109d609ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/5e05c4109d609ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "lumax-032cla": {
 "brand": "Lumax",
@@ -92293,8 +92322,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "c2eccbbc6b3b",
-"reason": "visual review: leftover white background block / unclear object (round 6, 2026-12-07)",
+"asset": "dbf90fb8f29f",
+"reason": "visual review: two loose pieces, unclear product",
 "scope": "exact",
 "verified": false
 }
@@ -92459,27 +92488,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "79bfae391e62",
-"reason": "visual review: POOR: jagged white cut-out remnant at bottom (round 6, 2026-12-07)",
+"asset": "264f5905c8d8",
+"bytes": 13916,
+"full": "/catalogue-img/264f5905c8d89ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/264f5905c8d89ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-034plar": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "79bfae391e62",
-"reason": "visual review: POOR: jagged white cut-out remnant at bottom (round 6, 2026-12-07)",
+"asset": "264f5905c8d8",
+"bytes": 13916,
+"full": "/catalogue-img/264f5905c8d89ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/264f5905c8d89ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-034rcul": {
 "brand": "Lumax",
@@ -92579,27 +92616,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "ecff9b1ed596",
-"reason": "script review: one photo shared across different product types: Indicators & Other Lamps, None",
+"asset": "b1228ed65f1c",
+"bytes": 15362,
+"full": "/catalogue-img/b1228ed65f1c9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/b1228ed65f1c9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-035ftlr": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "ecff9b1ed596",
-"reason": "script review: one photo shared across different product types: Indicators & Other Lamps, None",
+"asset": "b1228ed65f1c",
+"bytes": 15362,
+"full": "/catalogue-img/b1228ed65f1c9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/b1228ed65f1c9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-035ftslr": {
 "brand": "Lumax",
@@ -92690,8 +92735,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "67a5b3d141dd",
-"reason": "visual review: cut-out broken, mostly missing (round 6, 2026-12-07)",
+"asset": "7f37d1c9f44c",
+"reason": "visual review: cut-out broke the lamp into pieces",
 "scope": "exact",
 "verified": false
 }
@@ -92720,8 +92765,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "4c878414d7e7",
-"reason": "visual review: NOT_CLEAN: thin stray lines (round 5, 2026-12-03, strong cut-out)",
+"asset": "0a4f326b375e",
+"reason": "visual review: white backing plate left around the lamps",
 "scope": "exact",
 "verified": false
 }
@@ -93062,14 +93107,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3c9af6fa38c2",
-"reason": "low resolution source (product is 166 px)",
+"asset": "157447cadab6",
+"bytes": 10710,
+"full": "/catalogue-img/157447cadab69ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/157447cadab69ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-039sia": {
 "brand": "Lumax",
@@ -93476,8 +93525,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "16dbd983ba95",
-"reason": "visual review: NOT_CLEAN: second lamp cut off at right edge, tiny (round 6, 2026-12-07)",
+"asset": "8251fe9374e2",
+"reason": "low resolution source (product is 252 px)",
 "scope": "family",
 "verified": false
 }
@@ -93489,8 +93538,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "e5af11573f28",
-"reason": "low resolution source (product is 289 px)",
+"asset": "8251fe9374e2",
+"reason": "low resolution source (product is 252 px)",
 "scope": "family",
 "verified": false
 }
@@ -93515,53 +93564,69 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "e1bd55324561",
-"reason": "low resolution source (product is 176 px)",
-"scope": "exact",
-"verified": false
+"asset": "37a12d7bd5c6",
+"bytes": 17598,
+"full": "/catalogue-img/37a12d7bd5c69ed2-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/37a12d7bd5c69ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "exact",
-"verified": false
+"scope": "family",
+"verified": true
 },
 "lumax-046hla510t3r": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "02c0fe68c4c2",
-"reason": "low resolution source (product is 176 px)",
-"scope": "exact",
-"verified": false
+"asset": "37a12d7bd5c6",
+"bytes": 17598,
+"full": "/catalogue-img/37a12d7bd5c69ed2-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/37a12d7bd5c69ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "exact",
-"verified": false
+"scope": "family",
+"verified": true
 },
 "lumax-046hlalbl": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "ede4d313535a",
-"reason": "visual review: POOR: headlamp cut off on right, ragged (round 6, 2026-12-07)",
+"asset": "5082b0ae04d9",
+"bytes": 18606,
+"full": "/catalogue-img/5082b0ae04d99ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/5082b0ae04d99ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-046hlalbr": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "ede4d313535a",
-"reason": "visual review: POOR: headlamp cut off on right, ragged (round 6, 2026-12-07)",
+"asset": "5082b0ae04d9",
+"bytes": 18606,
+"full": "/catalogue-img/5082b0ae04d99ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/5082b0ae04d99ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-046hlalcl": {
 "brand": "Lumax",
@@ -94409,8 +94474,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "50d07eba5dca",
-"reason": "script review: one photo shared across different product types: Fog Lamps, Indicators & Other Lamps, None",
+"asset": "3cf74ac36e62",
+"reason": "script review: one photo shared across different product types: Fog Lamps, Indicators & Other Lamps",
 "scope": "family",
 "verified": false
 }
@@ -94422,8 +94487,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "50d07eba5dca",
-"reason": "script review: one photo shared across different product types: Fog Lamps, Indicators & Other Lamps, None",
+"asset": "3cf74ac36e62",
+"reason": "script review: one photo shared across different product types: Fog Lamps, Indicators & Other Lamps",
 "scope": "family",
 "verified": false
 }
@@ -94554,14 +94619,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "832c8e35e72e",
-"reason": "low resolution source (product is 291 px)",
-"scope": "family",
-"verified": false
+"asset": "370d814b6b30",
+"bytes": 12030,
+"full": "/catalogue-img/370d814b6b309ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/370d814b6b309ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "lumax-047fflbr20": {
 "brand": "Lumax",
@@ -94994,14 +95063,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "669aa3636632",
-"reason": "low resolution source (product is 149 px)",
+"asset": "343a942f973c",
+"bytes": 19116,
+"full": "/catalogue-img/343a942f973c9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/343a942f973c9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-047hlubr20hvr": {
 "brand": "Lumax",
@@ -95118,8 +95191,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "52e5d046a16a",
-"reason": "low resolution source (product is 292 px)",
+"asset": "66279f9cce98",
+"reason": "low resolution source (product is 290 px)",
 "scope": "exact",
 "verified": false
 }
@@ -95286,26 +95359,26 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "21fb923f3edb",
-"reason": "script review: product too small in the frame (42% of the side)",
-"scope": "exact",
+"asset": "f0a8c064e587",
+"reason": "low resolution source (product is 260 px)",
+"scope": "family",
 "verified": false
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": false
 },
 "lumax-047tllr": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "373445f438d9",
-"reason": "script review: product too small in the frame (42% of the side)",
-"scope": "exact",
+"asset": "f0a8c064e587",
+"reason": "low resolution source (product is 260 px)",
+"scope": "family",
 "verified": false
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": false
 },
 "lumax-048hlaml": {
@@ -95372,14 +95445,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "a6dfba3f3696",
-"reason": "low resolution source (product is 161 px)",
+"asset": "c1b2539ca777",
+"bytes": 14848,
+"full": "/catalogue-img/c1b2539ca7779ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/c1b2539ca7779ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-070hlacdn": {
 "brand": "Lumax",
@@ -95402,27 +95479,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "7e2be1385bd2",
-"reason": "visual review: POOR: fog lamp cut off, jagged right edge (round 6, 2026-12-07)",
+"asset": "354e473394bf",
+"bytes": 20608,
+"full": "/catalogue-img/354e473394bf9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/354e473394bf9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-072fflcrstr": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "7e2be1385bd2",
-"reason": "visual review: POOR: fog lamp cut off, jagged right edge (round 6, 2026-12-07)",
+"asset": "354e473394bf",
+"bytes": 20608,
+"full": "/catalogue-img/354e473394bf9ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/354e473394bf9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-072fflcrstset": {
 "brand": "Lumax",
@@ -95913,7 +95998,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3b704305034c",
+"asset": "a4bf3c9df12d",
 "reason": "script review: one photo shared across different product types: None, Tail Lights",
 "scope": "family",
 "verified": false
@@ -95926,7 +96011,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3b704305034c",
+"asset": "a4bf3c9df12d",
 "reason": "script review: one photo shared across different product types: None, Tail Lights",
 "scope": "family",
 "verified": false
@@ -96237,33 +96322,41 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "eeb47cc3eaf6",
-"reason": "visual review: NOT_CLEAN: two headlights, right one cut off at edge (round 6, 2026-12-07)",
-"scope": "family",
-"verified": false
+"asset": "d349a2044a5a",
+"bytes": 17662,
+"full": "/catalogue-img/d349a2044a5a9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/d349a2044a5a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "lumax-077hlasnyt2r": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "eeb47cc3eaf6",
-"reason": "visual review: NOT_CLEAN: two headlights, right one cut off at edge (round 6, 2026-12-07)",
-"scope": "family",
-"verified": false
+"asset": "483eb2d566b6",
+"bytes": 16886,
+"full": "/catalogue-img/483eb2d566b69ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/483eb2d566b69ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "lumax-080rcucll": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "f8867a3caf84",
+"asset": "7318ae0ad39b",
 "reason": "low resolution source (product is 285 px)",
 "scope": "exact",
 "verified": false
@@ -96276,7 +96369,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "7363af480d2f",
+"asset": "4c7c99bee3b9",
 "reason": "low resolution source (product is 285 px)",
 "scope": "exact",
 "verified": false
@@ -96425,14 +96518,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "0c1b12beb8b2",
-"reason": "low resolution source (product is 162 px)",
+"asset": "ed3922d85a7a",
+"bytes": 12946,
+"full": "/catalogue-img/ed3922d85a7a9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/ed3922d85a7a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-081hlugndi10l": {
 "brand": "Lumax",
@@ -96489,27 +96586,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "1b6d75b75377",
-"reason": "low resolution source (product is 166 px)",
-"scope": "exact",
-"verified": false
+"asset": "32c4b4d3df24",
+"bytes": 16984,
+"full": "/catalogue-img/32c4b4d3df249ed2-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/32c4b4d3df249ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "exact",
-"verified": false
+"scope": "family",
+"verified": true
 },
 "lumax-081rcagndiol": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "acd1ba742bfe",
-"reason": "low resolution source (product is 166 px)",
-"scope": "exact",
-"verified": false
+"asset": "32c4b4d3df24",
+"bytes": 16984,
+"full": "/catalogue-img/32c4b4d3df249ed2-800.webp",
+"height": 800,
+"scope": "family",
+"thumb": "/catalogue-img/32c4b4d3df249ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "exact",
-"verified": false
+"scope": "family",
+"verified": true
 },
 "lumax-081rcaxcntl": {
 "brand": "Lumax",
@@ -97251,7 +97356,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "50849bc5f2a4",
+"asset": "d755e80ce7ff",
 "reason": "low resolution source (product is 299 px)",
 "scope": "family",
 "verified": false
@@ -97264,7 +97369,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "50849bc5f2a4",
+"asset": "d755e80ce7ff",
 "reason": "low resolution source (product is 299 px)",
 "scope": "family",
 "verified": false
@@ -98407,14 +98512,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "d7d948981c58",
-"reason": "low resolution source (product is 189 px)",
+"asset": "7ebab04474e5",
+"bytes": 17744,
+"full": "/catalogue-img/7ebab04474e59ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/7ebab04474e59ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-146hlaqwml": {
 "brand": "Lumax",
@@ -98480,8 +98589,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "50d07eba5dca",
-"reason": "script review: one photo shared across different product types: Fog Lamps, Indicators & Other Lamps, None",
+"asset": "1047e8c728ba",
+"reason": "script review: one photo shared across different product types: Fog Lamps, None",
 "scope": "family",
 "verified": false
 }
@@ -98493,19 +98602,13 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "2587427c37be",
-"reason": "visual review: BAD_QUALITY: pale edge-on sliver",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "50d07eba5dca",
-"reason": "script review: one photo shared across different product types: Fog Lamps, Indicators & Other Lamps, None",
+"asset": "1047e8c728ba",
+"reason": "script review: one photo shared across different product types: Fog Lamps, None",
 "scope": "family",
 "verified": false
 }
 ],
-"scope": "exact",
+"scope": "family",
 "verified": false
 },
 "lumax-147ffltyp2l": {
@@ -98897,14 +99000,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "275e98649944",
-"reason": "visual review: POOR: tail lamp fragment, cut off (round 6, 2026-12-07)",
-"scope": "family",
-"verified": false
+"asset": "821da9095f9e",
+"bytes": 9990,
+"full": "/catalogue-img/821da9095f9e9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/821da9095f9e9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "lumax-148rcajazuprr": {
 "brand": "Lumax",
@@ -99059,8 +99166,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3a30cf8ca5da",
-"reason": "visual review: POOR: tail lamp cut off at top right, jagged edge (round 6, 2026-12-07)",
+"asset": "acda337288ec",
+"reason": "low resolution source (product is 292 px)",
 "scope": "family",
 "verified": false
 }
@@ -99072,8 +99179,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "3a30cf8ca5da",
-"reason": "visual review: POOR: tail lamp cut off at top right, jagged edge (round 6, 2026-12-07)",
+"asset": "acda337288ec",
+"reason": "low resolution source (product is 292 px)",
 "scope": "family",
 "verified": false
 }
@@ -99408,27 +99515,35 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "83391b82c1a7",
-"reason": "visual review: NOT_CLEAN: two headlights, right one cut off at edge (round 6, 2026-12-07)",
+"asset": "7ceb6050c410",
+"bytes": 23088,
+"full": "/catalogue-img/7ceb6050c4109ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7ceb6050c4109ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-149hlapjrorh": {
 "brand": "Lumax",
 "images": [
 {
-"asset": "83391b82c1a7",
-"reason": "visual review: NOT_CLEAN: two headlights, right one cut off at edge (round 6, 2026-12-07)",
+"asset": "7ceb6050c410",
+"bytes": 23088,
+"full": "/catalogue-img/7ceb6050c4109ed2-800.webp",
+"height": 800,
 "scope": "family",
-"verified": false
+"thumb": "/catalogue-img/7ceb6050c4109ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "family",
-"verified": false
+"verified": true
 },
 "lumax-149rcapjbslh": {
 "brand": "Lumax",
@@ -99677,8 +99792,8 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "d1b637aadc0e",
-"reason": "visual review: cut-out broken, mostly missing (round 6, 2026-12-07)",
+"asset": "d96088610344",
+"reason": "visual review: cut-out lost the lens, only a sliver left",
 "scope": "exact",
 "verified": false
 }
@@ -99720,7 +99835,7 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "b40b9a5d1c7c",
+"asset": "3254fb3aebad",
 "reason": "script review: one photo shared across different product types: Headlights, None",
 "scope": "family",
 "verified": false
@@ -99733,14 +99848,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "8b69082835d7",
-"reason": "low resolution source (product is 190 px)",
+"asset": "93a675226a21",
+"bytes": 10088,
+"full": "/catalogue-img/93a675226a219ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/93a675226a219ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "lumax-o11tlal": {
 "brand": "Lumax",
@@ -99802,14 +99921,18 @@
 "brand": "Lumax",
 "images": [
 {
-"asset": "0c003237a8e5",
-"reason": "low resolution source (product is 161 px)",
+"asset": "85c19c7b0d55",
+"bytes": 11188,
+"full": "/catalogue-img/85c19c7b0d559ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/85c19c7b0d559ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "mahle-la1082": {
 "brand": "Mahle",
@@ -117308,14 +117431,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "8da496788aad",
-"reason": "visual review: bulb glass missing, thin wire lines (round 5, 2026-12-04, strong cut-out)",
+"asset": "306e237d82ed",
+"bytes": 6458,
+"full": "/catalogue-img/306e237d82ed9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/306e237d82ed9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-2352mfx6": {
 "brand": "Osram",
@@ -117338,14 +117465,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "8a0d52bc2aa4",
-"reason": "visual review: bulb glass missing, thin wire lines (round 5, 2026-12-04, strong cut-out)",
+"asset": "95493cef54d8",
+"bytes": 6802,
+"full": "/catalogue-img/95493cef54d89ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/95493cef54d89ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-2473mfx6": {
 "brand": "Osram",
@@ -117572,27 +117703,35 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "86256f7eac56",
-"reason": "visual review: MAYBE (held, strict): box edge halo (round 5, 2026-12-04, strong cut-out)",
+"asset": "796a5d289077",
+"bytes": 8806,
+"full": "/catalogue-img/796a5d2890779ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/796a5d2890779ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-5202": {
 "brand": "Osram",
 "images": [
 {
-"asset": "1ec90aafb414",
-"reason": "visual review: MAYBE (held, strict): box edge halo (round 5, 2026-12-04, strong cut-out)",
+"asset": "f8a5be34c600",
+"bytes": 8540,
+"full": "/catalogue-img/f8a5be34c6009ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/f8a5be34c6009ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-62150cbb": {
 "brand": "Osram",
@@ -117751,14 +117890,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "68a8ad94c890",
-"reason": "visual review: NOT_CLEAN: white scraps/ghosting on pack",
+"asset": "a812ae025be4",
+"bytes": 30848,
+"full": "/catalogue-img/a812ae025be49ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/a812ae025be49ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-64150dwesy": {
 "brand": "Osram",
@@ -117964,6 +118107,23 @@
 "scope": "exact",
 "verified": true
 },
+"osram-64183": {
+"brand": "Osram",
+"images": [
+{
+"asset": "30d3c1aa8cbf",
+"bytes": 9142,
+"full": "/catalogue-img/30d3c1aa8cbf9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/30d3c1aa8cbf9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "osram-64193": {
 "brand": "Osram",
 "images": [
@@ -118019,14 +118179,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "c0e7392f3910",
-"reason": "visual review: MAYBE (held, strict): cables thin lines (round 5, 2026-12-04, strong cut-out)",
+"asset": "0e557f0be003",
+"bytes": 28068,
+"full": "/catalogue-img/0e557f0be0039ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/0e557f0be0039ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-64193nb220": {
 "brand": "Osram",
@@ -118185,14 +118349,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "37d2e0e418cd",
-"reason": "visual review: MAYBE (held, strict): cables thin lines (round 5, 2026-12-04, strong cut-out)",
+"asset": "9c704911d77a",
+"bytes": 32426,
+"full": "/catalogue-img/9c704911d77a9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/9c704911d77a9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-64210nb220": {
 "brand": "Osram",
@@ -118334,14 +118502,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "7e81a5951cda",
-"reason": "visual review: MAYBE (held, strict): box left edge (round 5, 2026-12-04, strong cut-out)",
+"asset": "bc6cd68e5187",
+"bytes": 7566,
+"full": "/catalogue-img/bc6cd68e51879ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/bc6cd68e51879ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-64212cbn": {
 "brand": "Osram",
@@ -118479,6 +118651,23 @@
 "scope": "family",
 "verified": true
 },
+"osram-6486x": {
+"brand": "Osram",
+"images": [
+{
+"asset": "c00fcf66ec9e",
+"bytes": 26330,
+"full": "/catalogue-img/c00fcf66ec9e9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/c00fcf66ec9e9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "osram-6851": {
 "brand": "Osram",
 "images": [
@@ -118500,27 +118689,35 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "ba57053c15a6",
-"reason": "visual review: white haze/blobs veil over glass (round 5, 2026-12-04, strong cut-out)",
+"asset": "e909838cd6bf",
+"bytes": 10058,
+"full": "/catalogue-img/e909838cd6bf9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/e909838cd6bf9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-7240": {
 "brand": "Osram",
 "images": [
 {
-"asset": "91ab8997f185",
-"reason": "visual review: white haze over glass (round 5, 2026-12-04, strong cut-out)",
+"asset": "56535149695f",
+"bytes": 10198,
+"full": "/catalogue-img/56535149695f9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/56535149695f9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-7447": {
 "brand": "Osram",
@@ -118811,14 +119008,18 @@
 "brand": "Osram",
 "images": [
 {
-"asset": "3c26b4babdc0",
-"reason": "visual review: box left edge torn/notched (round 5, 2026-12-04, strong cut-out)",
+"asset": "fb7e9921e087",
+"bytes": 9550,
+"full": "/catalogue-img/fb7e9921e0879ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/fb7e9921e0879ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "osram-9011": {
 "brand": "Osram",
@@ -118892,20 +119093,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "7affaffb5feb",
-"reason": "visual review: torn white blotches top right of box (round 5, 2026-12-03, strong cut-out)",
+"asset": "e4dd580802ef",
+"bytes": 26888,
+"full": "/catalogue-img/e4dd580802ef9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "3dff9f8c1702",
-"reason": "visual review: NOT_CLEAN: white scraps/ghosting on pack",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/e4dd580802ef9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "philips-11005ulx2": {
 "brand": "Philips",
@@ -118968,20 +119167,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "591ce56a8a91",
-"reason": "visual review: torn white patches on box (round 5, 2026-12-03, strong cut-out)",
+"asset": "aa1ea1f461ac",
+"bytes": 26738,
+"full": "/catalogue-img/aa1ea1f461ac9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "ab06b36e1d01",
-"reason": "visual review: NOT_CLEAN: white scraps/ghosting on pack",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/aa1ea1f461ac9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "philips-11362ulx2": {
 "brand": "Philips",
@@ -119041,20 +119238,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "ec9aac46990d",
-"reason": "visual review: torn white patches on box (round 5, 2026-12-03, strong cut-out)",
+"asset": "d86be0eb0e1f",
+"bytes": 27358,
+"full": "/catalogue-img/d86be0eb0e1f9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "acf89459778e",
-"reason": "visual review: NOT_CLEAN: white scraps/ghosting on pack",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/d86be0eb0e1f9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "philips-11366ulx2": {
 "brand": "Philips",
@@ -119077,20 +119272,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "27099ee72ac9",
-"reason": "low resolution source (product is 292 px)",
+"asset": "6cb765a926eb",
+"bytes": 28182,
+"full": "/catalogue-img/6cb765a926eb9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "266894956a1b",
-"reason": "visual review: NOT_CLEAN: white scraps/ghosting on pack",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/6cb765a926eb9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "philips-11972ulx2": {
 "brand": "Philips",
@@ -119299,20 +119492,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "31e3eaf2666d",
-"reason": "visual review: packaging box with car picture and certification badge (round 5, 2026-12-03, strong cut-out)",
+"asset": "f979d0c2d73e",
+"bytes": 27812,
+"full": "/catalogue-img/f979d0c2d73e9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "cd9be97588b5",
-"reason": "visual review: BAD_QUALITY: product almost entirely missing (tiny fragment)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/f979d0c2d73e9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "philips-12342rvs2": {
 "brand": "Philips",
@@ -119369,26 +119560,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "cd9be97588b5",
-"reason": "visual review: BAD_QUALITY: product almost entirely missing (tiny fragment)",
-"scope": "family",
-"verified": false
-},
-{
-"asset": "5d288d5bdf8d",
-"reason": "visual review: blister pack with car picture and badge (round 5, 2026-12-03, strong cut-out)",
+"asset": "74272c69e572",
+"bytes": 28946,
+"full": "/catalogue-img/74272c69e5729ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "449bec50da31",
-"reason": "visual review: NOT_CLEAN: render/collage, ragged",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/74272c69e5729ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
-"scope": "family",
-"verified": false
+"scope": "exact",
+"verified": true
 },
 "philips-12362cvb1": {
 "brand": "Philips",
@@ -119480,20 +119663,8 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "2716d12d2ea9",
-"reason": "visual review: torn box, text cut, car (round 5, 2026-12-03, strong cut-out)",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "a9138cc6c700",
-"reason": "visual review: WRONG_TYPE: car, not an LED bulb",
-"scope": "exact",
-"verified": false
-},
-{
-"asset": "323fed5f56f9",
-"reason": "visual review: fragmented carton pieces (round 5, 2026-12-04, strong cut-out)",
+"asset": "e0edd7ecbff8",
+"reason": "visual review: pack is mirrored and shows a car picture",
 "scope": "exact",
 "verified": false
 }
@@ -119735,20 +119906,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "bbdfba89fa8c",
-"reason": "low resolution source (product is 244 px)",
+"asset": "4c4fd26463fd",
+"bytes": 30752,
+"full": "/catalogue-img/4c4fd26463fd9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "c80b4e5d0eac",
-"reason": "visual review: MAYBE (held, strict): thin lines left edge (round 5, 2026-12-04, strong cut-out)",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/4c4fd26463fd9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "philips-9006cvb1": {
 "brand": "Philips",
@@ -119798,20 +119967,18 @@
 "brand": "Philips",
 "images": [
 {
-"asset": "769ec3826e4d",
-"reason": "low resolution source (product is 244 px)",
+"asset": "ff5d0216e698",
+"bytes": 30706,
+"full": "/catalogue-img/ff5d0216e6989ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "e767641f560c",
-"reason": "visual review: MAYBE (held, strict): thin line left edge (round 5, 2026-12-04, strong cut-out)",
-"scope": "exact",
-"verified": false
+"thumb": "/catalogue-img/ff5d0216e6989ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "shell-shell-10w-30-engine-oil-4-l-e73368": {
 "brand": "Shell",
@@ -120200,6 +120367,23 @@
 "scope": "family",
 "verified": true
 },
+"sofima-s0344a2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "0e1b37522c84",
+"bytes": 23438,
+"full": "/catalogue-img/0e1b37522c849ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/0e1b37522c849ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "sofima-s0h2onr2": {
 "brand": "Sofima",
 "images": [
@@ -120210,6 +120394,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/518a0298ae5c9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s1963b2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "07b14da3ea6d",
+"bytes": 5894,
+"full": "/catalogue-img/07b14da3ea6d9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/07b14da3ea6d9ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -120584,6 +120785,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/7af29fa41fb59ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s3289a2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "20906e1c6fe9",
+"bytes": 6536,
+"full": "/catalogue-img/20906e1c6fe99ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/20906e1c6fe99ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -121042,6 +121260,40 @@
 "scope": "exact",
 "verified": true
 },
+"sofima-s3547a2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "33a8a4bedda2",
+"bytes": 10428,
+"full": "/catalogue-img/33a8a4bedda29ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/33a8a4bedda29ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s3551r2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "dd1f86da3a7d",
+"bytes": 14144,
+"full": "/catalogue-img/dd1f86da3a7d9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/dd1f86da3a7d9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "sofima-s3554a2": {
 "brand": "Sofima",
 "images": [
@@ -121052,6 +121304,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/d75d9c640b909ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s3560r2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "fba41457792d",
+"bytes": 18796,
+"full": "/catalogue-img/fba41457792d9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/fba41457792d9ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -121139,6 +121408,23 @@
 ],
 "scope": "exact",
 "verified": false
+},
+"sofima-s3586r2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "055524ee7cad",
+"bytes": 20826,
+"full": "/catalogue-img/055524ee7cad9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/055524ee7cad9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
 },
 "sofima-s3594a2": {
 "brand": "Sofima",
@@ -121259,6 +121545,23 @@
 "scope": "exact",
 "verified": true
 },
+"sofima-s3613r2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "b59a34709331",
+"bytes": 16468,
+"full": "/catalogue-img/b59a347093319ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/b59a347093319ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "sofima-s3614a2": {
 "brand": "Sofima",
 "images": [
@@ -121286,6 +121589,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/38f1ecc805c99ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s3647r2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "3f45083c09b6",
+"bytes": 17416,
+"full": "/catalogue-img/3f45083c09b69ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/3f45083c09b69ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -121456,6 +121776,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/e6da2064e3c29ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s3820r2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "bda1a0c23ced",
+"bytes": 18938,
+"full": "/catalogue-img/bda1a0c23ced9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/bda1a0c23ced9ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -121821,6 +122158,23 @@
 "scope": "exact",
 "verified": true
 },
+"sofima-s4128nr2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "46d1867c7ee6",
+"bytes": 8196,
+"full": "/catalogue-img/46d1867c7ee69ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/46d1867c7ee69ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "sofima-s4199ca2": {
 "brand": "Sofima",
 "images": [
@@ -121865,6 +122219,23 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/78c21bf85b529ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s4439nr": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "415f2e22d022",
+"bytes": 13826,
+"full": "/catalogue-img/415f2e22d0229ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/415f2e22d0229ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -122093,6 +122464,23 @@
 "scope": "exact",
 "verified": true
 },
+"sofima-s5086pe2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "ee06661f6266",
+"bytes": 10492,
+"full": "/catalogue-img/ee06661f62669ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/ee06661f62669ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "sofima-s5106pe2": {
 "brand": "Sofima",
 "images": [
@@ -122214,6 +122602,40 @@
 "height": 800,
 "scope": "exact",
 "thumb": "/catalogue-img/6285bbc84b9a9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s6058ne2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "78fb05fbd922",
+"bytes": 13338,
+"full": "/catalogue-img/78fb05fbd9229ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/78fb05fbd9229ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"sofima-s6111ne2": {
+"brand": "Sofima",
+"images": [
+{
+"asset": "dc0d717bec50",
+"bytes": 8834,
+"full": "/catalogue-img/dc0d717bec509ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/dc0d717bec509ed2-400.webp",
 "verified": true,
 "width": 800
 }
@@ -133815,20 +134237,18 @@
 "brand": "TVS Girling",
 "images": [
 {
-"asset": "83d4fe7dce8f",
-"reason": "visual review: NOT_CLEAN: pad drawing with dimension lines, spec table and watermark",
+"asset": "4291fcd4570b",
+"bytes": 11896,
+"full": "/catalogue-img/4291fcd4570b9ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "27b213ef6050",
-"reason": "visual review: MULTI: three different pad boxes (packaging), not a part (round 6, 2026-12-07)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/4291fcd4570b9ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "tvs-girling-29932372": {
 "brand": "TVS Girling",
@@ -133925,20 +134345,18 @@
 "brand": "TVS Girling",
 "images": [
 {
-"asset": "bd9498effdc3",
-"reason": "visual review: NOT_CLEAN: pad drawing with dimension lines, spec table and watermark",
+"asset": "0093fa90fd06",
+"bytes": 7756,
+"full": "/catalogue-img/0093fa90fd069ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "27b213ef6050",
-"reason": "visual review: MULTI: three different pad boxes (packaging), not a part (round 6, 2026-12-07)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/0093fa90fd069ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "tvs-girling-29932535": {
 "brand": "TVS Girling",
@@ -133963,20 +134381,18 @@
 "brand": "TVS Girling",
 "images": [
 {
-"asset": "47559edb456b",
-"reason": "visual review: WRONG_BRAND: shows TVS Apache logo (not TVS Girling), plus spec table",
+"asset": "69f49ad90095",
+"bytes": 9558,
+"full": "/catalogue-img/69f49ad900959ed2-800.webp",
+"height": 800,
 "scope": "exact",
-"verified": false
-},
-{
-"asset": "27b213ef6050",
-"reason": "visual review: MULTI: three different pad boxes (packaging), not a part (round 6, 2026-12-07)",
-"scope": "family",
-"verified": false
+"thumb": "/catalogue-img/69f49ad900959ed2-400.webp",
+"verified": true,
+"width": 800
 }
 ],
 "scope": "exact",
-"verified": false
+"verified": true
 },
 "tvs-girling-29932569": {
 "brand": "TVS Girling",
@@ -150696,6 +151112,108 @@
 "scope": "family",
 "verified": true
 },
+"valeo-406501": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "0dc1061e1c9f",
+"bytes": 12704,
+"full": "/catalogue-img/0dc1061e1c9f9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/0dc1061e1c9f9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-406504": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "584515e0ab57",
+"bytes": 16866,
+"full": "/catalogue-img/584515e0ab579ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/584515e0ab579ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-406508": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "fb84da4dc90a",
+"bytes": 11656,
+"full": "/catalogue-img/fb84da4dc90a9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/fb84da4dc90a9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-406517": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "3ff45cf6ba9e",
+"bytes": 13074,
+"full": "/catalogue-img/3ff45cf6ba9e9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/3ff45cf6ba9e9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-406519": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "40a4e8bd4b66",
+"bytes": 10756,
+"full": "/catalogue-img/40a4e8bd4b669ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/40a4e8bd4b669ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-406522": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "20e70256fe6c",
+"bytes": 11090,
+"full": "/catalogue-img/20e70256fe6c9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/20e70256fe6c9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
 "valeo-406761": {
 "brand": "Valeo",
 "images": [
@@ -151085,6 +151603,142 @@
 }
 ],
 "scope": "family",
+"verified": true
+},
+"valeo-446503": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "410e8f257165",
+"bytes": 15380,
+"full": "/catalogue-img/410e8f2571659ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/410e8f2571659ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446505": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "c048ff868a42",
+"bytes": 13220,
+"full": "/catalogue-img/c048ff868a429ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/c048ff868a429ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446506": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "f0cfdce41b5b",
+"bytes": 11304,
+"full": "/catalogue-img/f0cfdce41b5b9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/f0cfdce41b5b9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446507": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "3cccaae72a8e",
+"bytes": 16854,
+"full": "/catalogue-img/3cccaae72a8e9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/3cccaae72a8e9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446509": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "7d86e8e9e3f4",
+"bytes": 13602,
+"full": "/catalogue-img/7d86e8e9e3f49ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/7d86e8e9e3f49ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446510": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "749c9ed27d8e",
+"bytes": 13476,
+"full": "/catalogue-img/749c9ed27d8e9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/749c9ed27d8e9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446511": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "7dc44231d925",
+"bytes": 10882,
+"full": "/catalogue-img/7dc44231d9259ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/7dc44231d9259ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
+"verified": true
+},
+"valeo-446512": {
+"brand": "Valeo",
+"images": [
+{
+"asset": "9e5d86c23b5f",
+"bytes": 15412,
+"full": "/catalogue-img/9e5d86c23b5f9ed2-800.webp",
+"height": 800,
+"scope": "exact",
+"thumb": "/catalogue-img/9e5d86c23b5f9ed2-400.webp",
+"verified": true,
+"width": 800
+}
+],
+"scope": "exact",
 "verified": true
 },
 "valeo-446750": {

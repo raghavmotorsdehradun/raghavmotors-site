@@ -245,6 +245,42 @@
 "text": "",
 "verdict": "pass"
 },
+"0093fa90fd06": {
+"brand_seen_on_label": false,
+"brands": [
+"TVS Girling"
+],
+"file_bytes": 18896,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001101101100000000111100000000000010000111000111101000101100101110000010110010111100011011001001111001101100100110111001001100000011111011000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.086,
+"offcentre": 0.0,
+"sharpness": 219.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/tvs-girling/r10_29932500.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "009e5367e90e": {
 "brand_seen_on_label": false,
 "brands": [
@@ -4383,6 +4419,42 @@
 "text": "",
 "verdict": "pass"
 },
+"055524ee7cad": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 39632,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110111100000000111110000111000011100001001111001100110100001100110011000000110011001110000011001100000011101100110011001100110011000110100011001100011000011100110000100001110011100011001111001100000011111100110011001100110011110011000000001110100000000000",
+"long_side": 0.721,
+"margin": 0.125,
+"offcentre": 0.001,
+"sharpness": 250.2
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3586R2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "055b12f42856": {
 "brand_seen_on_label": false,
 "brands": [
@@ -6127,6 +6199,43 @@
 "text": "",
 "verdict": "pass"
 },
+"07b14da3ea6d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 12416,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111101001000000111111000011000011110000001100001101001010110011000001001010011100110000001111101011001010111010001100111011000011101100000000001111010000000000111111000000000011111100000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.086,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 123.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S1963B2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "07b6932b49d6": {
 "brand_seen_on_label": false,
 "brands": [
@@ -7653,6 +7762,43 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29938971.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"0a4f326b375e": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 32314,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001011101100100000110011001000100000010011001101110010000101111011001000010111101100110001011100110000011100011111100011100000111111110000001000001111110100000000111111000000000011111110000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"pieces": 3,
+"sharpness": 186.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_039-ffl-m-55w-set.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -10918,6 +11064,42 @@
 "text": "",
 "verdict": "pass"
 },
+"0dc1061e1c9f": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 27396,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110010001000111110100011000011111100000011001111100010011000111100100011100011000000101111001100010000101100110001010110110011001100110111001101100000111000110010101111000011000001110000001100000011111100110000001111110011111101000000001110100000000000",
+"long_side": 0.731,
+"margin": 0.12,
+"offcentre": 0.001,
+"sharpness": 122.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_406501.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "0dc140c23892": {
 "brand_seen_on_label": false,
 "brands": [
@@ -11173,6 +11355,42 @@
 "text": "",
 "verdict": "reject"
 },
+"0e1b37522c84": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 47356,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111010100000000010011100000001101001100100000110101101000101011010010110110101101001011011110110100100101111011010010010011101101001010001110110100100100111011010010010100001101001110000000110111111000000000011111110000000001011110000000000",
+"long_side": 0.743,
+"margin": 0.128,
+"offcentre": 0.0,
+"sharpness": 261.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S0344A2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "0e20abe0e3d1": {
 "brand_seen_on_label": false,
 "brands": [
@@ -11280,6 +11498,43 @@
 "scope": "family",
 "sources": [
 "https://www.shell.in/fuels-oils-and-coolants/helix-for-cars/_jcr_content/root/main/filtered/filtered_1384422999__581993248.shellimg.jpeg/1737971188202/4l-helix-hx5-diesel-15w-40-high.jpeg"
+],
+"text": "",
+"verdict": "pass"
+},
+"0e557f0be003": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 59192,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100100000001111000100011011110011010001101111001011000000111100101100110011100110110011001100000111001000110000111100001011110000111000001000000011001000111100110100000010111100110000000011111101000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.085,
+"offcentre": 0.002,
+"pieces": 2,
+"sharpness": 2774.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_64193DWINN.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -12517,6 +12772,44 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"1047e8c728ba": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 18926,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111110010000000111110110110000011011100010111001111000101110011110000110111011100100111100011000000000100111010110000001110011011111110000000001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.086,
+"offcentre": 0.0,
+"sharpness": 68.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"one photo shared across different product types: Fog Lamps, None"
+],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_147-ffl-l.png"
+],
+"text": "",
+"verdict": "review"
 },
 "1060d9f9a1ba": {
 "brand_seen_on_label": false,
@@ -15765,6 +16058,42 @@
 "text": "",
 "verdict": "pass"
 },
+"157447cadab6": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 23056,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011001110000000001111000110001000110011100100110010011010011111001000101000011110001001111000101100100111100010110011011010011011000101110001111100011111111111111110100000000000110111010000000011111100000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 46.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_039-rfl.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "1575c05bb9ae": {
 "brand_seen_on_label": false,
 "brands": [
@@ -18614,6 +18943,43 @@
 "text": "EXIDE | DARE | EAOY",
 "verdict": "pass"
 },
+"193cd8794c41": {
+"brand_seen_on_label": false,
+"brands": [
+"Auto Koi"
+],
+"file_bytes": 13992,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100001000011111100101001101111111001001100111110101001100011111001001100001111111001101000111010001101000011101001101000001101001101000000111001101000000011001101000101001001100110011100110010111100000011111110000000001111101000000000",
+"long_side": 0.703,
+"margin": 0.133,
+"offcentre": 0.0,
+"pieces": 2,
+"sharpness": 969.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/auto-koi/r10_KMSF1064.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "193d849f5c80": {
 "brand_seen_on_label": false,
 "brands": [
@@ -18898,6 +19264,43 @@
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/galio-car-air-freshener-lemon-30g-extra.jpg?v=1746099254"
 ],
 "text": "India's | Lrgest | 30g | 30g | EXTRA | Galio | EXTRA | Galio | Constant Innovation | LEM | LEMON",
+"verdict": "pass"
+},
+"19b018e8674a": {
+"brand_seen_on_label": false,
+"brands": [
+"Bosch"
+],
+"file_bytes": 21470,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110011000000011111110000000001111100110011000110100011000011011010010110001101110000011011100110000001111011000001010011000110000100001100011001010001110011011000000110001101111110100000000111111001000000011111110000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 116.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/bosch/r10_0986ab7578-4ar.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "19c9c6b12362": {
@@ -24377,6 +24780,44 @@
 "text": "",
 "verdict": "pass"
 },
+"20906e1c6fe9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 14188,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001001111000000100001101000000001100010100100000110001000011010011000100000011001100010000011000110000010010100011000011000000011100011110100001111111110000000000111111000000000011111101000000001011110000000000",
+"long_side": 0.833,
+"margin": 0.082,
+"offcentre": 0.002,
+"sharpness": 10.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3289A2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "20a50c33529e": {
 "brand_seen_on_label": false,
 "brands": [
@@ -24551,6 +24992,43 @@
 "https://partscatalogue.brakesindia.com/catalog/29939260.jpg"
 ],
 "text": "wd: | 80 | 30 | yp. | Bo",
+"verdict": "pass"
+},
+"20e70256fe6c": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 23154,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011101100100000001110110100000000101001011110000011000110001100001100011000110000110001101101110010010000110111101001011011001110100000101100111010000110110111101000010100011110111111101100000011110110000000001111110000000000",
+"long_side": 0.767,
+"margin": 0.116,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 102.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_406522.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "20ef5986f4a0": {
@@ -26406,6 +26884,42 @@
 "https://partscatalogue.brakesindia.com/catalog/29933175.jpg"
 ],
 "text": "LOL | KLING",
+"verdict": "pass"
+},
+"22fd4e743935": {
+"brand_seen_on_label": false,
+"brands": [
+"Galio"
+],
+"file_bytes": 41040,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111001000000011110111000000001111100011000000110100001111010010100110000110101100000001001100100000000110011100100000011100110010111110000011000111110000011000011000011100111110111100000000111111010000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 278.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/galio/r10_GFXU-041-BN.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "23000d633dd3": {
@@ -28623,6 +29137,44 @@
 ],
 "text": "",
 "verdict": "reject"
+},
+"264f5905c8d8": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 29134,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100110000000111101100001100011101000110110001111100110011000111100110000110011110011100011001110011110001100111001001000110011100011100011001100101110001100110010011000110011001100110011001100000000111100111000001011110011000111010010001111100000000000",
+"long_side": 0.806,
+"margin": 0.083,
+"offcentre": 0.001,
+"sharpness": 32.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_034-pla-l.png"
+],
+"text": "",
+"verdict": "pass"
 },
 "266894956a1b": {
 "brand_seen_on_label": true,
@@ -36462,6 +37014,43 @@
 "text": "",
 "verdict": "pass"
 },
+"306e237d82ed": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 13414,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111111001000000011111100110000001111100001000000111101010110000011111100110000001110000011111000110000101011110011010010101111001100011010011100110000010111110011111001011000001110100101101000110000001110110011100110000010001111100000000000",
+"long_side": 0.809,
+"margin": 0.083,
+"offcentre": 0.0,
+"pieces": 3,
+"sharpness": 184.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_2351MFX6.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "3091a54db0a9": {
 "brand_seen_on_label": false,
 "brands": [
@@ -36672,6 +37261,43 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZO-1464.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"30d3c1aa8cbf": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 19802,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110101000000111111101000000011111100110000001111110011100000111111001010000011110000111000001111100011000000111101001111000010100100101110001010000011111000110110001110000011101000111000001111010011100000111000001111100011100000111100001111111100000000",
+"long_side": 0.835,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 3,
+"sharpness": 874.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_64183.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -37885,6 +38511,45 @@
 "text": "",
 "verdict": "pass"
 },
+"3254fb3aebad": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 31308,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1101110000010000101101010110000001011010000100001000110010011100100110011111011010011011111101101100011011110110111001100011011011001110001101101100101011000110110010011001110001001101100110001100110000011110110100011000000011111100000000001110110000000000",
+"long_side": 0.685,
+"margin": 0.148,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 80.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"one photo shared across different product types: Headlights, None"
+],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_011-hla-dl.png"
+],
+"text": "",
+"verdict": "review"
+},
 "3257c90f791b": {
 "brand_seen_on_label": false,
 "brands": [
@@ -38064,6 +38729,42 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/lumax/r5_081rcul.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"32c4b4d3df24": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 35122,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110100000000011111111000000001110000000011110000000001000011100101001100001110010001101011100100100011001100010011101101100001100110110110100001000010110111000001000111111101111011100000000111111000100000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.087,
+"offcentre": 0.0,
+"sharpness": 67.2
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_081-rca-gndio-l.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -38556,6 +39257,44 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/lumax/r5_012rcadl.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"33a8a4bedda2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21746,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101110000000001111100000000000110000100000101100011110100000110011101000010011001010110000001100111100000000100011011000000110000111111000001111111010000000001111110000000000111110001000000011111101000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.001,
+"sharpness": 31.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3547A2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -39289,6 +40028,43 @@
 "text": "",
 "verdict": "pass"
 },
+"343a942f973c": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 37262,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110010000000111101010001000011111000110000001100010010011000110000011001111010010010000011101001100110001110100100011000111010010101100111101000111001011100100000110100110010000001111111101001110000111110111111110000000011110110000000001111110000000000",
+"long_side": 0.762,
+"margin": 0.117,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 81.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_047-hlu-br-20-hvl.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "343aa766e6a4": {
 "brand_seen_on_label": false,
 "brands": [
@@ -39985,6 +40761,43 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29066890.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"354e473394bf": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 39590,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111011100100001111010000001000111010011000111011010001000101111010010000010011010000111011111110001111101001110000011111010011000011111001001010001000001101110111111110000000111111000000000011111101000000001111110000000000",
+"long_side": 0.831,
+"margin": 0.083,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 143.5
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_072-ffl-crst-l.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -41404,6 +42217,43 @@
 "text": "",
 "verdict": "pass"
 },
+"370d814b6b30": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 25900,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100000100000111101110000000011101000011001001101000100111000101001111001100011100111000011001000111000000110100011111000011010001111100011011110011100001100111100111001100011001000011111001000010001101110111110110001000011111100010000001111110000000000",
+"long_side": 0.701,
+"margin": 0.149,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 41.2
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_047-ffl-br.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "371092c0afb3": {
 "brand_seen_on_label": false,
 "brands": [
@@ -42163,6 +43013,43 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/O11-BLL-CL.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"37a12d7bd5c6": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 35832,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111010000000001100010010111100000011011101011000011001111100110001100001001011000110000100001110010000111000111001000001011110000000000011111100111000001100111111111101000000111111000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.087,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 90.5
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_046-hla-510-t3-l.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -46276,6 +47163,43 @@
 "text": "",
 "verdict": "pass"
 },
+"3cccaae72a8e": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 32828,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110011000000111111010011000011111110000110001111010001101100111110010110110011101000100011001111001011001100111000111100110011001011100011001100110110001100010010001110110011000110110100001110001111011100110000011110110011111110010000001111100100000000",
+"long_side": 0.759,
+"margin": 0.107,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 134.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446507.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "3cd6422173a6": {
 "brand_seen_on_label": true,
 "brands": [
@@ -46422,6 +47346,47 @@
 ],
 "text": "",
 "verdict": "pass"
+},
+"3cf74ac36e62": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 22748,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000101111111000000011000000000011001000011000111110100101100011011010001110011101101000110101100110100101000011011010000110111101101000000000111110111010010011100010010101001111101001101000011110111110100100000011111100000000001111110000000000",
+"long_side": 0.748,
+"margin": 0.125,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 21.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"one photo shared across different product types: Fog Lamps, Indicators & Other Lamps"
+],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_046-rfl-thar-l.png"
+],
+"text": "",
+"verdict": "review"
 },
 "3cfdd47c5ecb": {
 "brand_seen_on_label": false,
@@ -48206,6 +49171,42 @@
 "text": "",
 "verdict": "pass"
 },
+"3f45083c09b6": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 33114,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110111000001000110100001111000011100011000110001100110100001100110011001000110011000100110111001100011000001100110000100011110011100000001111001010010000111100111001000101100011100010001110001100000011111100110000001110110011110111000100001111110001000000",
+"long_side": 0.772,
+"margin": 0.1,
+"offcentre": 0.001,
+"sharpness": 120.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3647R2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "3f56202f1dc2": {
 "brand_seen_on_label": false,
 "brands": [
@@ -48707,6 +49708,43 @@
 "text": "",
 "verdict": "pass"
 },
+"3ff45cf6ba9e": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 26376,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111110000000011101100111100001111100110011100111000111101110010000100110110001000110001111110100001001000011010000100101001101100110000000110110011011000011010001000011111101000100000010110111101100000000011111110000000001111110000000000",
+"long_side": 0.754,
+"margin": 0.122,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 108.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_406517.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "4009fde2997b": {
 "brand_seen_on_label": false,
 "brands": [
@@ -49163,6 +50201,42 @@
 "text": "",
 "verdict": "pass"
 },
+"40a4e8bd4b66": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 24394,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111010000000001110110110010000101001101110110011000010111011000000000111001110000111011101101100010001110010111001110011001101100000000010110000110011000011111111110010010000111111000000000011111110000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.001,
+"sharpness": 86.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_406519.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "40ac735a73c4": {
 "brand_seen_on_label": false,
 "brands": [
@@ -49488,6 +50562,43 @@
 "text": "1S616:2017/IEC60065:2014 | R-41180831 | www.bl.govin | FreeGIFT | SpecialDeal | MRP:34190/- | Sale:35990/-",
 "verdict": "reject"
 },
+"410e8f257165": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 30048,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110100000011111100101100001111010011011000111010001111111011010001010011101110000001011110100001011110111010010011001101101001100011100110100010011000010011000011011111101000010011100110111110111000000011111100000000001111110000000000",
+"long_side": 0.723,
+"margin": 0.138,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 130.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446503.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "411c1459f318": {
 "brand_seen_on_label": false,
 "brands": [
@@ -49702,6 +50813,42 @@
 "https://www.liqui-moly.com/media/catalog/product/3/7/3721_Cera_Tec_300ml_bd7a.png"
 ],
 "text": "LIQUI | MOLY | LIQUI | Made in | MOLY | Germany | Madein | Germany | HgMech-Karamix: | VeescNeDschuurfur | Hgech-Karamk | eeschlaidschuzfor | VotoruedSchatge | Mgh-lechcerumic | Hgh-sechceramic | wearprotectosfor | wearprstectonfee | enge and ranu | aesmisslon | Prodottoaetiusura | Prodotsantiuura |",
+"verdict": "pass"
+},
+"415f2e22d022": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 28442,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111001111100000111001110001100011100111000110001010011100011000111001110001100010100110100110001010011010011000111001101001100011100111101110001010011110111000111001110011000011100011001100001110001100110000111000001111100011100100101100001111101000000000",
+"long_side": 0.836,
+"margin": 0.07,
+"offcentre": 0.0,
+"sharpness": 228.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S4439NR.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "417dd494f93d": {
@@ -50790,6 +51937,43 @@
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-trunk-mats-rubber-mat-compact-design.jpg?v=1779253373"
+],
+"text": "",
+"verdict": "pass"
+},
+"4291fcd4570b": {
+"brand_seen_on_label": false,
+"brands": [
+"TVS Girling"
+],
+"file_bytes": 27340,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111111000000001111110011100000110001110001110010010101001011101100001100001110100011101001110000010011000101110001001100010011100101110001011100101101000001001111111010000000111111100000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.086,
+"offcentre": 0.0,
+"pieces": 4,
+"sharpness": 269.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/tvs-girling/r10_29932370.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -53688,6 +54872,44 @@
 "text": "",
 "verdict": "pass"
 },
+"46d1867c7ee6": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17904,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1101101000100000111001001000000011000100111010001100101001101100110011000100110011001000011111001100100001111100110010000111110011001100010111001100110001011000110011000101100011000100010110001100010001111100110000001111110011110110000000001111100000000000",
+"long_side": 0.757,
+"margin": 0.107,
+"offcentre": 0.001,
+"sharpness": 14.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S4128NR2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "46d57c1ce2bf": {
 "brand_seen_on_label": false,
 "brands": [
@@ -54993,6 +56215,43 @@
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/mg-hector-plus-car-floor-mats-5-piece-set.jpg?v=1770203066"
+],
+"text": "",
+"verdict": "pass"
+},
+"483eb2d566b6": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 33506,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011110001100000001000111000010000001111111110000000111100011110101001100100011100110011011100011111100111100000111101001110001111000100100111111010000001111111101111111000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.087,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 129.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_077-hla-sny-t2r.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -57046,6 +58305,43 @@
 "text": "",
 "verdict": "pass"
 },
+"4b48cdf6d98a": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 45866,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011110001100000001100111000000000100101111100000000111000010110100010100110011000001100101101011000010000110100110010000111011011000011010101111100000111001111111111100111000000111111000000000011111100000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 153.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_013-hla-nwm.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "4b541f85d7df": {
 "brand_seen_on_label": false,
 "brands": [
@@ -58190,6 +59486,43 @@
 "text": "",
 "verdict": "pass"
 },
+"4c4fd26463fd": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 69878,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010010000000110010100011000001001110001100001100101010110000110010101101000011001000111100001100101011010000110010011111000011001001011111001100110101001100110001101111110001000110001100001100011111110000110011111011100011101100010000001111110100000000",
+"long_side": 0.787,
+"margin": 0.092,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 1307.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_9005XVGB1.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "4c5ba9ae2259": {
 "brand_seen_on_label": false,
 "brands": [
@@ -58263,6 +59596,42 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/013-RCU-IR.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"4c7c99bee3b9": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 32890,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100100000111111001100000011110000111100001101001110111000110100111101100011010011010010001111001101001100111001110100110010100111000011001010010011011100101001101010110111000110100111001100100111111000111000011110110011101111000000001111100000000000",
+"long_side": 0.757,
+"margin": 0.107,
+"offcentre": 0.002,
+"sharpness": 39.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_080-rcu-c-lr.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -61966,6 +63335,43 @@
 "text": "",
 "verdict": "pass"
 },
+"5082b0ae04d9": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 36294,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111001100000001111011000010100110110001011101110100001101000110100011100110011100011110011100110011101011000110010101110100111000011111011101111111000010000001111111100000000111111100000000011111110000000001111110000000000",
+"long_side": 0.833,
+"margin": 0.082,
+"offcentre": 0.001,
+"pieces": 3,
+"sharpness": 248.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_046-hla-lb-l.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "50849bc5f2a4": {
 "brand_seen_on_label": false,
 "brands": [
@@ -62323,6 +63729,43 @@
 "text": "",
 "verdict": "pass"
 },
+"50f2bc99583a": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 8280,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111100101000000011110010100000001111011010000000111101100000000011110110000000001111011000000000111101100000000011110110000000001111011000000000111101100000000011111111000000001111001011010000111100101111000011110000111000001111111000000000",
+"long_side": 0.832,
+"margin": 0.074,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 66.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_011-bll-cr.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "50f94b05d3fc": {
 "brand_seen_on_label": false,
 "brands": [
@@ -62426,6 +63869,45 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZA-5009.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"5109633485ef": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 11772,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110010000000111100110010000011110011110110001110010011111000111001001110000011100100010000001110111001000000111110100000000011111010010000001111101000000000111100110100000011111000110000001111000111110000111000001111000011111000110000001111111100000000",
+"long_side": 0.829,
+"margin": 0.077,
+"offcentre": 0.0,
+"pieces": 2,
+"sharpness": 21.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_007-bll-tl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -62932,6 +64414,43 @@
 "scope": "exact",
 "sources": [
 "https://gabrielaftermarket.com/images/AM-BJ361025P_1.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"51e02c021a65": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 40584,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111000011000000111111000001000011110000001100001110010111011000110010111101100001001001110010000100111111001000010011101100110011001011110011001100101111101100110010011110010011001101111001001100000000111100110010000011110011110101000000001110110000000000",
+"long_side": 0.729,
+"margin": 0.12,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 89.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_007-bla-tl-lh.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -66276,6 +67795,43 @@
 "text": "",
 "verdict": "pass"
 },
+"56535149695f": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 22052,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110110000000111101001011000011101100101000001110110110100000111001000110000011110100011000001111011001100000111100100111000011101000010100001110100001010000111110000101000011111000010100001111000001010000111100001111000011111001001100001111111001000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.002,
+"pieces": 2,
+"sharpness": 179.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_7240.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "565dae7e0c05": {
 "brand_seen_on_label": false,
 "brands": [
@@ -68048,6 +69604,43 @@
 "text": "",
 "verdict": "pass"
 },
+"584515e0ab57": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 37312,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110000001000011111110000000001111100011110000110100011001100010110011000100001100000011011100100011011010011000111000101001110000000010010011111000001111011100010111001111101111100000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 336.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_406504.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "586caefab926": {
 "brand_seen_on_label": false,
 "brands": [
@@ -68758,6 +70351,45 @@
 "text": "",
 "verdict": "pass"
 },
+"59aebd6ae439": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 25050,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000100000111100001101000011010010110000001101001101100000110100110110000011010011111100001101001000110100111100111011010011110011101100001111001110010000111000111001100011100011100110001110000101111000111000011111100011110110001100001111101001000000",
+"long_side": 0.833,
+"margin": 0.07,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 24.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_027-rcu-nml.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "59aff2f5cbf6": {
 "brand_seen_on_label": false,
 "brands": [
@@ -69010,6 +70642,43 @@
 "scope": "family",
 "sources": [
 "https://www.liqui-moly.com/media/catalog/product/3/6/3640_Doppelkupplungsgetriebe__l_8100_1l_670f.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"5a3e5c531b89": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 31642,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010010000000111110110000000011010011100000001010011011010000111000101101000011000010011000001100111001101000010011100011000011000001101101001100000010011000110010000101101011000100010011001100001000011100110001001111100011111000000010001111110000000000",
+"long_side": 0.771,
+"margin": 0.102,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 37.5
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_013-rcu-il.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -72330,6 +73999,43 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/lumax/r5_039hladwml.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"5e05c4109d60": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 25964,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001101001111000000001111100011001000110110001100110011001010001111001011000010111100001100001011110010111110100011001100011111001111111100000000001111110010000000111110100000000011111110000000001111110000000000",
+"long_side": 0.836,
+"margin": 0.081,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 55.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_031-sil.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -78851,6 +80557,43 @@
 "text": "",
 "verdict": "pass"
 },
+"66279f9cce98": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 32196,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000110001000101110011001100010111001100010011011000111001001101100011101111010110001110111011001000111011001101100011100100010110101110100111011000111011001100100010101110010110001010010011011000111000001111100011100100001110001011100100000000",
+"long_side": 0.836,
+"margin": 0.071,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 38.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_047-rca-dbr.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "663295017488": {
 "brand_seen_on_label": false,
 "brands": [
@@ -81555,6 +83298,43 @@
 "text": "",
 "verdict": "pass"
 },
+"69f49ad90095": {
+"brand_seen_on_label": false,
+"brands": [
+"TVS Girling"
+],
+"file_bytes": 18974,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011101110000000001111000001100000110001110001110010001011001011101100001100111110100001110001111000011011001001110000111100001111100001110000110011111000011000001111111000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.087,
+"offcentre": 0.0,
+"pieces": 4,
+"sharpness": 302.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/tvs-girling/r10_29932547.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "6a0fe933a7c4": {
 "brand_seen_on_label": false,
 "brands": [
@@ -82197,6 +83977,42 @@
 "scope": "exact",
 "sources": [
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4570.JPG"
+],
+"text": "",
+"verdict": "pass"
+},
+"6ad0303378d9": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 34996,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011000000000110110001000000011100110010000001100011110100000100110011100000010011011111000001100111001101000010110010011010001001100000110001110010110011000101001001101110011000000000011001100000001111110111001000111100011111100000000001111100100000000",
+"long_side": 0.692,
+"margin": 0.139,
+"offcentre": 0.0,
+"sharpness": 43.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_013-rcu-csl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -83418,6 +85234,43 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZA-4951.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"6cb765a926eb": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 64402,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110010100000011000011100110001100111001001100110010011100110011001001110111001100001111011000110010111001100011000001010110101100000101111000110000110110010011001110010010001100100001111100110010011111110011000111000010001111100000000000",
+"long_side": 0.806,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 3535.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_11972UEX2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -88051,6 +89904,42 @@
 "text": "",
 "verdict": "pass"
 },
+"7318ae0ad39b": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 32922,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111001100100000111011001100000011010000111000001110000000110100101001000011010011101101001101001100110100110100110011010001100001001111000110100100010011011010010000101001100001000110100111001110000001101100110000000111100011110111000010001110100000000000",
+"long_side": 0.756,
+"margin": 0.107,
+"offcentre": 0.002,
+"sharpness": 38.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_080-rcu-c-ll.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "732203b6c46b": {
 "brand_seen_on_label": false,
 "brands": [
@@ -89128,6 +91017,43 @@
 "text": "",
 "verdict": "pass"
 },
+"74272c69e572": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 63208,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010110000000110010100011000001001110001100001100111011010000110010101101000011001010111100001100000101110000110010010111000011001001011111001010010011011100110000111011100001001010001100000100011111110000110011111011100011110000010000001111110000000000",
+"long_side": 0.787,
+"margin": 0.092,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 1145.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_12360DVB1.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "7428d8152b65": {
 "brand_seen_on_label": false,
 "brands": [
@@ -89454,6 +91380,42 @@
 ],
 "text": "IS616:2017/EC60065:2014 | R-11180831 | www.bl.govin | Phone | Sisngs | Mideo | FreeGIFT | SpecialDeal | MRP:21990/- | Sale:20890/-",
 "verdict": "reject"
+},
+"749c9ed27d8e": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 28650,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111111100000000011111001000000001111100111100000111110011111100011111001111001101100000011100110100110000101111010001111000110001100101101011100111101100001100010000110000111001000011101011100111111100000000011110100000000001111110000000000",
+"long_side": 0.723,
+"margin": 0.138,
+"offcentre": 0.001,
+"sharpness": 171.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446510.png"
+],
+"text": "",
+"verdict": "pass"
 },
 "749f6db571d8": {
 "brand_seen_on_label": false,
@@ -92227,6 +94189,43 @@
 "text": "",
 "verdict": "pass"
 },
+"78fb05fbd922": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 28452,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110000000011110000000000001000111100000000000010110100000000000111011000000000111110011000000001110010011000101101110000111001001101001001000011100011001100011011100011101100110001100000111111100000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 349.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S6058NE2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "790baa14351a": {
 "brand_seen_on_label": false,
 "brands": [
@@ -92718,6 +94717,43 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/HL-5693M/HL-5693M-1.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"796a5d289077": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 19100,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111111101100000011111100110000001111010011100000111100001111000011111000111000001111010011000000111011001100000011110000111100001101000011110100010010001100110001001001111011001100000011111100110100001111010011101111000000001111100000000000",
+"long_side": 0.743,
+"margin": 0.116,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 197.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_5201.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -94298,6 +96334,43 @@
 "text": "BOSCH",
 "verdict": "pass"
 },
+"7bd54dac61d3": {
+"brand_seen_on_label": false,
+"brands": [
+"Galio"
+],
+"file_bytes": 20518,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100011000011111100110001001111101100001100111101100111001011101001011001001101001110011000111001110111000011001110000000001111101000000000001000101000000000101100000111101001111000011000111100100000000011111100000000001111110000000000",
+"long_side": 0.756,
+"margin": 0.122,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 808.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/galio/r10_GFMA-001-S.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "7bd77beeda4b": {
 "brand_seen_on_label": false,
 "brands": [
@@ -95050,6 +97123,42 @@
 "text": "",
 "verdict": "pass"
 },
+"7ceb6050c410": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 43884,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110000100011110100001100001111101100001100111100110001101111100011101110111110011010010011010001101101111011001010110001101001011011001110000100011001110010000100101101101010010001001110111111010000000011111100000000001111110000000000",
+"long_side": 0.8,
+"margin": 0.099,
+"offcentre": 0.0,
+"sharpness": 136.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_149-hla-pjro-lh.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "7cf6046172df": {
 "brand_seen_on_label": false,
 "brands": [
@@ -95364,6 +97473,43 @@
 "text": "",
 "verdict": "pass"
 },
+"7d86e8e9e3f4": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 27210,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111110000000011111000111000001111100110011000101100001001110011000000100011001001100000001110100110111001011011001001100001101110001100001110111001101000000010100110101111101000011000001110111110100000000011110110000000001111110000000000",
+"long_side": 0.739,
+"margin": 0.129,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 181.2
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446509.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "7d876fc8431e": {
 "brand_seen_on_label": false,
 "brands": [
@@ -95499,6 +97645,43 @@
 "https://www.exidecare.com/assets/ProductImages/daredr40lbh.jpg"
 ],
 "text": "EXIDE",
+"verdict": "pass"
+},
+"7dc44231d925": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 24266,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000110111000000000011100111100000001000100011100000100110000110000011001000111000001001001101111100100000011101111000000111001001101001001111010011100000011101111010000000011111101001111001100110111111011000000011111010000000001111110000000000",
+"long_side": 0.777,
+"margin": 0.111,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 60.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446511.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "7dd401df608e": {
@@ -95938,6 +98121,43 @@
 "text": "",
 "verdict": "pass"
 },
+"7e7cba3e2f0c": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26248,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111110000000001111111000000000111100000010010000100101001100110010011100110011001001110011011100000111001110110000000000110111001100100000001111101010001000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.831,
+"margin": 0.082,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 57.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_007-rcl-tr.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "7e81a5951cda": {
 "brand_seen_on_label": true,
 "brands": [
@@ -96113,6 +98333,42 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6532AM/DSC_0209%20copy.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"7ebab04474e5": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 34770,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111010000110001110110001100110111100111000011111100011001100111110011010010011010011011101101110011101010101100001111001100110000010110000111011000000001111111111111110000000111111000000000011111110000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"sharpness": 112.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_146-hla-qgwmr.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -96650,6 +98906,45 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/lumax/r5_012rcudr.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"7f37d1c9f44c": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 14062,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111101100000000111111001100000011110011001100001111001110110000110000110011000000000100011111110000001100111111110100110001000011111010000000001111101000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.819,
+"margin": 0.088,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 25.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_039-cla.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -98532,6 +100827,83 @@
 "text": "",
 "verdict": "pass"
 },
+"821cde9e14af": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 24158,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001111111010010000111100101001011011000000111001101000110011011011101100011100011101100010110001100001111000011111100010000111001101100100010001001111110000000000111110000000000011111110000000001111110000000000",
+"long_side": 0.832,
+"margin": 0.083,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 46.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"one photo shared across different product types: Headlights, None"
+],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_027-hla-e-wml.png"
+],
+"text": "",
+"verdict": "review"
+},
+"821da9095f9e": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 21460,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110000000000011100110000000001101100110011110101000000001111011000110000000110000101000111111001010011111110000010111110000001001111100000000100111001000011010010011111101110000111101000000111111010000000011111100000000001111110000000000",
+"long_side": 0.814,
+"margin": 0.092,
+"offcentre": 0.001,
+"sharpness": 25.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_148-rca-jaz-upr-l.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "821e96b5b1af": {
 "brand_seen_on_label": false,
 "brands": [
@@ -98705,6 +101077,45 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6586AM/TL-6586AM-1.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"8251fe9374e2": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 22160,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111000000100011101111010011001111000101001100110001100110110011000110010011001100100010111110110001101101110011001100111011001100000011101100110011010100110010001111010011001000111111001100110010100000110011111100000000001011110000000000",
+"long_side": 0.715,
+"margin": 0.128,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 15.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_046-fts-thr-led-l.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -101799,6 +104210,44 @@
 "scope": "exact",
 "sources": [
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4080.JPG"
+],
+"text": "",
+"verdict": "pass"
+},
+"85c19c7b0d55": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 23468,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111011100010000011110001000000001100000111110000100011000011101010010001000111000001111000001110001101100110111100110010011011010001101011001111000011001001111000000000111111010011111110000100111111000000000011111100000000001111110000000000",
+"long_side": 0.81,
+"margin": 0.093,
+"offcentre": 0.002,
+"sharpness": 28.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_ot1-lla-l-r.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -108650,6 +111099,44 @@
 "text": "",
 "verdict": "pass"
 },
+"8e0f65a902a1": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 28722,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011010000000111110001110000011110001011100001101001000110000111100001111100011100001111110001110000101110000111000001111000011100001011110001010000111011000111000001101100011100000111110001111000011110000111000011111100011100101101110001111101001000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.0,
+"sharpness": 14.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_027-sia-a.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "8e0fbaff8f66": {
 "brand_seen_on_label": false,
 "brands": [
@@ -113057,6 +115544,43 @@
 "text": "",
 "verdict": "pass"
 },
+"93a675226a21": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 22638,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100100000001111101100100000111001001001100011001110000111000000111100011111000111110011011101001111000110111100100101011100000001010001101111111010000000001111110000000000111110100000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.084,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 79.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_o11-rfl-ml.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "93aac64ea98f": {
 "brand_seen_on_label": false,
 "brands": [
@@ -114252,6 +116776,43 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/046-RCU-56-CLR-R.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"95493cef54d8": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 14326,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111111001100000011111100110000001111110001000000111111010110000011111100110000001111100011100000110000001111100011000011001110001100001011111100110001001111110011100000011110001111100001100000111000000111100011100000111110001111111000000000",
+"long_side": 0.838,
+"margin": 0.072,
+"offcentre": 0.0,
+"pieces": 2,
+"sharpness": 171.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_2452MFX6.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -120191,6 +122752,43 @@
 "text": "",
 "verdict": "pass"
 },
+"9c704911d77a": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 67646,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1101100000000000111001110110000001000011101111000100000110001101110010000101110011001000111011001101001010001100010011110000110101001101010011010100101010001101010110001001110111010000011111001100100101001100110010100001110011110100001000001111100000000000",
+"long_side": 0.749,
+"margin": 0.108,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 1831.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_64210DWINN.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "9c871d534da4": {
 "brand_seen_on_label": false,
 "brands": [
@@ -121352,6 +123950,42 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6638AM/TL-6638AM-1.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"9e5d86c23b5f": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 30224,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110000000011101100011000001111000010011000111001111000111011000101110011101100110011001110000110000000111100100101100001111000010010100111110011000000011100001101000100111000010000001110111111000000000011111100000000001111110000000000",
+"long_side": 0.797,
+"margin": 0.101,
+"offcentre": 0.001,
+"sharpness": 137.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446512.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -122812,6 +125446,43 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/CF7044/CF7044-1.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"9feb978ced0e": {
+"brand_seen_on_label": false,
+"brands": [
+"Galio"
+],
+"file_bytes": 20304,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001101111000000000111000000000000110000111000000110001111111011110001011100001110000010100000001111000000000000011101001100000110011111000000000001111101000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.087,
+"offcentre": 0.002,
+"pieces": 2,
+"sharpness": 258.5
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/galio/r10_GFBP-006-R.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -126181,6 +128852,44 @@
 "text": "",
 "verdict": "pass"
 },
+"a4bf3c9df12d": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26020,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111110000000001111000000000100100000000001111100111110000000110001100000011011110011100001101111100011001001111001000111100111000001000001111111110011000000001111110000000000111110000000000011111101000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.001,
+"sharpness": 48.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [
+"one photo shared across different product types: None, Tail Lights"
+],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_072-rca-led-frn-l.png"
+],
+"text": "",
+"verdict": "review"
+},
 "a4c0bbf21efd": {
 "brand_seen_on_label": false,
 "brands": [
@@ -128161,6 +130870,43 @@
 "text": "MadeinGermany | LIQUI | MOLY | 0W-30 | SPECIALTEC | ACLAAN/ON | SAC-3 | 491388777.",
 "verdict": "pass"
 },
+"a812ae025be4": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 63930,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100000000000111001111111000001000011101011000100000011001101110010000101110001001101101011001100001111001100010101100101110001000110100111000100111010011100010011100101110001001110110011001100000011001100110010000011110011100111110000001111110000000000",
+"long_side": 0.779,
+"margin": 0.097,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 1569.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_64150DWBRT.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "a814a340b3a3": {
 "brand_seen_on_label": false,
 "brands": [
@@ -128226,6 +130972,45 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/auto-koi/r9up_KRPF14070.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"a8263fe6d93d": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 16988,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011101011000000001100011000011000111101111000100011001111100011001001111110100110100011111000011010010111100101101001000011100110100011111110011010000101100111101001000010011110111111100010000011110100000000001111110000000000",
+"long_side": 0.729,
+"margin": 0.134,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 32.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_013-ftc-d.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -129344,6 +132129,43 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZT-8123.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"aa1ea1f461ac": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 58490,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110011100000011101001111100001100101001001000110010011100100011001001110101001100100110011000110000111001100011000001110110101101000101111000110000110110010011001110100010001100100001011000110010010111110011000111100110001111100000000000",
+"long_side": 0.807,
+"margin": 0.091,
+"offcentre": 0.003,
+"pieces": 4,
+"sharpness": 2790.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_11362UEX2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -131408,6 +134230,45 @@
 "text": "",
 "verdict": "pass"
 },
+"acda337288ec": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 29500,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110011110000000111110000001100011100000101110001100011110001100110001110010110011000110001011001100011001011100110001100101100011000110010110001010011000011010101000011101100011110000010011001100000011011000110001000001110011110001100010001011110000000000",
+"long_side": 0.793,
+"margin": 0.091,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 19.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_148-rca-wrv20-l.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "acf0ad2eb31d": {
 "brand_seen_on_label": false,
 "brands": [
@@ -132757,6 +135618,43 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZO-1167.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"aea5d30495e1": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 32056,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000100000111001100000100011011000011101001110000110111110100001110000111010001101111011101000110111101110110011011110111001001101101101101100110010100110110001100001110011010011001111001000100111111110111101100000000011111101000000001111110000000000",
+"long_side": 0.698,
+"margin": 0.15,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 50.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_015-ffl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -134359,6 +137257,44 @@
 "text": "13",
 "verdict": "pass"
 },
+"b00951c515e9": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26618,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100001000000111100110000000011100111111110001100110000111100110011110000110011001010001011001100110100111100110011001011110011001100110111001100110011011000110001100001100011001000101110001100100011111100110010100001100011111100000000001111110000000000",
+"long_side": 0.708,
+"margin": 0.13,
+"offcentre": 0.0,
+"sharpness": 12.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_012-rfl-d.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "b00952dd16b5": {
 "brand_seen_on_label": false,
 "brands": [
@@ -134677,6 +137613,43 @@
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/garnet-car-bumper-corner-protector-black-rubber-set-of-four.jpg?v=1746098181",
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/garnet-car-bumper-corner-protector-black-rubber-set-of-four.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"b0563d7b7b7b": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 30474,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110101000000111111100011000011110100101110001111100100001100111010010100110011111011010011001101001011001100110101101100110011100100100011001010010100001100111011010100110011001101010011001100101101011100110000000011110011101110100000001111100100000000",
+"long_side": 0.793,
+"margin": 0.09,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 47.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_029-pla-dl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -135094,6 +138067,42 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29066693.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"b1228ed65f1c": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 34398,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111101000000000110111100010000000001111001101100010111111010111001011111110001100001111100011110000010000011111000110001100011011111100000000001111100010000000111111000000000011111110000000001111110000000000",
+"long_side": 0.831,
+"margin": 0.084,
+"offcentre": 0.0,
+"sharpness": 87.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_035-ftl-l.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -138301,6 +141310,42 @@
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-mars-car-door-edge-guard-two-pieces-white.jpg?v=1746093736"
 ],
 "text": "MARS | MARS",
+"verdict": "pass"
+},
+"b59a34709331": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 33034,
+"metrics": {
+"background": [
+231,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111001100010000110110000110000011110000001110001100011100001100110011110010110011001100110011001100110011011100110001110001110011000010101111001100010110001100111001110001110011100011001110001100000011111100110011001100110011111001000000001111100000000000",
+"long_side": 0.711,
+"margin": 0.129,
+"offcentre": 0.001,
+"sharpness": 90.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3613R2.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "b5a1d8e9cc2f": {
@@ -143239,6 +146284,43 @@
 "text": "BLAUPUNKT",
 "verdict": "pass"
 },
+"bc6cd68e5187": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 17240,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110011000000011101001101000001111100111000000111110011100000011111001110000001111100110000000111100011100000011110001110100001110000111100000101001111111100011110011100110001101001001011000111100011001100011100001111000001111110100000000",
+"long_side": 0.831,
+"margin": 0.07,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 532.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_64212.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "bc7d33eabe43": {
 "brand_seen_on_label": true,
 "brands": [
@@ -144072,6 +147154,42 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/lumax/r5_027hlat3ml.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"bda1a0c23ced": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 37134,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110011100001000110110001110000011100001101110001100111110001100110011001000110011001110001011001100010000011100110000001001110011000110100011001100011010011100110001000111110011100000011110001100000011111100110011001100110011110111000000001111100000000000",
+"long_side": 0.727,
+"margin": 0.122,
+"offcentre": 0.0,
+"sharpness": 195.5
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3820R2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -145949,6 +149067,80 @@
 "text": "",
 "verdict": "pass"
 },
+"c00fcf66ec9e": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 59356,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100111000000111100010011000011110110000100001111001001110000111100110011000011110010011100001110000011110000111000010111000011101001001100001110010001110000111011000111000011101100011100001110011100110000111100111011000011110000011100001111110110000000",
+"long_side": 0.836,
+"margin": 0.07,
+"offcentre": 0.0,
+"pieces": 5,
+"sharpness": 2356.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_6486X.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"c048ff868a42": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 26712,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011000100000111010011000100011010011011000001110010010111000111001010000110011001011011111001100101011011000110010000111000011000010011100001110011001101000111001000110000011100111110000001110011110111000110001100111100011111101100000001111101000000000",
+"long_side": 0.768,
+"margin": 0.102,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 114.2
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446505.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "c057c8c7163c": {
 "brand_seen_on_label": true,
 "brands": [
@@ -147094,6 +150286,45 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29024792.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"c1b2539ca777": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 31054,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111100010001000010111100000001001100000000111000000000100111110000110011001101110011101010001011000110110011111110011011001001111001111101101110100111110110111000000010011011111001110110010010111111000000000011111100000000001011110000000000",
+"long_side": 0.825,
+"margin": 0.087,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 29.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_048-rcu.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -155508,6 +158739,45 @@
 "text": "15 | COPYRIGHT",
 "verdict": "pass"
 },
+"cd952faf22a6": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26992,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011001100000111010000111100011110000001110001101001100111000110100011001100011110000110110001111001110011000111000111001100011100111100110101110011110011000111001111001100011100011100110001110001101011000111000001111100011100111000110001111110010000000",
+"long_side": 0.827,
+"margin": 0.071,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 22.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_012-rca-dl.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "cd9be97588b5": {
 "brand_seen_on_label": false,
 "brands": [
@@ -159993,6 +163263,43 @@
 "text": "",
 "verdict": "pass"
 },
+"d349a2044a5a": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 34204,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100001100001111011110001110110110000000001110110001110000111100011101100110100111000100110000101100000110000000111000011000100000011011011100000000011111101111111100000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.087,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 156.2
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_077-hla-sny-t2l.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "d34ec415c4b5": {
 "brand_seen_on_label": false,
 "brands": [
@@ -162859,6 +166166,45 @@
 "text": "",
 "verdict": "reject"
 },
+"d682892e2f21": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26788,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111110000000001110000000010000000101010110101100011100011110110011110001100111001011100110111100111100011110110010110101111011000001000110011111111110000000001111110001000000111110100000000011111110000000001111110000000000",
+"long_side": 0.831,
+"margin": 0.083,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 27.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_007-rcl-tl.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "d6cb5561ee2e": {
 "brand_seen_on_label": true,
 "brands": [
@@ -163363,6 +166709,44 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/lumax/r5_046rcas6rbl.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"d755e80ce7ff": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 33032,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110110000000111100100100000011110010110100001010010011000000110010110111100011000111001110001100011100011000110001111101100011100111110110101010011111011010111000111100100011010001110011001100010001101100110000110001110011111000011000001011110000000000",
+"long_side": 0.78,
+"margin": 0.096,
+"offcentre": 0.0,
+"sharpness": 31.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_127-rcu-clr-l.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -164172,6 +167556,43 @@
 "text": "",
 "verdict": "pass"
 },
+"d86be0eb0e1f": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 60076,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110011100000011100001111100001100101001001000110010011100100011001001110101001100100110011000110000111001100011000001010110101101000101111000110000110110010011001110100010001100100001011000110010010111110011000111100110001111100100000000",
+"long_side": 0.81,
+"margin": 0.089,
+"offcentre": 0.002,
+"pieces": 4,
+"sharpness": 2878.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_11366UEX2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "d88df7fbb70d": {
 "brand_seen_on_label": false,
 "brands": [
@@ -164475,6 +167896,42 @@
 "scope": "exact",
 "sources": [
 "https://www.autokoi.com/wp-content/uploads/2021/12/KRPF14139.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"d8df31463feb": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 35116,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011000000000110110001000000011100110010000001100011110100000100110011100000010011011111000001100111001101000010010010011010001001100000110001110010110011000111001001101110011000000000011001100000001111110111001100111100011111100000000001111100100000000",
+"long_side": 0.691,
+"margin": 0.139,
+"offcentre": 0.0,
+"sharpness": 47.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_013-rca-csl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -164911,6 +168368,43 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/BR-1803/_DSC1311%20copy.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"d96088610344": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 8508,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100100000111111001100000011111100110000001111101011000000111110101100000011111010110000001111111001000000111111100100000011111110010000001111111001000000111110100100000011111110010000001111110011000000111111101100000011111110010000001111110100000000",
+"long_side": 0.814,
+"margin": 0.073,
+"offcentre": 0.0,
+"pieces": 2,
+"sharpness": 39.8
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_o11-bll-cl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -166772,6 +170266,45 @@
 "text": "",
 "verdict": "pass"
 },
+"dbf90fb8f29f": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 12710,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111110010000001111110100000000111100101111000011110010111100001000000100100110001011100000001001100000000100110111000000100011001100000011011100011111011001101111110000000000111111000000000001111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 22.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_034-cla.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "dbfc13ef5077": {
 "brand_seen_on_label": false,
 "brands": [
@@ -166845,6 +170378,43 @@
 "scope": "family",
 "sources": [
 "https://assets-valeo.keepeek.com/medias/domain8143/media102848/854401-he3g6tlo7g-preview1.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"dc0d717bec50": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18056,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111000000000001100111000000000000001111010000000010011101000000000001110100000001100011000100010100011001101101001001101100011100000110011100100001111100001111001101101100100111111000000000011111101000000001111110000000000",
+"long_side": 0.818,
+"margin": 0.09,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 144.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S6111NE2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -167441,6 +171011,42 @@
 "scope": "exact",
 "sources": [
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4214.JPG"
+],
+"text": "",
+"verdict": "pass"
+},
+"dd1f86da3a7d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 27382,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100001100000110000111011100011001110000111001100011100011100111001001101100011100111100110001010011110011000111001110001100010100011000110001010011100011000101001000001100011100110001110001110001100111000110000001111100011100100100110001111101000100000",
+"long_side": 0.819,
+"margin": 0.078,
+"offcentre": 0.0,
+"sharpness": 103.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3551R2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -169907,6 +173513,45 @@
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/hyundai-i10-car-trunk-mat-longevity-unique-design.jpg?v=1763028961"
 ],
 "text": "Life Long Mat - Trunk Mats | protects the trunk of your | vehicle. | Unique Design",
+"verdict": "pass"
+},
+"e0edd7ecbff8": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 71702,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111001011000001101100100001100101100000010010010011000011001101001100110000110100111000010111010010000001011101001001100111110100001110001111011011100101110101001100000001110110100100001110011111100010000001111110000000000",
+"long_side": 0.675,
+"margin": 0.154,
+"offcentre": 0.002,
+"pieces": 7,
+"sharpness": 5518.9
+},
+"notes": [
+"7 separate pieces in the photo",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"7 separate pieces in the photo",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_12825WLEDX1.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "e0ef50ea78f6": {
@@ -172878,6 +176523,43 @@
 "text": "",
 "verdict": "pass"
 },
+"e4dd580802ef": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 59018,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110011100000011101001111100001100101001001000110010111100100011001001110101001100100110011000110000111101100011000001100110101101000101111000110000110110010011001110100010001100100001011100110010000111110011000111110110001111100000000000",
+"long_side": 0.808,
+"margin": 0.089,
+"offcentre": 0.002,
+"pieces": 4,
+"sharpness": 2786.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_11005UEX2.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "e4df78d608bd": {
 "brand_seen_on_label": false,
 "brands": [
@@ -175810,6 +179492,43 @@
 "text": "",
 "verdict": "pass"
 },
+"e909838cd6bf": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 20998,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110100100000011110101101100001111010110100000111001001010100011110100011000001111010001100000111100100100100011111000011100001111100001010000111110000101000011111000010100001111100001110000111100001111000011111001001100001111111001000000",
+"long_side": 0.752,
+"margin": 0.093,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 260.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_7225.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "e909b09f8259": {
 "brand_seen_on_label": false,
 "brands": [
@@ -177395,6 +181114,43 @@
 "text": "",
 "verdict": "pass"
 },
+"eaabe04809de": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 23368,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111101000000011101100000001001000000010010010001101001101101100110100110010110011110010001011100101000011011010000011111110001110000000111000111001000011100010000000001111101010001110111010111111100000000011110110000000001111110000000000",
+"long_side": 0.763,
+"margin": 0.117,
+"offcentre": 0.001,
+"pieces": 2,
+"sharpness": 37.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_011-sia-m.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "eaad4673ee2e": {
 "brand_seen_on_label": false,
 "brands": [
@@ -177613,6 +181369,45 @@
 "scope": "exact",
 "sources": [
 "https://www.waxpol.com/interior/Image/Leather%20Conditioner.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"eadc07cd2f10": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 27810,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000100000111110000111100011010010011110001111001100111000111000011001100011100101110110001110010101011000111001111001100010100111100110101010011110011000101001111001100010100111100110001010011100011000111001111111100011100000110110001111110000000000",
+"long_side": 0.837,
+"margin": 0.07,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 25.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_012-rcu-dl.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -179651,6 +183446,43 @@
 "text": "",
 "verdict": "pass"
 },
+"ed3922d85a7a": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26356,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011110110000000001001100001000000000111110001000010010001111000001001001101111000010001010001110011100011111001101111001011100110111100001110111010001100001011101000001100011110111111001000000011111010000000001111110000000000",
+"long_side": 0.766,
+"margin": 0.116,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 64.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_081-hlu-10-t-2r.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "ed53fbfc6bd8": {
 "brand_seen_on_label": false,
 "brands": [
@@ -180244,6 +184076,80 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/O11-TLL-ML.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"ee06661f6266": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22956,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100110000001111111100011110111110100001111111111000000011111110011000001011100110010000111100111100000011110110110000011111001100010000111010001110000011110110100100000000110111100000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.0,
+"pieces": 2,
+"sharpness": 78.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S5086PE2.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"ee09ae3947a5": {
+"brand_seen_on_label": false,
+"brands": [
+"KK Lighting"
+],
+"file_bytes": 34786,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100010000001110111110100000110100000101000011100110110111101100111110001111100110110000111100110011010111100001010001111111100111100110011111101001000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 287.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/kk-lighting/r10_kk-124-9142.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -182318,6 +186224,44 @@
 "text": "",
 "verdict": "pass"
 },
+"f0a8c064e587": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 27842,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111000100001100011000100110011001100011011001100110010111110110011000101110011001100010111001100110001110100110011000111110011001100011111001100110011101100110011000110110011001100000010011100110000001001110011111101000000001110100010000000",
+"long_side": 0.769,
+"margin": 0.103,
+"offcentre": 0.002,
+"sharpness": 18.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 2,
+"reasons": [],
+"scope": "family",
+"sources": [
+"imagepipe/raw/lumax/r10_047-tll-l.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "f0b8febb0f14": {
 "brand_seen_on_label": false,
 "brands": [
@@ -182347,6 +186291,42 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29046449.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"f0cfdce41b5b": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 25900,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110010000000111111100100000011011001100000001111100011100000110010010101100010011001100110001001100111101100100110010011011011001001000111101111001100111110111110010110000010001100110111001000000011111110111110010100000011111100100000001111110000000000",
+"long_side": 0.712,
+"margin": 0.143,
+"offcentre": 0.001,
+"sharpness": 68.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_446506.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -184087,6 +188067,45 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/146-HLA-QWML.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"f327c986fbfe": {
+"brand_seen_on_label": false,
+"brands": [
+"Lumax"
+],
+"file_bytes": 26766,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100110000000111000011110000010100011111100001010011100110100101001100111000010100100101100001010011000110100101001000011000010100110001100001010011000110000101001100011000010100110001110001110010100110000111000000011100011100101000110001111100000000000",
+"long_side": 0.827,
+"margin": 0.072,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 19.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/lumax/r10_012-rca-dr.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -188374,6 +192393,43 @@
 "text": "",
 "verdict": "pass"
 },
+"f8a5be34c600": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 18158,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111111101100000011111100110000001111010011010000111100001101000011111000111000001111010011000000111011001100000011110000111100001101000011110100010010001100110001001001111011001100000011111100110100001111010011101111000000001111100000000000",
+"long_side": 0.743,
+"margin": 0.116,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 205.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_5202.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "f8afdab86e42": {
 "brand_seen_on_label": false,
 "brands": [
@@ -189007,6 +193063,43 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/sofima/r8_s3594a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"f979d0c2d73e": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 64364,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111001100000000011111010001000001100011111101100110001100010110011000110001011001100111001101100110001101100110011000110010111001100010011111100110001111011110011000100101101001100100011011100110001111100110011110101000000001111110000000000",
+"long_side": 0.742,
+"margin": 0.127,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 1973.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_12342DVS2.png"
 ],
 "text": "",
 "verdict": "pass"
@@ -190510,6 +194603,43 @@
 "text": "",
 "verdict": "pass"
 },
+"fadc7cfc6982": {
+"brand_seen_on_label": false,
+"brands": [
+"Galio"
+],
+"file_bytes": 60340,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011100001101100001110000110111000110011001000111010001100010011101100100101100100100000110011011011001100100011001000110100010110100110001110011011001100100011001100001100111100110010010110110011111110100000001011101000000000",
+"long_side": 0.681,
+"margin": 0.146,
+"offcentre": 0.003,
+"pieces": 4,
+"sharpness": 154.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/galio/r10_GU-084.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "fae50cf9e625": {
 "brand_seen_on_label": false,
 "brands": [
@@ -190936,6 +195066,82 @@
 "text": "",
 "verdict": "pass"
 },
+"fb7e9921e087": {
+"brand_seen_on_label": false,
+"brands": [
+"Osram"
+],
+"file_bytes": 20542,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010000000000111110100010000011100101010110001110011010011000111001101001100011100111000110001110011010011100110011111001110001001111000111001000011100011110100001110001111011100110100110001100011000011100110110010010000011110110100000001111110000000000",
+"long_side": 0.698,
+"margin": 0.151,
+"offcentre": 0.0,
+"pieces": 2,
+"sharpness": 726.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/osram/r10_9008.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"fb84da4dc90a": {
+"brand_seen_on_label": false,
+"brands": [
+"Valeo"
+],
+"file_bytes": 23176,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111100110001000011101100000001001111000010110000111100111001111011100101011011101110001111001110100010000010011100111100101000110000110010100111100001001101101100100011110100111001100000000100111101010000000011111100000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 34.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/valeo/r10_406508.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "fb88955cf1c5": {
 "brand_seen_on_label": false,
 "brands": [
@@ -191069,6 +195275,42 @@
 "cache/liquimoly/8374.png"
 ],
 "text": "LIQUI | MOLY | Engine | Flush | Plus | Engine interior cleaning. | Prevents engine damage | Nettoyagede lintoriourdu mote | Pevent les endommagementsdat | MadeinGermany",
+"verdict": "pass"
+},
+"fba41457792d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 36884,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110111100000000111100001111000011000011001111001100011100001100110011000010110011000100000011001100010011011100110001011001110011000101110111001100010110011100111001111001110011100010001110001100000001111100110010001110110011110010000100001110100000000000",
+"long_side": 0.744,
+"margin": 0.115,
+"offcentre": 0.0,
+"sharpness": 312.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r10_S3560R2.png"
+],
+"text": "",
 "verdict": "pass"
 },
 "fbb8cd1475f8": {
@@ -193575,6 +197817,43 @@
 "text": "",
 "verdict": "pass"
 },
+"ff5d0216e698": {
+"brand_seen_on_label": false,
+"brands": [
+"Philips"
+],
+"file_bytes": 69916,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111010010000000110010100011000001001110001100001100101010110000110010101101000011001000111100001100101011010000110010011111000011001001011111001100110001001100110001101111110001000110001100001100011111110000110011111011100011101010010000001111110100000000",
+"long_side": 0.787,
+"margin": 0.092,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 1299.5
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/philips/r10_9006XVGB1.png"
+],
+"text": "",
+"verdict": "pass"
+},
 "ff64a0a6cc77": {
 "brand_seen_on_label": false,
 "brands": [
@@ -194034,11 +198313,11 @@
 }
 },
 "counts": {
-"pass": 5286,
+"pass": 5396,
 "reject": 150,
-"review": 16
+"review": 21
 },
-"generated": "2026-12-07T15:57:06+00:00",
+"generated": "2026-12-07T21:44:49+00:00",
 "link_rejects": {},
 "links": {
 "amaron-aambl0bl400lmf|2a823eb98c90": "pass",
@@ -194887,6 +199166,7 @@
 "auto-koi-kmsf1061|018d387fd31d": "pass",
 "auto-koi-kmsf1062|7568c22c5be2": "pass",
 "auto-koi-kmsf1062|8f63192218be": "pass",
+"auto-koi-kmsf1064|193cd8794c41": "pass",
 "auto-koi-kmsf1065|8e35ac38e59f": "pass",
 "auto-koi-kmsf1065|e33e994861ea": "pass",
 "auto-koi-kmsf1068|c43c4fcffdcb": "pass",
@@ -196418,6 +200698,7 @@
 "bosch-0986ab44138f8|c8bb24a03cef": "pass",
 "bosch-0986ab44178f8|c8bb24a03cef": "pass",
 "bosch-0986ab75258f8|c8bb24a03cef": "pass",
+"bosch-0986ab75784ar|19b018e8674a": "pass",
 "bosch-0986ab8025e7a|669bc34648c0": "pass",
 "bosch-0986ab8026e7a|669bc34648c0": "pass",
 "bosch-0986ab8030e7a|669bc34648c0": "pass",
@@ -199902,6 +204183,7 @@
 "galio-gfbp005r|e43cb3036011": "pass",
 "galio-gfbp006r|4965b2fe5896": "pass",
 "galio-gfbp006r|9fd8ab873f9c": "pass",
+"galio-gfbp006r|9feb978ced0e": "pass",
 "galio-gfbp006r|b55b7e72fe9b": "pass",
 "galio-gfeb001|48c98bd38163": "pass",
 "galio-gfeb001|7bb28ea1ba06": "pass",
@@ -200022,6 +204304,7 @@
 "galio-gfma001b|dfd8d9e609c6": "pass",
 "galio-gfma001b|f0157959711c": "pass",
 "galio-gfma001s|4c4a4a88ff18": "pass",
+"galio-gfma001s|7bd54dac61d3": "pass",
 "galio-gfma001s|b57dabf20f0b": "pass",
 "galio-gfma001w|208885c466fe": "pass",
 "galio-gfma001w|312ce0c20508": "pass",
@@ -200340,6 +204623,7 @@
 "galio-gfxu039gb|33c12b130b13": "pass",
 "galio-gfxu039gb|bc943edec40f": "pass",
 "galio-gfxu039gb|de1299fbda9b": "pass",
+"galio-gfxu041bn|22fd4e743935": "pass",
 "galio-gfxu041bn|35bfb1d42059": "pass",
 "galio-gfxu041bn|4fa3563beefd": "pass",
 "galio-gfxu041bn|af0a9af1113e": "pass",
@@ -200843,6 +205127,7 @@
 "galio-gu084|1e46bd568850": "pass",
 "galio-gu084|4cbea96664ad": "pass",
 "galio-gu084|7cd5a1959c27": "pass",
+"galio-gu084|fadc7cfc6982": "pass",
 "galio-ip008d|411c1459f318": "pass",
 "galio-ip008d|93231033da8c": "pass",
 "galio-ip008d|9b2e8c9fade7": "pass",
@@ -200879,6 +205164,7 @@
 "kk-lighting-kk084003|15ec31cc427c": "pass",
 "kk-lighting-kk121153aa|586caefab926": "pass",
 "kk-lighting-kk121153|19fccbccc35f": "pass",
+"kk-lighting-kk1249142|ee09ae3947a5": "pass",
 "kk-lighting-kk1249143|fb02ee682b4a": "pass",
 "kk-lighting-kk14118|e2a70488019b": "pass",
 "kk-lighting-kk15110013|95bce293ba20": "pass",
@@ -201373,13 +205659,16 @@
 "liqui-moly-9515|6f73371ffc68": "pass",
 "liqui-moly-9705|4c0386fa501c": "pass",
 "liqui-moly-9705|785a325b3353": "pass",
+"lumax-007blatllh|51e02c021a65": "pass",
 "lumax-007blatllh|634e3f6a3818": "pass",
 "lumax-007blatllh|e007ebcddf21": "pass",
 "lumax-007blatrrh|4299f002025b": "pass",
 "lumax-007blatrrh|a0900dbaeea3": "pass",
+"lumax-007blltl|5109633485ef": "pass",
 "lumax-007blltl|bd1c843a098c": "pass",
 "lumax-007blltl|d9a86d7da37a": "pass",
 "lumax-007blltr|255dfe6b6a17": "pass",
+"lumax-007blltr|5109633485ef": "pass",
 "lumax-007blltr|bd1c843a098c": "pass",
 "lumax-007hlal|05ef8fd12f6b": "pass",
 "lumax-007hlal|0af89dd219cb": "pass",
@@ -201391,10 +205680,12 @@
 "lumax-007rcatr|96c412d1ea58": "pass",
 "lumax-007rcltl|1b6178dbbe2a": "pass",
 "lumax-007rcltl|790baa14351a": "pass",
+"lumax-007rcltl|d682892e2f21": "pass",
 "lumax-007rcltl|da7a7d2ca4c1": "pass",
 "lumax-007rcltr|01b0641963d1": "pass",
 "lumax-007rcltr|476474058222": "pass",
 "lumax-007rcltr|55860d0e0cdf": "pass",
+"lumax-007rcltr|7e7cba3e2f0c": "pass",
 "lumax-008hlal|21b9b2736473": "pass",
 "lumax-008hlal|50f94b05d3fc": "pass",
 "lumax-008hlgl|44879f745a63": "pass",
@@ -201412,10 +205703,12 @@
 "lumax-011blacrr|991fab4f5a62": "pass",
 "lumax-011blar|086da36f7081": "pass",
 "lumax-011blar|16a62a9e6f9b": "pass",
+"lumax-011bllcr|50f2bc99583a": "pass",
 "lumax-011bllcr|b025c7f7d3c1": "pass",
 "lumax-011bllcr|d1be69899dd6": "pass",
 "lumax-011blll|991fab4f5a62": "pass",
 "lumax-011blll|ac458cf0475b": "pass",
+"lumax-011hladl|3254fb3aebad": "review",
 "lumax-011hladl|9e160fd6bf28": "pass",
 "lumax-011hladl|b40b9a5d1c7c": "review",
 "lumax-011hlaml|7e62d0fd6f5b": "pass",
@@ -201427,6 +205720,7 @@
 "lumax-011rflmr|e628dacc72a7": "pass",
 "lumax-011siam|24e08c3ffc14": "pass",
 "lumax-011siam|b74124b3c5b9": "pass",
+"lumax-011siam|eaabe04809de": "pass",
 "lumax-011tlaml|a767fae19628": "pass",
 "lumax-011tlaml|ea93e5aa2a02": "pass",
 "lumax-011tlamr|73f00ddb47ec": "pass",
@@ -201443,15 +205737,19 @@
 "lumax-012hladwr|701902fd8c39": "pass",
 "lumax-012rcadl|339100e26ec8": "pass",
 "lumax-012rcadl|ba346b2878e5": "reject",
+"lumax-012rcadl|cd952faf22a6": "pass",
 "lumax-012rcadr|d092c2acff8f": "pass",
+"lumax-012rcadr|f327c986fbfe": "pass",
 "lumax-012rcadr|f423b703cfad": "pass",
 "lumax-012rcudl|4252a1c95413": "pass",
 "lumax-012rcudl|9eddc6cf6d24": "pass",
+"lumax-012rcudl|eadc07cd2f10": "pass",
 "lumax-012rcudr|7f35464ed03d": "pass",
 "lumax-012rcudr|94cdb00ce59d": "pass",
 "lumax-012rfldl|4c0d6affec65": "reject",
 "lumax-012rfldl|a0699a79f249": "pass",
 "lumax-012rfld|27da7e7ea033": "reject",
+"lumax-012rfld|b00951c515e9": "pass",
 "lumax-0131hlasw18ml|0542d3510a95": "pass",
 "lumax-0131hlasw18ml|0dc038bc2070": "pass",
 "lumax-0131hlasw18mr|0542d3510a95": "pass",
@@ -201461,6 +205759,7 @@
 "lumax-013fflr|d984b054d3c4": "pass",
 "lumax-013fflr|fa8f31727240": "pass",
 "lumax-013ftcd|23ced03baa80": "pass",
+"lumax-013ftcd|a8263fe6d93d": "pass",
 "lumax-013ftcd|b043f88ad1c1": "pass",
 "lumax-013hlacsl|841d4f6dbc34": "pass",
 "lumax-013hlacsl|85fc6e0d4fbf": "pass",
@@ -201481,6 +205780,7 @@
 "lumax-013hlanwml|3a6b5190f98e": "pass",
 "lumax-013hlanwml|f748bebe483b": "pass",
 "lumax-013hlanwm|3b30ef1120c1": "pass",
+"lumax-013hlanwm|4b48cdf6d98a": "pass",
 "lumax-013hlucsl|c66fc4262994": "pass",
 "lumax-013hlucsl|d18c07783c07": "pass",
 "lumax-013hlucsr|781438206ec1": "pass",
@@ -201495,19 +205795,25 @@
 "lumax-013hlucsyr|e07126e7968d": "pass",
 "lumax-013rcacsl|1ccd598216a1": "pass",
 "lumax-013rcacsl|27c7840a9f03": "pass",
+"lumax-013rcacsl|d8df31463feb": "pass",
 "lumax-013rcacsr|1ccd598216a1": "pass",
 "lumax-013rcacsr|bac4c828b6be": "pass",
+"lumax-013rcacsr|d8df31463feb": "pass",
 "lumax-013rcanl|cb143d33dadf": "pass",
 "lumax-013rcanl|ffb8649e7c21": "pass",
 "lumax-013rcanr|5abfe604b1b3": "pass",
 "lumax-013rcanr|ffb8649e7c21": "pass",
+"lumax-013rcucsl|6ad0303378d9": "pass",
 "lumax-013rcucsl|8dbc0c2315e9": "pass",
 "lumax-013rcucsl|f668ec6b37be": "pass",
+"lumax-013rcucsr|6ad0303378d9": "pass",
 "lumax-013rcucsr|73777ede2ba5": "pass",
 "lumax-013rcucsr|f668ec6b37be": "pass",
 "lumax-013rcuil|3224930e135f": "pass",
+"lumax-013rcuil|5a3e5c531b89": "pass",
 "lumax-013rcuil|b04dd004631b": "pass",
 "lumax-013rcuir|4c69ef831cf7": "pass",
+"lumax-013rcuir|5a3e5c531b89": "pass",
 "lumax-013rcuir|b04dd004631b": "pass",
 "lumax-013rcunl|4a1476a3030b": "pass",
 "lumax-013rcunl|9b128bb89144": "pass",
@@ -201517,6 +205823,7 @@
 "lumax-015fflnxonset|cc96b4ee034a": "pass",
 "lumax-015ffl|7fb82d716480": "pass",
 "lumax-015ffl|9ae8b4b5bce1": "reject",
+"lumax-015ffl|aea5d30495e1": "pass",
 "lumax-018hlalxl|010e5151be60": "pass",
 "lumax-018hlalxl|4d9524717b95": "pass",
 "lumax-018hlalxr|1266339446c6": "pass",
@@ -201540,8 +205847,10 @@
 "lumax-027hlaemr|afc8045dd63e": "pass",
 "lumax-027hlaewml|151df2a06b39": "review",
 "lumax-027hlaewml|38368a7b48e9": "pass",
+"lumax-027hlaewml|821cde9e14af": "review",
 "lumax-027hlaewmr|151df2a06b39": "review",
 "lumax-027hlaewmr|567468f1bb6a": "pass",
+"lumax-027hlaewmr|821cde9e14af": "review",
 "lumax-027hlat3ml|b051ef16081f": "pass",
 "lumax-027hlat3ml|bd963d5522d6": "pass",
 "lumax-027hlat3mr|930daf3f44d6": "pass",
@@ -201567,7 +205876,9 @@
 "lumax-027rcuer|2b0cfbb012b2": "pass",
 "lumax-027rcuer|84031caad38d": "pass",
 "lumax-027rcunml|376a73d76978": "pass",
+"lumax-027rcunml|59aebd6ae439": "pass",
 "lumax-027rcunml|5fe1ab32c21a": "pass",
+"lumax-027rcunmr|59aebd6ae439": "pass",
 "lumax-027rcunmr|5fe1ab32c21a": "pass",
 "lumax-027rcunmr|a6541d7e76ba": "pass",
 "lumax-027rcut4l|6a481f47eb32": "pass",
@@ -201575,6 +205886,7 @@
 "lumax-027rcut4r|a85e03402cf9": "pass",
 "lumax-027rcut4r|bf579e5e4cf4": "pass",
 "lumax-027siaa|84a8066340b5": "reject",
+"lumax-027siaa|8e0f65a902a1": "pass",
 "lumax-027sian|8125f1f16c15": "reject",
 "lumax-027sia|ecca908ca7ad": "reject",
 "lumax-027sil|17a64d2c2db1": "pass",
@@ -201659,7 +205971,9 @@
 "lumax-029lla|4dc6e56539bd": "pass",
 "lumax-029pladl|27be5221b870": "pass",
 "lumax-029pladl|3c82e55c1444": "pass",
+"lumax-029pladl|b0563d7b7b7b": "pass",
 "lumax-029pladr|3c82e55c1444": "pass",
+"lumax-029pladr|b0563d7b7b7b": "pass",
 "lumax-029pladr|fdf4190d4951": "pass",
 "lumax-029plar|33dd9272feeb": "pass",
 "lumax-029plar|3cc620a5c9c1": "pass",
@@ -201697,6 +206011,7 @@
 "lumax-031rcur|c77418b017e7": "reject",
 "lumax-031sia|821e96b5b1af": "pass",
 "lumax-031sia|b5a43d2c2e01": "pass",
+"lumax-031sil|5e05c4109d60": "pass",
 "lumax-031sil|d5a3113d1594": "pass",
 "lumax-031sil|ecff9b1ed596": "review",
 "lumax-032cla|0d6474738483": "pass",
@@ -201750,6 +206065,7 @@
 "lumax-033sia|1fd14f7b83fb": "pass",
 "lumax-033sia|3f3ed2f664ed": "pass",
 "lumax-034cla|c2eccbbc6b3b": "pass",
+"lumax-034cla|dbf90fb8f29f": "pass",
 "lumax-034cla|f937619b9e42": "pass",
 "lumax-034hlalla|2835886e96b9": "pass",
 "lumax-034hlalla|d99bab4c7e7c": "pass",
@@ -201769,8 +206085,10 @@
 "lumax-034hlar|2835886e96b9": "pass",
 "lumax-034lla|0a3bc0c028b3": "pass",
 "lumax-034lla|3ae1fc6d0fbb": "pass",
+"lumax-034plal|264f5905c8d8": "pass",
 "lumax-034plal|79bfae391e62": "pass",
 "lumax-034plal|8b942eb8ff92": "pass",
+"lumax-034plar|264f5905c8d8": "pass",
 "lumax-034plar|38cb33951967": "reject",
 "lumax-034plar|79bfae391e62": "pass",
 "lumax-034rcul|b3a45b2ddeb5": "pass",
@@ -201786,8 +206104,10 @@
 "lumax-034sil|e9d27d2fc30d": "pass",
 "lumax-034sil|ed21c4b47647": "pass",
 "lumax-035ftll|04b7f2ccef07": "pass",
+"lumax-035ftll|b1228ed65f1c": "pass",
 "lumax-035ftll|ecff9b1ed596": "review",
 "lumax-035ftlr|57e69ef4cc7a": "pass",
+"lumax-035ftlr|b1228ed65f1c": "pass",
 "lumax-035ftlr|ecff9b1ed596": "review",
 "lumax-035ftslr|6104e05ec3f8": "pass",
 "lumax-035ftslr|63d51b7b2a24": "pass",
@@ -201801,8 +206121,10 @@
 "lumax-035planr|b9a9035b021e": "pass",
 "lumax-039cla|5a5413408298": "pass",
 "lumax-039cla|67a5b3d141dd": "pass",
+"lumax-039cla|7f37d1c9f44c": "pass",
 "lumax-039ffldrlset|0dab4e873624": "pass",
 "lumax-039ffldrlset|6a76be5f6aa6": "pass",
+"lumax-039fflm55wset|0a4f326b375e": "pass",
 "lumax-039fflm55wset|4c878414d7e7": "pass",
 "lumax-039fflmlrset|0bbaa2f6a7e9": "pass",
 "lumax-039fflmlrset|ecd5143584d7": "pass",
@@ -201844,6 +206166,7 @@
 "lumax-039rcut3l|6f8da7d64b64": "pass",
 "lumax-039rcut3l|840fd0ce37b8": "pass",
 "lumax-039rcut3r|7a5a90d7b7f6": "pass",
+"lumax-039rfl|157447cadab6": "pass",
 "lumax-039rfl|3c9af6fa38c2": "pass",
 "lumax-039siaorvmdzl|a0ea33f31f7a": "pass",
 "lumax-039siaorvmdzr|6c86b5d8b368": "pass",
@@ -201891,18 +206214,24 @@
 "lumax-046fflthrr|240391950f7e": "pass",
 "lumax-046fflthrr|a6ed1fa4a46d": "pass",
 "lumax-046ftsthrledl|16dbd983ba95": "pass",
+"lumax-046ftsthrledl|8251fe9374e2": "pass",
 "lumax-046ftsthrledl|b31bd2a4c9c7": "reject",
 "lumax-046ftsthrledr|36ed1327c46b": "reject",
+"lumax-046ftsthrledr|8251fe9374e2": "pass",
 "lumax-046ftsthrledr|e5af11573f28": "pass",
 "lumax-046ftsthrl|a216fda4caed": "reject",
 "lumax-046ftsthrl|e5af11573f28": "pass",
 "lumax-046ftsthrr|0eb242cd544a": "reject",
 "lumax-046ftsthrr|16dbd983ba95": "pass",
+"lumax-046hla510t3l|37a12d7bd5c6": "pass",
 "lumax-046hla510t3l|e1bd55324561": "pass",
 "lumax-046hla510t3r|02c0fe68c4c2": "pass",
+"lumax-046hla510t3r|37a12d7bd5c6": "pass",
+"lumax-046hlalbl|5082b0ae04d9": "pass",
 "lumax-046hlalbl|c0cae29ee874": "pass",
 "lumax-046hlalbl|ede4d313535a": "pass",
 "lumax-046hlalbr|1c158427501e": "pass",
+"lumax-046hlalbr|5082b0ae04d9": "pass",
 "lumax-046hlalbr|ede4d313535a": "pass",
 "lumax-046hlalcl|2f389fec2fb3": "pass",
 "lumax-046hlalcl|35a5a3369cf6": "pass",
@@ -202002,8 +206331,10 @@
 "lumax-046rcuxrr|a626b06dcd14": "pass",
 "lumax-046rcuxr|8b8747411a4f": "pass",
 "lumax-046rcuxr|b9be4568d4d6": "pass",
+"lumax-046rfltharl|3cf74ac36e62": "review",
 "lumax-046rfltharl|50d07eba5dca": "review",
 "lumax-046rfltharl|bb1a1cc7b1e8": "pass",
+"lumax-046rfltharr|3cf74ac36e62": "review",
 "lumax-046rfltharr|50d07eba5dca": "review",
 "lumax-046rfltharr|9a821c2087d8": "pass",
 "lumax-046sfrsrl|2f0b6eac2817": "pass",
@@ -202031,6 +206362,7 @@
 "lumax-047fflbrwoc|b24d789e3d27": "pass",
 "lumax-047fflbry|5f07c18b0b4d": "pass",
 "lumax-047fflbry|73aa9345d3fd": "pass",
+"lumax-047fflbr|370d814b6b30": "pass",
 "lumax-047fflbr|832c8e35e72e": "pass",
 "lumax-047fflbr|c45a6dd48453": "pass",
 "lumax-047hlabdrlind|36b8d6d532ac": "reject",
@@ -202073,6 +206405,7 @@
 "lumax-047hlamwr|e955718a18bc": "pass",
 "lumax-047hlubr20bvr|22d3621a69e6": "pass",
 "lumax-047hlubr20bvr|9a2752880328": "pass",
+"lumax-047hlubr20hvl|343a942f973c": "pass",
 "lumax-047hlubr20hvl|669aa3636632": "pass",
 "lumax-047hlubr20hvr|33df48fd22c3": "pass",
 "lumax-047hlubr20hvr|34744a4588c3": "pass",
@@ -202092,6 +206425,7 @@
 "lumax-047rcadbra|d31cfd968706": "reject",
 "lumax-047rcadbr|52e5d046a16a": "pass",
 "lumax-047rcadbr|5c5c47844032": "pass",
+"lumax-047rcadbr|66279f9cce98": "pass",
 "lumax-047rcublr20l|380ee3fa6b23": "pass",
 "lumax-047rcublr20l|8d4d8d322598": "pass",
 "lumax-047rcublr20r|7e52b175d6bd": "pass",
@@ -202110,7 +206444,9 @@
 "lumax-047tlar|0dbbab4db577": "reject",
 "lumax-047tlar|becea234d6ef": "pass",
 "lumax-047tlll|21fb923f3edb": "reject",
+"lumax-047tlll|f0a8c064e587": "pass",
 "lumax-047tllr|373445f438d9": "reject",
+"lumax-047tllr|f0a8c064e587": "pass",
 "lumax-048hlaml|45a8903b51eb": "pass",
 "lumax-048hlaml|9c579eb9834f": "pass",
 "lumax-048hlamr|45a8903b51eb": "pass",
@@ -202120,11 +206456,14 @@
 "lumax-048rcamr|4c7e419fef5d": "pass",
 "lumax-048rcamr|d2837f87ec9b": "pass",
 "lumax-048rcu|a6dfba3f3696": "pass",
+"lumax-048rcu|c1b2539ca777": "pass",
 "lumax-070hlacdn|273ef9d89206": "reject",
 "lumax-070hlacdn|484d4e9562e1": "pass",
+"lumax-072fflcrstl|354e473394bf": "pass",
 "lumax-072fflcrstl|7e2be1385bd2": "pass",
 "lumax-072fflcrstl|ddf4747237f1": "pass",
 "lumax-072fflcrstr|03bb59d1af78": "pass",
+"lumax-072fflcrstr|354e473394bf": "pass",
 "lumax-072fflcrstr|7e2be1385bd2": "pass",
 "lumax-072fflcrstset|46a87ac67eb9": "pass",
 "lumax-072fflcrstset|ea64c3a559b6": "pass",
@@ -202186,8 +206525,10 @@
 "lumax-072rcainrt3r|ec6f01278ae8": "pass",
 "lumax-072rcaledfrnl|3b704305034c": "review",
 "lumax-072rcaledfrnl|7b088befa526": "pass",
+"lumax-072rcaledfrnl|a4bf3c9df12d": "review",
 "lumax-072rcaledfrnr|0cc5c1d7b092": "pass",
 "lumax-072rcaledfrnr|3b704305034c": "review",
+"lumax-072rcaledfrnr|a4bf3c9df12d": "review",
 "lumax-072rcatrnkfrnl|77ed599f8e25": "pass",
 "lumax-072rcatrnkfrnl|c93486e8dd9c": "pass",
 "lumax-072rcatrnkfrnr|77ed599f8e25": "pass",
@@ -202225,11 +206566,15 @@
 "lumax-072rcuinrt3r|7708e71d6d65": "pass",
 "lumax-072rcuinrt3r|aaa09badf232": "pass",
 "lumax-077hlasnyt2l|0d3c1d31b148": "pass",
+"lumax-077hlasnyt2l|d349a2044a5a": "pass",
 "lumax-077hlasnyt2l|eeb47cc3eaf6": "pass",
 "lumax-077hlasnyt2r|084c1cb7c365": "pass",
+"lumax-077hlasnyt2r|483eb2d566b6": "pass",
 "lumax-077hlasnyt2r|eeb47cc3eaf6": "pass",
 "lumax-080rcucll|5d59e7918c18": "pass",
+"lumax-080rcucll|7318ae0ad39b": "pass",
 "lumax-080rcucll|f8867a3caf84": "pass",
+"lumax-080rcuclr|4c7c99bee3b9": "pass",
 "lumax-080rcuclr|7363af480d2f": "pass",
 "lumax-080rcuclr|8a188a9b709f": "pass",
 "lumax-080rcull|3fdff6a4d7eb": "pass",
@@ -202249,6 +206594,7 @@
 "lumax-081hlavrnar|5eb45dda84d5": "pass",
 "lumax-081hlavrnar|c3d785cee938": "pass",
 "lumax-081hlu10t2r|0c1b12beb8b2": "pass",
+"lumax-081hlu10t2r|ed3922d85a7a": "pass",
 "lumax-081hlugndi10l|35c53a671116": "pass",
 "lumax-081hlugndi10l|7589779dcf4d": "pass",
 "lumax-081hlugndi10r|866f66c6cbd9": "pass",
@@ -202256,6 +206602,8 @@
 "lumax-081hlui10t2l|831fa1a0e000": "pass",
 "lumax-081hlui10t2l|85acad38f0ff": "pass",
 "lumax-081rcagndi10r|1b6d75b75377": "pass",
+"lumax-081rcagndi10r|32c4b4d3df24": "pass",
+"lumax-081rcagndiol|32c4b4d3df24": "pass",
 "lumax-081rcagndiol|acd1ba742bfe": "pass",
 "lumax-081rcaxcntl|0d354211876c": "pass",
 "lumax-081rcaxcntl|8b527087c532": "pass",
@@ -202344,8 +206692,10 @@
 "lumax-127hlaclrwomr|fa6f39d55235": "pass",
 "lumax-127rcuclrl|1d7d3f86524c": "pass",
 "lumax-127rcuclrl|50849bc5f2a4": "pass",
+"lumax-127rcuclrl|d755e80ce7ff": "pass",
 "lumax-127rcuclrr|50849bc5f2a4": "pass",
 "lumax-127rcuclrr|a222732a3714": "pass",
+"lumax-127rcuclrr|d755e80ce7ff": "pass",
 "lumax-128hlanmla|70507dd885d8": "pass",
 "lumax-128hlanmla|7a2b05763697": "pass",
 "lumax-128hlanml|0dfe2fca27e6": "pass",
@@ -202479,6 +206829,7 @@
 "lumax-135hlaprjm18l|f0529723d6cb": "pass",
 "lumax-135hlaprjm18r|2d13208e0f24": "pass",
 "lumax-135hlaprjm18r|f0529723d6cb": "pass",
+"lumax-146hlaqgwmr|7ebab04474e5": "pass",
 "lumax-146hlaqgwmr|d7d948981c58": "pass",
 "lumax-146hlaqwml|3760c75cfcb3": "pass",
 "lumax-146hlaqwml|f323783905d6": "pass",
@@ -202487,9 +206838,11 @@
 "lumax-146rcuql|83fad77071f6": "pass",
 "lumax-146rcuqr|36d0c174e90b": "pass",
 "lumax-146rcuqr|83fad77071f6": "pass",
+"lumax-147ffll|1047e8c728ba": "review",
 "lumax-147ffll|50d07eba5dca": "review",
 "lumax-147ffll|e16f76e9733d": "pass",
 "lumax-147fflr|10005366e649": "pass",
+"lumax-147fflr|1047e8c728ba": "review",
 "lumax-147fflr|2587427c37be": "pass",
 "lumax-147fflr|50d07eba5dca": "review",
 "lumax-147ffltyp2l|677d3dd90cd9": "pass",
@@ -202536,6 +206889,7 @@
 "lumax-148rcabmr|ae480ee03803": "pass",
 "lumax-148rcajazuprl|275e98649944": "pass",
 "lumax-148rcajazuprl|5d368d70071e": "pass",
+"lumax-148rcajazuprl|821da9095f9e": "pass",
 "lumax-148rcajazuprr|4be253cb2ac9": "pass",
 "lumax-148rcajazuprr|c2fd3cffd2f8": "pass",
 "lumax-148rcajbl|89b8019fa277": "pass",
@@ -202556,8 +206910,10 @@
 "lumax-148rcat2r|971cff762d8f": "pass",
 "lumax-148rcawrv20l|3a30cf8ca5da": "pass",
 "lumax-148rcawrv20l|550a5ded61e4": "pass",
+"lumax-148rcawrv20l|acda337288ec": "pass",
 "lumax-148rcawrv20r|0e9fe01edfbf": "pass",
 "lumax-148rcawrv20r|3a30cf8ca5da": "pass",
+"lumax-148rcawrv20r|acda337288ec": "pass",
 "lumax-148rcawrvl|5dba4186ca8d": "pass",
 "lumax-148rcawrvl|b2b6691da691": "pass",
 "lumax-148rcawrvr|8e6144daf738": "pass",
@@ -202596,8 +206952,10 @@
 "lumax-149blarrpjlh|782567f4a8d8": "pass",
 "lumax-149blarrpjrh|2ce495700530": "pass",
 "lumax-149blarrpjrh|4e8a0ad9c34e": "pass",
+"lumax-149hlapjrolh|7ceb6050c410": "pass",
 "lumax-149hlapjrolh|83391b82c1a7": "pass",
 "lumax-149hlapjrolh|e876bf0af4cb": "pass",
+"lumax-149hlapjrorh|7ceb6050c410": "pass",
 "lumax-149hlapjrorh|83391b82c1a7": "pass",
 "lumax-149hlapjrorh|f4ba33ee7bb6": "pass",
 "lumax-149rcapjbslh|4e8a0ad9c34e": "pass",
@@ -202630,19 +206988,23 @@
 "lumax-o11blal|8e7587cb322d": "pass",
 "lumax-o11bllcl|37869b1e554d": "pass",
 "lumax-o11bllcl|d1b637aadc0e": "pass",
+"lumax-o11bllcl|d96088610344": "pass",
 "lumax-o11bllr|091692ca8d76": "pass",
 "lumax-o11bllr|2388d569cb52": "pass",
 "lumax-o11hlammr|6e50ca65538f": "pass",
 "lumax-o11hlammr|ebb6f82d8571": "pass",
+"lumax-o11hlawmr|3254fb3aebad": "review",
 "lumax-o11hlawmr|b40b9a5d1c7c": "review",
 "lumax-o11hlawmr|f51ade3fa452": "pass",
 "lumax-o11rflml|8b69082835d7": "pass",
+"lumax-o11rflml|93a675226a21": "pass",
 "lumax-o11tlal|cc7f5781ec07": "pass",
 "lumax-o11tlar|70169356d7d0": "pass",
 "lumax-o11tllml|ee04d3089be4": "pass",
 "lumax-o11tllml|f101bff2af32": "pass",
 "lumax-o1hlamr|73ceeaa505c1": "pass",
 "lumax-ot1llalr|0c003237a8e5": "pass",
+"lumax-ot1llalr|85c19c7b0d55": "pass",
 "mahle-la1082|062e542093b8": "pass",
 "mahle-la1083|062e542093b8": "pass",
 "mahle-la1084|062e542093b8": "pass",
@@ -203676,9 +208038,11 @@
 "optibelt-9pk1936|5ac99ccdd547": "pass",
 "optibelt-9pk2152|5ac99ccdd547": "pass",
 "optibelt-9pk2250|5ac99ccdd547": "pass",
+"osram-2351mfx6|306e237d82ed": "pass",
 "osram-2351mfx6|8da496788aad": "pass",
 "osram-2352mfx6|1284d40bb328": "pass",
 "osram-2452mfx6|8a0d52bc2aa4": "pass",
+"osram-2452mfx6|95493cef54d8": "pass",
 "osram-2473mfx6|e0ef50ea78f6": "pass",
 "osram-2503a|16b0529a9765": "pass",
 "osram-2504|ee4b8f938ed6": "pass",
@@ -203692,8 +208056,10 @@
 "osram-5007|ac51180a8313": "pass",
 "osram-5008|d9aa32697aa0": "pass",
 "osram-5200a|c1ab122e75f1": "pass",
+"osram-5201|796a5d289077": "pass",
 "osram-5201|86256f7eac56": "pass",
 "osram-5202|1ec90aafb414": "pass",
+"osram-5202|f8a5be34c600": "pass",
 "osram-62150cbb|5fe8bde1bd73": "pass",
 "osram-62193cbb|83a62b6c6b89": "pass",
 "osram-62210cbb|314e21c1e668": "pass",
@@ -203703,6 +208069,7 @@
 "osram-64136|873a96de247b": "pass",
 "osram-64150cbn|4f6856fb6c19": "pass",
 "osram-64150dwbrt|68a8ad94c890": "pass",
+"osram-64150dwbrt|a812ae025be4": "pass",
 "osram-64150dwesy|81bda0efc651": "pass",
 "osram-64150nbs|18c4eda2c060": "pass",
 "osram-64150nbu|1a86bdb7135a": "pass",
@@ -203715,9 +208082,11 @@
 "osram-64176|e66805a688aa": "pass",
 "osram-64180l|3ec01f9f24ea": "pass",
 "osram-64181l|8d5ea6263f11": "pass",
+"osram-64183|30d3c1aa8cbf": "pass",
 "osram-6418|f93e9f6397f7": "pass",
 "osram-64193cbn|286f594fcbdf": "pass",
 "osram-64193dwesy2|b0f586430257": "pass",
+"osram-64193dwinn|0e557f0be003": "pass",
 "osram-64193dwinn|c0e7392f3910": "pass",
 "osram-64193nb220|b12a30b451ed": "pass",
 "osram-64193nbs|0f4c59f716e9": "pass",
@@ -203729,6 +208098,7 @@
 "osram-64210dwesyf2hb|19f83845bb07": "pass",
 "osram-64210dwesy|4b2751ae5635": "pass",
 "osram-64210dwinn|37d2e0e418cd": "pass",
+"osram-64210dwinn|9c704911d77a": "pass",
 "osram-64210nb220|4d7637285463": "pass",
 "osram-64210nbs|f54139b1f3f2": "pass",
 "osram-64210nbu|8c0342dd87de": "pass",
@@ -203740,6 +208110,7 @@
 "osram-64211|f2a99b845cda": "pass",
 "osram-64212cbn|2a6bdf5006ac": "pass",
 "osram-64212|7e81a5951cda": "pass",
+"osram-64212|bc6cd68e5187": "pass",
 "osram-64213|6a0fe933a7c4": "pass",
 "osram-64219l|d45b20c75752": "pass",
 "osram-64241|34d7507256dd": "pass",
@@ -203747,8 +208118,11 @@
 "osram-64243|1d1b93d02226": "pass",
 "osram-6438|32fcc9c20ea4": "pass",
 "osram-6461|dc7c5fb2d3ea": "pass",
+"osram-6486x|c00fcf66ec9e": "pass",
 "osram-6851|057ca8823a48": "pass",
 "osram-7225|ba57053c15a6": "pass",
+"osram-7225|e909838cd6bf": "pass",
+"osram-7240|56535149695f": "pass",
 "osram-7240|91ab8997f185": "pass",
 "osram-7447|f4314ced51b0": "pass",
 "osram-7450a|12af7946fd43": "pass",
@@ -203768,12 +208142,14 @@
 "osram-9006|4b6e97b2440c": "pass",
 "osram-9007|4c4d626fb212": "pass",
 "osram-9008|3c26b4babdc0": "pass",
+"osram-9008|fb7e9921e087": "pass",
 "osram-9011|5cc3073260fa": "pass",
 "osram-9012cbn|27fb77db374f": "pass",
 "osram-9012|6358cdf3d38c": "pass",
 "osram-9145|4c832825eb3c": "pass",
 "philips-11005uex2|3dff9f8c1702": "pass",
 "philips-11005uex2|7affaffb5feb": "pass",
+"philips-11005uex2|e4dd580802ef": "pass",
 "philips-11005ulx2|2a328870fe5a": "pass",
 "philips-11005xux2|64a640829a7c": "pass",
 "philips-11005xux2|8bdf687eba2a": "pass",
@@ -203781,6 +208157,7 @@
 "philips-11342uex2|445a24005f20": "pass",
 "philips-11342uex2|f2c5b72f3e74": "pass",
 "philips-11362uex2|591ce56a8a91": "pass",
+"philips-11362uex2|aa1ea1f461ac": "pass",
 "philips-11362uex2|ab06b36e1d01": "pass",
 "philips-11362ulx2|1e8622305711": "pass",
 "philips-11362ulx2|217e5a1df22b": "pass",
@@ -203789,12 +208166,14 @@
 "philips-11362xux2|531a55a26e1e": "pass",
 "philips-11362xux2|cca515b6fbc3": "pass",
 "philips-11366uex2|acf89459778e": "pass",
+"philips-11366uex2|d86be0eb0e1f": "pass",
 "philips-11366uex2|ec9aac46990d": "pass",
 "philips-11366ulx2|05c2fc05990f": "pass",
 "philips-11366ulx2|50e5fe0f65fd": "pass",
 "philips-11366ulx2|e327914c304c": "pass",
 "philips-11972uex2|266894956a1b": "pass",
 "philips-11972uex2|27099ee72ac9": "pass",
+"philips-11972uex2|6cb765a926eb": "pass",
 "philips-11972ulx2|3760a8d150db": "pass",
 "philips-11972ulx2|47a08b414072": "pass",
 "philips-11972ulx2|67630144b992": "pass",
@@ -203822,6 +208201,7 @@
 "philips-12342cvsm|ecaa44b79d7b": "pass",
 "philips-12342dvs2|31e3eaf2666d": "pass",
 "philips-12342dvs2|cd9be97588b5": "pass",
+"philips-12342dvs2|f979d0c2d73e": "pass",
 "philips-12342rvs2|3988672a8118": "pass",
 "philips-12342rvs2|702351da472d": "pass",
 "philips-12342rvs2|e951808cc82d": "pass",
@@ -203834,6 +208214,7 @@
 "philips-12360cvb1|a841ad0787b5": "pass",
 "philips-12360dvb1|449bec50da31": "pass",
 "philips-12360dvb1|5d288d5bdf8d": "pass",
+"philips-12360dvb1|74272c69e572": "pass",
 "philips-12360dvb1|cd9be97588b5": "pass",
 "philips-12362cvb1|177d26617621": "pass",
 "philips-12362cvb1|1bd518eca495": "pass",
@@ -203849,6 +208230,7 @@
 "philips-12825wledx1|2716d12d2ea9": "pass",
 "philips-12825wledx1|323fed5f56f9": "pass",
 "philips-12825wledx1|a9138cc6c700": "pass",
+"philips-12825wledx1|e0edd7ecbff8": "pass",
 "philips-12834unix2|33c1c0d062b7": "pass",
 "philips-12834unix2|36e4e3f0d009": "pass",
 "philips-12834unix2|798a58d118cb": "pass",
@@ -203882,6 +208264,7 @@
 "philips-9005cvsm|aed162ff84a4": "pass",
 "philips-9005cvsm|c5be2bff14f3": "pass",
 "philips-9005cvsm|e5eaeb91059d": "pass",
+"philips-9005xvgb1|4c4fd26463fd": "pass",
 "philips-9005xvgb1|bbdfba89fa8c": "pass",
 "philips-9005xvgb1|c80b4e5d0eac": "pass",
 "philips-9006cvb1|177d26617621": "pass",
@@ -203892,6 +208275,7 @@
 "philips-9006cvsm|d63869b456e2": "pass",
 "philips-9006xvgb1|769ec3826e4d": "pass",
 "philips-9006xvgb1|e767641f560c": "pass",
+"philips-9006xvgb1|ff5d0216e698": "pass",
 "shell-shell-10w-30-engine-oil-4-l-e73368|d4aaa17754cd": "pass",
 "shell-shell-15w-40-engine-oil-4-l-16f888|9d3f66e4efd6": "pass",
 "shell-shell-extra-hx8-5w-30-engine-oil-1bf14d|ec378f53473e": "pass",
@@ -203916,7 +208300,9 @@
 "shell-shell-hx7-10w-40-engine-oil-4-l-5bb29f|afa2267af315": "pass",
 "shell-shell-hx8-synthetic-5w-30-engine-oil-4-l-e4cc48|ec378f53473e": "pass",
 "shell-shell-hx8-x-5w-30-engine-oil-3c61cc|ec378f53473e": "pass",
+"sofima-s0344a2|0e1b37522c84": "pass",
 "sofima-s0h2onr2|518a0298ae5c": "pass",
+"sofima-s1963b2|07b14da3ea6d": "pass",
 "sofima-s1964b2|faa3647c3e27": "pass",
 "sofima-s1966b2|5517a15d5490": "pass",
 "sofima-s3006c2|fc387e0a2a39": "pass",
@@ -203939,6 +208325,7 @@
 "sofima-s3270c2|b1a2d0e79305": "pass",
 "sofima-s3270kn2|64e61b244394": "pass",
 "sofima-s3272c2|7af29fa41fb5": "pass",
+"sofima-s3289a2|20906e1c6fe9": "pass",
 "sofima-s3301c2|ab10c55de25d": "pass",
 "sofima-s3302c2|81aad7e84f67": "pass",
 "sofima-s3304c2|ee921a3fe0ea": "pass",
@@ -203966,12 +208353,16 @@
 "sofima-s3530a2|47903fee1cda": "pass",
 "sofima-s3545a2|793d9a8eebb0": "pass",
 "sofima-s3546a2|37a765bee9d9": "pass",
+"sofima-s3547a2|33a8a4bedda2": "pass",
+"sofima-s3551r2|dd1f86da3a7d": "pass",
 "sofima-s3554a2|d75d9c640b90": "pass",
+"sofima-s3560r2|fba41457792d": "pass",
 "sofima-s3561c2|a7767230200a": "pass",
 "sofima-s3562c2|9b262e25038c": "pass",
 "sofima-s3576a2|c6e132ccc2b7": "pass",
 "sofima-s3581a2|8eacda0cf35f": "pass",
 "sofima-s3586a2|14a57767abf3": "pass",
+"sofima-s3586r2|055524ee7cad": "pass",
 "sofima-s3594a2|f96f9bb19c41": "pass",
 "sofima-s3600c2|452bf0e08ef4": "pass",
 "sofima-s3609c2|b66f7c01f564": "pass",
@@ -203979,8 +208370,10 @@
 "sofima-s3611a2|34c099abf375": "pass",
 "sofima-s3612a2|3fbd31f75e34": "pass",
 "sofima-s3613a2|3af111959c38": "pass",
+"sofima-s3613r2|b59a34709331": "pass",
 "sofima-s3614a2|a11879a3746b": "pass",
 "sofima-s3623a2|38f1ecc805c9": "pass",
+"sofima-s3647r2|3f45083c09b6": "pass",
 "sofima-s3685a2|9427ddb2d9d0": "pass",
 "sofima-s3703a2|9445ff5b3009": "pass",
 "sofima-s3704a2|dab12ea50963": "pass",
@@ -203991,6 +208384,7 @@
 "sofima-s3784a2|e5ebd02f136e": "pass",
 "sofima-s3789a2|de7eb2f92f77": "pass",
 "sofima-s3791a2|e6da2064e3c2": "pass",
+"sofima-s3820r2|bda1a0c23ced": "pass",
 "sofima-s3a22a2|b49c8a54c67d": "pass",
 "sofima-s3a28a2|c125390f38e3": "pass",
 "sofima-s3a30a2|89263f377cd9": "pass",
@@ -204013,9 +208407,11 @@
 "sofima-s3e71a2|a0b47b6db797": "pass",
 "sofima-s4015nr2|31fefd1f55b9": "pass",
 "sofima-s4109nr2|b55d1d99e412": "pass",
+"sofima-s4128nr2|46d1867c7ee6": "pass",
 "sofima-s4199ca2|6c2960f1e228": "pass",
 "sofima-s4245ca2|8c78b348db68": "pass",
 "sofima-s4331ca2|78c21bf85b52": "pass",
+"sofima-s4439nr|415f2e22d022": "pass",
 "sofima-s4462ca2|c4623ef5f738": "pass",
 "sofima-s4463ca2|81421f936210": "pass",
 "sofima-s4464ca2|2b3168089de9": "pass",
@@ -204029,6 +208425,7 @@
 "sofima-s5061oc2|e1f9d31568dd": "pass",
 "sofima-s5061pe2|0d9399962fb9": "pass",
 "sofima-s5083pe2|50fd0bd48fc0": "pass",
+"sofima-s5086pe2|ee06661f6266": "pass",
 "sofima-s5106pe2|1ef8ed2d8656": "pass",
 "sofima-s5151pe2|791108bc8fce": "pass",
 "sofima-s5163gc2|a774c0db136e": "pass",
@@ -204037,6 +208434,8 @@
 "sofima-s5274gc2|559e64d293cd": "pass",
 "sofima-s5702a2|1b31396ce4fe": "pass",
 "sofima-s6031ne|6285bbc84b9a": "pass",
+"sofima-s6058ne2|78fb05fbd922": "pass",
+"sofima-s6111ne2|dc0d717bec50": "pass",
 "sofima-s6h20ne|f670d3bedce2": "pass",
 "sofima-s7a99a2|f05e2eec537c": "pass",
 "sofima-s7b17a2|cf51d1359d97": "pass",
@@ -205095,6 +209494,7 @@
 "tvs-girling-29932288|27b213ef6050": "pass",
 "tvs-girling-29932288|8b9bfb80b98b": "pass",
 "tvs-girling-29932370|27b213ef6050": "pass",
+"tvs-girling-29932370|4291fcd4570b": "pass",
 "tvs-girling-29932370|83d4fe7dce8f": "pass",
 "tvs-girling-29932372|27b213ef6050": "pass",
 "tvs-girling-29932372|c28162d7a194": "pass",
@@ -205106,12 +209506,14 @@
 "tvs-girling-29932449|ce0cd546c439": "pass",
 "tvs-girling-29932473|519ef817eab2": "pass",
 "tvs-girling-29932473|8f7d19d73fa2": "pass",
+"tvs-girling-29932500|0093fa90fd06": "pass",
 "tvs-girling-29932500|27b213ef6050": "pass",
 "tvs-girling-29932500|bd9498effdc3": "pass",
 "tvs-girling-29932535|27b213ef6050": "pass",
 "tvs-girling-29932535|fbeaeb6cb178": "pass",
 "tvs-girling-29932547|27b213ef6050": "pass",
 "tvs-girling-29932547|47559edb456b": "pass",
+"tvs-girling-29932547|69f49ad90095": "pass",
 "tvs-girling-29932569|27b213ef6050": "pass",
 "tvs-girling-29932569|9f09172a660c": "pass",
 "tvs-girling-29932581|27b213ef6050": "pass",
@@ -206268,6 +210670,12 @@
 "valeo-404966|c0834f291e2a": "pass",
 "valeo-404974|c0834f291e2a": "pass",
 "valeo-404975|c0834f291e2a": "pass",
+"valeo-406501|0dc1061e1c9f": "pass",
+"valeo-406504|584515e0ab57": "pass",
+"valeo-406508|fb84da4dc90a": "pass",
+"valeo-406517|3ff45cf6ba9e": "pass",
+"valeo-406519|40a4e8bd4b66": "pass",
+"valeo-406522|20e70256fe6c": "pass",
 "valeo-406761|f5b9744059a4": "pass",
 "valeo-406766|f5b9744059a4": "pass",
 "valeo-406767|f5b9744059a4": "pass",
@@ -206291,6 +210699,14 @@
 "valeo-406797|f5b9744059a4": "pass",
 "valeo-406798|f5b9744059a4": "pass",
 "valeo-408842|f5b9744059a4": "pass",
+"valeo-446503|410e8f257165": "pass",
+"valeo-446505|c048ff868a42": "pass",
+"valeo-446506|f0cfdce41b5b": "pass",
+"valeo-446507|3cccaae72a8e": "pass",
+"valeo-446509|7d86e8e9e3f4": "pass",
+"valeo-446510|749c9ed27d8e": "pass",
+"valeo-446511|7dc44231d925": "pass",
+"valeo-446512|9e5d86c23b5f": "pass",
 "valeo-446750|f5b9744059a4": "pass",
 "valeo-446753|f5b9744059a4": "pass",
 "valeo-446754|f5b9744059a4": "pass",

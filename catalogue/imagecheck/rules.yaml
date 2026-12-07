@@ -22,9 +22,9 @@ brand_sources:
   Galio: [cdn.shopify.com/s/files/1/0892/1972/7635/, galioindia.com/, www.galioindia.com/, imagepipe/raw/galio/]
   Mobil: [www.mobil.co.in/, mobil.co.in/, imagepipe/raw/mobil/]
   Optibelt: [mediaplus3.optibelt.com/]
-  Philips: [images.philips.com/]
+  Philips: [images.philips.com/, imagepipe/raw/philips/]
   Gabriel: [imagepipe/raw/gabriel/, gabrielaftermarket.com/, www.gabrielaftermarket.com/]
-  Osram: [look.ams-osram.com/, www.osram.com/]
+  Osram: [look.ams-osram.com/, www.osram.com/, imagepipe/raw/osram/]
   NGK: [ngk.com.au/wp-content/]
   Hella: [www.hella.com/techworld/]
   Shell: [www.shell.in/]
@@ -35,7 +35,7 @@ brand_sources:
   Liqui Moly: [cache/liquimoly/, www.liqui-moly.com/media/]
   # family images (one official brand photo per product type)
   Bosch: [www.boschaftermarket.com/, ap.boschaftermarket.com/, imagepipe/raw/bosch/]
-  Valeo: [assets-valeo.keepeek.com/, www.valeoservice.com/]
+  Valeo: [assets-valeo.keepeek.com/, www.valeoservice.com/, imagepipe/raw/valeo/]
   Motul: [azupim01.motul.com/]
   Champion: [www.championautoparts.com/]
 

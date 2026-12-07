@@ -535,6 +535,60 @@ KIND = [
     (r"seat cover", "Covers and protects the seats."),
     (r"steering cover", "Grip cover for the steering wheel."),
     (r"cushion|pillow", "Comfort cushion for the seat."),
+    # round 10 (QA): kinds that still had no description
+    (r"back plate", "The plate the drum brake's shoes and wheel cylinder are mounted on."),
+    (r"brake assembly", "Complete brake unit for one wheel, ready to fit."),
+    (r"reservoir cap|cap reservoir", "Cap for the brake fluid reservoir."),
+    (r"grommet", "Rubber seal between the fluid reservoir and the master cylinder."),
+    (r"reservoir filter", "Strainer inside the brake fluid reservoir."),
+    (r"fluid level", "Warns on the dashboard when the brake fluid runs low."),
+    (r"reservoir", "Holds the fluid for the brake master cylinder."),
+    (r"column assembly|i.?shaft", "Shaft that connects the steering wheel to the steering rack."),
+    (r"drag link|idler arm|toe bar", "Steering linkage that passes the steering movement to the wheels."),
+    (r"steering (?:manual )?assembly|gear assembly", "Turns the steering wheel's movement into the wheels' movement."),
+    (r"\bboot\b", "Protective boot that keeps dirt and water out."),
+    (r"lamp lens", "Replacement lens for the lamp."),
+    (r"tail light|back lamp", "Complete tail light unit."),
+    (r"headlight", "Complete headlight unit."),
+    (r"room lamp|roof lamp", "Cabin light inside the car."),
+    (r"combination lamp", "Front lamp unit that combines the parking light and indicator."),
+    (r"transmission filter", "Filters the automatic gearbox fluid."),
+    (r"steering oil filter", "Filters the power steering fluid."),
+    (r"cng filter", "Removes oil and dirt from the CNG before it reaches the engine."),
+    (r"glow plug", "Heats the combustion chamber so a diesel engine starts easily when cold."),
+    (r"ignition coil", "Makes the high voltage the spark plugs need."),
+    (r"cooling fan", "Pulls air through the radiator to cool the engine."),
+    (r"\brelay\b", "Electrical switch that lets a small current control a larger one."),
+    (r"fuse holder", "Holds an inline fuse to protect the wiring."),
+    (r"door edge guard", "Strip that protects the door edge from chips and knocks."),
+    (r"bumper corner", "Guards the bumper corners against scratches."),
+    (r"finger guard", "Protects the paint behind the door handle from fingernail scratches."),
+    (r"tissue box", "Tissue box made for the car."),
+    (r"dustbin|garbage", "Small bin for the car."),
+    (r"ashtray", "Ashtray for the car."),
+    (r"rca", "Signal cable between the music system and the amplifier."),
+    (r"gauge .*cable", "Power cable for a car amplifier."),
+    (r"damping sheet", "Sound-deadening sheet that cuts panel vibration and road noise."),
+    (r"air purifier filter", "Replacement filter for the car air purifier."),
+    (r"air purifier", "Cleans the air inside the cabin."),
+    (r"dashcam", "Records the road ahead while you drive."),
+    (r"rear seat entertainment", "Screen for rear seat passengers."),
+    (r"microfib", "Soft cloth for cleaning and drying without scratching."),
+    (r"de-?mister|anti-?fog", "Stops the windscreen fogging up."),
+    (r"\brat\b", "Spray that keeps rats away from the wiring and hoses."),
+    (r"throttle body", "Cleans the throttle body."),
+    (r"silicon", "Lubricates and protects rubber and plastic parts."),
+    (r"copper paste|ceramic paste", "Anti-seize paste for bolts and brake parts."),
+    (r"tar remover", "Removes tar spots from the paint."),
+    (r"adblue|\bdef\b", "For cars that use diesel exhaust fluid (AdBlue)."),
+    (r"stop leak", "Additive that helps seal small leaks."),
+    (r"smoke", "Additive that cuts exhaust smoke."),
+    (r"octane", "Raises the petrol's octane rating."),
+    (r"lifter", "Additive that quietens noisy hydraulic tappets."),
+    (r"pedal rubber", "Rubber pad for the pedal."),
+    (r"silencer rubber", "Rubber hanger that holds the silencer and soaks up vibration."),
+    (r"wheel seal", "Seal that keeps grease in and dirt out at the wheel hub."),
+    (r"fuel tank cap", "Cap for the fuel tank."),
 ]
 
 
@@ -552,7 +606,7 @@ def description(name: str, p: dict, sub: str, specs: dict, n_fits: int) -> str |
     if not what and sub not in ("Car Batteries", "Engine Oil", "Gear Oil"):
         what = _kind(name)
     if sub == "Oil Filters" and re.search(r"steering|transmission|gear", name, re.I):
-        what = None
+        what = _kind(name) if re.search(r"steering oil filter", name, re.I) else None
     if what:
         bits.append(what)
     w = specs.get("warranty")
