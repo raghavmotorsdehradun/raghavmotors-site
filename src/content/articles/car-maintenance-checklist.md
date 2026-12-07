@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Glance at tyres, lights and the windscreen every week. Once a month, with the engine cold, check tyre pressure (spare included), engine oil, coolant, brake fluid and washer fluid. At every service, let the workshop handle filters, brakes, belts and battery, and keep the service book stamped."
 hero:
   src: /articles/img/car-maintenance-checklist-1200.webp
-  alt: "Illustration of a oil filter and engine oil bottle lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Golden engine oil being poured from a bottle into a car engine"
+  credit: "SIGAUS"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:SIGAUS_aceite.jpg"
 tags: ["maintenance", "checklist", "fluids", "tyres"]
 shopCategories: ["engine-oil", "coolant", "wiper-blades", "car-batteries"]
 shopLink: "/services/car-service"
@@ -57,6 +57,8 @@ You do not need tools for this. Do it on a day you are already going to the car,
 - Switch on the lights and walk round. Ask someone to press the brake pedal while you look at the rear, or reflect the lights in a wall or shop shutter.
 - Run the wipers and washers once. Streaking or juddering means the blades are due.
 - Look at the windscreen for a stone chip. Small chips spread with heat and vibration, so get them looked at early.
+
+![Illustration of a oil filter and engine oil bottle lit on a dark stage](/articles/img/car-maintenance-checklist-art-800.webp "Illustration: Raghav Motors")
 
 ## What should you check every month?
 

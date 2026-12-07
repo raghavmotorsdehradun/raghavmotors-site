@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Slow down gently, stop on flat, firm ground away from traffic, switch on hazard lights and apply the handbrake. Loosen the wheel nuts before jacking, lift only at the jacking points, fit the spare, tighten the nuts in a star pattern and re-check them once the car is on the ground. Call for help if the ground slopes, traffic is close or you are unsure."
 hero:
   src: /articles/img/flat-tyre-what-to-do-1200.webp
-  alt: "Illustration of a portable air pump and a coil spring lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A sagging flat tyre on a steel wheel of a vehicle standing on gravel"
+  credit: "Olga Ernst"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Flat_tyre_on_Off-road_vehicle,_Namib_Desert.jpg"
 tags: ["flat tyre", "spare wheel", "changing a tyre", "puncture", "jack"]
 shopCategories: ["gadgets-tools"]
 shopLink: "/services/roadside-help"
@@ -55,6 +55,8 @@ This guide explains how to stop safely, change to the spare step by step, what t
 5. Get everyone out of the car and well away from traffic.
 
 NRMA (Australia) suggests moving to a flat, hard surface if that is what it takes to be safe, even if it means a short crawl on the flat.
+
+![Illustration of a portable air pump and a coil spring lit on a dark stage](/articles/img/flat-tyre-what-to-do-art-800.webp "Illustration: Raghav Motors")
 
 ## Where should you stop?
 

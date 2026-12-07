@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "Note when the shake happens. At idle it is usually the engine or its mounts. At steady highway speed it is most often wheels and tyres. Under acceleration look at the drive shafts, CV joints and mounts, and when braking suspect the brake discs. Shaking while braking, or with a loose-feeling wheel, should be checked straight away."
 hero:
   src: /articles/img/car-shaking-causes-1200.webp
-  alt: "Illustration of a engine mount lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Close-up of an alloy wheel and tyre on a white car parked on a green floor"
+  credit: "Tokumeigakarinoaoshima"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:The_tire_wheel_of_Volvo_XC60_D4_Classic_(LDA-DD4204TXC).jpg"
 tags: ["car shaking", "vibration", "wheel balance", "engine mounts", "brake discs"]
 shopCategories: ["mounts", "brake-discs", "spark-plugs", "drive-shafts"]
 related: ["steering-wheel-vibration", "wheel-alignment-balancing", "engine-mounts-worn", "knocking-noise-from-wheels"]
@@ -54,6 +54,8 @@ This guide explains what causes a car to shake at idle, at speed, under accelera
 | Accelerating | Floor, seats | CV joints, drive shaft, engine mounts, misfire |
 | Braking | Pedal, steering wheel | Uneven discs, sticking caliper, worn pads |
 | Any speed, with noise | Whole car | Wheel bearing, loose wheel nuts, worn suspension |
+
+![Illustration of a engine mount lit on a dark stage](/articles/img/car-shaking-causes-art-800.webp "Illustration: Raghav Motors")
 
 ## Why does the car shake at idle?
 

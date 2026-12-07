@@ -9,10 +9,10 @@ difficulty: "Workshop job"
 quickAnswer: "If the engine stalled in water, do not try to restart it, because water drawn into the engine can wreck it. Get the car out of the water by pushing or towing, check the oil dipstick for milky or high oil, and have a workshop inspect it before it runs. Take photos for your insurer."
 hero:
   src: /articles/img/car-driven-through-water-1200.webp
-  alt: "Illustration of a air filter lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A light-coloured car standing in deep flood water beside a railway viaduct, with bollards in the foreground"
+  credit: "Philip Halling"
+  license: "CC BY-SA 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Flooded_Croft_Road_car_park_-_geograph.org.uk_-_7104640.jpg"
 tags: ["flood", "hydrolock", "waterlogged", "stalled"]
 shopCategories: ["air-filters", "engine-oil", "car-batteries"]
 shopLink: "/services/roadside-help"
@@ -61,6 +61,8 @@ Water can also:
 - Soak the air filter and enter through the exhaust if the engine slows suddenly.
 - Short out electrical connectors, control units and the fuse box if it reaches them.
 - Soak carpets and seats, leading to mould, smells and corrosion.
+
+![Illustration of a air filter lit on a dark stage](/articles/img/car-driven-through-water-art-800.webp "Illustration: Raghav Motors")
 
 ## Which symptoms mean you should not drive on?
 

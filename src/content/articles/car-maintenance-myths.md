@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Most car care myths are half true for older cars or for other countries. Modern engines need only a short warm-up, the tyre sidewall number is a maximum rather than a target, and premium fuel only helps if your manual asks for it. Your owner's manual is the best guide for oil intervals, fuel grade and tyre pressure."
 hero:
   src: /articles/img/car-maintenance-myths-1200.webp
-  alt: "Illustration of a spray bottle with a sponge beside a bottle and a tin of polish on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A black tyre pressure gauge with a dial reading in bar and psi, on a plain light background"
+  credit: "Antti"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Porsche_Tire_Pressure_Gauge_(9207945919).jpg"
 tags: ["car care myths", "engine warm up", "oil change", "premium fuel", "nitrogen tyres", "tyre pressure"]
 shopCategories: ["engine-oil"]
 related: ["engine-oil-change-interval", "tyre-pressure-guide", "car-maintenance-checklist", "poor-fuel-mileage"]

@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Note your car's make, model, variant, fuel type, year and chassis (VIN) number, which is printed on the registration certificate and on the car itself. Then match the number printed on the old part, or the number in the maker's parts catalogue. Photographs of the old part and the car's details help a seller confirm the fit."
 hero:
   src: /articles/img/find-right-part-number-1200.webp
-  alt: "Illustration of a bolt, nut and washer lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A car's VIN data plate showing the chassis number and weights, next to a suspension strut mount"
+  credit: "Hans Haase"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:VIN_-_Audi_80-90_B4.JPG"
 tags: ["part number", "VIN", "chassis number", "compatibility"]
 shopCategories: ["oil-filters", "air-filters", "brake-pads", "bulbs"]
 shopLink: "/request"
@@ -62,6 +62,8 @@ Collect these before you ask for any part:
 | Engine capacity and number | Registration certificate, engine | Identifies the engine fitted |
 | Chassis number (VIN) | Registration certificate, windscreen corner, door pillar | Identifies this exact car |
 | Gearbox type | Owner's manual or the car itself | Manual and automatic parts can differ |
+
+![Illustration of a bolt, nut and washer lit on a dark stage](/articles/img/find-right-part-number-art-800.webp "Illustration: Raghav Motors")
 
 ## What is the VIN and where is it?
 

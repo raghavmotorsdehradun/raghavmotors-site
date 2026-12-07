@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Match the smell to the cause. Burning rubber points to tyres, brakes or a belt, hot oil to a leak on the exhaust, sweet steam to coolant, sharp plastic or wiring to an electrical fault. Plastic or electrical smells and thick oil smoke are the most urgent: stop, switch off, and do not keep driving."
 hero:
   src: /articles/img/burning-smell-from-car-1200.webp
-  alt: "Illustration of a drive belt lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Open bonnet of a modern car showing the engine bay with the engine, battery and air intake"
+  credit: "Autosdeprimera"
+  license: "CC BY 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:2026_Chevrolet_Sonic_engine_bay_2.jpg"
 tags: ["burning smell", "burning rubber", "burning oil", "clutch smell", "electrical smell"]
 shopCategories: ["fan-drive-belts", "brake-pads", "relays-switches-fuses", "engine-oil"]
 related: ["brake-noise-causes", "oil-leak-under-car", "clutch-problems", "engine-overheating"]
@@ -56,6 +56,8 @@ This guide explains what each burning smell usually means, how urgent it is, wha
 | Hot brake smell | Heavy braking, sticking brake or caliper | Medium to high |
 | Acrid, paper-like | Clutch slipping | Medium |
 | Rotten eggs | Catalytic converter or rich running | Within days |
+
+![Illustration of a drive belt lit on a dark stage](/articles/img/burning-smell-from-car-art-800.webp "Illustration: Raghav Motors")
 
 ## What causes a burning rubber smell?
 

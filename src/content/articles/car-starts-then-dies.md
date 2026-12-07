@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A car that starts and dies within seconds is usually short of fuel pressure (a clogged fuel filter or weak pump), being shut down by the immobiliser, or losing air or idle control (dirty throttle body or idle valve, a vacuum leak). Check the anti-theft light first, then the basics, and have fuel and sensor faults diagnosed by a mechanic."
 hero:
   src: /articles/img/car-starts-then-dies-1200.webp
-  alt: "Illustration of a fuel filter lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A small inline fuel filter on a fuel hose in a car engine bay"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_fuel_pre-filter.jpg"
 tags: ["engine stalls", "starts then dies", "fuel pump", "immobiliser"]
 shopCategories: ["fuel-filters", "air-filters", "sensors", "spark-plugs"]
 related: ["car-wont-start", "car-pulling-low-power", "car-jerking-acceleration", "dashboard-warning-lights"]
@@ -57,6 +57,8 @@ RepairPal says stalling usually means a problem with the air-fuel ratio, particu
 | Dies with check engine light on | Any time | Sensor or ignition fault |
 | Dies, runs on again after a rest | Hot | Sensor or fuel pump heat fault |
 | Starts only with throttle held | Start-up | Air or idle control problem |
+
+![Illustration of a fuel filter lit on a dark stage](/articles/img/car-starts-then-dies-art-800.webp "Illustration: Raghav Motors")
 
 ## What causes a car to start and then die?
 

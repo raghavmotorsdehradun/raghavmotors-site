@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Some oil use between changes is normal, and makers differ on how much they accept. A level that keeps dropping, blue-white smoke from the exhaust, or fresh oil under the car points to burning or leaking. Check the level regularly, confirm you are using the right grade, and have a workshop find the cause."
 hero:
   src: /articles/img/engine-burning-oil-1200.webp
-  alt: "Illustration of a engine oil bottle lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A blurred oil dipstick pulled from a car engine with the engine behind it"
+  credit: "Shixart1985"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Checking_the_oil_level_in_a_car_engine.jpg"
 tags: ["oil consumption", "blue smoke", "piston rings", "valve seals", "PCV"]
 shopCategories: ["engine-oil", "oil-filters"]
 related: ["check-engine-oil-level", "oil-leak-under-car", "engine-oil-grades-explained", "check-engine-light"]
@@ -55,6 +55,8 @@ This guide explains what normal oil use looks like, the signs and causes of exce
 There is no single figure. It depends on the maker, the engine, the driving and the age of the car. Cars.com says the manual often does not state an acceptable amount, and cites a study of about ten years ago in which more than 98 per cent of cars did not need oil added between changes. Some manufacturers still accept adding a quart (roughly a litre) every 2,000 miles (about 3,200 km). A small steady drop can be normal. A car that suddenly uses more than before needs a check.
 
 Keep a note of each top-up with the odometer reading.
+
+![Illustration of a engine oil bottle lit on a dark stage](/articles/img/engine-burning-oil-art-800.webp "Illustration: Raghav Motors")
 
 ## Is the oil burning or leaking?
 

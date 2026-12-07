@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "When a claim needs replacement parts, many insurers deduct depreciation from the cost of each part, and you pay the difference. A zero-depreciation add-on removes that deduction, and a consumables add-on covers items like oil, nuts and bolts. Rules, limits and rates differ between insurers, so read the policy wording before you buy and again before you claim."
 hero:
   src: /articles/img/car-insurance-parts-claims-1200.webp
-  alt: "Illustration of a car side mirror and a headlight on a dark background, the kind of parts often replaced after an accident"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A silver saloon car with a damaged rear end that has left the road and ended up in a ditch, with red and white tape across it"
+  credit: "Santeri Viinamäki"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_accident_Lada_20190610.jpg"
 tags: ["car insurance", "depreciation", "zero depreciation", "consumables", "insurance claim"]
 shopCategories: []
 related: ["genuine-vs-aftermarket-parts", "fake-car-parts-spot", "find-right-part-number", "used-car-inspection-checklist"]
@@ -70,6 +70,8 @@ The insurers' own policy documents we read follow a similar pattern:
 For the last row, ICICI Lombard's wording gives nil up to six months, then steps of 5, 10, 15, 25, 35 and 40 per cent as the car ages, and 50 per cent beyond ten years. Zurich Kotak's summary uses slightly different age bands. Tata AIG says the same slabs apply to electric cars. Painting materials are treated separately, with ICICI Lombard applying 50 per cent to the material part of the paint bill.
 
 Because the bands and the treatment of airbags or paint can differ, do not assume the table above matches your policy. Open the wording and look for the clause on depreciation.
+
+![Illustration of a car side mirror and a headlight on a dark background, the kind of parts often replaced after an accident](/articles/img/car-insurance-parts-claims-art-800.webp "Illustration: Raghav Motors")
 
 ## What is a zero-depreciation add-on?
 

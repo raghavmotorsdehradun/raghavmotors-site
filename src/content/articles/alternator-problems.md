@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "A failing alternator shows up as a battery warning light, dim or flickering lights, a battery that keeps going flat, whining or grinding noises, or a burning smell. With the engine running, a healthy system reads about 13.5 to 14.5 volts at the battery. If the reading stays near 12 volts, the alternator, its belt or its wiring is not charging."
 hero:
   src: /articles/img/alternator-problems-1200.webp
-  alt: "Illustration of a wiring connector and car battery lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A car alternator removed from the engine, showing its terminals and the end cover"
+  credit: "Zinnsoldat"
+  license: "CC BY-SA 3.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Automotive_alternator._Terminals.jpg"
 tags: ["alternator", "charging system", "battery light", "dim headlights"]
 shopCategories: ["car-batteries", "fan-drive-belts"]
 related: ["battery-warning-light", "car-battery-life-signs", "what-drains-car-battery", "how-to-jump-start-car"]
@@ -66,6 +66,8 @@ This guide explains the signs of an alternator problem, the usual causes, how to
 | Whining or grinding | Constant, rises with revs | Worn alternator bearings |
 | Burning rubber smell | After starting | Slipping or worn belt |
 | Overbright lights, very high voltage | Revving | Voltage regulator fault |
+
+![Illustration of a wiring connector and car battery lit on a dark stage](/articles/img/alternator-problems-art-800.webp "Illustration: Raghav Motors")
 
 ## What causes alternator problems?
 

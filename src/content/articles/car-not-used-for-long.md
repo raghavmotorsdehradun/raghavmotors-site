@@ -9,10 +9,10 @@ difficulty: "Basic tools"
 quickAnswer: "Fill the tank, charge the battery or connect a maintainer, inflate the tyres, wash the car, park it somewhere dry and covered, and keep rodents out. Before restarting, check for pests and leaks, tyres, fluids, brakes and the battery, then drive gently and let the brakes clean themselves."
 hero:
   src: /articles/img/car-not-used-for-long-1200.webp
-  alt: "Illustration of a car battery and fitted car cover lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "A parked car under a fitted silver-grey car cover at the side of a street"
+  credit: "Alexander Baranov"
+  license: "CC BY 2.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Covered_parked_car_on_Phuket_Island.jpg"
 tags: ["car storage", "parked car", "flat battery", "restarting"]
 shopCategories: ["car-batteries", "car-covers", "gadgets-tools", "engine-oil"]
 shopLink: "/jump-start"
@@ -63,6 +63,8 @@ This guide explains what goes wrong when a car sits, how to prepare it for weeks
 | Damp and mould in the cabin | Moisture trapped inside | Musty smell |
 | Rodent damage | Warm, sheltered cars attract rats | Chewed wiring and insulation |
 | Corroded electrical connections | Moisture and no current | Faults after restarting |
+
+![Illustration of a car battery and fitted car cover lit on a dark stage](/articles/img/car-not-used-for-long-art-800.webp "Illustration: Raghav Motors")
 
 ## How long can a car stand without preparation?
 

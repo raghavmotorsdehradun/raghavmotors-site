@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Check first whether your front seats contain side airbags. If they do, use only covers made and tested to be airbag compatible, or skip covers. Then choose a material for heat and cleaning, and a model-specific, snug fit that does not slide or block seat controls, sensors or seat belt buckles."
 hero:
   src: /articles/img/car-seat-covers-buying-1200.webp
-  alt: "Illustration of a car seat cover lit on a dark stage"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Light grey rear seats and door trim inside a modern car"
+  credit: "Minja Klarić"
+  license: "CC BY-SA 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Peugeot_3008_(2010)_rear_passenger_seats_and_interior-bs.jpg"
 tags: ["seat covers", "airbag", "leatherette", "upholstery"]
 shopCategories: ["cleaners-polish", "floor-mats", "car-covers"]
 related: ["car-interior-cleaning", "car-floor-mats-buying", "summer-car-care-heat", "car-air-freshener-guide"]
@@ -66,6 +66,8 @@ Also check:
 - **Seat belt buckles and anchors**, which must stay free.
 - **Seat controls, adjusters and heating**, which must stay usable.
 - **Warning lights** after fitting. If an airbag or seat belt light comes on, remove the covers and have the car checked.
+
+![Illustration of a car seat cover lit on a dark stage](/articles/img/car-seat-covers-buying-art-800.webp "Illustration: Raghav Motors")
 
 ## What materials are available?
 

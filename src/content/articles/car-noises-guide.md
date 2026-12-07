@@ -9,10 +9,10 @@ difficulty: "Anyone can check"
 quickAnswer: "Note when the noise happens, braking, turning, accelerating, over bumps or at idle, and what it sounds like: squeal, click, grind, knock or rattle. That pair of clues points to the likely part. Grinding from the brakes, a loud knock from the engine, chirping from a wheel or any noise with a warning light needs a prompt workshop visit. Do not wait for it to go away."
 hero:
   src: /articles/img/car-noises-guide-1200.webp
-  alt: "Illustration of a car horn and a set of brake pads side by side on a dark background"
-  credit: "Raghav Motors"
-  license: "Raghav Motors illustration"
-  sourceUrl: "https://raghavmotors-site.shop-raghavmotors.workers.dev/articles"
+  alt: "Front wheel removed from a grey car on a jack stand, showing the brake disc, caliper and suspension"
+  credit: "4300streetcar"
+  license: "CC BY 4.0"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Bolt_EV_front_disc_brake_2.jpg"
 tags: ["car noises", "squealing", "grinding", "clicking", "knocking", "rattle"]
 shopCategories: ["brake-pads", "fan-drive-belts", "bushes"]
 related: ["brake-noise-causes", "drive-belt-squeal", "cv-joint-clicking", "suspension-noise-speed-breakers"]
@@ -55,6 +55,8 @@ Before you head to the workshop, note:
 - Whether it comes with a warning light, a smell or a change in how the car drives
 
 A recording on your phone helps a lot, because noises often disappear when the car reaches the workshop.
+
+![Illustration of a car horn and a set of brake pads side by side on a dark background](/articles/img/car-noises-guide-art-800.webp "Illustration: Raghav Motors")
 
 ## Noises when braking
 
