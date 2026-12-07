@@ -66,3 +66,10 @@ export const jumpStart = {
  * Calls only: the header Call button and WhatsApp keep the main number. Digits only.
  */
 export const extraPhones: readonly string[] = ['9368646889'];
+
+/**
+ * Shop hours as numbers, India time, every day (owner: 10 AM to 8 PM, all 7 days). Used for the
+ * "Open now, closes 8 PM" line in the home hero and the structured hours for search engines.
+ * Keep in step with shop_settings.hours_text.
+ */
+export const shopHours = { open: 10, close: 20, openText: '10 AM', closeText: '8 PM' } as const;

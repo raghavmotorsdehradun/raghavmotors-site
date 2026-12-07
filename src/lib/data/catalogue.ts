@@ -470,6 +470,21 @@ function runSearch(query: ProductQuery, q: string): P[] {
     scored.push({ p, s });
   }
   scored.sort((a, b) => b.s - a.s || a.p.i - b.p.i);
+  // A whole car page (no words, no category) opened with a wall of batteries (catalogue order). Mix it
+  // like a shop window instead: one part from each category in turn, in category order (oil, filters,
+  // brakes, batteries...), best first within each (photo, then catalogue order).
+  if (modelParam !== undefined && !q && !cat) {
+    const groups = new Map<number, P[]>();
+    for (const { p } of scored) {
+      const rank = catById.get(SUBS[p.r[4]]?.parent_id ?? '')?.sort_order ?? 999;
+      const g = groups.get(rank);
+      if (g) g.push(p); else groups.set(rank, [p]);
+    }
+    const lists = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
+    const out: P[] = [];
+    for (let round = 0; out.length < scored.length; round++) for (const l of lists) if (l[round]) out.push(l[round]!);
+    return out;
+  }
   return scored.map((x) => x.p);
 }
 

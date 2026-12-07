@@ -1,5 +1,7 @@
 ---
-/** Stock label: icon + words, never colour alone. Wording from shop_settings. */
+/** Stock label: icon + words, never colour alone. Wording from shop_settings.
+ * garv 2026-12-07: only "In stock" is shown. "Available on order" on every product read as
+ * "nothing in stock", so on-order items show no label until the shop marks stock in the admin. */
 import Icon from './Icon.astro';
 import { stockLabel } from '../lib/format';
 import type { ShopSettings, StockStatus } from '../lib/data/types';
@@ -7,10 +9,10 @@ import type { ShopSettings, StockStatus } from '../lib/data/types';
 interface Props { stock: StockStatus; settings: Pick<ShopSettings, 'stock_label_in' | 'stock_label_order'>; size?: 'sm' | 'md' }
 const { stock, settings, size = 'sm' } = Astro.props;
 ---
-<span class:list={['stock', size, stock]}>
+{stock === 'in_stock' && <span class:list={['stock', size, stock]}>
   <Icon name={stock === 'in_stock' ? 'check' : 'clock'} size={size === 'md' ? 16 : 14} stroke={stock === 'in_stock' ? 2.4 : 2} />
   {stockLabel(stock, settings)}
-</span>
+</span>}
 <style>
   .stock { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
   /* Words + icon carry the meaning; the lime check is only a mark. */

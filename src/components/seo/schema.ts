@@ -5,7 +5,7 @@
  */
 import { absoluteUrl } from '../../lib/config';
 import { justdial } from '../../content/reviews';
-import { delivery, services } from '../../content/shop';
+import { delivery, services, shopHours } from '../../content/shop';
 import { altPhones, carFullName, e164India } from '../../lib/format';
 import { specRows } from '../../lib/specs';
 import type { ProductDetail, ShopSettings } from '../../lib/data/types';
@@ -28,8 +28,8 @@ const OPENING_HOURS = [
   {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '10:00',
-    closes: '20:00',
+    opens: `${String(shopHours.open).padStart(2, '0')}:00`,
+    closes: `${shopHours.close}:00`,
   },
 ];
 

@@ -141,11 +141,11 @@ if (p && carCounts) {
           )}
           {p.fitNote && <p class="t-label note">{p.fitNote}</p>}
 
-          <div class="stock">
+          {(p.discontinued || p.stock === 'in_stock') && <div class="stock">
             {p.discontinued
               ? <p class="gone" role="note">No longer available. Ask us for an alternative.</p>
               : <StockLabel stock={p.stock} settings={settings} size="md" />}
-          </div>
+          </div>}
 
           {!p.isUniversal && <MyCar class="mycar-p" fit prompt="to check it fits" />}
 
