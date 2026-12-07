@@ -11,14 +11,14 @@ import PartNumber from '../../components/PartNumber.astro';
 import StockLabel from '../../components/StockLabel.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import GuideLinks from '../../components/articles/GuideLinks.astro';
+import GoogleReviews from '../../components/home/GoogleReviews.astro';
+import TrustStrip from '../../components/home/TrustStrip.astro';
 import Icon from '../../components/Icon.astro';
 import ProductGallery from '../../components/product/ProductGallery.astro';
 import PartDetails from '../../components/product/PartDetails.astro';
 import MyCar from '../../components/car/MyCar.astro';
 import PartNotFound from '../../components/product/PartNotFound.astro';
 import { productLinks, fitQuestion, fitQuestionWithCar, photoRequest, PRICE_LABEL } from '../../components/product/wa';
-import { googleRating } from '../../content/reviews';
-import { delivery } from '../../content/shop';
 import { productSchema, breadcrumbSchema, productCrumbs } from '../../components/seo/schema';
 import { getData } from '../../lib/data';
 import { GENERAL_FIT, carFullName, fitSummary, shortMake } from '../../lib/format';
@@ -157,11 +157,6 @@ if (p && carCounts) {
             <span>Not sure it fits? Tell us your car and we'll check.</span>
             <Icon name="arrow-right" size={18} class="arrow" />
           </a>
-          <ul class="trust" role="list">
-            <li><Icon name="check" size={16} stroke={1.8} /><span><a href={googleRating.url} target="_blank" rel="noopener">{googleRating.rating} on Google from {googleRating.count} reviews</a></span></li>
-            <li><Icon name="check" size={16} stroke={1.8} /><span>Genuine company parts and many other brands</span></li>
-            <li><Icon name="check" size={16} stroke={1.8} /><span>{delivery.localText} Help on call or WhatsApp 24x7.</span></li>
-          </ul>
         </section>
 
       </div>
@@ -169,7 +164,6 @@ if (p && carCounts) {
 
     <div class="wrap lower">
       <PartDetails p={p} specs={specs} linkable={linkableModels} />
-      <GuideLinks inline categories={[p.category.slug, p.parentCategory?.slug]} />
     </div>
 
     {alternatives.length > 0 && (
@@ -189,6 +183,12 @@ if (p && carCounts) {
         </ul>
       </section>
     )}
+
+    <div class="close">
+      <div class="wrap"><GuideLinks title="Read before you buy" n={3} categories={[p.category.slug, p.parentCategory?.slug]} /></div>
+      <div class="close-reviews"><GoogleReviews variant="compact" /></div>
+      <TrustStrip />
+    </div>
 
     <div
       hidden
@@ -246,15 +246,14 @@ if (p && carCounts) {
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
   .lower { padding-top: 40px; display: flex; flex-direction: column; gap: 28px; }
   .ask { font-size: 15px; margin-top: 4px; }
-  .trust { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; color: var(--text-2); }
-  .trust li { display: flex; gap: 10px; align-items: flex-start; }
-  .trust :global(svg) { flex: none; margin-top: 2px; color: var(--accent); }
-  .trust a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .photoask { margin: 0 var(--gutter); font-size: 15px; }
   @media (min-width: 900px) { .photoask { margin-inline: 0; } }
   /* portrait tablet: the photo would fill the screen, so cap it and the name and buttons come up the page */
   @media (min-width: 600px) and (max-width: 899px) { .media { max-width: 440px; margin-inline: 0; } .photonote { padding-inline: 0; } .photoask { margin-inline: 0; } }
   .related { padding-top: var(--section-gap); }
+  /* the close: guides, reviews, shop facts, after everything about the part */
+  .close { padding-top: var(--section-gap); }
+  .close-reviews { padding-top: 28px; }
   .related .h2 { margin-bottom: 14px; }
   .scroller {
     display: flex; gap: 12px; margin: 0; padding: 0 var(--gutter) 4px; list-style: none;
