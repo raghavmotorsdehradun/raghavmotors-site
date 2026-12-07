@@ -4,8 +4,8 @@ Products that still share one title and the same specs. Where the car list diffe
 tell them apart by "Fits ...". The rest differ only by part number: they need a maker's spec
 (catalogue/unify/review/*.jsonl) or are the same part listed twice (merge_into).
 
-- Groups: 595 (5062 products)
-- Groups where the car list is also the same: 54 (842 products)
+- Groups: 615 (5017 products)
+- Groups where the car list is also the same: 54 (845 products)
 
 | brand | subcategory | products alike, same cars |
 |---|---|---|
@@ -14,14 +14,15 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | Auto Koi | Control Arms | 60 |
 | Lumax | Headlights | 59 |
 | Uno Minda | Brake Pads | 59 |
-| Bosch | Cabin Filters | 56 |
+| Bosch | Cabin Filters | 46 |
 | Uno Minda | Headlights | 45 |
 | Uno Minda | Cabin Filters | 43 |
 | KK Lighting | Tail Lights | 38 |
-| Gabriel | Control Arms | 32 |
 | Lumax | Indicators & Other Lamps | 32 |
 | Uno Minda | Air Filters | 31 |
+| Gabriel | Control Arms | 29 |
 | Auto Koi | Bushes | 26 |
+| ZIP | Air Filters | 25 |
 | Lumax | Tail Lights | 24 |
 | KK Lighting | Headlights | 23 |
 | TVS Girling | Brake Hoses & Cables | 22 |
@@ -32,7 +33,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 | TVS Girling | Brake Cylinders & Calipers | 13 |
 | Bosch | Brake Cylinders & Calipers | 12 |
 | Gabriel | Struts | 12 |
-| Gabriel | Bushes | 9 |
 | Philips | Bulbs | 8 |
 | Castrol | Engine Oil | 4 |
 | Auto Koi | Mounts | 2 |
@@ -45,7 +45,7 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Auto Koi Front Suspension Bushing Kit: KRPF14035, KRPF14062, KRPF14064, KRPF14086, KRPF14097, KRPF14100, KRPF14113, KRPF14121, KRPF14153, KRPF14156, KRPF14159, KRPF14263
 - Auto Koi Mounting Torque Rod Rear: KRPF14567, KRPF14582
 - Auto Koi Track Control Arm Assembly: auto-koi-kfof12003, auto-koi-kfof12005, auto-koi-kfof12011, auto-koi-kfof12021, auto-koi-kftf11012, auto-koi-kftf11014, auto-koi-kgmf8018, auto-koi-kgmf8021, auto-koi-kgmf8023, auto-koi-kgmf8036, auto-koi-khmf2015, auto-koi-khmf2022
-- Bosch Cabin Filter: 0 986 AF5 529, 1 987 432 012, 1 987 432 057, 1 987 432 072, 1 987 432 084, 1 987 432 085, 1 987 432 097, 1 987 432 164, 1 987 432 171, 1 987 432 188, 1 987 432 190, 1 987 432 214
+- Bosch Cabin Filter: 1 987 432 012, 1 987 432 057, 1 987 432 072, 1 987 432 085, 1 987 432 097, 1 987 432 164, 1 987 432 188, 1 987 432 190, 1 987 432 214, 1 987 432 234, 1 987 432 242, 1 987 432 246
 - Bosch Tandem Master Cylinder Minor Repair Kit: 0 204 782 988-4AR, 0 986 AB7 048-4AR, 0 986 AB7 421-4AR, 0 986 AB7 490-4AR, 0 986 AB7 499-4AR, 0 986 AB7 540-4AR, 0 986 AB7 544-4AR, 0 986 AB7 567-4AR, 0 986 AB7 572-4AR, 0 986 AB7 583-4AR, 0 986 AB7 597-4AR, 0 986 AB7 729-4AR
 - Castrol GTX 20W-50 Engine Oil: castrol-castrol-gtx-20w-50-engine-oil-378af8, castrol-castrol-gtx-20w-50-engine-oil-500-ml-1-l-45eef3
 - Castrol GTX 5W-30 Engine Oil: castrol-castrol-gtx-5w-30-engine-oil-191639, castrol-castrol-gtx-5w-30-engine-oil-4-l-efb570
@@ -55,7 +55,6 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Gabriel Front Strut Damper, Gas, without Bracket, Type 6: gabriel-amg26131, gabriel-amg261311
 - Gabriel Front Strut Damper, without Bracket, 20 dia: gabriel-amg01250, gabriel-amg0169, gabriel-amg01880
 - Gabriel Rear Brake Pads, With shim: AM-BP363033R, AM-BP363051R, AM-BP363137R, AM-BP363143R, AM-BP363147R, AM-BP363160R, AM-BP363163R, AM-BP363166R, AM-BP363169R, AM-BP363172R, AM-BP363175R, AM-BP363182R
-- Gabriel Suspension Kit: AM-G105163, AM-G115037, AM-G115038, AM-G115042K, AM-G115043K, AM-G115044K, AM-G115045K, AM-G115046K, AM-G115047K
 - Gabriel Track Control Arm: gabriel-amca357003p, gabriel-amca357005p, gabriel-amca357007p, gabriel-amca357011p, gabriel-amca357017p, gabriel-amca357019p, gabriel-amca357021p, gabriel-amca357025p, gabriel-amca357027p, gabriel-amca357029p, gabriel-amca357031p, gabriel-amca357035p
 - KK Lighting Fog Lamp, Fludic: KR-11010, LG-11010
 - KK Lighting Headlight: KK-04-1190A, KK-06-13001, KK-08-4003, KK-09-110, KK-10-110, KK-123-9135, KK-124-9142, KK-15-110013, KK-21-126, KK-23-6048, KK-24-6034, KK-27-6044
@@ -96,3 +95,4 @@ tell them apart by "Fits ...". The rest differ only by part number: they need a 
 - Uno Minda Tail Light: TL-65001, TL-65007, TL-65011, TL-65017, TL-65019, TL-65019A, TL-6511, TL-6515A, TL-6527, TL-6527MB, TL-6529M, TL-6529MB
 - Uno Minda Wedge Bulb: WDG-6001, WDG-6002, WDG-6003
 - Valeo Cooling Fan: 696349, 696350
+- ZIP Air Filter, Petrol: ZA-4005, ZA-4016, ZA-4044, ZA-4054, ZA-4056, ZA-4075, ZA-4077, ZA-4080, ZA-4124, ZA-4132, ZA-4155, ZA-4164

@@ -48,8 +48,8 @@
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
 - Sellable items kept: 10193
-- Products after unifying options: 9062 (924 have options, 1920 options in all)
-- Products linked to at least one car model: 7153; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1216
+- Products after unifying options: 9061 (925 have options, 1922 options in all)
+- Products linked to at least one car model: 7153; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1215
 - Car makes: 30; models: 323; models with at least one product: 280
 
 ## Products per category
@@ -76,7 +76,7 @@
 | Batteries | Car Batteries | 211 |
 | Suspension & Steering | Struts | 419 |
 | Suspension & Steering | Bushes | 384 |
-| Suspension & Steering | Mounts | 316 |
+| Suspension & Steering | Mounts | 315 |
 | Suspension & Steering | Tie Rod Ends | 288 |
 | Suspension & Steering | Control Arms | 201 |
 | Suspension & Steering | Shock Absorbers | 183 |
@@ -128,7 +128,7 @@
 |---|---|---|
 | Gabriel | 1461 | 1434 |
 | Bosch | 1189 | 1158 |
-| Auto Koi | 1146 | 1114 |
+| Auto Koi | 1145 | 1114 |
 | Optibelt | 820 | 0 |
 | ZIP | 692 | 664 |
 | Lumax | 567 | 524 |
