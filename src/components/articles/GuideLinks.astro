@@ -4,7 +4,8 @@
  * Links open in a new tab and never compete with the WhatsApp / Call actions. Renders nothing when no guide fits.
  */
 import Icon from '../Icon.astro';
-import { getArticles, guidesFor } from '../../lib/articles';
+import { getArticles, guidesFor, heroSet, readingMinutes } from '../../lib/articles';
+import { ARTICLE_TOPICS } from '../../lib/article-topics';
 import { routes } from '../../lib/routes';
 
 interface Props {
@@ -15,12 +16,33 @@ interface Props {
   n?: number;
   /** One line "Read: <title>" instead of a row. */
   inline?: boolean;
+  /** Separate cards with a small photo, topic, title and reading time (product page close, garv 7 Dec 2026). */
+  cards?: boolean;
   class?: string;
 }
-const { title = 'Car guides', slugs, shopLink, categories, n = 3, inline = false, class: cls } = Astro.props;
+const { title = 'Car guides', slugs, shopLink, categories, n = 3, inline = false, cards = false, class: cls } = Astro.props;
 const list = guidesFor(await getArticles(), { slugs, shopLink, categories, n: inline ? 1 : n });
 ---
-{list[0] && (inline ? (
+{list[0] && cards ? (
+  <section class:list={['guide-cards', cls]} aria-labelledby="guide-cards-h">
+    <h2 id="guide-cards-h" class="gc-h">{title}</h2>
+    <ul role="list" class="gc-list">
+      {list.map((a) => {
+        const img = heroSet(a.data.hero.src);
+        return (
+          <li><a class="gc" href={routes.articles.article(a.id)} target="_blank" rel="noopener">
+            <span class="gc-img"><img src={img.small} srcset={img.srcset} sizes="(min-width: 900px) 360px, 112px" width="1200" height="800" alt="" loading="lazy" decoding="async" /></span>
+            <span class="gc-body">
+              <span class="gc-k">{ARTICLE_TOPICS[a.data.topic].name}</span>
+              <span class="gc-t">{a.data.title}</span>
+              <span class="gc-m">{readingMinutes(a)} min read<Icon name="arrow-up-right" size={14} /></span>
+            </span>
+          </a></li>
+        );
+      })}
+    </ul>
+  </section>
+) : list[0] && (inline ? (
   <p class:list={['guide-line', cls]}>
     <span>Read:</span>
     <a href={routes.articles.article(list[0].id)} target="_blank" rel="noopener">{list[0].data.title}<Icon name="arrow-up-right" size={14} /></a>
@@ -35,6 +57,25 @@ const list = guidesFor(await getArticles(), { slugs, shopLink, categories, n: in
 ))}
 
 <style>
+  .gc-h { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin: 0 0 14px; }
+  .gc-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .gc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line-strong);
+    color: var(--text); text-decoration: none; background: rgba(242, 240, 235, 0.02); transition: border-color var(--dur-fast) var(--ease-out); }
+  .gc-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); }
+  .gc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gc-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .gc-k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .gc-t { font-size: 15px; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
+  .gc-m { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .gc-m svg { color: var(--accent); }
+  @media (hover: hover) { .gc:hover { border-color: var(--accent); } }
+  @media (min-width: 900px) {
+    .gc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .gc { grid-template-columns: none; align-content: start; align-items: stretch; padding: 0; gap: 0; height: 100%; }
+    .gc-body { gap: 6px; padding: 14px 16px 16px; }
+    .gc-img { aspect-ratio: 16 / 9; }
+    .gc-t { font-size: 17px; }
+  }
   .guide-row { display: grid; gap: 6px; padding-block: 14px; border-top: 1px solid var(--line); }
   .guide-k { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
   .guide-row ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }

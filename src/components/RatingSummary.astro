@@ -1,0 +1,70 @@
+---
+/**
+ * Compact rating summary (product pages, garv 7 Dec 2026): the shop's Google and Justdial ratings as two
+ * linked tiles, no review ticker. Numbers come only from src/content/reviews.ts, never retyped.
+ */
+import Icon from './Icon.astro';
+import { googleRating, justdial, ratingLine } from '../content/reviews';
+
+const pct = (r: string) => Math.max(0, Math.min(100, (Number(r) / 5) * 100));
+const scores = [
+  { key: 'google', label: 'Google', rating: googleRating.rating, count: `${googleRating.count} reviews`, url: googleRating.url, go: 'Read on Google' },
+  { key: 'justdial', label: 'Justdial', rating: justdial.rating, count: `${justdial.count} ratings`, url: justdial.url, go: 'Read on Justdial' },
+];
+const five = [0, 1, 2, 3, 4];
+const star = 'M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.56-.9z';
+---
+<section class="rs" aria-labelledby="rs-h">
+  <h2 id="rs-h" class="rs-h">Rated by our customers</h2>
+  <p class="sr-only">{ratingLine}</p>
+  <ul class="rs-list" role="list">
+    {scores.map((s) => (
+      <li>
+        <a class="rs-tile" href={s.url} target="_blank" rel="noopener" aria-label={`${s.rating} out of 5 on ${s.label} from ${s.count}. ${s.go}`}>
+          <span class="rs-src" aria-hidden="true">
+            {s.key === 'google' ? (
+              <svg class="rs-g" viewBox="0 0 48 48" width="20" height="20" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            ) : <span class="rs-jd">Jd</span>}
+            {s.label}
+          </span>
+          <span class="rs-num" aria-hidden="true">{s.rating}<span class="rs-of">/5</span></span>
+          <span class="rs-stars" aria-hidden="true" style={`--fill:${pct(s.rating)}%`}>
+            <span class="rs-base">{five.map(() => <svg viewBox="0 0 24 24" width="16" height="16"><path d={star} /></svg>)}</span>
+            <span class="rs-fill">{five.map(() => <svg viewBox="0 0 24 24" width="16" height="16"><path d={star} /></svg>)}</span>
+          </span>
+          <span class="rs-count" aria-hidden="true">{s.count}</span>
+          <span class="rs-go" aria-hidden="true">{s.go}<Icon name="arrow-up-right" size={14} /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .rs-h { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin: 0 0 14px; }
+  .rs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .rs-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; padding: 16px 14px;
+    border: 1px solid var(--line-strong); background: rgba(242, 240, 235, 0.02); color: var(--text); text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out); }
+  .rs-src { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+  .rs-g { flex: none; }
+  .rs-jd { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: #ff6e00; color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
+  .rs-num { margin-top: 6px; font-size: 44px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+  .rs-of { margin-left: 2px; font-size: 16px; font-weight: 500; color: var(--text-muted); letter-spacing: 0; }
+  .rs-stars { position: relative; display: inline-flex; }
+  .rs-base, .rs-fill { display: inline-flex; gap: 2px; }
+  .rs-base svg { fill: var(--line-strong); }
+  .rs-fill { position: absolute; inset: 0; width: var(--fill); overflow: hidden; white-space: nowrap; }
+  .rs-fill svg { flex: none; fill: #fbbc04; }
+  .rs-count { font-size: 14px; color: var(--text-2); }
+  .rs-go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--text-muted); }
+  .rs-go :global(svg) { color: var(--accent); }
+  @media (hover: hover) { .rs-tile:hover { border-color: var(--accent); } .rs-tile:hover .rs-go { color: var(--text); } }
+  /* desktop: heading on the left, the two tiles filling the rest of the row */
+  @media (min-width: 900px) {
+    .rs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+    .rs-list { gap: 16px; }
+    .rs-tile { padding: 20px 22px; }
+    .rs-num { font-size: 52px; }
+  }
+</style>

@@ -11,7 +11,7 @@ import PartNumber from '../../components/PartNumber.astro';
 import StockLabel from '../../components/StockLabel.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import GuideLinks from '../../components/articles/GuideLinks.astro';
-import GoogleReviews from '../../components/home/GoogleReviews.astro';
+import RatingSummary from '../../components/RatingSummary.astro';
 import TrustStrip from '../../components/home/TrustStrip.astro';
 import Icon from '../../components/Icon.astro';
 import ProductGallery from '../../components/product/ProductGallery.astro';
@@ -185,8 +185,10 @@ if (p && carCounts) {
     )}
 
     <div class="close">
-      <div class="wrap"><GuideLinks title="Read before you buy" n={3} categories={[p.category.slug, p.parentCategory?.slug]} /></div>
-      <div class="close-reviews"><GoogleReviews variant="compact" /></div>
+      <div class="wrap close-in">
+        <GuideLinks cards title="Read before you buy" n={3} categories={[p.category.slug, p.parentCategory?.slug]} />
+        <RatingSummary />
+      </div>
       <TrustStrip />
     </div>
 
@@ -253,7 +255,8 @@ if (p && carCounts) {
   .related { padding-top: var(--section-gap); }
   /* the close: guides, reviews, shop facts, after everything about the part */
   .close { padding-top: var(--section-gap); }
-  .close-reviews { padding-top: 28px; }
+  .close-in { display: flex; flex-direction: column; gap: var(--section-gap); }
+  @media (min-width: 900px) { .close-in { gap: 64px; } }
   .related .h2 { margin-bottom: 14px; }
   .scroller {
     display: flex; gap: 12px; margin: 0; padding: 0 var(--gutter) 4px; list-style: none;
