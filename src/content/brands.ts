@@ -4,7 +4,7 @@
  * with the brand's name in it, even sizes, best-known brands first). Every brand here is on the
  * shop's stocked list (catalogue thread, 29 Nov 2026).
  *
- * Files: public/brands/<slug>.webp (lossless, 160 px tall, transparent), the brands' own
+ * Files: public/brands/<slug>.webp (160 px tall, transparent; lossless, or lossy q90 with full alpha where that is under 80% of the size), the brands' own
  * full-colour artwork (official sites, Wikimedia Commons, worldvectorlogo), cut out with clean
  * edges and self-hosted so none can break. Only black or near-black lettering is swapped to the
  * site's off-white so it reads on black (as the brands' own reversed versions do). Logos that are

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-assets.mjs",
     "preview": "WRANGLER_SEND_METRICS=false wrangler dev --port 4321 --ip 127.0.0.1",
     "check": "astro check",
     "fonts": "python3 scripts/subset-fonts.py"

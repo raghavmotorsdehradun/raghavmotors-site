@@ -67,9 +67,10 @@ export function Login({ store, notice, onDone }: { store: AdminStore; notice?: s
           <button type="submit" class="a-btn is-primary is-big" disabled={busy}>
             {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Send reset link'}
           </button>
-          <button type="button" class="a-textbtn a-center" onClick={() => { setMode(mode === 'login' ? 'forgot' : 'login'); setErr(null); }}>
-            {mode === 'login' ? 'Forgot password?' : 'Back to log in'}
-          </button>
+          {/* No "Forgot password?": the admin logins are login-only addresses with no mailbox (garv, 2026-12-06). */}
+          {mode !== 'login' && (
+            <button type="button" class="a-textbtn a-center" onClick={() => { setMode('login'); setErr(null); }}>Back to log in</button>
+          )}
           {store.mode === 'demo' && mode === 'login' && <p class="a-hint a-center">Demo: any email and password will do.</p>}
         </form>
       )}

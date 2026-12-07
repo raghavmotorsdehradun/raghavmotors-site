@@ -42,7 +42,7 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
       const b = makeBadge(m.slug)!; const z = badgeSize(b, 2);
       return (
         <li><a class="make" href={routes.make(m.slug)} data-light data-fbc-pick={m.slug}>
-          <span class="mk-stage" style={`--bw:${z.w};--bh:${z.h}`}><img src={b.src} alt="" width={b.w} height={b.h} loading="lazy" decoding="async" /></span>
+          <span class="mk-stage" style={`--bw:${z.w};--bh:${z.h}`}><img src={b.src} srcset={`${b.srcSm} 1x, ${b.src} 2x`} alt="" width={b.w} height={b.h} loading="lazy" decoding="async" /></span>
           <span class="mk-name">{m.name}</span>
         </a></li>
       );

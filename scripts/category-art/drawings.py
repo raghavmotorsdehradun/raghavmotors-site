@@ -31,7 +31,7 @@ def engine_oil():
         # label
         + '<rect x="64" y="92" width="72" height="66" rx="3" fill="url(#gold)"/>'
         + '<rect x="64" y="92" width="72" height="14" rx="3" fill="#141416"/>'
-        + '<text x="100" y="138" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#141416" letter-spacing="-.5">5W-30</text>'
+        + '<text x="100" y="138" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#141416" letter-spacing="-.5">OIL</text>'
         + '<rect x="72" y="146" width="56" height="3" fill="#141416" opacity=".5"/>'
         + hl(64, 92, 72, 4, .25))
 
@@ -58,7 +58,7 @@ def brake_fluid():
         + '<path d="M88 64v24M93 64v24M98 64v24M103 64v24M108 64v24M113 64v24" stroke="#8A6A00" stroke-width="1" opacity=".55"/>'
         + '<rect x="66" y="118" width="68" height="44" fill="#1E4FA8"/>'
         + '<rect x="66" y="118" width="68" height="44" fill="url(#cylB)" opacity=".7"/>'
-        + '<text x="100" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">DOT 4</text>'
+        + '<text x="100" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">DOT</text>'
         + '<rect x="66" y="152" width="68" height="3" fill="#F2C230"/>')
 
 @drawing('gear-oil')
@@ -72,7 +72,7 @@ def gear_oil():
         + '<path d="M70 92 Q70 74 90 68 L110 68 Q130 74 130 92 L130 172 Q130 180 122 180 L78 180 Q70 180 70 172 Z" fill="url(#cylR)"/>'
         + '<rect x="70" y="112" width="60" height="50" fill="url(#cylS)"/>'
         + '<text x="100" y="135" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#5A0E0B">GEAR</text>'
-        + '<text x="100" y="152" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#1A1B1E">80W-90</text>'
+        + '<text x="100" y="152" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#1A1B1E">OIL</text>'
         + hl(80, 76, 5, 100, .2, 2))
 
 @drawing('additives')
@@ -419,7 +419,7 @@ def battery():
     out.append('<path d="M80 124 L180 102 L180 132 L80 154 Z" fill="#E9EAE8"/>')
     out.append('<path d="M80 124 L180 102 L180 108 L80 130 Z" fill="#9FB83A"/>')
     out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#141416" transform="matrix(1 -.22 0 1 92 150)">12V</text>')
-    out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#55585C" transform="matrix(1 -.22 0 1 128 142)">65Ah</text>')
+    out.append('<text x="0" y="0" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#55585C" transform="matrix(1 -.22 0 1 128 142)"></text>')
     # terminals
     for (x, y, col) in ((52, 82, '#C9332A'), (140, 72, '#1A1B1E')):
         out.append(cyl(x - 9, y - 10, 18, 10, 'cylS', 'steelL', 4))
@@ -617,7 +617,7 @@ def gas_springs():
         '<rect x="22" y="-3" width="56" height="2" fill="#FFFFFF"/>'
         '<rect x="76" y="-6" width="8" height="12" fill="url(#steelD)"/>'
         '<circle cx="90" cy="0" r="8" fill="url(#steelD)"/><circle cx="90" cy="0" r="3.4" fill="#0E0F10"/>'
-        '<text x="-50" y="4" font-family="Arial" font-size="8" font-weight="700" fill="#8E9298">400N</text>'
+        '<text x="-50" y="4" font-family="Arial" font-size="8" font-weight="700" fill="#8E9298"></text>'
     )
     return floor(100, 164, 74, 7) + g(body, 100, 96, 1, -32) + g(body, 108, 128, .7, -32).replace('400N', '')
 

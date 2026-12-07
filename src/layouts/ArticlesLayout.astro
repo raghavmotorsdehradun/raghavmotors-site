@@ -45,7 +45,15 @@ interface Props {
   modified?: string;
 }
 const { settings, title, description: rawDescription, sub = '', ogImage = '/og-default.png', ogImageAlt, ogType = 'website', noindex = false, jsonLd, topic, bar, published, modified } = Astro.props;
-const fullTitle = title ? (`${title} | Car guides | ${settings.shop_name}`.length > 72 ? `${title} | ${settings.shop_name}` : `${title} | Car guides | ${settings.shop_name}`) : `Car guides from ${settings.shop_name}, Dehradun`;
+// Search results show about 60 characters of a title: the section name goes first, then the shop name,
+// so a long guide title keeps its own words (search engines show the site name on their own line anyway).
+const titleFor = (t: string) => {
+  const full = `${t} | Car guides | ${settings.shop_name}`;
+  if (full.length <= 62) return full;
+  const short = `${t} | ${settings.shop_name}`;
+  return short.length <= 70 ? short : t;
+};
+const fullTitle = title ? titleFor(title) : `Car guides from ${settings.shop_name}, Dehradun`;
 const description = clip(rawDescription, 158);
 const isNotFound = Astro.response.status === 404;
 const canonical = guidesAbsolute(sub);

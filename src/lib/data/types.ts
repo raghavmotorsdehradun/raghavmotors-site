@@ -64,6 +64,8 @@ export interface ProductSummary {
   keySpec?: string | null;
   /** Caption under the photo when it is shared by a product family (e.g. "Representative photo"). */
   photoNote?: string | null;
+  /** The part type (subcategory) and its category, for the no-photo placeholder. */
+  kind?: { slug: string; name: string; parentSlug: string | null } | null;
 }
 
 /** Maker's facts as a flat object: { warranty: "36 months", voltage: "12 V", ... }. Empty or null fields are

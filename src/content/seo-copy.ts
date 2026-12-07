@@ -11,6 +11,33 @@ import { delivery, rangeLine, services } from './shop';
 export interface Faq { q: string; a: string }
 export interface CategoryCopy { intro: string; faqs: Faq[] }
 
+/**
+ * Search title for a category page (without the shop name), in the words people type:
+ * "Car accessories in Dehradun", "Brake pads for cars in Dehradun". Names that already say "car"
+ * do not get "for cars" again; a few names get the wording people actually search for.
+ */
+const TITLE_WORDS: Record<string, string> = {
+  'car-care': 'Car care products',
+  'cleaners-polish': 'Car polish and cleaners',
+  'other-accessories': 'More car accessories',
+  'gadgets-tools': 'Car gadgets and tools',
+  'air-fresheners': 'Car air fresheners',
+  'music-systems': 'Car music systems',
+  'speakers': 'Car speakers',
+  'amplifiers-subwoofers': 'Car amplifiers and subwoofers',
+  'floor-mats': 'Car floor mats',
+  'led-bulbs': 'Car LED bulbs',
+  'side-mirrors': 'Car side mirrors',
+  'horns': 'Car horns',
+  'more-parts': 'More car parts',
+  'other-parts': 'Other car parts',
+};
+export function categoryTitle(name: string, slug: string): string {
+  const words = TITLE_WORDS[slug];
+  if (words) return `${words} in Dehradun`;
+  return /^car\b/i.test(name) ? `${name} in Dehradun` : `${name} for cars in Dehradun`;
+}
+
 const list = (xs: readonly string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : (xs[0] ?? ''));
 const batteryService = services.find((s) => s.name === 'Battery change and replacement')!;
 const accessories = services.find((s) => s.name === 'Accessories and car care products')!;
@@ -43,7 +70,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   'car-batteries': {
-    intro: 'Car batteries for cars in Dehradun: mostly Amaron, Exide and Bosch, with Uno Minda and other brands on request. Send your car model and we will tell you which battery suits it.',
+    intro: 'Car batteries in Dehradun: mostly Amaron, Exide and Bosch, with Uno Minda and other brands on request. Send your car model and we will tell you which battery suits it.',
     faqs: [
       fits('car battery', ' The right battery depends on the car and its engine.'),
       { q: 'Do you fit the new battery?', a: `Yes. ${batteryService.text}` },
@@ -103,7 +130,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   filters: {
-    intro: 'Air, cabin, oil and fuel filters for cars in Dehradun, from ZIP, Bosch and Uno Minda. Pick your car to see the filters listed for it.',
+    intro: 'Air, cabin, oil and fuel filters for cars in Dehradun, from ZIP, Bosch, Mahle and Uno Minda. Pick your car to see the filters listed for it.',
     faqs: [
       fits('filter'),
       { q: 'Which filters does a car have?', a: 'Most cars use an air filter, a cabin filter, an oil filter and a fuel filter. Each has its own page here.' },
@@ -112,7 +139,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   lighting: {
-    intro: 'Headlights, tail lights, bulbs and fog lamps for cars in Dehradun, from Lumax, Osram, Philips, Uno Minda and more. Pick your car to see what fits.',
+    intro: 'Headlights, tail lights, bulbs and fog lamps for cars in Dehradun, from Lumax, Osram, Philips, Uno Minda, KK Lighting and more. Pick your car to see what fits.',
     faqs: [
       fits('light or bulb', " Match the bulb type to your car's lamp."),
       genuine('lights'),
@@ -120,7 +147,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   headlights: {
-    intro: 'Headlights for cars in Dehradun from Lumax, Uno Minda and Valeo. Pick your car to see the headlights listed for it.',
+    intro: 'Headlights for cars in Dehradun from Lumax, Uno Minda, KK Lighting and Valeo. Pick your car to see the headlights listed for it.',
     faqs: [
       fits('headlight'),
       genuine('headlights'),
@@ -166,6 +193,69 @@ export const categoryCopy: Record<string, CategoryCopy> = {
       deliver('car audio'),
       hours,
     ],
+  },
+  'car-covers': {
+    intro: 'Car covers in Dehradun from Galio, listed by car model. Pick your car to see the covers listed for it, or ask us for the right size.',
+    faqs: [fits('car cover'), deliver('car covers'), hours],
+  },
+  'other-accessories': {
+    intro: 'More car accessories in Dehradun from Galio and Blaupunkt. Visit the shop on Rajpur Road to see them, or ask on WhatsApp.',
+    faqs: [
+      { q: 'Can I see the accessories before I buy?', a: 'Yes. Visit the shop on Rajpur Road, Dilaram Bazaar, Dehradun, open 10 AM to 8 PM, all 7 days.' },
+      deliver('car accessories'),
+    ],
+  },
+  'music-systems': {
+    intro: 'Car music systems in Dehradun from Blaupunkt. Tell us your car model and we will help you pick a system that suits its dashboard.',
+    faqs: [fits('music system'), deliver('music systems'), hours],
+  },
+  'car-care': {
+    intro: 'Car care products in Dehradun: polish, wax, cleaners and air fresheners from Liqui Moly, Waxpol, Bardahl, Motul, Uno Minda, Castrol and Galio.',
+    faqs: [
+      { q: 'Which polish or cleaner should I use?', a: `It depends on the paint, the glass or the part you want to clean. ${ask}` },
+      deliver('car care products'),
+      hours,
+    ],
+  },
+  'cleaners-polish': {
+    intro: 'Car polish, wax and cleaners in Dehradun from Liqui Moly, Waxpol, Bardahl, Motul, Uno Minda and Castrol. Ask us which one suits your job.',
+    faqs: [deliver('car polish and cleaners'), hours],
+  },
+  'fog-lamps': {
+    intro: 'Fog lamps for cars in Dehradun from Lumax, Uno Minda and KK Lighting. Pick your car to see the fog lamps listed for it.',
+    faqs: [fits('fog lamp'), deliver('fog lamps'), hours],
+  },
+  bulbs: {
+    intro: 'Headlight, indicator and other car bulbs in Dehradun from Osram, Philips, Lumax and Uno Minda. Tell us the bulb type, such as H4 or H7, or your car model.',
+    faqs: [fits('bulb', ' The bulb type is also printed on the old bulb.'), deliver('bulbs'), hours],
+  },
+  'led-bulbs': {
+    intro: 'LED bulbs for cars in Dehradun from Philips, Osram, Lumax, Uno Minda and Blaupunkt. Tell us the bulb type or your car model.',
+    faqs: [fits('LED bulb'), deliver('LED bulbs'), hours],
+  },
+  'tail-lights': {
+    intro: 'Tail lights for cars in Dehradun from Lumax, KK Lighting and Uno Minda. Pick your car, then check the left or right side.',
+    faqs: [fits('tail light'), genuine('tail lights'), deliver('tail lights'), hours],
+  },
+  horns: {
+    intro: 'Car horns in Dehradun from Hella, Bosch, Uno Minda, Valeo and Blaupunkt. Ask us which horn and relay suit your car.',
+    faqs: [deliver('car horns'), hours],
+  },
+  'shock-absorbers': {
+    intro: 'Shock absorbers for cars in Dehradun from Gabriel. Pick your car, then check the front or rear position.',
+    faqs: [fits('shock absorber'), genuine('shock absorbers'), deliver('shock absorbers'), hours],
+  },
+  'air-filters': {
+    intro: 'Air filters for cars in Dehradun from ZIP, Bosch, Mahle and Uno Minda. Pick your car to see the filters listed for it.',
+    faqs: [fits('air filter'), deliver('air filters'), hours],
+  },
+  'cabin-filters': {
+    intro: 'Cabin and AC filters for cars in Dehradun from ZIP, Bosch, Uno Minda and Mahle. Pick your car to see the filters listed for it.',
+    faqs: [fits('cabin filter'), deliver('cabin filters'), hours],
+  },
+  coolant: {
+    intro: 'Coolant for cars in Dehradun from Motul, Waxpol, Castrol, Liqui Moly, Servo and more. Use the type your car manual asks for, or ask us.',
+    faqs: [deliver('coolant'), hours],
   },
 };
 

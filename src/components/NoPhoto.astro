@@ -1,0 +1,55 @@
+---
+/**
+ * What a product shows when it has no photo yet (garv, 6 Dec 2026): the part-type drawing
+ * (public/cat-art, see src/lib/category-art.ts), the brand's own logo under it (src/content/brands.ts;
+ * a brand without a logo file shows its name in type) and the part type written out, on the graphite
+ * stage, with a small "Photo coming soon" so nobody takes the drawing for the real part.
+ * Fills the same 1:1 box as a photo. `size="page"` for the product page gallery.
+ */
+import { categoryArt } from '../lib/category-art';
+import { brandLogoFor } from '../content/brands';
+
+export interface NoPhotoInfo { typeSlug: string; parentSlug?: string | null; typeName: string; brand: string | null }
+interface Props extends NoPhotoInfo { size?: 'tile' | 'page' }
+const { typeSlug, parentSlug, typeName, brand, size = 'tile' } = Astro.props;
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const logo = brand ? brandLogoFor(slugify(brand)) : null;
+const art = categoryArt(typeSlug, parentSlug);
+// one part, said plainly: "Oil Filters" -> "Oil Filter", "Bushes" -> "Bush", "Indicators & Other Lamps" -> "Indicator"
+const single = typeName.replace(/\s*&.*$/, '').replace(/^Other /, '').replace(/ies$/, 'y').replace(/(sh|ch|x)es$/, '$1').replace(/(?<!s)s$/, '');
+const logoStyle = logo ? `--lh:${logo.scale.toFixed(3)};aspect-ratio:${logo.aspect}` : '';
+---
+<div class:list={['np', `s-${size}`]} role="img" aria-label={`${brand ? brand + ' ' : ''}${single}, photo coming soon`}>
+  <img class="art" src={art} alt="" width="200" height="200" loading="lazy" decoding="async" />
+  <span class="id">
+    {logo ? <img class="logo" src={`/brands/${logo.file}.webp`} alt="" style={logoStyle} loading="lazy" decoding="async" /> : brand && <span class="word">{brand}</span>}
+    <span class="type">{single}</span>
+  </span>
+  <span class="tag">Photo coming soon</span>
+</div>
+<style>
+  .np {
+    container-type: inline-size;
+    position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+    background: radial-gradient(110% 70% at 50% 0%, var(--stage-glow), transparent 70%), var(--stage);
+  }
+  .np::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(242, 240, 235, 0.06); }
+  .art { position: absolute; left: 50%; top: 4cqw; width: 50%; height: auto; transform: translateX(-50%); }
+  .id {
+    position: absolute; left: 6cqw; right: 6cqw; top: 61cqw;
+    display: flex; flex-direction: column; align-items: center; gap: 2.6cqw; text-align: center;
+  }
+  .logo { display: block; height: min(calc(var(--lh, 1) * 8cqw), 11cqw); width: auto; max-width: 52cqw; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)); }
+  .word { font-weight: 700; font-size: 7.5cqw; line-height: 1; letter-spacing: -0.01em; color: var(--text); text-transform: uppercase; }
+  .type { font-size: max(11px, 6cqw); font-weight: 600; line-height: 1.1; color: var(--text-2); }
+  .tag {
+    position: absolute; left: 0; right: 0; bottom: 4.5cqw; text-align: center;
+    font-size: max(10px, 4.2cqw); line-height: 1; color: var(--text-muted);
+  }
+  .s-page .art { top: 7cqw; width: 54%; }
+  .s-page .id { top: 64cqw; gap: 2cqw; }
+  .s-page .logo { height: min(calc(var(--lh, 1) * 6.5cqw), 9cqw); max-width: 40cqw; }
+  .s-page .type { font-size: max(13px, 4cqw); }
+  .s-page .tag { font-size: max(11px, 2.6cqw); bottom: 4cqw; }
+</style>
