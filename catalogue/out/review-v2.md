@@ -1,14 +1,14 @@
 # Catalogue review, stage 2 (unify)
 
-- Stage-1 items read: 12957
-- Removed: 2801
+- Stage-1 items read: 13584
+- Removed: 2855
+  - new source item with no car we list: 502
   - two-wheeler: 487
-  - new source item with no car we list: 458
   - checked: timing belt with no size or car data from Optibelt: 327
   - truck or bus: 271
   - same part listed twice: 270
-  - fits only pick-ups, mini trucks or vans: 219
-  - not a car part: 173
+  - fits only pick-ups, mini trucks or vans: 224
+  - not a car part: 178
   - segment not stated by the source: 85
   - checked: Not a four-wheeler car part: commercial vehicle: 84
   - fits only luxury imports the shop does not serve: 82
@@ -47,9 +47,9 @@
   - checked: Fits only Land Rover, an import the shop does not serve.: 1
   - checked: Filter kit of 9000-series oil filter, fuel filter and fuel/water separator: 1
   - checked: Filter kit: 1
-- Sellable items kept: 10193
-- Products after unifying options: 9061 (925 have options, 1922 options in all)
-- Products linked to at least one car model: 7153; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1215
+- Sellable items kept: 10766
+- Products after unifying options: 9634 (925 have options, 1922 options in all)
+- Products linked to at least one car model: 7726; marked 'any car' (oils, bulbs by type, horns...): 693; no car link: 1215
 - Car makes: 30; models: 323; models with at least one product: 280
 
 ## Products per category
@@ -61,17 +61,17 @@
 | Engine Oil & Fluids | Gear Oil | 46 |
 | Engine Oil & Fluids | Coolant | 25 |
 | Engine Oil & Fluids | Brake Fluid | 16 |
-| Filters | Air Filters | 481 |
-| Filters | Cabin Filters | 362 |
-| Filters | Oil Filters | 276 |
-| Filters | Fuel Filters | 235 |
+| Filters | Air Filters | 596 |
+| Filters | Cabin Filters | 434 |
+| Filters | Oil Filters | 332 |
+| Filters | Fuel Filters | 295 |
 | Filters | Other Filters | 21 |
 | Filters | CNG Filters | 2 |
-| Brakes | Brake Pads | 660 |
+| Brakes | Brake Pads | 852 |
 | Brakes | Brake Cylinders & Calipers | 326 |
 | Brakes | Brake Discs | 151 |
+| Brakes | Brake Shoes | 142 |
 | Brakes | Brake Parts | 82 |
-| Brakes | Brake Shoes | 64 |
 | Brakes | Brake Hoses & Cables | 54 |
 | Batteries | Car Batteries | 211 |
 | Suspension & Steering | Struts | 419 |
@@ -136,6 +136,8 @@
 | TVS Girling | 476 | 461 |
 | Valeo | 353 | 342 |
 | Galio | 310 | 252 |
+| Sofima | 303 | 303 |
+| Super Circle | 270 | 270 |
 | KK Lighting | 247 | 247 |
 | Mahle | 228 | 228 |
 | Liqui Moly | 166 | 0 |

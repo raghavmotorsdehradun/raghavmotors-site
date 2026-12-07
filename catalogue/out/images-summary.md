@@ -14,7 +14,9 @@ Verified = passed the script review, the separate visual review and the detail f
 | TVS Girling | 571 | 159 | 132 | 399 | 13 |
 | Valeo | 354 | 274 | 274 | 0 | 80 |
 | Galio | 313 | 309 | 123 | 4 | 0 |
+| Sofima | 303 | 116 | 0 | 10 | 177 |
 | Liqui Moly | 293 | 274 | 212 | 9 | 10 |
+| Super Circle | 270 | 0 | 0 | 0 | 270 |
 | KK Lighting | 247 | 15 | 0 | 13 | 219 |
 | Mahle | 230 | 40 | 40 | 0 | 190 |
 | Osram | 104 | 84 | 2 | 12 | 8 |
@@ -34,7 +36,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Champion | 25 | 25 | 25 | 0 | 0 |
 | Hella | 24 | 24 | 24 | 0 | 0 |
 | Delphi | 12 | 10 | 9 | 0 | 2 |
-| **Total** | 10426 | 6921 | 4869 | 2012 | 1493 |
+| **Total** | 10999 | 7037 | 4869 | 2022 | 1940 |
 
 ## Why photos were rejected (products affected)
 
@@ -55,6 +57,7 @@ Verified = passed the script review, the separate visual review and the detail f
 | Osram | visual review | 12 |
 | KK Lighting | visual review | 10 |
 | Liqui Moly | visual review | 9 |
+| Sofima | low resolution source | 9 |
 | Philips | visual review | 7 |
 | Bardahl | low resolution source | 6 |
 | Galio | visual review | 4 |
@@ -67,5 +70,6 @@ Verified = passed the script review, the separate visual review and the detail f
 | Shell | script review | 2 |
 | Castrol | visual review | 1 |
 | Motul | visual review | 1 |
+| Sofima | visual review | 1 |
 | Uno Minda | low resolution source | 1 |
 | Waxpol | low resolution source | 1 |

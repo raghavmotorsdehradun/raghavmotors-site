@@ -779,6 +779,44 @@
 "text": "",
 "verdict": "pass"
 },
+"01383bb7155d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22358,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111001000000011110011000000001100000110000000100111001110000010010011001100001100110010011100111001100100011011110011010001101111100110001110111111001011100010000000011101001100000001011110111111000000000011111010000000001111110000000000",
+"long_side": 0.734,
+"margin": 0.129,
+"offcentre": 0.004,
+"sharpness": 13.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3077a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "0139143445fe": {
 "brand_seen_on_label": false,
 "brands": [
@@ -3844,6 +3882,45 @@
 "text": "",
 "verdict": "pass"
 },
+"04feb8777616": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18332,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111000000000011001101100000001001011011010000100100100110000010010001001100001011011010011000001101100100111000100000000001110000011011011111100001100101011000010100111111101001111101101110111111000000000011111010000000001111110000000000",
+"long_side": 0.796,
+"margin": 0.098,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 26.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s9202a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "0500083c924d": {
 "brand_seen_on_label": false,
 "brands": [
@@ -5866,6 +5943,45 @@
 "text": "",
 "verdict": "pass"
 },
+"07b6932b49d6": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24320,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110000000011011100010000001110101000010110100100100001111110010111011011111001011100011011100010011001110010001000001011000001100110001100001100000011111010001011001011111111100011001000111111000000000011111100000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 19.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5031pe.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "07bc0db07cfa": {
 "brand_seen_on_label": false,
 "brands": [
@@ -6495,6 +6611,45 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/UNOCCWW01/1746617106_9c7b096c2e82ec9df24a.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"08b1bb5234c2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23574,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111101100100000011111001000100001100000111000100100011100011100000110001000011101000110011100110100001110100011011001001100111101110001001101110110110011001100010000100011101101000000101011100111111000000000011111100000000001111110000000000",
+"long_side": 0.769,
+"margin": 0.113,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 24.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a78a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -9138,6 +9293,45 @@
 "text": "Q00Q",
 "verdict": "pass"
 },
+"0c5e5067e02c": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24290,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111011000000011111100001000001100000000110000001010110001100000011101010001100001110110000011000111001000011100010011011111100011001001110110010100011000011000110000100111101111100001000000111111001000000011111100000000001111110000000000",
+"long_side": 0.807,
+"margin": 0.092,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 12.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a77a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "0c7580d6f9a2": {
 "brand_seen_on_label": false,
 "brands": [
@@ -10093,6 +10287,45 @@
 "text": "",
 "verdict": "pass"
 },
+"0d9399962fb9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24106,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1110110010000000111100010111000011100011001110001110000011111000111001001011100011100100101110001110000011111000111000001111100011100000111110001110000011111000111001001001100011100000111110001111100011100000111000001101100011100000110110001011110001000000",
+"long_side": 0.818,
+"margin": 0.082,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 14.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5061pe2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "0d9591a58346": {
 "brand_seen_on_label": false,
 "brands": [
@@ -10487,6 +10720,44 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6721AML/DSC_0017%20copy%204.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"0df153d4dce3": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19320,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111000100000001111111000000000111110011111000011000000111111110000011010001111001101000001111100000011000111001000000011111011000000000011111011111111100000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 11.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3486c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -14688,6 +14959,44 @@
 "text": "",
 "verdict": "pass"
 },
+"14a57767abf3": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18214,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110001100000111011111000000001001111111000001100101001110100110011001011000011001000001110001100101001011000110010010101100001000001010111001100001000101100110001000010110011000101100111001100000000011000110010100001110011110110000000001110110000000000",
+"long_side": 0.714,
+"margin": 0.128,
+"offcentre": 0.0,
+"sharpness": 5.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3586a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "14c12daad8be": {
 "brand_seen_on_label": false,
 "brands": [
@@ -15611,6 +15920,44 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZA-4852.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"1691c98a9339": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 16544,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110000000000011101111110000001100111011011100110010000000110010011000101011001001100000101100100101001010011010010100100101101001010110000110100111111101011010000010000111101000010100001110111110010000000011111110000000001111110000000000",
+"long_side": 0.754,
+"margin": 0.122,
+"offcentre": 0.0,
+"sharpness": 3.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3e02a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -18939,6 +19286,83 @@
 "text": "",
 "verdict": "pass"
 },
+"1b31396ce4fe": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22074,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111000100000001100111100000000100001111111000000101100001111000001110000000011100011111010001111000001110011101111000001111110000001100011111111000001100101101111110001000000111110000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 16.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5702a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"1b392d194763": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 26172,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101110000000011101100000000001100111111000000100100100111110010010110000111110010000000010011001111000000011010000111110001101110000011110110100111000000111000010010000011111111110000000100111111000000000011111100000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 14.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3265a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "1b42858415be": {
 "brand_seen_on_label": false,
 "brands": [
@@ -21842,6 +22266,42 @@
 "text": "Mobil | TRIPLE ACTION | POWER-+ | OW-40 | ULTIMATE FULL SYNTHETIC | APISP | PETROL/DIESEL /HYBRID | ACEAA3/B4",
 "verdict": "pass"
 },
+"1eed7a373366": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24304,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001100111001101100100100011011011010110001100100110011001000010011001100000111001100111101010010111001001010010110100100001001011000011110000001111111111000000000111111000000000011111101000000001011110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 45.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3451a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "1ef5e6ccf534": {
 "brand_seen_on_label": false,
 "brands": [
@@ -21875,6 +22335,45 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZD-3036.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"1ef8ed2d8656": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23768,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111110100000000011111101101000001101001000001110100100100101111000011010110110110011101011011010001111011101001000001101010110110001010101001011000010110010111100011111000001111111100100000000111110100000000011111100000000001111110000000000",
+"long_side": 0.83,
+"margin": 0.084,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 9.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5106pe2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -23008,6 +23507,43 @@
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-floor-mats-for-tata-motors-punch-ev-set-of-three.jpg?v=1746091922"
+],
+"text": "",
+"verdict": "pass"
+},
+"205747e4e1a0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22604,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011101100000000001111100000000000111000010000110010011011111101100011001111110110001000110111001100100010011110110011100101000111011100000110011011111111000000001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 94.9
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3716a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -30880,6 +31416,44 @@
 "text": "AMARON | 580112073 | 80 | 790",
 "verdict": "pass"
 },
+"2b3168089de9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18442,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111111100100000111110001100000000000000111100000001111000111100100001011011111111100011111100110001001011111111100010011110001011111110000000001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.086,
+"offcentre": 0.002,
+"sharpness": 15.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4464ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "2b4c268fbb95": {
 "brand_seen_on_label": false,
 "brands": [
@@ -33387,6 +33961,44 @@
 "text": "",
 "verdict": "pass"
 },
+"2ed980bce813": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17876,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001011111100100000111100000000100000000011111001100010110000000011001000000000011110010111111111101001111111111111000111100000011011110001000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.084,
+"offcentre": 0.003,
+"sharpness": 25.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3486a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "2eda9eaf3eb3": {
 "brand_seen_on_label": false,
 "brands": [
@@ -33739,6 +34351,44 @@
 "https://www.mobil.co.in/-/media/project/wep/mobil/mobil-in/updated-images/all-in-one-protection-5w40/mobil-super-all-in-one-protection-5w-40-thumbnail.jpg"
 ],
 "text": "Mobil | Super | ALL-IN-ONE | 5W-40 | PROTECTION | RRLSINTHEIKNNEOL | 3.5L",
+"verdict": "pass"
+},
+"2f37d3da51b2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 16696,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111100000000000111111100010000011100000001111100000000001111111000010011111001100000111001111110000000101111111001010011100001011111110000000001111101000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.086,
+"offcentre": 0.0,
+"sharpness": 12.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3183c2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "2f389fec2fb3": {
@@ -34517,6 +35167,45 @@
 "scope": "exact",
 "sources": [
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4168.JPG"
+],
+"text": "",
+"verdict": "pass"
+},
+"300d5f7b0a37": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 25524,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110001000000011011100000000001111000111110000110000100111110010010001110001100011011101110010001001001111001100111001111100110001010010010111100101000001011000010000000001111111111000000000111110010000000011111101000000001011110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 24.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a48a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -35804,6 +36493,44 @@
 "text": "",
 "verdict": "pass"
 },
+"31fefd1f55b9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19068,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100010000011111100010110001111101100011000111101000011000011111000010111001110100110111110101100110011011010010001110101101100011001100110111000100101111011010010001111001000001100111110111111001100000011111010000000001111110000000000",
+"long_side": 0.718,
+"margin": 0.14,
+"offcentre": 0.001,
+"sharpness": 14.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4015nr2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "320f6c567d4d": {
 "brand_seen_on_label": false,
 "brands": [
@@ -36155,6 +36882,45 @@
 "text": "AMARON | WPRO | 66 | PMT | 600109087 | 190",
 "verdict": "pass"
 },
+"32aba8404514": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20384,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111110100000001111110000100000100000000111000010010100011110000001011001011011000001100100101100001000011110110000001101101000000010110111101100111000000100001111101000000000111110000000000011111101000000001011110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 19.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5023pe2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "32bfc346754b": {
 "brand_seen_on_label": false,
 "brands": [
@@ -36392,6 +37158,44 @@
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-ashtrey-black-red-top-design.jpg?v=1746096973"
+],
+"text": "",
+"verdict": "pass"
+},
+"3333fd6fc5a0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21684,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111110100000000011111111000000001011000001000110100100000101011010000001111111100010000011110110001000001111111000100001011110110000110110100011000111011000011100100110000101111111101000000000111110100000000011111101000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.084,
+"offcentre": 0.003,
+"sharpness": 12.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3249c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -37662,6 +38466,45 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZC-6061.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"34c099abf375": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20874,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111111000000001111000011100000000000110111110000111000110001111001111100010011100101111000011010000010011001101110000001101110000010000111111010000011011001101111110010000000111111000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.086,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 21.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3611a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -40142,6 +40985,44 @@
 "text": "",
 "verdict": "pass"
 },
+"37a765bee9d9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22648,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110011000000011100110001000000000011110000000001110001111000010011110001111001001001111000111100010001100011111000011000111101111000011000110100011000101111010000010001111101101100010100110111111000000000011111100000000001111110000000000",
+"long_side": 0.794,
+"margin": 0.1,
+"offcentre": 0.003,
+"sharpness": 13.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3546a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "37ac7e8711f7": {
 "brand_seen_on_label": false,
 "brands": [
@@ -41045,6 +41926,45 @@
 "scope": "exact",
 "sources": [
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4952.JPG"
+],
+"text": "",
+"verdict": "pass"
+},
+"38f1ecc805c9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20520,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011011001100000001110011000000000100001111110000000101100111111000000111100001111110000111111001111100000011101111111110000001110000000110000111111100000001000101111110100000000111110100000000011111110000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 18.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3623a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -42305,6 +43225,42 @@
 "text": "",
 "verdict": "pass"
 },
+"3af111959c38": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22104,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011011110000000001110000000000000110010010011011010010000000100110011000000010011001100100001001100001110100101111001011010010110000001000000011111111010010000001111101000000000111111000000000011111101000000001011110000000000",
+"long_side": 0.83,
+"margin": 0.084,
+"offcentre": 0.001,
+"sharpness": 56.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3613a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "3afc8138dee1": {
 "brand_seen_on_label": false,
 "brands": [
@@ -42954,6 +43910,45 @@
 "text": "",
 "verdict": "pass"
 },
+"3bab259086f8": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 27880,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101010000000111110000001100011000000000111001100110001011100110011000101100011001100000110001100000000011000110000000001100011000000000110001100000000011000110010000001100011001000111110001100001111001000110001110001100011001101100110001111100000000000",
+"long_side": 0.825,
+"margin": 0.072,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 10.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3269c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "3bb3008e5e88": {
 "brand_seen_on_label": true,
 "brands": [
@@ -43414,6 +44409,44 @@
 ],
 "text": "",
 "verdict": "reject"
+},
+"3c23105d0443": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 29610,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111000000100011110110000000001100011101011000110010100000110001001000101011001001100100100100100101100010011010110100010101100011110110000011000100101010011110010011000101101000110000000110111110100000000011110100000000001111110000000000",
+"long_side": 0.797,
+"margin": 0.1,
+"offcentre": 0.001,
+"sharpness": 10.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3e11a2.webp"
+],
+"text": "",
+"verdict": "pass"
 },
 "3c26b4babdc0": {
 "brand_seen_on_label": true,
@@ -44882,6 +45915,45 @@
 "text": "",
 "verdict": "pass"
 },
+"3e3cb7846587": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 25656,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001100011010100000000110101010110000111000000001100011010010010010101101101110001110011000001000110101100100100110000000000000011000011100000011101111110100000000111111000000000011111101000000001011110000000000",
+"long_side": 0.823,
+"margin": 0.086,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 12.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3c34a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "3e4425c56a47": {
 "brand_seen_on_label": false,
 "brands": [
@@ -45058,6 +46130,45 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/FOREVER-1002/DSC_4440.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"3e8070f7bccb": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 14684,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111110000000001011111000000000100100100000011010010101100001101001010110000110001101010010011000110100001001100011001001000011001000100110111100010100000001111111111000000000111111000000000011111101000000001011110000000000",
+"long_side": 0.829,
+"margin": 0.083,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 5.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3409c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -45655,6 +46766,45 @@
 "text": "",
 "verdict": "pass"
 },
+"3f338ea55cfb": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19760,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111010000000011111101000000001100100010001100100010100010111010001010000001101000100100010110100100011010011010011001100001100001100010000110001010011101101100000010100001111001110000000110111111000000000011111110000000001111110000000000",
+"long_side": 0.795,
+"margin": 0.098,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 7.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3147c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "3f3ed2f664ed": {
 "brand_seen_on_label": false,
 "brands": [
@@ -45927,6 +47077,44 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29067250.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"3fbd31f75e34": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22990,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111011000000011111010000000001110001110000000000011001111000000111010001111000001110010000111100001110010001111000001110011101110000001011110100110001101110000000010011111101111100000100000111111010000000011111100000000001111110000000000",
+"long_side": 0.816,
+"margin": 0.089,
+"offcentre": 0.003,
+"sharpness": 11.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3612a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -46641,6 +47829,44 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/027-HLA-E-ML.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"40af149538ff": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24354,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101110000000001111111000000000110000000111000000100101101111000011010100001110000111100100001111001101000000111010010000111110000000111111111111100011000000001111110000000000111110100000000011111101000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.084,
+"offcentre": 0.001,
+"sharpness": 21.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3478c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -49616,6 +50842,44 @@
 "text": "3x | CLEAN | UPTO10,000KMs | Castrol | GTX | CLEANERFORLONGER. | HELPSEXTENDENGINELIFE. | 3435480P064425IN | SYNTHETIC | 5W-30 | APISP/CF | TECHNOLOGY | ILSAC GF-6 | PETROL\u00b7CNG\u00b7LPG\u00b7DIESEL | 3.5L | ENGINEOIL | Catch",
 "verdict": "pass"
 },
+"447430483e45": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 15036,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111000000000011111111000000001111100011000000110000011111000000001111000111000010000011001111000110100110001111001101100011111110011000111100100100001111001000000001110111111111101000000000111110001000000011111100100000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 8.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3305c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "447afc936691": {
 "brand_seen_on_label": false,
 "brands": [
@@ -50064,6 +51328,44 @@
 "https://partscatalogue.brakesindia.com/catalog/29669318.jpg"
 ],
 "text": "SM",
+"verdict": "pass"
+},
+"452bf0e08ef4": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 12382,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111000000000011111111100000001100111111111100110010000000110011001000000011001000110000001110100111000000011010010100000001100001001000000110001011110100101100000101010011111001100000000110111111010000000011111010000000001111110000000000",
+"long_side": 0.796,
+"margin": 0.099,
+"offcentre": 0.003,
+"sharpness": 2.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3600c2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "454fb99b6b96": {
@@ -51540,6 +52842,44 @@
 "text": "",
 "verdict": "pass"
 },
+"47903fee1cda": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22872,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011110000100000001100111000000000000001111110000000111100011111100000011110000011000100000111001110000010000001111110000001100111000011000000111100000000000011111111111000100000111111000000000011111101000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 13.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3530a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "4795c63af855": {
 "brand_seen_on_label": true,
 "brands": [
@@ -52322,6 +53662,44 @@
 "text": "",
 "verdict": "pass"
 },
+"48a798b698c0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20192,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101101000000001111011000000000100001111110000000111000011111000001111100000111000000011100011110000100000111111110000011001110000000000111111111101001001100001111101001000000111110100000000011111101000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"sharpness": 12.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3495a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "48a947d91e33": {
 "brand_seen_on_label": true,
 "brands": [
@@ -52510,6 +53888,45 @@
 ],
 "text": "BIPartNo.29670443 | BIPartNo.29669420 | BIPartNo.29670982 | (3005-",
 "verdict": "review"
+},
+"48d1a81e69e1": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 25866,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111010000000011111111100000001111000000001100000000101000110000111111101011101001011100001110110011010001011011000110100101101010001111000111000000110110111110000010000001111111111000000000111110100000000011111101000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 22.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3190kn2.webp"
+],
+"text": "",
+"verdict": "pass"
 },
 "48d307e2657d": {
 "brand_seen_on_label": false,
@@ -53142,6 +54559,44 @@
 "scope": "exact",
 "sources": [
 "https://www.autokoi.com/wp-content/uploads/2021/12/KMSF1034.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"49b02a28a0a8": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 16230,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111001100000001111000111000000111000100110000011000100001110001000100001011100100110100000011000101100000111101001010011110110110010010111110010000001111111101000001110011110111111000000000011110110000000001111110000000000",
+"long_side": 0.76,
+"margin": 0.117,
+"offcentre": 0.003,
+"sharpness": 5.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3504a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -55511,6 +56966,45 @@
 "text": "",
 "verdict": "pass"
 },
+"4cba9fa84f01": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 26886,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111100000000111000000001100011100000000110001110010000011000111001010101100011100000000110001110000000011000111000000001100011100000000110001110000000111000111000000001100011100001111100001110011110011000111001100011100011100111110100001011100000000000",
+"long_side": 0.828,
+"margin": 0.069,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 11.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3186c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "4cbea96664ad": {
 "brand_seen_on_label": false,
 "brands": [
@@ -56787,6 +58281,45 @@
 "text": "UNO MIDA | UNO MINDA | Lamps | THE QUALITY | &Spares! | YOUCANTRUST",
 "verdict": "pass"
 },
+"4e1413916bdd": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21802,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110000000011111100000000001111001110000000100000011111000000111100000111110000111110000011001000011100111110001100001110111100000111011110000000000101111110000010001100101111111010000000111111000000000011111110000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.086,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 13.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3488a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "4e2bdcc24173": {
 "brand_seen_on_label": false,
 "brands": [
@@ -57503,6 +59036,44 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZD-3075.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"4f0632155cee": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18998,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111010000000001111110100000000111000011111110010001110000111110011111010000111000011110001111011000000111101101010000011011110000000000111111011111010010000001111110000000000111110100000000011111101000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.086,
+"offcentre": 0.003,
+"sharpness": 11.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3c49a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -59238,6 +60809,44 @@
 "text": "",
 "verdict": "pass"
 },
+"50fd0bd48fc0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22000,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100000000111001001100000011011000111000001010000011111000110001001101110011010001111101001101000111110100110000111111010011100101111011001110001110011000111000001111100011100111101110001100000111111100110000001111110011111111000000001011100000000000",
+"long_side": 0.739,
+"margin": 0.114,
+"offcentre": 0.0,
+"sharpness": 8.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5083pe2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "510587b4bee2": {
 "brand_seen_on_label": false,
 "brands": [
@@ -59512,6 +61121,45 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29049259.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"518a0298ae5c": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22652,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111100000000011111010000000001100011100000010100000111110001110001010111110110000100010111011000010001011111100001010011110111001001001111011100000111110001100000100000001111111110100000000111110100000000011111100000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.084,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 8.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s0h2onr2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -61002,6 +62650,44 @@
 "text": "",
 "verdict": "pass"
 },
+"5417a8f7b8b5": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21670,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110100000000011101101000000001111000111100000110000110111100010001110000011100011100001100110100111100100011011000111100111101110000110111100111110001111100010000000011111101100000100111100111111000000000011111100000000001111110000000000",
+"long_side": 0.781,
+"margin": 0.106,
+"offcentre": 0.004,
+"sharpness": 9.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3b47a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "542ecb7cd0c9": {
 "brand_seen_on_label": false,
 "brands": [
@@ -61792,6 +63478,45 @@
 "text": "",
 "verdict": "pass"
 },
+"5517a15d5490": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21132,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110010000000011101110010000001111000110011000111000000010111111100111011011111100001111011111100000010111011100100111011011100010001100101100110000110011110000100000000111111110011001000100111110100000000011111100000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.085,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 14.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s1966b2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "55284281534a": {
 "brand_seen_on_label": false,
 "brands": [
@@ -62326,6 +64051,45 @@
 "text": "",
 "verdict": "pass"
 },
+"559e64d293cd": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23974,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101010000000011011001000000001010011010100000110001111011110000010010100111100011001100101110001100010011011100110100110010110000001100011011000010101101110000100110110001111111100100000000111111000000000011111101000000001011110000000000",
+"long_side": 0.826,
+"margin": 0.085,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 20.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5274gc2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "55a09a19e6e5": {
 "brand_seen_on_label": false,
 "brands": [
@@ -62390,6 +64154,44 @@
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_5043.JPG"
 ],
 "text": "zie | FILTERS",
+"verdict": "pass"
+},
+"55c7c619abe3": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24340,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101101100000001111110000000010111100010000001110100011101100110100011100000111100011101010011000011110010011100010111111011100000000000011111110010000000111101111111100000000111111000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 10.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3342a2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "55d360418e6a": {
@@ -68227,6 +70029,44 @@
 "text": "",
 "verdict": "pass"
 },
+"5d8ae369b2b4": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24908,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111100000000011000110000010001100000100111100110000001111110011001000101111001100100101011110100101010011111010010001100101101001001100110110100100100101011010010011000101101000010000000110111110100000000011111110000000001111110000000000",
+"long_side": 0.741,
+"margin": 0.126,
+"offcentre": 0.004,
+"sharpness": 11.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3268c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "5d90634a20cc": {
 "brand_seen_on_label": false,
 "brands": [
@@ -68890,6 +70730,44 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/131-HLU-SW18-R.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"5e456d41a0f7": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23850,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100000000000110001001001100011001111110011001100111110001100110011001100110011001100110011001110111110001100111011011010110010100101011011001010011100101100101001011100110010100101001011001110011000101100110001001111110011110110000000001111110000000000",
+"long_side": 0.796,
+"margin": 0.088,
+"offcentre": 0.0,
+"sharpness": 6.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3d30a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -71537,6 +73415,44 @@
 "text": "",
 "verdict": "pass"
 },
+"614af4820325": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17644,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100100000111000101011100010100110000110001010011000011000101001100001100010100110000110001010010000011000101001100001100010100101000110001010010100011010101001010001100010100101000110001010010000011000111000000011100011100101000110001111110100000000",
+"long_side": 0.835,
+"margin": 0.069,
+"offcentre": 0.0,
+"sharpness": 9.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3e00a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "615cc60a2713": {
 "brand_seen_on_label": false,
 "brands": [
@@ -72314,6 +74230,45 @@
 "text": "",
 "verdict": "pass"
 },
+"6264befa785e": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24980,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111011000000011110010010000001000001110000000001110001110000000110011001111000011110000000111100011111110001101000011100001101011000010011110100010000011110000000000011101101111100010001000111111100000000011111100000000001111110000000000",
+"long_side": 0.816,
+"margin": 0.091,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 30.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3782a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "626e0c033f2e": {
 "brand_seen_on_label": false,
 "brands": [
@@ -72380,6 +74335,45 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/HL-5695M/DSC_0232%20copy.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"6285bbc84b9a": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19556,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011110001000000001100110110001000100111110110011000011000110001110011110010001101001111011010110000011001000011001001100010101100000110000010110100100101000011001111110000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.085,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 23.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s6031ne.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -73943,6 +75937,44 @@
 "https://unomindakart.com/uploaded_files/productImages/BR-1207/_DSC1249%20copy.jpg"
 ],
 "text": "BR1207 | JB006 | 1207",
+"verdict": "pass"
+},
+"64e61b244394": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 27910,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111000111111100011100010110110001110001101111000111000111111100011100010111110001110001010111000111000101011100011100101101110001110001011111000111000100011000011100101111100001110011111011000111001110011100011100101111100001111100100000000",
+"long_side": 0.828,
+"margin": 0.069,
+"offcentre": 0.003,
+"sharpness": 15.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3270kn2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "64e9b0242a29": {
@@ -78995,6 +81027,44 @@
 "text": "",
 "verdict": "pass"
 },
+"6c2960f1e228": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20936,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111001000000001111111000000000111110011110000011000001111111100000011010001111001000000100111110000000001111000000000000111011000000000110111011111010100000001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 29.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4199ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "6c3fa0f8a9fc": {
 "brand_seen_on_label": true,
 "brands": [
@@ -83374,6 +85444,44 @@
 "text": "",
 "verdict": "pass"
 },
+"727edc9c4e38": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18214,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110011000000111100011110000011110011101110001110000010111000111000001011000011010010101101001101000011110000110100001111000011010000111100001101000011110000110100001111000011110000111100001111000011110000111100001111000011110000011100001111110000000000",
+"long_side": 0.833,
+"margin": 0.07,
+"offcentre": 0.0,
+"sharpness": 6.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5166pe.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "7282ea0a8b6f": {
 "brand_seen_on_label": false,
 "brands": [
@@ -83725,6 +85833,44 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6554A/TL-6554A-1.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"730a11fd8823": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 14270,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111111100000001111110001100000111000000111000000000001100111000010111000101110000110011100001110001110000011111110010011111100000100011111111100000011001111101111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.084,
+"offcentre": 0.003,
+"sharpness": 6.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3309c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -85133,6 +87279,44 @@
 "text": "IS616:2017/EC60065:2014 | R-11180831 | www.bl.govin | Phone | Sisngs | Mideo | FreeGIFT | SpecialDeal | MRP:21990/- | Sale:20890/-",
 "verdict": "reject"
 },
+"749f6db571d8": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 31360,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100000100000110000010101110011000011100111001100000011011000110000110101100011000011000110001100001111011000110000111101100011000011010110001100001011011000110000110001100011000000111110001100001111101000110001110001100011101100110110001111101000000000",
+"long_side": 0.824,
+"margin": 0.072,
+"offcentre": 0.007,
+"sharpness": 23.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3309kn2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "74a22bc6ac07": {
 "brand_seen_on_label": false,
 "brands": [
@@ -86091,6 +88275,45 @@
 "scope": "exact",
 "sources": [
 "https://images.philips.com/is/image/philipsconsumer/4ec83ce0b00c4cce9d0dafab00f027ab"
+],
+"text": "",
+"verdict": "pass"
+},
+"76a433f91bb8": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 11330,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110010000000111111100001100011111000000110001110000000011000111001010001100011100110010110001110011000011000111001100001100011100110000110001110011010011000111001100111000011110110110000001111011110011000111000110011100011100011111100001111110000000000",
+"long_side": 0.829,
+"margin": 0.07,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 4.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3190c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -87361,6 +89584,83 @@
 "text": "",
 "verdict": "pass"
 },
+"78be3ed2dfd0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22032,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011110110000000001100110000000000001111111100000000101111111111000011100111001111100011101011001111100001110111111001110000110010000000110000111110100000011010101111111000000000111110000000000011111101000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.085,
+"offcentre": 0.002,
+"sharpness": 13.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s9312a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"78c21bf85b52": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19658,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001111111100000000111000001110000000000000111110000000011100011110000000101111111111000011111111110001000001111110000001001110011111111011000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.086,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 14.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4331ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "78c2ca156145": {
 "brand_seen_on_label": false,
 "brands": [
@@ -87747,6 +90047,45 @@
 "text": "36MONTH | ExIdE | ORIVE | Pb | SUVALCV | DRESOR",
 "verdict": "pass"
 },
+"791108bc8fce": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21626,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111000000000011111110010000001101100000001100100110010001111000011011110110110011011001011110001001100101001000001001110110110001110110011111000011000010111100011000000001111111111000000000111111000100000011111101000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.084,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 8.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5151pe2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "791f495910bd": {
 "brand_seen_on_label": false,
 "brands": [
@@ -87949,6 +90288,44 @@
 "text": "",
 "verdict": "pass"
 },
+"793d9a8eebb0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21184,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011101110000000001101100000000000011001111000000010001001111111110011100000000011001011111110011010000000000011100000000000011111000000000000111011111100100000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 25.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3545a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "79426d104bf9": {
 "brand_seen_on_label": false,
 "brands": [
@@ -88054,6 +90431,45 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/HL-5693M/HL-5693M-1.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"796c0a94b395": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23268,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101100001000001111011000010010111010010001011111001001001101111000011110111010100101001100110010010100100001101001010011001100001110101001111100011001100101101111111000000000111111000000000011111101000000001011110000000000",
+"long_side": 0.823,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 16.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5053oc2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -88373,6 +90789,42 @@
 "scope": "exact",
 "sources": [
 "https://partscatalogue.brakesindia.com/catalog/29068027.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"79d451e524ba": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20602,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101011000000111000111111000010100100100110001010010010011000101001001101100010100100110110001010010011011000101001001001100010100100100110001010010010011000101001001001100010100100100110001110010010011000111000100011100011100000100110001111110100000000",
+"long_side": 0.833,
+"margin": 0.069,
+"offcentre": 0.005,
+"sharpness": 62.3
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3456a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -88826,6 +91278,45 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZA-4002.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"7af29fa41fb5": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23158,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100010000000111111100000110011011000000011001100100001011100110001011101110011001010010111001100100111011100110010001001110011001001010110001100100110011000110011001101100011001011110000001100111100001100110011101101110011110111000000001111110000000000",
+"long_side": 0.777,
+"margin": 0.095,
+"offcentre": 0.006,
+"pieces": 1,
+"sharpness": 14.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3272c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -89371,6 +91862,44 @@
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-car-body-cover-for-maruti-suzuki-alto-grey-protective.jpg?v=1776667566",
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/maruti-suzuki-alto-car-body-cover-basic-protection.jpg?v=1776667654",
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/maruti-suzuki-alto-800-car-body-cover-standard-fit.jpg?v=1776667410"
+],
+"text": "",
+"verdict": "pass"
+},
+"7bc308359ed2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 12914,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111101010100000111100000001100000100000000011000010110101001110001010010000011000111111000000110001011100000111000000000011111111111000000000001111110000000000111110100000000011111110000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.084,
+"offcentre": 0.003,
+"sharpness": 7.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3148c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -92432,6 +94961,45 @@
 "text": "",
 "verdict": "pass"
 },
+"804fca5cb6d0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24044,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101010001001001111111000010010111110010001011111001011001101111000111100111010100111001100110010110000110001100011010011001110001110011001111100011001100101101111110010000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.084,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 19.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5048oc2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "805f839e8e19": {
 "brand_seen_on_label": false,
 "brands": [
@@ -92919,6 +95487,44 @@
 "text": "",
 "verdict": "pass"
 },
+"81421f936210": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18274,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111111100000000111100000100000000000000011111000010010110011111000010011111001111000011001111110010000111111111000010011100001011111010000000001111100010000000111111000000000011111110000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.084,
+"offcentre": 0.003,
+"sharpness": 17.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4463ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "815aaa35211f": {
 "brand_seen_on_label": false,
 "brands": [
@@ -93171,6 +95777,43 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZO-1261.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"81aad7e84f67": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 11270,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111000000000001000111000001100100101001001011010110000100101100011110010110011001011001011001100101100100010110110100010001011001110011000001100111100101100111111001000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.831,
+"margin": 0.08,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 95.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3302c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -94295,6 +96938,44 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/lumax/r5_081hlui10t2l.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"8329e92b1302": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21216,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111010000000011111010100000001110111000000100100000000011011010010000011101100000000000111110000100010111111100000000011111110011001000110011001100100001011100111111000001101111110000000000111111010000000011111101000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.083,
+"offcentre": 0.004,
+"sharpness": 11.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3220c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -99041,6 +101722,45 @@
 "text": "",
 "verdict": "pass"
 },
+"89263f377cd9": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21034,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110100000000111000000011000011100010101100001110001110111000111001001101100011101100110110001110110011011000111011001101100011001100110010001100111011001000110011001100110011001111000111001100111001111000110000011111100011000111110110001011100000000000",
+"long_side": 0.825,
+"margin": 0.071,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 12.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a30a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "892bc12228df": {
 "brand_seen_on_label": false,
 "brands": [
@@ -102112,6 +104832,83 @@
 "text": "",
 "verdict": "pass"
 },
+"8c78b348db68": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 16036,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111010110000000011001100000000001101111100100000110011111100000011000111111100001110010111100100111001100111110011100011000111001111000011011100111101000001110011001111000110001100010010011100111000000000110011111111000000001111100100000000",
+"long_side": 0.718,
+"margin": 0.126,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 6.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4245ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"8c79736b2326": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 9274,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011101110000000001111100000000000110010011101100011001011000111001001110100001100100101110000011000011011000001110000110100001011000011101001111111111010000000001111110100000000111111100000000011111110000000001111110000000000",
+"long_side": 0.822,
+"margin": 0.088,
+"offcentre": 0.001,
+"sharpness": 2.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3610c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "8c7f2b2fe37f": {
 "brand_seen_on_label": false,
 "brands": [
@@ -102557,6 +105354,45 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZA-4676.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"8d2c916df3a4": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 12974,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111101100000000111111100000110011100000000011000000000111100111001011100000001110110000011111101001011111111110000011110001111111111001010000001111101000000000111110100000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.084,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 6.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3408c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -103577,6 +106413,45 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/046-HLA-SR-WMR.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"8eacda0cf35f": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17528,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111110000000001101100110000000001000011111000000111000001111000001111100000011100000110001111111000000111100101010000111010010000010001111111010100110011000101111100010000000111110000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 13.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3581a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -105056,6 +107931,44 @@
 "text": "LIQUI | MOLY | Oil | Additive | BEATLTLKOaOLOU | Additivo per olio | tothemotoroil. | aaggungereall'oliomotore. | MoS2wear protection. | pootaoidanopBopoMosi | Proteziongantiusura MoS2 | MadeinGermany",
 "verdict": "pass"
 },
+"9149e452f9a8": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18274,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001111111100000000111100000011110000000000110011110011111000000011000001110011111100000001111001101000011100111110000000001111111111111100100000001111101000000000111110100000000011111110000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 7.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3c60a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "9156b30196ed": {
 "brand_seen_on_label": false,
 "brands": [
@@ -105611,6 +108524,84 @@
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/gfx-pro-mats-for-hyundai-creta-driver-side.jpg?v=1793177594"
 ],
 "text": "00",
+"verdict": "pass"
+},
+"91fe51a66660": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 11646,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111110100000000111111110000100011110000000011101000000011110011001011100000001100110001011111101001001111111111000011100001111111111000100000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.085,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 5.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3306c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"92012bab5497": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 26800,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111010000000011100110110100001100011110011100110011010011111010010010000111101001001100011110100110110011111010011011001111101000111100110110110000011110110010000000000111101000111100011110111110001100000011111110000000001011110000000000",
+"long_side": 0.742,
+"margin": 0.125,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 10.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5029pe2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "92181652c6d2": {
@@ -107369,6 +110360,44 @@
 "text": "",
 "verdict": "pass"
 },
+"9427ddb2d9d0": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19248,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101101100000001111001000000000110000111100000000111000011111000011111000001111100001111100001111000000110011101011000000111110000000000101111111110000001100001111110001000000111110100000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 28.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3685a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "942bd9131096": {
 "brand_seen_on_label": false,
 "brands": [
@@ -107513,6 +110542,43 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/149-RCA-PJ-TS-RH.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"9445ff5b3009": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19774,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111110000000001001101110101100001000011101111000101000010010110010100001001001001000000101100100101010010010110010000001001110001001100111110100110111010100101111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.837,
+"margin": 0.074,
+"offcentre": 0.007,
+"pieces": 1,
+"sharpness": 80.1
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3703a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -112646,6 +115712,44 @@
 "text": "",
 "verdict": "pass"
 },
+"9b262e25038c": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 11368,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111111000000000111110011100000011000001111111000010111000111111000111110000001110000001100111100000000011111111000000000110111011111101100000001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 8.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3562c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "9b272fcf2ff4": {
 "brand_seen_on_label": false,
 "brands": [
@@ -113873,6 +116977,44 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6625M-EM/DSC_3063%20copy%202.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"9cdb62875bb1": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21268,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101000100000011111111000000001100000011000000001011110111000000111100100110001011011001001100100110111110001101001100000000111110010001111110000100101111111000000011111111101111111000000000111110001000000011111101000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 13.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3707a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -116173,6 +119315,44 @@
 "text": "",
 "verdict": "pass"
 },
+"9ffb130d9848": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22562,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110110000000011100100100000001100011100100000001100011100000010011100011100001000111000011100110000111000011011110001111000101111100001100110111101100001110010000001000111101110000000011110111111101000000011111100000000001111110000000000",
+"long_side": 0.777,
+"margin": 0.111,
+"offcentre": 0.0,
+"sharpness": 14.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a80a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "a008944b9dd5": {
 "brand_seen_on_label": false,
 "brands": [
@@ -116278,6 +119458,44 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/H4-5018/DSC_4641.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"a01c262b6f87": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18810,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101110000000001111011000000000110011111001100011001011110111001001001110001100100100111000011000101111000001110000110100001011000110000000111111111110000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.087,
+"offcentre": 0.0,
+"sharpness": 8.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4493ca2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -116676,6 +119894,45 @@
 "text": "",
 "verdict": "pass"
 },
+"a0b47b6db797": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21582,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011011100000000001111001000001000110010001110010010010100101101101001001001110010001000000110001100100010000000110001011111011111001101111101111011011100000000001111110100000000111110010000000011111101000000001011110000000000",
+"long_side": 0.821,
+"margin": 0.089,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 9.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3e71a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "a0c978443896": {
 "brand_seen_on_label": false,
 "brands": [
@@ -116883,6 +120140,44 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/032-LLA.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"a11879a3746b": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20778,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110100000000011110101000001001110010000100110110011010000011011001011000101101001101001010110100101010001001100110101000001110000010100010110100110000100011010010100100101101001110101100110111111100000000011111110000000001111110000000000",
+"long_side": 0.79,
+"margin": 0.104,
+"offcentre": 0.001,
+"sharpness": 23.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3614a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -118745,6 +122040,44 @@
 "text": "",
 "verdict": "pass"
 },
+"a41c0f8feef4": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18884,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101100000000001011101000000000110001010111000010011001001110000001101110001110000110100011001100011011000010110000111100010011000000001101111011111100000000001111101000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.087,
+"offcentre": 0.001,
+"sharpness": 14.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3e01a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "a428c1b3febd": {
 "brand_seen_on_label": false,
 "brands": [
@@ -120395,6 +123728,82 @@
 "scope": "exact",
 "sources": [
 "https://gabrielaftermarket.com/images/AM-G105229_1.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"a774c0db136e": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17540,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101101000000011011000000000001010011110000000110001111101100000001000111011000011100011100110001101001001011100011111001101111000000111001100000001110101111000100111011001101111100000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.829,
+"margin": 0.084,
+"offcentre": 0.001,
+"sharpness": 18.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5163gc2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"a7767230200a": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 10142,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111111010000000111100000110000000100000011110000011010110011100100110111100011111001100000000110010010011111111100000111111101011111100000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.826,
+"margin": 0.085,
+"offcentre": 0.002,
+"sharpness": 8.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3561c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -122853,6 +126262,43 @@
 "https://images.philips.com/is/image/philipsconsumer/2b931017fceb4b4992f3afab00f2ab64?fmt=jpg&scl=1"
 ],
 "text": "LED | PHILIPS | PHILIPS | LED-HL-H1 | LED-HL [-H11] | Ultinon Essential LED | Powerful brightness | 6000Kelvinwhite light | Innovativeheat | dissipationtechnology | Fits major carmodels* | Transform your car lights",
+"verdict": "pass"
+},
+"ab10c55de25d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17718,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011000010000110100111110000011010010111100001101001000110000110100101011000011010010001100001101001000110100110100101011010011110011001101001111001100110100111100010011010011110000001100001111001111110000111100111111000011110010001100001111110100000000",
+"long_side": 0.83,
+"margin": 0.07,
+"offcentre": 0.006,
+"pieces": 1,
+"sharpness": 35.6
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3301c2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "ab11c2ead6d7": {
@@ -127955,6 +131401,45 @@
 "text": "BARDAHL | Transmission | 6018 | AUTOMATIC | TRANSMISSION | CONDITIONER | +STOP LEAK | IMPROVESTRANSMISSION | PERFORMANCE | Protects and revitalizesold womout sea | Compatiblewithall typesofATFoll | Not compatible withCVT | Made intheUSA | 16U.S.tc2(473m",
 "verdict": "pass"
 },
+"b1a2d0e79305": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 29038,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110111000000111000111111100011100010100110001110001011111000111000111011100011100010111110001110001010111000111000011011100011100101101110001110001011111000111000100011000011100101111100001110001111011000111001110011100011100111111100001011100000000000",
+"long_side": 0.831,
+"margin": 0.069,
+"offcentre": 0.005,
+"pieces": 1,
+"sharpness": 20.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3270c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "b1a321dfc39b": {
 "brand_seen_on_label": false,
 "brands": [
@@ -129559,6 +133044,42 @@
 "text": "",
 "verdict": "pass"
 },
+"b3aea9a1eb2d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20066,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111110000000000010001111111000000011010111101110001100000001001000110111110100100011001001010011001111100101001100110111110100110011010110010011001100000000011100011111111111100001111000000010111110100000000011111110000000001011110000000000",
+"long_side": 0.787,
+"margin": 0.1,
+"offcentre": 0.007,
+"sharpness": 47.0
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3706a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "b3b66e9cf075": {
 "brand_seen_on_label": false,
 "brands": [
@@ -130053,6 +133574,43 @@
 "text": "",
 "verdict": "pass"
 },
+"b49c8a54c67d": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21718,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001100001000011000100100001110111000110100110100110010000101110011001000010110011110010110100101101001001010001110100100000001111100111010000000101111110000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 58.4
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a22a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "b4b50a2542fa": {
 "brand_seen_on_label": true,
 "brands": [
@@ -130516,6 +134074,45 @@
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/citrine-car-bumper-corner-protector-four-piece-ribbed.jpg?v=1746098278"
+],
+"text": "",
+"verdict": "pass"
+},
+"b55d1d99e412": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 18744,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011011100000100001111011000000100100000001110110000000001111110110010001011011011001000001100111000100000000011111000000001101011000000010010111100010110000011111111110000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"pieces": 1,
+"sharpness": 12.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4109nr2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -131299,6 +134896,45 @@
 "scope": "exact",
 "sources": [
 "https://www.liqui-moly.com/media/catalog/product/1/4/1414_Vollsynthetisches_Getriebe__l__GL5__SAE_75W_90_1l_9866.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"b66f7c01f564": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 13766,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111111100000000111110001100000011000001101111000000101110011111000111101000001110000001100111110010000011111100000000000111011111111011100000001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.0,
+"pieces": 1,
+"sharpness": 6.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3609c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -134226,6 +137862,45 @@
 "scope": "exact",
 "sources": [
 "https://look.ams-osram.com/transform/4f9e68e7-f97f-4882-a842-cc5e1e14bf6d/ORIGINAL-P21-4W-7225"
+],
+"text": "",
+"verdict": "pass"
+},
+"ba81b2042919": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23376,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111111000000000111001111100000011100011110100001110001000011000111000111001100011100011100100001111001110010000111100101001000011110011100110001111001010011000111100111001100011110000100110001110010000011000111100110001100011110000001100001011111100000000",
+"long_side": 0.828,
+"margin": 0.07,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 13.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3207c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -138655,6 +142330,44 @@
 "text": "LIQUI | MOLY | Getriebeol | Verlust | STOP | mpleden Getrieben | agsnetiertyethartete | bhtunsian,Keine | mwetverschmutzond | dten molr. | MadeinGermary",
 "verdict": "pass"
 },
+"c125390f38e3": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23476,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100110000001111101100011100111111000001111111110001110001111100011110001100000111100001110000110000011100000001100111100000100001111001110000000111011111101001110111000000111111000000000011111100000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 13.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a28a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "c130a7496e3d": {
 "brand_seen_on_label": true,
 "brands": [
@@ -140534,6 +144247,44 @@
 "text": "",
 "verdict": "pass"
 },
+"c4623ef5f738": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19716,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111000100000001111111000000000111110011111000011000000111111110000011010000011001101000000111100000011000111001000000000011011000000000011111111111111100000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 12.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4462ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "c46bd1fb80b7": {
 "brand_seen_on_label": false,
 "brands": [
@@ -140961,6 +144712,45 @@
 "text": "",
 "verdict": "pass"
 },
+"c5733fdbb0a6": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 32032,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110010000000011101100000000001111001110101000111100111101001111100110101100111100101101010010100101001011011000111010010101100001010110100110100000000111111100000000000011101111110010000000111111000000000011111101000000001011110000000000",
+"long_side": 0.823,
+"margin": 0.085,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 24.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3404a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "c57d035cb698": {
 "brand_seen_on_label": true,
 "brands": [
@@ -141240,6 +145030,44 @@
 "text": "AMARON",
 "verdict": "pass"
 },
+"c616b5cf3c47": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23814,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111100000000011101110000000001001110010001100100101101011110010010000111111101001011001111110000100101011111000100001111101100011010100111111001000110011101100101100001001111111110100000000111111010000000011111100000000001011110000000000",
+"long_side": 0.825,
+"margin": 0.084,
+"offcentre": 0.003,
+"sharpness": 13.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3373c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "c6192d049244": {
 "brand_seen_on_label": false,
 "brands": [
@@ -141273,6 +145101,45 @@
 "scope": "exact",
 "sources": [
 "https://www.liqui-moly.com/media/catalog/product/1/0/1001_Hybrid_Additive_250ml_9af6.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"c625e6c6b9fd": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 26830,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111100000000000110011110000000011001111110000001100101111101100110001000110110011001111011011001100010111101100110001111010110011001101101111001100011111011000111000011101100011111000010110001100011000111000110000001001100011110100000110001111111100000000",
+"long_side": 0.814,
+"margin": 0.078,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 14.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3208c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -141756,6 +145623,44 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/D835293/D835293%20(1).jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"c6e132ccc2b7": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21054,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100001000001111111110000000111110000111000000000000000111100011111110000011000111000001111110000011111111100000001111111111000100111110111011111110000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 20.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3576a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -142616,6 +146521,44 @@
 "text": "HB3 | 12V | 1914 | ent | 7G | Vibration | resistant | Up to +130% | X-tremeVision G-force | PHILIPS",
 "verdict": "pass"
 },
+"c823073ac203": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 15448,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011111100000000001111111110000000111100000110000000000011001111000011101110011111000011111011101111000111011111110010001111111110000000111110011111111110000000001111110000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.827,
+"margin": 0.086,
+"offcentre": 0.0,
+"sharpness": 6.8
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s4517ca2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "c82345fb758d": {
 "brand_seen_on_label": false,
 "brands": [
@@ -143380,6 +147323,44 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZO-1913.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"c8f2f74165ea": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20538,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101110000000011111001000000001110011000000000100000111000000000111000111100000001111000111100100001111000001111000000110001111111000000111111000001000111111000000000001111101111111010000000111111000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 12.4
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3493a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -148280,6 +152261,44 @@
 "text": "",
 "verdict": "pass"
 },
+"cf51d1359d97": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 22102,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100000000111011001111000011111001111111001111001100001100111001010101110010100101010110001010010101011000111001010101100011000110010110001100111000111000010001101011000011000000101100001110000001111100110001100111100011111000100100001011110000000000",
+"long_side": 0.775,
+"margin": 0.095,
+"offcentre": 0.0,
+"sharpness": 7.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s7b17a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "cf52243625dc": {
 "brand_seen_on_label": false,
 "brands": [
@@ -148881,6 +152900,44 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZC-6062.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"d03a57c06fe5": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20080,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011101110010000001111100110100000000000001100000000111110011100000011100100011100100011100100011111000010000001111110000001111110000000010111111010100100110000101111101000000000111110000000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 12.7
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3307a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -153970,6 +158027,45 @@
 "text": "",
 "verdict": "pass"
 },
+"d6545565a279": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23702,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111001100100001110111000011100101100001110001111000111100000110001110000000110001100100000111010011000101110001001011011100000110010011001111000000111011111101101110110000000111111110000000011111100000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.084,
+"offcentre": 0.002,
+"pieces": 1,
+"sharpness": 28.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a79a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "d65dfe1e0ee6": {
 "brand_seen_on_label": false,
 "brands": [
@@ -154510,6 +158606,44 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/lumax/r5_046rcas6rbl.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"d75d9c640b90": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 14422,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110010000000011011110110000001000111111011100000010000000011000001010000000100000100001000111000010001000011000001000100001100000100010000110000010000000011000000000010001100001011011001110111111010000000011111110000000001111110000000000",
+"long_side": 0.767,
+"margin": 0.109,
+"offcentre": 0.007,
+"sharpness": 6.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3554a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -156590,6 +160724,84 @@
 "text": "10 | @0-m",
 "verdict": "pass"
 },
+"da2b715d4ee7": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23892,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111110010000000011101110000000001111100111110100111100011111111111000111110100111000101111110110000001110111011000111100001011100001111110001100110000001111111000000000000111111111110001001000111110010000000011111101000000001011110000000000",
+"long_side": 0.825,
+"margin": 0.084,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 10.3
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3487c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"da2b887a8401": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 26862,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111000000000011101100100100000011110100101100001000010010110000101000010101100010100000010110001110100001001100001100000000110010001100000011000010000000011100100100101011111111100100000000111111000000000011111101000000001011110000000000",
+"long_side": 0.824,
+"margin": 0.084,
+"offcentre": 0.004,
+"pieces": 1,
+"sharpness": 22.0
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3c07a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "da33e3557ae3": {
 "brand_seen_on_label": false,
 "brands": [
@@ -156877,6 +161089,44 @@
 "scope": "exact",
 "sources": [
 "https://zipfilters.com/wp-content/uploads/imported_products/IMG_4508.JPG"
+],
+"text": "",
+"verdict": "pass"
+},
+"dab12ea50963": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20400,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101110000000011111000001000001100001110000000000001011111000000111000001111000001111111000011100100011111101110000111000111101100000001111110000100000001111000000011100011101111100000100000111111000000000011111101000000001111110000000000",
+"long_side": 0.825,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 23.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3704a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -157322,6 +161572,44 @@
 "scope": "exact",
 "sources": [
 "https://gabrielaftermarket.com/images/AM-G115055_1.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"db8c9747e969": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19922,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100100000111101001100000011111000111100001110000101110000111000101011000011110000101100001101001101110000110100101111000011110010101100001101000010110000110100001111100011110001111110001111000001111000111100000111000011110010010110001011110000000000",
+"long_side": 0.834,
+"margin": 0.07,
+"offcentre": 0.001,
+"sharpness": 11.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5193pe2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -159023,6 +163311,44 @@
 "scope": "exact",
 "sources": [
 "imagepipe/raw/lumax/r5_028hlawknr.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"de7eb2f92f77": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 17754,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111100000000001111111110000000110100000000111000100000000000110011000011111111000111111110001100111100000111100001001111111110000011111100011111111100000000001111101000000000111110100000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.0,
+"sharpness": 13.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3789a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -161282,6 +165608,45 @@
 "scope": "exact",
 "sources": [
 "cache/zip/ZO-1936.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"e1f9d31568dd": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21194,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010011000011101110010011001111100010001110111001100001011010100111001001101100011000101110010010101101111010000101001110001000000100110000100111000111100010110100011111101100011101111110111110001000000011110100000000001011110000000000",
+"long_side": 0.744,
+"margin": 0.125,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 21.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s5061oc2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -164152,6 +168517,45 @@
 "text": "HB3 | +2 | Original | WBT10 | 12V65W | equipment | quality | since 1914 | 4300KBrightwhite light | CrystalVision | PHILIPS",
 "verdict": "pass"
 },
+"e5ebd02f136e": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 26576,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111001000000011101110001000001111000011000000100000110111000000111110000111000001100101000111100011100000001110000011001111101110000111100110000000110011111010000000111101101111111100000000111111000000000011111101000000001111110000000000",
+"long_side": 0.823,
+"margin": 0.086,
+"offcentre": 0.003,
+"pieces": 1,
+"sharpness": 33.6
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3784a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "e5f2e2a1af06": {
 "brand_seen_on_label": false,
 "brands": [
@@ -164851,6 +169255,44 @@
 "https://partscatalogue.brakesindia.com/catalog/29023528.jpg"
 ],
 "text": "16 | 15 | 18",
+"verdict": "pass"
+},
+"e6da2064e3c2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 25688,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111011000000011100110001000001000001110000000001110001111000000011100000111001000011110000111100110011100011111000110000111101111000110100110100011000100111000000011001111101101100011000110111111010000000011111100000000001111110000000000",
+"long_side": 0.807,
+"margin": 0.093,
+"offcentre": 0.003,
+"sharpness": 24.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3791a2.webp"
+],
+"text": "",
 "verdict": "pass"
 },
 "e6eda2d1d2e1": {
@@ -167383,6 +171825,44 @@
 "text": "",
 "verdict": "pass"
 },
+"ea825da195e1": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 21056,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010101000011101000000011001000000000000110101111111110011010110101011001101011010101100110101100111010011010110100101001101001011111100110100000011110011010000000000001101001111000001110111110100000000011111110000000001011110000000000",
+"long_side": 0.747,
+"margin": 0.125,
+"offcentre": 0.002,
+"sharpness": 11.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3487a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "ea88068dbc55": {
 "brand_seen_on_label": false,
 "brands": [
@@ -167453,6 +171933,44 @@
 "scope": "exact",
 "sources": [
 "cache/groupa/lumax/011-TLA-ML.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"eaa3e5ee7812": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 25728,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101111000000111110000001100011100000001110001110010110111000111001001011100011100100011110001110011000111000111001000111100011100100111110001010010000111000111001001011100011100101101110001110000000111000111001000001100011100100100110001111110100100000",
+"long_side": 0.829,
+"margin": 0.069,
+"offcentre": 0.003,
+"sharpness": 14.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3249kn2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -170693,6 +175211,44 @@
 "text": "",
 "verdict": "pass"
 },
+"ee921a3fe0ea": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 23768,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101000000000111111010100000011111010000010001001001010011000100100111111110010000111111011001000101111101110100001111111111010000111111101101000011111100111001000010001111100011111111111101001111000000110111110010000000011111110000000001011110000000000",
+"long_side": 0.783,
+"margin": 0.105,
+"offcentre": 0.003,
+"sharpness": 11.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3304c2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "ee93b3dc9d34": {
 "brand_seen_on_label": false,
 "brands": [
@@ -171259,6 +175815,44 @@
 "scope": "exact",
 "sources": [
 "https://unomindakart.com/uploaded_files/productImages/TL-6533CLMA/TL-6533CLMA.jpg"
+],
+"text": "",
+"verdict": "pass"
+},
+"ef738543dfe2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20574,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111010000000011111000100000001111011000000000101110011111000011000001111111110000011001000011001000000000111100100100000111000000000010011010000000000011111011111111100000001111110000000000111111000000000011111101000000001111110000000000",
+"long_side": 0.824,
+"margin": 0.085,
+"offcentre": 0.003,
+"sharpness": 12.9
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3147kn2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -172082,6 +176676,44 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/lumax/r5_135hlaprjm18l.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"f05e2eec537c": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19910,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111100011000000011011100000000001111001111100000110000111111110000001100000111110001010010000011100111111001011010000111101001101100000011101100101100000001110000000010000111111111100011000100111111010000000011111100000000001011110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 9.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s7a99a2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -175812,6 +180444,44 @@
 "text": "NOMINDA | UNOMINDA",
 "verdict": "pass"
 },
+"f5eac4eafcea": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 20978,
+"metrics": {
+"background": [
+230,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111110000000011111100100000001110011100000000100010011110000000110100011110000011110110001110100011100110001111100011110000111111100011001110000001000011110000000001001111111111110000000000111110100000000011111100000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 13.1
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3a81a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "f6040091c06e": {
 "brand_seen_on_label": false,
 "brands": [
@@ -176202,6 +180872,45 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/lumax/r5_013rcucsl.webp"
+],
+"text": "",
+"verdict": "pass"
+},
+"f670d3bedce2": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 12340,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111011000000000111010001110000011111001111000001010000101111000111000001111100011101110000110001110011000011000111001100001100011100110000110001110111000011000111011110001100011101101010010001110111100011000111001110011100011100000111110001111111100000000",
+"long_side": 0.82,
+"margin": 0.083,
+"offcentre": 0.007,
+"pieces": 1,
+"sharpness": 9.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s6h20ne.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -178548,6 +183257,42 @@
 "text": "FILTERS",
 "verdict": "pass"
 },
+"f96f9bb19c41": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 24238,
+"metrics": {
+"background": [
+231,
+231,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111111100000000011011100000000001110011111111000110010010110110000111100001001100010011111010110001011101001001100110110110010111001101001110111100100100110011000111100100010101111110000000000111111000000000011111101000000001011110000000000",
+"long_side": 0.829,
+"margin": 0.084,
+"offcentre": 0.001,
+"sharpness": 36.7
+},
+"notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3594a2.webp"
+],
+"text": "",
+"verdict": "pass"
+},
 "f97c4587bfd8": {
 "brand_seen_on_label": true,
 "brands": [
@@ -179796,6 +184541,44 @@
 "scope": "family",
 "sources": [
 "imagepipe/raw/bosch/crop_platinum.png"
+],
+"text": "",
+"verdict": "pass"
+},
+"faa3647c3e27": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 11432,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111110000000000111101100000000011111001001000001110010000000000111001000111000011100010101100000000010010110011000000000111111100100010101101001110001001110000001001101111001000100110001100001111100000000000111111000000000011111110000000001111110000000000",
+"long_side": 0.828,
+"margin": 0.085,
+"offcentre": 0.001,
+"sharpness": 10.5
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s1964b2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -181209,6 +185992,44 @@
 "scope": "exact",
 "sources": [
 "https://cdn.shopify.com/s/files/1/0892/1972/7635/files/car-trunk-mat-for-mg-astor-black-rubber-floor.jpg?v=1746094483"
+],
+"text": "",
+"verdict": "pass"
+},
+"fc387e0a2a39": {
+"brand_seen_on_label": false,
+"brands": [
+"Sofima"
+],
+"file_bytes": 19604,
+"metrics": {
+"background": [
+229,
+230,
+227
+],
+"border_clean": 1.0,
+"dhash": "1111101100000000111100111110000011110010011100001111001000110000111100100011000011110010001100001101001000110000111100100111000011110010011100001111000000110000110100100111000011110011011100001111001001110000111100101111000011110011101100001111110000000000",
+"long_side": 0.831,
+"margin": 0.07,
+"offcentre": 0.003,
+"sharpness": 23.2
+},
+"notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"ocr": true,
+"pixel_notes": [
+"soft (low-resolution source)",
+"text could not be read: ModuleNotFoundError"
+],
+"pixel_reject": [],
+"products": 1,
+"reasons": [],
+"scope": "exact",
+"sources": [
+"imagepipe/raw/sofima/r8_s3006c2.webp"
 ],
 "text": "",
 "verdict": "pass"
@@ -183384,11 +188205,11 @@
 }
 },
 "counts": {
-"pass": 5003,
+"pass": 5129,
 "reject": 150,
 "review": 15
 },
-"generated": "2026-12-07T04:02:01+00:00",
+"generated": "2026-12-07T13:17:33+00:00",
 "link_rejects": {},
 "links": {
 "amaron-aambl0bl400lmf|2a823eb98c90": "pass",
@@ -192318,6 +197139,132 @@
 "shell-shell-hx7-10w-40-engine-oil-4-l-5bb29f|afa2267af315": "pass",
 "shell-shell-hx8-synthetic-5w-30-engine-oil-4-l-e4cc48|ec378f53473e": "pass",
 "shell-shell-hx8-x-5w-30-engine-oil-3c61cc|ec378f53473e": "pass",
+"sofima-s0h2onr2|518a0298ae5c": "pass",
+"sofima-s1964b2|faa3647c3e27": "pass",
+"sofima-s1966b2|5517a15d5490": "pass",
+"sofima-s3006c2|fc387e0a2a39": "pass",
+"sofima-s3077a2|01383bb7155d": "pass",
+"sofima-s3147c2|3f338ea55cfb": "pass",
+"sofima-s3147kn2|ef738543dfe2": "pass",
+"sofima-s3148c2|7bc308359ed2": "pass",
+"sofima-s3183c2|2f37d3da51b2": "pass",
+"sofima-s3186c2|4cba9fa84f01": "pass",
+"sofima-s3190c2|76a433f91bb8": "pass",
+"sofima-s3190kn2|48d1a81e69e1": "pass",
+"sofima-s3207c2|ba81b2042919": "pass",
+"sofima-s3208c2|c625e6c6b9fd": "pass",
+"sofima-s3220c2|8329e92b1302": "pass",
+"sofima-s3249c2|3333fd6fc5a0": "pass",
+"sofima-s3249kn2|eaa3e5ee7812": "pass",
+"sofima-s3265a2|1b392d194763": "pass",
+"sofima-s3268c2|5d8ae369b2b4": "pass",
+"sofima-s3269c2|3bab259086f8": "pass",
+"sofima-s3270c2|b1a2d0e79305": "pass",
+"sofima-s3270kn2|64e61b244394": "pass",
+"sofima-s3272c2|7af29fa41fb5": "pass",
+"sofima-s3301c2|ab10c55de25d": "pass",
+"sofima-s3302c2|81aad7e84f67": "pass",
+"sofima-s3304c2|ee921a3fe0ea": "pass",
+"sofima-s3305c2|447430483e45": "pass",
+"sofima-s3306c2|91fe51a66660": "pass",
+"sofima-s3307a2|d03a57c06fe5": "pass",
+"sofima-s3309c2|730a11fd8823": "pass",
+"sofima-s3309kn2|749f6db571d8": "pass",
+"sofima-s3342a2|55c7c619abe3": "pass",
+"sofima-s3373c2|c616b5cf3c47": "pass",
+"sofima-s3404a2|c5733fdbb0a6": "pass",
+"sofima-s3408c2|8d2c916df3a4": "pass",
+"sofima-s3409c2|3e8070f7bccb": "pass",
+"sofima-s3451a2|1eed7a373366": "pass",
+"sofima-s3456a2|79d451e524ba": "pass",
+"sofima-s3478c2|40af149538ff": "pass",
+"sofima-s3486a2|2ed980bce813": "pass",
+"sofima-s3486c2|0df153d4dce3": "pass",
+"sofima-s3487a2|ea825da195e1": "pass",
+"sofima-s3487c2|da2b715d4ee7": "pass",
+"sofima-s3488a2|4e1413916bdd": "pass",
+"sofima-s3493a2|c8f2f74165ea": "pass",
+"sofima-s3495a2|48a798b698c0": "pass",
+"sofima-s3504a2|49b02a28a0a8": "pass",
+"sofima-s3530a2|47903fee1cda": "pass",
+"sofima-s3545a2|793d9a8eebb0": "pass",
+"sofima-s3546a2|37a765bee9d9": "pass",
+"sofima-s3554a2|d75d9c640b90": "pass",
+"sofima-s3561c2|a7767230200a": "pass",
+"sofima-s3562c2|9b262e25038c": "pass",
+"sofima-s3576a2|c6e132ccc2b7": "pass",
+"sofima-s3581a2|8eacda0cf35f": "pass",
+"sofima-s3586a2|14a57767abf3": "pass",
+"sofima-s3594a2|f96f9bb19c41": "pass",
+"sofima-s3600c2|452bf0e08ef4": "pass",
+"sofima-s3609c2|b66f7c01f564": "pass",
+"sofima-s3610c2|8c79736b2326": "pass",
+"sofima-s3611a2|34c099abf375": "pass",
+"sofima-s3612a2|3fbd31f75e34": "pass",
+"sofima-s3613a2|3af111959c38": "pass",
+"sofima-s3614a2|a11879a3746b": "pass",
+"sofima-s3623a2|38f1ecc805c9": "pass",
+"sofima-s3685a2|9427ddb2d9d0": "pass",
+"sofima-s3703a2|9445ff5b3009": "pass",
+"sofima-s3704a2|dab12ea50963": "pass",
+"sofima-s3706a2|b3aea9a1eb2d": "pass",
+"sofima-s3707a2|9cdb62875bb1": "pass",
+"sofima-s3716a2|205747e4e1a0": "pass",
+"sofima-s3782a2|6264befa785e": "pass",
+"sofima-s3784a2|e5ebd02f136e": "pass",
+"sofima-s3789a2|de7eb2f92f77": "pass",
+"sofima-s3791a2|e6da2064e3c2": "pass",
+"sofima-s3a22a2|b49c8a54c67d": "pass",
+"sofima-s3a28a2|c125390f38e3": "pass",
+"sofima-s3a30a2|89263f377cd9": "pass",
+"sofima-s3a48a2|300d5f7b0a37": "pass",
+"sofima-s3a77a2|0c5e5067e02c": "pass",
+"sofima-s3a78a2|08b1bb5234c2": "pass",
+"sofima-s3a79a2|d6545565a279": "pass",
+"sofima-s3a80a2|9ffb130d9848": "pass",
+"sofima-s3a81a2|f5eac4eafcea": "pass",
+"sofima-s3b47a2|5417a8f7b8b5": "pass",
+"sofima-s3c07a2|da2b887a8401": "pass",
+"sofima-s3c34a2|3e3cb7846587": "pass",
+"sofima-s3c49a2|4f0632155cee": "pass",
+"sofima-s3c60a2|9149e452f9a8": "pass",
+"sofima-s3d30a2|5e456d41a0f7": "pass",
+"sofima-s3e00a2|614af4820325": "pass",
+"sofima-s3e01a2|a41c0f8feef4": "pass",
+"sofima-s3e02a2|1691c98a9339": "pass",
+"sofima-s3e11a2|3c23105d0443": "pass",
+"sofima-s3e71a2|a0b47b6db797": "pass",
+"sofima-s4015nr2|31fefd1f55b9": "pass",
+"sofima-s4109nr2|b55d1d99e412": "pass",
+"sofima-s4199ca2|6c2960f1e228": "pass",
+"sofima-s4245ca2|8c78b348db68": "pass",
+"sofima-s4331ca2|78c21bf85b52": "pass",
+"sofima-s4462ca2|c4623ef5f738": "pass",
+"sofima-s4463ca2|81421f936210": "pass",
+"sofima-s4464ca2|2b3168089de9": "pass",
+"sofima-s4493ca2|a01c262b6f87": "pass",
+"sofima-s4517ca2|c823073ac203": "pass",
+"sofima-s5023pe2|32aba8404514": "pass",
+"sofima-s5029pe2|92012bab5497": "pass",
+"sofima-s5031pe|07b6932b49d6": "pass",
+"sofima-s5048oc2|804fca5cb6d0": "pass",
+"sofima-s5053oc2|796c0a94b395": "pass",
+"sofima-s5061oc2|e1f9d31568dd": "pass",
+"sofima-s5061pe2|0d9399962fb9": "pass",
+"sofima-s5083pe2|50fd0bd48fc0": "pass",
+"sofima-s5106pe2|1ef8ed2d8656": "pass",
+"sofima-s5151pe2|791108bc8fce": "pass",
+"sofima-s5163gc2|a774c0db136e": "pass",
+"sofima-s5166pe|727edc9c4e38": "pass",
+"sofima-s5193pe2|db8c9747e969": "pass",
+"sofima-s5274gc2|559e64d293cd": "pass",
+"sofima-s5702a2|1b31396ce4fe": "pass",
+"sofima-s6031ne|6285bbc84b9a": "pass",
+"sofima-s6h20ne|f670d3bedce2": "pass",
+"sofima-s7a99a2|f05e2eec537c": "pass",
+"sofima-s7b17a2|cf51d1359d97": "pass",
+"sofima-s9202a2|04feb8777616": "pass",
+"sofima-s9312a2|78be3ed2dfd0": "pass",
 "tvs-girling-29019120|156cf09ba5a9": "pass",
 "tvs-girling-29019121|156cf09ba5a9": "pass",
 "tvs-girling-29019130|4241d39451eb": "pass",

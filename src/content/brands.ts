@@ -65,6 +65,12 @@ const extraLogos: readonly BrandLogo[] = [
   // Waxpol's wordmark panel from its 2025 product leaflet (kept as its own white panel).
   { name: 'KK Lighting', slug: 'kk-lighting', aspect: 1.194, scale: 2.3 },
   { name: 'Waxpol', slug: 'waxpol', aspect: 3.925, scale: 0.95 },
+  // 7 Dec 2026, from the makers' own material in the shop's folder: Sofima's rhino badge and
+  // red SOFIMA FILTERS wordmark from the cover of UFI Filters' own India LV catalogue 2024-25 (badge
+  // also on UFI's Sofima cabin-filter leaflet); Super Circle's red outline SC from supercircle.com's
+  // own icon.svg (same mark as on the cover of its CV brake pads catalogue).
+  { name: 'Sofima', slug: 'sofima', aspect: 4.856, scale: 1.05 },
+  { name: 'Super Circle', slug: 'super-circle', aspect: 2.163, scale: 1.3 },
 ];
 const borrowed: Record<string, string> = { 'amaron-hi-life': 'amaron' };
 
