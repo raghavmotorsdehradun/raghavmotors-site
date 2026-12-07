@@ -22,7 +22,11 @@
  *                                                         250 ms, so a fast typist sends about 2/s)
  *       RL_PAGE    everything else the Worker answers      240 a minute
  *       RL_CRAWL   the same, for a known search/AI crawler 900 a minute (Googlebot and friends spread
- *                  over many addresses; a 429 only slows a crawler down, it never drops the site)
+ *                  over many addresses; a 429 only slows a crawler down, it never drops the site).
+ *                  Anyone can TYPE "Googlebot" in a User-Agent, so the higher limit is given only when
+ *                  the request also comes from that company's own network (Cloudflare's request.cf.asn,
+ *                  free on every plan; CRAWLER_ASN below). A crawler name from any other network is
+ *                  counted like a visitor (RL_PAGE): still never blocked, just the normal limit.
  *     Over the limit: 429 with Retry-After, no body, nothing rendered or fetched.
  *     A binding that is missing (astro dev, tests) or that errors lets the request through.
  *
@@ -52,6 +56,19 @@ const BLOCKED_UA =
 /** Search engines and the AI crawlers robots.txt allows: a higher page limit, never blocked. */
 const CRAWLER_UA =
   /googlebot|google-inspectiontool|googleother|storebot-google|adsbot-google|mediapartners-google|bingbot|bingpreview|msnbot|applebot|duckduckbot|duckassistbot|yandexbot|oai-searchbot|chatgpt-user|gptbot|perplexitybot|perplexity-user|claudebot|claude-user|claude-searchbot|amazonbot|meta-externalagent|meta-externalfetcher|ccbot|facebookexternalhit|whatsapp|twitterbot|telegrambot|linkedinbot|slackbot/i;
+
+/**
+ * Networks (autonomous system numbers) the big crawlers fetch from: Google 15169, Microsoft (Bing, and
+ * OpenAI's crawlers on Azure) 8075, Apple 714 + 6185, Yandex 13238 + 208722, Meta 32934, X/Twitter 13414
+ * + 35995, LinkedIn 14413, Telegram 62041 + 62014. Cloud networks anyone can rent (AWS, Google Cloud's
+ * 396982, Hetzner...) are left out on purpose; crawlers on them get the visitor limit, which is plenty.
+ */
+const CRAWLER_ASN = new Set([15169, 8075, 714, 6185, 13238, 208722, 32934, 13414, 35995, 14413, 62041, 62014]);
+
+/** A crawler name in the User-Agent AND a request from that company's own network. */
+export function verifiedCrawler(ua: string, asn: unknown): boolean {
+  return CRAWLER_UA.test(ua) && typeof asn === 'number' && CRAWLER_ASN.has(asn);
+}
 
 const NO_STORE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 
@@ -90,7 +107,8 @@ export async function shield(request: Request, env: unknown): Promise<Response |
 
     const key = visitorKey(request.headers.get('CF-Connecting-IP'));
     if (!key) return null; // not behind Cloudflare (local dev): nothing to count by
-    const bucket = bucketFor(request.method, path, CRAWLER_UA.test(ua));
+    const asn = (request as Request & { cf?: { asn?: unknown } }).cf?.asn;
+    const bucket = bucketFor(request.method, path, verifiedCrawler(ua, asn));
     const limiter = (env as Env | undefined)?.[bucket];
     if (!limiter) return null;
     const { success } = await limiter.limit({ key });
