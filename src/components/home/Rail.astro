@@ -86,9 +86,8 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
       border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out);
   }
   .rail-btn[hidden] { display: none; }
-  /* phones: at the screen edge, level with the empty top of the tiles, so no logo or picture is covered */
-  .rail-btn { width: 34px; height: 34px; top: 12px; transform: none; }
-  .rail-btn:active { transform: scale(0.94); }
+  /* phones: at the screen edge, centred on the tiles (garv, 7 Dec 2026); track padding is 4px top, 14px bottom */
+  .rail-btn { width: 34px; height: 34px; top: calc(50% - 5px); }
   .rail-btn.prev { left: calc(var(--gutter) * -1 + 3px); }
   .rail-btn.next { right: calc(var(--gutter) * -1 + 3px); }
   .rail-btn:active { transform: translateY(-50%) scale(0.94); }
