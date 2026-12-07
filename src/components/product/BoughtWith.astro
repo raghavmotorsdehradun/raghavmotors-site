@@ -1,0 +1,63 @@
+---
+/**
+ * "Usually bought with:" one quiet line of 2 or 3 text links under the product page's actions
+ * (go-to-market plan, 7 Dec 2026). Only for parts usually replaced together; each link is the first
+ * live part of a companion type that fits the same car (fluids and oils need no car; a part with no
+ * car links gets only those). Nothing is
+ * shown when no companion part is found. At most three small listProducts reads, in parallel.
+ */
+import { routes } from '../../lib/routes';
+import type { DataSource, ProductDetail } from '../../lib/data/types';
+
+interface Props { p: ProductDetail; data: DataSource }
+const { p, data } = Astro.props;
+
+/** companion types by the part's type (category) slug, best first */
+const COMPANIONS: Record<string, string[]> = {
+  'brake-pads': ['brake-discs', 'brake-fluid'],
+  'brake-discs': ['brake-pads', 'brake-fluid'],
+  'brake-shoes': ['brake-cylinders-calipers', 'brake-fluid'],
+  'brake-cylinders-calipers': ['brake-pads', 'brake-fluid'],
+  'clutch-kits': ['clutch-cables-cylinders', 'gear-oil'],
+  'clutch-cables-cylinders': ['clutch-kits'],
+  'bulbs': ['fog-lamps', 'indicators-other-lamps'],
+  'spark-plugs': ['ignition-coils', 'air-filters'],
+  'ignition-coils': ['spark-plugs'],
+  'engine-oil': ['oil-filters', 'air-filters'],
+  'oil-filters': ['engine-oil', 'air-filters'],
+  'air-filters': ['oil-filters', 'cabin-filters'],
+  'cabin-filters': ['air-filters', 'oil-filters'],
+};
+/** types that fit any car: looked up without the car filter. Every other companion must fit the
+    same car, so a part with no car links only gets these. */
+const ANY_CAR = new Set(['brake-fluid', 'engine-oil', 'gear-oil', 'coolant']);
+
+const wanted = COMPANIONS[p.category.slug] ?? [];
+const model = p.modelIds[0] ?? null;
+let picks: { name: string; slug: string; type: string }[] = [];
+if (wanted.length) {
+  const pages = await Promise.all(wanted.slice(0, 3).map(async (slug) => {
+    const cat = await data.getCategoryBySlug(slug);
+    if (!cat) return null;
+    const anyCar = ANY_CAR.has(slug);
+    if (!anyCar && !model) return null;
+    const res = await data.listProducts({ categoryId: cat.category.id, modelId: anyCar ? null : model, limit: 1 });
+    const hit = res.items.find((x) => x.slug !== p.slug);
+    return hit ? { name: hit.name, slug: hit.slug, type: cat.category.name } : null;
+  }).map((x) => x.catch(() => null)));
+  picks = pages.filter((x): x is NonNullable<typeof x> => !!x);
+}
+---
+{picks.length > 0 && (
+  <p class="bw">
+    <span class="k">Usually bought with:</span>
+    {picks.map((x, i) => <>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<a href={routes.product(x.slug)} title={x.name}>{x.type}</a></>)}
+  </p>
+)}
+<style>
+  .bw { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+  .k { color: var(--text-muted); }
+  .bw a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast), color var(--dur-fast); }
+  @media (hover: hover) { .bw a:hover { color: var(--accent); text-decoration-color: var(--accent); } }
+  .sep { color: var(--text-muted); }
+</style>
