@@ -172,12 +172,12 @@ export function ProductsScreen() {
   async function bulkFeature() {
     const add = [...picked].filter((id) => !cat.featured.includes(id));
     setMore(false);
-    if (!add.length) { toast('They are already featured.'); return; }
+    if (!add.length) { toast('They are already in Bestsellers.'); return; }
     setBusy(true);
     try {
       await store.featured.set([...cat.featured, ...add]);
       await reload();
-      toast(`${plural(add.length, 'product')} added to the end of Featured.`);
+      toast(`${plural(add.length, 'product')} added to the end of Bestsellers.`);
       exitSelect();
     } catch (e) { toast((e as Error).message, 'error'); } finally { setBusy(false); }
   }
@@ -249,7 +249,7 @@ export function ProductsScreen() {
             <button type="button" class="a-btn" onClick={() => bulkStock('in_stock')}>Mark in stock</button>
             <button type="button" class="a-btn" onClick={() => bulkStock('on_order')}>Mark available on order</button>
             <button type="button" class="a-btn" onClick={() => { setMore(false); setMove('top'); }}>Move to another category</button>
-            <button type="button" class="a-btn" onClick={bulkFeature}>Add to Featured</button>
+            <button type="button" class="a-btn" onClick={bulkFeature}>Add to Bestsellers</button>
           </div>
         </Sheet>
       )}

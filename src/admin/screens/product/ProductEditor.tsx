@@ -325,10 +325,10 @@ export function ProductEditor({ id }: { id: string | null }) {
             </div>
             <div class="pe-switchrow">
               <div>
-                <div class="pe-switchrow-l">Featured on the home page</div>
-                <div class="pe-hint">Adds it to the end of the Featured row.</div>
+                <div class="pe-switchrow-l">In Bestsellers on the home page</div>
+                <div class="pe-hint">Adds it to the end of the Bestsellers row.</div>
               </div>
-              <button type="button" role="switch" aria-checked={draft.featured} aria-label="Featured on the home page" class={'pe-switch' + (draft.featured ? ' is-on' : '')} onClick={() => set({ featured: !draft.featured })}><span /></button>
+              <button type="button" role="switch" aria-checked={draft.featured} aria-label="In Bestsellers on the home page" class={'pe-switch' + (draft.featured ? ' is-on' : '')} onClick={() => set({ featured: !draft.featured })}><span /></button>
             </div>
           </div>
         </Card>

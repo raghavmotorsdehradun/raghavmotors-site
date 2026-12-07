@@ -75,7 +75,7 @@ interface NavItem { href: string; label: string; icon: IconName; test: (route: s
 const TABS: NavItem[] = [
   { href: '#/', label: 'Home', icon: 'home', test: (r) => r === '' },
   { href: '#/products', label: 'Products', icon: 'box', test: (r) => r === 'products' },
-  { href: '#/featured', label: 'Featured', icon: 'star', test: (r) => r === 'featured' },
+  { href: '#/bestsellers', label: 'Bestsellers', icon: 'star', test: (r) => r === 'bestsellers' || r === 'featured' },
   { href: '#/leads', label: 'Leads', icon: 'chat', test: (r) => r === 'leads' },
   { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted', 'low', 'asked', 'photos', 'replies'].includes(r) },
 ];
@@ -209,7 +209,7 @@ export default function App() {
   if (route === 'products' && parts[1]) screen = <EditorHost key={parts[1]} id={parts[1] === 'new' ? null : parts[1]} />;
   else if (route === 'products') screen = <ProductsScreen />;
   else if (route === 'categories') screen = <CategoriesScreen />;
-  else if (route === 'featured') screen = <FeaturedScreen />;
+  else if (route === 'bestsellers' || route === 'featured') screen = <FeaturedScreen />;
   else if (route === 'leads') screen = <LeadsHost mod={leads} id={parts[1] ?? null} />;
   else if (toolMods[route]) screen = <ToolHost key={route} route={route} />;
   else if (route === 'history') screen = <HistoryScreen />;

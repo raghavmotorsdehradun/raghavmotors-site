@@ -5,11 +5,21 @@ import { Icon, Sheet, StatusChip, Thumb, plural } from '../ui';
 import { moveTo } from '../lib';
 import { PageHead, errText, useTitle } from './common';
 import { useLeaveGuard } from '../leave-guard';
+import BESTSELLERS from '../../lib/data/bestsellers.json';
+
+/** The home page shows at most this many (index.astro getBestsellers(12)). */
+const SHOWN = 12;
 
 export function FeaturedScreen() {
-  useTitle('Featured');
+  useTitle('Bestsellers');
   const { catalogue: cat, store, reload, toast } = useAdmin();
-  const saved = cat.featured;
+  // Nothing saved yet: start from the list the home page shows now (bestsellers.json), so the shop edits that.
+  const isDefault = cat.featured.length === 0;
+  const saved = useMemo(() => {
+    if (!isDefault) return cat.featured;
+    const bySlug = new Map(cat.products.map((p) => [p.slug, p]));
+    return BESTSELLERS.slugs.map((s) => bySlug.get(s)).filter((p): p is AdminProduct => !!p && p.status === 'published').slice(0, SHOWN).map((p) => p.id);
+  }, [cat.featured, cat.products, isDefault]);
   const [ids, setIds] = useState<string[]>(saved);
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -59,20 +69,21 @@ export function FeaturedScreen() {
 
   async function save() {
     setBusy(true);
-    try { await store.featured.set(ids); await reload(); toast('Featured saved. The home page shows it within a minute.'); }
+    try { await store.featured.set(ids); await reload(); toast('Bestsellers saved. The home page shows them within a minute.'); }
     catch (e) { toast(errText(e), 'error'); }
     finally { setBusy(false); }
   }
 
   return (
     <>
-      <PageHead title="Featured" sub="The products shown first on the home page, in this order." />
+      <PageHead title="Bestsellers" sub={`The "Our bestsellers" row on the home page, in this order.`} />
       <p class="a-intro">
         {ids.length === 0
-          ? 'Nothing is picked, so the home page chooses products by itself. Add some to take control.'
+          ? 'Nothing is picked, so the home page shows its own list. Add products to choose them yourself.'
           : ids.length < 4
             ? `The home page shows these ${ids.length} in a row. Add at least 4 so the row looks full.`
-            : `The home page shows these ${ids.length} in a row, left to right. Drag the handle or use the arrows to change the order.`}
+            : `The home page shows ${ids.length > SHOWN ? `the first ${SHOWN}` : `these ${ids.length}`} in a row, left to right. Drag the handle or use the arrows to change the order.`}
+        {isDefault && ids.length > 0 && ' This is the starting list. Change it and save to make it your own.'}
       </p>
 
       <ul class="a-fcards" role="list" ref={listRef} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
@@ -93,7 +104,7 @@ export function FeaturedScreen() {
               <span class="a-fcard-btns">
                 <button type="button" class="a-iconbtn is-sq" aria-label={`Move ${p.name} up`} disabled={i === 0} onClick={() => move(i, -1)}><Icon name="up" size={18} /></button>
                 <button type="button" class="a-iconbtn is-sq" aria-label={`Move ${p.name} down`} disabled={i === ids.length - 1} onClick={() => move(i, 1)}><Icon name="down" size={18} /></button>
-                <button type="button" class="a-iconbtn is-sq is-danger-text" aria-label={`Remove ${p.name} from featured`} onClick={() => setIds(ids.filter((x) => x !== id))}><Icon name="close" size={18} /></button>
+                <button type="button" class="a-iconbtn is-sq is-danger-text" aria-label={`Remove ${p.name} from bestsellers`} onClick={() => setIds(ids.filter((x) => x !== id))}><Icon name="close" size={18} /></button>
               </span>
             </li>
           );
@@ -108,7 +119,7 @@ export function FeaturedScreen() {
       <div class={'a-stickybar' + (dirty ? ' is-on' : '')} aria-hidden={!dirty}>
         <span class="a-stickybar-t">{dirty ? 'You have unsaved changes' : ''}</span>
         <button type="button" class="a-btn" disabled={busy || !dirty} onClick={() => setIds(saved)}>Discard</button>
-        <button type="button" class="a-btn is-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save featured'}</button>
+        <button type="button" class="a-btn is-primary" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : 'Save bestsellers'}</button>
       </div>
 
       {adding && <AddSheet taken={new Set(ids)} onClose={() => setAdding(false)} onPick={(p) => setIds((l) => [...l, p.id])} />}
@@ -131,7 +142,7 @@ function AddSheet({ taken, onClose, onPick }: { taken: Set<string>; onClose: () 
     return out;
   }, [q, cat.products, taken]);
   return (
-    <Sheet title="Add to featured" onClose={onClose} foot={<button type="button" class="a-btn is-primary" onClick={onClose}>Done{added.size ? ` (${added.size} added)` : ''}</button>}>
+    <Sheet title="Add to bestsellers" onClose={onClose} foot={<button type="button" class="a-btn is-primary" onClick={onClose}>Done{added.size ? ` (${added.size} added)` : ''}</button>}>
       <div class="a-search">
         <Icon name="search" size={20} />
         <input type="search" autoFocus autoComplete="off" autoCapitalize="none" spellcheck={false} placeholder="Search name, brand or part number" aria-label="Search published products" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />

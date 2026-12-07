@@ -38,7 +38,7 @@ import ServicePhoto from '../components/services/ServicePhoto.astro';
 import GuidesCarousel from '../components/articles/GuidesCarousel.astro';
 
 const data = getData();
-// Bestsellers: the catalogue thread's hand-picked list (getBestsellers) when the data layer has it, else the shop's Featured pick.
+// Bestsellers: the shop's own list from the admin (Bestsellers tab), else the hand-kept bestsellers.json; getFeatured where the data layer has neither.
 const ds = data as typeof data & { getBestsellers?: (limit?: number) => Promise<Awaited<ReturnType<typeof data.getFeatured>>> };
 const [settings, tree, featuredList] = await Promise.all([
   data.getSettings(),

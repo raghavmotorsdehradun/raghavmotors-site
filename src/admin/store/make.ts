@@ -301,7 +301,7 @@ export function makeStore(parts: {
         await persist.setFeatured(clean);
         s.rows.featured = clean;
         touch(s);
-        await persist.addHistory([{ entity: 'featured', entityId: 'featured', action: 'Reordered', label: 'Featured row' }]);
+        await persist.addHistory([{ entity: 'featured', entityId: 'featured', action: 'Reordered', label: 'Bestsellers row' }]);
       },
     },
 

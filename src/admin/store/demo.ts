@@ -22,8 +22,6 @@ function seed(base: BaseCatalogue): Rows {
   });
   const P = base.products;
   const pick = (i: number) => P[Math.min(i, P.length - 1)]!.id;
-  const withPhoto = P.filter((p) => p.photos.length > 0).map((p) => p.id);
-  const feat = (i: number) => withPhoto[i * 40] ?? pick(20 + i);
   const products: ProductRow[] = [
     { id: pick(3), isNew: false, status: 'hidden', doc: {}, slug: null, updatedAt: ago(0, 3), deletedAt: null },
     { id: pick(7), isNew: false, status: 'discontinued', doc: {}, slug: null, updatedAt: ago(1), deletedAt: null },
@@ -31,7 +29,7 @@ function seed(base: BaseCatalogue): Rows {
     { id: 'shop-0d3a11c2', isNew: true, status: 'published', doc: mk(1, 'Demo wiper blade set', { packLabel: 'Pair' }), slug: 'demo-wiper-blade-set', updatedAt: ago(0, 1), deletedAt: null },
     { id: 'shop-5be2f9a7', isNew: true, status: 'published', doc: mk(2, 'Demo cabin air filter'), slug: 'demo-cabin-air-filter', updatedAt: ago(3), deletedAt: ago(2) },
   ];
-  return { products, categories: [], brands: [], featured: [feat(0), feat(1), 'shop-0d3a11c2', feat(2)], stock: seedStock(base) };
+  return { products, categories: [], brands: [], featured: [], stock: seedStock(base) };
 }
 
 /** SAMPLE counts on a few catalogue products, some at or below their "running low" number. */
@@ -54,7 +52,7 @@ function demoHistory(): HistoryRow[] {
   return [
     { id: 3, at: ago(0, 1), by: 'you@demo', entity: 'product', entityId: 'shop-0d3a11c2', action: 'Added', label: 'Demo wiper blade set' },
     { id: 2, at: ago(0, 3), by: 'you@demo', entity: 'product', entityId: '', action: 'Hidden', label: 'Demo product' },
-    { id: 1, at: ago(2), by: 'you@demo', entity: 'featured', entityId: 'featured', action: 'Reordered', label: 'Featured row' },
+    { id: 1, at: ago(2), by: 'you@demo', entity: 'featured', entityId: 'featured', action: 'Reordered', label: 'Bestsellers row' },
   ];
 }
 

@@ -816,6 +816,16 @@ function createBaseSource(): DataSource {
       return out.map(summary);
     },
     async getBestsellers(limit = 12) {
+      // The shop's own Bestsellers list from the admin wins (garv, 7 Dec 2026), in its order, live products only;
+      // with none saved, the hand-kept list in bestsellers.json.
+      if (featuredIds.length) {
+        const picked: P[] = [];
+        for (const id of featuredIds) {
+          const p = liveOv.get(id) ?? (removed.has(id) ? undefined : BASE_BY_ID.get(id));
+          if (p && !picked.includes(p)) picked.push(p);
+        }
+        if (picked.length) return picked.slice(0, limit).map(summary);
+      }
       const out: P[] = [];
       for (const sl of BESTSELLERS.slugs) {
         const p = bySlug.get(sl);
