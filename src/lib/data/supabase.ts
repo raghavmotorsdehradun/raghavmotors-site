@@ -10,6 +10,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../database.types';
 import { SUPABASE_ANON_KEY, SUPABASE_URL, imageUrl } from '../config';
 import { carChoices, countCarParts, type CarPartCounts } from './types';
+import { asSiteTheme } from '../theme';
 import type {
   BrandRow,
   CarMakeRow,
@@ -36,8 +37,9 @@ interface FitEmbed {
 }
 type ListRow = ProductRow & { brands: { name: string } | null; product_images: ImgEmbed[]; product_fitments: FitEmbed[] };
 
-const SETTINGS_SELECT =
-  'shop_name, phone, phone_alt, whatsapp, address, map_url, hours_text, supply_note, instagram_url, facebook_url, google_profile_url, banner_title, banner_text, banner_image_path, banner_link, stock_label_in, stock_label_order, whatsapp_template';
+// '*' rather than a column list, so a column added later (site_theme, 20261208000100) never breaks this
+// read on a database that does not have it yet; id and updated_at are dropped in getSettings().
+const SETTINGS_SELECT = '*';
 const CATEGORY_SELECT = 'id, parent_id, name, slug, description, image_path, sort_order, is_visible';
 const LIST_SELECT =
   'id, code, name, slug, category_id, brand_id, part_number, stock, is_universal, is_featured, featured_order, updated_at, brands(name), product_images(path_thumb, path_full, width, height, sort_order, alt), product_fitments(year_from, year_to, note, model_id, car_makes(name, slug), car_models(name, slug))';
@@ -147,7 +149,8 @@ export function createSupabaseSource(): DataSource {
     mode: 'supabase',
     async getSettings() {
       const res = await db.from('shop_settings').select(SETTINGS_SELECT).eq('id', 1).single();
-      return must(res, 'shop_settings') as unknown as ShopSettings;
+      const { id: _id, updated_at: _u, ...row } = must(res, 'shop_settings') as unknown as ShopSettings & { id?: number; updated_at?: string };
+      return { ...row, site_theme: asSiteTheme(row.site_theme) };
     },
     async getCategoryTree(): Promise<CategoryNode[]> {
       const res = await db.from('categories').select(CATEGORY_SELECT).order('sort_order');

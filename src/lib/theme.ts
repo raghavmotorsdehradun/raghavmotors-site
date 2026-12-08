@@ -1,14 +1,23 @@
 /**
- * Site theme (dark default, light optional). The shop picks it in the admin (shop_settings.site_theme,
- * added by the admin stream); until that field exists it is read defensively here. A visitor's tab can be
- * switched for a preview with ?theme=light / ?theme=dark (components/ThemeHead.astro, sessionStorage).
- * Light tokens: src/styles/theme-light.css.
+ * Site theme (dark default, light optional). The shop picks it in the admin (More > Website look), stored
+ * in shop_settings.site_theme (migration 20261208000100). It reaches the pages as settings.site_theme in
+ * every data mode: the live catalogue source takes it from site_overlay().siteTheme (lib/data/catalogue.ts),
+ * the all-Supabase source reads the column, and without Supabase it is the sample settings' 'dark'.
+ * A visitor's tab can be switched for a preview with ?theme=light / ?theme=dark (components/ThemeHead.astro,
+ * sessionStorage). The admin follows the same setting (admin/theme.ts). Light tokens: src/styles/theme-light.css.
  */
-export type SiteTheme = 'dark' | 'light';
+import type { ShopSettings } from './data/types';
 
-/** The theme the shop chose; anything but 'light' (missing field included) is dark. */
-export function siteTheme(settings: object): SiteTheme {
-  return (settings as { site_theme?: unknown }).site_theme === 'light' ? 'light' : 'dark';
+export type SiteTheme = ShopSettings['site_theme'];
+
+/** Normalises any stored value: anything but 'light' (missing, null, a typo) is dark. */
+export function asSiteTheme(v: unknown): SiteTheme {
+  return v === 'light' ? 'light' : 'dark';
+}
+
+/** The theme the shop chose. */
+export function siteTheme(settings: Pick<ShopSettings, 'site_theme'>): SiteTheme {
+  return asSiteTheme(settings.site_theme);
 }
 
 /** Browser chrome colour per theme (meta theme-color): the header colour. */

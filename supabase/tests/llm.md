@@ -11,7 +11,7 @@ Assertions raise a NOTICE `TEST|ok|name` or `TEST|not ok|name`; notices survive 
 
 ## Gotchas and rules
 - A file that produces no assertions counts as a failure. A missing `seed.sql` is a failure.
-- Add one numbered file per new migration (numbers up to 33 used; 10, 17 skipped).
+- Add one numbered file per new migration (numbers up to 34 used; 10, 17 skipped).
 
 ## Subfolders
 - `sql/`: see sql/llm.md. `lib/`: see lib/llm.md. `seed/`: see seed/llm.md. `standin/`: see standin/llm.md.

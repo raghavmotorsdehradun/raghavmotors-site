@@ -17,6 +17,8 @@
  * D (leads) all code against it.
  */
 
+import type { SiteTheme } from '../theme';
+
 export type ShopStatus = 'published' | 'hidden' | 'discontinued';
 export type StockLabel = 'in_stock' | 'on_order';
 
@@ -97,6 +99,9 @@ export interface Overlay {
   brands: string[];
   /** Product ids for the home page's Featured row, in order. Empty = the site's automatic pick. */
   featured: string[];
+  /** The website look the shop chose (shop_settings.site_theme, added 8 Dec 2026). Optional: a database
+   *  without migration 20261208000100 leaves it out, and anything but 'light' means dark. */
+  siteTheme?: SiteTheme;
 }
 
 export const EMPTY_OVERLAY: Overlay = { version: '0', products: [], categories: [], brands: [], featured: [] };

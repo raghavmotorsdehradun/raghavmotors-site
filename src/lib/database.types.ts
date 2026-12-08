@@ -482,6 +482,8 @@ export type Database = {
           stock_label_order: string;
           /** Placeholders: {name} {code} {part_number} {car} {link} */
           whatsapp_template: string;
+          /** Website look: 'dark' (default) or 'light' (migration 20261208000100). Set in the admin, More > Website look. */
+          site_theme: 'dark' | 'light';
           updated_at: string;
         };
         Insert: {
@@ -504,6 +506,7 @@ export type Database = {
           stock_label_in?: string;
           stock_label_order?: string;
           whatsapp_template?: string;
+          site_theme?: 'dark' | 'light';
           updated_at?: string;
         };
         Update: {
@@ -527,6 +530,7 @@ export type Database = {
           stock_label_in?: string;
           stock_label_order?: string;
           whatsapp_template?: string;
+          site_theme?: 'dark' | 'light';
           updated_at?: string;
         };
         Relationships: [];

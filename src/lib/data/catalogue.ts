@@ -18,6 +18,7 @@ import { keySpecOf } from '../specs';
 import { getOverlay } from './overlay-fetch';
 import { buildRawProduct, type RawCatalogue, type RawCtx, type RawFit, type RawProduct } from './overlay-merge';
 import type { Overlay } from './overlay-types';
+import { asSiteTheme, type SiteTheme } from '../theme';
 import type {
   BrandRow,
   CarMakeRow,
@@ -600,6 +601,8 @@ export const CATALOGUE_SIZE = PRODUCTS.length;
  * are adjusted by the difference. Runs again only when the overlay's version changes. */
 let appliedVersion = '0';
 let featuredIds: string[] = [];
+/** The website look from the overlay (shop_settings.site_theme via site_overlay); the sample settings' value without Supabase. */
+let themeNow: SiteTheme = asSiteTheme(SAMPLE_SETTINGS.site_theme);
 /** Ids taken out of the base listing (hidden, discontinued, replaced, in a hidden category). */
 let removed = new Set<string>();
 /** Replacement and new products that are listed. */
@@ -726,6 +729,8 @@ function applyOverlay(ov: Overlay): void {
   CAR_CHOICES = carChoices(makesWithModels(), MODEL_PARTS);
 
   featuredIds = ov.featured;
+  // a database without the site_theme migration sends no siteTheme: dark
+  themeNow = asSiteTheme(ov.siteTheme);
   VOCAB = null;
   searchMemo.clear();
   autoFeatured.clear();
@@ -758,7 +763,7 @@ function createBaseSource(): DataSource {
     mode: 'sample',
     async getSettings() {
       const { id: _id, updated_at: _u, ...pub } = SAMPLE_SETTINGS as typeof SAMPLE_SETTINGS & { id?: number; updated_at?: string };
-      return pub;
+      return { ...pub, site_theme: themeNow };
     },
     async getCategoryTree(): Promise<CategoryNode[]> {
       return CATS.filter((c) => c.is_visible).map((c) => ({ ...c, children: SUBS.filter((s) => s.parent_id === c.id && s.is_visible).sort((a, b) => a.sort_order - b.sort_order) }));

@@ -12,7 +12,7 @@ select tests.throws('select * from public.shop_meta', '42501', 'anon cannot read
 select tests.throws($$insert into public.shop_products (id, is_new, status) values ('x1', false, 'hidden')$$, '42501', 'anon cannot write shop_products');
 select tests.throws($$insert into public.shop_featured (product_id, position) values ('x1', 1)$$, '42501', 'anon cannot write shop_featured');
 select tests.eq(tests.scalar('select public.site_overlay() ->> $$version$$'), '0', 'anon: site_overlay() works, version 0 when empty');
-select tests.eq(tests.scalar('select public.site_overlay()::text'), '{"brands": [], "version": "0", "featured": [], "products": [], "categories": []}', 'anon: empty overlay has the exact shape');
+select tests.eq(tests.scalar('select public.site_overlay()::text'), '{"brands": [], "version": "0", "featured": [], "products": [], "siteTheme": "dark", "categories": []}', 'anon: empty overlay has the exact shape');
 select tests.eq(tests.scalar('select public.get_site_version()'), '0', 'anon: get_site_version() is 0 when empty');
 select tests.throws('select public.purge_deleted_shop_products()', '42501', 'anon cannot purge');
 rollback;
