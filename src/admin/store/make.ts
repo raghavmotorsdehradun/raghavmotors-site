@@ -4,6 +4,7 @@
  */
 import type { BaseCatalogue } from '../../lib/data/overlay-merge';
 import type { CategoryChange, ProductDoc, ShopStatus } from '../../lib/data/overlay-types';
+import type { SiteTheme } from '../../lib/theme';
 import { AppError } from '../data/errors';
 import {
   binOf, catalogueOf, cleanInv, decode, invOf, planDocPatch, planCategoryCreate, planCategoryRemove, planCategoryUpdate, planReorder, planSave, planStatus, productForEdit, touch,
@@ -26,6 +27,9 @@ export interface Persist {
   putStock(row: StockRow): Promise<void>;
   addHistory(rows: NewHistory[]): Promise<void>;
   listHistory(page: number, size: number): Promise<{ rows: HistoryRow[]; hasMore: boolean }>;
+  /** shop_settings.site_theme */
+  getTheme(): Promise<SiteTheme>;
+  setTheme(theme: SiteTheme): Promise<void>;
 }
 
 export const HISTORY_PAGE = 50;
@@ -307,6 +311,15 @@ export function makeStore(parts: {
         s.rows.featured = clean;
         touch(s);
         await persist.addHistory([{ entity: 'featured', entityId: 'featured', action: 'Reordered', label: 'Bestsellers row' }]);
+      },
+    },
+
+    settings: {
+      getTheme: () => persist.getTheme(),
+      async setTheme(theme) {
+        if (theme !== 'dark' && theme !== 'light') throw new AppError('invalid', 'Pick Dark or Light.', '23514');
+        await persist.setTheme(theme);
+        await persist.addHistory([{ entity: 'settings', entityId: 'site_theme', action: 'Website look', label: theme === 'light' ? 'Light look' : 'Dark look' }]);
       },
     },
 

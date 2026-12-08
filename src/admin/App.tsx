@@ -14,6 +14,7 @@ import { FeaturedScreen } from './screens/Featured';
 import { HistoryScreen } from './screens/History';
 import { DeletedScreen } from './screens/Deleted';
 import { MoreScreen } from './screens/More';
+import { applyAdminTheme } from './theme';
 
 type Phase = 'boot' | 'offline' | 'login' | 'noadmin' | 'app';
 
@@ -122,6 +123,8 @@ export default function App() {
     try {
       const s = await getStore();
       setStore(s);
+      // the admin follows the website look (a public read, no login needed); on an error keep the remembered one
+      s.settings.getTheme().then(applyAdminTheme, () => {});
       const sess = await s.auth.session();
       if (!sess) return setPhase('login');
       setEmail(sess.email ?? '');

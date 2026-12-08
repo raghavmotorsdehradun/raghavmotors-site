@@ -5,7 +5,9 @@
  */
 import type { BaseCatalogue } from '../../lib/data/overlay-merge';
 import type { CategoryChange, ProductDoc } from '../../lib/data/overlay-types';
+import type { SiteTheme } from '../../lib/theme';
 import { AppError } from '../data/errors';
+import { rememberedTheme } from '../theme';
 import type { ProductRow, Rows, StockRow } from './core';
 import { makeStore, type NewHistory, type Persist } from './make';
 import type { AdminStore, HistoryRow } from './types';
@@ -58,6 +60,8 @@ function demoHistory(): HistoryRow[] {
 
 export function createDemoStore(): AdminStore {
   let rows: Rows | null = null;
+  // starts from the look this browser last showed, so a demo reload does not flash back to dark
+  let theme: SiteTheme = rememberedTheme();
   let history = demoHistory();
   let nextId = 100;
   const objectUrls = new Set<string>();
@@ -101,6 +105,8 @@ export function createDemoStore(): AdminStore {
       const from = page * size;
       return { rows: history.slice(from, from + size), hasMore: history.length > from + size };
     },
+    async getTheme() { return theme; },
+    async setTheme(t) { await wait(); theme = t; },
   };
 
   return makeStore({

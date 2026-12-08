@@ -46,7 +46,7 @@ button.pe-status { background: none; font-family: inherit; min-height: 36px; cur
 .pe-count { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .pe-count.is-over { color: var(--danger); }
 .pe input[type=text], .pe input[type=search], .pe input:not([type]), .pe textarea, .pe-pickbtn {
-  width: 100%; min-height: 48px; border: 1px solid var(--line-input); border-radius: 0; background: var(--surface-2); color: var(--text);
+  width: 100%; min-height: 48px; border: 1px solid var(--line-input); border-radius: var(--radius); background: var(--surface-2); color: var(--text);
   padding: 0 12px; font: inherit; font-size: 16px; box-shadow: var(--shadow-inset); -webkit-appearance: none; appearance: none;
 }
 .pe textarea { padding: 12px; min-height: 104px; line-height: 1.4; resize: vertical; }
@@ -62,10 +62,10 @@ button.pe-status { background: none; font-family: inherit; min-height: 36px; cur
 .pe-preview.is-long strong { color: var(--danger); }
 
 /* buttons */
-.pe-btn { min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-input); background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; border-radius: 0; }
+.pe-btn { min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-input); background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; border-radius: var(--radius-btn); }
 .pe-btn:hover { background: var(--surface-3); }
-.pe-btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.pe-btn.is-primary:hover { background: var(--accent); box-shadow: var(--glow-lime-hover); }
+.pe-btn.is-primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); font-weight: 600; }
+.pe-btn.is-primary:hover { background: var(--accent-fill); box-shadow: var(--glow-lime-hover); }
 .pe-btn.is-big { min-height: 52px; font-size: 16px; }
 .pe-btn.is-sm { min-height: 48px; padding: 0 14px; }
 .pe-btn.is-danger { border-color: var(--danger); color: var(--danger); }
@@ -83,13 +83,13 @@ button.pe-status { background: none; font-family: inherit; min-height: 36px; cur
 .pe-seg { display: grid; border: 1px solid var(--line-input); }
 .pe-seg button { min-height: 48px; border: 0; background: var(--surface-2); color: var(--text-2); font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; cursor: pointer; }
 .pe-seg button + button { border-left: 1px solid var(--line-input); }
-.pe-seg button.is-on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.pe-seg button.is-on { background: var(--accent-fill); color: var(--accent-ink); font-weight: 600; }
 .pe-switchrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; }
 .pe-switchrow-l { font-size: 16px; }
 .pe-switch { width: 52px; height: 30px; border: 1px solid var(--line-input); padding: 0; background: var(--surface-3); position: relative; flex-shrink: 0; cursor: pointer; border-radius: 0; }
 .pe-switch::after { content: ''; position: absolute; inset: -9px -4px; }
 .pe-switch span { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; background: var(--text-2); transition: transform 0.15s ease-out; }
-.pe-switch.is-on { background: var(--accent); border-color: var(--accent); }
+.pe-switch.is-on { background: var(--accent-fill); border-color: var(--accent-fill); }
 .pe-switch.is-on span { transform: translateX(22px); background: var(--accent-ink); }
 
 /* chips and quick-add */
@@ -98,7 +98,7 @@ button.pe-status { background: none; font-family: inherit; min-height: 36px; cur
 .pe-chip { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 10px; min-height: 36px; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 14px; font-family: var(--font-mono); }
 .pe-chip button { width: 32px; height: 32px; border: 0; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .pe-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.pe-qchip { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); font-size: 14px; cursor: pointer; border-radius: 0; }
+.pe-qchip { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); font-size: 14px; cursor: pointer; border-radius: var(--radius-btn); }
 .pe-qchip:hover, .pe-qchip.is-on { border-color: var(--accent); color: var(--accent); }
 .pe-quick.is-values .pe-qchip { min-height: 36px; font-size: 13px; }
 
@@ -197,7 +197,7 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; cursor: grabbin
 .pe-pickrow-main small { font-size: 12px; color: var(--text-muted); }
 .pe-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--line-strong); padding: 2px 6px; white-space: nowrap; }
 .pe-box { width: 22px; height: 22px; border: 1.5px solid var(--line-input); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.pe-box.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pe-box.is-on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
 
 @media (min-width: 900px) {
   .pe-form { gap: 16px; padding-top: 24px; }

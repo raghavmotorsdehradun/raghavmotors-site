@@ -7,8 +7,9 @@
  * Shapes of products, categories and the overlay: src/lib/data/overlay-types.ts.
  */
 import type { CategoryChange, ProductChange, ProductDoc, ProductPhoto, ShopStatus } from '../../lib/data/overlay-types';
+import type { SiteTheme } from '../../lib/theme';
 
-export type { CategoryChange, ProductChange, ProductDoc, ProductPhoto, ShopStatus };
+export type { CategoryChange, ProductChange, ProductDoc, ProductPhoto, ShopStatus, SiteTheme };
 
 /** One row of the Products list: base merged with the overlay, every status. */
 export interface AdminProduct {
@@ -163,6 +164,14 @@ export interface AdminStore {
 
   featured: {
     set(ids: string[]): Promise<void>;
+  };
+
+  /** Shop-wide settings (shop_settings, one row). */
+  settings: {
+    /** The website look, dark or light (shop_settings.site_theme). The admin follows it too. */
+    getTheme(): Promise<SiteTheme>;
+    /** Saves the look; the public site shows it within about a minute. History: "Website look". */
+    setTheme(theme: SiteTheme): Promise<void>;
   };
 
   history: {

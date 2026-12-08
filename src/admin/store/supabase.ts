@@ -6,8 +6,10 @@
  *   shop_brands(name)    shop_featured(position, product_id)
  *   shop_history(id, at, by_name, entity, entity_id, action, label)    admin_users(user_id)
  *   shop_stock(product_id, shelf, qty, low_at, cost_price, sell_price, updated_at, updated_by)   (private; migration 20261203000100)
+ *   shop_settings(id = 1, site_theme 'dark' | 'light')   (column from migration 20261208000100)
  */
 import type { CategoryChange } from '../../lib/data/overlay-types';
+import { asSiteTheme } from '../../lib/theme';
 import { AppError, MSG, run, toAppError } from '../data/errors';
 import { put, remove, bucketPath, sitePath } from '../photos/storage';
 import { getClient, type Client } from './client';
@@ -16,6 +18,9 @@ import { makeStore, type Persist } from './make';
 import type { AdminStore, HistoryRow } from './types';
 
 const PAGE = 1000;
+
+/** shop_settings.site_theme does not exist yet (migration 20261208000100 not applied): 42703 from Postgres, PGRST204 from PostgREST's schema cache. */
+const missingColumn = (e: { code?: string; message?: string }) => e.code === '42703' || e.code === 'PGRST204' || /site_theme/.test(e.message ?? '');
 
 async function all<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
   const out: T[] = [];
@@ -228,6 +233,25 @@ function persistFor(sb: Client): Persist {
       const by_name = await who();
       // History is a convenience: a failure here must never undo or block the change itself.
       try { await sb.from('shop_history').insert(rows.map((r) => ({ by_name, entity: r.entity, entity_id: r.entityId, action: r.action, label: r.label }))); } catch { /* ignore */ }
+    },
+    async getTheme() {
+      // Readable by everyone. Before migration 20261208000100 the column is missing: treat as dark.
+      const { data, error } = await sb.from('shop_settings').select('site_theme').eq('id', 1).maybeSingle();
+      if (error) {
+        if (missingColumn(error)) return 'dark';
+        throw toAppError(error);
+      }
+      return asSiteTheme((data as { site_theme?: unknown } | null)?.site_theme);
+    },
+    async setTheme(theme) {
+      const { data, error } = await sb.from('shop_settings').update({ site_theme: theme }).eq('id', 1).select('site_theme');
+      if (error) {
+        if (missingColumn(error)) {
+          throw new AppError('other', 'The website look cannot be saved yet: the database needs a small update first. Ask the person who set up the site.', '42703');
+        }
+        throw toAppError(error);
+      }
+      mustChange(data);
     },
     async listHistory(page, size) {
       const from = page * size;

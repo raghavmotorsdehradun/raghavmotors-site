@@ -15,9 +15,9 @@ One file per admin screen, mounted by `admin/App.tsx` from the hash route. Each 
 - `PhotoQueue.tsx`: `PhotoQueueScreen`, `buildQueue`, `photoQueueCount`. Products without own photo, most asked first; take or pick a photo, prepare it with `photos/pipeline.ts`, upload as cover.
 - `Replies.tsx`: `RepliesScreen` saved WhatsApp replies with `{name}` and `{part}` placeholders.
 - `LowStock.tsx`: `LowStockScreen`, `lowStockCount(cat)` products at or below their "running low at" number.
-- `History.tsx`: `HistoryScreen`, paged change log. `Deleted.tsx`: `DeletedScreen`, recently deleted (30 days) with restore. `More.tsx`: `MoreScreen`, menu of the rest plus sign out.
+- `History.tsx`: `HistoryScreen`, paged change log. `Deleted.tsx`: `DeletedScreen`, recently deleted (30 days) with restore. `More.tsx`: `MoreScreen`: "Website look" (Dark / Light `Segmented`, saves on tap through `store.settings.setTheme`, toast, applies the look to the admin; "Preview first" links open `/?theme=dark|light` on the public site, sent to the main domain when the admin runs on `admin.<domain>`), then the menu of the rest plus sign out.
 - `common.tsx`: `PageHead`, `readQuery`, `writeQuery`, `errText`, `useTitle`.
-- `leads.css`, `extra.css`: styles for Leads and for follow-ups, replies, most asked and the photo queue. Tokens only (`src/styles/tokens.css`). WhatsApp green only on WhatsApp actions.
+- `leads.css`, `extra.css`: styles for Leads and for follow-ups, replies, most asked and the photo queue. Tokens only (`src/styles/tokens.css`). WhatsApp green only on WhatsApp actions. Light overrides for these files live in the LIGHT ADMIN block of `src/styles/admin.css`.
 
 ## How it fits together
 `App.tsx` loads `ProductEditor`, `Leads`, `LowStock`, `Asked`, `Sources`, `PhotoQueue` and `Replies` lazily. The other screens are imported directly. Screens never call Supabase themselves except through `store` and `data/enquiries-api.ts`.
