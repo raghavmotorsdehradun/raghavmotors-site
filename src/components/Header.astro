@@ -313,6 +313,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   .wordmark { --lg-h: 40px; --car-w: calc(var(--lg-h) * 321.50 / 83.73); overflow: hidden; margin-left: -2px; padding-left: 2px; }
   /* 320 to 359: the whole lockup (car shown) must fit beside search and menu */
   /* phones: the lockup steps down so it fits beside search, location and menu */
+  :global(html[data-theme='light']) .wordmark { --car-w: calc(var(--lg-h) * 312.29 / 82.63); }
   @media (max-width: 429px) { .wordmark { --lg-h: 36px; } }
   @media (max-width: 399px) { .wordmark { --lg-h: 34px; } }
   @media (max-width: 359px) { .wordmark { --lg-h: 28px; } }
