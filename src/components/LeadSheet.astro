@@ -71,6 +71,9 @@ import Icon from './Icon.astro';
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
   :global(html[data-theme='light']) .lead-back { background: rgba(24, 23, 20, 0.42); }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  @media (max-width: 767px) { :global(html[data-theme='light']) .lead-panel { border-radius: 20px 20px 0 0; } }
+  @media (min-width: 768px) { :global(html[data-theme='light']) .lead-panel { border-radius: var(--radius-card); } }
 </style>
 
 <script>import '../scripts/lead-sheet';</script>

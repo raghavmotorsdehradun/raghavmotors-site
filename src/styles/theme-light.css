@@ -133,7 +133,8 @@ html[data-theme='light'] .ink-panel .link-arrow { border-bottom-color: var(--acc
 /* ---- highlighted words: lime marker behind black ink (never lime text on white) ---- */
 html[data-theme='light'] .hl {
   color: var(--accent-ink);
-  background: linear-gradient(180deg, transparent 0.1em, var(--accent-fill) 0.1em, var(--accent-fill) calc(100% - 0.02em), transparent calc(100% - 0.02em));
+  /* a band behind the capitals only (not the whole font box), so a wrapped second line never paints over the first */
+  background: linear-gradient(180deg, transparent 0.3em, var(--accent-fill) 0.3em, var(--accent-fill) calc(100% - 0.16em), transparent calc(100% - 0.16em));
   padding-inline: 0.12em; margin-inline: -0.04em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
@@ -147,3 +148,7 @@ html[data-theme='light'] :is(.search-dialog, .cardlg, .sheet, .ag-search, dialog
 
 /* ---- brand logos with a light twin (src/content/brands.ts brandLogoLight): one shows per theme ---- */
 html:not([data-theme='light']) .bl-l, html[data-theme='light'] .bl-d { display: none !important; }
+
+/* ---- chip rows (catalogue Chips, delivery / service / battery link chips, fitment chips): pills ---- */
+html[data-theme='light'] .chips .chip { border-radius: var(--radius-btn); background-color: var(--surface-1); }
+html[data-theme='light'] .chips .chip.on, html[data-theme='light'] .chips .chip.on:hover { background: var(--text); border-color: var(--text); color: #ffffff; box-shadow: none; }

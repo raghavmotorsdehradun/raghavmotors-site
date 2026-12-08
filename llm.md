@@ -14,7 +14,7 @@ Shop facts (phones, address, hours, links) live in one file: `src/content/shop.t
 - Never invent facts, ratings or reviews. Real ratings: Google 4.9 from 453, Justdial 5.0 from 729 (`src/content/reviews.ts`). Not a Hyundai authorised retailer.
 - Phones shown as plain 10 digits (9719191710, 7536013474; 9368646889 calls only). English only.
 - Every product leads to "Ask on WhatsApp" (prefilled with name, part number, link) or a call. Forms stay bare: no helper lines, no notices. No privacy page, no analytics, no tickers with pause buttons.
-- Design: dark theme, black with a lime accent, Saira font (self-hosted in `public/fonts/`). WhatsApp green only on WhatsApp actions. All motion uses transform/opacity and respects `prefers-reduced-motion`.
+- Design: dark theme by default, black with a lime accent, Saira font (self-hosted in `public/fonts/`); an optional light theme (`<html data-theme="light">`, tokens in `src/styles/theme-light.css`, chosen by `settings.site_theme` or previewed per tab with `?theme=light`). On light, lime is only a fill behind black ink and lime-coloured text is olive. WhatsApp green only on WhatsApp actions. All motion uses transform/opacity and respects `prefers-reduced-motion`.
 - Free tiers only (Cloudflare Workers free, Supabase free). Keep per-request CPU tiny (10 ms limit).
 
 ## Architecture in one picture
@@ -77,7 +77,7 @@ Env vars (names only, see `.env.example`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABA
 - Change site copy: the page in `src/pages/` or its component; SEO copy in `src/content/seo-copy.ts`; service copy in `src/content/service-copy.ts`.
 - Add or fix products in bulk: run the `catalogue/` pipeline (extract, `harness run`, `unify.build`, `imagepipe`, `unify.export_site`), never edit `catalogue.gen.json` by hand. Single edits: the admin panel (stored as an overlay in Supabase, no deploy needed).
 - Add a page: a new `.astro` file in `src/pages/` using `layouts/Base.astro`, add its URL to `src/lib/routes.ts`, and to the sitemap in `src/lib/seo/sitemap.ts` if it should be indexed.
-- Change colours, spacing, fonts or shadows: only `src/styles/tokens.css`.
+- Change colours, spacing, fonts or shadows: only `src/styles/tokens.css` (dark) and `src/styles/theme-light.css` (light, same token names). A new hard-coded colour in a component needs a light override next to it (`:global(html[data-theme='light']) .x { ... }`).
 - Add a car guide: a Markdown file in `src/content/articles/` that passes the schema in `src/content.config.ts` (the build fails otherwise).
 - Change caching: `src/middleware.ts` and `src/lib/cache/version.ts`. Change security headers: `src/lib/security/headers.ts` and `public/_headers` together.
 

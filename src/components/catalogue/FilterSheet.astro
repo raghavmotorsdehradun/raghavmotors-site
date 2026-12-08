@@ -96,4 +96,7 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
   :global(html[data-theme='light']:not(.js)) .sheet:target { box-shadow: 0 0 0 100vmax rgba(24, 23, 20, 0.42); }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .show { border-radius: var(--radius-btn); }
+  :global(html[data-theme='light']) .sheet { border-radius: 20px 20px 0 0; }
 </style>

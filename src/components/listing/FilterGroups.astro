@@ -192,4 +192,7 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
   .more > summary::-webkit-details-marker { display: none; }
   .more[open] > summary { display: none; }
   @media (hover: hover) { .more > summary:hover { color: var(--text); text-decoration-color: var(--accent); } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) select, :global(html[data-theme='light']) input[type='text'] { border-radius: var(--radius); }
+  :global(html[data-theme='light']) select { background-image: var(--select-arrow); background-size: 18px; }
 </style>
