@@ -12,9 +12,10 @@ Sections of the home page (`src/pages/index.astro`) plus the geometry used by th
 - `FindByCar.astro`: "Shop by car brand" shelf with Make/Model/Show parts form (`data-fbc-*`, `data-find-car`). Loads `scripts/find-by-car.ts`. Uses `content/make-logos.ts`. Used by: pages/index.
 - `BrandsTrust.astro`: "Brands we trust" logo tiles from `content/brands.ts`; tile links to a brand page when the catalogue has one. Used by: pages/index.
 - `Instagram.astro`: shelf of reel cover frames from `content/instagram.ts`. Props: `settings`. Self-hosted covers, no embed. Used by: pages/index.
-- `GoogleReviews.astro`: Google reviews band with a looping ticker. Props: `variant?: 'band'|'compact'`, `large?`. Data from `content/reviews.ts`. Loads `scripts/reviews-row.ts`. Used by: pages/index, pages/contact.
+- `GoogleReviews.astro` (heading "What our customers say about us", 8 Dec 2026): Google reviews band with a looping ticker. Props: `variant?: 'band'|'compact'`, `large?`. Data from `content/reviews.ts`. Loads `scripts/reviews-row.ts`. Used by: pages/index, pages/contact.
 - `LuxuryBand.astro`: "luxury car parts on order" band. Props: `settings`. Used by: pages/index.
-- `TrustStrip.astro`: four plain facts in one ruled strip. Used by: pages/index, pages/part/[slug].
+- `TrustStrip.astro`: four plain facts in one ruled strip. Used by: pages/part/[slug] (no longer the home page).
+- `WhyUs.astro`: "Why Raghav Motors?" highlighted section (8 Dec 2026), replaces TrustStrip on the home page: same four facts, last card carries the real Google and Justdial ratings from `content/reviews.ts`. Light: full lime band, white rounded cards, black last card. Dark: raised band with faint lime light, lime-edged cards, lime icons (no large lime fills). Global styles prefixed `.why`. Reveal via `data-reveal data-stagger` / `rv-kid`. Used by: pages/index.
 - `CategoryArt.astro`: category drawing from `public/cat-art/` via `src/lib/category-art.ts`. Props: `slug`, `parent?`, `size=96`, `class?`. Used by: ArticlesHeader, catalogue/PickGrid, pages/index, articles pages.
 
 ## Gotchas and rules

@@ -41,7 +41,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     {large ? (
       <div class="wrap lh">
         <div class="lh-top">
-          <h2 id="h-grv" class="grv-title t-section">Reviews</h2>
+          <h2 id="h-grv" class="grv-title t-section">What our customers say about us</h2>
           <a class="link-arrow lh-write" href={writeReview.google} target="_blank" rel="noopener">Write a review <Icon name="arrow-up-right" size={18} /></a>
         </div>
         <span class="sr-only">{ratingLine}</span>
@@ -64,7 +64,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       </div>
     ) : (
       <div class="wrap grv-head">
-      <h2 id="h-grv" class:list={['grv-title', large && 't-section']}>Reviews</h2>
+      <h2 id="h-grv" class:list={['grv-title', large && 't-section']}>What our customers say about us</h2>
       <span class="sr-only">{ratingLine}</span>
       <div class="grv-scores">
         {scores.map((sc) => (

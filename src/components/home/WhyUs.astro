@@ -1,0 +1,104 @@
+---
+/**
+ * HOME: "Why Raghav Motors?" highlighted section (owner, 8 Dec 2026), replaces the quiet TrustStrip on the home page
+ * (TrustStrip stays for the part page). Four facts only from CLAUDE.md (28 Nov 2026): genuine and branded parts
+ * from budget to premium, delivery in Dehradun and beyond, help 24x7, a third-generation family shop. The last
+ * card carries the real ratings from content/reviews.ts. No made-up numbers.
+ * Light: full lime band (--accent-fill) with black ink, white cards, last card black. Dark: a raised panel band
+ * with the faint lime light, raised cards with a lime hairline edge, lime icons (no large lime fills on dark).
+ * Motion: data-reveal / data-stagger / rv-kid (opacity + translate only, handled by reveal.ts).
+ */
+import { googleRating, justdial } from '../../content/reviews';
+
+const items = [
+  { k: 'genuine', t: 'Genuine and branded parts', d: 'From budget to premium, for most cars.' },
+  { k: 'delivery', t: 'Delivered to you', d: 'Dehradun, Mussoorie, Haridwar and more.' },
+  { k: 'help', t: 'Help 24x7', d: 'On call or WhatsApp, day or night.' },
+  { k: 'family', t: 'Three generations', d: 'A family shop on Rajpur Road.' },
+];
+---
+<section class="why" aria-labelledby="h-why">
+  <div class="wrap why-in" data-reveal data-stagger>
+    <div class="why-head rv-kid">
+      <h2 id="h-why" class="t-section why-title">Why Raghav <span class="accent">Motors?</span></h2>
+      <p class="why-lede">Genuine and branded parts, from budget to premium, and help at any hour.</p>
+    </div>
+    <ul class="why-list" role="list">
+      {items.map((x) => (
+        <li class:list={['why-card rv-kid', x.k === 'family' && 'is-dark']}>
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              {x.k === 'genuine' && <><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z" /><path d="M8.8 12.2l2.2 2.2 4.4-4.6" /></>}
+              {x.k === 'delivery' && <><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></>}
+              {x.k === 'help' && <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>}
+              {x.k === 'family' && <><path d="M4 20V10l8-6 8 6v10" /><path d="M9.5 20v-6h5v6" /></>}
+            </svg>
+          </span>
+          {x.k === 'family' && (
+            <p class="why-rate"><span class="why-num">{googleRating.rating}</span><span class="why-star" aria-hidden="true">&#9733;</span></p>
+          )}
+          <h3 class="why-t">{x.t}</h3>
+          <p class="why-d">{x.d}</p>
+          {x.k === 'family' && (
+            <p class="why-d why-src">{googleRating.count} Google reviews, {justdial.count} Justdial ratings.</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .why { margin-top: var(--section-gap); padding-block: 48px; background: var(--lit), var(--grad-band);
+    border-top: 1px solid var(--accent-line); border-bottom: var(--rule); }
+  .why .why-in { display: flex; flex-direction: column; gap: 28px; }
+  .why .why-title { margin: 0; font-size: calc(var(--t-section) * 1.35); color: var(--text); }
+  .why .why-title .accent { color: var(--accent); }
+  .why .why-lede { margin: 14px 0 0; max-width: 34ch; font-size: var(--t-lede); line-height: 1.45; color: var(--text-2); }
+  .why .why-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .why .why-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 22px 20px 24px;
+    border: 1px solid transparent; border-radius: var(--radius-card);
+    background: linear-gradient(180deg, #222226, #19191c) padding-box,
+      linear-gradient(150deg, rgba(212, 245, 66, 0.5), rgba(242, 240, 235, 0.14) 40%, rgba(242, 240, 235, 0.04) 70%, rgba(212, 245, 66, 0.2)) border-box;
+    box-shadow: var(--shadow-1); }
+  .why .why-ico { width: 44px; height: 44px; margin-bottom: 14px; display: grid; place-items: center;
+    border: 1px solid var(--accent-line); background: var(--tint-lime); color: var(--accent); border-radius: var(--radius); }
+  .why .why-t { margin: 0; font-size: 20px; font-weight: 600; font-stretch: 88%; line-height: 1.2; color: var(--text); }
+  .why .why-d { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+  .why .why-src { margin-top: 6px; font-size: 14px; color: var(--text-muted); }
+  .why .why-rate { margin: 0 0 4px; display: flex; align-items: baseline; gap: 6px; line-height: 1; }
+  .why .why-num { font-size: 52px; font-weight: 700; font-stretch: 75%; letter-spacing: -0.5px; color: var(--accent); }
+  .why .why-star { font-size: 30px; color: #fbbc04; }
+  .why .why-card.is-dark { box-shadow: var(--glow-lime), var(--shadow-1); }
+  /* the rating card sits first in reading order of its icon; keep the number above the title */
+  .why .why-card.is-dark .why-ico { margin-bottom: 10px; }
+  @media (min-width: 640px) {
+    .why .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .why { padding-block: 88px; }
+    .why .why-in { display: grid; grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr); align-items: center; gap: 48px; }
+    .why .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1280px) {
+    .why .why-in { grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.72fr); }
+    .why .why-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .why .why-card { min-height: 230px; }
+  }
+
+  /* ---- light theme: full lime band, black ink, white rounded cards, last card black ---- */
+  html[data-theme='light'] .why { background: var(--accent-fill); border-color: transparent; --accent: #0b0b0c; }
+  html[data-theme='light'] .why .why-title, html[data-theme='light'] .why .why-lede { color: #0b0b0c; }
+  html[data-theme='light'] .why .why-title .accent { color: #0b0b0c; }
+  html[data-theme='light'] .why .why-lede { color: #1c1d10; }
+  html[data-theme='light'] .why .why-card { background: #fff; border-color: transparent; box-shadow: 0 14px 28px -18px rgba(28, 26, 20, 0.45); }
+  html[data-theme='light'] .why .why-ico { background: #0b0b0c; border-color: #0b0b0c; color: var(--accent-fill); }
+  html[data-theme='light'] .why .why-t { color: #0b0b0c; }
+  html[data-theme='light'] .why .why-d { color: #3b3a36; }
+  html[data-theme='light'] .why .why-card.is-dark { background: #0b0b0c; box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.7); }
+  html[data-theme='light'] .why .is-dark .why-ico { background: var(--accent-fill); color: #0b0b0c; border-color: var(--accent-fill); }
+  html[data-theme='light'] .why .is-dark .why-t, html[data-theme='light'] .why .is-dark .why-num { color: #fff; }
+  html[data-theme='light'] .why .is-dark .why-d { color: #d9d7d0; }
+  html[data-theme='light'] .why .is-dark .why-src { color: #b4b1a9; }
+  html[data-theme='light'] .why .is-dark .why-num { color: var(--accent-fill); }
+</style>
