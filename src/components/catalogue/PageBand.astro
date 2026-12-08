@@ -1,7 +1,7 @@
 ---
 /**
  * Dark spotlight band for catalogue pages: breadcrumbs, name, one line of text, and an optional
- * picture filling the right side: the whole part (a category drawing or photo) standing in a wide pool of
+ * picture filling the right side: the whole part (a category photo) standing in a wide pool of
  * light on a faint lime floor line, never cropped. Pass several pictures (art={[...]}) for a group of
  * parts, as on All categories: up to five, the first one largest and in front.
  * Motion: the part slides in from the right on arrival (transform/opacity), then drifts slowly
@@ -38,7 +38,7 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   {arts.length > 0 && (
     <div class:list={['stage', { group }]} aria-hidden="true">
       {arts.map((src, i) => (
-        <img class:list={['art', `a${i + 1}`]} src={src} alt="" width="200" height="200" decoding="async"
+        <img class:list={['art', `a${i + 1}`]} src={src} srcset={src.endsWith('-400.webp') ? `${src} 400w, ${src.replace('-400.webp', '-800.webp')} 800w` : undefined} sizes="160px" alt="" width="400" height="400" decoding="async"
           fetchpriority={i === 0 ? 'high' : undefined} data-parallax={group ? (0.05 + i * 0.025).toFixed(3) : '0.08'} />
       ))}
     </div>
@@ -75,8 +75,10 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   .band:not(.has-art) .text { max-width: 34em; }
   /* the part's stage: a wide warm pool of light with a lime floor line, so the drawing reads as lit, not pasted */
   /* level with the heading block: centred on the band's height, which the heading sets (no extra height for the picture) */
-  .has-art .inner { min-height: 0; padding-bottom: 28px; }
-  .stage { position: absolute; right: var(--gutter, 16px); top: 50%; margin-top: 6px; transform: translateY(-50%); width: 112px; height: 112px; pointer-events: none; }
+  /* the photo is a square plate (never clipped by the band), so the band is at least as tall as the plate plus air */
+  .has-art .inner { min-height: 136px; padding-bottom: 28px; }
+  .has-group .inner { min-height: 132px; }
+  .stage { position: absolute; right: var(--gutter, 16px); top: 50%; margin-top: 0; transform: translateY(-50%); width: 96px; height: 96px; pointer-events: none; }
   .stage::before {
     content: ''; position: absolute; inset: -8% -14% -4%;
     background:
@@ -89,6 +91,8 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   }
   .art {
     position: relative; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain;
+    border-radius: var(--cat-r); background: var(--cat-plate); filter: brightness(var(--cat-dim));
+    box-shadow: 0 0 0 1px rgba(212, 245, 66, 0.16), 0 16px 26px -14px rgba(0, 0, 0, 0.9);
     animation: art-in 0.9s var(--ease-expo) 80ms backwards;
   }
   @keyframes art-in { from { transform: translateX(40px); opacity: 0; } }
@@ -96,20 +100,20 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
   /* a group of parts: the hero in front and centre, the others behind and to the sides */
   .stage.group { width: 156px; }
   .group .art { position: absolute; width: auto; height: auto; }
-  .group .a1 { left: 22%; bottom: 0; width: 58%; z-index: 3; }
-  .group .a2 { left: -4%; bottom: 4%; width: 42%; z-index: 2; animation-delay: 160ms; }
-  .group .a3 { right: -4%; bottom: 4%; width: 42%; z-index: 2; animation-delay: 220ms; }
+  .group .a1 { left: 22%; bottom: 0; width: 56%; z-index: 3; }
+  .group .a2 { left: 0; bottom: 6%; width: 38%; z-index: 2; animation-delay: 160ms; }
+  .group .a3 { right: 0; bottom: 6%; width: 38%; z-index: 2; animation-delay: 220ms; }
   .group .a4, .group .a5 { display: none; }
   @media (min-width: 768px) {
-    .group .a1 { left: 28%; width: 44%; }
-    .group .a2 { left: 4%; width: 32%; bottom: 2%; }
-    .group .a3 { right: 4%; width: 32%; bottom: 2%; }
-    .group .a4 { display: block; left: -6%; top: 2%; width: 30%; z-index: 1; opacity: .85; animation-delay: 280ms; }
-    .group .a5 { display: block; right: -6%; top: 2%; width: 30%; z-index: 1; opacity: .85; animation-delay: 340ms; }
+    .group .a1 { left: 30%; width: 40%; }
+    .group .a2 { left: 8%; width: 28%; bottom: 8%; }
+    .group .a3 { right: 8%; width: 28%; bottom: 8%; }
+    .group .a4 { display: block; left: -2%; top: 4%; width: 22%; z-index: 1; opacity: .85; animation-delay: 280ms; }
+    .group .a5 { display: block; right: -2%; top: 4%; width: 22%; z-index: 1; opacity: .85; animation-delay: 340ms; }
   }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
   /* small phones: a bit smaller so the name stays clear of it */
-  @media (max-width: 379.98px) { .stage { width: 100px; height: 100px; right: 8px; } .stage.group { width: 140px; } }
+  @media (max-width: 379.98px) { .stage { width: 88px; height: 88px; right: 8px; } .stage.group { width: 140px; } }
   /* phones: a one-word title (ALL CATEGORIES) must never break inside the word; the group of parts
      narrows instead (UI review 3 Dec 2026) */
   @media (max-width: 767.98px) {
@@ -179,8 +183,8 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
     h1, .has-art h1 { max-width: 60%; }
     .has-group h1 { max-width: calc(100% - 380px); }
     .text { font-size: 17px; max-width: 420px; }
-    .has-art .inner { min-height: 0; padding-bottom: 34px; }
-    .stage { width: 148px; height: 148px; right: 6%; margin-top: 4px; }
+    .has-art .inner { min-height: 176px; padding-bottom: 34px; }
+    .stage { width: 128px; height: 128px; right: 6%; }
     .stage.group { width: 340px; height: 148px; right: 4%; }
   }
   @media (min-width: 1200px) {
@@ -188,8 +192,8 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
     .inner { min-height: 220px; }
     h1, .has-art h1 { max-width: 56%; }
     .has-group h1 { max-width: calc(100% - 480px); }
-    .has-art .inner { min-height: 0; }
-    .stage { width: 160px; height: 160px; right: 9%; }
+    .has-art .inner { min-height: 188px; }
+    .stage { width: 140px; height: 140px; right: 9%; }
     .stage.group { width: 400px; height: 160px; right: 6%; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
@@ -197,6 +201,7 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
     background: radial-gradient(70% 120% at 86% -10%, rgba(212, 245, 66, 0.2), transparent 60%), linear-gradient(180deg, #ffffff 0%, #f7f6f2 100%);
     box-shadow: 0 14px 30px -26px rgba(28, 26, 20, 0.35);
   }
+  :global(html[data-theme='light']) .art { box-shadow: 0 1px 2px rgba(28, 26, 20, 0.06), 0 14px 26px -14px rgba(28, 26, 20, 0.35); }
   :global(html[data-theme='light']) .stage::before { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 60%, transparent 100%), radial-gradient(closest-side at 50% 78%, rgba(212, 245, 66, 0.25), transparent 100%); }
   :global(html[data-theme='light']) .art { filter: drop-shadow(0 8px 10px rgba(28, 26, 20, 0.18)); }
   :global(html[data-theme='light']) .mk::before { background: radial-gradient(closest-side, rgba(212, 245, 66, 0.28), rgba(255, 255, 255, 0.5) 45%, transparent 75%); }

@@ -14,7 +14,7 @@ import type {
 } from '../../lib/data/types';
 import { routes } from '../../lib/routes';
 import { carFullName, fitSummary } from '../../lib/format';
-import { categoryArt } from '../../lib/category-art';
+import { categoryPhoto } from '../../lib/category-photo';
 
 export const PAGE_SIZE = 24;
 
@@ -171,14 +171,14 @@ export function carName(c: CarPick): string {
   return carFullName(c.make.name, c.model.name);
 }
 
-/* ---------- Category art ---------- */
+/* ---------- Category photos ---------- */
 
 /**
- * The drawing for a category or type (public/cat-art/, see src/lib/category-art.ts). Kept under this name
+ * The real photo (400 px URL) for a category or type (src/lib/category-photo.ts). Kept under the old name
  * for the pages that call it; a real `image_path` on the category (site-images bucket) always wins there.
  */
 export function sampleDrawing(slug: string, parentSlug?: string | null): string {
-  return categoryArt(slug, parentSlug);
+  return categoryPhoto(slug, parentSlug);
 }
 
 /** First category (in a list) that has at least one product for the base filter. Used for chips. */

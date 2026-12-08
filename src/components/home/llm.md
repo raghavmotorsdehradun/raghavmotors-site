@@ -16,7 +16,7 @@ Sections of the home page (`src/pages/index.astro`) plus the geometry used by th
 - `LuxuryBand.astro`: "luxury car parts on order" band. Props: `settings`. Used by: pages/index.
 - `TrustStrip.astro`: four plain facts in one ruled strip. Used by: pages/part/[slug] (no longer the home page).
 - `WhyUs.astro`: "Why Raghav Motors?" highlighted section (8 Dec 2026), replaces TrustStrip on the home page: same four facts, last card carries the real Google and Justdial ratings from `content/reviews.ts`. Light: full lime band, white rounded cards, black last card. Dark: raised band with faint lime light, lime-edged cards, lime icons (no large lime fills). Global styles prefixed `.why`. Reveal via `data-reveal data-stagger` / `rv-kid`. Used by: pages/index.
-- `CategoryArt.astro`: category drawing from `public/cat-art/` via `src/lib/category-art.ts`. Props: `slug`, `parent?`, `size=96`, `class?`. Used by: ArticlesHeader, catalogue/PickGrid, pages/index, articles pages.
+- `CategoryArt.astro`: the real photo for a category or type tile (square, rounded plate, `<span class="cphoto"><img class="cp-img">`), from `src/lib/category-photo.ts`; look in `src/styles/cat-photo.css` (light: soft-grey rounded tile; dark: plate dimmed 86 %, vignette, lime hairline, `object-fit: contain`). Props: `slug`, `parent?` (type's category slug, for the fallback), `src?` (ready URL that wins, e.g. the shop's `image_path`), `size=96`, `class?`, `eager?`. The name is historic: it no longer draws. Used by: ArticlesHeader, catalogue/PickGrid, RangeGrid, TypeRail, pages/index (Shop by category rail), articles pages.
 
 ## Gotchas and rules
 - Facts shown here come only from `content/shop.ts`, `content/reviews.ts` and the data layer. Never invent numbers or claims.

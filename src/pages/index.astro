@@ -30,6 +30,7 @@ import Icon from '../components/IconUse.astro';
 import PartImage from '../components/PartImage.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
+import { imageUrl } from '../lib/config';
 import { story } from '../content/shop';
 import { googleRating } from '../content/reviews';
 import type { CategoryRow } from '../lib/data/types';
@@ -105,7 +106,7 @@ const tiles: Tile[] = [
       {cats.map((c) => (
         <li>
           <a class="cat" href={routes.category(c.slug)} data-light>
-            <span class="cart" aria-hidden="true"><CategoryArt slug={c.slug} size={160} /></span>
+            <span class="cart" aria-hidden="true"><CategoryArt slug={c.slug} src={c.image_path ? imageUrl(c.image_path, 'site-images') : null} size={160} /></span>
             <span class="cname">{c.name}</span>
           </a>
         </li>
@@ -231,19 +232,18 @@ const tiles: Tile[] = [
   /* ---- Google reviews, straight after the hero, in its compact form ---- */
   main .grv-home { padding-top: var(--home-gap); padding-bottom: 8px; }
 
-  /* ---- Shop by category: square tiles, the part drawing on a lit stage, the name under it ---- */
+  /* ---- Shop by category: square tiles, the real part photo on a rounded plate (styles/cat-photo.css), the name under it ---- */
   main .hl { color: var(--accent); }
   main .cat {
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
-    aspect-ratio: 1 / 1.05; padding: 10px 10px 14px; text-align: center;
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+    height: 100%; padding: 8px 8px 12px; text-align: center;
     background: radial-gradient(70% 55% at 50% 40%, var(--surface-3) 0%, transparent 75%), var(--surface-1) var(--grad-panel);
     border: 1px solid var(--line); box-shadow: var(--shadow-1);
     color: var(--text); text-decoration: none;
     transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   }
-  main .cart { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform var(--dur) var(--ease-out); }
-  main .cart .art { width: 74%; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55)); }
-  main .cname { font-size: 15px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
+  main .cart { flex: none; width: 100%; display: block; transition: transform var(--dur) var(--ease-out); }
+  main .cname { display: flex; align-items: center; justify-content: center; min-height: 2.4em; padding: 0 2px; font-size: 15px; font-weight: 500; line-height: 1.2; text-wrap: balance; }
   @media (hover: hover) {
     main .cat:hover { color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); border-color: var(--accent-line); }
     main .cat:hover .cart { transform: scale(1.06); }
@@ -367,7 +367,6 @@ const tiles: Tile[] = [
     border-radius: var(--radius-card); border-color: var(--line);
     background: radial-gradient(70% 55% at 50% 40%, #f6f5f1 0%, transparent 75%), #ffffff;
   }
-  html[data-theme='light'] main .cart .art { filter: drop-shadow(0 8px 8px rgba(28, 26, 20, 0.18)); }
   @media (hover: hover) { html[data-theme='light'] main .cat:hover { border-color: var(--line-strong); } }
   html[data-theme='light'] main .feat {
     border: 1px solid var(--line); border-radius: var(--radius-card); background: #ffffff;

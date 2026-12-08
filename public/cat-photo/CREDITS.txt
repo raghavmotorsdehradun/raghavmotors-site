@@ -1,0 +1,9 @@
+Category tile photo for "More Parts" (src/lib/category-photo.ts). The catalogue has no product photo in this category.
+
+more-parts-800.webp, more-parts-400.webp
+  Photo: "Gaskets.jpg" (cylinder head gasket), by Sonett72 (English Wikipedia), Wikimedia Commons.
+  Licence: Public domain.
+  Source: https://commons.wikimedia.org/wiki/File:Gaskets.jpg
+  Processing: cropped to the head gasket, small labels and neighbouring gaskets removed, paper white made
+  transparent, set on the catalogue's light studio backdrop (src/lib/photo-style.json) with a soft shadow,
+  square, WebP 800 and 400.

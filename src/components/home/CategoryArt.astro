@@ -1,11 +1,17 @@
 ---
 /**
- * The drawing for a category or type (shaded, transparent, square), from public/cat-art/ via
- * src/lib/category-art.ts. Works for any top-level or type slug; pass the parent slug for a type
- * so a new type the shop adds still gets its parent's picture.
+ * The real photo for a category or type tile (square, light studio backdrop), from src/lib/category-photo.ts.
+ * Owner, 8 Dec 2026: category and type tiles show photos, not drawings. Name kept so every caller still works.
+ * Pass the parent slug for a type so a type without a photo of its own shows its category's photo. `src` is a
+ * ready URL that wins (the shop's own upload, image_path). The look (rounded plate, dimmed in the dark theme,
+ * nothing cropped) is in src/styles/cat-photo.css. `eager` for a photo above the fold.
  */
-import { categoryArt } from '../../lib/category-art';
-interface Props { slug: string; parent?: string | null; size?: number; class?: string }
-const { slug, parent = null, size = 96, class: cls } = Astro.props;
+import { categoryPhotoSet } from '../../lib/category-photo';
+interface Props { slug?: string; parent?: string | null; src?: string | null; size?: number; class?: string; eager?: boolean }
+const { slug, parent = null, src = null, size = 96, class: cls, eager = false } = Astro.props;
+const set = categoryPhotoSet(slug, parent);
+const url = src ?? set.src;
+// the 400/800 pair exists for catalogue photos; a shop upload or other URL has one size
+const srcset = !src || /-400\.webp(\?.*)?$/.test(src) ? (src ? `${src} 400w, ${src.replace('-400.webp', '-800.webp')} 800w` : set.srcset) : null;
 ---
-<img class:list={['art', cls]} src={categoryArt(slug, parent)} alt="" width={size} height={size} loading="lazy" decoding="async" />
+<span class:list={['cphoto', cls]} style={`--cp:${size}px`}><img class="cp-img" src={url} srcset={srcset ?? undefined} sizes={srcset ? `${Math.max(size, 80)}px` : undefined} alt="" width="400" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} /></span>
