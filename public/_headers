@@ -68,6 +68,8 @@
 # Category drawings and car maker badges (renamed when replaced).
 /cat-art/*
   Cache-Control: public, max-age=2592000
+/cat-photo/*
+  Cache-Control: public, max-age=2592000
 /makes/*
   Cache-Control: public, max-age=2592000
 

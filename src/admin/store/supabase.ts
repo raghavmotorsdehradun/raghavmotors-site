@@ -235,10 +235,10 @@ function persistFor(sb: Client): Persist {
       try { await sb.from('shop_history').insert(rows.map((r) => ({ by_name, entity: r.entity, entity_id: r.entityId, action: r.action, label: r.label }))); } catch { /* ignore */ }
     },
     async getTheme() {
-      // Readable by everyone. Before migration 20261208000100 the column is missing: treat as dark.
+      // Readable by everyone. Before migration 20261208000100 the column is missing: the default look, light.
       const { data, error } = await sb.from('shop_settings').select('site_theme').eq('id', 1).maybeSingle();
       if (error) {
-        if (missingColumn(error)) return 'dark';
+        if (missingColumn(error)) return 'light';
         throw toAppError(error);
       }
       return asSiteTheme((data as { site_theme?: unknown } | null)?.site_theme);

@@ -1481,7 +1481,7 @@
         "stock_label_order": "Available on order",
         "whatsapp_template": "Hi Raghav Motors, please share the price of {name} (Part no. {part_number}) for my {car}. {link}",
         "google_profile_url": "https://share.google/Of6qn0ZFUJcKalFS8",
-        "site_theme": "dark"
+        "site_theme": "light"
     },
     "product_images": [
         {

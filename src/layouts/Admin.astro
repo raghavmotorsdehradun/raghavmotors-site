@@ -23,7 +23,7 @@ const { title } = Astro.props;
     <meta name="color-scheme" content="dark" />
     <script is:inline define:vars={{ key: THEME_KEY, colors: THEME_COLOR }}>
       try {
-        if (localStorage.getItem(key) === 'light') {
+        if (localStorage.getItem(key) !== 'dark') {
           document.documentElement.setAttribute('data-theme', 'light');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', colors.light);
           document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');

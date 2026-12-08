@@ -1,8 +1,8 @@
 /**
- * Site theme (dark default, light optional). The shop picks it in the admin (More > Website look), stored
+ * Site theme (light is the default since 8 Dec 2026, dark optional). The shop picks it in the admin (More > Website look), stored
  * in shop_settings.site_theme (migration 20261208000100). It reaches the pages as settings.site_theme in
  * every data mode: the live catalogue source takes it from site_overlay().siteTheme (lib/data/catalogue.ts),
- * the all-Supabase source reads the column, and without Supabase it is the sample settings' 'dark'.
+ * the all-Supabase source reads the column, and without Supabase it is the sample settings' 'light'.
  * A visitor's tab can be switched for a preview with ?theme=light / ?theme=dark (components/ThemeHead.astro,
  * sessionStorage). The admin follows the same setting (admin/theme.ts). Light tokens: src/styles/theme-light.css.
  */
@@ -10,9 +10,10 @@ import type { ShopSettings } from './data/types';
 
 export type SiteTheme = ShopSettings['site_theme'];
 
-/** Normalises any stored value: anything but 'light' (missing, null, a typo) is dark. */
+/** Normalises any stored value. Light is the default look (garv, 8 Dec 2026): only an explicit 'dark' is dark;
+ *  a missing value (database without the site_theme column, no Supabase) is light. */
 export function asSiteTheme(v: unknown): SiteTheme {
-  return v === 'light' ? 'light' : 'dark';
+  return v === 'dark' ? 'dark' : 'light';
 }
 
 /** The theme the shop chose. */

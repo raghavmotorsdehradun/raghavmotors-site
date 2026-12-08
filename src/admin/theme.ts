@@ -8,9 +8,9 @@ import { THEME_COLOR, asSiteTheme, type SiteTheme } from '../lib/theme';
 
 export const THEME_KEY = 'rm-admin-theme';
 
-/** The look this browser last showed the admin in (dark when unknown). */
+/** The look this browser last showed the admin in (light when unknown). */
 export function rememberedTheme(): SiteTheme {
-  try { return asSiteTheme(localStorage.getItem(THEME_KEY)); } catch { return 'dark'; }
+  try { return asSiteTheme(localStorage.getItem(THEME_KEY)); } catch { return 'light'; }
 }
 
 /** Switches the admin page to a look and remembers it for the next visit. */
