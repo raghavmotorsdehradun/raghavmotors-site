@@ -20,7 +20,7 @@ Project documents (markdown only, no code). Some are written for the project lea
 - `gtm/growth-plan.md`: growth plan to triple revenue (7 Dec 2026): rules, targets, trade and hill-town engines, selling habits, repeat buying. Builds on `go-to-market.md`.
 
 ## Subfolders
-- `gtm/print/` (print designs for the go-to-market plan, no separate llm.md; `README.md` lists each piece and use): `build.py <outdir>` writes the SVGs in millimetres (trade card front and back, A6 hill-town card, 50x30 battery sticker) with the Saira font embedded from `public/fonts/saira-var.woff2`, the round 3D logos from the design folder under `/mnt/project-files/` and a WhatsApp QR (needs `segno`); `render.js <dir>` (Playwright, pre-installed Chromium) turns each SVG into a PNG and a one-page PDF. The generated `.svg`, `.png`, `.pdf` files are committed.
+- `gtm/print/` (print designs for the go-to-market plan, no separate llm.md; `README.md` lists each piece and use): `build.py <outdir>` writes the SVGs in millimetres (trade card front and back, A6 hill-town card, 50x30 battery sticker) with the Saira font embedded from `gtm/print/fonts/saira-var.woff2` (kept for print only; the website uses Google Sans Flex), the round 3D logos from the design folder under `/mnt/project-files/` and a WhatsApp QR (needs `segno`); `render.js <dir>` (Playwright, pre-installed Chromium) turns each SVG into a PNG and a one-page PDF. The generated `.svg`, `.png`, `.pdf` files are committed.
 - `articles/` (briefs for the car guides section, no separate llm.md):
   - `brief.md`: rules for the roughly 100 guides: hard rules, file format, images, main-site category slugs, working rules for subagents, style reference.
   - `redesign-brief.md`: owner feedback of 3 Dec 2026 on guides home and article page, marketing links back to the shop, image pass, budget.
@@ -28,5 +28,5 @@ Project documents (markdown only, no code). Some are written for the project lea
   - Code that uses these: `src/lib/articles.ts`, `src/pages/articles/**`, helper scripts in `scripts/articles/`.
 
 ## Gotchas and rules
-- `frontend-packages-r2.md` and parts of `data-contract.md` are dated (Studio white layout and sample-only data); the current design is dark with Saira and a lime accent, and the live catalogue is bundled JSON plus the Supabase overlay.
+- `frontend-packages-r2.md` and parts of `data-contract.md` are dated (Studio white layout and sample-only data); the current design is light by default (dark available) with Google Sans Flex and a lime accent, and the live catalogue is bundled JSON plus the Supabase overlay.
 - `docs/screenshots/` is gitignored output of `scripts/shoot.cjs`.

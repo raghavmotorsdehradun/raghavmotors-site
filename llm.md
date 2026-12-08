@@ -16,7 +16,7 @@ Shop facts (phones, address, hours, links) live in one file: `src/content/shop.t
 - Never invent facts, ratings or reviews. Real ratings: Google 4.9 from 453, Justdial 5.0 from 729 (`src/content/reviews.ts`). Not a Hyundai authorised retailer.
 - Phones shown as plain 10 digits (9719191710, 7536013474; 9368646889 calls only). English only.
 - Every product leads to "Ask on WhatsApp" (prefilled with name, part number, link) or a call. Forms stay bare: no helper lines, no notices. No privacy page, no analytics, no tickers with pause buttons.
-- Design: dark theme by default, black with a lime accent, Saira font (self-hosted in `public/fonts/`); an optional light theme (`<html data-theme="light">`, tokens in `src/styles/theme-light.css`, chosen by `settings.site_theme` or previewed per tab with `?theme=light`). On light, lime is only a fill behind black ink and lime-coloured text is olive. WhatsApp green only on WhatsApp actions. All motion uses transform/opacity and respects `prefers-reduced-motion`.
+- Design: dark theme by default, black with a lime accent, Google Sans Flex font (self-hosted in `public/fonts/`, sentence-case semibold headings, rules in `src/styles/type.css`); an optional light theme (`<html data-theme="light">`, tokens in `src/styles/theme-light.css`, chosen by `settings.site_theme` or previewed per tab with `?theme=light`). On light, lime is only a fill behind black ink and lime-coloured text is olive. WhatsApp green only on WhatsApp actions. All motion uses transform/opacity and respects `prefers-reduced-motion`.
 - Free tiers only (Cloudflare Workers free, Supabase free). Keep per-request CPU tiny (10 ms limit).
 
 ## Architecture in one picture

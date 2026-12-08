@@ -57,7 +57,7 @@ These come from the owner's review rules (28 Nov 2026) and later decisions by ga
 ## 3. Design and brand
 
 - **Dark theme**: black with a **lime** accent, premium, car-maker feel. The older white "Studio" layout and Schibsted Grotesk/JetBrains Mono are **retired** (CLAUDE.md and README.md still describe them; ignore those parts).
-- Font: **Saira**, self-hosted in `public/fonts/` (no Google Fonts at runtime).
+- Font: **Google Sans Flex** (SIL OFL 1.1; owner's pick from the fonts-r6 board, 8 Dec 2026; replaced Saira), self-hosted in `public/fonts/` as one Latin, weight-axis-only variable file (400-700, about 31 KB) plus a tiny rupee-sign file; no Google Fonts at runtime. Headings sentence case, semibold 600, tight tracking (-0.03em); buttons and links sentence case; only small labels (eyebrows, crumbs, desktop nav) stay spaced capitals. Rules in `src/styles/type.css`; rebuild with `npm run fonts`. The print pieces in `docs/gtm/print/` keep Saira.
 - WhatsApp green only on WhatsApp actions, distinguishable from the lime.
 - Motion: parallax and premium scroll motion are wanted (owner overrode the design-quality ban), but only `transform`/`opacity`, no scroll-jacking, light on low-end Android, full `prefers-reduced-motion` support.
 - All tokens (colours, spacing, type, shadows) live only in `src/styles/tokens.css`.

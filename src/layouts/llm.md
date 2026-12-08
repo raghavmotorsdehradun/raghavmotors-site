@@ -11,5 +11,5 @@ Page shells.
 ## Gotchas and rules
 - Robots: only the real domain with `PUBLIC_INDEXABLE=true` (checked by `isIndexable` in `lib/config`) is indexable; the workers.dev preview is always noindex, nofollow. 404 is noindex, follow with no canonical.
 - Security headers and edge cache come from `src/middleware.ts` and `public/_headers`, not from layouts.
-- Fonts are preloaded from `/fonts/saira-var.woff2`; no third-party font requests.
+- The font is preloaded from `/fonts/google-sans-flex-var.woff2` (Base, ArticlesLayout and Admin); no third-party font requests.
 - The two public layouts duplicate meta logic on purpose; change both when touching meta (theme metas come from ThemeHead in both).
