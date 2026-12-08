@@ -1,5 +1,7 @@
 # Raghav Motors site: start here
 
+**First read [`docs/KNOWLEDGE_BASE.md`](docs/KNOWLEDGE_BASE.md)**: business facts and rules, decisions, accounts, deploy and push rules, open items, links. This file is the code map.
+
 Read this file first, then the `llm.md` in the folder you are about to change. Every folder that holds source code has its own `llm.md` (named `_llm.md` inside `src/pages/`, where a plain `.md` would become a web page; the `public/` guide is `public.llm.md` at the repo root so it is never served) that lists its files, key exports, who uses them and the traps. This file is the map.
 
 ## What the product is

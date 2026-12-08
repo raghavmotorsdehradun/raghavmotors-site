@@ -3,6 +3,8 @@
 Project documents (markdown only, no code). Some are written for the project lead or the owner, some are briefs that guided earlier work. `CLAUDE.md` at the repo root has the hard rules; where a doc here disagrees with it or with current code, trust code and CLAUDE.md.
 
 ## Files
+- `KNOWLEDGE_BASE.md`: the one-stop project knowledge base (read first in any session): business facts and rules, decisions, design, live addresses, stack, deploy and git rules, accounts (names only), shared folder map, open items. Keep it current.
+- `brand-assets/`: logo, cover and banner PNGs for social profiles (`README.md` lists each).
 - `backend-setup.md`: checklist for creating the real Supabase project (nothing done yet): project, one-paste `supabase/setup/1-setup.sql`, logins, safety settings, which key goes where, weekly job deploy, loading the catalogue, types, post-setup check list, local development backend.
 - `data-contract.md`: every call the site and admin make to Supabase (logins, product list, add/edit, categories, settings, enquiry stats, public reads, bulk upload, error mapping, storage rules, saved enquiries and customer photos). Built from the approved `admin-contract.md` plus changes made in review.
 - `admin-overlay.md`: how the shop's edits (the overlay) sit over the bundled catalogue: tables from migration `20261202000100_admin_overlay.sql`, `site_overlay()`, site merge, admin panel in `src/admin`.
