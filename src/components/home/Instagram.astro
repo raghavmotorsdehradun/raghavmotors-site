@@ -1,46 +1,106 @@
 ---
 /**
- * HOME: "Follow us on Instagram" (garv, 6 Dec 2026, after autodecode.in): the shop's own reels as a shelf
- * of tall cover frames (Rail.astro). Each opens the reel on Instagram in a new tab. The handle and a follow
- * link sit in the heading row like every other shelf, so the section stays tidy. Data: src/content/instagram.ts.
- * Smaller tiles since 7 Dec 2026 (garv: shorter home): about three on a phone, seven on a desktop.
- * Covers are self-hosted (no Instagram script or embed on the page).
+ * HOME: "See us at work" (8 Dec 2026). Replaces the "Follow us on Instagram" shelf: one block that shows the shop
+ * at work and leads to Instagram. Left, a large rounded tile: a looping video when `WORK_VIDEO` is set
+ * (content/instagram.ts), otherwise the cover of one real reel (WORK_FEATURE) linking to it on Instagram.
+ * Right, the heading, one true line, three more reel covers and a "More on Instagram" link.
+ *
+ * The video is muted, looped, `playsinline`, `preload="none"` with a poster; src/scripts/work-video.ts plays it
+ * only while on screen and pauses it off screen, and does not start it under prefers-reduced-motion or Save-Data
+ * (poster plus a play button instead). Covers are self-hosted (no Instagram script or embed). Light theme:
+ * rounded cards like the rest of the light theme. Motion: none besides the video itself and a hover scale.
  */
-import Rail from './Rail.astro';
+import Icon from '../IconUse.astro';
 import { img } from '../../lib/img';
-import { reels, reelHref } from '../../content/instagram';
+import { reels, reelHref, WORK_VIDEO, WORK_FEATURE, WORK_THUMBS } from '../../content/instagram';
 import type { ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings }
 const { settings: s } = Astro.props;
 const url = s.instagram_url;
 const handle = url ? '@' + url.replace(/\/+$/, '').split('/').pop() : null;
+const byId = (id: string) => reels.find((r) => r.id === id);
+const feature = byId(WORK_FEATURE);
+const thumbs = WORK_THUMBS.map(byId).filter((r): r is NonNullable<typeof r> => !!r);
+const video = WORK_VIDEO;
 ---
-{url && handle && reels.length > 0 && (
-  <Rail id="h-ig" title="Follow us on" accent="Instagram" href={url} external linkText={`Follow ${handle}`} per={[3.2, 5, 7]} label="Instagram reels" class="ig">
-    {reels.map((r) => (
-      <li>
-        <a class="reel" href={reelHref(r.id)} target="_blank" rel="noopener" aria-label={`${r.caption}. Watch on Instagram (opens in a new tab)`}>
-          <img src={img(`/instagram/${r.id}.webp`)} alt="" width="432" height="768" loading="lazy" decoding="async" />
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+{url && handle && (video || feature) && (
+  <section class="wrap hs wk cv" aria-labelledby="h-wk" data-reveal>
+    <div class="wk-grid" data-mode={video ? 'video' : 'cover'}>
+      {video ? (
+        <div class="wk-media" data-wk>
+          <video class="wk-v" muted loop playsinline preload="none" poster={video.poster} aria-label={video.label} data-wk-video>
+            <source src={video.src} type="video/mp4" />
+          </video>
+          <button type="button" class="wk-btn" data-wk-toggle aria-label="Play video">
+            <svg class="wk-i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+            <svg class="wk-i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      ) : feature && (
+        <a class="wk-media wk-cover" href={reelHref(feature.id)} target="_blank" rel="noopener" aria-label={`${feature.caption}. Watch on Instagram (opens in a new tab)`}>
+          <img src={img(`/instagram/${feature.id}.webp`)} alt="" width="432" height="768" loading="lazy" decoding="async" />
+          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
         </a>
-      </li>
-    ))}
-  </Rail>
+      )}
+      <div class="wk-copy">
+        <h2 id="h-wk" class="t-section">See us <span class="hl">at work</span></h2>
+        <p class="wk-line">Jump starts and battery changes on cars across Dehradun, day or night.</p>
+        {thumbs.length > 0 && (
+          <ul class="wk-thumbs" role="list">
+            {thumbs.map((r) => (
+              <li>
+                <a class="wk-reel" href={reelHref(r.id)} target="_blank" rel="noopener" aria-label={`${r.caption}. Watch on Instagram (opens in a new tab)`}>
+                  <img src={img(`/instagram/${r.id}.webp`)} alt="" width="432" height="768" loading="lazy" decoding="async" />
+                  <span class="wk-tp" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <a class="link-arrow wk-more" href={url} target="_blank" rel="noopener">More on Instagram {handle} <Icon name="arrow-up-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
 )}
 
-<style>
-  .reel { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--stage);
-    border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; }
-  .reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
-  .play { position: absolute; top: 6px; right: 6px; z-index: 1; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-    background: rgba(11, 11, 12, 0.6); border: 1px solid rgba(242, 240, 235, 0.25); color: var(--text); backdrop-filter: blur(6px); }
+<script>
+  import '../../scripts/work-video';
+</script>
+
+<style is:global>
+  .wk .wk-grid { display: grid; gap: 20px; align-items: center; }
+  .wk .wk-media { position: relative; display: block; overflow: hidden; background: var(--stage); border: 1px solid var(--line);
+    box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; aspect-ratio: 4 / 5; }
+  .wk [data-mode='video'] .wk-media { aspect-ratio: 16 / 10; }
+  .wk .wk-media img, .wk .wk-v { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wk .wk-cover img { transition: transform 700ms var(--ease-out); }
+  .wk .wk-play, .wk .wk-btn { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: #0b0b0c; cursor: pointer; padding: 0; }
+  .wk .wk-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wk .wk-i-pause { display: none; }
+  .wk [data-state='playing'] .wk-i-play { display: none; }
+  .wk [data-state='playing'] .wk-i-pause { display: block; }
+  .wk .wk-copy { min-width: 0; }
+  .wk .wk-line { margin: 12px 0 0; color: var(--text-2, var(--text)); font-size: 17px; line-height: 1.5; max-width: 38ch; }
+  .wk .wk-thumbs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 420px; }
+  .wk .wk-reel { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--stage); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .wk .wk-reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
+  .wk .wk-tp { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+    background: rgba(11, 11, 12, 0.6); border: 1px solid rgba(242, 240, 235, 0.25); color: #f2f0eb; }
+  .wk .wk-more { margin-top: 22px; }
   @media (hover: hover) {
-    .reel:hover img { transform: scale(1.04); }
-    .reel:hover .play { background: var(--accent-fill); color: var(--accent-ink); border-color: var(--accent-fill); }
+    .wk .wk-cover:hover img, .wk .wk-reel:hover img { transform: scale(1.04); }
+    .wk .wk-cover:hover .wk-play, .wk .wk-btn:hover { background: var(--accent-fill); }
   }
-  @media (prefers-reduced-motion: reduce) { .reel:hover img { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .wk .wk-cover:hover img, .wk .wk-reel:hover img { transform: none; } }
+  @media (min-width: 900px) {
+    .wk .wk-grid { gap: 56px; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+    .wk .wk-grid[data-mode='video'] { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .wk .wk-grid[data-mode='cover'] { justify-content: start; }
+  }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .reel { border-radius: var(--radius-card); }
-  :global(html[data-theme='light']) .play { border-radius: 50%; background: rgba(255, 255, 255, 0.9); border-color: transparent; color: var(--text); backdrop-filter: none; }
+  html[data-theme='light'] .wk .wk-media { border-radius: var(--radius-card); border-color: transparent; }
+  html[data-theme='light'] .wk .wk-reel { border-radius: 14px; border-color: transparent; }
+  html[data-theme='light'] .wk .wk-tp { border-radius: 50%; background: rgba(255, 255, 255, 0.9); border-color: transparent; color: #0b0b0c; }
 </style>

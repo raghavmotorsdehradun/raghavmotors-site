@@ -15,6 +15,7 @@ Page or component specific:
 - `scroll-engine.ts` (library): one passive scroll listener, one rAF per frame. Exports `onScroll(el, frame, measure?)`, `reduced`, `prog`, `docTop`, `f1`, `f3`, type `Frame`. Used by home-motion, parallax, scroll-fx.
 - `rail.ts` (`components/home/Rail.astro`): prev/next buttons on `[data-rail]` rows.
 - `reviews-row.ts` (`components/home/GoogleReviews.astro`): looping review ticker on `[data-grv]`; clones cards, tap/drag control, Read more (`[data-more]`, `[data-clamp]`).
+- `work-video.ts` (`components/home/Instagram.astro`): plays the "See us at work" loop only while on screen, pauses it off screen, no autoplay under reduced motion or Save-Data; play/pause button `[data-wk-toggle]`. No-op when `WORK_VIDEO` is null.
 - `find-by-car.ts` (`components/home/FindByCar.astro`): Make/Model/Show parts on `[data-fbc-*]`; goes to `/cars/<make>/<model>`; falls back to the plain GET `/cars/go`.
 - `search.ts` (`catalogue/SearchBox.astro`) and `search-overlay.ts` (`Header.astro`): ARIA combobox over `/api/search` (250 ms debounce, 2-letter minimum, 6 results). Overlay shows part name and makes only, never part numbers.
 - `nav-loader.ts` (`components/NavLoader.astro`): adds `html.is-navigating` after 150 ms of a slow navigation; releases on pageswap/pageshow/pagehide/Escape/timeout.

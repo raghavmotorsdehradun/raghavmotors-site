@@ -33,6 +33,10 @@
 /fonts/*
   Cache-Control: public, max-age=2592000
 
+# Looped "See us at work" clip and poster (drop-in, see content/instagram.ts WORK_VIDEO): a name should change when the file does.
+/video/*
+  Cache-Control: public, max-age=2592000
+
 /sample/*
   Cache-Control: public, max-age=86400
 
