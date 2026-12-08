@@ -82,6 +82,9 @@ const many = images.length > 1;
   .dot[aria-current='true'] span { background: var(--accent); }
   @media (hover: hover) { .dot:hover span { background: var(--text-2); } }
   .count { font-size: 12px; color: var(--text-muted); letter-spacing: 0.08em; }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  @media (min-width: 768px) { :global(html[data-theme='light']) .gallery { border-radius: var(--radius-card); overflow: hidden; } }
+  :global(html[data-theme='light']) .slide::after { box-shadow: none; }
 </style>
 <script>
   import '../../scripts/gallery';

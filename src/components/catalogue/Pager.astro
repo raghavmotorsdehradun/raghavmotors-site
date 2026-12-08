@@ -27,7 +27,7 @@ const nextN = typeof total === 'number' ? Math.min(size, total - to) : size;
     transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   .next :global(svg) { color: var(--accent); transition: color var(--dur-fast) var(--ease-out); }
-  @media (hover: hover) { .next:hover { background: var(--accent); color: var(--accent-ink); } .next:hover :global(svg) { color: var(--accent-ink); } }
+  @media (hover: hover) { .next:hover { background: var(--accent-fill); color: var(--accent-ink); } .next:hover :global(svg) { color: var(--accent-ink); } }
   .next:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   @media (max-width: 639.98px) { .next { width: 100%; } }
 </style>

@@ -185,4 +185,9 @@ const steps = [
     .cta { position: sticky; top: calc(var(--header-h) + 24px); padding: 28px; }
   }
   @media (prefers-reduced-motion: reduce) { .go { transition: none; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .ic { color: var(--accent-fill); background: var(--text); box-shadow: 0 6px 14px -6px rgba(28, 26, 20, 0.4); }
+  :global(html[data-theme='light']) .perk { background: var(--surface-1); }
+  :global(html[data-theme='light']) .grid { border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-1); }
+  :global(html[data-theme='light']) .cta { border-radius: var(--radius-card); }
 </style>

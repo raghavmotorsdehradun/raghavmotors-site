@@ -275,4 +275,12 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .grv .grv-card { width: 380px; padding: 26px; }
     .grv .c-text p { font-size: 17px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  html[data-theme='light'] .grv { background: radial-gradient(120% 80% at 15% 0%, rgba(212, 245, 66, 0.16), transparent 60%), var(--surface-3); border-color: transparent; }
+  html[data-theme='light'] .grv.is-compact { background: none; }
+  html[data-theme='light'] .grv .grv-card, html[data-theme='light'] .grv.is-large .grv-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1);
+  }
+  html[data-theme='light'] .grv .c-av { background: var(--accent-fill); color: var(--accent-ink); }
+  html[data-theme='light'] .grv .c-src { background: #ffffff; }
 </style>

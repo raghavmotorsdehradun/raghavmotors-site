@@ -8,7 +8,7 @@ const { settings: s } = Astro.props;
 ---
 <a class="map" href={mapsHref(s)} target="_blank" rel="noopener">
   <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#2b2a28" stroke-linecap="square">
+    <g class="roads" fill="none" stroke="#2b2a28" stroke-linecap="square">
       <path d="M-10 150 L410 118" stroke-width="14" />
       <path d="M150 -10 L190 230" stroke-width="9" />
       <path d="M-10 60 L410 82" stroke-width="5" />
@@ -20,6 +20,7 @@ const { settings: s } = Astro.props;
     <circle cx="200" cy="128" r="26" fill="#d4f542" opacity="0.12" />
     <rect x="192" y="120" width="16" height="16" fill="#d4f542" />
     <rect x="197" y="125" width="6" height="6" fill="#0b0b0c" />
+    <rect class="pin-edge" x="192" y="120" width="16" height="16" fill="none" stroke="none" />
   </svg>
   <span class="road mono" aria-hidden="true">Rajpur Road</span>
   <span class="addr">
@@ -36,4 +37,9 @@ const { settings: s } = Astro.props;
   .a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--text-2); transition: color var(--dur-fast); }
   @media (hover: hover) { .map:hover .a { color: var(--accent); } }
   @media (min-width: 768px) { .map { min-height: 320px; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .map { border-radius: var(--radius-card); background: #eeede8; }
+  :global(html[data-theme='light']) .roads { stroke: #ffffff; }
+  :global(html[data-theme='light']) .pin-edge { stroke: #0f0f10; stroke-width: 1.5px; }
+  :global(html[data-theme='light']) .addr { box-shadow: 0 -10px 24px -14px rgba(28, 26, 20, 0.3); }
 </style>

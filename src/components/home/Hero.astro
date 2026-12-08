@@ -137,9 +137,9 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
               <path d={KNOCKOUT} fill="#000" />
             </mask>
             <linearGradient id="hero-sp" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFFFFF" />
-              <stop offset="0.5" stop-color="#F2F0EB" />
-              <stop offset="1" stop-color="#BDBAB2" />
+              <stop offset="0" stop-color="#FFFFFF" class="sp-0" />
+              <stop offset="0.5" stop-color="#F2F0EB" class="sp-1" />
+              <stop offset="1" stop-color="#BDBAB2" class="sp-2" />
             </linearGradient>
             <linearGradient id="hero-trail" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="40" y2="0">
               <stop offset="0" stop-color="#D4F542" stop-opacity="0" />
@@ -577,5 +577,68 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .refl { animation: none; opacity: 0.11; }
     .dot { fill: var(--accent); }
     .halo { opacity: 1; transform: none; }
+  }
+  /* ---- LIGHT THEME (html[data-theme='light']): the same showroom by day. A pale, softly lit room; the
+     car drawn in black ink with lime spanner wheels; blueprint lines and the floor in faint ink; lime only
+     as fills (trail, ghost, spanners) and olive for the lit marks. Dark rules above stay untouched. ---- */
+  :global(html[data-theme='light']) .hero { --warm: 255, 255, 255; }
+  :global(html[data-theme='light']) .light {
+    background:
+      linear-gradient(to bottom, rgba(243, 242, 238, 0.85) 0%, rgba(243, 242, 238, 0) 26%, rgba(243, 242, 238, 0) 64%, rgba(236, 234, 228, 0.9) 100%),
+      radial-gradient(34% 7% at var(--cx) var(--g), rgba(28, 26, 20, 0.12), rgba(28, 26, 20, 0.03) 55%, transparent 100%),
+      radial-gradient(60% 45% at var(--cx) 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+      linear-gradient(to bottom, transparent var(--g), rgba(28, 26, 20, 0.035) var(--g), transparent calc(var(--g) + 30%)),
+      radial-gradient(90% 70% at var(--cx) 60%, #ffffff 0%, #f6f5f1 50%, #eceae4 100%);
+  }
+  @media (min-width: 768px) {
+    :global(html[data-theme='light']) .light { background:
+      linear-gradient(to right, rgba(243, 242, 238, 0.9) 0%, rgba(243, 242, 238, 0.4) 38%, rgba(243, 242, 238, 0) 62%),
+      linear-gradient(to bottom, rgba(243, 242, 238, 0.6) 0%, transparent 22%, transparent 74%, rgba(236, 234, 228, 0.9) 100%),
+      radial-gradient(26% 6% at var(--cx) var(--g), rgba(28, 26, 20, 0.13), rgba(28, 26, 20, 0.03) 55%, transparent 100%),
+      radial-gradient(42% 50% at var(--cx) 0%, rgba(255, 255, 255, 0.95), transparent 70%),
+      radial-gradient(36% 40% at var(--cx) 58%, rgba(212, 245, 66, 0.10), transparent 70%),
+      linear-gradient(to bottom, transparent var(--g), rgba(28, 26, 20, 0.04) var(--g), transparent calc(var(--g) + 22%)),
+      radial-gradient(80% 60% at var(--cx) 60%, #ffffff 0%, #f6f5f1 55%, #eceae4 100%); }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    :global(html[data-theme='light']) .light { background:
+      linear-gradient(to bottom, rgba(243, 242, 238, 0.6) 0%, transparent 22%, transparent 74%, rgba(236, 234, 228, 0.9) 100%),
+      radial-gradient(40% 6% at var(--cx) var(--g), rgba(28, 26, 20, 0.13), rgba(28, 26, 20, 0.03) 55%, transparent 100%),
+      radial-gradient(80% 45% at var(--cx) 62%, #ffffff 0%, #f6f5f1 55%, #eceae4 100%); }
+  }
+  :global(html[data-theme='light']) .grain { opacity: 0.35; mix-blend-mode: multiply; filter: none; }
+  :global(html[data-theme='light']) .floor::before { background: linear-gradient(90deg, transparent, rgba(15, 15, 16, 0.22) 25%, rgba(15, 15, 16, 0.22) 75%, transparent); }
+  :global(html[data-theme='light']) .fl { background: repeating-linear-gradient(90deg, rgba(15, 15, 16, 0.09) 0 46px, transparent 46px 120px); }
+  :global(html[data-theme='light']) .ln { stroke: #0f0f10; }
+  :global(html[data-theme='light']) .ghost path { stroke: #b9dd1f; stroke-opacity: 0.7; }
+  :global(html[data-theme='light']) .refl path { stroke: #0f0f10; }
+  :global(html[data-theme='light']) .sp-0 { stop-color: #e6ff7a; }
+  :global(html[data-theme='light']) .sp-1 { stop-color: #d4f542; }
+  :global(html[data-theme='light']) .sp-2 { stop-color: #a9cc14; }
+  :global(html[data-theme='light']) .spanner { stroke: rgba(15, 15, 16, 0.55); stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
+  :global(html[data-theme='light']) .aux path { stroke: rgba(15, 15, 16, 0.26); }
+  :global(html[data-theme='light']) .aux .dim { stroke: rgba(15, 15, 16, 0.2); }
+  :global(html[data-theme='light']) .ld { stroke: rgba(15, 15, 16, 0.36); }
+  :global(html[data-theme='light']) .dot { fill: #0f0f10; }
+  :global(html[data-theme='light']) .lead.lit .ld { stroke: rgba(78, 92, 0, 0.75); }
+  :global(html[data-theme='light']) :is(
+    .plate:has([data-lab="1"] a:is(:hover, :focus-visible, :active)) [data-lead="1"],
+    .plate:has([data-lab="2"] a:is(:hover, :focus-visible, :active)) [data-lead="2"],
+    .plate:has([data-lab="3"] a:is(:hover, :focus-visible, :active)) [data-lead="3"],
+    .plate:has([data-lab="4"] a:is(:hover, :focus-visible, :active)) [data-lead="4"],
+    .plate:has([data-lab="5"] a:is(:hover, :focus-visible, :active)) [data-lead="5"],
+    .plate:has([data-lab="6"] a:is(:hover, :focus-visible, :active)) [data-lead="6"]
+  ) .ld { stroke: rgba(78, 92, 0, 0.85); }
+  /* call-out names: a white pill so they read over the drawing; the lit one turns lime */
+  :global(html[data-theme='light']) .lab .nm { padding: 1px 8px; border-radius: var(--radius-btn); background: rgba(255, 255, 255, 0.85); box-shadow: 0 1px 2px rgba(28, 26, 20, 0.08); }
+  :global(html[data-theme='light']) .lab.lit .nm, :global(html[data-theme='light']) .lab a:is(:hover, :focus-visible, :active) .nm { color: var(--accent-ink); background: var(--accent-fill); }
+  :global(html[data-theme='light']) .lab a::after { display: none; }
+  :global(html[data-theme='light']) .scan span { background: linear-gradient(to bottom, transparent, #9fbf10 25%, #9fbf10 85%, transparent); box-shadow: 0 0 12px rgba(212, 245, 66, 0.9); }
+  :global(html[data-theme='light']) .foot .btn-primary { background: var(--text); }
+  :global(html[data-theme='light']) .hours span + span::before { background: var(--accent-fill); box-shadow: 0 0 0 1px rgba(78, 92, 0, 0.35); }
+  :global(html[data-theme='light']) .facts li { border-top-color: var(--line-strong); }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-theme='light']) .ld { stroke: rgba(78, 92, 0, 0.7); }
+    :global(html[data-theme='light']) .dot { fill: var(--accent); }
   }
 </style>

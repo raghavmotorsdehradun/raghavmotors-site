@@ -66,6 +66,9 @@
   --accent: #d4f542;         /* 15.9 on bg · 13.9 on s2 */
   --accent-ink: #0b0b0c;     /* text on a lime fill · 15.9 */
   --accent-line: rgba(212, 245, 66, 0.4); /* thin lime rules, underlines at rest */
+  /* lime as a FILL behind --accent-ink (checked boxes, step numbers, highlighted words, hover fills).
+     Same as --accent on dark; on light (theme-light.css) --accent turns olive for text while this stays lime. */
+  --accent-fill: var(--accent);
 
   /* ---- actions ---- */
   --wa: #25d366;             /* WhatsApp actions ONLY, always a SOLID fill */
@@ -104,9 +107,15 @@
   --glow-wa: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px -12px rgba(37, 211, 102, 0.7);
   --grad-wa: linear-gradient(180deg, #3ade78 0%, #25d366 55%, #1fc25c 100%);
   --grad-call: linear-gradient(180deg, #ffffff 0%, #f2f0eb 55%, #e4e1da 100%);
+  --call-hover: #ffffff;
+  --grad-ghost: linear-gradient(180deg, rgba(242, 240, 235, 0.05), rgba(242, 240, 235, 0)); /* outlined buttons */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c6be' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --lift: -3px;
 
   --focus: var(--accent);
+  --header-bg: #0b0b0c;      /* the solid header and the phone section row */
+  --scrim: rgba(0, 0, 0, 0.72); /* behind dialogs, sheets, the search overlay */
+  --scrim-soft: rgba(0, 0, 0, 0.6); /* beside the tablet menu column */
   --sample: #ffe680;         /* SAMPLE tag only (review mode) */
 
   /* ---- legacy names (Studio round 1). Kept so not-yet-converted pages render dark.
@@ -152,7 +161,9 @@
   --max-w: 1240px;
 
   /* ---- shape ---- */
-  --radius: 0;
+  --radius: 0;               /* form fields, small boxes */
+  --radius-card: 0;          /* tiles, cards, panels (rounded on light) */
+  --radius-btn: 0;           /* filled and outlined buttons (pills on light) */
   --radius-pill: 999px;      /* one use only: round icon buttons */
   --rule: 1px solid var(--line);
   --target: 44px;

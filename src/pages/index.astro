@@ -195,7 +195,7 @@ const tiles: Tile[] = [
   <GuidesCarousel />
 
   <section class="wrap hs last cv" aria-labelledby="h-req" data-reveal>
-    <div class="ask">
+    <div class="ask ink-panel">
       <div>
         <h2 id="h-req" class="t-section">Can't find your part? <span class="hl">Ask us.</span></h2>
         <p class="lede">Tell us your car, year and the part. A photo of the old part helps.</p>
@@ -361,4 +361,45 @@ const tiles: Tile[] = [
     main .ask { grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: 32px 40px; }
   }
 
+  /* ---- LIGHT THEME (html[data-theme='light']; tokens in styles/theme-light.css). White rounded cards with
+     soft shadows on the warm canvas, lime as a fill, the "Can't find your part" block as a black ink panel. ---- */
+  html[data-theme='light'] main .cat {
+    border-radius: var(--radius-card); border-color: var(--line);
+    background: radial-gradient(70% 55% at 50% 40%, #f6f5f1 0%, transparent 75%), #ffffff;
+  }
+  html[data-theme='light'] main .cart .art { filter: drop-shadow(0 8px 8px rgba(28, 26, 20, 0.18)); }
+  @media (hover: hover) { html[data-theme='light'] main .cat:hover { border-color: var(--line-strong); } }
+  html[data-theme='light'] main .feat {
+    border: 1px solid var(--line); border-radius: var(--radius-card); background: #ffffff;
+    box-shadow: var(--shadow-1); overflow: hidden;
+  }
+  html[data-theme='light'] main .feat .stage { border-radius: calc(var(--radius-card) - 6px); box-shadow: none; }
+  html[data-theme='light'] main .f-go {
+    align-self: flex-start; margin-top: auto; padding: 7px 12px 7px 14px; border-radius: var(--radius-btn);
+    background: var(--text); color: #ffffff; font-size: 12px;
+  }
+  html[data-theme='light'] main .f-go svg { color: var(--accent-fill); }
+  @media (hover: hover) {
+    html[data-theme='light'] main .feat:hover { box-shadow: var(--shadow-2); }
+    html[data-theme='light'] main .feat:hover .f-go { color: var(--accent-ink); background: var(--accent-fill); }
+    html[data-theme='light'] main .feat:hover .f-go svg { color: var(--accent-ink); }
+  }
+  html[data-theme='light'] main .svcs {
+    background: radial-gradient(60% 70% at 100% 0%, rgba(212, 245, 66, 0.22), transparent 70%), var(--surface-3);
+    border-top: 0; border-bottom: 0;
+  }
+  html[data-theme='light'] main .svc-box { background: #ffffff; border-color: transparent; border-radius: var(--radius-card); box-shadow: var(--shadow-1); }
+  html[data-theme='light'] main .svc-ico { border: 0; border-radius: 10px; background: var(--text); color: var(--accent-fill); }
+  html[data-theme='light'] main .svc-js .svc-box { background: var(--accent-fill); box-shadow: 0 14px 30px -18px rgba(120, 150, 0, 0.7); }
+  html[data-theme='light'] main .svc-js .svc-ico { background: var(--accent-ink); color: var(--accent-fill); }
+  @media (hover: hover) {
+    html[data-theme='light'] main a.svc-box:hover { border-color: transparent; }
+    html[data-theme='light'] main .svc-js a.svc-box:hover { background: #dcff55; box-shadow: 0 18px 34px -16px rgba(120, 150, 0, 0.75); }
+  }
+  html[data-theme='light'] main .duo-i { border: 1px solid var(--line); border-radius: var(--radius-card); background: #ffffff; }
+  @media (hover: hover) { html[data-theme='light'] main .duo-i:hover { border-color: var(--line-strong); } }
+  html[data-theme='light'] main .ask { border: 0; border-radius: calc(var(--radius-card) + 8px); box-shadow: 0 30px 60px -30px rgba(28, 26, 20, 0.55);
+    background: radial-gradient(70% 90% at 100% 0%, rgba(212, 245, 66, 0.12), transparent 70%), #0f0f10; }
+  html[data-theme='light'] main .banner { background: var(--accent-fill); color: var(--accent-ink); border-bottom: 0; }
+  html[data-theme='light'] main .b-sub { color: rgba(11, 11, 12, 0.78); }
 </style>

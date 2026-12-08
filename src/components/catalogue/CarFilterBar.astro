@@ -71,4 +71,12 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
   .n { font-size: 12px; font-weight: 600; font-family: var(--font-mono); font-variant-numeric: var(--num); color: var(--accent); border: 1px solid var(--accent-line); min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
   @media (hover: hover) { .pill:not(.on):hover { color: var(--accent); } .filter:hover { border-color: var(--text-muted); color: var(--text); } .pill.on:hover { border-color: var(--accent); } }
   @media (min-width: 768px) { .pill, .carwrap { flex: 0 1 360px; } .carwrap .pill { flex: 1; } .filter { width: 136px; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .pill, :global(html[data-theme='light']) .filter { background: var(--surface-1); border-radius: var(--radius-btn); padding-inline: 18px; box-shadow: 0 1px 2px rgba(28, 26, 20, 0.05); }
+  :global(html[data-theme='light']) .pill:not(.on) { border-color: var(--text); }
+  :global(html[data-theme='light']) .pill.on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  :global(html[data-theme='light']) .pill.on b { color: var(--accent-ink); }
+  :global(html[data-theme='light']) .carwrap .pill { border-radius: var(--radius-btn) 0 0 var(--radius-btn); }
+  :global(html[data-theme='light']) .pill-x { border-radius: 0 var(--radius-btn) var(--radius-btn) 0; background: var(--accent-fill); border-color: var(--accent-fill); border-left-color: rgba(11, 11, 12, 0.15); color: var(--accent-ink); }
+  :global(html[data-theme='light']) .n { border: 0; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); }
 </style>

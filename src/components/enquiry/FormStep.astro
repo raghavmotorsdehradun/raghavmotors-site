@@ -39,4 +39,7 @@ const { n, title, tag, id, class: cls } = Astro.props;
   }
   @media (min-width: 600px) { .fstep { padding: 20px 24px 24px; } .fstep-head { margin-bottom: 18px; } .fstep-body { gap: 18px; } }
   @media (min-width: 1024px) { .fstep { padding: 22px 28px 28px; } html:root .fstep-t { font-size: 21px; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  @media (min-width: 600px) { html[data-theme='light'] .fstep { border-radius: var(--radius-card); } }
+  html[data-theme='light'] .fstep-n { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); font-size: 13px; letter-spacing: 0; align-self: center; }
 </style>

@@ -37,7 +37,10 @@ const handle = url ? '@' + url.replace(/\/+$/, '').split('/').pop() : null;
     background: rgba(11, 11, 12, 0.6); border: 1px solid rgba(242, 240, 235, 0.25); color: var(--text); backdrop-filter: blur(6px); }
   @media (hover: hover) {
     .reel:hover img { transform: scale(1.04); }
-    .reel:hover .play { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .reel:hover .play { background: var(--accent-fill); color: var(--accent-ink); border-color: var(--accent-fill); }
   }
   @media (prefers-reduced-motion: reduce) { .reel:hover img { transform: none; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .reel { border-radius: var(--radius-card); }
+  :global(html[data-theme='light']) .play { border-radius: 50%; background: rgba(255, 255, 255, 0.9); border-color: transparent; color: var(--text); backdrop-filter: none; }
 </style>

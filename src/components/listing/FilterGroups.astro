@@ -179,7 +179,7 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
     content: ''; width: 11px; height: 6px; border-left: 2px solid var(--accent-ink); border-bottom: 2px solid var(--accent-ink);
     transform: translateY(-1px) rotate(-45deg); opacity: 0;
   }
-  .check input:checked { background: var(--accent); border-color: var(--accent); }
+  .check input:checked { background: var(--accent-fill); border-color: var(--accent-fill); }
   .check input:checked::before { opacity: 1; }
   .check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .lbl { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }

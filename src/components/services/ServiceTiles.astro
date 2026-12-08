@@ -59,4 +59,10 @@ const { items, compact = false } = Astro.props;
     .compact .txt { width: 100%; }
     .compact .line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .box { border-color: var(--line); border-radius: var(--radius-card); }
+  :global(html[data-theme='light']) .ico { border: 0; border-radius: 10px; background: var(--text); color: var(--accent-fill); }
+  :global(html[data-theme='light']) .lit .ico { background: var(--accent-ink); color: var(--accent-fill); }
+  :global(html[data-theme='light']) .lit .box { background: var(--accent-fill); border-color: var(--accent-fill); box-shadow: 0 14px 30px -18px rgba(120, 150, 0, 0.7); }
+  @media (hover: hover) { :global(html[data-theme='light']) .lit .box:hover { background: #dcff55; } }
 </style>

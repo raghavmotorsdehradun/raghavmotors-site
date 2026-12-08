@@ -192,4 +192,13 @@ const bz = badge ? badgeSize(badge, 2.4) : null;
     .stage { width: 160px; height: 160px; right: 9%; }
     .stage.group { width: 400px; height: 160px; right: 6%; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .band {
+    background: radial-gradient(70% 120% at 86% -10%, rgba(212, 245, 66, 0.2), transparent 60%), linear-gradient(180deg, #ffffff 0%, #f7f6f2 100%);
+    box-shadow: 0 14px 30px -26px rgba(28, 26, 20, 0.35);
+  }
+  :global(html[data-theme='light']) .stage::before { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 60%, transparent 100%), radial-gradient(closest-side at 50% 78%, rgba(212, 245, 66, 0.25), transparent 100%); }
+  :global(html[data-theme='light']) .art { filter: drop-shadow(0 8px 10px rgba(28, 26, 20, 0.18)); }
+  :global(html[data-theme='light']) .mk::before { background: radial-gradient(closest-side, rgba(212, 245, 66, 0.28), rgba(255, 255, 255, 0.5) 45%, transparent 75%); }
+  :global(html[data-theme='light']) .mk::after { background: radial-gradient(closest-side, rgba(28, 26, 20, 0.28), transparent); }
 </style>

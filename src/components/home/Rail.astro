@@ -122,4 +122,11 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
   @media (min-width: 1100px) {
     .rail .rail-track > li { flex-basis: calc((100% - var(--gap) * (var(--per-d) - 1)) / var(--per-d)); }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  html[data-theme='light'] .rail .rail-btn {
+    background: #ffffff; color: var(--text); border-color: var(--line);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 8px 20px -8px rgba(28, 26, 20, 0.35);
+  }
+  @media (hover: hover) { html[data-theme='light'] .rail .rail-btn:hover { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); } }
 </style>

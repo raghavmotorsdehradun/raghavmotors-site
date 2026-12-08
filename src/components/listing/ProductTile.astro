@@ -117,4 +117,8 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
     .foot { padding-bottom: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { .tile:hover .media :global(.stage img) { transform: none; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .tile { border-radius: var(--radius-card); overflow: hidden; }
+  :global(html[data-theme='light']) .brand { background: rgba(255, 255, 255, 0.92); color: var(--text); border-radius: var(--radius-btn); padding: 3px 9px; box-shadow: 0 1px 3px rgba(28, 26, 20, 0.12); }
+  :global(html[data-theme='light']) .sz { border-radius: 6px; }
 </style>

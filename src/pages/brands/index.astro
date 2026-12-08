@@ -21,7 +21,7 @@ import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { breadcrumbSchema, brandListSchema } from '../../components/seo/schema';
 import { withoutTrailingSlash } from '../../components/catalogue/lib';
-import { brandLogoFor, brandRank } from '../../content/brands';
+import { brandLogoFor, brandLogoLight, brandRank } from '../../content/brands';
 import { brandGroups, brandsWithParts, joinNames } from '../../components/brand/lib';
 import { img } from '../../lib/img';
 
@@ -88,8 +88,12 @@ const description = list.length
                       <a class="tile" href={href} tabindex={live ? undefined : -1}>
                         <span class="stage" aria-hidden="true">
                           {logo
-                            ? <img src={img(`/brands/${logo.file}.webp`)} alt="" width={Math.round(40 * logo.scale * logo.aspect)} height={Math.round(40 * logo.scale)} loading={gi < 3 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async"
-                                style={`--h:${logo.scale};${logo.shift ? `--shift:${logo.shift};` : ''}`} />
+                            ? <>
+                                <img class:list={[{ 'bl-d': !!brandLogoLight(logo.file) }]} src={img(`/brands/${logo.file}.webp`)} alt="" width={Math.round(40 * logo.scale * logo.aspect)} height={Math.round(40 * logo.scale)} loading={gi < 3 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async"
+                                  style={`--h:${logo.scale};${logo.shift ? `--shift:${logo.shift};` : ''}`} />
+                                {brandLogoLight(logo.file) && <img class="bl-l" src={img(brandLogoLight(logo.file)!)} alt="" width={Math.round(40 * logo.scale * logo.aspect)} height={Math.round(40 * logo.scale)} loading="lazy" decoding="async"
+                                  style={`--h:${logo.scale};${logo.shift ? `--shift:${logo.shift};` : ''}`} />}
+                              </>
                             : <span class="word">{brand.name}</span>}
                         </span>
                         <span class="body">
@@ -225,4 +229,9 @@ const description = list.length
     .few .tk-list[aria-hidden], .few .tk-list li[aria-hidden] { display: none; }
     .az ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .tile { border-radius: var(--radius-card); overflow: hidden; }
+  :global(html[data-theme='light']) .stage { background: radial-gradient(70% 80% at 50% 25%, #ffffff, transparent 70%), linear-gradient(180deg, #f7f6f2 0%, var(--stage) 100%); }
+  :global(html[data-theme='light']) .stage img { filter: drop-shadow(0 6px 8px rgba(28, 26, 20, 0.16)); }
+  :global(html[data-theme='light']) .word { text-shadow: none; }
 </style>

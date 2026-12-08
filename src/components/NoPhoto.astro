@@ -7,7 +7,7 @@
  * Fills the same 1:1 box as a photo. `size="page"` for the product page gallery.
  */
 import { categoryArt } from '../lib/category-art';
-import { brandLogoFor } from '../content/brands';
+import { brandLogoFor, brandLogoLight } from '../content/brands';
 import { img } from '../lib/img';
 
 export interface NoPhotoInfo { typeSlug: string; parentSlug?: string | null; typeName: string; brand: string | null }
@@ -17,6 +17,7 @@ const { typeSlug, parentSlug, typeName, brand, size = 'tile' } = Astro.props;
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const logo = brand ? brandLogoFor(slugify(brand)) : null;
 const art = categoryArt(typeSlug, parentSlug);
+const logoLight = logo ? brandLogoLight(logo.file) : null;
 // one part, said plainly: "Oil Filters" -> "Oil Filter", "Bushes" -> "Bush", "Indicators & Other Lamps" -> "Indicator"
 const single = typeName.replace(/\s*&.*$/, '').replace(/^Other /, '').replace(/ies$/, 'y').replace(/(sh|ch|x)es$/, '$1').replace(/(?<!s)s$/, '');
 const logoStyle = logo ? `--lh:${logo.scale.toFixed(3)};aspect-ratio:${logo.aspect}` : '';
@@ -24,7 +25,8 @@ const logoStyle = logo ? `--lh:${logo.scale.toFixed(3)};aspect-ratio:${logo.aspe
 <div class:list={['np', `s-${size}`]} role="img" aria-label={`${brand ? brand + ' ' : ''}${single}, photo coming soon`}>
   <img class="art" src={art} alt="" width="200" height="200" loading="lazy" decoding="async" />
   <span class="id">
-    {logo ? <img class="logo" src={img(`/brands/${logo.file}.webp`)} alt="" style={logoStyle} loading="lazy" decoding="async" /> : brand && <span class="word">{brand}</span>}
+    {logo ? <img class:list={['logo', { 'bl-d': !!logoLight }]} src={img(`/brands/${logo.file}.webp`)} alt="" style={logoStyle} loading="lazy" decoding="async" /> : brand && <span class="word">{brand}</span>}
+    {logoLight && <img class="logo bl-l" src={img(logoLight)} alt="" style={logoStyle} loading="lazy" decoding="async" />}
     <span class="type">{single}</span>
   </span>
   <span class="tag">Photo coming soon</span>
@@ -53,4 +55,7 @@ const logoStyle = logo ? `--lh:${logo.scale.toFixed(3)};aspect-ratio:${logo.aspe
   .s-page .logo { height: min(calc(var(--lh, 1) * 6.5cqw), 9cqw); max-width: 40cqw; }
   .s-page .type { font-size: max(13px, 4cqw); }
   .s-page .tag { font-size: max(11px, 2.6cqw); bottom: 4cqw; }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .logo { filter: none; }
+  :global(html[data-theme='light']) .np::after { box-shadow: none; }
 </style>

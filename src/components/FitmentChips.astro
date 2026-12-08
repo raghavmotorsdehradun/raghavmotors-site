@@ -34,4 +34,6 @@ const rest = chips.length - shown.length;
   /* same box as a chip (line-height + 1px border), so a row with "+N more" is exactly as tall as one without */
   .more { font-size: 13px; line-height: 1.2; color: var(--text-muted); padding: 5px 2px; border: 1px solid transparent; display: inline-flex; align-items: center; }
   .md .more { font-size: 14px; color: var(--text); padding: 7px 4px; min-height: 32px; }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .chip { background: var(--surface-1); border-radius: var(--radius-btn); }
 </style>

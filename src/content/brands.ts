@@ -91,3 +91,12 @@ export function brandRank(slug: string): number {
   const j = from ? brandLogos.findIndex((b) => b.slug === from) : -1;
   return j >= 0 ? j + 0.5 : 999;
 }
+
+/** Light theme: logos whose lettering is off-white on transparency (it would vanish on white) have a twin
+ *  in public/brands/light/ with that lettering back in near-black (made by a script from these files; white
+ *  inside a brand's own coloured panel is left alone). Shown by CSS only on html[data-theme='light']
+ *  (classes bl-d / bl-l, styles/theme-light.css). Champion's black frame looked wrong, so it has none. */
+const LIGHT_TWINS = new Set(['auto-koi', 'bardahl', 'blaupunkt', 'bosch', 'continental', 'delphi', 'galio', 'kk-lighting', 'mahle', 'tvs-girling']);
+export function brandLogoLight(file: string): string | null {
+  return LIGHT_TWINS.has(file) ? `/brands/light/${file}.webp` : null;
+}

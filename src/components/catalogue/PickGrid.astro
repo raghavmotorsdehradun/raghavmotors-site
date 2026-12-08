@@ -171,4 +171,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .picks.lg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .picks.sm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .pick { border-radius: var(--radius-card); }
+  :global(html[data-theme='light']) .pick.all { background: var(--surface-3); border-color: transparent; }
 </style>

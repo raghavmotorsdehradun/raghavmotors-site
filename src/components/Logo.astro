@@ -18,22 +18,36 @@ import stacked from '../assets/logo/lockup-stacked-dark.svg?url';
 import mark from '../assets/logo/mark-small-dark.svg?url';
 import car from '../assets/logo/lockup-car-dark.svg?url';
 import nameHalf from '../assets/logo/lockup-name-dark.svg?url';
+// light theme: the same drawings with black ink and a deeper lime (made from the dark files by swapping
+// the two fills: #F2F0EB -> #0F0F10, #D4F542 -> #B9DD1F; regenerate them the same way)
+import horizontalL from '../assets/logo/lockup-horizontal-light.svg?url';
+import stackedL from '../assets/logo/lockup-stacked-light.svg?url';
+import markL from '../assets/logo/mark-small-light.svg?url';
+import carL from '../assets/logo/lockup-car-light.svg?url';
+import nameHalfL from '../assets/logo/lockup-name-light.svg?url';
+import { themeOf } from '../lib/theme';
 
 interface Props { variant?: 'horizontal' | 'stacked' | 'mark' | 'car' | 'name'; class?: string; name?: string }
 const { variant = 'horizontal', class: cls, name = 'Raghav Motors' } = Astro.props;
 // viewBox width x height of each file, so the image keeps its shape before it loads (no layout shift)
 const FILES = {
-  horizontal: { src: horizontal, w: 500.33, h: 83.73 },
-  stacked: { src: stacked, w: 316.13, h: 117.92 },
-  mark: { src: mark, w: 100, h: 100 },
-  car: { src: car, w: 321.5, h: 83.73 }, // CROP 2.78 23.57 321.5 83.73
-  name: { src: nameHalf, w: 178.83, h: 83.73 }, // CROP 324.28 23.57 178.83 83.73
+  horizontal: { src: horizontal, light: horizontalL, w: 500.33, h: 83.73 },
+  stacked: { src: stacked, light: stackedL, w: 316.13, h: 117.92 },
+  mark: { src: mark, light: markL, w: 100, h: 100 },
+  car: { src: car, light: carL, w: 321.5, h: 83.73 }, // CROP 2.78 23.57 321.5 83.73
+  name: { src: nameHalf, light: nameHalfL, w: 178.83, h: 83.73 }, // CROP 324.28 23.57 178.83 83.73
 } as const;
 const f = FILES[variant];
 const half = variant === 'car' || variant === 'name';
+// Both themes' files are in the page; CSS shows the one for <html data-theme>. The one for the other theme
+// is lazy, so a hidden (display: none) copy is never downloaded; it loads only in a ?theme= preview.
+const theme = themeOf(Astro.locals);
+const w = Math.round(f.w), h = Math.round(f.h), alt = half ? '' : name;
 ---
-<span class:list={['logo', `logo-${variant}`, cls]}><img src={f.src} width={Math.round(f.w)} height={Math.round(f.h)} alt={half ? '' : name} decoding="async" /></span>
+<span class:list={['logo', `logo-${variant}`, cls]}><img class="lg-d" src={f.src} width={w} height={h} alt={alt} decoding="async" loading={theme === 'dark' ? undefined : 'lazy'} /><img class="lg-l" src={f.light} width={w} height={h} alt={alt} decoding="async" loading={theme === 'light' ? undefined : 'lazy'} /></span>
 <style>
   .logo { display: inline-flex; line-height: 0; }
   .logo :global(img) { height: 100%; width: auto; display: block; }
+  .logo .lg-l, :global(html[data-theme='light']) .logo .lg-d { display: none; }
+  :global(html[data-theme='light']) .logo .lg-l { display: block; }
 </style>

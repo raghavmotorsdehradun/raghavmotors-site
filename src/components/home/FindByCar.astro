@@ -89,7 +89,7 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
   .fbc-sec .finder .sel:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
   .fbc-sec .finder .go, .fbc-sec .finder .go:hover { box-shadow: none; }
   .fbc-sec .finder .go { background: transparent; grid-column: 1 / -1; justify-content: center; }
-  @media (hover: hover) { .fbc-sec .finder .go:hover { background: var(--accent); } }
+  @media (hover: hover) { .fbc-sec .finder .go:hover { background: var(--accent-fill); } }
 
   @media (min-width: 768px) {
     .fbc-sec .finder { grid-template-columns: minmax(0, 14rem) minmax(0, 14rem) auto; justify-content: start; gap: 10px; margin-bottom: 20px; }
@@ -97,4 +97,18 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
     .fbc-sec .mk-stage { --box: 52px; }
     .fbc-sec .mk-name { font-size: 16px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  html[data-theme='light'] .fbc-sec .make { border-radius: var(--radius-card); background: radial-gradient(70% 55% at 50% 38%, #f6f5f1, transparent 72%), #ffffff; }
+  html[data-theme='light'] .fbc-sec .mk-stage::after { background: radial-gradient(closest-side, rgba(28, 26, 20, 0.22), transparent); }
+  html[data-theme='light'] .fbc-sec .make.all { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  @media (hover: hover) { html[data-theme='light'] .fbc-sec .make:hover { border-color: var(--line-strong); } html[data-theme='light'] .fbc-sec .make.all:hover { color: var(--accent-ink); border-color: var(--accent-fill); } }
+  html[data-theme='light'] .fbc-sec .make.is-picked { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow-2); }
+  html[data-theme='light'] .fbc-sec .make.is-picked .mk-name { color: var(--text); }
+  /* the finder sits on a soft grey tray, white fields, a lime "Show parts" pill (the reference's finder bar) */
+  html[data-theme='light'] .fbc-sec .finder { padding: 10px; border-radius: calc(var(--radius-card) + 4px); background: var(--surface-3); }
+  html[data-theme='light'] .fbc-sec .finder .sel { border-color: var(--line-strong); background-color: #ffffff; }
+  html[data-theme='light'] .fbc-sec .finder .sel:focus-visible { outline: 2px solid var(--focus); border-color: var(--focus); }
+  html[data-theme='light'] .fbc-sec .finder .go { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  html[data-theme='light'] .fbc-sec .finder .go svg { color: var(--accent-ink); }
+  @media (hover: hover) { html[data-theme='light'] .fbc-sec .finder .go:hover { background: var(--text); border-color: var(--text); color: #ffffff; } html[data-theme='light'] .fbc-sec .finder .go:hover svg { color: var(--accent-fill); } }
 </style>

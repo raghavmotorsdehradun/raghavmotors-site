@@ -120,4 +120,6 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
     .listing { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 40px; }
     .mhead { margin-bottom: 20px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .carask { border-color: rgba(78, 92, 0, 0.35); border-radius: var(--radius-card); background: linear-gradient(90deg, rgba(212, 245, 66, 0.32), rgba(212, 245, 66, 0.1)), #ffffff; }
 </style>

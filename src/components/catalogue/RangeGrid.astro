@@ -139,4 +139,9 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
     .compact { gap: 14px; }
     .compact .cname { font-size: 19px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .tile { border-radius: var(--radius-card); overflow: hidden; }
+  :global(html[data-theme='light']) .stage { background: radial-gradient(70% 60% at 50% 30%, #ffffff, transparent 70%), linear-gradient(180deg, #f7f6f2 0%, var(--stage) 100%); }
+  :global(html[data-theme='light']) .art :global(svg), :global(html[data-theme='light']) .art :global(img) { filter: drop-shadow(0 8px 10px rgba(28, 26, 20, 0.18)); }
+  :global(html[data-theme='light']) .floor { background: radial-gradient(closest-side, rgba(28, 26, 20, 0.22), transparent); }
 </style>

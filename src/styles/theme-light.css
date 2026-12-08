@@ -1,0 +1,149 @@
+/*
+ * LIGHT THEME (8 Dec 2026). Selected by <html data-theme="light">; without it (or with "dark") the site is
+ * the dark theme in tokens.css, unchanged. Same token names as tokens.css: change light values here only.
+ * Look (owner's reference, Dec 2026): warm off-white canvas, white cards with rounded corners and soft grey
+ * shadows, black pill buttons, lime used as a FILL behind black ink (highlighted words, small pills, checked
+ * states), an olive lime for any lime-coloured TEXT, black "ink" panels for the few loud blocks.
+ * Rules: lime is never thin text on white (1.2:1); text tokens keep WCAG 4.5:1 on every surface below;
+ * WhatsApp green stays on WhatsApp actions only. No blur or backdrop filters.
+ *
+ * Contrast (WCAG 2.x, measured): next to each text colour, on bg #f3f2ee / white / surface-3 #eceae4.
+ */
+html[data-theme='light'] {
+  color-scheme: light;
+
+  /* ---- surfaces ---- */
+  --bg: #f3f2ee;             /* page canvas */
+  --surface-1: #ffffff;      /* tiles, cards, the bottom bar */
+  --surface-2: #ffffff;      /* raised: menu, sheets, inputs, search overlay */
+  --surface-3: #eceae4;      /* hover / pressed, soft grey bands */
+
+  /* ---- ink ---- */
+  --text: #0f0f10;           /* 17.1 bg · 19.2 white · 15.9 s3 */
+  --text-2: #3b3a36;         /* 10.2 bg · 11.4 white · 9.5 s3 */
+  --text-muted: #5c5a54;     /* 6.2 bg · 6.9 white · 5.7 s3 (floor for any text) */
+
+  /* ---- lines ---- */
+  --line: #e3e1da;
+  --line-strong: #d3d0c8;
+  --line-input: #7f7c75;     /* 3.6 on white · 3.1 on s3 (WCAG 1.4.11) */
+
+  /* ---- accent: olive for text and marks, lime only as a fill ---- */
+  --accent: #4e5c00;         /* 6.6 bg · 7.4 white · 6.1 s3 · 5.9 on lime */
+  --accent-fill: #d4f542;    /* behind --accent-ink only */
+  --accent-ink: #0b0b0c;     /* 15.9 on lime */
+  --accent-line: rgba(78, 92, 0, 0.32);
+
+  /* ---- actions ---- */
+  --wa: #25d366;
+  --wa-ink: #08261a;         /* 8.1 on --wa */
+  --wa-hover: #3ee07c;
+  --call-bg: #0f0f10;        /* Call the shop: a black pill on light (clearly not green, not lime) */
+  --call-ink: #ffffff;       /* 19.2 */
+  --call-hover: #26262a;
+  --danger: #b3261e;         /* 5.8 bg · 6.5 white */
+
+  /* ---- image stages ---- */
+  --stage: #efeee9;
+  --stage-glow: rgba(255, 255, 255, 0.85);
+  --photo-plate: #f4f3ef;
+  --photo-dim: 1;
+
+  /* ---- depth: soft warm-grey shadows, white sheen; no blur filters ---- */
+  --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --sheen-strong: inset 0 1px 0 #ffffff;
+  --shadow-1: 0 1px 2px rgba(28, 26, 20, 0.05), 0 10px 26px -16px rgba(28, 26, 20, 0.2);
+  --shadow-2: 0 2px 6px rgba(28, 26, 20, 0.06), 0 24px 44px -20px rgba(28, 26, 20, 0.3);
+  --shadow-pop: 0 28px 64px -24px rgba(28, 26, 20, 0.38), 0 0 0 1px rgba(28, 26, 20, 0.06);
+  --shadow-photo: 0 18px 34px -22px rgba(28, 26, 20, 0.42);
+  --shadow-inset: inset 0 1px 2px rgba(28, 26, 20, 0.06);
+  --grad-panel: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --grad-raised: linear-gradient(180deg, #ffffff 0%, #fbfaf8 100%);
+  --grad-band: linear-gradient(180deg, #eceae4 0%, #e8e6df 100%);
+  --lit: radial-gradient(90% 80% at 100% 0%, rgba(212, 245, 66, 0.28), transparent 70%);
+  --glow-lime: 0 10px 22px -14px rgba(15, 15, 16, 0.55);
+  --glow-lime-hover: 0 14px 28px -12px rgba(15, 15, 16, 0.45);
+  --tint-lime: linear-gradient(180deg, rgba(212, 245, 66, 0.22), rgba(212, 245, 66, 0.08));
+  --glow-wa: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px -12px rgba(31, 160, 80, 0.55);
+  --grad-call: linear-gradient(180deg, #2b2b2f 0%, #0f0f10 100%);
+  --grad-ghost: linear-gradient(180deg, #ffffff, #ffffff);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b3a36' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+
+  --focus: #0f0f10;          /* black ring: clear on white, on lime and beside olive */
+  --header-bg: #ffffff;
+  --scrim: rgba(24, 23, 20, 0.42);
+  --scrim-soft: rgba(24, 23, 20, 0.32);
+
+  /* scroll-fx.css tuning: lime pointer light, ink outline for the echo type */
+  --fx-light: rgba(212, 245, 66, 0.3);
+  --fx-echo-line: rgba(15, 15, 16, 0.07);
+
+  /* ---- shape: rounded on light ---- */
+  --radius: 12px;
+  --radius-card: 16px;
+  --radius-btn: 999px;
+}
+
+/* ---- ink panels: the few loud blocks are black on light. Inside them the dark tokens apply again,
+   so their text, lines and buttons need no rules of their own. ---- */
+html[data-theme='light'] .ink-panel {
+  color-scheme: dark;
+  --surface-1: #17171a;
+  --surface-2: #1f1f23;
+  --surface-3: #2a2a2e;
+  --text: #f2f0eb;
+  --text-2: #c9c6be;
+  --text-muted: #a19e96;
+  --line: #2f2e2b;
+  --line-strong: #46443f;
+  --line-input: #6e6c67;
+  --accent: #d4f542;
+  --accent-line: rgba(212, 245, 66, 0.4);
+  --focus: #d4f542;
+  --call-bg: #f2f0eb;
+  --call-ink: #0b0b0c;
+  --call-hover: #ffffff;
+  --grad-call: linear-gradient(180deg, #ffffff 0%, #f2f0eb 55%, #e4e1da 100%);
+  --grad-ghost: linear-gradient(180deg, rgba(242, 240, 235, 0.06), rgba(242, 240, 235, 0));
+  --sheen: inset 0 1px 0 rgba(242, 240, 235, 0.06);
+  background: #0f0f10;
+  color: var(--text);
+}
+
+/* ---- buttons ---- */
+/* primary (non-WhatsApp): a black pill with white words; lime fill on hover */
+html[data-theme='light'] .btn-primary {
+  background: var(--text); color: #ffffff; border-color: var(--text);
+}
+html[data-theme='light'] .btn-primary svg { color: var(--accent-fill); }
+@media (hover: hover) {
+  html[data-theme='light'] .btn-primary:hover { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  html[data-theme='light'] .btn-primary:hover svg { color: var(--accent-ink); }
+}
+/* inside an ink panel the primary is a lime pill (the reference's "Request a part") */
+html[data-theme='light'] .ink-panel .btn-primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); box-shadow: 0 10px 24px -12px rgba(212, 245, 66, 0.5); }
+html[data-theme='light'] .ink-panel .btn-primary svg { color: var(--accent-ink); }
+@media (hover: hover) { html[data-theme='light'] .ink-panel .btn-primary:hover { background: #e2ff5c; } }
+html[data-theme='light'] .btn-ghost, html[data-theme='light'] .bar-outline { border-color: var(--line-strong); box-shadow: 0 1px 2px rgba(28, 26, 20, 0.05); }
+@media (hover: hover) { html[data-theme='light'] :is(.btn-ghost, .bar-outline):hover { border-color: var(--text); } }
+html[data-theme='light'] .ink-panel :is(.btn-ghost, .bar-outline) { border-color: var(--line-input); box-shadow: none; }
+html[data-theme='light'] .link-arrow { border-bottom-color: var(--accent-fill); border-bottom-width: 2px; }
+html[data-theme='light'] .ink-panel .link-arrow { border-bottom-color: var(--accent-line); }
+
+/* ---- highlighted words: lime marker behind black ink (never lime text on white) ---- */
+html[data-theme='light'] .hl {
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, transparent 0.1em, var(--accent-fill) 0.1em, var(--accent-fill) calc(100% - 0.02em), transparent calc(100% - 0.02em));
+  padding-inline: 0.12em; margin-inline: -0.04em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html[data-theme='light'] .ink-panel .hl { color: var(--accent); background: none; padding: 0; margin: 0; }
+
+/* ---- form fields: white and rounded (--radius); the border stays --line-input for 3:1 ---- */
+html[data-theme='light'] .pause-btn { background: var(--surface-1); }
+
+/* ---- dialogs and sheets: a light warm scrim (each component keeps its dark one) ---- */
+html[data-theme='light'] :is(.search-dialog, .cardlg, .sheet, .ag-search, dialog)::backdrop { background: rgba(24, 23, 20, 0.42); }
+
+/* ---- brand logos with a light twin (src/content/brands.ts brandLogoLight): one shows per theme ---- */
+html:not([data-theme='light']) .bl-l, html[data-theme='light'] .bl-d { display: none !important; }

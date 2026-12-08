@@ -40,6 +40,10 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
     border-top: 1px solid var(--line-strong);
     box-shadow: 0 -14px 30px -12px rgba(0, 0, 0, 0.85), var(--sheen);
   }
+  :global(html[data-theme='light']) .contact-bar {
+    background: rgba(255, 255, 255, 0.97); border-top-color: var(--line);
+    box-shadow: 0 -12px 28px -16px rgba(28, 26, 20, 0.3);
+  }
   /* small phones (320 to 359): both labels must fit, so the columns size to their text */
   @media (max-width: 359px) {
     .contact-bar { grid-template-columns: auto minmax(0, 1fr); gap: 6px; padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }

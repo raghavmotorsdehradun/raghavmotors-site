@@ -11,6 +11,7 @@ import '../styles/motion.css';
 import '../styles/type.css';
 import '../styles/scroll-fx.css';
 import '../styles/articles.css';
+import '../styles/theme-light.css';
 import ArticlesHeader from '../components/articles/ArticlesHeader.astro';
 import ArticlesFooter from '../components/articles/ArticlesFooter.astro';
 import NavLoader from '../components/NavLoader.astro';
@@ -19,6 +20,8 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { clip } from '../components/seo/meta';
 import { businessSchema } from '../components/seo/schema';
 import { siteVersion } from '../lib/cache/version';
+import ThemeHead from '../components/ThemeHead.astro';
+import { siteTheme } from '../lib/theme';
 import { absoluteUrl, isIndexable } from '../lib/config';
 import { guidesAbsolute } from '../lib/articles';
 import type { ShopSettings } from '../lib/data/types';
@@ -61,10 +64,13 @@ const og = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
 const indexableHost = isIndexable(Astro.url);
 const robots = !indexableHost ? 'noindex, nofollow' : noindex || isNotFound ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
 const version = await siteVersion();
+// dark by default; light when the shop chose it (settings.site_theme), or for this tab with ?theme= (ThemeHead)
+const theme = siteTheme(settings);
+(Astro.locals as { __theme?: string }).__theme = theme; // read by components/Logo.astro
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
-<html lang="en-IN" data-v={version}>
+<html lang="en-IN" data-v={version} data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -72,8 +78,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     {!isNotFound && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#0B0B0C" />
-    <meta name="color-scheme" content="dark" />
+    <ThemeHead theme={theme} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

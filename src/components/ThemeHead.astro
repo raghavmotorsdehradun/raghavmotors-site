@@ -1,0 +1,27 @@
+---
+/**
+ * Theme meta tags and the pre-paint theme switch. Render it in <head> right after the viewport meta, and
+ * render data-theme on <html> from the same settings (both layouts do). The inline script runs before
+ * the first paint: ?theme=light|dark on any URL stores the choice for this browser tab (sessionStorage)
+ * and every page in the tab then uses it, so the owner can preview the other theme on the live site.
+ * No visible switch on the public site. Server pages stay identical for every visitor (edge cache safe).
+ */
+import { THEME_COLOR, type SiteTheme } from '../lib/theme';
+
+interface Props { theme: SiteTheme }
+const { theme } = Astro.props;
+---
+<meta name="theme-color" content={THEME_COLOR[theme]} />
+<meta name="color-scheme" content={theme} />
+<script is:inline define:vars={{ colors: THEME_COLOR }}>
+  try {
+    var d = document.documentElement, k = 'rm-theme', m = /[?&]theme=(light|dark)(?:&|$)/.exec(location.search);
+    if (m) sessionStorage.setItem(k, m[1]);
+    var t = m ? m[1] : sessionStorage.getItem(k);
+    if (t === 'light' || t === 'dark') {
+      d.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[t]);
+      document.querySelector('meta[name="color-scheme"]').setAttribute('content', t);
+    }
+  } catch (e) {}
+</script>

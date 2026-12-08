@@ -62,4 +62,6 @@ const placeholder = missing && !!product?.kind;
   }
   img { width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--photo-dim)); }
   .none { font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 12px; letter-spacing: 0; color: var(--text-muted); }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .stage::after { box-shadow: none; }
 </style>

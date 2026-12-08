@@ -53,4 +53,13 @@ const { name, alt, ratio = '3 / 2', eager = false, class: cls, position = '50% 5
       border-top: 2px solid var(--accent); border-left: 2px solid var(--accent);
     }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .sphoto { border-radius: var(--radius-card); }
+  :global(html[data-theme='light']) .in { border-radius: inherit; }
+  :global(html[data-theme='light']) .in::after { background: radial-gradient(70% 60% at 100% 0%, rgba(212, 245, 66, 0.12), transparent 70%); box-shadow: none; }
+  @media (min-width: 900px) {
+    :global(html[data-theme='light']) .sphoto { background: #ffffff; border: 1px solid var(--line); border-radius: calc(var(--radius-card) + 6px); }
+    :global(html[data-theme='light']) .in { border-radius: var(--radius-card); }
+    :global(html[data-theme='light']) .sphoto::before { display: none; }
+  }
 </style>

@@ -73,7 +73,7 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   /* the sheet's one primary action: solid lime, like the Platinum Wheels Apply */
   .show {
     width: 100%; min-height: var(--btn-h); display: flex; align-items: center; justify-content: center; cursor: pointer;
-    border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; font-size: 16px;
+    border: 0; background: var(--accent-fill); color: var(--accent-ink); font: inherit; font-weight: 600; font-size: 16px;
   }
   .show:active { transform: scale(0.99); }
   .show:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
@@ -94,4 +94,6 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
   @media (prefers-reduced-motion: reduce) {
     .sheet[open], .sheet[open]::backdrop, .sheet.is-closing { animation: none; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']:not(.js)) .sheet:target { box-shadow: 0 0 0 100vmax rgba(24, 23, 20, 0.42); }
 </style>
