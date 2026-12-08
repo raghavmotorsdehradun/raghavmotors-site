@@ -1,3 +1,5 @@
+> **Read [`docs/KNOWLEDGE_BASE.md`](docs/KNOWLEDGE_BASE.md) first**: the current business rules, decisions, stack, accounts, deploy rules and open items in one place, then [`llm.md`](llm.md) for the code map. This brief below is from 28 Nov 2026 and partly out of date (white Studio layout, SAMPLE fixtures, "never push", RM codes shown, no Supabase yet). Where it disagrees with the knowledge base or the code, those win.
+
 # Raghav Motors website: team brief (read fully before working)
 
 Catalogue website for RAGHAV MOTORS, a car parts and accessories shop at 87 Rajpur Road, Dilaram Bazaar, opp. Pantaloons Showroom, Dehradun 248001. Phone and WhatsApp 097191 91710 (wa.me/919719191710, tel:+919719191710). Open 10 AM to 8 PM, all 7 days; second phone 75360 13474; help available 24x7 on call or WhatsApp. No logo yet (wordmark "Raghav Motors").
