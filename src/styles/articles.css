@@ -514,6 +514,23 @@ html[data-theme='light'] .ag-prose tbody tr:nth-child(even) td { background: rgb
 html[data-theme='light'] .ag-call { border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: var(--surface-1); }
 html[data-theme='light'] .ag-call:hover { border-color: var(--accent-fill); }
 html[data-theme='light'] .ag-wa { border-radius: var(--radius-btn); }
+/* light: rounded white-card shape for the guides (boxes --radius-card, photos / inputs / small boxes --radius, buttons --radius-btn) */
+html[data-theme='light'] .ag-search-bar { border-radius: var(--radius); }
+html[data-theme='light'] .ag-chips a { background: var(--surface-1); border-radius: var(--radius-btn); }
+html[data-theme='light'] .ag-showmore { background: var(--surface-1); border-radius: var(--radius-btn); }
+html[data-theme='light'] .ag-card-img { border-radius: var(--radius); }
+html[data-theme='light'] .ag-card-lead .ag-card-img { border-radius: var(--radius-card); }
+html[data-theme='light'] .ag-topic-grid { border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-1); }
+html[data-theme='light'] :is(.ag-jump, .ag-shopband, .ag-ask, .ag-shoplink) { border-radius: var(--radius-card); }
+html[data-theme='light'] .ag .ag-buy { border-radius: var(--radius-card); }
+html[data-theme='light'] .ag .ag-shop-grid .stage { border-radius: var(--radius); }
+html[data-theme='light'] .ag-toc-d { border-radius: var(--radius-card); }
+html[data-theme='light'] .ag-toc-m { border-radius: var(--radius-card); overflow: hidden; }
+html[data-theme='light'] .ag-prose table { border-radius: var(--radius); }
+html[data-theme='light'] .ag-prose blockquote { border-radius: var(--radius); }
+html[data-theme='light'] .ag-prose img { border-radius: var(--radius); }
+/* category photos: styles/cat-photo.css is not loaded on the guides, so round them here */
+html[data-theme='light'] .ag .cphoto { border-radius: var(--radius); overflow: hidden; }
 @media (max-width: 767px) {
   html[data-theme='light'] .ag-cta-bar { background: rgba(255, 255, 255, 0.97); border-top-color: var(--line); box-shadow: 0 -12px 28px -16px rgba(28, 26, 20, 0.3); }
 }

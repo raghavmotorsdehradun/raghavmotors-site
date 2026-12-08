@@ -238,4 +238,6 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .places { padding-bottom: 72px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .notes { border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-1); }
 </style>

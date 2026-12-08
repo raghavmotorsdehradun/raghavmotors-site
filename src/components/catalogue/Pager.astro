@@ -30,4 +30,6 @@ const nextN = typeof total === 'number' ? Math.min(size, total - to) : size;
   @media (hover: hover) { .next:hover { background: var(--accent-fill); color: var(--accent-ink); } .next:hover :global(svg) { color: var(--accent-ink); } }
   .next:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   @media (max-width: 639.98px) { .next { width: 100%; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .next { border-radius: var(--radius-btn); }
 </style>

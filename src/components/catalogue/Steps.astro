@@ -87,4 +87,6 @@ const at = steps.findIndex((s) => s.current);
     .k { font-size: 12px; }
     .v { font-size: 15px; max-width: 28ch; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .todo .k { opacity: 1; } /* --text-muted at full strength: 6:1 on the light page (0.8 was 3.9:1) */
 </style>

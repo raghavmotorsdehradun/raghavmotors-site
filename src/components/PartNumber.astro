@@ -58,4 +58,6 @@ const { value, variant = 'inline', label = true } = Astro.props;
   .pn-chip.is-done { border-color: var(--accent); }
   .pn-chip.is-done .ico { display: none; }
   @media (prefers-reduced-motion: reduce) { .pn-chip { transition: none; } }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .pn-chip { border-radius: var(--radius); }
 </style>

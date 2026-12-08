@@ -279,4 +279,7 @@ if (p && carCounts) {
     /* Desktop: the related cards share the content width instead of running past the gutter. */
     .scroller li { flex: 1 1 0; min-width: 160px; max-width: 280px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .maker { border-radius: var(--radius-btn); background: var(--surface-1); }
+  :global(html[data-theme='light']) .optlist li { border-radius: var(--radius); }
 </style>

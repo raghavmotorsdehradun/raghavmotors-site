@@ -67,4 +67,7 @@ const star = 'M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4
     .rs-tile { padding: 20px 22px; }
     .rs-num { font-size: 52px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .rs-tile { border-color: var(--line); border-radius: var(--radius-card); background: var(--surface-1); box-shadow: var(--shadow-1); }
+  @media (hover: hover) { :global(html[data-theme='light']) .rs-tile:hover { border-color: var(--accent); } }
 </style>

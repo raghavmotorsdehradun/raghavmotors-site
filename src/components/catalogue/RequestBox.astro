@@ -48,4 +48,6 @@ const t = text ?? (variant === 'empty'
     .box { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; padding: 28px 36px; }
     .box .btn-primary { margin-top: 0; flex: none; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .box { border-radius: var(--radius-card); }
 </style>

@@ -36,4 +36,6 @@ const showBrand = !!p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerC
   @media (hover: hover) {
     .card:hover .name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .card :global(.stage) { border-radius: var(--radius-card); overflow: hidden; }
 </style>

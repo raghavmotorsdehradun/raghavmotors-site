@@ -1,9 +1,13 @@
 ---
 /**
  * HOME: "See us at work" (8 Dec 2026). Replaces the "Follow us on Instagram" shelf: one block that shows the shop
- * at work and leads to Instagram. Left, a large rounded tile: a looping video when `WORK_VIDEO` is set
- * (content/instagram.ts), otherwise the cover of one real reel (WORK_FEATURE) linking to it on Instagram.
- * Right, the heading, one true line, three more reel covers and a "More on Instagram" link.
+ * at work and leads to Instagram. Two layouts:
+ *  - no video yet (today): heading, one true line and the "More on Instagram" link in a head row, then a
+ *    full-width strip of six real reel covers (WORK_STRIP), each linking to its reel. Six across on desktop,
+ *    a sideways-scrolling row on phones (garv, 8 Dec 2026: the single big cover was too big and left the
+ *    right side empty).
+ *  - `WORK_VIDEO` set (content/instagram.ts): a looping video on the left; heading, line, three reel covers
+ *    (WORK_THUMBS) and the link on the right.
  *
  * The video is muted, looped, `playsinline`, `preload="none"` with a poster; src/scripts/work-video.ts plays it
  * only while on screen and pauses it off screen, and does not start it under prefers-reduced-motion or Save-Data
@@ -12,7 +16,7 @@
  */
 import Icon from '../IconUse.astro';
 import { img } from '../../lib/img';
-import { reels, reelHref, WORK_VIDEO, WORK_FEATURE, WORK_THUMBS } from '../../content/instagram';
+import { reels, reelHref, WORK_VIDEO, WORK_STRIP, WORK_THUMBS } from '../../content/instagram';
 import type { ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings }
@@ -20,32 +24,26 @@ const { settings: s } = Astro.props;
 const url = s.instagram_url;
 const handle = url ? '@' + url.replace(/\/+$/, '').split('/').pop() : null;
 const byId = (id: string) => reels.find((r) => r.id === id);
-const feature = byId(WORK_FEATURE);
 const thumbs = WORK_THUMBS.map(byId).filter((r): r is NonNullable<typeof r> => !!r);
+const strip = WORK_STRIP.map(byId).filter((r): r is NonNullable<typeof r> => !!r);
 const video = WORK_VIDEO;
+const LINE = 'Jump starts, battery changes and servicing on cars across Dehradun.';
 ---
-{url && handle && (video || feature) && (
+{url && handle && video && (
   <section class="wrap hs wk cv" aria-labelledby="h-wk" data-reveal>
-    <div class="wk-grid" data-mode={video ? 'video' : 'cover'}>
-      {video ? (
-        <div class="wk-media" data-wk>
-          <video class="wk-v" muted loop playsinline preload="none" poster={video.poster} aria-label={video.label} data-wk-video>
-            <source src={video.src} type="video/mp4" />
-          </video>
-          <button type="button" class="wk-btn" data-wk-toggle aria-label="Play video">
-            <svg class="wk-i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
-            <svg class="wk-i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
-          </button>
-        </div>
-      ) : feature && (
-        <a class="wk-media wk-cover" href={reelHref(feature.id)} target="_blank" rel="noopener" aria-label={`${feature.caption}. Watch on Instagram (opens in a new tab)`}>
-          <img src={img(`/instagram/${feature.id}.webp`)} alt="" width="432" height="768" loading="lazy" decoding="async" />
-          <span class="wk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-        </a>
-      )}
+    <div class="wk-grid" data-mode="video">
+      <div class="wk-media" data-wk>
+        <video class="wk-v" muted loop playsinline preload="none" poster={video.poster} aria-label={video.label} data-wk-video>
+          <source src={video.src} type="video/mp4" />
+        </video>
+        <button type="button" class="wk-btn" data-wk-toggle aria-label="Play video">
+          <svg class="wk-i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+          <svg class="wk-i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+        </button>
+      </div>
       <div class="wk-copy">
         <h2 id="h-wk" class="t-section">See us <span class="hl">at work</span></h2>
-        <p class="wk-line">Jump starts and battery changes on cars across Dehradun, day or night.</p>
+        <p class="wk-line">{LINE}</p>
         {thumbs.length > 0 && (
           <ul class="wk-thumbs" role="list">
             {thumbs.map((r) => (
@@ -63,6 +61,27 @@ const video = WORK_VIDEO;
     </div>
   </section>
 )}
+{url && handle && !video && strip.length > 0 && (
+  <section class="wrap hs wk cv" aria-labelledby="h-wk" data-reveal>
+    <div class="wk-head">
+      <div>
+        <h2 id="h-wk" class="t-section">See us <span class="hl">at work</span></h2>
+        <p class="wk-line">{LINE}</p>
+      </div>
+      <a class="link-arrow wk-more" href={url} target="_blank" rel="noopener">More on Instagram {handle} <Icon name="arrow-up-right" size={18} /></a>
+    </div>
+    <ul class="wk-strip" role="list">
+      {strip.map((r) => (
+        <li>
+          <a class="wk-reel" href={reelHref(r.id)} target="_blank" rel="noopener" aria-label={`${r.caption}. Watch on Instagram (opens in a new tab)`}>
+            <img src={img(`/instagram/${r.id}.webp`)} alt="" width="432" height="768" loading="lazy" decoding="async" />
+            <span class="wk-tp" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <script>
   import '../../scripts/work-video';
@@ -74,8 +93,7 @@ const video = WORK_VIDEO;
     box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; aspect-ratio: 4 / 5; }
   .wk [data-mode='video'] .wk-media { aspect-ratio: 16 / 10; }
   .wk .wk-media img, .wk .wk-v { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .wk .wk-cover img { transition: transform 700ms var(--ease-out); }
-  .wk .wk-play, .wk .wk-btn { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  .wk .wk-btn { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
     border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: #0b0b0c; cursor: pointer; padding: 0; }
   .wk .wk-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .wk .wk-i-pause { display: none; }
@@ -89,15 +107,24 @@ const video = WORK_VIDEO;
   .wk .wk-tp { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
     background: rgba(11, 11, 12, 0.6); border: 1px solid rgba(242, 240, 235, 0.25); color: #f2f0eb; }
   .wk .wk-more { margin-top: 22px; }
+  /* cover strip (no video): head row, then six reel covers */
+  .wk .wk-head { display: flex; flex-direction: column; align-items: flex-start; }
+  .wk .wk-head .wk-more { margin-top: 16px; }
+  .wk .wk-strip { list-style: none; margin: 22px calc(var(--gutter) * -1) 0; padding: 4px var(--gutter) 18px; display: flex; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .wk .wk-strip::-webkit-scrollbar { display: none; }
+  .wk .wk-strip li { flex: 0 0 clamp(132px, 40vw, 190px); scroll-snap-align: start; }
   @media (hover: hover) {
-    .wk .wk-cover:hover img, .wk .wk-reel:hover img { transform: scale(1.04); }
-    .wk .wk-cover:hover .wk-play, .wk .wk-btn:hover { background: var(--accent-fill); }
+    .wk .wk-reel:hover img { transform: scale(1.04); }
+    .wk .wk-btn:hover { background: var(--accent-fill); }
   }
-  @media (prefers-reduced-motion: reduce) { .wk .wk-cover:hover img, .wk .wk-reel:hover img { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .wk .wk-reel:hover img { transform: none; } }
   @media (min-width: 900px) {
-    .wk .wk-grid { gap: 56px; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
-    .wk .wk-grid[data-mode='video'] { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-    .wk .wk-grid[data-mode='cover'] { justify-content: start; }
+    .wk .wk-grid { gap: 56px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .wk .wk-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .wk .wk-head .wk-more { margin-top: 0; flex-shrink: 0; }
+    .wk .wk-line { max-width: none; }
+    .wk .wk-strip { margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; overflow: visible; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
   html[data-theme='light'] .wk .wk-media { border-radius: var(--radius-card); border-color: transparent; }

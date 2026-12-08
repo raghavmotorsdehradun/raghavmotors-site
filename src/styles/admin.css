@@ -507,7 +507,7 @@ html[data-theme='light'] .a-btn { background: var(--surface-1); border-color: va
 html[data-theme='light'] .a-btn.is-primary { background: var(--text); border-color: var(--text); color: #ffffff; box-shadow: var(--glow-lime); }
 html[data-theme='light'] .a-btn.is-primary svg { color: var(--accent-fill); }
 html[data-theme='light'] .a-btn.is-danger { background: var(--surface-1); }
-html[data-theme='light'] .a-btn.is-danger-solid { color: #ffffff; }
+html[data-theme='light'] .a-btn.is-danger-solid { background: var(--danger); border-color: var(--danger); color: #ffffff; }   /* the white-pill rule above outranks the base red fill: restate it (white on --danger 6.5) */
 html[data-theme='light'] .a-btn.is-outline { background: transparent; border-color: var(--line-input); }
 @media (hover: hover) {
   html[data-theme='light'] .a-btn:hover:not(:disabled):not(.is-primary):not(.is-danger-solid) { background: var(--surface-1); border-color: var(--text); }
@@ -594,6 +594,7 @@ html[data-theme='light'] .a-dialog { border-radius: var(--radius-card) var(--rad
 html[data-theme='light'] .a-toast { background: var(--text); color: #ffffff; border-color: var(--text); border-radius: var(--radius); }
 html[data-theme='light'] .a-toast.is-error { background: var(--danger); border-color: var(--danger); color: #ffffff; }
 html[data-theme='light'] .a-lightbox, html[data-theme='light'] .ld-lightbox { color-scheme: dark; --text: #f2f0eb; }
+html[data-theme='light'] :is(.a-lightbox, .ld-lightbox) .a-btn { color: var(--accent-ink); }   /* white pills on the black photo view: --text is light in here, so the words need black ink */
 
 /* product editor (editor.css): white cards, black primary, olive marks */
 html[data-theme='light'] .pe-top { background: var(--header-bg); }
@@ -607,9 +608,11 @@ html[data-theme='light'] .pe-seg { border: 0; background: var(--surface-3); bord
 html[data-theme='light'] .pe-seg button { background: transparent; border-radius: var(--radius-btn); min-height: 44px; }
 html[data-theme='light'] .pe-seg button + button { border-left: 0; }
 html[data-theme='light'] .pe-seg button.is-on { background: var(--text); color: #ffffff; }
+html[data-theme='light'] .pe-seg button.is-on svg { color: var(--accent-fill); flex-shrink: 0; }   /* same lime tick as .a-seg; it was squeezed thin beside a two-line label */
 html[data-theme='light'] .pe-status, html[data-theme='light'] .pe-chip { border-radius: var(--radius-btn); }
 html[data-theme='light'] .pe-status.is-published { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
 html[data-theme='light'] .pe-chip { background: var(--surface-1); }
+html[data-theme='light'] :is(.pe-statusopt, .pe-search, .pe-photo, .rp-pick button) { border-radius: var(--radius); }   /* square boxes left from the dark look */
 html[data-theme='light'] .pe-qchip.is-on { background: var(--text); border-color: var(--text); color: #ffffff; }
 html[data-theme='light'] .pe-box.is-on { background: var(--text); border-color: var(--text); color: var(--accent-fill); }
 html[data-theme='light'] .a-photo, html[data-theme='light'] .a-photo-add { border-radius: var(--radius); background: var(--photo-plate); }
@@ -626,6 +629,9 @@ html[data-theme='light'] .ld-ib.ld-wa { color: #13894a; }   /* WhatsApp icon on 
 @media (hover: hover) { html[data-theme='light'] .ld-ib.ld-wa:hover { color: #0f6e3b; } }
 html[data-theme='light'] .ld-quick button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: var(--surface-1); color: var(--text-2); font-size: 15px; }
 html[data-theme='light'] .ld-quick button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: #ffffff; }
+/* follow-up day chips on a lead: same pills as the other light controls ("on" = black fill, white words) */
+html[data-theme='light'] .fu-chips button { border-radius: var(--radius-btn); background: var(--surface-1); }
+html[data-theme='light'] .fu-chips button.is-on { background: var(--text); border-color: var(--text); color: #ffffff; }
 html[data-theme='light'] .fu-tag { border-radius: var(--radius-btn); padding-inline: 9px; }
 html[data-theme='light'] .fu-tag.is-today { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
 html[data-theme='light'] body.a-app :is(.fu-list, .rp-list, .as-list, .sr-list) { padding-inline: 16px; }

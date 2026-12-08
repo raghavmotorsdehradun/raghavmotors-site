@@ -59,7 +59,7 @@ body.a-app .ld-list { list-style: none; margin: 0; padding: 0 16px; border-top: 
 .ld-hdr { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 0 8px; min-height: 52px; border-bottom: 1px solid var(--line); }
 .ld-back { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .ld-ref { font-size: 13px; color: var(--text-muted); }
-.ld-detail { padding: 14px 16px 0; display: grid; gap: 14px; }
+.ld-detail { padding: 14px 16px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ld-dname { font-size: 26px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.15; overflow-wrap: anywhere; margin: 0; }
 .ld-dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); border-top: 1px solid var(--line); margin: 0; }
 .ld-dl dt, .ld-dl dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -67,7 +67,7 @@ body.a-app .ld-list { list-style: none; margin: 0; padding: 0 16px; border-top: 
 .ld-dl dd { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
 .ld-pre { white-space: pre-wrap; }
 .ld-h { padding-inline: 0; }
-.ld-photos-s, .ld-follow { display: grid; gap: 12px; }
+.ld-photos-s, .ld-follow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .ld-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; max-width: 520px; }
 .ld-photo { aspect-ratio: 1; border: 1px solid var(--line-strong); background: var(--surface-2); padding: 0; display: grid; place-items: center; overflow: hidden; color: var(--text-muted); font-size: 12px; cursor: pointer; }
 .ld-photo img { width: 100%; height: 100%; object-fit: cover; }

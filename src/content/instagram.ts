@@ -22,14 +22,15 @@ export const reelHref = (id: string) => `https://www.instagram.com/reel/${id}/`;
  *
  * WORK_VIDEO is the drop-in. Today it is null because the repo and the shared reels folder hold no real shop
  * footage (the files in reels/reels are screen-recorded promos of this website, not the shop at work, and the
- * Instagram reels cannot be downloaded from here). While it is null the large tile shows the cover of the reel
- * WORK_FEATURE and links to it on Instagram. To switch to a looping video: put a 6 to 12 s, silent, 720p-or-lower
+ * Instagram reels cannot be downloaded from here). While it is null the section shows a strip of six reel
+ * covers (WORK_STRIP), each linking to its reel on Instagram. To switch to a looping video: put a 6 to 12 s, silent, 720p-or-lower
  * H.264 MP4 (under about 1.5 MB) and a poster (WebP or JPEG) in public/video/ and set, for example:
  *   export const WORK_VIDEO = { src: '/video/shop-at-work.mp4', poster: '/video/shop-at-work.webp', label: 'A jump start in Dehradun' } as WorkVideo | null;
  * Nothing else changes (poster, play/pause button, play only while on screen, no autoplay under reduced motion or Save-Data).
  */
 export interface WorkVideo { src: string; poster: string; label: string }
 export const WORK_VIDEO = null as WorkVideo | null;
-/** the reel whose cover fills the large tile while there is no video; and the three small reels beside it */
-export const WORK_FEATURE = 'DeWB1fJRZYT';
+/** while there is no video: the six reel covers in the full-width strip (garv, 8 Dec 2026: one big cover left
+ *  the right side empty); with a video: the three small reels beside it */
+export const WORK_STRIP: readonly string[] = ['DeWB1fJRZYT', 'DTM5gO-gW8d', 'DYNY6wAzK5r', 'Dfoj54KNTBu', 'DbGLKTzho9k', 'DeTefkHh42n'];
 export const WORK_THUMBS: readonly string[] = ['DTM5gO-gW8d', 'DYNY6wAzK5r', 'Dfoj54KNTBu'];

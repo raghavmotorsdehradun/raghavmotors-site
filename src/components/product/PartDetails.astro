@@ -159,4 +159,6 @@ const first = tabs[0]?.id;
     .numbers .specs { max-width: 820px; }
     .specs > div { grid-template-columns: minmax(0, 12em) minmax(0, 1fr); }
   }
+  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
+  :global(html[data-theme='light']) .n { border-radius: var(--radius-btn); }
 </style>
