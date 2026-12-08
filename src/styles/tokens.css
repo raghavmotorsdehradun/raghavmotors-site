@@ -8,35 +8,34 @@
  * passes 4.5:1 on every surface step (--bg .. --surface-3); --line / --line-strong are decorative.
  */
 
-/* Saira (Omnibus-Type, SIL OFL), one variable file: weight 400-700, width 75-100%.
-   Type round 4 "Pit Lane" (1 Dec 2026): headings in condensed bold capitals (width --wd-display),
-   body and UI at width 100%, labels in small spaced capitals. Part numbers use the same face with
-   tabular figures. Subset to Latin (scripts/subset-fonts.py); the rupee sign is separate.
-   The heading/label treatment lives in styles/type.css. */
+/* Google Sans Flex (SIL OFL 1.1), one variable file, weight axis only, 400-700 (type round 6,
+   8 Dec 2026, owner's pick from the fonts-r6 board). Headings sentence case, weight 600, tight
+   tracking; body and UI regular; small labels may stay spaced capitals. Part numbers use the same
+   face with tabular figures. Subset to Latin (scripts/subset-fonts.py); the rupee sign is a
+   separate tiny file. The heading/label treatment lives in styles/type.css. */
 @font-face {
-  font-family: 'Saira';
+  font-family: 'Google Sans Flex';
   font-style: normal;
   font-weight: 400 700;
-  font-stretch: 75% 100%;
   font-display: swap;
-  src: url('/fonts/saira-var.woff2') format('woff2');
+  src: url('/fonts/google-sans-flex-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Saira';
+  font-family: 'Google Sans Flex';
   font-style: normal;
   font-weight: 400 700;
-  font-stretch: 75% 100%;
   font-display: swap;
-  src: url('/fonts/saira-rupee.woff2') format('woff2');
+  src: url('/fonts/google-sans-flex-rupee.woff2') format('woff2');
   unicode-range: U+20B9;
 }
-/* Fallback tuned so the swap does not shift the layout much. */
+/* Fallback tuned to the brand face's width and line box, so the swap barely shifts the layout. */
 @font-face {
-  font-family: 'Saira Fallback';
+  font-family: 'Google Sans Flex Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Roboto');
-  size-adjust: 100%;
-  ascent-override: 100%;
-  descent-override: 28%;
+  size-adjust: 98.5%;        /* Arial is 1.6% wider than GSF at weight 400 (measured) */
+  ascent-override: 98.1%;    /* GSF ascent 1932/2000, divided by size-adjust */
+  descent-override: 29%;     /* GSF descent 572/2000, divided by size-adjust */
+  line-gap-override: 0%;
 }
 
 :root {
@@ -124,14 +123,11 @@
   --ink-2: var(--text-2);
 
   /* ---- type ---- */
-  --font-sans: 'Saira', 'Saira Fallback', system-ui, sans-serif;
+  --font-sans: 'Google Sans Flex', 'Google Sans Flex Fallback', system-ui, sans-serif;
   /* No monospace any more: codes and part numbers use the brand face with tabular figures.
      Kept as a name so existing rules keep working; pair it with --num where digits line up. */
   --font-mono: var(--font-sans);
   --num: tabular-nums;
-  /* width axis: display headings run condensed (Pit Lane), text stays normal */
-  --wd-display: 75%;
-  --wd-label: 100%;
 
   /* size / tracking pairs: display tight, body near zero, mono labels open */
   --t-hero: 46px;    --tr-hero: -1.2px;

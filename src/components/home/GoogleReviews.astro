@@ -150,7 +150,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv .jd-logo.is-sm { width: 14px; height: 14px; border-radius: 3px; font-size: 7.5px; }
 
   /* rating stars: grey base with a yellow fill clipped to the rating */
-  .grv .grv-stars { position: relative; display: inline-block; line-height: 0; }
+  .grv .grv-stars { position: relative; display: inline-block; flex: none; line-height: 0; white-space: nowrap; }
   /* one star and one Google "G" drawn once, reused with <use> (was ~1,000 SVG nodes on home) */
   .grv .grv-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
   .grv .grv-stars svg { display: inline-block; margin-right: 1px; width: 14px; height: 14px; }

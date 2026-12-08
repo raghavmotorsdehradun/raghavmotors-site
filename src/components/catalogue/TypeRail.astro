@@ -80,7 +80,7 @@ const { items, label, variant = 'row', title } = Astro.props;
 
   /* list variant: the desktop filter rail */
   .list { border-bottom: var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
-  .ttl { margin: 0 0 8px; font-size: var(--t-sub); font-weight: 600; font-stretch: 88%; color: var(--text); }
+  .ttl { margin: 0 0 8px; font-size: var(--t-sub); font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
   .list ul { flex-direction: column; gap: 2px; margin: 0; padding: 0; overflow: visible; }
   .list .stop, .list li:first-child .stop { min-height: 48px; padding: 4px 10px 4px 12px; gap: 12px; }
   .list .stop::after { left: 0; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; transform: scaleY(0); transform-origin: 50% 0; }

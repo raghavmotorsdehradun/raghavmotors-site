@@ -15,7 +15,7 @@ const logo = fs.readFileSync(path.join(root, 'src/assets/logo/lockup-stacked-dar
   .replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg width="640" ');
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:SG;font-weight:400 700;src:url(${font('saira-var.woff2')}) format('woff2')}
+@font-face{font-family:SG;font-weight:400 700;src:url(${font('google-sans-flex-var.woff2')}) format('woff2')}
 
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;background:#0B0B0C;color:#F2F0EB;font-family:SG,sans-serif;position:relative;overflow:hidden}

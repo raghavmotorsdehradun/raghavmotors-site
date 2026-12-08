@@ -243,7 +243,7 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
     border: 1px solid var(--line-strong); background: var(--surface-1) var(--grad-panel); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none;
     transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
-  .all-k { font-size: 17px; font-weight: 600; font-stretch: 88%; text-transform: none; }
+  .all-k { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
   .all-n { margin-left: auto; font-size: 14px; color: var(--accent); font-variant-numeric: var(--num); text-align: right; }
   .all :global(.all-go) { flex: none; color: var(--accent); transition: transform var(--dur) var(--ease-out); }
   @media (hover: hover) { .all:hover { border-color: var(--accent-line); box-shadow: var(--shadow-2); } .all:hover :global(.all-go) { transform: translateX(4px); } }

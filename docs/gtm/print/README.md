@@ -14,4 +14,4 @@ Text uses only confirmed facts. raghavmotors.in is printed: print only after the
 
 Rebuild: `pip install segno`, then `python3 build.py <outdir>` and `node render.js <outdir>`
 (Playwright Chromium; reads the logo from /mnt/project-files/raghavmotors/design/logo/round3d/
-and the font from public/fonts/saira-var.woff2).
+and the font from fonts/saira-var.woff2 here: the print pieces keep Saira, the website moved to Google Sans Flex on 8 Dec 2026).

@@ -48,7 +48,7 @@ const picks = featured(await getArticles(), 3);
   .gc-img { grid-row: 1 / span 3; align-self: center; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--stage); border: 1px solid var(--line); }
   .gc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
   .gc-k { align-self: end; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .gc-t { font-stretch: 88%; font-weight: 600; font-size: 16px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .gc-t { font-weight: 600; letter-spacing: -0.01em; font-size: 16px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .gc-m { font-size: 13px; color: var(--text-muted); }
   @media (hover: hover) {
     .gc-card:hover .gc-img img { transform: scale(1.04); }

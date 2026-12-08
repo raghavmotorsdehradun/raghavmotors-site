@@ -2,7 +2,7 @@
 import base64, re, sys, segno, pathlib
 LOGO = pathlib.Path('/mnt/project-files/raghavmotors/design/logo/round3d/')
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
-FONT = base64.b64encode(open(str(pathlib.Path(__file__).resolve().parents[3] / 'public/fonts/saira-var.woff2'),'rb').read()).decode()
+FONT = base64.b64encode(open(str(pathlib.Path(__file__).resolve().parent / 'fonts/saira-var.woff2'),'rb').read()).decode()
 BG, INK, QUIET, LIME = '#0B0B0C', '#F2F0EB', '#A9A7A1', '#D4F542'
 WA = 'https://wa.me/919719191710'
 

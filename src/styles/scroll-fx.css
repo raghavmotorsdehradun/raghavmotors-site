@@ -60,8 +60,8 @@
 }
 .fx-echo > span {
   position: absolute; left: 0; top: 50%; translate: 0 -50%; white-space: nowrap; will-change: transform;
-  font-family: var(--font-sans); font-stretch: var(--wd-display); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(180px, 21vw, 320px); line-height: 0.8; letter-spacing: 0.005em;
+  font-family: var(--font-sans); font-weight: 600;
+  font-size: clamp(180px, 21vw, 320px); line-height: 0.8; letter-spacing: -0.03em;
   color: transparent; -webkit-text-stroke: 1px var(--fx-echo-line);
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fx-echo { display: block; } }

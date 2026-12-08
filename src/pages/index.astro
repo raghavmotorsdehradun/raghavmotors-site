@@ -265,8 +265,8 @@ const tiles: Tile[] = [
   main .f-body { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 12px 12px 14px; }
   main .brand { font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
   main .fname { font-size: 15px; font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  main .f-go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
-    letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); transition: color var(--dur-fast); }
+  main .f-go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;
+    color: var(--accent); transition: color var(--dur-fast); }
   main .f-go svg { transition: transform var(--dur) var(--ease-out); }
   @media (hover: hover) {
     main .feat:hover { color: var(--text); transform: translateY(var(--lift));
@@ -318,9 +318,9 @@ const tiles: Tile[] = [
     background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); border-left: 2px solid var(--accent); box-shadow: var(--shadow-1);
     transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
   main .duo-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  main .duo-t { font-stretch: 88%; font-weight: 600; text-transform: uppercase; font-size: 24px; line-height: 1.05; letter-spacing: -0.3px; }
+  main .duo-t { font-weight: 600; font-size: 23px; line-height: 1.1; letter-spacing: -0.02em; }
   main .duo-d { font-size: 15px; line-height: 1.4; color: var(--text-2); }
-  main .duo-go { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  main .duo-go { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--accent); white-space: nowrap; }
   main .duo-go svg { transition: transform var(--dur) var(--ease-out); }
   @media (hover: hover) {
     main .duo-i:hover { color: var(--text); border-color: var(--accent-line); border-left-color: var(--accent); box-shadow: var(--shadow-2); }

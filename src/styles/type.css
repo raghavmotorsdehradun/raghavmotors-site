@@ -1,37 +1,38 @@
 /*
- * Type treatment, round 4 "Pit Lane" (1 Dec 2026). Font and sizes live in tokens.css; this file
- * sets HOW the roles are cased, weighted and spaced, on top of base.css and the components.
- *   Headings   condensed bold capitals (width --wd-display), tight leading
- *   Item names product, category and car names: semi-condensed semibold, normal case
- *   Labels     eyebrows, crumbs, desktop nav: small capitals spaced 0.14em
- *   Actions    primary button and arrow links: capitals, semi-condensed bold, spaced 0.06em
+ * Type treatment, round 6 (8 Dec 2026): Google Sans Flex, the owner's pick from the fonts-r6 board
+ * (column B). Font and sizes live in tokens.css; this file sets HOW the roles are cased, weighted
+ * and spaced, on top of base.css and the components.
+ *   Headings   sentence case as written, semibold 600, tight tracking (-0.03em), leading ~1.05
+ *   Item names product, category and car names: semibold, normal case, a touch tight
+ *   Labels     eyebrows, crumbs, desktop nav: small capitals spaced 0.12em (kept from round 4)
+ *   Actions    primary button and arrow links: sentence case as written, semibold
  * The `html:root` prefix outranks Astro's component-scoped rules (.x[data-astro-cid]) so the
  * components do not each need editing.
  */
 
 /* ---- headings ---- */
 html:root :is(.t-hero, .t-d1, .t-d2, .t-page, .t-section, .b-head, #pname, .grv-num, h1.t-sub) {
-  font-stretch: var(--wd-display); font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.005em; line-height: 0.9;
+  font-weight: 600; text-transform: none;
+  letter-spacing: -0.03em; line-height: 1.05;
 }
-html:root .t-hero { font-size: calc(var(--t-hero) * 1.22); }
-html:root .t-section { font-size: calc(var(--t-section) * 1.15); }
-html:root .t-page { font-size: calc(var(--t-page) * 1.12); }
-html:root #pname { font-size: clamp(32px, 3.4vw, 48px); line-height: 0.95; text-wrap: balance; }
-html:root #pname.long { font-size: clamp(28px, 2.8vw, 40px); }
-/* small headings that are not display: keep normal case, a little condensed */
-html:root :is(.t-sub:not(h1), .t-h3) { font-stretch: 88%; font-weight: 600; letter-spacing: 0; }
+html:root .t-hero { font-size: calc(var(--t-hero) * 1.1); line-height: 1.04; }
+html:root .t-section { font-size: calc(var(--t-section) * 1.04); line-height: 1.1; }
+html:root .t-page { font-size: var(--t-page); line-height: 1.08; }
+html:root #pname { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.025em; text-wrap: pretty; }
+html:root #pname.long { font-size: clamp(24px, 2.6vw, 36px); }
+/* small headings that are not display */
+html:root :is(.t-sub:not(h1), .t-h3) { font-weight: 600; letter-spacing: -0.01em; }
 
 /* ---- item names ---- */
-html:root :is(.name, .fname, .cname, .make, .svc-name, .cb-line) { font-stretch: 88%; font-weight: 600; letter-spacing: 0; }
+html:root :is(.name, .fname, .cname, .make, .svc-name, .cb-line) { font-weight: 600; letter-spacing: -0.01em; }
 
 /* ---- labels ---- */
 html:root :is(.eyebrow, .crumb) {
-  text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 600; font-stretch: 100%;
+  text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600;
 }
-html:root .desk-nav a { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; font-weight: 500; }
+html:root .desk-nav a { text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; font-weight: 500; }
 
 /* ---- actions ---- */
 html:root :is(.btn-primary, .link-arrow) {
-  text-transform: uppercase; font-stretch: 85%; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: none; font-weight: 600; letter-spacing: -0.005em;
 }
