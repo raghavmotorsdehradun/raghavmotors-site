@@ -1,13 +1,13 @@
 /**
  * Type-ahead and count endpoint for search.
- *   GET /api/search?q=brake pad            -> { items: [{ name, slug, meta, thumb }], more }  (max 6)
- *   GET /api/search?q=..&model=..&count=1  -> { count, more }  (filter sheet "Show N parts"; exact when the source counts)
+ *   GET /api/search?q=brake pad            -> { items: [{ name, slug, meta, thumb }], more, help? }  (max 6; help: links for a search with no results)
+ *   GET /api/search?q=..&model=..&count=1  -> { count, more }  (filter sheet: does anything match; exact when the source counts)
  * Meta line: key spec and fit, never a part number. Optional filters: category, model (slugs); brand (slug, repeatable); size (pack size, repeatable). Same rules as /search (RLS shows live parts only).
  */
 import { GENERAL_FIT, fitSummary } from '../../lib/format';
 import type { APIRoute } from 'astro';
 import { getData } from '../../lib/data';
-import { cleanQuery, dropLookAlikes, isSearchable, pickBrands, pickSizes, resolveFilters } from '../../components/catalogue/lib';
+import { cleanQuery, dropLookAlikes, isSearchable, pickBrands, pickSizes, resolveFilters, searchHelp } from '../../components/catalogue/lib';
 
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -59,7 +59,8 @@ export const GET: APIRoute = async ({ url }) => {
       const meta = [p.keySpec, fits && !p.isUniversal ? `Fits ${fits}` : fits].filter(Boolean).join(' · ');
       return { name: p.name, slug: p.slug, meta, thumb: p.thumb?.src ?? null };
     });
-    return new Response(JSON.stringify({ items, more: res.hasMore || unique.length > 6 }), { headers: HEADERS });
+    const help = !items.length && !hasFilter ? await searchHelp(data, await data.getMakes(), q) : undefined;
+    return new Response(JSON.stringify({ items, more: res.hasMore || unique.length > 6, help }), { headers: HEADERS });
   } catch {
     return new Response(JSON.stringify({ items: [], more: false, error: true }), { status: 500, headers: { ...HEADERS, 'Cache-Control': 'no-store' } });
   }

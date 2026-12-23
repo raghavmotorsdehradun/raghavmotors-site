@@ -53,9 +53,8 @@ const catNames = batteryOnly ? [] : tops.slice(0, 4).map((c) => c.name.toLowerCa
 const intro = chosen
   ? `${brand.name} ${chosen.name.toLowerCase()} at Raghav Motors.`
   : `${brand.is_oem ? 'Genuine ' : ''}${brand.name} parts at Raghav Motors${catNames.length ? `: ${joinNames(catNames)}` : ''}.`;
-const fmt = (n: number) => n.toLocaleString('en-IN');
 const desc = clip((page > 1 ? `Page ${page}. ` : '') + (chosen
-  ? `${brand.name} ${chosen.name.toLowerCase()} for cars at Raghav Motors, Rajpur Road, Dehradun.${total ? ` ${fmt(total)} ${total === 1 ? 'part' : 'parts'} listed.` : ''} See which cars each part fits, then ask on WhatsApp.`
+  ? `${brand.name} ${chosen.name.toLowerCase()} for cars at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`
   : `${brand.name} ${thing} at Raghav Motors, Rajpur Road, Dehradun${catNames.length ? `: ${joinNames(catNames)}` : ''}. See which cars each part fits, then ask on WhatsApp.`));
 const tabs = [
   { label: 'All', href: here, active: !chosen },
@@ -63,7 +62,6 @@ const tabs = [
 ];
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands', href: routes.brands }, { label: brand.name }];
 const waText = `Hi Raghav Motors, I'm looking for ${brand.name}${chosen ? ' ' + chosen.name.toLowerCase() : ''}.\nMy car (make, model, year):`;
-const countText = total !== null ? `${fmt(total)} ${total === 1 ? 'part' : 'parts'}` : null;
 const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
 ---
 <Base settings={settings} title={title} description={desc} noindex={extra} path={canonical}
@@ -73,9 +71,8 @@ const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
   {tops.length > 1 && <div class="wrap tabs"><Chips chips={tabs} label={`${brand.name} categories`} /></div>}
   <section class="wrap list" aria-label={`${brand.name} parts`}>
     <h2 class="t-sub">{chosen ? `${brand.name} ${chosen.name.toLowerCase()}` : `All ${brand.name} parts`}</h2>
-    {countText && <p class="count">{countText}</p>}
     <ResultGrid items={items} settings={settings} wide label={`${brand.name} parts`} />
-    <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
+    <Pager page={page} hasMore={res.hasMore}
       prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
       nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />
     <div class="end"><RequestBox /></div>
@@ -86,7 +83,7 @@ const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
   .notsure a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .tabs { padding-top: 8px; }
   .list { padding-top: 24px; }
-  .count { margin: 4px 0 16px; font-size: 14px; color: var(--text-muted); font-variant-numeric: var(--num); }
+  .list h2 { margin-bottom: 16px; }
   .end { padding-top: 40px; padding-bottom: 8px; }
   @media (min-width: 768px) { .end { padding-top: 56px; } }
 </style>

@@ -2,7 +2,7 @@
 /**
  * The category flow's choices (main categories on /categories, types on a category's type step) as
  * showroom tiles: a numbered square with the real part photo (components/home/CategoryArt.astro), then the
- * name, the count of listed parts and, for main categories, the first few types as a quiet line.
+ * name and, for main categories, the first few types as a quiet line. No part counts (garv, 23 Dec 2026).
  * The whole tile is one link. The photo comes from the slug (and the parent's slug for a type); a real
  * uploaded picture (img) wins.
  * Motion: the tiles rise in on arrival (data-enter); on hover the photo grows a little and a
@@ -14,7 +14,6 @@ import CategoryArt from '../home/CategoryArt.astro';
 export interface RangeItem {
   name: string;
   href: string;
-  count?: number | null;
   /** Category slug for the graphic, and its parent's slug for a type. */
   artSlug: string;
   artParent?: string | null;
@@ -25,7 +24,6 @@ export interface RangeItem {
 /** compact: the tiles become rows (small picture beside the name) at every width, so a long set does not push what follows far down. The default look is unchanged. */
 interface Props { items: RangeItem[]; label: string; numbered?: boolean; compact?: boolean }
 const { items, label, numbered = false, compact = false } = Astro.props;
-const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
 const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +${t.length - 3}` : t.join(', '));
 ---
 <ul class:list={['range', { compact }]} role="list" aria-label={label} data-enter>
@@ -37,9 +35,8 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
           <span class="art"><CategoryArt slug={p.artSlug} parent={p.artParent} src={p.img} size={200} /></span>
         </span>
         <span class="body">
-          <span class="cname">{p.name}</span>
-          <span class="meta">
-            {typeof p.count === 'number' && <span class="count">{fmt(p.count)}</span>}
+          <span class="top">
+            <span class="cname">{p.name}</span>
             <Icon name="arrow-right" size={16} class="go" />
           </span>
           {p.types && p.types.length > 0 && <span class="types">{typeLine(p.types)}</span>}
@@ -68,10 +65,9 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
     transition: transform var(--dur-slow) var(--ease-expo);
   }
   .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 11px 12px 13px; }
-  .cname { font-size: 16px; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
-  .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
-  .count { white-space: nowrap; }
-  .meta :global(.go) { flex: none; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .cname { min-width: 0; font-size: 16px; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+  .top :global(.go) { flex: none; margin-top: 0.1em; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
   .stage :global(.cphoto) { --cat-r: var(--r-sm); }
   .types { display: none; font-size: 13px; line-height: 1.35; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -92,7 +88,6 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
   @media (min-width: 768px) {
     .body { padding: 14px 16px 16px; gap: 6px; }
     .cname { font-size: 20px; }
-    .meta { font-size: 14px; }
     .types { display: block; }
     .idx { top: 12px; left: 14px; font-size: 12px; }
   }
@@ -108,14 +103,12 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
   .compact .art { width: 100%; }
   .compact .body { align-content: center; padding: 8px 8px 8px 4px; gap: 2px; min-width: 0; }
   .compact .cname { font-size: 14px; }
-  .compact .meta { font-size: 12px; }
-  .compact .meta :global(.go) { display: none; }
+  .compact .top :global(.go) { display: none; }
   @media (min-width: 768px) {
     .compact { gap: 12px; }
     .compact .stage { width: 104px; aspect-ratio: auto; padding: 10px; }
     .compact .body { padding: 12px 16px; gap: 3px; }
     .compact .cname { font-size: 18px; }
-    .compact .meta { font-size: 14px; }
     .compact .types { display: none; }
   }
   @media (min-width: 1100px) {

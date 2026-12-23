@@ -8,8 +8,9 @@
  * Search is the FIRST tool at the very top of every page: a link to /search (works with no JS);
  * with JS it opens the search overlay (<dialog>) with the field focused.
  * Menu is a <details> overlay: works with no JS, closes on Escape / outside tap with JS.
- * Sections (Categories, Request a part, Car won't start? = jump start): inline nav from 1180px; below that a second
- * row under the logo row, part of the header so it sticks with it (--header-h covers both rows).
+ * Sections (Categories, Shop by car, Batteries, Request a part, Car won't start? = jump start): inline nav from 1180px; below that a second
+ * row under the logo row (phones: only the three marked `phone`, five do not fit; Shop by car and
+ * Batteries are in the menu there), part of the header so it sticks with it (--header-h covers both rows).
  * Call and WhatsApp buttons sit in the logo row from 1024px (the phone menu carries them below that).
  * Very short screens (max-height 480px: landscape phone, 400% zoom): the header scrolls with the page.
  * Logo hand-off (hero pages): the hero already shows the logo's car, so at the top the header shows only
@@ -42,9 +43,11 @@ const mode = tone === 'hero' ? 'hero' : 'solid';
 const popular = (await getData().getCategoryTree()).slice(0, 6);
 const path = Astro.url.pathname;
 const sections = [
-  { href: routes.categories, label: 'Categories', match: ['/categories', '/category'], bolt: false },
-  { href: routes.request, label: 'Request a part', match: ['/request'], bolt: false },
-  { href: routes.jumpStart, label: "Car won't start?", match: ['/jump-start'], bolt: true }, // garv, 7 Dec 2026: plainer than "Jump start" for a new visitor
+  { href: routes.categories, label: 'Categories', match: ['/categories', '/category'], bolt: false, phone: true },
+  { href: routes.cars, label: 'Shop by car', match: ['/cars'], bolt: false, phone: false }, // garv, 23 Dec 2026
+  { href: routes.carBattery, label: 'Batteries', match: ['/car-battery'], bolt: false, phone: false },
+  { href: routes.request, label: 'Request a part', match: ['/request'], bolt: false, phone: true },
+  { href: routes.jumpStart, label: "Car won't start?", match: ['/jump-start'], bolt: true, phone: true }, // garv, 7 Dec 2026: plainer than "Jump start" for a new visitor
 ];
 const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/'));
 ---
@@ -113,7 +116,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   </div>
   <nav class="sub-nav" aria-label="Sections">
     {sections.map((n) => (
-      <a href={n.href} class:list={{ 'is-js': n.bolt }} aria-current={isOn(n.match) ? 'page' : undefined}>
+      <a href={n.href} class:list={{ 'is-js': n.bolt, 'not-phone': !n.phone }} aria-current={isOn(n.match) ? 'page' : undefined}>
         <span>{n.label}</span>{n.bolt && <Icon name="bolt" size={14} stroke={1.8} />}
       </a>
     ))}
@@ -135,14 +138,16 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       <button type="submit" class="sd-go" aria-label="Search"><Icon name="arrow-right" size={22} /></button>
     </div>
     <ul id="sd-list" class="sd-list" role="listbox" aria-label="Suggestions" data-sd-list hidden></ul>
+    <p class="sd-wait" data-sd-wait hidden></p>
     <div class="sd-none" data-sd-none hidden>
       <p class="sd-none-h">No parts found for <span data-sd-q></span>.</p>
+      <ul class="sd-chips sd-help" role="list" data-sd-help hidden></ul>
       <p>Can't find your part? <a class="sd-ask" href={routes.request}>Ask us</a>.</p>
     </div>
     <p class="sr-only" role="status" aria-live="polite" data-sd-status></p>
     {popular.length > 0 && (
       <div class="sd-pop" data-sd-hint>
-        <p class="eyebrow">Popular</p>
+        <p class="eyebrow">Categories</p>
         <ul class="sd-chips" role="list">
           {popular.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
         </ul>
@@ -158,6 +163,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
 <script>
   // Header tone switch (hero pages), search overlay, menu dismissal.
   import { initSearchOverlay } from '../scripts/search-overlay';
+  import { backCloses } from '../scripts/back-closes';
   const header = document.querySelector<HTMLElement>('.site-header');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (header && header.dataset.mode === 'hero' && hero && 'IntersectionObserver' in window) {
@@ -233,6 +239,8 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     const setInert = (on: boolean) => behind().forEach((el) => { el.inert = on; });
     const loopable = () => [summary, ...Array.from(menu.querySelectorAll<HTMLElement>('.menu-panel a[href]'))].filter(Boolean) as HTMLElement[];
     const shut = () => { menu.open = false; };
+    // the phone's Back button closes the menu; a link in it takes the place of that extra step
+    const back = backCloses(() => close(false));
     const close = (refocus: boolean) => { if (menu.open) animateOut(menu, shut); if (refocus) summary?.focus(); };
     // closing by the button: let the panel fade out first
     summary?.addEventListener('click', (e) => { if (menu.open && !calm.matches) { e.preventDefault(); close(false); } });
@@ -255,8 +263,15 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       document.documentElement.classList.toggle('menu-open', menu.open);
       header?.classList.toggle('is-menu', menu.open);
       setInert(menu.open);
+      if (menu.open) back.opened(); else back.closed();
       // short screens: the header scrolls with the page, so the panel (fixed under it) needs the top
       if (menu.open && matchMedia('(max-height: 480px)').matches) window.scrollTo(0, 0);
+    });
+    menu.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('.menu-panel a[href]');
+      if (!a || a.target || a.origin !== location.origin || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      back.go(a.href);
     });
     // back/forward cache: never come back with the menu open
     addEventListener('pageshow', () => { if (menu.open) menu.open = false; });
@@ -380,6 +395,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--glass-edge);
   }
   @media (max-width: 349.98px) { .sub-nav a { font-size: 13px; gap: 3px; letter-spacing: -0.2px; } }
+  @media (max-width: 767.98px) { .sub-nav .not-phone { display: none; } }
   .sub-nav a:active { color: var(--text); }
   .sub-nav a[aria-current='page'] { color: var(--text); }
   /* a fixed-size mark, so moving between sections only has to translate it */
@@ -389,7 +405,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   .sub-nav :global(svg) { color: var(--accent); flex-shrink: 0; }
   /* tablets: sized to the words and left aligned with the page, like on phones */
   @media (min-width: 600px) {
-    .sub-nav { grid-template-columns: repeat(3, max-content); justify-content: start; padding-inline: calc(var(--gutter) - var(--float-inset)); }
+    .sub-nav { display: flex; justify-content: start; padding-inline: calc(var(--gutter) - var(--float-inset)); }
     .sub-nav a { padding-inline: 24px; }
     .sub-nav a:first-child { padding-left: 0; }
   }
@@ -446,11 +462,15 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     .desk-wa:hover { color: var(--wa-ink); background: var(--wa-hover); }
     .menu { display: none; }
   }
-  /* 1180 to 1299: the three links run tighter so "Car won't start?" fits beside the Call and WhatsApp buttons */
-  @media (min-width: 1180px) and (max-width: 1299.98px) {
+  /* 1180 and up: five links run tight so they fit beside the Call and WhatsApp buttons (the row stops growing
+     with --max-w, so wide screens have no more room); under 1300 Batteries waits */
+  @media (min-width: 1180px) and (max-width: 1299.98px) { .site-header .desk-nav a[href='/car-battery'] { display: none; } }
+  @media (min-width: 1180px) {
     .site-header .desk-nav { margin-left: 8px; }
     .site-header .desk-nav a { padding-inline: 9px; font-size: 13px; gap: 4px; }
+    .desk-nav :global(svg) { flex-shrink: 0; }
   }
+  @media (min-width: 1400px) { .site-header .desk-nav a { padding-inline: 12px; font-size: 14px; } }
   /* 1180 and up: the section links sit inline in the logo row (they do not fit beside the buttons below that) */
   @media (min-width: 1180px) {
     /* each link its own item: a hairline divider between them (owner, 1 Dec 2026: they ran together) */
@@ -588,9 +608,12 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
   .sd-none-h { color: var(--text); font-weight: 500; font-size: 18px; margin-bottom: 4px; overflow-wrap: anywhere; }
   .sd-ask { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: var(--target); }
   .sd-pop { margin-top: 20px; }
+  .sd-wait { margin-top: 18px; color: var(--text-2); font-size: 16px; line-height: 1.45; }
+  .sd-wait[hidden], .sd-help[hidden] { display: none; }
+  .sd-help { margin-bottom: 8px; }
   .sd-pop[hidden] { display: none; }
   .sd-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .sd-chips a { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); color: var(--text); text-decoration: none; font-size: 15px; transition: border-color var(--dur-fast) var(--ease-out); }
+  .sd-chips :global(a) { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); color: var(--text); text-decoration: none; font-size: 15px; transition: border-color var(--dur-fast) var(--ease-out); }
   @media (hover: hover) { .sd-chips a:hover { border-color: var(--accent); color: var(--text); } }
   .sd-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; }
   @media (min-width: 768px) {

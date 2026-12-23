@@ -92,6 +92,29 @@ export function fitSummary(fitments: Fitment[], opts: { prefer?: string[]; show?
   return names.length > show ? `${head} +${names.length - show}` : head;
 }
 
+/**
+ * What tells one part from another for a single car: its years and its variant, "2018 to 2021, Diesel".
+ * Year rows that touch or overlap are joined. Empty when the rows say nothing more than the car itself.
+ */
+export function fitDetail(rows: Fitment[]): string {
+  const spans: [number, number][] = [];
+  // one row with no years means every year: then years say nothing
+  if (rows.length && rows.every((f) => f.yearFrom || f.yearTo)) {
+    const sorted = rows.map((f): [number, number] => [f.yearFrom ?? -Infinity, f.yearTo ?? Infinity]).sort((a, b) => a[0] - b[0]);
+    for (const [from, to] of sorted) {
+      const last = spans[spans.length - 1];
+      if (last && from <= last[1] + 1) last[1] = Math.max(last[1], to);
+      else spans.push([from, to]);
+    }
+  }
+  const yearText = spans.length > 2 ? [] : spans.flatMap(([a, b]) =>
+    a === -Infinity && b === Infinity ? [] : a === -Infinity ? [`up to ${b}`] : b === Infinity ? [`${a} onwards`] : a === b ? [`${a}`] : [`${a} to ${b}`]);
+  // short variants only ("Diesel", "1.2L Petrol"); a part with many is not told apart by listing them
+  const notes = rows.every((f) => f.note) ? [...new Set(rows.map((f) => f.note!.trim()))] : [];
+  const noteText = notes.length <= 2 && notes.join(', ').length <= 28 ? notes : [];
+  return [...yearText, ...noteText].join(', ');
+}
+
 export function stockLabel(stock: StockStatus, s: Pick<ShopSettings, 'stock_label_in' | 'stock_label_order'>): string {
   return stock === 'in_stock' ? s.stock_label_in : s.stock_label_order;
 }

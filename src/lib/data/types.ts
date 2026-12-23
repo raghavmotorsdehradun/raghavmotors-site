@@ -222,6 +222,11 @@ export interface DataSource {
    * without a query parser leaves it out and search simply does not remember the car.
    */
   carInQuery?(q: string): string | null;
+  /**
+   * For a search that found nothing: the car model and the kind of part its words name, and whether that
+   * kind is listed for that car. Optional, like carInQuery.
+   */
+  namedInQuery?(q: string): Promise<{ modelId: string | null; kind: { slug: string; name: string } | null; both: boolean }>;
   getFeatured(limit?: number): Promise<ProductSummary[]>;
   /**
    * Home page "Our bestsellers": a hand-kept list of popular products (src/lib/data/bestsellers.json),

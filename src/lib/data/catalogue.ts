@@ -100,7 +100,7 @@ interface P {
   anyCar: boolean;
   /** brand and name words, to rank a name hit above a hit in the fitment text */
   name: string;
-  photo: boolean;
+  photo: number;
   /** Discontinued by the shop: the page still shows, listings and search skip it. */
   gone?: boolean;
   /** Set when the shop changed it. */
@@ -121,7 +121,7 @@ const mkP = (r: RawProduct, i: number): P => {
     models: new Set(r[12].map((f) => f[0])),
     anyCar: (r[10] & 1) === 1,
     name: ' ' + norm(`${data.brands[r[3]] ?? ''} ${r[2]}`),
-    photo: !!r[14] && r[14][2] === 0,
+    photo: !r[14] ? 0 : r[14][2] === 0 ? 1 : 0.5,
   };
 };
 const BASE_PRODUCTS: P[] = data.products.map(mkP);
@@ -469,7 +469,7 @@ function runSearch(query: ProductQuery, q: string): P[] {
       if (makeModels.some((m) => p.models.has(m))) s += 5;
       else if (!exactPart) continue;
     }
-    if (p.photo) s += 1;
+    s += p.photo; // photos lead: the part's own, then a representative one, then none
     scored.push({ p, s });
   }
   scored.sort((a, b) => b.s - a.s || a.p.i - b.p.i);
@@ -794,6 +794,17 @@ function createBaseSource(): DataSource {
     carInQuery(q) {
       const { models } = parse(q);
       return models.length === 1 ? MODELS[models[0]!]!.id : null;
+    },
+    async namedInQuery(q) {
+      const { models, kind } = parse(q);
+      const m = models.length === 1 ? models[0]! : null;
+      const listed = m !== null && PRODUCTS.some((p) => p.models.has(m));
+      const live = kind?.is_visible && PRODUCTS.some((p) => inCat(p, kind)) ? kind : null;
+      return {
+        modelId: listed ? MODELS[m!]!.id : null,
+        kind: live ? { slug: live.slug, name: live.name } : null,
+        both: listed && !!live && PRODUCTS.some((p) => p.models.has(m!) && inCat(p, live)),
+      };
     },
     async getCarPartCounts() {
       return CAR_COUNTS;

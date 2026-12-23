@@ -84,7 +84,6 @@ const overflow = pageOverflow(page, items.length, total, PAGE_SIZE);
 if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: overflow > 1 ? overflow : null }), 302);
 // A car with no linked part yet: an "Ask us" page, not a list, and not for search engines.
 const noParts = items.length === 0 && active.length === 0;
-const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : null;
 const setCar = JSON.stringify({ makeSlug: make.slug, makeName: make.name, modelSlug: model.slug, modelName: model.name, modelKey: key });
 // One category, no brand or size filter, at least 3 parts: a page worth indexing ("Brake pads for Swift").
 const categoryOnly = Boolean(chosen) && picked.length === 0 && sizes.length === 0 && !noParts && total !== null && total >= 3;
@@ -93,7 +92,6 @@ const showTiles = !chosen && active.length === 0 && page === 1 && !noParts && wi
 const catTiles = withParts.map((c) => ({
   name: c.name,
   href: withQuery(here, { category: c.slug }),
-  count: countable ? (facets.tops[c.id] ?? 0) : null,
   img: c.image_path ? imageUrl(c.image_path, 'site-images') : null,
   artSlug: c.slug,
 }));
@@ -107,19 +105,17 @@ const catTitle = catWords
   : '';
 const title = `${catTitle || `${car} spare parts in Dehradun`}${page > 1 ? `, page ${page}` : ''}`;
 const canonical = categoryOnly ? (page > 1 ? withQuery(here, { category: chosen!.slug, page }) : catHere) : (page > 1 && active.length === 0 ? withQuery(here, { page }) : here);
-// A real sentence from the data: how many parts, and which brands the facets actually hold.
+// A real sentence from the data: which brands the facets actually hold (no part counts).
 const brandNames = facets.brands.flatMap((x) => { const b = brandById.get(x.id); return b ? [b.name] : []; });
 const brandList = brandNames.length === 0 ? '' : brandNames.length <= 3
-  ? `, from ${brandNames.length > 1 ? `${brandNames.slice(0, -1).join(', ')} and ${brandNames[brandNames.length - 1]}` : brandNames[0]}`
-  : `, from ${brandNames.slice(0, 3).join(', ')} and ${brandNames.length - 3} more ${brandNames.length - 3 === 1 ? 'brand' : 'brands'}`;
-const intro = chosen && !noParts && total !== null && total > 0
-  ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${brandList}.`
-  : null;
+  ? `From ${brandNames.length > 1 ? `${brandNames.slice(0, -1).join(', ')} and ${brandNames[brandNames.length - 1]}` : brandNames[0]}.`
+  : `From ${brandNames.slice(0, 3).join(', ')} and more brands.`;
+const intro = chosen && !noParts && brandList ? brandList : null;
 const description = noParts
   ? `Tell Raghav Motors, Rajpur Road, Dehradun, which part you need for your ${car} and we'll reply on WhatsApp.`
   : categoryOnly
-    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${chosen ? `${chosen.name} for the ${car}: ` : ''}${intro} Raghav Motors, Rajpur Road, Dehradun.`)
-    : clip(`${page > 1 ? `Page ${page}. ` : ''}Spare parts for the ${car}${countText ? `, ${countText} listed,` : ''} at Raghav Motors, Rajpur Road, Dehradun. Pick the part, then get the price on WhatsApp or call the shop.`);
+    ? clip(`${page > 1 ? `Page ${page}. ` : ''}${chosen ? `${chosen.name} for the ${car}. ` : ''}${intro ? `${intro} ` : ''}Raghav Motors, Rajpur Road, Dehradun.`)
+    : clip(`${page > 1 ? `Page ${page}. ` : ''}Spare parts for the ${car} at Raghav Motors, Rajpur Road, Dehradun. Pick the part, then get the price on WhatsApp or call the shop.`);
 const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name, href: routes.make(make.slug) }, { label: model.name }];
 const noindex = !categoryOnly && (active.length > 0 || noParts);
 // Header and bottom-bar WhatsApp: the shop hears the car (and the part type, when one is picked).
@@ -158,13 +154,12 @@ const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
     carClearHref={routes.cars}
     tabs={showTiles ? [] : tabs}
     heading={chosen ? `${chosen.name} listed for the ${model.name}` : showTiles ? `All parts for the ${car}` : `Parts for the ${car}`}
-    count={noParts ? null : countText}
     active={active}
   >
     {items.length > 0 ? (
       <>
         <ResultGrid items={items} settings={settings} car={{ slug: model.slug, name: model.name }} label={`Parts for ${car}`} />
-        <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
+        <Pager page={page} hasMore={res.hasMore}
           prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
           nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />
         <p class="more"><a class="link-arrow" href={withQuery(routes.search(), { model: key })} data-keep>Search within {car} <Icon name="arrow-right" size={18} /></a></p>

@@ -107,9 +107,9 @@ export const GET: APIRoute = async () => {
     '',
     ...live.map((b) => link(b!.name, routes.brand(b!.slug))),
     '',
-    '## Cars with the most listed parts',
+    '## Popular cars',
     '',
-    ...topModels.map((x) => link(`${x.m.name} ${x.md.name}`, routes.model(x.m.slug, x.md.slug), `${x.n} parts`)),
+    ...topModels.map((x) => link(`${x.m.name} ${x.md.name}`, routes.model(x.m.slug, x.md.slug))),
     '',
     ...(guides.length
       ? [

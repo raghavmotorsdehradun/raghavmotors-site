@@ -26,7 +26,7 @@ const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWith
 const description = clip(`Can't find your part, or need several? Send ${settings.shop_name}, Dehradun, the car and the part, your parts list or the chassis number. Luxury and imported cars too. Collect the next day or get it delivered. WhatsApp ${displayPhone(settings.whatsapp)}.`);
 
 const steps = [
-  { title: 'Send your part or list', text: 'Type the parts, add photos, or just send the chassis number.' },
+  { title: 'Send your part or list', text: 'Type the parts, add photos, or just send the chassis number (it is on your RC).' },
   { title: 'We confirm on WhatsApp', text: 'We check each part against your car and reply with what fits.' },
   { title: 'Collect or get it delivered', text: 'Pick up from the shop the next day, or we bring it to you.' },
 ];

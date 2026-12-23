@@ -1,44 +1,77 @@
 ---
 /**
  * /brands: logo tiles for brands that have a logo but no parts listed yet (garv, 23 Dec 2026).
- * Logo and name only: no part count, and no link, since there is no page to open.
+ * There is no page to open, so each tile opens WhatsApp with the brand's name in the message. The first
+ * SHOWN tiles are in view; the rest open with "Show all brands" (<details>, no script).
  * Logos: the same files and optical sizes as the home shelf (src/content/brands.ts).
  */
-import { allBrandLogos, brandLogoLight } from '../../content/brands';
+import Icon from '../Icon.astro';
+import { allBrandLogos, brandLogoLight, type BrandLogo } from '../../content/brands';
 import { img } from '../../lib/img';
+import { waHref } from '../../lib/whatsapp';
 
-/** Slugs already shown higher up the page. */
-interface Props { listed: string[] }
+/** listed: slugs already shown higher up the page. */
+interface Props { listed: string[]; whatsapp: string }
+const { whatsapp } = Astro.props;
 const listed = new Set(Astro.props.listed);
 const brands = allBrandLogos.filter((b) => !listed.has(b.slug));
+const SHOWN = 24;
+// a tail of only a few tiles is not worth a tap
+const cut = brands.length > SHOWN + 4 ? SHOWN : brands.length;
+const sets: BrandLogo[][] = [brands.slice(0, cut), brands.slice(cut)];
+const ask = (name: string) => waHref(whatsapp, `Hi Raghav Motors, I'm looking for ${name} parts.\nMy car (make, model, year):`);
+const tiles = (xs: BrandLogo[]) => xs.map((b) => {
+  const file = b.file ?? b.slug;
+  return {
+    name: b.name, href: ask(b.name), src: img(`/brands/${file}.webp`), light: brandLogoLight(file),
+    size: { width: Math.round(40 * b.scale * b.aspect), height: Math.round(40 * b.scale) },
+    vars: `--h:${b.scale};${b.shift ? `--shift:${b.shift};` : ''}`,
+  };
+});
 ---
 {brands.length > 0 && (
   <section class="wrap mb" aria-labelledby="h-more">
     <h2 id="h-more" class="t-sub">More brands</h2>
-    <ul role="list">
-      {brands.map((b) => {
-        const file = b.file ?? b.slug;
-        const light = brandLogoLight(file);
-        const size = { width: Math.round(40 * b.scale * b.aspect), height: Math.round(40 * b.scale) };
-        const vars = `--h:${b.scale};${b.shift ? `--shift:${b.shift};` : ''}`;
-        return (
-          <li class="glass-card">
-            <span class="stage">
-              <img class:list={[{ 'bl-d': !!light }]} src={img(`/brands/${file}.webp`)} alt="" {...size} loading="lazy" decoding="async" style={vars} />
-              {light && <img class="bl-l" src={img(light)} alt="" {...size} loading="lazy" decoding="async" style={vars} />}
-            </span>
-            <span class="name">{b.name}</span>
-          </li>
-        );
-      })}
-    </ul>
+    <p class="line">Tap a brand to ask for it on WhatsApp.</p>
+    {sets.map((set, i) => {
+      const list = (
+        <ul role="list">
+          {tiles(set).map((b) => (
+            <li>
+              <a class="tile glass-card glass-press" href={b.href} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">
+                <span class="stage" aria-hidden="true">
+                  <img class:list={[{ 'bl-d': !!b.light }]} src={b.src} alt="" {...b.size} loading="lazy" decoding="async" style={b.vars} />
+                  {b.light && <img class="bl-l" src={img(b.light)} alt="" {...b.size} loading="lazy" decoding="async" style={b.vars} />}
+                </span>
+                <span class="name"><span class="sr-only">Ask on WhatsApp for </span>{b.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      );
+      if (!set.length) return null;
+      return i === 0 ? list : <details class="rest"><summary class="glass-press">Show all brands <Icon name="chevron-down" size={18} /></summary>{list}</details>;
+    })}
   </section>
 )}
 <style>
   .mb { padding-top: 40px; }
-  .mb h2 { margin: 0 0 12px; }
+  .mb h2 { margin: 0; }
+  .line { margin: 4px 0 12px; font-size: 15px; color: var(--text-2); }
   ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  li { display: flex; flex-direction: column; min-width: 0; overflow: hidden; --card-r: var(--r-md); }
+  li { min-width: 0; }
+  .tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--text); text-decoration: none; --card-r: var(--r-md); }
+  .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) { .tile:hover { border-color: var(--line-strong); } .tile:hover .name { color: var(--text); } }
+  .rest { margin-top: 8px; }
+  .rest summary {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--target); cursor: pointer; list-style: none;
+    font-size: 15px; font-weight: 600; color: var(--text);
+  }
+  .rest summary::-webkit-details-marker { display: none; }
+  .rest summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .rest summary :global(svg) { color: var(--accent); }
+  .rest[open] summary { display: none; }
   .stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 68px; padding: 0 10%; }
   .stage img {
     display: block; width: auto; max-width: 100%; height: calc(var(--logo-h, 22px) * var(--h, 1)); object-fit: contain;
@@ -49,6 +82,7 @@ const brands = allBrandLogos.filter((b) => !listed.has(b.slug));
   @media (min-width: 640px) { ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @media (min-width: 768px) {
     ul { gap: 12px; }
+    .rest { margin-top: 12px; }
     .stage { height: 84px; --logo-h: 28px; }
     .name { font-size: 13px; padding-bottom: 10px; }
   }

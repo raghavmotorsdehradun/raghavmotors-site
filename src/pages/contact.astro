@@ -45,7 +45,7 @@ const alts = altPhones(settings);
       <div class="about" data-reveal data-stagger>
         <p>{story.short} {story.long}</p>
         <p>We keep genuine company parts and many other brands, from budget to premium. Can't find your part? Ask us.</p>
-        <p>We deliver across Dehradun and send parts to nearby towns, the hills and the plains, from {delivery.highlights.slice(0, 3).join(', ')} to {delivery.highlights.at(-1)}. <a href={routes.delivery}>See all delivery areas</a>.</p>
+        <p>We deliver across Dehradun and send parts to nearby towns, the hills and the plains, including {delivery.highlights.slice(0, 3).join(', ')} and {delivery.highlights.at(-1)}. <a href={routes.delivery}>See all delivery areas</a>.</p>
       </div>
 
       <section class="services" aria-labelledby="svc-h">
@@ -61,7 +61,7 @@ const alts = altPhones(settings);
       <dl class="facts glass-card">
         <div><dt class="eyebrow">Address</dt><dd>{shortAddress(settings)}</dd></div>
         <div><dt class="eyebrow">Hours</dt><dd>{settings.hours_text}</dd></div>
-        <div><dt class="eyebrow">Parts</dt><dd>{settings.supply_note}</dd></div>
+        <div><dt class="eyebrow">Help</dt><dd>{settings.supply_note}</dd></div>
         <div>
           <dt class="eyebrow">Phone</dt>
           <dd class="phones">

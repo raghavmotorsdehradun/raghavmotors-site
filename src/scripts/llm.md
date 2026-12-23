@@ -17,13 +17,14 @@ Page or component specific:
 - `reviews-row.ts` (`components/home/GoogleReviews.astro`): looping review ticker on `[data-grv]`; clones cards, tap/drag control, Read more (`[data-more]`, `[data-clamp]`).
 - `work-video.ts` (`components/home/Instagram.astro`): plays the "See us at work" loop only while on screen, pauses it off screen, no autoplay under reduced motion or Save-Data; play/pause button `[data-wk-toggle]`. No-op when `WORK_VIDEO` is null.
 - `find-by-car.ts` (`components/home/FindByCar.astro`): Make/Model/Show parts on `[data-fbc-*]`; goes to `/cars/<make>/<model>`; falls back to the plain GET `/cars/go`.
-- `search.ts` (`catalogue/SearchBox.astro`) and `search-overlay.ts` (`Header.astro`): ARIA combobox over `/api/search` (250 ms debounce, 2-letter minimum, 6 results). Overlay shows part name and makes only, never part numbers.
+- `search.ts` (`catalogue/SearchBox.astro`) and `search-overlay.ts` (`Header.astro`): ARIA combobox over `/api/search` (250 ms debounce, 2-letter minimum, 6 results). Overlay shows part name and makes only, never part numbers; it says "Searching…" when slow, says when it cannot load, and links to the car or category when nothing is found.
 - `nav-loader.ts` (`components/NavLoader.astro`): adds `html.is-navigating` after 150 ms of a slow navigation; releases on pageswap/pageshow/pagehide/Escape/timeout.
 - `filter-sheet.ts` (`listing/Listing.astro`): filter forms: model list follows make, remembers car, opens the sheet `<dialog>`, rail applies on change, live "Show N parts".
 - `gallery.ts` (`product/ProductGallery.astro`): counter, dots, arrow keys over a scroll-snap track.
 - `part-tabs.ts` (`product/PartDetails.astro`): tab switching, arrow keys, `#fits`, find-in-page opens the right panel, sliding underline.
 - `product-car.ts` (`pages/part/[slug].astro`): swaps the car token in the product WhatsApp links (`@@CAR@@`, see `components/product/wa.ts`).
-- `lead-sheet.ts` (`components/LeadSheet.astro`): price pop-up; buttons are real links, the save is a keepalive `saveEnquiry`; two Skips switch it off for 30 days.
+- `lead-sheet.ts` (`components/LeadSheet.astro`): price pop-up; buttons are real links, the save is a keepalive `saveEnquiry`; two Skips switch it off for 30 days. A mistyped mobile or email stops Send with a message.
+- `back-closes.ts`: `backCloses(close)`: the phone's Back button closes a layer instead of leaving the page. Used by: lead-sheet.ts, the phone menu in Header.astro.
 - `request-form.ts` (`enquiry/RequestForm.astro`): live message preview, models follow make, check, shrink and upload photos, save, open WhatsApp.
 - `jump-start.ts` (`pages/jump-start.astro`): live message, models follow make, "Use my location".
 - `workshops-form.ts` (`pages/workshops.astro`): name and mobile required, save, open WhatsApp. Message is `<form data-intro>, this is <name>. <form data-tail>` (tail "Parts list for my workshop / my fleet:"), else `data-message`.

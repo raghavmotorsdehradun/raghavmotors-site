@@ -34,14 +34,13 @@ const brandById = new Map(brands.map((b) => [b.id, b]));
 const brandLinks = (facets?.brands ?? []).flatMap((x) => {
   const b = brandById.get(x.id);
   // A brand with only a stray item in the category (e.g. a terminal spray) is not a battery brand.
-  return b && cat && (x.count ?? 0) >= 3 ? [{ name: b.name, count: x.count, href: withQuery(routes.brand(b.slug), { category: cat.slug }) }] : [];
+  return b && cat && (x.count ?? 0) >= 3 ? [{ name: b.name, href: withQuery(routes.brand(b.slug), { category: cat.slug }) }] : [];
 });
 // Eight batteries, a mix of brands: the first of each brand, then the rest in list order.
 // Only real batteries: they carry a size or capacity line; care products filed here do not.
 const all = (res?.items ?? []).filter((p) => !!p.keySpec);
 const firsts = all.filter((p, i) => all.findIndex((q) => q.brand === p.brand) === i);
 const items = [...firsts, ...all.filter((p) => !firsts.includes(p))].slice(0, 8);
-const total = typeof res?.total === 'number' ? res.total : null;
 const wa = 'Hi Raghav Motors, I need a car battery.\nMy car (make, model, year):';
 const facts = [
   { label: 'Where', value: 'Rajpur Road', icon: 'pin' as const },
@@ -81,8 +80,8 @@ const facts = [
             <FormStep n={0} title="Your car" id="bp-st-car">
               <CarPicker makes={makes} category={cat.slug} />
               <ul class="poles" role="list">
-                <li><BatteryLeftFigure /><span>Left positive</span></li>
-                <li><BatteryRightFigure /><span>Right positive</span></li>
+                <li><BatteryLeftFigure /><span>Plus (+) on the left</span></li>
+                <li><BatteryRightFigure /><span>Plus (+) on the right</span></li>
               </ul>
             </FormStep>
           )}
@@ -99,7 +98,7 @@ const facts = [
       <h2 id="bp-brands" class="eyebrow">Battery brands</h2>
       <ul class="chips" role="list">
         {brandLinks.map((b) => (
-          <li><a class="chip glass-chip glass-press" href={b.href}>{b.name}<span class="n">{(b.count ?? 0).toLocaleString('en-IN')}</span><Icon name="arrow-right" size={14} /></a></li>
+          <li><a class="chip glass-chip glass-press" href={b.href}>{b.name}<Icon name="arrow-right" size={14} /></a></li>
         ))}
       </ul>
     </section>
@@ -108,7 +107,7 @@ const facts = [
   {items.length > 0 && cat && (
     <section class="wrap block" aria-labelledby="bp-list">
       <div class="row-head">
-        <h2 id="bp-list" class="t-sub">Car batteries{total ? `, ${total.toLocaleString('en-IN')} listed` : ''}</h2>
+        <h2 id="bp-list" class="t-sub">Car batteries</h2>
         <a class="link-arrow" href={routes.category(cat.slug)}>All car batteries <Icon name="arrow-right" size={16} /></a>
       </div>
       <ResultGrid items={items} settings={settings} label="Car batteries" wide eagerFirst={0} />
@@ -165,7 +164,6 @@ const facts = [
     display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px;
     font-size: 16px; font-weight: 500; color: var(--text); text-decoration: none;
   }
-  .chip .n { font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
   @media (hover: hover) {
     .chip:hover { border-color: var(--accent); }

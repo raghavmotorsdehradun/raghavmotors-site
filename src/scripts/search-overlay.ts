@@ -2,7 +2,8 @@
  * Header search overlay type-ahead: an ARIA combobox over /api/search (same endpoint and the same
  * 250 ms debounce / 2-letter minimum / 6 results as the /search page, src/scripts/search.ts).
  * Suggestions show the part name and the makes it fits only: never part numbers or shop codes.
- * No results: "No parts found" with an "Ask us" link. The plain form still works without any of this
+ * No results: "No parts found" with links to the car or category the words name, and "Ask us". While an
+ * answer is slow it says "Searching…", and it says so when the search cannot be reached. The plain form still works without any of this
  * (Enter with no suggestion highlighted submits GET /search).
  * Keyboard: Arrow Down / Up move through the suggestions, Enter opens the highlighted one.
  * Escape is handled by the dialog owner (Header.astro): one press closes the overlay.
@@ -10,11 +11,15 @@
 import { routes } from '../lib/routes';
 
 interface Item { name: string; slug: string; meta: string }
+interface Help { label: string; href: string }
+interface Answer { items: Item[]; more: boolean; help?: Help[] }
 
 export function initSearchOverlay(dlg: HTMLDialogElement) {
   const input = dlg.querySelector<HTMLInputElement>('[data-sd-input]')!;
   const list = dlg.querySelector<HTMLUListElement>('[data-sd-list]')!;
   const none = dlg.querySelector<HTMLElement>('[data-sd-none]')!;
+  const helpList = dlg.querySelector<HTMLUListElement>('[data-sd-help]')!;
+  const wait = dlg.querySelector<HTMLElement>('[data-sd-wait]')!;
   const noneQ = dlg.querySelector<HTMLElement>('[data-sd-q]')!;
   const status = dlg.querySelector<HTMLElement>('[data-sd-status]')!;
   const hint = dlg.querySelector<HTMLElement>('[data-sd-hint]');
@@ -22,7 +27,7 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
   let timer = 0;
   let ctl: AbortController | null = null;
   // answers already fetched on this page (query string -> response), oldest dropped at 50
-  const cache = new Map<string, { items: Item[]; more: boolean }>();
+  const cache = new Map<string, Answer>();
 
   const setOpen = (o: boolean) => {
     list.hidden = !o;
@@ -30,8 +35,16 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
     if (!o) { active = -1; input.removeAttribute('aria-activedescendant'); }
     if (hint) hint.hidden = o || !none.hidden;
   };
-  const showNone = (q: string | null) => {
+  const say = (t: string) => { wait.textContent = t; wait.hidden = !t; };
+  const showNone = (q: string | null, help: Help[] = []) => {
     none.hidden = q === null;
+    helpList.replaceChildren(...help.map((h) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.href = h.href; a.textContent = h.label;
+      li.append(a);
+      return li;
+    }));
+    helpList.hidden = !help.length;
     if (q !== null) noneQ.textContent = `“${q}”`;
     if (hint) hint.hidden = q !== null || !list.hidden;
   };
@@ -46,11 +59,13 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
     } else input.removeAttribute('aria-activedescendant');
   };
 
-  const render = (q: string, items: Item[], more: boolean) => {
+  const render = (q: string, { items, more, help }: Answer) => {
     list.replaceChildren();
+    active = -1; input.removeAttribute('aria-activedescendant'); // a new list: nothing highlighted yet
+    say('');
     if (!items.length) {
       setOpen(false);
-      showNone(q);
+      showNone(q, help);
       status.textContent = `No parts found for ${q}.`;
       return;
     }
@@ -78,23 +93,29 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
 
   const run = async () => {
     const q = input.value.trim();
-    if (q.length < 2) { ctl?.abort(); setOpen(false); showNone(null); status.textContent = ''; return; }
-    ctl?.abort(); ctl = new AbortController();
+    if (q.length < 2) { ctl?.abort(); setOpen(false); showNone(null); say(''); status.textContent = ''; return; }
+    ctl?.abort();
+    const mine = ctl = new AbortController();
+    // a quick answer never flashes "Searching…"
+    const slow = window.setTimeout(() => { if (!mine.signal.aborted) { setOpen(false); showNone(null); say('Searching…'); } }, 400);
+    const failed = () => { setOpen(false); showNone(null); say('Search is not loading. Check your connection and try again.'); status.textContent = wait.textContent; };
     try {
       const key = new URLSearchParams({ q }).toString();
       let j = cache.get(key);
       if (!j) {
-        const r = await fetch('/api/search?' + key, { signal: ctl.signal });
-        if (!r.ok) return; // server trouble is not "no parts": the plain form still works
-        const d = (await r.json()) as { items: Item[]; more: boolean; error?: boolean };
-        if (d.error) return;
+        const r = await fetch('/api/search?' + key, { signal: mine.signal });
+        if (!r.ok) { failed(); return; } // server trouble is not "no parts"
+        const d = (await r.json()) as Answer & { error?: boolean };
+        if (d.error) { failed(); return; }
         j = d;
         cache.set(key, j);
         if (cache.size > 50) cache.delete(cache.keys().next().value!);
       }
       if (input.value.trim() !== q) return;
-      render(q, j.items, j.more);
-    } catch { /* aborted or offline */ }
+      render(q, j);
+    } catch {
+      if (!mine.signal.aborted) failed();
+    } finally { clearTimeout(slow); }
   };
 
   input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 250); });
@@ -123,7 +144,7 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
       clearTimeout(timer); ctl?.abort();
       input.value = '';
       list.replaceChildren();
-      setOpen(false); showNone(null);
+      setOpen(false); showNone(null); say('');
       status.textContent = '';
     },
   };

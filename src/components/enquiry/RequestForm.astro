@@ -97,7 +97,7 @@ const submitted = sp.has('make') || sp.has('part') || sp.has('model');
   <div class="side">
     <FormStep n={2} title="Your details" id="st-you" class="you send-step">
       <EnquiryFields prefix="rq" nameValue={f.name} showLegend={false} />
-      <div class="preview" aria-live="polite" hidden={!ready}>
+      <div class="preview" hidden={!ready}>
         <span class="eyebrow">WhatsApp will open with</span>
         <span class="msg" data-preview>{ready ? message : ''}</span>
       </div>
