@@ -4,7 +4,7 @@
  * the review count and a link to the shop's Google profile, then a row of review cards
  * (reviewer name, 5 stars, the review text quoted exactly as written).
  *
- * Data: src/content/reviews.ts only. REAL reviews only: never invent, reword or "fix" one.
+ * Data: src/content/reviews.ts, with the counts the shop saved (lib/review-counts.ts). REAL reviews only: never invent, reword or "fix" one.
  *
  * Motion: a ticker. The cards glide sideways in a seamless loop (transform only). It keeps moving
  * on hover; a deliberate tap on a card stops it (tap again to restart), as do an open card and
@@ -13,7 +13,8 @@
  * Script: src/scripts/reviews-row.ts.
  */
 import Icon from '../IconUse.astro';
-import { googleRating, justdial, writeReview, ratingLine, mixedReviews } from '../../content/reviews';
+import { writeReview, mixedReviews } from '../../content/reviews';
+import { getReviews } from '../../lib/data';
 
 interface Props {
   /** 'compact': the contact page version. No band background, the rating, count and link on one
@@ -24,6 +25,7 @@ interface Props {
 }
 const { variant = 'band', large = false } = Astro.props;
 const reviews = mixedReviews;
+const { googleRating, justdial, ratingLine } = await getReviews();
 const stars = [0, 1, 2, 3, 4];
 const pctOf = (rating: string) => Math.max(0, Math.min(100, (Number(rating) / 5) * 100));
 const scores = [

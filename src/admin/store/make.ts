@@ -4,13 +4,14 @@
  */
 import type { BaseCatalogue } from '../../lib/data/overlay-merge';
 import type { CategoryChange, ProductDoc, ShopStatus } from '../../lib/data/overlay-types';
+import { MAX_REVIEW_COUNT, isReviewCount, type ReviewCountFields } from '../../lib/review-counts';
 import type { SiteTheme } from '../../lib/theme';
 import { AppError } from '../data/errors';
 import {
   binOf, catalogueOf, cleanInv, decode, invOf, planDocPatch, planCategoryCreate, planCategoryRemove, planCategoryUpdate, planReorder, planSave, planStatus, productForEdit, touch,
   type ProductRow, type Rows, type State, type StockRow,
 } from './core';
-import type { AdminStore, HistoryRow } from './types';
+import type { AdminStore, HistoryRow, ReviewCountPatch } from './types';
 
 export interface NewHistory { entity: string; entityId: string; action: string; label: string }
 
@@ -30,6 +31,9 @@ export interface Persist {
   /** shop_settings.site_theme */
   getTheme(): Promise<SiteTheme>;
   setTheme(theme: SiteTheme): Promise<void>;
+  /** shop_settings review counts; null when the columns do not exist yet. */
+  getReviewCounts(): Promise<ReviewCountFields | null>;
+  setReviewCounts(patch: ReviewCountPatch): Promise<void>;
 }
 
 export const HISTORY_PAGE = 50;
@@ -320,6 +324,16 @@ export function makeStore(parts: {
         if (theme !== 'dark' && theme !== 'light') throw new AppError('invalid', 'Pick Dark or Light.', '23514');
         await persist.setTheme(theme);
         await persist.addHistory([{ entity: 'settings', entityId: 'site_theme', action: 'Website look', label: theme === 'light' ? 'Light look' : 'Dark look' }]);
+      },
+      getReviewCounts: () => persist.getReviewCounts(),
+      async setReviewCounts(patch) {
+        const given = ([['Google', patch.google], ['Justdial', patch.justdial]] as const).filter(([, v]) => v !== undefined);
+        if (!given.length) return;
+        for (const [name, v] of given) {
+          if (!isReviewCount(v)) throw new AppError('invalid', `${name}: type a whole number from 1 to ${MAX_REVIEW_COUNT}.`, '23514');
+        }
+        await persist.setReviewCounts(patch);
+        await persist.addHistory([{ entity: 'settings', entityId: 'review_counts', action: 'Review counts', label: given.map(([name, v]) => `${name} ${v}`).join(', ') }]);
       },
     },
 

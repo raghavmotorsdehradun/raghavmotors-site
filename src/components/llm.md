@@ -18,7 +18,7 @@ Astro components for the public site (and the guides section). Top-level files h
 - `FitmentChips.astro`: "Swift 2018-23" chips, "General fit, ask us" for universal parts, "+N more" or a See all link. Props: `fitments`, `universal?`, `max=3`, `size?: 'sm'|'md'`, `seeAllHref?`. Used by: ProductCard.
 - `StockLabel.astro`: icon + words stock label. Props: `stock: StockStatus`, `settings` (`stock_label_in`, `stock_label_order`), `size?`. Only "In stock" renders; on-order items show nothing (owner decision 7 Dec 2026). Used by: ProductCard, listing/ProductTile, pages/part/[slug].
 - `PartNumber.astro`: part number in the brand face. Props: `value`, `variant?: 'chip'|'box'|'inline'`, `label?`. `chip` copies the number on tap (`data-copy`). RM shop codes are never shown. Used by: pages/part/[slug].
-- `RatingSummary.astro`: two linked tiles (Google, Justdial) from `src/content/reviews.ts`. No props. Used by: pages/part/[slug].
+- `RatingSummary.astro`: two linked tiles (Google, Justdial): stars from `src/content/reviews.ts`, counts from `getReviews()`. No props. Used by: pages/part/[slug].
 
 ## How it fits together
 `layouts/Base.astro` renders Header, Footer, ContactBar, NavLoader and `car/CarDialog`. Pages compose the area components below. Product-facing components take `ProductSummary`/`ProductDetail`/`ShopSettings` from `src/lib/data/types.ts`. WhatsApp text always comes from `src/lib/whatsapp.ts` or the `wa.ts`/`message.ts` helpers in the subfolders.

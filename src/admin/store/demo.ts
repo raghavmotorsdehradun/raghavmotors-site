@@ -5,6 +5,7 @@
  */
 import type { BaseCatalogue } from '../../lib/data/overlay-merge';
 import type { CategoryChange, ProductDoc } from '../../lib/data/overlay-types';
+import { NO_SAVED_COUNTS, type ReviewCountFields } from '../../lib/review-counts';
 import type { SiteTheme } from '../../lib/theme';
 import { AppError } from '../data/errors';
 import { rememberedTheme } from '../theme';
@@ -62,6 +63,7 @@ export function createDemoStore(): AdminStore {
   let rows: Rows | null = null;
   // starts from the look this browser last showed, so a demo reload does not flash back to dark
   let theme: SiteTheme = rememberedTheme();
+  let counts: ReviewCountFields = { ...NO_SAVED_COUNTS };
   let history = demoHistory();
   let nextId = 100;
   const objectUrls = new Set<string>();
@@ -107,6 +109,14 @@ export function createDemoStore(): AdminStore {
     },
     async getTheme() { return theme; },
     async setTheme(t) { await wait(); theme = t; },
+    async getReviewCounts() { await wait(); return { ...counts }; },
+    async setReviewCounts(patch) {
+      await wait();
+      // like the database trigger: a count's date (India time) moves only when that count changes
+      const day = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
+      if (patch.google !== undefined && patch.google !== counts.google_review_count) counts = { ...counts, google_review_count: patch.google, google_review_count_date: day };
+      if (patch.justdial !== undefined && patch.justdial !== counts.justdial_rating_count) counts = { ...counts, justdial_rating_count: patch.justdial, justdial_rating_count_date: day };
+    },
   };
 
   return makeStore({

@@ -484,6 +484,12 @@ export type Database = {
           whatsapp_template: string;
           /** Website look: 'dark' (default) or 'light' (migration 20261208000100). Set in the admin, More > Website look. */
           site_theme: 'dark' | 'light';
+          /** Review counts typed in the admin (More > Review counts); null = show the number built into the site. Migration 20261223000100. */
+          google_review_count: number | null;
+          /** YYYY-MM-DD, stamped by the database when the count changes. */
+          google_review_count_date: string | null;
+          justdial_rating_count: number | null;
+          justdial_rating_count_date: string | null;
           updated_at: string;
         };
         Insert: {
@@ -507,6 +513,10 @@ export type Database = {
           stock_label_order?: string;
           whatsapp_template?: string;
           site_theme?: 'dark' | 'light';
+          google_review_count?: number | null;
+          google_review_count_date?: string | null;
+          justdial_rating_count?: number | null;
+          justdial_rating_count_date?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -531,6 +541,10 @@ export type Database = {
           stock_label_order?: string;
           whatsapp_template?: string;
           site_theme?: 'dark' | 'light';
+          google_review_count?: number | null;
+          google_review_count_date?: string | null;
+          justdial_rating_count?: number | null;
+          justdial_rating_count_date?: string | null;
           updated_at?: string;
         };
         Relationships: [];
