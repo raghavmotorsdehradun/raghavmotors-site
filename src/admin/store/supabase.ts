@@ -7,8 +7,10 @@
  *   shop_history(id, at, by_name, entity, entity_id, action, label)    admin_users(user_id)
  *   shop_stock(product_id, shelf, qty, low_at, cost_price, sell_price, updated_at, updated_by)   (private; migration 20261203000100)
  *   shop_settings(id = 1, site_theme 'dark' | 'light')   (column from migration 20261208000100)
+ *   shop_settings(google_review_count, justdial_rating_count and their _date columns)   (migration 20261223000100)
  */
 import type { CategoryChange } from '../../lib/data/overlay-types';
+import { NO_SAVED_COUNTS } from '../../lib/review-counts';
 import { asSiteTheme } from '../../lib/theme';
 import { AppError, MSG, run, toAppError } from '../data/errors';
 import { put, remove, bucketPath, sitePath } from '../photos/storage';
@@ -21,6 +23,8 @@ const PAGE = 1000;
 
 /** shop_settings.site_theme does not exist yet (migration 20261208000100 not applied): 42703 from Postgres, PGRST204 from PostgREST's schema cache. */
 const missingColumn = (e: { code?: string; message?: string }) => e.code === '42703' || e.code === 'PGRST204' || /site_theme/.test(e.message ?? '');
+/** The same for the review count columns (migration 20261223000100 not applied). */
+const missingCounts = (e: { code?: string }) => e.code === '42703' || e.code === 'PGRST204';
 
 async function all<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
   const out: T[] = [];
@@ -248,6 +252,29 @@ function persistFor(sb: Client): Persist {
       if (error) {
         if (missingColumn(error)) {
           throw new AppError('other', 'The website look cannot be saved yet: the database needs a small update first. Ask the person who set up the site.', '42703');
+        }
+        throw toAppError(error);
+      }
+      mustChange(data);
+    },
+    async getReviewCounts() {
+      const { data, error } = await sb.from('shop_settings').select('google_review_count,google_review_count_date,justdial_rating_count,justdial_rating_count_date').eq('id', 1).maybeSingle();
+      if (error) {
+        if (missingCounts(error)) return null;
+        throw toAppError(error);
+      }
+      return data ?? { ...NO_SAVED_COUNTS };
+    },
+    async setReviewCounts(patch) {
+      // the database stamps each count's date (trigger in migration 20261223000100)
+      const change = {
+        ...(patch.google !== undefined && { google_review_count: patch.google }),
+        ...(patch.justdial !== undefined && { justdial_rating_count: patch.justdial }),
+      };
+      const { data, error } = await sb.from('shop_settings').update(change).eq('id', 1).select('google_review_count,justdial_rating_count');
+      if (error) {
+        if (missingCounts(error)) {
+          throw new AppError('other', 'Review counts cannot be saved yet: the database needs a small update first. Ask the person who set up the site.', '42703');
         }
         throw toAppError(error);
       }

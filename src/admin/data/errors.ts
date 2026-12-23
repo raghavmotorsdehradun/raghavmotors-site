@@ -50,6 +50,7 @@ const CHECKS: [RegExp, string][] = [
   [/product_fitments_note_check/, 'The note can be 80 characters at most.'],
   [/shop_settings_whatsapp_check/, 'WhatsApp number must be 91 followed by 10 digits, like 919719191710.'],
   [/shop_settings_phone_check/, 'Phone number must be 10 to 13 digits.'],
+  [/shop_settings_(google_review|justdial_rating)_count/, 'A review count must be a whole number from 1 to 100000.'],
   [/banner_title/, 'Banner title can be 80 characters at most.'],
   [/banner_text/, 'Banner text can be 200 characters at most.'],
   [/slug/, 'Web address can use lowercase letters, numbers and single dashes only.'],

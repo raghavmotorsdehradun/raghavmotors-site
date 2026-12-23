@@ -5,20 +5,22 @@
  * because each card shows 5 stars; NO aggregateRating in JSON-LD (self-serving review markup
  * is against Google's rules). Emojis are left out of the quotes on the owner's request (29 Nov 2026);
  * that is the only change allowed to a review's text. Shown on the home and contact pages by components/home/GoogleReviews.astro, mixed with Justdial.
- * To update: change rating/count/asOf, or add a { name, quote } entry. Nothing else needs editing.
+ * To update a review count: the shop does it in the admin (More > Review counts); count and asOf here are
+ * what the site shows until a number is saved (lib/review-counts.ts). Never read them straight in a page.
+ * To update a star rating, or add a { name, quote } entry: edit this file. Nothing else needs editing.
  */
 export const googleRating = {
   rating: '4.9',
-  count: 453,
-  asOf: 'November 2026',
+  count: 470,
+  asOf: 'December 2026',
   url: 'https://share.google/Of6qn0ZFUJcKalFS8',
   linkText: 'Read all reviews on Google',
 } as const;
 
-/** The shop's Justdial profile and rating (read from Justdial on 6 Dec 2026: 5.0 from 729 ratings). */
+/** The shop's Justdial profile and rating (5.0 from 756 ratings, given by the shop on 23 Dec 2026). */
 export const justdial = {
   rating: '5.0',
-  count: 729,
+  count: 756,
   asOf: 'December 2026',
   url: 'https://www.justdial.com/Dehradun/Raghav-Motors-Near-Madhuban-Hotel-And-Vishal-Mega-Mart-Dilaram-Bazar/9999PX135-X135-141121133343-L6R4_BZDET',
   label: 'Justdial',
@@ -162,4 +164,6 @@ export const mixedReviews: readonly ReviewExcerpt[] = (() => {
   return out;
 })();
 
-export const ratingLine = `${googleRating.rating} on Google from ${googleRating.count} reviews, ${justdial.rating} on Justdial from ${justdial.count} ratings`;
+type Score = { rating: string; count: number };
+export const ratingLineOf = (g: Score, j: Score) => `${g.rating} on Google from ${g.count} reviews, ${j.rating} on Justdial from ${j.count} ratings`;
+export const ratingLine = ratingLineOf(googleRating, justdial);

@@ -7,9 +7,13 @@
  * Shapes of products, categories and the overlay: src/lib/data/overlay-types.ts.
  */
 import type { CategoryChange, ProductChange, ProductDoc, ProductPhoto, ShopStatus } from '../../lib/data/overlay-types';
+import type { ReviewCountFields } from '../../lib/review-counts';
 import type { SiteTheme } from '../../lib/theme';
 
-export type { CategoryChange, ProductChange, ProductDoc, ProductPhoto, ShopStatus, SiteTheme };
+export type { CategoryChange, ProductChange, ProductDoc, ProductPhoto, ReviewCountFields, ShopStatus, SiteTheme };
+
+/** The review counts to save; a missing one is left as it is. */
+export interface ReviewCountPatch { google?: number; justdial?: number }
 
 /** One row of the Products list: base merged with the overlay, every status. */
 export interface AdminProduct {
@@ -172,6 +176,10 @@ export interface AdminStore {
     getTheme(): Promise<SiteTheme>;
     /** Saves the look; the public site shows it within about a minute. History: "Website look". */
     setTheme(theme: SiteTheme): Promise<void>;
+    /** The saved Google and Justdial counts (null fields: never saved). Null: the database is not updated yet. */
+    getReviewCounts(): Promise<ReviewCountFields | null>;
+    /** Saves the counts given; the public site shows them within about a minute. History: "Review counts". */
+    setReviewCounts(patch: ReviewCountPatch): Promise<void>;
   };
 
   history: {

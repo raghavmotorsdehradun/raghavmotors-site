@@ -7,7 +7,7 @@ import { waHref, GENERAL_MESSAGE } from '../lib/whatsapp';
 import { story, delivery, rangeLine, jumpStart, services } from '../content/shop';
 import { getArticles, guidesAbsolute, ARTICLE_TOPICS, TOPIC_ORDER, byTopic } from '../lib/articles';
 import { towns as deliveryTowns } from '../content/towns';
-import { googleRating, justdial } from '../content/reviews';
+import { reviewsFrom } from '../lib/review-counts';
 
 export const prerender = false;
 
@@ -27,6 +27,7 @@ export const GET: APIRoute = async () => {
   ]);
   const link = (label: string, path: string, note?: string) => `- [${label}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`;
   const alts = altPhones(s);
+  const { googleRating, justdial } = reviewsFrom(s);
   const guides = await getArticles();
   const towns = delivery.sentTo.join(', ');
 
