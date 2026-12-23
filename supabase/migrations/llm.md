@@ -25,5 +25,6 @@ SQL migrations in application order (filename timestamp). They create the tables
 ## Gotchas and rules
 - Functions are `security definer set search_path = ''`; always schema-qualify objects inside them.
 - Admin check is `is_admin()`, never trust a client flag.
+- Every UPDATE and DELETE needs a WHERE, also inside functions and triggers: Supabase's Data API refuses it otherwise (pg_safeupdate, 21000) and the whole save is undone. Test 36 checks this.
 - After adding a migration run `bash supabase/setup/build.sh` and add tests.
 - Header comments in early files mention "Migration N of 6"; ignore the numbering, filename order rules.
