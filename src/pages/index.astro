@@ -32,7 +32,7 @@ import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { imageUrl } from '../lib/config';
 import { story } from '../content/shop';
-import { googleRating } from '../content/reviews';
+import { reviewsFrom } from '../lib/review-counts';
 import type { CategoryRow } from '../lib/data/types';
 import GuidesCarousel from '../components/articles/GuidesCarousel.astro';
 
@@ -45,6 +45,7 @@ const [settings, tree, featuredList] = await Promise.all([
   ds.getBestsellers ? ds.getBestsellers(12) : data.getFeatured(12),
 ]);
 const s = settings;
+const { googleRating } = reviewsFrom(s);
 
 // Accessories and batteries are things the shop sells: surface their REAL categories when they
 // exist (top level or subcategory). Nothing shows if the shop has no such category.

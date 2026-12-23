@@ -16,10 +16,11 @@ import { routes } from '../lib/routes';
 import { telHref, displayPhone } from '../lib/format';
 import { waHref } from '../lib/whatsapp';
 import { delivery, story } from '../content/shop';
-import { googleRating, justdial } from '../content/reviews';
+import { reviewsFrom } from '../lib/review-counts';
 
 const data = getData();
 const [settings, tree] = await Promise.all([data.getSettings(), data.getCategoryTree()]);
+const { googleRating, justdial } = reviewsFrom(settings);
 const INTRO = `Hi ${settings.shop_name}`;
 const TAIL = 'Parts list for my workshop / my fleet:';
 const MESSAGE = `${INTRO}. ${TAIL}`;

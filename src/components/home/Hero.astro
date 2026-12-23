@@ -28,12 +28,13 @@ import { CAR_LINES, KNOCKOUT, SPANNER, REAR_WHEEL, FRONT_WHEEL } from './car-geo
 import { routes } from '../../lib/routes';
 import { mapsHref } from '../../lib/format';
 import { delivery } from '../../content/shop';
-import { googleRating } from '../../content/reviews';
+import { reviewsFrom } from '../../lib/review-counts';
 import { seasonalFor } from '../../content/seasonal';
 import type { CategoryNode, CategoryRow, ShopSettings } from '../../lib/data/types';
 
 interface Props { settings: ShopSettings; tree: CategoryNode[] }
 const { settings: s, tree } = Astro.props;
+const { googleRating } = reviewsFrom(s);
 const street = s.address.split(',')[0]?.trim();
 // one quiet seasonal line (src/content/seasonal.ts), picked at render time; none when no entry matches
 const season = seasonalFor();

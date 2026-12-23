@@ -1,10 +1,13 @@
 ---
 /**
  * Compact rating summary (product pages, garv 7 Dec 2026): the shop's Google and Justdial ratings as two
- * linked tiles, no review ticker. Numbers come only from src/content/reviews.ts, never retyped.
+ * linked tiles, no review ticker. Ratings come from src/content/reviews.ts,
+ * counts from the admin (lib/review-counts.ts), never retyped.
  */
 import Icon from './Icon.astro';
-import { googleRating, justdial, ratingLine } from '../content/reviews';
+import { getReviews } from '../lib/data';
+
+const { googleRating, justdial, ratingLine } = await getReviews();
 
 const pct = (r: string) => Math.max(0, Math.min(100, (Number(r) / 5) * 100));
 const scores = [

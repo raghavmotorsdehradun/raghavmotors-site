@@ -8,9 +8,11 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { getData } from '../lib/data';
-import { googleRating, justdial, writeReview } from '../content/reviews';
+import { writeReview } from '../content/reviews';
+import { reviewsFrom } from '../lib/review-counts';
 
 const settings = await getData().getSettings();
+const { googleRating, justdial } = reviewsFrom(settings);
 ---
 <Base
   settings={settings}

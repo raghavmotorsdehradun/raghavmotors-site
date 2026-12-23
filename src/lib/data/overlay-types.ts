@@ -102,6 +102,9 @@ export interface Overlay {
   /** The website look the shop chose (shop_settings.site_theme, added 8 Dec 2026). Optional: a database
    *  without migration 20261208000100 leaves it out, and anything but 'light' means dark. */
   siteTheme?: SiteTheme;
+  /** Review counts the shop saved (shop_settings, added 23 Dec 2026). Optional: a database without
+   *  migration 20261223000100 leaves it out; a null number means the site's built-in one is shown. */
+  reviewCounts?: { google: number | null; googleDate: string | null; justdial: number | null; justdialDate: string | null } | null;
 }
 
 export const EMPTY_OVERLAY: Overlay = { version: '0', products: [], categories: [], brands: [], featured: [] };
