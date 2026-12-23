@@ -82,6 +82,8 @@ const TABS: NavItem[] = [
   { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted', 'low', 'asked', 'sources', 'photos', 'replies'].includes(r) },
 ];
 const RAIL_MORE: NavItem[] = [
+  // the phone's More tab: the only way to Website look and Review counts, so the computer menu needs it too
+  { href: '#/more', label: 'More', icon: 'more', test: (r) => r === 'more' },
   { href: '#/low', label: 'Running low', icon: 'low', test: (r) => r === 'low' },
   { href: '#/asked', label: 'Most asked', icon: 'trend', test: (r) => r === 'asked' },
   { href: '#/sources', label: 'Where enquiries come from', icon: 'pin', test: (r) => r === 'sources' },

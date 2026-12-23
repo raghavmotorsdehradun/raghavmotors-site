@@ -79,7 +79,7 @@ body.a-app ::selection { background: var(--accent-fill); color: var(--accent-ink
   .a-intro { padding-bottom: 18px; }
   .a-rail {
     display: flex; flex-direction: column; position: sticky; top: var(--demo-h); height: calc(100dvh - var(--demo-h)); padding: 22px 14px 16px;
-    background: var(--surface-1); border-right: 1px solid var(--line);
+    background: var(--surface-1); border-right: 1px solid var(--line); overflow-y: auto;
   }
   .a-rail-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 22px; text-decoration: none; color: var(--text); }
   .a-rail-brand span { display: grid; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
