@@ -31,7 +31,7 @@ Astro components for the public site (and the guides section). Top-level files h
 
 ## Subfolders
 - `articles/`: car guides header, footer, cards, carousel, links. See articles/llm.md.
-- `brand/`: brand page helpers (no components). See brand/llm.md.
+- `brand/`: brand page helpers and the /brands extra logo grid. See brand/llm.md.
 - `car/`: My car strip and picker dialog. See car/llm.md.
 - `catalogue/`: pickers, page band, pager, filters, helpers. See catalogue/llm.md.
 - `enquiry/`: request form and shared form fields. See enquiry/llm.md.

@@ -16,6 +16,7 @@
 import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/catalogue/PageBand.astro';
 import RequestBox from '../../components/catalogue/RequestBox.astro';
+import MoreBrands from '../../components/brand/MoreBrands.astro';
 import Icon from '../../components/Icon.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
@@ -53,7 +54,7 @@ const description = list.length
       return { name: brand.name, path: routes.brand(brand.slug), logo: logo ? `/brands/${logo.file}.webp` : null };
     })),
   ]}>
-  <PageBand title="Brands we stock" eyebrow={list.length ? `${list.length} brands` : undefined}
+  <PageBand title="Brands we stock"
     crumbs={[{ label: 'Home', href: routes.home }, { label: 'Brands' }]}
     text="Genuine company parts and parts from company-approved makers, budget to premium. Pick a part, then a brand." />
 
@@ -112,9 +113,11 @@ const description = list.length
     );
   })}
 
+  <MoreBrands listed={list.map((b) => b.brand.slug)} />
+
   {az.length > 0 && (
     <section class="wrap az" aria-labelledby="h-az">
-      <h2 id="h-az" class="t-sub">All brands, A to Z</h2>
+      <h2 id="h-az" class="t-sub">Shop by brand, A to Z</h2>
       <ul class="glass-card" role="list">
         {az.map(({ brand, count }) => <li><a href={routes.brand(brand.slug)}><span>{brand.name}</span><span class="n">{fmt(count)}</span></a></li>)}
       </ul>

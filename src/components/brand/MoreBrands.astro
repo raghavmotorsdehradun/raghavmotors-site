@@ -1,0 +1,57 @@
+---
+/**
+ * /brands: logo tiles for brands that have a logo but no parts listed yet (garv, 23 Dec 2026).
+ * Logo and name only: no part count, and no link, since there is no page to open.
+ * Logos: the same files and optical sizes as the home shelf (src/content/brands.ts).
+ */
+import { allBrandLogos, brandLogoLight } from '../../content/brands';
+import { img } from '../../lib/img';
+
+/** Slugs already shown higher up the page. */
+interface Props { listed: string[] }
+const listed = new Set(Astro.props.listed);
+const brands = allBrandLogos.filter((b) => !listed.has(b.slug));
+---
+{brands.length > 0 && (
+  <section class="wrap mb" aria-labelledby="h-more">
+    <h2 id="h-more" class="t-sub">More brands</h2>
+    <ul role="list">
+      {brands.map((b) => {
+        const file = b.file ?? b.slug;
+        const light = brandLogoLight(file);
+        const size = { width: Math.round(40 * b.scale * b.aspect), height: Math.round(40 * b.scale) };
+        const vars = `--h:${b.scale};${b.shift ? `--shift:${b.shift};` : ''}`;
+        return (
+          <li class="glass-card">
+            <span class="stage">
+              <img class:list={[{ 'bl-d': !!light }]} src={img(`/brands/${file}.webp`)} alt="" {...size} loading="lazy" decoding="async" style={vars} />
+              {light && <img class="bl-l" src={img(light)} alt="" {...size} loading="lazy" decoding="async" style={vars} />}
+            </span>
+            <span class="name">{b.name}</span>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+<style>
+  .mb { padding-top: 40px; }
+  .mb h2 { margin: 0 0 12px; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  li { display: flex; flex-direction: column; min-width: 0; overflow: hidden; --card-r: var(--r-md); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 68px; padding: 0 10%; }
+  .stage img {
+    display: block; width: auto; max-width: 100%; height: calc(var(--logo-h, 22px) * var(--h, 1)); object-fit: contain;
+    transform: translateY(calc(var(--logo-h, 22px) * var(--h, 1) * var(--shift, 0) * 0.6));
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+  }
+  .name { padding: 0 6px 8px; font-size: 12px; font-weight: 500; line-height: 1.2; text-align: center; color: var(--text-2); }
+  @media (min-width: 640px) { ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 768px) {
+    ul { gap: 12px; }
+    .stage { height: 84px; --logo-h: 28px; }
+    .name { font-size: 13px; padding-bottom: 10px; }
+  }
+  @media (min-width: 1100px) { ul { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  :global(html[data-theme='light']) .stage img { filter: drop-shadow(0 4px 6px rgba(28, 26, 20, 0.14)); }
+</style>
