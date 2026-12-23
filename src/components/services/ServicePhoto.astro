@@ -24,9 +24,9 @@ const { name, alt, ratio = '3 / 2', eager = false, class: cls, position = '50% 5
 <style>
   .sphoto {
     position: relative; margin: 0; aspect-ratio: var(--ratio); box-sizing: border-box;
-    background: var(--surface-2); border: 1px solid var(--line); box-shadow: var(--shadow-photo);
+    background: var(--surface-2); border: 1px solid var(--line); box-shadow: var(--shadow-photo); border-radius: var(--r-md);
   }
-  .in { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; }
+  .in { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
   .sphoto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
   .in::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -34,9 +34,6 @@ const { name, alt, ratio = '3 / 2', eager = false, class: cls, position = '50% 5
       linear-gradient(180deg, transparent 55%, rgba(11, 11, 12, 0.55) 100%),
       radial-gradient(70% 60% at 100% 0%, rgba(212, 245, 66, 0.10), transparent 70%);
     box-shadow: inset 0 0 0 1px rgba(242, 240, 235, 0.06);
-  }
-  @media (max-width: 599px) {
-    .sphoto { margin-inline: calc(-1 * var(--gutter)); border-inline: 0; }
   }
   @media (min-width: 900px) {
     .sphoto {
@@ -54,8 +51,6 @@ const { name, alt, ratio = '3 / 2', eager = false, class: cls, position = '50% 5
     }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .sphoto { border-radius: var(--radius-card); }
-  :global(html[data-theme='light']) .in { border-radius: inherit; }
   :global(html[data-theme='light']) .in::after { background: radial-gradient(70% 60% at 100% 0%, rgba(212, 245, 66, 0.12), transparent 70%); box-shadow: none; }
   @media (min-width: 900px) {
     :global(html[data-theme='light']) .sphoto { background: #ffffff; border: 1px solid var(--line); border-radius: calc(var(--radius-card) + 6px); }

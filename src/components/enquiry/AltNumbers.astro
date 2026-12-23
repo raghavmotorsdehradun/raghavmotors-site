@@ -1,0 +1,25 @@
+---
+/**
+ * The shop's other numbers as one quiet row of call links under the main Call button (each 44px).
+ * Same tap attributes as ContactLink.
+ */
+import { altPhones, displayPhone, telHref } from '../../lib/format';
+import type { ShopSettings, EnquirySource } from '../../lib/data/types';
+interface Props { settings: ShopSettings; source: EnquirySource }
+const { settings, source } = Astro.props;
+const alts = altPhones(settings);
+---
+{alts.length > 0 && (
+  <ul class="alts" role="list">
+    {alts.map((p) => <li><a href={telHref(p)} data-tap="call" data-source={source} aria-label={`Call ${displayPhone(p)}`}>{displayPhone(p)}</a></li>)}
+  </ul>
+)}
+<style>
+  .alts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+  .alts a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 120px; padding: 0 10px;
+    font-size: 15px; font-weight: 600; font-variant-numeric: var(--num); color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px;
+    border-radius: var(--r-sm);
+  }
+  .alts a:active { scale: 0.98; }
+</style>

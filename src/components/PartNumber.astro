@@ -7,7 +7,7 @@ interface Props { value: string | null; variant?: 'chip' | 'box' | 'inline'; lab
 const { value, variant = 'inline', label = true } = Astro.props;
 ---
 {value && (variant === 'chip' ? (
-  <button type="button" class="pn-chip" data-copy={value} aria-label={`Part no. ${value}. Copy`}>
+  <button type="button" class="pn-chip glass-press" data-copy={value} aria-label={`Part no. ${value}. Copy`}>
     <span class="k">Part no.</span>
     <span class="v mono">{value}</span>
     <span class="ico" aria-hidden="true"><Icon name="copy" size={15} /></span>
@@ -43,21 +43,18 @@ const { value, variant = 'inline', label = true } = Astro.props;
 
   .pn-chip {
     position: relative; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; max-width: 100%;
-    min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--line-strong); background: var(--surface-1) var(--grad-raised); box-shadow: var(--sheen);
+    min-height: 44px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--surface-1) var(--grad-raised); box-shadow: var(--sheen);
     color: var(--text); font: inherit; cursor: pointer; text-align: left;
     transition: border-color var(--dur, 200ms) var(--ease-out, ease);
   }
-  .pn-chip:hover { border-color: var(--accent-line); }
+  @media (hover: hover) { .pn-chip:hover { border-color: var(--accent-line); } .pn-chip:hover .ico { color: var(--accent); } }
   .pn-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .k { font-size: 12px; color: var(--text-muted); white-space: nowrap; padding-right: 10px; border-right: 1px solid var(--line-strong); line-height: 20px; }
   .v { font-size: 15px; font-weight: 500; font-variant-numeric: var(--num); overflow-wrap: anywhere; }
   .ico { display: inline-flex; color: var(--text-muted); }
-  .pn-chip:hover .ico { color: var(--accent); }
   .done:empty { display: none; }
   .done { font-size: 12px; color: var(--accent); white-space: nowrap; }
   .pn-chip.is-done { border-color: var(--accent); }
   .pn-chip.is-done .ico { display: none; }
   @media (prefers-reduced-motion: reduce) { .pn-chip { transition: none; } }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .pn-chip { border-radius: var(--radius); }
 </style>

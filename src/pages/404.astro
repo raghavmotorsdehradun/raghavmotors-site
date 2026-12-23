@@ -48,7 +48,7 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
         </div>
         <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={18} /></a>
       </div>
-      <ul role="list" data-stagger>
+      <ul class="glass-card" role="list" data-stagger>
         {tree.map((c) => (
           <li>
             <a class="row-link" href={routes.category(c.slug)}>
@@ -81,6 +81,9 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
   .search button { width: var(--target); height: 60px; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; padding: 0; }
   .go { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 12px; }
   .go :global(.bolt) { color: var(--accent); }
-  .cats ul { list-style: none; padding: 0; margin: 0; border-top: var(--rule); }
-  @media (min-width: 768px) { .cats ul { columns: 2; column-gap: 56px; } .cats li { break-inside: avoid; } .lost { padding-top: 80px; } }
+  /* two columns from the smallest phone: 18 categories in half the length */
+  .cats ul { list-style: none; padding: 2px 14px; margin: 0; columns: 2; column-gap: 20px; }
+  .cats li { break-inside: avoid; }
+  .cats :global(.row-link) { min-height: 48px; gap: 6px; font-size: 14px; overflow-wrap: anywhere; }
+  @media (min-width: 768px) { .cats ul { column-gap: 56px; padding: 8px 28px; } .cats :global(.row-link) { font-size: 16px; } .lost { padding-top: 80px; } }
 </style>

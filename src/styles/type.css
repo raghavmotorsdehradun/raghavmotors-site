@@ -4,7 +4,8 @@
  * and spaced, on top of base.css and the components.
  *   Headings   sentence case as written, semibold 600, tight tracking (-0.03em), leading ~1.05
  *   Item names product, category and car names: semibold, normal case, a touch tight
- *   Labels     eyebrows, crumbs, desktop nav: small capitals spaced 0.12em (kept from round 4)
+ *   Labels     eyebrows, crumbs, desktop nav: sentence case 13px (Dec 2026: tracked capitals only where
+ *              they label data, e.g. the brand over a part name, styled by that component)
  *   Actions    primary button and arrow links: sentence case as written, semibold
  * The `html:root` prefix outranks Astro's component-scoped rules (.x[data-astro-cid]) so the
  * components do not each need editing.
@@ -28,9 +29,9 @@ html:root :is(.name, .fname, .cname, .make, .svc-name, .cb-line) { font-weight: 
 
 /* ---- labels ---- */
 html:root :is(.eyebrow, .crumb) {
-  text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600;
+  text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500;
 }
-html:root .desk-nav a { text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; font-weight: 500; }
+html:root .desk-nav a { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
 
 /* ---- actions ---- */
 html:root :is(.btn-primary, .link-arrow) {

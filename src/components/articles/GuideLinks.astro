@@ -30,7 +30,7 @@ const list = guidesFor(await getArticles(), { slugs, shopLink, categories, n: in
       {list.map((a) => {
         const img = heroSet(a.data.hero.src);
         return (
-          <li><a class="gc" href={routes.articles.article(a.id)} target="_blank" rel="noopener">
+          <li><a class="gc glass-card glass-press" href={routes.articles.article(a.id)} target="_blank" rel="noopener">
             <span class="gc-img"><img src={img.small} srcset={img.srcset} sizes="(min-width: 900px) 360px, 112px" width="1200" height="800" alt="" loading="lazy" decoding="async" /></span>
             <span class="gc-body">
               <span class="gc-k">{ARTICLE_TOPICS[a.data.topic].name}</span>
@@ -59,31 +59,27 @@ const list = guidesFor(await getArticles(), { slugs, shopLink, categories, n: in
 <style>
   .gc-h { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin: 0 0 14px; }
   .gc-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .gc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line-strong);
-    color: var(--text); text-decoration: none; background: rgba(242, 240, 235, 0.02); transition: border-color var(--dur-fast) var(--ease-out); }
-  .gc-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); }
+  .gc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; color: var(--text); text-decoration: none; }
+  .gc-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-sm); background: var(--line); }
   .gc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .gc-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .gc-k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .gc-k { font-size: 12px; font-weight: 600; color: var(--accent); }
   .gc-t { font-size: 15px; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
   .gc-m { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
   .gc-m svg { color: var(--accent); }
-  @media (hover: hover) { .gc:hover { border-color: var(--accent); } }
+  @media (hover: hover) { .gc:hover .gc-t { color: var(--accent); } }
   @media (min-width: 900px) {
     .gc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .gc { grid-template-columns: none; align-content: start; align-items: stretch; padding: 0; gap: 0; height: 100%; }
-    .gc-body { gap: 6px; padding: 14px 16px 16px; }
+    .gc { grid-template-columns: none; align-content: start; align-items: stretch; padding: 8px; gap: 0; height: 100%; }
+    .gc-body { gap: 6px; padding: 12px 8px 8px; }
     .gc-img { aspect-ratio: 16 / 9; }
     .gc-t { font-size: 17px; }
   }
   /* light theme: rounded white cards like the rest of the light look */
-  :global(html[data-theme='light']) .gc { border-radius: var(--radius-card); border-color: var(--line); background: var(--surface-1); box-shadow: var(--shadow-1); overflow: hidden; }
-  :global(html[data-theme='light']) .gc-img { border-radius: var(--radius); }
-  @media (min-width: 900px) { :global(html[data-theme='light']) .gc-img { border-radius: 0; } }
   .guide-row { display: grid; gap: 6px; padding-block: 14px; border-top: 1px solid var(--line); }
-  .guide-k { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .guide-k { font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .guide-row ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
-  .guide-row a, .guide-line a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--text-2); font-size: 15px; text-decoration: none; }
+  .guide-row a, .guide-line a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-2); font-size: 15px; text-decoration: none; }
   .guide-row a svg, .guide-line a svg { flex-shrink: 0; color: var(--accent); }
   .guide-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 14px 0 0; font-size: 15px; color: var(--text-muted); }
   @media (hover: hover) { .guide-row a:hover, .guide-line a:hover { color: var(--accent); } }

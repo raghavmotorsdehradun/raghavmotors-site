@@ -68,7 +68,7 @@ const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
 ---
 <Base settings={settings} title={title} description={desc} noindex={extra} path={canonical}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: routes.brands }, { name: brand.name, path: here }])]}>
-  <PageBand title={brand.name} crumbs={crumbs} text={intro} />
+  <PageBand title={brand.name} crumbs={crumbs} text={intro} short />
   <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>
   {tops.length > 1 && <div class="wrap tabs"><Chips chips={tabs} label={`${brand.name} categories`} /></div>}
   <section class="wrap list" aria-label={`${brand.name} parts`}>
@@ -82,9 +82,9 @@ const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
   </section>
 </Base>
 <style>
-  .notsure { padding-top: 14px; font-size: 15px; color: var(--text-2); }
-  .notsure a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .tabs { padding-top: 16px; }
+  .notsure { padding-top: 4px; font-size: 15px; color: var(--text-2); }
+  .notsure a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .tabs { padding-top: 8px; }
   .list { padding-top: 24px; }
   .count { margin: 4px 0 16px; font-size: 14px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .end { padding-top: 40px; padding-bottom: 8px; }

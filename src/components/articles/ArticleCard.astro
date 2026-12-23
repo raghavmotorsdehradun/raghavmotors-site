@@ -20,7 +20,7 @@ const d = a.data;
 const img = heroSet(d.hero.src);
 const sizes = variant === 'lead' ? '(min-width: 1024px) 640px, 100vw' : variant === 'row' ? '(min-width: 768px) 240px, 120px' : variant === 'mini' ? '(min-width: 1024px) 260px, 50vw' : '(min-width: 1024px) 300px, (min-width: 600px) 45vw, 80vw';
 ---
-<a class:list={['ag-card', `ag-card-${variant}`, cls]} href={routes.articles.article(a.id)} data-light>
+<a class:list={['ag-card glass-card glass-press', `ag-card-${variant}`, cls]} href={routes.articles.article(a.id)} data-light>
   <span class="ag-card-img">
     <img
       src={img.small} srcset={img.srcset} sizes={sizes} width="1200" height="800" alt=""

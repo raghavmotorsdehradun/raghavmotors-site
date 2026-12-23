@@ -3,7 +3,7 @@
  * Fixed bottom bar on every public page (phone and tablet): Ask on WhatsApp (solid green) +
  * Call the shop (solid warm white). Desktop: the header carries both, so the bar goes.
  * The bar slides away while a WhatsApp button of the page itself (any `main .btn-wa`, or anything marked
- * data-own-contact) is on screen, so the same buttons never show twice.
+ * data-own-contact) is fully on screen and clear of the bar, so the same buttons never show twice.
  */
 import ContactLink from './ContactLink.astro';
 import LeadSheet from './LeadSheet.astro';
@@ -22,35 +22,37 @@ interface Props {
 const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.props;
 ---
 <nav class="contact-bar" aria-label="Contact the shop">
+  <span class="cb-glass glass" aria-hidden="true"></span>
   <ContactLink channel="whatsapp" source="sticky_bar" whatsapp={settings.whatsapp} text={text} productId={productId} label={waLabel} />
   <ContactLink channel="call" source="sticky_bar" phone={settings.phone} productId={productId} />
 </nav>
 {waLabel === PRICE_LABEL && <LeadSheet />}
 
 <style>
+  /* a floating glass capsule (material: .glass in styles/glass.css, on the childless span) with the two solid
+     buttons inside, above the home indicator */
   .contact-bar {
     position: fixed;
-    left: 0; right: 0; bottom: 0;
+    left: max(var(--float-inset), env(safe-area-inset-left, 0px)); right: max(var(--float-inset), env(safe-area-inset-right, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
     z-index: 40;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-    background: linear-gradient(180deg, rgba(27, 27, 30, 0.97), rgba(15, 15, 17, 0.98));
-    border-top: 1px solid var(--line-strong);
-    box-shadow: 0 -14px 30px -12px rgba(0, 0, 0, 0.85), var(--sheen);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    padding: 6px;
   }
-  :global(html[data-theme='light']) .contact-bar {
-    background: rgba(255, 255, 255, 0.97); border-top-color: var(--line);
-    box-shadow: 0 -12px 28px -16px rgba(28, 26, 20, 0.3);
-  }
+  .cb-glass { position: absolute; inset: 0; z-index: -1; border-radius: var(--r-pill); }
+  /* very large text: the labels wrap inside their half instead of pushing the bar off the screen */
+  .contact-bar :global(.btn-wa), .contact-bar :global(.btn-call) { border-radius: var(--r-pill); min-width: 0; overflow-wrap: anywhere; }
+  @media (min-width: 600px) { .contact-bar { max-width: 560px; margin-inline: auto; } }
   /* small phones (320 to 359): both labels must fit, so the columns size to their text */
   @media (max-width: 359px) {
-    .contact-bar { grid-template-columns: auto minmax(0, 1fr); gap: 6px; padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+    .contact-bar { grid-template-columns: fit-content(52%) minmax(0, 1fr); gap: 4px; padding: 4px; }
     .contact-bar :global(.btn-wa), .contact-bar :global(.btn-call) { font-size: 14px; padding: 0 8px; }
   }
   .contact-bar { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 0s; }
-  .contact-bar.is-tucked { transform: translateY(110%); visibility: hidden; transition: transform 220ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 220ms; }
+  .contact-bar.is-tucked { transform: translateY(calc(100% + 16px + env(safe-area-inset-bottom, 0px))); visibility: hidden; transition: transform 220ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 220ms; }
+  :global(html.menu-open) .contact-bar { visibility: hidden; } /* the menu has its own two buttons */
   @media (prefers-reduced-motion: reduce) {
     .contact-bar, .contact-bar.is-tucked { transition: none; }
   }
@@ -59,7 +61,7 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
   }
   /* very short screens (landscape phone, 400% zoom): the bar scrolls with the page, after the footer */
   @media (max-height: 480px) and (max-width: 1023px) {
-    .contact-bar { position: static; }
+    .contact-bar { position: relative; left: auto; right: auto; bottom: auto; margin: 8px var(--float-inset); }
     .contact-bar.is-tucked { transform: none; visibility: visible; }
   }
 </style>
@@ -67,14 +69,21 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
 <script>
   const bar = document.querySelector<HTMLElement>('.contact-bar');
   // any WhatsApp button in the page body counts (garv, 7 Dec 2026: the "Ask us" panels on delivery, services and contact
-  // pages showed the same buttons right above the bar), plus anything marked data-own-contact
-  const own = document.querySelectorAll<HTMLElement>('[data-own-contact], main .btn-wa');
-  if (bar && own.length && 'IntersectionObserver' in window) {
+  // pages showed the same buttons right above the bar), plus anything marked data-own-contact that has no such button.
+  // The bar goes only when that button is FULLY visible, below the header and clear of where the bar sits: a button
+  // peeking in by a few pixels must never leave the visitor with neither.
+  const marked = Array.from(document.querySelectorAll<HTMLElement>('[data-own-contact]'));
+  const own = new Set<HTMLElement>(document.querySelectorAll<HTMLElement>('main .btn-wa'));
+  for (const el of marked) if (!el.matches('.btn-wa') && !el.querySelector('.btn-wa')) own.add(el);
+  for (const el of marked) if (el.matches('.btn-wa')) own.add(el);
+  if (bar && own.size && 'IntersectionObserver' in window) {
+    const area = Math.ceil(bar.offsetHeight + (parseFloat(getComputedStyle(bar).bottom) || 0));
+    const top = document.querySelector<HTMLElement>('.site-header')?.offsetHeight ?? 0;
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      for (const e of entries) e.intersectionRatio >= 0.99 ? seen.add(e.target) : seen.delete(e.target);
       bar.classList.toggle('is-tucked', seen.size > 0);
-    }, { rootMargin: '0px 0px -40px 0px' });
+    }, { rootMargin: `-${top}px 0px -${area}px 0px`, threshold: [0, 0.99, 1] });
     own.forEach((el) => io.observe(el));
   }
 </script>

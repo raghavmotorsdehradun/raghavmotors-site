@@ -20,7 +20,7 @@ import Icon from '../Icon.astro';
 const { steps, label } = Astro.props;
 const at = steps.findIndex((s) => s.current);
 ---
-<nav class="steps wrap" aria-label={label}>
+<nav class:list={['steps wrap', { last: at === steps.length - 1 }]} aria-label={label}>
   <ol role="list">
     {steps.map((s, i) => {
       const state = s.current ? 'current' : i < at || (at < 0 && s.value) ? 'done' : 'todo';
@@ -46,6 +46,8 @@ const at = steps.findIndex((s) => s.current);
 </nav>
 <style>
   .steps { padding-top: 16px; }
+  /* the last step (the parts) needs the room more than the trail: phones leave it out */
+  @media (max-width: 767.98px) { .steps.last { display: none; } }
   ol { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 0; }
   li { display: flex; align-items: center; min-width: 0; }
   li:not(:last-child) { flex: 1 1 0; }
@@ -63,9 +65,9 @@ const at = steps.findIndex((s) => s.current);
   .done .num { border-color: var(--accent-line); color: var(--accent); }
   .current .num { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); box-shadow: 0 0 0 4px rgba(212, 245, 66, 0.12); }
   .txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
-  .k { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+  .k { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
   .current .k { color: var(--accent); }
-  .todo .k { opacity: 0.8; } /* 5.0:1 on the page (0.7 was 4.1:1, under AA for 11px text) */
+  .todo .k { opacity: 0.8; } /* 5.0:1 on the page (0.7 was 4.1:1, under AA for small text) */
   .v { font-size: 14px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
   .current .v { color: var(--text-2); font-weight: 400; }
   a .v { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast) var(--ease-out); }

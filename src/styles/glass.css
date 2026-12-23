@@ -1,0 +1,159 @@
+/*
+ * Glass (owner's ask, Dec 2026). Loaded by both public layouts AFTER theme-light.css, never by the admin.
+ * Tokens: tokens.css (dark) and theme-light.css (light).
+ *
+ * TWO LAYERS
+ *   FLOATING (blurred):  .glass        bars stuck to a screen edge (header, contact bar, sticky filter bar)
+ *                        .glass-sheet  menus, dialogs, bottom sheets
+ *   CONTENT (no blur):   .glass-card   panels and cards in the page
+ *                        .glass-chip   small pills
+ *                        .glass-btn    round floating controls (rail arrows). Looks like glass, no blur: a page
+ *                                      can show several at once.
+ *   .glass-press adds the pressed state to anything tappable.
+ *
+ * RULES: at most 3 blurred surfaces in view on a phone (header + contact bar leave ONE for a page).
+ * Never .glass inside a scrolling list, never glass inside glass. backdrop-filter makes an element the
+ * containing block of its position: fixed children: if it has any, put .glass on an empty absolutely placed
+ * child behind the content (as the header and contact bar do).
+ *
+ * ADOPTING A CLASS in a component with scoped styles: add the class in the markup and DELETE the component's
+ * own background, border, border-radius and box-shadow for it. These rules are written `html:root .x`
+ * (0,2,1) so they beat a scoped `.name` rule; layout (size, padding, position) stays yours. Another radius:
+ * set --card-r on the element (inner radius = outer radius - padding).
+ */
+
+/* ---- public-page shape and geometry (the admin keeps the values in tokens.css) ---- */
+html:root {
+  --radius: 12px;
+  --radius-card: var(--r-md);
+  --radius-btn: var(--r-pill);
+  --float-top: 6px;          /* gap above the header capsule */
+  --float-bottom: 2px;       /* gap under it, inside --header-h */
+  --header-row-h: 56px;
+  --subnav-h: 44px;
+  --header-h: calc(var(--safe-top) + var(--float-top) + var(--header-row-h) + var(--subnav-h) + var(--float-bottom));
+  --bar-h: 80px;             /* 64px capsule + 8px below + 8px clear above */
+}
+@media (min-width: 1024px) { html:root { --bar-h: 0px; --header-row-h: 64px; --float-top: 10px; --float-bottom: 6px; } }
+@media (min-width: 1180px) { html:root { --subnav-h: 0px; } }
+@media (max-height: 480px) and (max-width: 1023px) { html:root { --bar-h: 0px; } }
+
+/* ---- ambient canvas: one fixed, static layer behind the page (no background-attachment, no blur) ---- */
+html:root { background: var(--bg); }
+html:root body { background: transparent; }
+body::before {
+  content: ''; position: fixed; z-index: -1; pointer-events: none;
+  top: 0; left: 0; right: 0; height: 100vh; height: 100lvh;
+  background: var(--canvas);
+}
+
+/* ---- floating layer ---- */
+html:root .glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  /* Safari before 18 needs the prefix and cannot read variables in it */
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+html:root .glass-sheet {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-rim), var(--shadow-pop);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+/* bottom sheets sit on the screen edge: no bottom border */
+@media (max-width: 767px) { html:root :is(.lead-panel, .cardlg, .sheet).glass-sheet { border-bottom-width: 0; } }
+/* something covers the page: the bars behind it stop blurring (keeps the count at three or fewer) */
+html:root:is(:has(dialog[open]), .lead-open, .menu-open) .glass {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--glass-bg-strong);
+}
+
+/* ---- round floating controls ---- */
+html:root .glass-btn {
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+
+/* ---- content layer: never a backdrop-filter ---- */
+html:root .glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--card-r, var(--r-md));
+  box-shadow: var(--card-shadow);
+}
+html:root .glass-chip {
+  background: var(--card-bg);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--r-pill);
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+}
+
+/* ---- pressed (the individual `scale` property, so it composes with a component's own transform) ---- */
+html:root :is(.glass-btn, .glass-press) { transition-property: transform, scale, background-color, color, border-color, box-shadow, opacity; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
+html:root :is(.glass-btn, .glass-press):active { scale: 0.96; }
+@media (prefers-reduced-motion: reduce) { html:root :is(.glass-btn, .glass-press):active { scale: none; } }
+
+/* ---- car guides shell (their other styles live in articles.css) ---- */
+html:root .ag-header {
+  background: transparent; border-bottom: 0; pointer-events: none;
+  padding-top: calc(var(--safe-top) + var(--float-top)); padding-bottom: var(--float-bottom);
+}
+html:root .ag-glass {
+  position: absolute; z-index: -1; pointer-events: auto; border-radius: var(--r-lg);
+  top: calc(var(--safe-top) + var(--float-top)); bottom: var(--float-bottom);
+  left: var(--float-inset); right: var(--float-inset);
+}
+html:root .ag-bar { pointer-events: auto; }
+@media (max-width: 1023px) { html:root .ag-bar { padding-inline: 20px; } html:root .ag-tools { margin-right: -8px; } }
+html:root .ag-icon { border-radius: var(--r-pill); }
+html:root[data-theme='light'] .ag-brand-tag { color: var(--text); } /* olive on glass over a dark photo would fall under 4.5:1 */
+html:root .ag-panel.glass-sheet {
+  left: var(--float-inset); right: var(--float-inset); bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  top: calc(var(--safe-top) + var(--float-top) + var(--header-row-h) + 8px);
+  border-radius: var(--r-xl); pointer-events: auto;
+}
+@media (min-width: 1024px) {
+  html:root .ag-glass { left: max(12px, calc((100% - var(--max-w)) / 2 - 20px)); right: max(12px, calc((100% - var(--max-w)) / 2 - 20px)); border-radius: var(--r-xl); }
+  html:root .ag-panel.glass-sheet { bottom: auto; }
+}
+html:root .ag-search.glass-sheet {
+  inset: calc(var(--safe-top) + var(--float-top)) var(--float-inset) auto;
+  width: auto; max-width: var(--max-w); margin: 0 auto; border-radius: var(--r-xl);
+  padding-top: 0; max-height: calc(100dvh - var(--safe-top) - var(--float-top) - 8px);
+}
+html:root .ag-search-in { padding-inline: 20px; }
+html:root .ag-footer {
+  margin: 64px var(--float-inset) 8px; background: var(--card-bg);
+  border: 1px solid var(--card-edge); border-radius: var(--r-xl); box-shadow: var(--card-shadow);
+}
+@media (max-width: 767px) {
+  html:root .ag-cta-bar {
+    left: max(var(--float-inset), env(safe-area-inset-left, 0px)); right: max(var(--float-inset), env(safe-area-inset-right, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 6px; gap: 6px; background: transparent; border: 0; box-shadow: none;
+  }
+  html:root .ag-cb-glass { position: absolute; inset: 0; z-index: -1; border-radius: var(--r-pill); }
+  html:root .ag-cta-bar :is(.btn-wa, .btn-call) { border-radius: var(--r-pill); }
+  html:root body.ag-has-bar { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html:root body.ag-has-bar .ag-footer { margin-bottom: 0; }
+}
+
+/* ---- fallbacks: solid, same rim and shadow, so it still reads as a floating surface ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root { --glass-bg: var(--glass-solid); --glass-bg-strong: var(--glass-solid); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html:root, html:root .ink-panel { --glass-bg: var(--glass-solid); --glass-bg-strong: var(--glass-solid); --card-bg: var(--glass-solid); }
+  html:root :is(.glass, .glass-sheet) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  html:root, html:root[data-theme] { --glass-edge: var(--line-input); --card-edge: var(--line-input); }
+}
+/* weak phones (class set before first paint by components/ThemeHead.astro) */
+html:root.glass-lite { --glass-bg: var(--glass-solid); --glass-bg-strong: var(--glass-solid); }
+html:root.glass-lite :is(.glass, .glass-sheet) { -webkit-backdrop-filter: none; backdrop-filter: none; }

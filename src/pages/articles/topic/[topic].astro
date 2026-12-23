@@ -42,7 +42,7 @@ const ld = [{
     <p>{topic.blurb}</p>
     <ul class="ag-other" role="list" aria-label="Other topics">
       {TOPIC_ORDER.filter((t) => byTopic(all, t).length > 0).map((t) => (
-        <li><a href={routes.articles.topic(t)} aria-current={t === key ? 'page' : undefined}>{ARTICLE_TOPICS[t].name}</a></li>
+        <li><a class="glass-chip glass-press" href={routes.articles.topic(t)} aria-current={t === key ? 'page' : undefined}>{ARTICLE_TOPICS[t].name}</a></li>
       ))}
     </ul>
   </div>

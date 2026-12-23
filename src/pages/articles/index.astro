@@ -37,7 +37,7 @@ const latest = all.slice(0, 24);
         <Icon name="search" size={20} /><span>Search {all.length} guides: brake noise, battery, warning lights</span>
       </button>
       <ul class="ag-chiprow" role="list" aria-label="Topics">
-        {topics.map((t) => <li><a href={routes.articles.topic(t.key)}>{t.name}</a></li>)}
+        {topics.map((t) => <li><a class="glass-chip glass-press" href={routes.articles.topic(t.key)}>{t.name}</a></li>)}
       </ul>
     </div>
   </section>
@@ -61,7 +61,7 @@ const latest = all.slice(0, 24);
     <ul class="ag-topic-grid" role="list">
       {topics.map((t) => (
         <li>
-          <a class="ag-tile" href={routes.articles.topic(t.key)} data-light>
+          <a class="ag-tile glass-card glass-press" href={routes.articles.topic(t.key)} data-light>
             <CategoryArt slug={t.art} size={84} class="ag-tile-art" />
             <span class="ag-tile-n">{t.name}</span>
             <span class="ag-tile-b">{t.blurb}</span>
@@ -81,7 +81,7 @@ const latest = all.slice(0, 24);
         </div>
         <a class="link-arrow" href={routes.articles.topic('troubleshooting')}>All troubleshooting <Icon name="arrow-right" size={18} /></a>
       </div>
-      <ul class="ag-symptoms" role="list">
+      <ul class="ag-symptoms glass-card" role="list">
         {symptoms.map((a) => <li><a href={routes.articles.article(a.id)}><span>{a.data.title}</span><Icon name="arrow-right" size={18} /></a></li>)}
       </ul>
     </section>
@@ -98,7 +98,7 @@ const latest = all.slice(0, 24);
   )}
 
   <section class="wrap ag-section" aria-labelledby="h-shop">
-    <div class="ag-shopband">
+    <div class="ag-shopband glass-card">
       <div>
         <p class="eyebrow">At the shop</p>
         <h2 id="h-shop">Know the part you need? Find it for your car.</h2>
@@ -117,7 +117,7 @@ const latest = all.slice(0, 24);
   )}
 
   <section class="wrap ag-section ag-end" aria-labelledby="h-js">
-    <div class="ag-jump">
+    <div class="ag-jump glass-card">
       <div>
         <h2 id="h-js">Car won't start at night?</h2>
         <p>If the battery is flat and you need help right now, send us your location. We do jump starts day and night in Dehradun.</p>

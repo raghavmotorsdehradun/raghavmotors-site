@@ -73,7 +73,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
         {facts.map((x) => (
           <li class="fact">
             {x.href
-              ? <a href={x.href}><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</a>
+              ? <a class="glass-chip glass-press" href={x.href}><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</a>
               : <span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span>}
           </li>
         ))}
@@ -85,7 +85,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
     <div class="wrap">
       <div class="grid" data-enter>
         <div class="col g-what">
-          <FormStep n={1} title="What we do" id="st-what">
+          <FormStep n={0} title="What we do" id="st-what">
             <ul class="points" role="list">
               {c.points.map((p) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} stroke={2.4} /></span>{p}</li>)}
             </ul>
@@ -94,14 +94,14 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
               <div class="parts">
                 <h3 class="parts-h">Shop the parts</h3>
                 <ul class="chips" role="list">
-                  {parts.map((r) => <li><a class="chip" href={r.href}>{r.label}<Icon name="arrow-right" size={14} /></a></li>)}
+                  {parts.map((r) => <li><a class="chip glass-chip glass-press" href={r.href}>{r.label}<Icon name="arrow-right" size={14} /></a></li>)}
                 </ul>
               </div>
             )}
           </FormStep>
         </div>
         <div class="col g-ask side">
-          <AskPanel settings={settings} message={wa} />
+          <AskPanel settings={settings} message={wa} n={0} />
         </div>
       </div>
     </div>
@@ -132,33 +132,27 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
   .head h1 { margin: 0; }
   .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
-  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
-  .fact > * {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
-    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; text-decoration: none;
-    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
-  }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; padding: 0; }
+  .fact > * { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
+  .fact > a { min-height: 44px; padding: 0 14px 0 12px; text-decoration: none; }
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
-  @media (hover: hover) { .fact a:hover { border-color: var(--accent); } }
-
   /* The photo: full bleed on phones, a framed print beside the head on desktop, then the two panels. */
-  .hero > :global(.top-photo) { margin-top: 18px; }
+  .hero > :global(.top-photo) { margin-top: 14px; }
+  @media (max-width: 599.98px) { .hero > :global(.top-photo) { aspect-ratio: 2 / 1; } }
   .grid { display: grid; gap: 14px; padding-block: 14px 8px; }
   .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
   .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .points li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: var(--text); }
-  .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); }
+  .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); border-radius: var(--r-xs); }
   .how { margin: 0; padding-top: 16px; border-top: var(--rule); max-width: 52ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
 
   .parts { display: flex; flex-direction: column; gap: 10px; }
-  .parts-h { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .parts-h { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
     font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none;
-    background: var(--grad-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
-    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
   @media (hover: hover) {
@@ -177,7 +171,7 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
     .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; }
     .hero > :global(.top-photo) { margin-top: 36px; aspect-ratio: 16 / 10; }
     .lead { font-size: 18px; }
-    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .fact > * { font-size: 15px; }
     .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 20px 8px; }
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .points li { font-size: 17px; }

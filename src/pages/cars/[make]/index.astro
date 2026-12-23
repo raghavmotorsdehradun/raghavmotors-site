@@ -36,10 +36,10 @@ const intro = models.length ? `Parts for the ${make.name} ${named}, at our shop 
     : `Tell Raghav Motors, Rajpur Road, Dehradun, your ${make.name} model and the part you need, and we'll reply on WhatsApp.`}
   noindex={models.length === 0}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }])]}>
-  <PageBand title={make.name} text={intro} noCrumbs badge={makeBadge(make.slug)} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]} />
+  <PageBand title={make.name} text={intro} short noCrumbs badge={makeBadge(make.slug)} crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car', href: routes.cars }, { label: make.name }]} />
   <Steps label="Shop by car steps" steps={[{ label: 'Make', value: make.name, href: routes.cars }, { label: 'Model', current: true }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-models">
-    <h2 id="h-models" class="t-eyebrow head">Choose your {make.name} model</h2>
+    <h2 id="h-models" class="head">Choose your {make.name} model</h2>
     {models.length === 0
       ? <p class="none">No {make.name} models are listed yet. Send us your model and the part you need.</p>
       : <PickGrid items={models} label={`${make.name} models`} />}
@@ -48,7 +48,7 @@ const intro = models.length ? `Parts for the ${make.name} ${named}, at our shop 
 </Base>
 <style>
   .block { padding-top: 24px; }
-  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .head { margin: 0 0 12px; color: var(--text-muted); font-size: 14px; font-weight: 600; }
   .none { padding: 16px 0; color: var(--text-muted); }
   .end { padding-top: 40px; }
   @media (min-width: 768px) {

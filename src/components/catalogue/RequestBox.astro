@@ -21,7 +21,7 @@ const t = text ?? (variant === 'empty'
   ? "Tell us the car and the part, and we'll reply on WhatsApp."
   : "Not every part is listed online. Tell us the car and the part, and we'll reply on WhatsApp.");
 ---
-<section class:list={['box', variant]} aria-labelledby="request-box-h" data-request-box>
+<section class:list={['box', 'glass-card', variant]} aria-labelledby="request-box-h" data-request-box>
   <div class="copy">
     <h2 id="request-box-h">{h}</h2>
     <p class="t">{t}</p>
@@ -33,7 +33,7 @@ const t = text ?? (variant === 'empty'
 </section>
 <style>
   .copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .box { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 20px; background: var(--lit), var(--surface-1) var(--grad-panel); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1); }
+  .box { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 20px; --card-r: var(--r-lg); }
   h2 { font-size: var(--t-sub); font-weight: 500; letter-spacing: var(--tr-sub); line-height: 1.2; text-wrap: balance; }
   .t { font-size: 15px; line-height: 1.5; color: var(--text-2); max-width: 52ch; }
   .btn-primary { margin-top: 10px; width: 100%; }
@@ -48,6 +48,4 @@ const t = text ?? (variant === 'empty'
     .box { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; padding: 28px 36px; }
     .box .btn-primary { margin-top: 0; flex: none; }
   }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .box { border-radius: var(--radius-card); }
 </style>

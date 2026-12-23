@@ -127,13 +127,14 @@ const help: { href: string; label: string; blank?: boolean }[] = [
 
 <style>
   .site-footer {
-    margin-top: 48px;
-    background: var(--surface-1) var(--grad-band);
-    border-top: var(--rule); box-shadow: var(--sheen);
+    margin: 48px var(--float-inset) 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-edge); border-radius: var(--r-xl); box-shadow: var(--card-shadow);
     padding-top: 20px;
     font-size: 15px; color: var(--text-2);
   }
   ul { padding: 0; margin: 0; list-style: none; }
+  @media (max-width: 767px) { .site-footer .wrap { padding-inline: 16px; } }
 
   /* Phone: Shop | Help on two equal columns, then open-now, Visit, Call on the same column lines;
      the logo lives in the base row. */
@@ -171,7 +172,7 @@ const help: { href: string; label: string; blank?: boolean }[] = [
   .visit :global(.ext) { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--text-muted); }
   /* numbers 2 x 2, second column on the Help line */
   .nums { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
-  .col a.mono { font-size: 15px; letter-spacing: 0; }
+  .col a.mono { font-size: 15px; letter-spacing: 0; overflow-wrap: anywhere; min-width: 0; }
   .col a.wa { gap: 0; }
 
   .base { display: grid; gap: 4px; margin-top: 12px; padding-bottom: 8px; font-size: var(--t-label); color: var(--text-muted); }
@@ -187,6 +188,7 @@ const help: { href: string; label: string; blank?: boolean }[] = [
 
   @media (min-width: 768px) {
     .site-footer { margin-top: 64px; padding-top: 32px; }
+    .site-footer .wrap { padding-inline: calc(var(--gutter) - var(--float-inset)); }
     .base-logo { display: none; }
     .city { display: inline; }
     .col a, .socials a { min-height: 32px; }

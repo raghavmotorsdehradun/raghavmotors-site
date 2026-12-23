@@ -5,7 +5,8 @@
  * shadows, black pill buttons, lime used as a FILL behind black ink (highlighted words, small pills, checked
  * states), an olive lime for any lime-coloured TEXT, black "ink" panels for the few loud blocks.
  * Rules: lime is never thin text on white (1.2:1); text tokens keep WCAG 4.5:1 on every surface below;
- * WhatsApp green stays on WhatsApp actions only. No blur or backdrop filters.
+ * WhatsApp green stays on WhatsApp actions only. Blur / backdrop-filter only on the floating glass layer
+ * (styles/glass.css), never on content.
  *
  * Contrast (WCAG 2.x, measured): next to each text colour, on bg #f3f2ee / white / surface-3 #eceae4.
  */
@@ -49,7 +50,7 @@ html[data-theme='light'] {
   --photo-plate: #f4f3ef;
   --photo-dim: 1;
 
-  /* ---- depth: soft warm-grey shadows, white sheen; no blur filters ---- */
+  /* ---- depth: soft warm-grey shadows, white sheen; no blur filters on content ---- */
   --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --sheen-strong: inset 0 1px 0 #ffffff;
   --shadow-1: 0 1px 2px rgba(28, 26, 20, 0.05), 0 10px 26px -16px rgba(28, 26, 20, 0.2);
@@ -77,6 +78,24 @@ html[data-theme='light'] {
   /* scroll-fx.css tuning: lime pointer light, ink outline for the echo type */
   --fx-light: rgba(212, 245, 66, 0.3);
   --fx-echo-line: rgba(15, 15, 16, 0.07);
+
+  /* ---- glass (see tokens.css). Worst case, pure black behind: on --glass-bg --text 8.0:1, --text-2 4.8:1, but
+     --accent only 3.1:1, so olive on a floating BAR is for icons and underlines, never words.
+     On --glass-bg-strong: --text-2 7.6, --text-muted 4.6, --accent 4.9. ---- */
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-strong: rgba(250, 249, 246, 0.85);
+  --glass-solid: #fbfaf8;
+  --glass-edge: rgba(28, 26, 20, 0.14);
+  /* bright top rim and its bloom, a faint light along the lower edge */
+  --glass-rim: inset 0 1.5px 0 #ffffff, inset 0 14px 18px -14px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45), inset 0 -1px 0 #ffffff, inset 0 -10px 14px -12px rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 16px 34px -18px rgba(28, 26, 20, 0.38), 0 2px 6px rgba(28, 26, 20, 0.07);
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --card-edge: rgba(28, 26, 20, 0.07);
+  --card-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(28, 26, 20, 0.05), 0 14px 30px -20px rgba(28, 26, 20, 0.28);
+  --canvas:
+    radial-gradient(75% 45% at 100% 0%, rgba(212, 245, 66, 0.2), transparent 70%),
+    radial-gradient(90% 55% at 0% 42%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(80% 45% at 100% 85%, rgba(212, 245, 66, 0.11), transparent 70%);
 
   /* ---- shape: rounded on light ---- */
   --radius: 12px;
@@ -106,6 +125,9 @@ html[data-theme='light'] .ink-panel {
   --grad-call: linear-gradient(180deg, #ffffff 0%, #f2f0eb 55%, #e4e1da 100%);
   --grad-ghost: linear-gradient(180deg, rgba(242, 240, 235, 0.06), rgba(242, 240, 235, 0));
   --sheen: inset 0 1px 0 rgba(242, 240, 235, 0.06);
+  --card-bg: rgba(33, 33, 38, 0.9);
+  --card-edge: rgba(242, 240, 235, 0.1);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   background: #0f0f10;
   color: var(--text);
 }

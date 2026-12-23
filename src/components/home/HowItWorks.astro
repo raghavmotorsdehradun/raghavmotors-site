@@ -13,7 +13,7 @@ const steps = [
 ---
 <section class="hiw wrap" aria-labelledby="hiw-h">
   <h2 id="hiw-h" class="sr-only">How it works</h2>
-  <ol class="hiw-list" role="list">
+  <ol class="hiw-list glass-card" role="list">
     {steps.map((s, i) => (
       <li class="hiw-step">
         <span class="hiw-n" aria-hidden="true">{i + 1}</span>
@@ -23,24 +23,24 @@ const steps = [
   </ol>
 </section>
 <style is:global>
-  .hiw { padding-top: 20px; }
-  .hiw-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-  .hiw-step { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
-  .hiw-step + .hiw-step { border-top: var(--rule); }
-  .hiw-n { flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent);
-    color: var(--accent); font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 15px; font-weight: 600; }
+  .hiw { padding-top: 16px; }
+  .hiw .hiw-list { list-style: none; margin: 0; padding: 4px 14px; display: grid; }
+  .hiw-step { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+  .hiw-step + .hiw-step { border-top: 1px solid var(--line); }
+  .hiw-n { flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    background: var(--tint-lime); color: var(--accent); font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 14px; font-weight: 600; }
   .hiw-b { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-  .hiw-t { font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--text); }
-  .hiw-d { font-size: 14px; line-height: 1.35; color: var(--text-2); }
+  .hiw-t { font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--text); }
+  .hiw-d { font-size: 13px; line-height: 1.35; color: var(--text-2); }
   @media (min-width: 768px) {
-    .hiw { padding-top: 40px; }
-    .hiw-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hiw-step { padding: 22px 24px 22px 0; gap: 16px; }
-    .hiw-step + .hiw-step { border-top: 0; border-left: var(--rule); padding-left: 24px; }
-    .hiw-n { width: 40px; height: 40px; font-size: 17px; }
-    .hiw-t { font-size: 18px; }
+    .hiw { padding-top: 32px; }
+    .hiw .hiw-list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 24px; }
+    .hiw-step { padding: 14px 24px 14px 0; gap: 14px; }
+    .hiw-step + .hiw-step { border-top: 0; border-left: 1px solid var(--line); padding-left: 24px; }
+    .hiw-n { width: 36px; height: 36px; font-size: 16px; }
+    .hiw-t { font-size: 17px; }
     .hiw-d { font-size: 15px; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  html[data-theme='light'] .hiw-n { border: 0; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); }
+  html[data-theme='light'] .hiw-n { background: var(--accent-fill); color: var(--accent-ink); }
 </style>

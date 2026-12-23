@@ -26,7 +26,7 @@ const known = new Set(brands.map((b) => b.slug));
           <span class="b-name">{l.name}</span>
         </>
       );
-      return <li>{known.has(l.slug) ? <a class="b-tile" href={routes.brand(l.slug)} data-light>{inner}</a> : <div class="b-tile">{inner}</div>}</li>;
+      return <li>{known.has(l.slug) ? <a class="b-tile glass-card glass-press" href={routes.brand(l.slug)} data-light>{inner}</a> : <div class="b-tile glass-card">{inner}</div>}</li>;
     })}
   </Rail>
 )}
@@ -35,9 +35,7 @@ const known = new Set(brands.map((b) => b.slug));
   .bt-sec .b-tile {
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
     aspect-ratio: 1 / 1.05; padding: 12px 12px 14px;
-    background: radial-gradient(70% 55% at 50% 40%, rgba(242, 240, 235, 0.07), transparent 72%), var(--surface-1) var(--grad-panel);
-    border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; text-align: center;
-    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+    color: var(--text); text-decoration: none; text-align: center;
   }
   .bt-sec .b-stage { --h: 36px; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
   .bt-sec .b-stage img {
@@ -46,15 +44,13 @@ const known = new Set(brands.map((b) => b.slug));
     filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65));
     color: transparent; transition: transform var(--dur) var(--ease-out);
   }
-  .bt-sec .b-name { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+  .bt-sec .b-name { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--text-2); }
   @media (hover: hover) {
-    .bt-sec a.b-tile:hover { border-color: var(--accent-line); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .bt-sec a.b-tile:hover { color: var(--text); transform: translateY(var(--lift)); }
     .bt-sec a.b-tile:hover .b-name { color: var(--accent); }
   }
   @media (prefers-reduced-motion: reduce) { .bt-sec a.b-tile:hover { transform: none; } }
   @media (min-width: 768px) { .bt-sec .b-stage { --h: 40px; } }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  html[data-theme='light'] .bt-sec .b-tile { border-radius: var(--radius-card); background: radial-gradient(70% 55% at 50% 40%, #f6f5f1, transparent 72%), #ffffff; }
   html[data-theme='light'] .bt-sec .b-stage img { filter: drop-shadow(0 6px 8px rgba(28, 26, 20, 0.16)); }
-  @media (hover: hover) { html[data-theme='light'] .bt-sec a.b-tile:hover { border-color: var(--line-strong); } }
 </style>

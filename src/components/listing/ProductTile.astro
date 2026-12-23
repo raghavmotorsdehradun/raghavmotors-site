@@ -34,7 +34,7 @@ const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const spec = p.keySpec && !flat(p.name).includes(flat(p.keySpec)) ? p.keySpec : null;
 const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.length > 1;
 ---
-<a class="tile" href={routes.product(p.slug)} data-light>
+<a class="tile glass-card glass-press" href={routes.product(p.slug)} data-light>
   <span class="media">
     <PartImage image={p.thumb} product={p} eager={eager} sizes="(min-width: 1000px) 300px, 50vw" />
     {p.brand && <span class="brand" aria-hidden={brandRepeats ? 'true' : undefined}>{p.brand}</span>}
@@ -60,20 +60,20 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
 <style>
   .tile {
     container-type: inline-size;
-    display: flex; flex-direction: column; height: 100%;
-    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+    display: flex; flex-direction: column; height: 100%; overflow: hidden;
     color: var(--text); text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
   .tile:hover { color: var(--text); }
   .media { position: relative; display: block; }
   /* the placeholder already shows the brand's logo: no second brand label */
   .media:has(.np .logo) .brand { display: none; }
+  /* the name already starts with the brand: the corner tag only repeats it */
+  .brand[aria-hidden='true'] { display: none; }
   .media :global(.stage) { width: 100%; }
   .media :global(.stage img) { transition: transform var(--dur) var(--ease-out); }
   .brand {
     position: absolute; top: 8px; right: 8px; max-width: calc(100% - 16px);
-    padding: 3px 7px; background: rgba(11, 11, 12, 0.82); color: var(--text);
+    padding: 3px 9px; background: rgba(11, 11, 12, 0.82); color: var(--text); border-radius: var(--r-pill);
     font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -86,7 +86,7 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   .fits.note { color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .spec { font-size: 13px; line-height: 1.35; color: var(--text); font-variant-numeric: var(--num); }
   .sizes { display: flex; flex-wrap: wrap; gap: 4px; }
-  .sz { font-size: 12px; line-height: 1; padding: 5px 6px; border: 1px solid var(--line-strong); color: var(--text-2); font-variant-numeric: var(--num); }
+  .sz { font-size: 12px; line-height: 1; padding: 5px 6px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text-2); font-variant-numeric: var(--num); }
   .foot {
     margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     min-height: 48px; padding: 10px 0 12px; border-top: var(--rule);
@@ -117,8 +117,5 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
     .foot { padding-bottom: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { .tile:hover .media :global(.stage img) { transform: none; } }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .tile { border-radius: var(--radius-card); overflow: hidden; }
-  :global(html[data-theme='light']) .brand { background: rgba(255, 255, 255, 0.92); color: var(--text); border-radius: var(--radius-btn); padding: 3px 9px; box-shadow: 0 1px 3px rgba(28, 26, 20, 0.12); }
-  :global(html[data-theme='light']) .sz { border-radius: 6px; }
+  :global(html[data-theme='light']) .brand { background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 3px rgba(28, 26, 20, 0.12); }
 </style>

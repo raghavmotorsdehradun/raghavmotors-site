@@ -89,7 +89,7 @@ const LINE = 'Jump starts, battery changes and servicing on cars across Dehradun
 
 <style is:global>
   .wk .wk-grid { display: grid; gap: 20px; align-items: center; }
-  .wk .wk-media { position: relative; display: block; overflow: hidden; background: var(--stage); border: 1px solid var(--line);
+  .wk .wk-media { position: relative; display: block; overflow: hidden; border-radius: var(--r-md); background: var(--stage); border: 1px solid var(--card-edge);
     box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; aspect-ratio: 4 / 5; }
   .wk [data-mode='video'] .wk-media { aspect-ratio: 16 / 10; }
   .wk .wk-media img, .wk .wk-v { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -100,20 +100,20 @@ const LINE = 'Jump starts, battery changes and servicing on cars across Dehradun
   .wk [data-state='playing'] .wk-i-play { display: none; }
   .wk [data-state='playing'] .wk-i-pause { display: block; }
   .wk .wk-copy { min-width: 0; }
-  .wk .wk-line { margin: 12px 0 0; color: var(--text-2, var(--text)); font-size: 17px; line-height: 1.5; max-width: 38ch; }
+  .wk .wk-line { margin: 8px 0 0; color: var(--text-2, var(--text)); font-size: 15px; line-height: 1.45; max-width: 38ch; }
   .wk .wk-thumbs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 420px; }
-  .wk .wk-reel { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--stage); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .wk .wk-reel { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--r-sm); background: var(--stage); border: 1px solid var(--card-edge); box-shadow: var(--card-shadow); }
   .wk .wk-reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
-  .wk .wk-tp { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  .wk .wk-tp { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     background: rgba(11, 11, 12, 0.6); border: 1px solid rgba(242, 240, 235, 0.25); color: #f2f0eb; }
   .wk .wk-more { margin-top: 22px; }
   /* cover strip (no video): head row, then six reel covers */
   .wk .wk-head { display: flex; flex-direction: column; align-items: flex-start; }
-  .wk .wk-head .wk-more { margin-top: 16px; }
-  .wk .wk-strip { list-style: none; margin: 22px calc(var(--gutter) * -1) 0; padding: 4px var(--gutter) 18px; display: flex; gap: 12px;
+  .wk .wk-head .wk-more { margin-top: 4px; }
+  .wk .wk-strip { list-style: none; margin: 8px calc(var(--gutter) * -1) 0; padding: 4px var(--gutter) 8px; display: flex; gap: 8px;
     overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .wk .wk-strip::-webkit-scrollbar { display: none; }
-  .wk .wk-strip li { flex: 0 0 clamp(132px, 40vw, 190px); scroll-snap-align: start; }
+  .wk .wk-strip li { flex: 0 0 clamp(116px, 34vw, 190px); scroll-snap-align: start; }
   @media (hover: hover) {
     .wk .wk-reel:hover img { transform: scale(1.04); }
     .wk .wk-btn:hover { background: var(--accent-fill); }
@@ -123,11 +123,9 @@ const LINE = 'Jump starts, battery changes and servicing on cars across Dehradun
     .wk .wk-grid { gap: 56px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
     .wk .wk-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
     .wk .wk-head .wk-more { margin-top: 0; flex-shrink: 0; }
-    .wk .wk-line { max-width: none; }
+    .wk .wk-line { max-width: none; font-size: 17px; }
     .wk .wk-strip { margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; overflow: visible; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  html[data-theme='light'] .wk .wk-media { border-radius: var(--radius-card); border-color: transparent; }
-  html[data-theme='light'] .wk .wk-reel { border-radius: 14px; border-color: transparent; }
-  html[data-theme='light'] .wk .wk-tp { border-radius: 50%; background: rgba(255, 255, 255, 0.9); border-color: transparent; color: #0b0b0c; }
+  html[data-theme='light'] .wk .wk-tp { background: rgba(255, 255, 255, 0.9); border-color: transparent; color: #0b0b0c; }
 </style>

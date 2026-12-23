@@ -24,6 +24,10 @@ export function siteTheme(settings: Pick<ShopSettings, 'site_theme'>): SiteTheme
 /** Browser chrome colour per theme (meta theme-color): the header colour. */
 export const THEME_COLOR: Record<SiteTheme, string> = { dark: '#0B0B0C', light: '#FFFFFF' };
 
+/** meta theme-color of the PUBLIC pages: the ambient canvas, so the phone's status bar blends into the page
+ *  behind the floating glass header. (The admin keeps THEME_COLOR.) */
+export const CANVAS_COLOR: Record<SiteTheme, string> = { dark: '#0B0B0C', light: '#F3F2EE' };
+
 /** The layouts store the page's server-side theme here (before the header renders) for components that
  *  pick a file per theme (Logo). Defaults to dark (admin pages, or a component outside the layouts). */
 export function themeOf(locals: object): SiteTheme {

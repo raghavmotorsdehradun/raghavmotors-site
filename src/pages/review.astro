@@ -25,7 +25,7 @@ const { googleRating, justdial } = reviewsFrom(settings);
     <h1 class="t-page">How did we do?</h1>
     <p class="lede">Bought a part, a battery or had a jump start from us? Tell other drivers how it went. It takes a minute.</p>
 
-    <ul class="choices" role="list">
+    <ul class="choices glass-card" role="list">
       <li>
         <a class="btn-primary" href={writeReview.google} target="_blank" rel="noopener">
           <span class="lbl">Write a review on Google</span>
@@ -49,8 +49,9 @@ const { googleRating, justdial } = reviewsFrom(settings);
   @media (min-width: 900px) { .page { padding-bottom: 64px; } }
   h1 { margin: 0; }
   .lede { margin: 0; color: var(--text-2); line-height: 1.55; font-size: 16px; max-width: 46ch; }
-  .choices { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 18px; }
+  .choices { list-style: none; padding: 16px; margin: 14px 0 0; display: flex; flex-direction: column; gap: 18px; }
   .choices a { width: 100%; }
+  @media (max-width: 359px) { .choices { padding: 10px; } .choices a { gap: 8px; padding-inline: 14px; font-size: 15px; } }
   .lbl { overflow-wrap: anywhere; }
   .meta { margin: 6px 0 0; font-size: var(--t-small); color: var(--text-muted); }
   @media (min-width: 900px) { .page { padding-top: 48px; } }

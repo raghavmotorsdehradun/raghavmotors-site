@@ -19,7 +19,7 @@ interface Props {
 }
 const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, showAction = false, class: cls } = Astro.props;
 ---
-<div class:list={['mycar', cls, { 'wide-only': wideOnly }]} data-my-car data-fit={fit ? '1' : undefined} hidden>
+<div class:list={['mycar', 'glass-card', cls, { 'wide-only': wideOnly }]} data-my-car data-fit={fit ? '1' : undefined} hidden>
   <svg class="ico" width="40" height="18" viewBox="0 1 32 14" fill="none" aria-hidden="true" focusable="false">
     <path class="body" d="M4.6 11H2a1 1 0 0 1-1-1V8.7c0-.8.6-1.4 1.3-1.5L7.2 6.4l3.5-2.9c.7-.6 1.6-.9 2.5-.9h5c1 0 1.9.4 2.6 1.1l2.8 2.8 4.6.7c1.4.2 2.5 1.3 2.5 2.7V10a1 1 0 0 1-1 1h-2.3M10 11h12.1M7.2 6.4h16.4"/>
     <circle class="wheel" cx="7.3" cy="11" r="2.3"/><circle class="wheel" cx="24.6" cy="11" r="2.3"/>
@@ -41,8 +41,7 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
 <style>
   .mycar {
     display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 0 4px 12px;
-    border: 1px solid var(--accent); background: var(--tint-lime), rgba(212, 245, 66, 0.03);
-    box-shadow: var(--sheen), 0 10px 26px -16px rgba(212, 245, 66, 0.4);
+    --card-r: var(--r-md);
   }
   .mycar[hidden], [hidden] { display: none !important; }
   .ico { flex-shrink: 0; display: block; }
@@ -57,15 +56,15 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
   @media (max-width: 767.98px) { .kn { padding-top: 3px; } }
   .pick :global(.chev) { flex-shrink: 0; color: var(--accent); margin-left: -2px; }
   .pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .k { flex-shrink: 0; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .k { flex-shrink: 0; color: var(--accent); font-size: 13px; font-weight: 600; }
   .k.no { color: var(--text-muted); }
   .txt b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--accent); font-size: 16px; }
   .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: var(--t-small); }
   .acts { display: flex; align-items: center; flex-shrink: 0; }
   button { font: inherit; background: none; border: 0; color: var(--text); cursor: pointer; }
   .show {
-    flex-shrink: 0; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--accent);
-    color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--accent);
+    color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; border-radius: var(--radius-btn);
   }
   .show:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   @media (hover: hover) { .show:hover { background: var(--accent-fill); color: var(--accent-ink); } }
@@ -76,7 +75,7 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
     text-underline-offset: 4px; text-decoration-color: var(--line-strong);
   }
   .add { flex-shrink: 0; padding-left: 0; font-size: 15px; color: var(--accent); font-weight: 600; text-decoration-color: var(--accent-line); }
-  .rm { width: 40px; height: var(--target); display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+  .rm { width: 44px; height: var(--target); display: flex; align-items: center; justify-content: center; color: var(--text-2); }
   .chg:focus-visible, .add:focus-visible, .rm:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   @media (hover: hover) { .chg:hover, .add:hover, .rm:hover { color: var(--accent); } }
   /* phones: the name is the button (chevron), so the line never wraps; the label and "Change" come back with room */
@@ -94,7 +93,5 @@ const { fit = false, prompt = 'to see the parts that fit it', wideOnly = false, 
   }
   .wide-only { display: none !important; }
   @media (min-width: 1000px) { .wide-only:not([hidden]) { display: flex !important; } }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .mycar { border-color: rgba(78, 92, 0, 0.35); border-radius: var(--radius-card); background: linear-gradient(90deg, rgba(212, 245, 66, 0.32), rgba(212, 245, 66, 0.1)), #ffffff; box-shadow: var(--shadow-1); }
   :global(html[data-theme='light']) .ico .wheel { stroke: var(--text); }
 </style>
