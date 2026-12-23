@@ -25,7 +25,8 @@ t('decode: product count and a known product', () => {
   assert.equal(p0.partNumber, r0[5]);
   assert.equal(p0.stock, 'on_order');
   assert.equal(p0.specs.length, Object.values(r0[15] ?? {}).filter((v) => v !== null && v !== '').length);
-  assert.match(p0.fits[0].modelId, /^md-[a-z0-9-]+-[a-z0-9-]+$/);
+  // the first product may fit no car (universal or unknown), so check the id shape on one that does
+  assert.match(base.products.find((p) => p.fits.length).fits[0].modelId, /^md-[a-z0-9-]+-[a-z0-9-]+$/);
   assert.equal(p0.fits.length, raw.products[0][12].length);
   assert.equal(p0.index, 0);
   assert.equal(p0.universal, false);
