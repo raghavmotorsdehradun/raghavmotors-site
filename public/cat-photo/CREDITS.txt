@@ -7,3 +7,29 @@ more-parts-800.webp, more-parts-400.webp
   Processing: cropped to the head gasket, small labels and neighbouring gaskets removed, paper white made
   transparent, set on the catalogue's light studio backdrop (src/lib/photo-style.json) with a soft shadow,
   square, WebP 800 and 400.
+
+Unbranded category photos (23 December 2026). Each is one of the shop's own catalogue photos (public/catalogue-img/, name starts
+with the code shown) with brand names, labels or stray cut-out marks removed, WebP 800 and 400. For category tiles only, never for a product.
+
+  engine-oil: ec378f53473e
+  additives: ce3377516fe0
+  gear-oil: d2c700970b40
+  coolant: 40743ffe85f2
+  brake-fluid: 05468cc7953c
+  filters: 34725b81cc52
+  fuel-filters: b2054eda3053
+  brake-pads: 8cf71a953c3d
+  battery: 2a823eb98c90
+  shock-absorbers: 067951747cb9
+  spark-plugs: 8f1800bf3f64
+  belts: 5ac99ccdd547
+  wipers: d0cc3fc2b11e
+  starter-motors: 584515e0ab57
+  car-accessories: 44387064f619
+  floor-mats: a45ea70cf7e8
+  car-covers: 7bb28ea1ba06
+  car-audio: 17c9d0a020e1
+  subwoofer: cc0f115ebf6e
+  speaker: 09f256e7ebbc
+  spray: bef186525b55
+  air-fresheners: 19ae5d6581b6

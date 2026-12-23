@@ -3,6 +3,9 @@
  * Every value is the 800 px catalogue photo of one real product (public/catalogue-img/, the site's square,
  * light studio-backdrop look); the 400 px twin is the same name with -400. Picks: design/category-real/picks.json,
  * with a better photo chosen by hand for mirrors, power steering (steering-parts), wheel speed sensor (sensors).
+ * NO BRANDS (garv, 23 Dec 2026): a category tile must look generic, not like a bestseller card. So a tile uses a photo
+ * with no brand name on it: a plain catalogue photo, or a catalogue photo with the lettering cleaned off, kept in
+ * public/cat-photo/ (sources in CREDITS.txt there). Product pages keep the real, branded photos.
  * Belts & Pulleys: the one shared Optibelt ribbed-belt photo. More Parts: see public/cat-photo/CREDITS.txt.
  *
  * Lookup (categoryPhoto): the slug, then the parent category's slug, then the More Parts photo, so a type the shop
@@ -15,31 +18,31 @@ import { img } from './img';
 
 const PHOTO: Record<string, string> = {
   // engine-oil-fluids
-  'engine-oil-fluids': '/catalogue-img/6c69f3c0a5aa9ed2-800.webp',
-  'engine-oil': '/catalogue-img/6c69f3c0a5aa9ed2-800.webp',
-  'additives-other-fluids': '/catalogue-img/ce3377516fe09ed2-800.webp',
-  'gear-oil': '/catalogue-img/d2c700970b409ed2-800.webp',
-  'coolant': '/catalogue-img/40743ffe85f29ed2-800.webp',
-  'brake-fluid': '/catalogue-img/fe52764b3a979ed2-800.webp',
+  'engine-oil-fluids': '/cat-photo/engine-oil-800.webp',
+  'engine-oil': '/cat-photo/engine-oil-800.webp',
+  'additives-other-fluids': '/cat-photo/additives-800.webp',
+  'gear-oil': '/cat-photo/gear-oil-800.webp',
+  'coolant': '/cat-photo/coolant-800.webp',
+  'brake-fluid': '/cat-photo/brake-fluid-800.webp',
   // filters
-  'filters': '/catalogue-img/34725b81cc529ed2-800.webp',
+  'filters': '/cat-photo/filters-800.webp',
   'air-filters': '/catalogue-img/e9ad8321e1869ed2-800.webp',
   'cabin-filters': '/catalogue-img/d3ac347946d69ed2-800.webp',
-  'oil-filters': '/catalogue-img/34725b81cc529ed2-800.webp',
-  'fuel-filters': '/catalogue-img/b2054eda30539ed2-800.webp',
-  'other-filters': '/catalogue-img/144e055c9a7f9ed2-800.webp',
+  'oil-filters': '/cat-photo/filters-800.webp',
+  'fuel-filters': '/cat-photo/fuel-filters-800.webp',
+  'other-filters': '/catalogue-img/0d40eccc5d989ed2-800.webp',
   // 'cng-filters': no usable own photo, uses the parent's
   // brakes
-  'brakes': '/catalogue-img/e24d281433179ed2-800.webp',
-  'brake-pads': '/catalogue-img/e24d281433179ed2-800.webp',
+  'brakes': '/catalogue-img/e525f91767269ed2-800.webp',
+  'brake-pads': '/cat-photo/brake-pads-800.webp',
   'brake-cylinders-calipers': '/catalogue-img/87bff3c9b1d99ed2-800.webp',
   'brake-shoes': '/catalogue-img/cfe5f305735f9ed2-800.webp',
   'brake-discs': '/catalogue-img/e525f91767269ed2-800.webp',
   'brake-parts': '/catalogue-img/2b500b686ccc9ed2-800.webp',
   // 'brake-hoses-cables': no usable own photo, uses the parent's
   // batteries
-  'batteries': '/catalogue-img/7f6dbb31ac679ed2-800.webp',
-  'car-batteries': '/catalogue-img/7f6dbb31ac679ed2-800.webp',
+  'batteries': '/cat-photo/battery-800.webp',
+  'car-batteries': '/cat-photo/battery-800.webp',
   // suspension-steering
   'suspension-steering': '/catalogue-img/840660e026639ed2-800.webp',
   'struts': '/catalogue-img/840660e026639ed2-800.webp',
@@ -47,7 +50,7 @@ const PHOTO: Record<string, string> = {
   'mounts': '/catalogue-img/e9a2e52813339ed2-800.webp',
   'tie-rod-ends': '/catalogue-img/49f8a5894a339ed2-800.webp',
   'control-arms': '/catalogue-img/cbbd15bd8e379ed2-800.webp',
-  'shock-absorbers': '/catalogue-img/067951747cb99ed2-800.webp',
+  'shock-absorbers': '/cat-photo/shock-absorbers-800.webp',
   'stabiliser-links': '/catalogue-img/7fa23182ec409ed2-800.webp',
   'ball-joints': '/catalogue-img/fd3f18ac33099ed2-800.webp',
   // 'gas-springs': no usable own photo, uses the parent's
@@ -57,17 +60,17 @@ const PHOTO: Record<string, string> = {
   // 'springs': no usable own photo, uses the parent's
   'suspension-parts': '/catalogue-img/49a6915b43699ed2-800.webp',
   // lighting
-  'lighting': '/catalogue-img/9743417054a69ed2-800.webp',
+  'lighting': '/catalogue-img/5ab7492cd5659ed2-800.webp',
   'tail-lights': '/catalogue-img/38ffe153bf739ed2-800.webp',
   'headlights': '/catalogue-img/23af0b544cce9ed2-800.webp',
-  'bulbs': '/catalogue-img/9743417054a69ed2-800.webp',
+  'bulbs': '/catalogue-img/90629b0404c39ed2-800.webp',
   'indicators-other-lamps': '/catalogue-img/fb88955cf1c59ed2-800.webp',
   'fog-lamps': '/catalogue-img/5b2e9775f4b69ed2-800.webp',
-  'led-bulbs': '/catalogue-img/d86be0eb0e1f9ed2-800.webp',
+  'led-bulbs': '/catalogue-img/4b2751ae56359ed2-800.webp',
   'lamp-lenses-reflectors': '/catalogue-img/8bd448e80f0c9ed2-800.webp',
   // ignition
-  'ignition': '/catalogue-img/8f1800bf3f649ed2-800.webp',
-  'spark-plugs': '/catalogue-img/8f1800bf3f649ed2-800.webp',
+  'ignition': '/cat-photo/spark-plugs-800.webp',
+  'spark-plugs': '/cat-photo/spark-plugs-800.webp',
   'glow-plugs': '/catalogue-img/043a8ecc09409ed2-800.webp',
   'ignition-coils': '/catalogue-img/4f4404ec60179ed2-800.webp',
   // clutch
@@ -75,36 +78,36 @@ const PHOTO: Record<string, string> = {
   'clutch-cables-cylinders': '/catalogue-img/be340af2a6929ed2-800.webp',
   'clutch-kits': '/catalogue-img/9327640d804e9ed2-800.webp',
   // belts-pulleys
-  'belts-pulleys': '/catalogue-img/5ac99ccdd5479ed2-800.webp',
-  'fan-drive-belts': '/catalogue-img/5ac99ccdd5479ed2-800.webp',
+  'belts-pulleys': '/cat-photo/belts-800.webp',
+  'fan-drive-belts': '/cat-photo/belts-800.webp',
   // wipers
-  'wipers': '/catalogue-img/689311ad7a259ed2-800.webp',
+  'wipers': '/cat-photo/wipers-800.webp',
   'wiper-blades': '/catalogue-img/c7e9d1d652519ed2-800.webp',
   // electricals
   'electricals': '/catalogue-img/f5b9744059a49ed2-800.webp',
   'horns': '/catalogue-img/3fe5d1554d599ed2-800.webp',
   'alternators': '/catalogue-img/f5b9744059a49ed2-800.webp',
-  'starter-motors': '/catalogue-img/584515e0ab579ed2-800.webp',
+  'starter-motors': '/cat-photo/starter-motors-800.webp',
   'sensors': '/catalogue-img/36765ea9cc719ed2-800.webp',
   // 'relays-switches-fuses': no usable own photo, uses the parent's
   // mirrors
   'mirrors': '/catalogue-img/0a8c2eab28cd9ed2-800.webp',
   'side-mirrors': '/catalogue-img/0a8c2eab28cd9ed2-800.webp',
   // car-accessories
-  'car-accessories': '/catalogue-img/44387064f6199ed2-800.webp',
-  'floor-mats': '/catalogue-img/a45ea70cf7e89ed2-800.webp',
+  'car-accessories': '/cat-photo/car-accessories-800.webp',
+  'floor-mats': '/cat-photo/floor-mats-800.webp',
   'other-accessories': '/catalogue-img/cc95bb8008389ed2-800.webp',
-  'car-covers': '/catalogue-img/bdb9427891f49ed2-800.webp',
+  'car-covers': '/cat-photo/car-covers-800.webp',
   // 'gadgets-tools': no usable own photo, uses the parent's
   // car-audio
-  'car-audio': '/catalogue-img/17c9d0a020e19ed2-800.webp',
-  'music-systems': '/catalogue-img/17c9d0a020e19ed2-800.webp',
-  'amplifiers-subwoofers': '/catalogue-img/cc0f115ebf6e9ed2-800.webp', // Blaupunkt GTB 8200 A (its product sits under Music Systems)
-  'speakers': '/catalogue-img/09f256e7ebbc9ed2-800.webp', // Blaupunkt TW 1600.4 driver
+  'car-audio': '/cat-photo/car-audio-800.webp',
+  'music-systems': '/cat-photo/car-audio-800.webp',
+  'amplifiers-subwoofers': '/cat-photo/subwoofer-800.webp',
+  'speakers': '/cat-photo/speaker-800.webp',
   // car-care
-  'car-care': '/catalogue-img/43ea4167eccd9ed2-800.webp',
-  'cleaners-polish': '/catalogue-img/51ee44fe5a5b9ed2-800.webp',
-  'air-fresheners': '/catalogue-img/8650189f8ae99ed2-800.webp',
+  'car-care': '/catalogue-img/3e7e40ba6d3d9ed2-800.webp',
+  'cleaners-polish': '/cat-photo/spray-800.webp',
+  'air-fresheners': '/cat-photo/air-fresheners-800.webp',
   // more-parts
   'more-parts': '/cat-photo/more-parts-800.webp',
   // 'other-parts': no usable own photo, uses the parent's
