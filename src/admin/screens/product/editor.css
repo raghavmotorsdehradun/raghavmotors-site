@@ -15,7 +15,7 @@
 .pe-status.is-published { border-color: var(--accent); color: var(--accent); }
 .pe-status.is-discontinued { border-style: dashed; }
 /* The header status is a shortcut to "Status and placement" (hide, publish, discontinue in two taps). */
-button.pe-status { background: none; font-family: inherit; min-height: 36px; cursor: pointer; }
+button.pe-status { background: none; font-family: inherit; min-height: 44px; cursor: pointer; }
 .pe-card { scroll-margin-top: calc(var(--demo-h, 0px) + 76px); }
 
 /* form column */

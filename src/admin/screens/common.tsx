@@ -14,6 +14,12 @@ export function PageHead({ title, sub, actions }: { title: string; sub?: string;
   );
 }
 
+/** A public page's address. On admin.<domain> the path "/" is the admin itself, so send it to the main site. */
+export function siteHref(path: string): string {
+  const h = location.hostname.toLowerCase();
+  return h.startsWith('admin.') ? `${location.protocol}//${h.slice('admin.'.length)}${path}` : path;
+}
+
 /** Reads and writes the part after "?" of the hash, without adding history entries (Back keeps the filters). */
 export function readQuery(): URLSearchParams {
   const h = location.hash;
