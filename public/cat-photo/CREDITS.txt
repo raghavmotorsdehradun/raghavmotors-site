@@ -1,35 +1,82 @@
 Category tile photo for "More Parts" (src/lib/category-photo.ts). The catalogue has no product photo in this category.
 
-more-parts-800.webp, more-parts-400.webp
+studio-more-parts-800.webp, studio-more-parts-400.webp
   Photo: "Gaskets.jpg" (cylinder head gasket), by Sonett72 (English Wikipedia), Wikimedia Commons.
   Licence: Public domain.
   Source: https://commons.wikimedia.org/wiki/File:Gaskets.jpg
   Processing: cropped to the head gasket, small labels and neighbouring gaskets removed, paper white made
-  transparent, set on the catalogue's light studio backdrop (src/lib/photo-style.json) with a soft shadow,
+  transparent, set in the tiles' studio (see below),
   square, WebP 800 and 400.
 
-Unbranded category photos (23 December 2026). Each is one of the shop's own catalogue photos (public/catalogue-img/, name starts
-with the code shown) with brand names, labels or stray cut-out marks removed, WebP 800 and 400. For category tiles only, never for a product.
+Studio pictures for category and type tiles (23 December 2026), WebP 800 and 400. Made from the shop's own catalogue photos
+(public/catalogue-img/, name starts with the code shown): cut out, brand names removed, set in a drawn studio (coloured light,
+floor shadow, reflection), some with several parts together. The labels on the oil, gear oil, coolant, brake fluid, additive,
+battery, oil filter, cleaner and shampoo are drawn for this site and name no brand. For category tiles only, never for a product.
 
-  engine-oil: ec378f53473e
+  ac-parts: 0779df34172f
   additives: ce3377516fe0
-  gear-oil: d2c700970b40
-  coolant: 40743ffe85f2
-  brake-fluid: 05468cc7953c
-  filters: 34725b81cc52
-  fuel-filters: b2054eda3053
-  brake-pads: 8cf71a953c3d
+  air-filters: e9ad8321e186
+  air-fresheners: 19ae5d6581b6
+  alternators: f5b9744059a4
+  ball-joints: fd3f18ac3309
   battery: 2a823eb98c90
+  belts: 5ac99ccdd547
+  brake-cylinders: 87bff3c9b1d9
+  brake-discs: e525f9176726
+  brake-fluid: 05468cc7953c
+  brake-pads: 8cf71a953c3d
+  brake-parts: 2b500b686ccc
+  brake-shoes: cfe5f305735f
+  brakes: e525f9176726, 8cf71a953c3d
+  bulbs: 16b0529a9765, 90629b0404c3
+  bushes: bb4ba81b074a, e9a2e5281333
+  cabin-filters: d3ac347946d6
+  car-accessories: 44387064f619, cc95bb800838, e268b2f5f49b
+  car-audio: cc0f115ebf6e, 09f256e7ebbc, 17c9d0a020e1
+  car-care: 236b254ab74a, bef186525b55, 3e7e40ba6d3d
+  car-covers: 7bb28ea1ba06
+  clutch: 9327640d804e
+  clutch-cables: be340af2a692
+  control-arms: cbbd15bd8e37
+  coolant: 40743ffe85f2
+  cooling-ac: 0b336418e83f, 0779df34172f
+  cooling-fans: 0b336418e83f
+  drive-shafts: 841181f66973
+  electricals: 3fe5d1554d59, f5b9744059a4
+  engine-oil: ec378f53473e
+  engine-oil-fluids: d2c700970b40, 40743ffe85f2, ec378f53473e
+  filters: e9ad8321e186, dd1f86da3a7d, 6ac5bbd7f32e
+  floor-mats: a45ea70cf7e8
+  fog-lamps: 5b2e9775f4b6
+  fuel-filters: b2054eda3053, dc0d717bec50
+  gear-oil: d2c700970b40
+  glow-plugs: 043a8ecc0940
+  headlights: 5ab7492cd565
+  horns: 3fe5d1554d59
+  ignition-coils: 4f4404ec6017
+  indicators: fb88955cf1c5
+  led-bulbs: 4b2751ae5635
+  lighting: 38ffe153bf73, 5ab7492cd565, 90629b0404c3
+  mirrors: 0a8c2eab28cd
+  mounts: e9a2e5281333
+  music-systems: 17c9d0a020e1
+  oil-filters: dd1f86da3a7d, 6ac5bbd7f32e
+  other-accessories: e268b2f5f49b, cc95bb800838
+  other-filters: 0d40eccc5d98
+  reflectors: 8bd448e80f0c
+  sensors: 36765ea9cc71
   shock-absorbers: 067951747cb9
   spark-plugs: 8f1800bf3f64
-  belts: 5ac99ccdd547
-  wipers: d0cc3fc2b11e
-  starter-motors: 584515e0ab57
-  car-accessories: 44387064f619
-  floor-mats: a45ea70cf7e8
-  car-covers: 7bb28ea1ba06
-  car-audio: 17c9d0a020e1
-  subwoofer: cc0f115ebf6e
   speaker: 09f256e7ebbc
   spray: bef186525b55
-  air-fresheners: 19ae5d6581b6
+  stabiliser-links: 7fa23182ec40
+  starter-motors: 584515e0ab57
+  steering-parts: e4812f14725d
+  subwoofer: cc0f115ebf6e
+  suspension-kits: 704ed677b746
+  suspension-parts: 49a6915b4369
+  suspension-steering: 840660e02663
+  tail-lights: 38ffe153bf73
+  tie-rod-ends: 49f8a5894a33
+  wiper-blades: c7e9d1d65251
+  wipers: c7e9d1d65251, d0cc3fc2b11e
