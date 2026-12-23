@@ -11,16 +11,16 @@
  */
 export const googleRating = {
   rating: '4.9',
-  count: 453,
-  asOf: 'November 2026',
+  count: 470,
+  asOf: 'December 2026',
   url: 'https://share.google/Of6qn0ZFUJcKalFS8',
   linkText: 'Read all reviews on Google',
 } as const;
 
-/** The shop's Justdial profile and rating (read from Justdial on 6 Dec 2026: 5.0 from 729 ratings). */
+/** The shop's Justdial profile and rating (5.0 from 756 ratings, given by the shop on 23 Dec 2026). */
 export const justdial = {
   rating: '5.0',
-  count: 729,
+  count: 756,
   asOf: 'December 2026',
   url: 'https://www.justdial.com/Dehradun/Raghav-Motors-Near-Madhuban-Hotel-And-Vishal-Mega-Mart-Dilaram-Bazar/9999PX135-X135-141121133343-L6R4_BZDET',
   label: 'Justdial',
