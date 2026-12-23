@@ -15,3 +15,6 @@ Assertions raise a NOTICE `TEST|ok|name` or `TEST|not ok|name`; notices survive 
 
 ## Subfolders
 - `sql/`: see sql/llm.md. `lib/`: see lib/llm.md. `seed/`: see seed/llm.md. `standin/`: see standin/llm.md.
+
+## On a Mac
+Homebrew's Postgres 16: `TZ=UTC LC_ALL=en_US.UTF-8 RM_PG_BIN="$(brew --prefix postgresql@16)/bin" bash supabase/tests/run.sh`. Without `TZ=UTC`, three assertions in `05_admin.sql` fail on an India-time Mac because they compare timestamps as UTC text.
