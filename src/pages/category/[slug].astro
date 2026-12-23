@@ -56,7 +56,7 @@ const keep = { model: carKey, brand: picked.map((b) => b.slug), size: sizes };
 const multi = children.length >= 2;
 const isTop = category.id === top.id;
 const allFlag = multi ? '1' : null;
-// A remembered car (?model=) keeps the picker, with counts for that car.
+// A remembered car (?model=) keeps the picker, with only the types listed for that car.
 const picker = isTop && multi && [...sp.keys()].every((k) => k === 'model');
 
 // ?sub=<slug> (from the filter forms): move to that subcategory's own URL, keeping the other filters.
@@ -101,7 +101,6 @@ const active = [
   ...sizes.map((v) => ({ label: v, href: withQuery(here, { ...stay, size: sizes.filter((x) => x !== v) }), active: true })),
 ];
 const total = typeof res.total === 'number' ? res.total : null;
-const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 
 const title = (car ? listingTitle(category.name, carName(car)) : categoryTitle(category.name, category.slug)) + (picked.length === 1 ? `, ${picked[0]!.name}` : '');
 const crumbs = [
@@ -117,13 +116,11 @@ const emptyLine = car && !picked.length && !sizes.length ? `No ${catLower} liste
 const siblings = children.filter((c) => c.id !== category.id);
 // Type picker (step 2): every type with parts, most-curated order, after an "All" tile.
 const typeCounted = Object.keys(facets.types).length > 0;
-const allCount = typeCounted ? children.reduce((n, c) => n + (facets.types[c.id] ?? 0), 0) : (total ?? null);
 const shownTypes = children.filter((c) => !typeCounted || (facets.types[c.id] ?? 0) > 0);
 const allHref = withQuery(here, { model: carKey, all: '1' });
 const typeTiles: RangeItem[] = shownTypes.map((c) => ({
   name: c.name,
   href: withQuery(routes.category(c.slug), { model: carKey }),
-  count: typeCounted ? (facets.types[c.id] ?? 0) : null,
   artSlug: c.slug,
   artParent: top.slug,
   img: c.image_path ? imageUrl(c.image_path, 'site-images') : null,
@@ -138,14 +135,13 @@ const typeRail: TypeStop[] = multi ? [
   { label: 'All', href: withQuery(routes.category(top.slug), { ...keep, all: allFlag }), active: category.id === top.id, artSlug: top.slug },
   ...children
     .filter((c) => !typeCounted || (facets.types[c.id] ?? 0) > 0 || c.id === category.id)
-    .map((c) => ({ label: c.name, href: withQuery(routes.category(c.slug), keep), active: c.id === category.id, count: typeCounted ? (facets.types[c.id] ?? 0) : null, artSlug: c.slug, artParent: top.slug, img: c.image_path ? imageUrl(c.image_path, 'site-images') : null })),
+    .map((c) => ({ label: c.name, href: withQuery(routes.category(c.slug), keep), active: c.id === category.id, artSlug: c.slug, artParent: top.slug, img: c.image_path ? imageUrl(c.image_path, 'site-images') : null })),
 ] : [];
 const steps: Step[] = picker
   ? [{ label: 'Category', value: top.name, href: routes.categories }, { label: 'Type', current: true }, { label: 'Parts' }]
   : [
       { label: 'Category', value: top.name, href: routes.categories },
       ...(multi ? [{ label: 'Type', value: isTop ? 'All' : category.name, href: routes.category(top.slug) }] : []),
-      // the count is under the heading already
       { label: 'Parts', current: true, value: empty ? 'Ask us' : undefined },
     ];
 const ld = [breadcrumbSchema([
@@ -157,14 +153,12 @@ const ld = [breadcrumbSchema([
 // Intro and FAQ (src/content/seo-copy.ts): only on the plain, unfiltered first page.
 const copy = !filtered && page === 1 ? categoryCopy[category.slug] : undefined;
 if (copy) ld.push(faqPage(copy.faqs));
-// Description: the written intro where there is one; otherwise the part type with its best-stocked brands and
-// count, so no two category pages share a description.
+// Description: the written intro where there is one; otherwise the part type with its best-stocked brands, so no two category pages share a description.
 const topBrands = facets.brands.slice(0, 3).flatMap((f) => { const b = brandById.get(f.id); return b ? [b.name] : []; });
 const brandText = topBrands.length > 1 ? ` from ${topBrands.slice(0, -1).join(', ')} and ${topBrands[topBrands.length - 1]}` : topBrands.length ? ` from ${topBrands[0]}` : '';
-const countPart = !filtered && total ? ` ${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'} listed.` : '';
 const desc = (page > 1 ? `Page ${page}. ` : '') + (copy
   ? copy.intro
-  : `${category.name}${parent ? ` (${parent.name})` : ''}${brandText} at Raghav Motors, Rajpur Road, Dehradun.${countPart} See which cars each part fits, then ask on WhatsApp.`);
+  : `${category.name}${parent ? ` (${parent.name})` : ''}${brandText} at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`);
 // Header and bottom-bar WhatsApp: the shop hears which category (and car) the visitor was looking at.
 const barText = contextMessage({ what: category.name, car: car ? carName(car) : null });
 ---
@@ -174,11 +168,11 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
   <Steps label="Category steps" steps={steps} />
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
-      <MyCar class="mc" prompt="to count the parts that fit it" showAction />
+      <MyCar class="mc" prompt="to see the parts that fit it" showAction />
       <h2 id="h-types" class="sr-only">Choose a type of {top.name.toLowerCase()}</h2>
       <a class="all glass-card glass-press" href={allHref}>
         <span class="all-k">All {top.name.toLowerCase()}</span>
-        {typeof allCount === 'number' && <span class="all-n">{allCount.toLocaleString('en-IN')} {allCount === 1 ? 'part' : 'parts'}{car && <> for your {car.model.name}</>}</span>}
+        <span class="all-n">{car && <>for your {car.model.name}</>}</span>
         <Icon name="arrow-right" size={20} class="all-go" />
       </a>
       <RangeGrid items={typeTiles} label={`${top.name} types`} />
@@ -204,11 +198,10 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
     typeRail={typeRail}
     typeTitle={top.name}
     heading={parent ? category.name : `All ${category.name.toLowerCase()}`}
-    count={countText}
     active={active}
   >
     {!empty && <ResultGrid items={items} settings={settings} car={car ? { slug: car.model.slug, name: car.model.name } : null} label={`${category.name} parts`} />}
-    {!empty && <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
+    {!empty && <Pager page={page} hasMore={res.hasMore}
       prevHref={page > 1 ? withQuery(here, { ...stay, page: page > 2 ? page - 1 : null }) : null}
       nextHref={res.hasMore ? withQuery(here, { ...stay, page: page + 1 }) : null} />}
 

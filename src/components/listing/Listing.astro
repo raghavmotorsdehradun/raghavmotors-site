@@ -4,7 +4,8 @@
  *  - phones (under 1000px): a sticky bar under the header with the type tabs, "Add your car" and
  *    "Filters" (opens the sheet);
  *  - desktop: a sticky filter rail on the left, the results on the right;
- *  - above the results: the heading, the count and the active filters as removable chips.
+ *  - above the results: the heading and the active filters as removable chips.
+ * No part counts anywhere (garv, 23 Dec 2026): `total` only decides whether to ask for the car first.
  * The page passes the filter spec once; it is drawn in the rail and in the sheet.
  */
 import CarFilterBar from '../catalogue/CarFilterBar.astro';
@@ -21,7 +22,7 @@ interface Props {
   action: string;
   hidden?: Record<string, string | null | undefined>;
   clearHref: string;
-  /** Live sheet count: the search words and the category the form is scoped to. */
+  /** Live sheet check (does anything match): the search words and the category the form is scoped to. */
   countQ?: string;
   countCategory?: string;
   countModel?: string;
@@ -36,12 +37,11 @@ interface Props {
   /** Heading over the type list in the desktop rail (the main category's name). */
   typeTitle?: string;
   heading: string;
-  count?: string | null;
   active: Chip[];
   /** Nothing to filter (no results and no filters): the car and filter bar is left out. */
   noBar?: boolean;
 }
-const { spec, action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, car, carClearHref, tabs = [], typeRail = [], typeTitle, heading, count, active, noBar = false } = Astro.props;
+const { spec, action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, car, carClearHref, tabs = [], typeRail = [], typeTitle, heading, active, noBar = false } = Astro.props;
 const activeCount = active.length;
 // A long list with no car chosen asks for the car first (garv, 7 Dec 2026: 852 near-identical brake pads overwhelm a new visitor).
 const ASK_CAR_OVER = 50;
@@ -56,7 +56,7 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
   </div>
 )}
 
-<div class="wrap mc"><MyCar wideOnly showAction prompt={askCar ? `to see only the ones that fit, out of ${total!.toLocaleString('en-IN')} parts` : undefined} /></div>
+<div class="wrap mc"><MyCar wideOnly showAction prompt={askCar ? 'to see only the ones that fit' : undefined} /></div>
 <div class="wrap listing">
   <FilterRail action={action} hidden={hidden} clearHref={clearHref} activeCount={activeCount} {...spec}>
     {typeRail.length > 0 && <TypeRail slot="top" items={typeRail} label="Type" variant="list" title={typeTitle} />}
@@ -64,7 +64,6 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
   <div class="main">
     <div class="mhead">
       <h2 class="t-sub">{heading}</h2>
-      {count && <p class="count">{count}</p>}
       {active.length > 0 && (
         <div class:list={['active', { 'only-car': !!car && active.length === 1 && active[0]!.car }]}>
           <Chips chips={active} label="Active filters" removable />
@@ -82,7 +81,7 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
   </div>
 </div>
 
-<FilterSheet action={action} hidden={hidden} clearHref={clearHref} countQ={countQ} countCategory={countCategory} countModel={countModel} total={total} {...spec} />
+<FilterSheet action={action} hidden={hidden} clearHref={clearHref} countQ={countQ} countCategory={countCategory} countModel={countModel} {...spec} />
 <script>import '../../scripts/filter-sheet';</script>
 <style>
   /* phones and tablets: the car and filter bar floats under the header (the third and last blurred surface) */
@@ -99,7 +98,6 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
   .main { min-width: 0; }
   .mhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 12px; }
   .mhead h2 { font-weight: 600; }
-  .count { font-size: var(--t-small); color: var(--text-muted); font-variant-numeric: var(--num); }
   .active { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; }
   .active :global(.chips) { flex: 0 1 auto; min-width: 0; }
   .clear { font-size: 14px; color: var(--text-2); text-underline-offset: 4px; min-height: var(--target); display: inline-flex; align-items: center; }
@@ -122,7 +120,7 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
   .carask:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
   @media (min-width: 1000px) {
-    /* desktop: the My car strip above the list asks instead (its prompt carries the count) */
+    /* desktop: the My car strip above the list asks instead */
     .carask { display: none; }
     .lbar, .tabs, .rail-top { display: none; }
     .mc { padding-top: 32px; }

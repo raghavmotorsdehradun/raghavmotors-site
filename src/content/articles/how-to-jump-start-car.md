@@ -104,7 +104,7 @@ Stop and call for help if the battery is damaged, if you smell rotten eggs or se
 
 A flat battery often shows up at the worst time: late at night, after a long drive, or at a hill-station parking lot on a cold morning. If you can, move the car to a safe, flat spot with the handbrake on before you try anything, and keep your phone torch and hazard lights handy. Cold weather makes a weak battery much worse, so a car that parked overnight in Mussoorie or on a frosty morning in the hills may need a longer wait with the helper car running.
 
-Keep a good set of jumper cables in the boot, and keep a number to call. If you are in Dehradun and the car will not start, you can call or WhatsApp us at any hour and we will tell you what help we can give.
+Keep a good set of jumper cables in the boot, and keep a number to call. If you are in Dehradun and the car will not start, call or WhatsApp us. We give jump start help 24x7, anywhere in Dehradun.
 
 ## How can you avoid the next flat battery?
 

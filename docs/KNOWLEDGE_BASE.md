@@ -51,6 +51,9 @@ These come from the owner's review rules (28 Nov 2026) and later decisions by ga
 10. **Free tiers only** (Cloudflare Workers free, Supabase free, R2 free). Keep per-request CPU tiny (10 ms Worker limit).
 11. Jump start gets an easy-to-find pointer and a short form, but the site is about parts, not jump start. Services are a short quiet list, never a product section.
 12. Google Business Profile name should be plain "Raghav Motors" (keyword-stuffed names risk suspension).
+13. **No part or brand counts anywhere customers can see** (garv, 23 Dec 2026: a small number makes a category look thin): not on tiles, filters, headings, paging, meta descriptions or llms.txt. Counts stay in the admin and inside the code (sorting, hiding empty options).
+14. **Look-alike parts are told apart in lists** (garv, 23 Dec 2026): years and variant for the chosen car; a part number only on tiles that would otherwise read the same. Parts with photos come first.
+15. "Collect the next day" is mostly true and stays (garv, 23 Dec 2026). No return, warranty or payment terms on the site for now.
 
 ---
 

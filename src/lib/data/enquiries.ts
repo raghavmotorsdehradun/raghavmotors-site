@@ -96,7 +96,7 @@ export function isEmail(s: string): boolean {
   return s.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 }
 
-export const PHONE_ERROR = 'Enter a 10-digit mobile number, like 9876543210.';
+export const PHONE_ERROR = 'Enter a 10-digit mobile number.';
 export const NAME_ERROR = 'Enter your name.';
 export const EMAIL_ERROR = "That email doesn't look right. Check it or leave it empty.";
 

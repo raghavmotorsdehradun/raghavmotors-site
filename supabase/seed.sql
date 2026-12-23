@@ -24,7 +24,7 @@ insert into public.shop_settings (
   '919719191710',
   '87 Rajpur Road, Dilaram Bazaar, opposite Pantaloons Showroom, Dehradun, Uttarakhand 248001',
   'Open 10 AM to 8 PM, all 7 days',
-  'Parts supplied 24x7 on call or WhatsApp',
+  'Call or WhatsApp us 24x7',
   'In stock',
   'Available on order',
   'Hi Raghav Motors, please share the price of {name} (Part no. {part_number}) for my {car}. {link}',

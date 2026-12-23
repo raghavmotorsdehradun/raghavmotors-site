@@ -3,18 +3,19 @@
  *  - Every filter form (phone sheet, desktop rail): the model list follows the chosen make (Model stays
  *    disabled until a make is chosen), and the
  *    chosen car is remembered on submit.
- *  - Sheet: opens the <dialog> with showModal() (focus trap, Escape closes, focus returns) and keeps
- *    the "Show N parts" label live.
+ *  - Sheet: opens the <dialog> with showModal() (focus trap, Escape closes, focus returns); its
+ *    button says "No parts match" when the ticks match nothing (never a number: garv, 23 Dec 2026).
  *  - Rail: applies each change straight away (a GET submit, so the URL stays the source of truth).
  * Without this script both are plain GET forms (see FilterSheet.astro and FilterRail.astro).
  */
 import { getCar, setCar, type CarContext } from './car-context';
 
-function wireCar(form: HTMLFormElement, onChange: () => void) {
+/** Returns a function that puts the page's own car back (a sheet closed without applying). */
+function wireCar(form: HTMLFormElement, onChange: () => void): () => void {
   const makeSel = form.querySelector<HTMLSelectElement>('[data-make]');
   const modelSel = form.querySelector<HTMLSelectElement>('[data-model]');
   const yearIn = form.querySelector<HTMLInputElement>('[data-year]');
-  if (!makeSel || !modelSel) return;
+  if (!makeSel || !modelSel) return () => {};
   // model options by make (rebuilt so iOS Safari, which ignores hidden <option>, is fine)
   const groups = new Map<string, HTMLOptionElement[]>();
   modelSel.querySelectorAll<HTMLOptionElement>('option[data-make]').forEach((o) => {
@@ -34,7 +35,8 @@ function wireCar(form: HTMLFormElement, onChange: () => void) {
     }
     modelSel.value = [...modelSel.options].some((o) => o.value === keep) ? keep : '';
   };
-  fillModels(makeSel.value, modelSel.value);
+  const start = { make: makeSel.value, model: modelSel.value };
+  fillModels(start.make, start.model);
   const isRail = form.hasAttribute('data-filter-rail');
   makeSel.addEventListener('change', () => {
     const had = modelSel.value;
@@ -52,7 +54,7 @@ function wireCar(form: HTMLFormElement, onChange: () => void) {
 
   // remembered year, for the label only
   if (yearIn) {
-    const c = getCar(); if (c?.year && modelSel.selectedOptions[0]?.dataset.name === c.modelName) yearIn.value = String(c.year);
+    const c = getCar(); if (c?.year && modelSel.selectedOptions[0]?.dataset.name === c.modelName) yearIn.value = yearIn.defaultValue = String(c.year);
   }
 
   form.addEventListener('submit', () => {
@@ -64,6 +66,7 @@ function wireCar(form: HTMLFormElement, onChange: () => void) {
       modelName: o.dataset.name ?? '', year: y >= 1980 && y <= 2100 ? y : null, modelKey: modelSel.value,
     } as CarContext);
   });
+  return () => { makeSel.value = start.make; fillModels(start.make, start.model); };
 }
 
 /* ---------- desktop rail: apply on change ---------- */
@@ -71,9 +74,16 @@ const rail = document.querySelector<HTMLFormElement>('[data-filter-rail]');
 if (rail) {
   const go = () => { rail.requestSubmit ? rail.requestSubmit() : rail.submit(); };
   wireCar(rail, go);
+  // arrow keys pick a radio on every press: wait until the visitor stops, so the page does not reload mid-way
+  let keyed = false; let wait = 0;
+  rail.addEventListener('keydown', (e) => { keyed = e.key.startsWith('Arrow'); });
+  rail.addEventListener('pointerdown', () => { keyed = false; });
   rail.addEventListener('change', (e) => {
     const t = e.target as HTMLElement;
-    if (t instanceof HTMLInputElement && (t.type === 'checkbox' || t.type === 'radio')) go();
+    if (t instanceof HTMLInputElement && (t.type === 'checkbox' || t.type === 'radio')) {
+      clearTimeout(wait);
+      if (t.type === 'radio' && keyed) wait = window.setTimeout(go, 900); else go();
+    }
   });
 }
 
@@ -85,8 +95,9 @@ if (dlg && typeof dlg.showModal === 'function') {
   const status = dlg.querySelector<HTMLElement>('[data-count-status]')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let opener: HTMLElement | null = null;
+  let timer = 0; let ctl: AbortController | null = null;
 
-  wireCar(form, () => scheduleCount());
+  const resetCar = wireCar(form, () => scheduleCount());
 
   const open = (from: HTMLElement | null) => {
     opener = from;
@@ -113,6 +124,8 @@ if (dlg && typeof dlg.showModal === 'function') {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => {
     document.documentElement.classList.remove('sheet-open');
+    // closed without "Show parts": the ticks go back to what the page shows
+    clearTimeout(timer); ctl?.abort(); form.reset(); resetCar(); showBtn.textContent = 'Show parts'; status.textContent = '';
     if (location.hash === '#filters') history.replaceState(null, '', location.pathname + location.search);
     (opener ?? document.querySelector<HTMLElement>('[data-filter-open]'))?.focus();
   });
@@ -120,7 +133,6 @@ if (dlg && typeof dlg.showModal === 'function') {
 
   // live count
   const topCat = dlg.dataset.countCategory ?? '';
-  let timer = 0; let ctl: AbortController | null = null;
   function scheduleCount() { clearTimeout(timer); timer = window.setTimeout(count, 250); }
   async function count() {
     const sp = new URLSearchParams({ count: '1' });
@@ -138,10 +150,8 @@ if (dlg && typeof dlg.showModal === 'function') {
       const r = await fetch('/api/search?' + sp, { signal: ctl.signal });
       if (!r.ok) return;
       const j = (await r.json()) as { count: number; more: boolean };
-      const n = (j.more ? `${j.count.toLocaleString('en-IN')}+` : j.count.toLocaleString('en-IN'));
-      const one = j.count === 1 && !j.more;
-      showBtn.textContent = `Show ${n} ${one ? 'part' : 'parts'}`;
-      status.textContent = `${n} ${one ? 'part matches' : 'parts match'}`;
+      showBtn.textContent = j.count > 0 ? 'Show parts' : 'No parts match';
+      status.textContent = j.count > 0 ? 'Parts match' : 'No parts match';
     } catch { /* aborted or offline: keep the label */ }
   }
   form.addEventListener('change', (e) => {

@@ -3,7 +3,8 @@
  * Filter sheet for phones (and below 1000px): a <dialog> that slides up from the bottom, with the
  * same groups as the desktop rail (FilterGroups). Without JS it is a plain GET form: the Filters
  * link points at #filters and CSS shows the dialog through :target. With JS (filter-sheet.ts) it
- * opens with showModal(): focus trap, Escape closes, focus returns, "Show N parts" stays live.
+ * opens with showModal(): focus trap, Escape closes, focus returns, and the button
+ * says so when nothing matches (no part counts: garv, 23 Dec 2026).
  *
  * Year is collected here only to remember the visitor's car ("Swift 2019" in the pill and the
  * WhatsApp message). The database has no per-year filter, so the year is never sent in the URL.
@@ -15,16 +16,13 @@ interface Props extends FilterSpec {
   action: string;
   hidden?: Record<string, string | null | undefined>;
   clearHref: string;
-  /** For the live "Show N parts" count (api/search). */
+  /** For the live "does anything match" check (api/search). */
   countQ?: string;
   countCategory?: string;
-  /** Car fixed by the page (shop-by-car), for the count only. */
+  /** Car fixed by the page (shop-by-car), for that check only. */
   countModel?: string;
-  /** Parts matching right now, for the first label. */
-  total?: number | null;
 }
-const { action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', total = null, ...spec } = Astro.props;
-const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : 'Show parts';
+const { action, hidden = {}, clearHref, countQ = '', countCategory = '', countModel = '', ...spec } = Astro.props;
 ---
 <dialog id="filters" class="sheet glass-sheet" aria-labelledby="sheet-h" data-filter-sheet data-count-q={countQ} data-count-category={countCategory} data-count-model={countModel || undefined}>
   <form method="get" action={action} class="form">
@@ -38,7 +36,7 @@ const label = typeof total === 'number' ? `Show ${total.toLocaleString('en-IN')}
       <FilterGroups idp="sheet" withYear {...spec} />
     </div>
     <footer class="foot">
-      <button type="submit" class="show" data-show>{label}</button>
+      <button type="submit" class="show" data-show>Show parts</button>
       <span class="sr-only" role="status" aria-live="polite" data-count-status></span>
     </footer>
   </form>

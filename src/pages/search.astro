@@ -16,7 +16,7 @@ import { GENERAL_MESSAGE, searchMessage } from '../lib/whatsapp';
 import { contextMessage } from '../components/product/wa';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, dropLookAlikes, resolveFilters, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
+import { PAGE_SIZE, carName, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, dropLookAlikes, resolveFilters, searchHelp, withQuery, withoutTrailingSlash } from '../components/catalogue/lib';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -62,7 +62,7 @@ const [res, facets] = hasQuery && !badFilter
 const items = res.items;
 // The car the visitor chose, or the one the words name ("swift brake pads"): its parts lead and it is named first in "Fits ...".
 const lead = car ? { slug: car.model.slug, name: car.model.name } : named ? { slug: named.model.slug, name: named.model.name } : null;
-const shown = dropLookAlikes(items, lead ? [lead.name] : []);
+const shown = dropLookAlikes(items, lead ? [lead.name] : [], true);
 
 const keep = { q: q || null, model: carKey, brand: picked.map((b) => b.slug), size: sizes, category: cat?.slug ?? null };
 const here = routes.search();
@@ -100,8 +100,9 @@ if (overflow !== null) return Astro.redirect(withQuery(here, { ...keep, page: ov
 const filtered = active.length > 0;
 const title = q ? `Results for ${q}` : 'Search parts';
 const noResults = hasQuery && items.length === 0;
+// "mirror swift" finds nothing: point to the Swift page and to mirrors instead of a dead end (garv, 23 Dec 2026).
+const help = noResults && q ? await searchHelp(data, makes, q) : [];
 const heading = q ? `Results for “${q}”` : 'Parts';
-const countText = total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}${car ? ` that fit a ${carName(car)}` : ''}` : null;
 // Header and bottom-bar WhatsApp carry what was searched (and the car), so the shop need not ask.
 // "jump start", "battery dead", "car not starting": point to the jump-start help as well as to parts.
 const jumpAsk = /\b(jump|jumpstart|booster|dead|discharged?|not start\w*|won'?t start|no start|self nahi|stuck|stranded|tow\w*)\b/i.test(q);
@@ -124,7 +125,6 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
       car={car ? { short: car.model.name, data: { makeSlug: car.make.slug, makeName: car.make.name, modelSlug: car.model.slug, modelName: car.model.name, modelKey: carKey! } } : null}
       carClearHref={href({ model: null })}
       heading={noResults ? (q ? `No parts found for “${q}”` : 'No parts match those filters') : heading}
-      count={noResults ? null : countText}
       active={active}
       noBar={noResults && !filtered}
     >
@@ -134,7 +134,7 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
       {!noResults && (
         <>
           <ResultGrid items={shown} settings={settings} car={lead} label="Search results" />
-          <Pager page={page} hasMore={res.hasMore} count={items.length} size={PAGE_SIZE} total={total}
+          <Pager page={page} hasMore={res.hasMore}
             prevHref={page > 1 ? withQuery(here, { ...keep, page: page > 2 ? page - 1 : null }) : null}
             nextHref={res.hasMore ? withQuery(here, { ...keep, page: page + 1 }) : null} />
           <div class="end"><RequestBox q={q || undefined} /></div>
@@ -142,6 +142,11 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
       )}
       {noResults && (
         <div class="none">
+          {help.length > 0 && (
+            <ul class="cats" role="list" aria-label="See instead">
+              {help.map((h) => <li><a class="row-link" href={h.href}><span>{h.label}</span><Icon name="arrow-right" size={18} class="arrow" /></a></li>)}
+            </ul>
+          )}
           <div class="ask">
             <ContactLink channel="whatsapp" source="cant_find" whatsapp={settings.whatsapp} text={q ? searchMessage(q) : GENERAL_MESSAGE} />
             <ContactLink channel="call" source="cant_find" phone={settings.phone} />

@@ -25,7 +25,7 @@ const makes = allMakes
   .map((m, i) => ({ m, n: counts.makes.get(m.id) ?? 0, i }))
   .filter((x) => x.m.models.length > 0 && x.n > 0)
   .sort((a, b) => b.n - a.n || a.i - b.i)
-  .map(({ m, n }) => ({ name: m.name, href: routes.make(m.slug), count: n, img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null, badge: makeBadge(m.slug) }));
+  .map(({ m }) => ({ name: m.name, href: routes.make(m.slug), img: m.logo_path ? imageUrl(m.logo_path, 'site-images') : null, badge: makeBadge(m.slug) }));
 const main = makes.slice(0, MAIN);
 const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 ---

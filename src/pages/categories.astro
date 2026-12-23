@@ -19,14 +19,13 @@ const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
 const data = getData();
 const [settings, tree, facets] = await Promise.all([data.getSettings(), data.getCategoryTree(), data.getFacets({ q: '' })]);
-// Counts when the source can count them; then a category with nothing listed is left out.
+// Counts only decide what shows (a category with nothing listed is left out); they are never shown.
 const counted = Object.keys(facets.tops).length > 0;
 const cats = tree
   .filter((c) => !counted || (facets.tops[c.id] ?? 0) > 0)
   .map((c) => ({
     name: c.name,
     href: routes.category(c.slug),
-    count: counted ? (facets.tops[c.id] ?? 0) : null,
     img: c.image_path ? imageUrl(c.image_path, 'site-images') : null,
     artSlug: c.slug,
     types: c.children.filter((k) => !counted || (facets.types[k.id] ?? 1) > 0).map((k) => k.name),
@@ -36,7 +35,6 @@ const listed = new Set(cats.map((c) => c.artSlug));
 const onOrder = ON_REQUEST.filter((c) => !listed.has(c.slug)).map((c) => ({
   name: c.name,
   href: `${routes.request}?part=${encodeURIComponent(c.name)}#order`,
-  count: null,
   artSlug: c.slug,
   types: c.types,
 }));

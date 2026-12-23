@@ -29,6 +29,7 @@ if (input && list) {
 
   const render = (q: string, more: boolean) => {
     list.replaceChildren();
+    active = -1; input.removeAttribute('aria-activedescendant'); // a new list: nothing highlighted yet
     items.forEach((it, i) => {
       const li = document.createElement('li');
       li.setAttribute('role', 'none');

@@ -8,7 +8,7 @@
 export const story = {
   short: 'Third-generation family business.',
   long:
-    'It began about 50 years ago as Das Sons, opened by our grandfather. Our father started Raghav Motors in 2000, and today his son runs the shop.',
+    'It began about 50 years ago as Das Sons, opened by our grandfather. Our father started Raghav Motors in 2000, and the third generation runs it today.',
   /** For the small spec-style timeline on the home page. Years only where known. */
   timeline: [
     { mark: 'About 50 years ago', text: 'Das Sons, opened by our grandfather' },

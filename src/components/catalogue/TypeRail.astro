@@ -6,11 +6,11 @@
  * wraps on desktop. Links only, works without JS.
  */
 import CategoryArt from '../home/CategoryArt.astro';
-export interface TypeStop { label: string; href: string; active?: boolean; count?: number | null; artSlug: string; artParent?: string | null; img?: string | null }
+export interface TypeStop { label: string; href: string; active?: boolean; artSlug: string; artParent?: string | null; img?: string | null }
 interface Props {
   items: TypeStop[];
   label: string;
-  /** "list": a vertical list with counts at the right, for the desktop filter rail. */
+  /** "list": a vertical list for the desktop filter rail. */
   variant?: 'row' | 'list';
   /** Shown above the list variant, e.g. the category name. */
   title?: string;
@@ -24,7 +24,7 @@ const { items, label, variant = 'row', title } = Astro.props;
       <li>
         <a class:list={['stop', 'glass-press', { on: t.active }]} href={t.href} aria-current={t.active ? 'page' : undefined}>
           <span class="pic"><CategoryArt slug={t.artSlug} parent={t.artParent} src={t.img} size={40} /></span>
-          <span class="lbl">{t.label}{typeof t.count === 'number' && <span class="n">{t.count.toLocaleString('en-IN')}</span>}</span>
+          <span class="lbl">{t.label}</span>
         </a>
       </li>
     ))}
@@ -63,12 +63,10 @@ const { items, label, variant = 'row', title } = Astro.props;
   }
   .pic :global(.cphoto) { --cat-r: var(--r-sm); box-shadow: none; opacity: 0.85; transition: opacity var(--dur-fast); }
   .lbl { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 500; }
-  .n { font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); font-weight: 400; }
   .stop.on { color: var(--text); }
   .stop.on::after { transform: scaleX(1); }
   .stop.on .pic { box-shadow: 0 0 0 2px var(--accent-line); }
   .stop.on .pic :global(.cphoto) { opacity: 1; }
-  .stop.on .n { color: var(--accent); }
   .stop:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   @media (hover: hover) {
     .stop:not(.on):hover { color: var(--text); }

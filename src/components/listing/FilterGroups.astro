@@ -9,6 +9,7 @@
 import { modelKey } from '../catalogue/lib';
 import type { MakeWithModels } from '../../lib/data/types';
 
+/** count: only used to leave out options that match nothing; never shown (garv, 23 Dec 2026). */
 export interface FilterOption { value: string; label: string; count?: number | null; note?: string | null }
 export interface FilterSpec {
   makes: MakeWithModels[] | null;
@@ -27,7 +28,6 @@ const brandTail = brandOpts.filter((o) => !brandHead.includes(o));
 const sizeOpts = (sizes?.options ?? []).filter((o) => o.count !== 0 || sizes!.selected.includes(o.value));
 const typeOpts = (types?.options ?? []).filter((o) => o.count !== 0 || types!.value === o.value);
 const Group = fold ? 'details' : 'div';
-const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleString('en-IN') : null);
 ---
 {makes && (
   <Group class="grp car" open={fold ? true : undefined} data-grp="car">
@@ -73,7 +73,7 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
       <ul role="list" class="chips">
         <li><label class="chip"><input type="radio" name={types.name} value="" checked={!types.value} /><span>{types.allLabel}</span></label></li>
         {typeOpts.map((o) => (
-          <li><label class="chip"><input type="radio" name={types.name} value={o.value} checked={types.value === o.value} /><span>{o.label}{n(o.count) && <i>{n(o.count)}</i>}</span></label></li>
+          <li><label class="chip"><input type="radio" name={types.name} value={o.value} checked={types.value === o.value} /><span>{o.label}</span></label></li>
         ))}
       </ul>
     </fieldset>
@@ -87,15 +87,15 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
       <legend class="sr-only">Brand</legend>
       <ul role="list" class="checks">
         {brandHead.map((o) => (
-          <li><label class="check"><input type="checkbox" name="brand" value={o.value} checked={brands.selected.includes(o.value)} /><span class="lbl">{o.label}{o.note && <i> {o.note}</i>}</span>{n(o.count) && <span class="ct">{n(o.count)}</span>}</label></li>
+          <li><label class="check"><input type="checkbox" name="brand" value={o.value} checked={brands.selected.includes(o.value)} /><span class="lbl">{o.label}{o.note && <i> {o.note}</i>}</span></label></li>
         ))}
       </ul>
       {brandTail.length > 0 && (
         <details class="more">
-          <summary>Show all {brandOpts.length} brands</summary>
+          <summary>Show all brands</summary>
           <ul role="list" class="checks">
             {brandTail.map((o) => (
-              <li><label class="check"><input type="checkbox" name="brand" value={o.value} /><span class="lbl">{o.label}{o.note && <i> {o.note}</i>}</span>{n(o.count) && <span class="ct">{n(o.count)}</span>}</label></li>
+              <li><label class="check"><input type="checkbox" name="brand" value={o.value} /><span class="lbl">{o.label}{o.note && <i> {o.note}</i>}</span></label></li>
             ))}
           </ul>
         </details>
@@ -111,7 +111,7 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
       <legend class="sr-only">{sizes.label}</legend>
       <ul role="list" class="chips">
         {sizeOpts.map((o) => (
-          <li><label class="chip"><input type="checkbox" name="size" value={o.value} checked={sizes.selected.includes(o.value)} /><span>{o.label}{n(o.count) && <i>{n(o.count)}</i>}</span></label></li>
+          <li><label class="chip"><input type="checkbox" name="size" value={o.value} checked={sizes.selected.includes(o.value)} /><span>{o.label}</span></label></li>
         ))}
       </ul>
     </fieldset>
@@ -163,9 +163,7 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
     border: 1px solid var(--line-strong); border-radius: var(--radius-btn); color: var(--text); font-size: 14px; line-height: 1.2;
     transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
-  .chip i { font-style: normal; font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .chip input:checked + span { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 0.5px var(--accent); }
-  .chip input:checked + span i { color: var(--accent); opacity: 0.8; }
   .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
   @media (hover: hover) { .chip:hover input:not(:checked) + span { border-color: var(--text-muted); } }
 
@@ -185,7 +183,6 @@ const n = (c: number | null | undefined) => (typeof c === 'number' ? c.toLocaleS
   .check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .lbl { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
   .lbl i { font-style: normal; font-size: 13px; color: var(--text-muted); }
-  .ct { margin-left: auto; font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .more > summary {
     display: inline-flex; align-items: center; min-height: var(--target); cursor: pointer; list-style: none;
     font-size: 14px; color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 4px;

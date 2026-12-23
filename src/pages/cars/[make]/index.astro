@@ -24,7 +24,7 @@ const models = make.models
   .map((m, i) => ({ m, n: counts.models.get(m.id) ?? 0, i }))
   .filter((x) => x.n > 0)
   .sort((a, b) => b.n - a.n || a.i - b.i)
-  .map(({ m, n }) => ({ name: m.name, href: routes.model(make.slug, m.slug), count: n, meta: years(m.year_from, m.year_to) || null }));
+  .map(({ m }) => ({ name: m.name, href: routes.model(make.slug, m.slug), meta: years(m.year_from, m.year_to) || null }));
 // One line naming the best-stocked models: says what the page is about to people and search alike.
 const top = models.slice(0, 3).map((x) => x.name);
 const named = top.length > 1 ? `${top.slice(0, -1).join(', ')}${models.length > top.length ? ', ' : ' and '}${top[top.length - 1]}${models.length > top.length ? ' and more' : ''}` : top[0] ?? '';

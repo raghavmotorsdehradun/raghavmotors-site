@@ -2,7 +2,7 @@
 /**
  * Listing tile (category, search, shop-by-car grids). Modelled on the Platinum Wheels result card:
  * a framed tile, square photo stage on top with the brand in its corner, then name, a key spec line
- * (never the part number), what it fits, and a foot row (stock + "Get price", in lime, so the next step shows
+ * (the part number only when two tiles in the list would otherwise read the same), what it fits, and a foot row (stock + "Get price", in lime, so the next step shows
  * before the part is opened; garv, 7 Dec 2026) pinned to the bottom so tiles in a row line up.
  * The whole tile is one link (no nested buttons): WhatsApp and Call stay in the page's bottom bar
  * and on the product page, so they are not repeated on every tile.
@@ -10,20 +10,17 @@
 import PartImage from '../PartImage.astro';
 import StockLabel from '../StockLabel.astro';
 import Icon from '../Icon.astro';
-import { GENERAL_FIT, fitSummary } from '../../lib/format';
 import { routes } from '../../lib/routes';
 import type { ProductSummary, ShopSettings } from '../../lib/data/types';
 
 interface Props {
   product: ProductSummary; settings: ShopSettings; eager?: boolean;
-  /** The car the list is filtered to (model slug + name): named first in the fit line. */
-  car?: { slug: string; name: string } | null;
+  /** Fit line and, for look-alikes, the part number: worked out for the whole list (tileLines in catalogue/lib.ts). */
+  fits?: string | null;
+  partNo?: string | null;
 }
-const { product: p, settings, eager = false, car = null } = Astro.props;
+const { product: p, settings, eager = false, fits = null, partNo = null } = Astro.props;
 
-// "Fits Swift, Dzire +3": one entry per car model, the car the list is filtered to named first
-const summary = p.isUniversal ? '' : fitSummary(p.fitments, { prefer: car ? [car.name] : [], show: car ? 1 : 2 });
-const fits = p.isUniversal ? GENERAL_FIT : summary ? `Fits ${summary}` : null;
 // a brand badge that repeats the start of the name is decoration only (screen readers would say it twice)
 const brandRepeats = !!p.brand && p.name.toLowerCase().startsWith(p.brand.toLowerCase());
 const sizes = p.options && p.options.values.length > 1 && !/^side$/i.test(p.options.name) ? p.options.values.map((v) => v.label).filter(Boolean) : [];
@@ -44,6 +41,7 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
     {spec && <span class="spec">{glue(spec)}</span>}
     {fits && <span class="fits">{fits}</span>}
     {!fits && p.fitNote && <span class="fits note">{p.fitNote}</span>}
+    {partNo && <span class="fits pn">Part no. {partNo}</span>}
     {sizes.length > 0 && (
       <span class="sizes" aria-label={`${p.options!.name}: ${sizes.join(', ')}`}>
         {sizes.slice(0, 3).map((s) => <span class="sz">{s}</span>)}{sizes.length > 3 && <span class="sz">+{sizes.length - 3}</span>}
@@ -84,6 +82,7 @@ const sides = p.options && /^side$/i.test(p.options.name) && p.options.values.le
   }
   .fits { font-size: 13px; line-height: 1.35; color: var(--text-2); }
   .fits.note { color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pn { overflow-wrap: anywhere; font-variant-numeric: var(--num); }
   .spec { font-size: 13px; line-height: 1.35; color: var(--text); font-variant-numeric: var(--num); }
   .sizes { display: flex; flex-wrap: wrap; gap: 4px; }
   .sz { font-size: 12px; line-height: 1; padding: 5px 6px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text-2); font-variant-numeric: var(--num); }

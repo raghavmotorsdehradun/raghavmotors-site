@@ -110,6 +110,7 @@ if (dlg && typeof dlg.showModal === 'function') {
     if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('sheet-open'); }
     try {
       if (!list.length) {
+        makeSel.replaceChildren(new Option('Loading cars…', ''));
         list = await loadMakes();
         makeSel.replaceChildren(new Option('Choose make', ''), ...list.map((m) => new Option(m.name, m.slug)));
       }
@@ -117,6 +118,7 @@ if (dlg && typeof dlg.showModal === 'function') {
       fillModels(makeSel.value, car ? carKey(car) : '');
       makeSel.focus();
     } catch {
+      makeSel.replaceChildren(new Option('Choose make', ''));
       err.hidden = false;
     }
   };

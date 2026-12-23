@@ -12,19 +12,21 @@ import Icon from './Icon.astro';
   <div class="lead-panel glass-sheet" role="dialog" aria-modal="true" aria-labelledby="lead-title" tabindex="-1">
     <button type="button" class="lead-x" data-lead-close aria-label="Close"><Icon name="close" size={22} /></button>
     <h2 id="lead-title" class="lead-title">Get the price on WhatsApp</h2>
-    <p class="lead-line">Leave your number and we can also call you back. Optional.</p>
+    <p class="lead-line">Leave your number and we can also call you back.</p>
     <form class="lead-form" novalidate data-lead-form>
       <div class="lead-field">
-        <label class="field-label" for="lead-name">Name</label>
+        <label class="field-label" for="lead-name">Name (optional)</label>
         <input class="input" id="lead-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" />
       </div>
       <div class="lead-field">
-        <label class="field-label" for="lead-phone">Mobile number</label>
-        <input class="input" id="lead-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="9876543210" enterkeyhint="next" />
+        <label class="field-label" for="lead-phone">Mobile number (optional)</label>
+        <input class="input" id="lead-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="10-digit number" enterkeyhint="next" aria-describedby="lead-phone-err" />
+        <p class="lead-err" id="lead-phone-err" role="alert" hidden></p>
       </div>
       <div class="lead-field">
-        <label class="field-label" for="lead-email">Email</label>
-        <input class="input" id="lead-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" enterkeyhint="send" />
+        <label class="field-label" for="lead-email">Email (optional)</label>
+        <input class="input" id="lead-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" enterkeyhint="send" aria-describedby="lead-email-err" />
+        <p class="lead-err" id="lead-email-err" role="alert" hidden></p>
       </div>
       <a class="btn-wa lead-send" data-lead-send href="#" target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} stroke={1.8} /><span>Send and open WhatsApp</span>
@@ -55,6 +57,9 @@ import Icon from './Icon.astro';
   .lead-line { margin: 0 0 16px; color: var(--text-2); font-size: var(--t-small); line-height: 1.4; }
   .lead-form { display: grid; gap: 12px; }
   .lead-field { min-width: 0; }
+  .lead-err { margin: 8px 0 0; font-size: var(--t-small); line-height: 1.4; font-weight: 500; color: var(--danger); }
+  .lead-err[hidden] { display: none; }
+  .lead-form .input[aria-invalid='true'] { border-color: var(--danger); }
   .lead-send { margin-top: 4px; }
   /* the skip is a full button, level with the send button (garv, 7 Dec 2026: nobody should feel the form is a must) */
   .lead-skip { justify-content: center; width: 100%; }

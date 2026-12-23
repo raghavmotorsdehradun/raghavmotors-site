@@ -13,7 +13,7 @@ import type {
   CarMakeRow,
 } from '../../lib/data/types';
 import { routes } from '../../lib/routes';
-import { carFullName, fitSummary } from '../../lib/format';
+import { GENERAL_FIT, carFullName, fitDetail, fitSummary } from '../../lib/format';
 import { categoryPhoto } from '../../lib/category-photo';
 
 export const PAGE_SIZE = 24;
@@ -132,20 +132,64 @@ export function pageNumber(raw: string | null): number {
   return Number.isFinite(n) && n >= 1 ? Math.min(n, 200) : 1;
 }
 
+/* ---------- A search with no results ---------- */
+
+/** Where to go instead of an empty page: "mirror swift" -> "All Swift parts" and "Mirrors" (no counts). */
+export async function searchHelp(data: DataSource, makes: MakeWithModels[], q: string): Promise<{ label: string; href: string }[]> {
+  const n = q && data.namedInQuery ? await data.namedInQuery(q) : null;
+  if (!n) return [];
+  const out: { label: string; href: string }[] = [];
+  const hit = n.modelId ? makes.flatMap((make) => make.models.filter((m) => m.id === n.modelId).map((model) => ({ make, model })))[0] : undefined;
+  if (hit) {
+    const here = routes.model(hit.make.slug, hit.model.slug);
+    if (n.kind && n.both) out.push({ label: `${n.kind.name} for ${hit.model.name}`, href: withQuery(here, { category: n.kind.slug }) });
+    out.push({ label: `All ${hit.model.name} parts`, href: here });
+  }
+  if (n.kind && !n.both) out.push({ label: n.kind.name, href: routes.category(n.kind.slug) });
+  return out;
+}
+
 /* ---------- Duplicate rows ---------- */
 
 /**
  * Drops rows a visitor could not tell apart: the same name with the same spec and the same "Fits ..."
  * line. The first one (the best ranked) stays. `prefer` is the car model names named first in that line.
+ * `byPart`: keep rows with their own part number (the tiles show it, see tileLines).
  */
-export function dropLookAlikes(items: ProductSummary[], prefer: string[] = []): ProductSummary[] {
+export function dropLookAlikes(items: ProductSummary[], prefer: string[] = [], byPart = false): ProductSummary[] {
   const seen = new Set<string>();
   return items.filter((p) => {
-    const key = [p.name, p.keySpec ?? '', p.packLabel ?? '', p.isUniversal ? 'general' : fitSummary(p.fitments, { prefer, show: 2 })].join('|').toLowerCase();
+    const key = [p.name, p.keySpec ?? '', p.packLabel ?? '', p.isUniversal ? 'general' : fitSummary(p.fitments, { prefer, show: 2 }), byPart ? p.partNumber ?? '' : ''].join('|').toLowerCase();
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
+}
+
+/**
+ * The fit line of each tile in a list, and a part number for the tiles that would still read the same
+ * (garv, 23 Dec 2026: five "TVS Girling Brake Pad Kit" tiles in a row, all "Fits Swift").
+ * With a car chosen (or a part for one car only) the line carries that car's years and variant.
+ */
+export function tileLines(items: ProductSummary[], car: { slug: string; name: string } | null): { fits: string | null; partNo: string | null }[] {
+  const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const lines = items.map((p) => {
+    if (p.isUniversal) return GENERAL_FIT;
+    const names = new Set(p.fitments.map((f) => f.model));
+    const own = car ? p.fitments.filter((f) => f.modelSlug === car.slug && f.model === car.name) : names.size === 1 ? p.fitments : [];
+    const detail = own.length && own[0]!.model ? fitDetail(own) : '';
+    if (detail) return `Fits ${own[0]!.model} ${detail}`;
+    const s = fitSummary(p.fitments, { prefer: car ? [car.name] : [], show: car ? 1 : 2 });
+    return s ? `Fits ${s}` : null;
+  });
+  // "Fits Swift +2" and "Fits Swift +3" say the same thing to the owner of a Swift
+  const keys = items.map((p, i) => [p.name, p.keySpec ?? '', p.packLabel ?? '', (lines[i] ?? p.fitNote ?? '').replace(/ \+\d+$/, '')].join('|').toLowerCase());
+  const seen = new Map<string, number>();
+  for (const k of keys) seen.set(k, (seen.get(k) ?? 0) + 1);
+  return items.map((p, i) => ({
+    fits: lines[i]!,
+    partNo: p.partNumber && seen.get(keys[i]!)! > 1 && !flat(p.name).includes(flat(p.partNumber)) ? p.partNumber : null,
+  }));
 }
 
 /* ---------- Titles ---------- */

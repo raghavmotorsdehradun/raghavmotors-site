@@ -1,12 +1,14 @@
 ---
 /** Tile grid for listings: 2 columns on phones, 3 beside the desktop filter rail (4 from 1360px), 4 on wide pages without one. */
 import ProductTile from './ProductTile.astro';
+import { tileLines } from '../catalogue/lib';
 import type { ProductSummary, ShopSettings } from '../../lib/data/types';
 interface Props { items: ProductSummary[]; settings: ShopSettings; eagerFirst?: number; label: string; wide?: boolean; car?: { slug: string; name: string } | null }
 const { items, settings, eagerFirst = 2, label, wide = false, car = null } = Astro.props;
+const lines = tileLines(items, car);
 ---
 <ul class:list={['grid', { wide }]} role="list" aria-label={label} data-fx-grid data-stagger>
-  {items.map((p, i) => <li><ProductTile product={p} settings={settings} eager={i < eagerFirst} car={car} /></li>)}
+  {items.map((p, i) => <li><ProductTile product={p} settings={settings} eager={i < eagerFirst} fits={lines[i]!.fits} partNo={lines[i]!.partNo} /></li>)}
 </ul>
 <style>
   .grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

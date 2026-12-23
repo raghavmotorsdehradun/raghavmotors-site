@@ -1,21 +1,18 @@
 ---
 /**
  * Paging with ?page=N (no infinite scroll): works without JS and is cacheable. Drawn like the
- * Platinum Wheels "Load more": a centred outline button under the grid, with where you are above it.
+ * Platinum Wheels "Load more": a centred outline button under the grid, with the page you are on above
+ * it. No part counts (garv, 23 Dec 2026).
  */
 import Icon from '../Icon.astro';
-interface Props { page: number; hasMore: boolean; count: number; size: number; prevHref: string | null; nextHref: string | null; total?: number | null }
-const { page, hasMore, count, size, prevHref, nextHref, total = null } = Astro.props;
-const from = (page - 1) * size + 1;
-const to = (page - 1) * size + count;
-const fmt = (n: number) => n.toLocaleString('en-IN');
-const nextN = typeof total === 'number' ? Math.min(size, total - to) : size;
+interface Props { page: number; hasMore: boolean; prevHref: string | null; nextHref: string | null }
+const { page, hasMore, prevHref, nextHref } = Astro.props;
 ---
 {(prevHref || nextHref) && (
   <nav class="pager" aria-label="More parts">
-    <p class="range">{count > 0 ? <>Showing {fmt(from)} to {fmt(to)}{typeof total === 'number' && <> of {fmt(total)}</>}</> : <>No more parts</>}</p>
-    {nextHref && hasMore && <a class="next glass-press" href={nextHref} rel="next">Show {nextN > 1 ? `next ${fmt(nextN)}` : 'more'}<Icon name="arrow-right" size={18} /></a>}
-    {prevHref && <a class="link-arrow back glass-press" href={prevHref} rel="prev"><Icon name="arrow-left" size={18} /> Previous {size}</a>}
+    {page > 1 && <p class="range">Page {page}</p>}
+    {nextHref && hasMore && <a class="next glass-press" href={nextHref} rel="next">Show more parts<Icon name="arrow-right" size={18} /></a>}
+    {prevHref && <a class="link-arrow back glass-press" href={prevHref} rel="prev"><Icon name="arrow-left" size={18} /> Previous page</a>}
   </nav>
 )}
 <style>
