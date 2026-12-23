@@ -22,9 +22,10 @@ body.a-app .ld-list { list-style: none; margin: 0; padding: 0 16px; border-top: 
 .ld-item { border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 0; min-height: 64px; }
 .ld-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 8px 8px 8px 0; color: var(--text); text-decoration: none; text-align: left; background: transparent; border: 0; cursor: pointer; align-self: stretch; }
 .ld-main:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.ld-l1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+/* a long name or number stays whole: the date drops to the next line instead of cutting it off */
+.ld-l1 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; min-width: 0; }
 .ld-name { font-size: 16px; font-weight: 600; line-height: 1.25; min-width: 0; display: flex; align-items: center; gap: 8px; }
-.ld-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ld-nm { min-width: 0; overflow-wrap: anywhere; }
 .ld-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 .ld-date { flex: none; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .ld-l2 { display: flex; gap: 6px; min-width: 0; font-size: 14px; color: var(--text-2); line-height: 1.3; }
@@ -136,3 +137,12 @@ body.a-app .ld-list { list-style: none; margin: 0; padding: 0 16px; border-top: 
 /* "Show suspected spam (n)": a plain checkbox row, 44 px tall */
 .ld-suspect { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9375rem; color: var(--ink-2, inherit); cursor: pointer; }
 .ld-suspect input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+
+/* phone: follow-ups and filters share one row, so more of the list shows */
+@media (max-width: 899px) {
+  .ld-bar { grid-template-columns: 1fr 1fr; }
+  .ld-bar .ld-search { grid-column: 1 / -1; }
+  .ld-bar .ld-quick { grid-column: 1; }
+  .ld-bar .ld-quick button { width: 100%; }
+  .ld-bar .ld-fbtn { grid-column: 2; }
+}

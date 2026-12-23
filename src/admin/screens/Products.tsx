@@ -193,7 +193,7 @@ export function ProductsScreen() {
       <div class="a-filters">
         <div class="a-search">
           <Icon name="search" size={20} />
-          <input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="none" spellcheck={false} placeholder="Search name, brand, part number or code" aria-label="Search products" value={f.q} onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} />
+          <input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="none" spellcheck={false} placeholder="Name, brand or part number" aria-label="Search products" value={f.q} onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} />
           {f.q && <button type="button" class="a-iconbtn is-sm" aria-label="Clear search" onClick={() => set({ q: '' })}><Icon name="close" size={18} /></button>}
         </div>
         <div class="a-chiprow" role="radiogroup" aria-label="Status">

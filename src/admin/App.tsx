@@ -14,6 +14,7 @@ import { FeaturedScreen } from './screens/Featured';
 import { HistoryScreen } from './screens/History';
 import { DeletedScreen } from './screens/Deleted';
 import { MoreScreen } from './screens/More';
+import { LookScreen, ReviewsScreen } from './screens/Website';
 import { applyAdminTheme } from './theme';
 
 type Phase = 'boot' | 'offline' | 'login' | 'noadmin' | 'app';
@@ -74,16 +75,18 @@ function useHash(ask: () => Promise<boolean>): [string, (h: string) => void] {
 }
 
 interface NavItem { href: string; label: string; icon: IconName; test: (route: string) => boolean }
+/** Screens reached from More: the More tab stays lit and the phone's top bar gets a way back. */
+const MORE_SCREENS = ['reviews', 'look', 'categories', 'history', 'deleted', 'low', 'asked', 'sources', 'photos', 'replies'];
 const TABS: NavItem[] = [
   { href: '#/', label: 'Home', icon: 'home', test: (r) => r === '' },
   { href: '#/products', label: 'Products', icon: 'box', test: (r) => r === 'products' },
   { href: '#/bestsellers', label: 'Bestsellers', icon: 'star', test: (r) => r === 'bestsellers' || r === 'featured' },
   { href: '#/leads', label: 'Leads', icon: 'chat', test: (r) => r === 'leads' },
-  { href: '#/more', label: 'More', icon: 'more', test: (r) => ['more', 'categories', 'history', 'deleted', 'low', 'asked', 'sources', 'photos', 'replies'].includes(r) },
+  { href: '#/more', label: 'More', icon: 'more', test: (r) => r === 'more' || MORE_SCREENS.includes(r) },
 ];
 const RAIL_MORE: NavItem[] = [
-  // the phone's More tab: the only way to Website look and Review counts, so the computer menu needs it too
-  { href: '#/more', label: 'More', icon: 'more', test: (r) => r === 'more' },
+  { href: '#/reviews', label: 'Review counts', icon: 'edit', test: (r) => r === 'reviews' },
+  { href: '#/look', label: 'Website look', icon: 'eye', test: (r) => r === 'look' },
   { href: '#/low', label: 'Running low', icon: 'low', test: (r) => r === 'low' },
   { href: '#/asked', label: 'Most asked', icon: 'trend', test: (r) => r === 'asked' },
   { href: '#/sources', label: 'Where enquiries come from', icon: 'pin', test: (r) => r === 'sources' },
@@ -221,6 +224,8 @@ export default function App() {
   else if (toolMods[route]) screen = <ToolHost key={route} route={route} />;
   else if (route === 'history') screen = <HistoryScreen />;
   else if (route === 'deleted') screen = <DeletedScreen />;
+  else if (route === 'reviews') screen = <ReviewsScreen />;
+  else if (route === 'look') screen = <LookScreen />;
   else if (route === 'more') screen = <MoreScreen email={email} onSignOut={doSignOut} />;
   else screen = <Home newLeads={leads && leads !== 'missing' ? newLeads : null} />;
 
@@ -249,7 +254,9 @@ export default function App() {
         <div class="a-body">
           {!isForm && (
             <header class="a-top">
-              <a class="a-brand" href="#/"><img src="/logo-mark.svg" alt="" width="24" height="24" />Raghav Motors <span class="a-brand-sub">Admin</span></a>
+              {MORE_SCREENS.includes(route)
+                ? <a class="a-topback" href="#/more"><Icon name="back" size={20} />More</a>
+                : <a class="a-brand" href="#/"><img src="/logo-mark.svg" alt="" width="24" height="24" />Raghav Motors <span class="a-brand-sub">Admin</span></a>}
             </header>
           )}
           <main class={'a-main' + (isForm ? ' is-form' : '')} id="main">{screen}</main>
