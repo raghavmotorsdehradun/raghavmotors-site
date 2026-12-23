@@ -16,7 +16,6 @@ export function makeSupabaseLeads(): LeadsApi {
   async function peopleQuery(f: LeadFilters, from: number, to: number, count: boolean) {
     const c = await sb();
     let q = c.from('admin_leads').select('*', count ? { count: 'exact' } : undefined).order('last_seen', { ascending: false }).range(from, to);
-    if (!f.showSuspect) q = q.eq('suspect', false);
     if (f.status) q = q.eq('last_status', f.status);
     if (f.type) q = q.contains('types', [f.type]);
     const since = sinceOf(f.range);
@@ -30,7 +29,6 @@ export function makeSupabaseLeads(): LeadsApi {
   async function enquiryQuery(f: LeadFilters, from: number, to: number, count: boolean) {
     const c = await sb();
     let q = c.from('admin_enquiry_list').select('*', count ? { count: 'exact' } : undefined).order('created_at', { ascending: false }).range(from, to);
-    if (!f.showSuspect) q = q.eq('suspect', false);
     if (f.status) q = q.eq('status', f.status);
     if (f.type) q = q.eq('type', f.type);
     const since = sinceOf(f.range);
@@ -84,7 +82,7 @@ export function makeSupabaseLeads(): LeadsApi {
     },
     async followUps() {
       const c = await sb();
-      const r = await c.from('admin_enquiry_list').select('*').neq('status', 'closed').eq('suspect', false)
+      const r = await c.from('admin_enquiry_list').select('*').neq('status', 'closed')
         .not('follow_up_at', 'is', null).lte('follow_up_at', todayIst()).order('follow_up_at', { ascending: true }).limit(50);
       if (r.error) throw toAppError(r.error);
       return (r.data ?? []) as LeadRow[];
@@ -121,7 +119,7 @@ export function makeSupabaseLeads(): LeadsApi {
     },
     async partRequests(since) {
       const c = await sb();
-      const r = await c.from('admin_enquiry_list').select('*').eq('type', 'part_request').eq('suspect', false).gte('created_at', since)
+      const r = await c.from('admin_enquiry_list').select('*').eq('type', 'part_request').gte('created_at', since)
         .order('created_at', { ascending: false }).limit(100);
       if (r.error) throw toAppError(r.error);
       return (r.data ?? []) as LeadRow[];
@@ -135,13 +133,7 @@ export function makeSupabaseLeads(): LeadsApi {
     },
     async newCount() {
       const c = await sb();
-      const r = await c.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new').eq('suspect', false);
-      if (r.error) throw toAppError(r.error);
-      return r.count ?? 0;
-    },
-    async suspectCount() {
-      const c = await sb();
-      const r = await c.from('admin_leads').select('person_key', { count: 'exact', head: true }).eq('suspect', true);
+      const r = await c.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new');
       if (r.error) throw toAppError(r.error);
       return r.count ?? 0;
     },

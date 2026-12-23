@@ -115,7 +115,6 @@ function people(f: LeadFilters): PersonRow[] {
       types: [...new Set(rs.map((r) => r.type))].sort(), offers_ok: rs.some((r) => r.offers_ok), suspect: rs.every((r) => r.suspect),
       next_follow_up: rs.filter((r) => r.status !== 'closed' && r.follow_up_at).map((r) => r.follow_up_at!).sort()[0] ?? null,
     };
-    if (!f.showSuspect && p.suspect) continue;
     if (f.status && p.last_status !== f.status) continue;
     if (f.type && !p.types.includes(f.type)) continue;
     if (since && p.last_seen < since) continue;
@@ -129,7 +128,6 @@ function people(f: LeadFilters): PersonRow[] {
 function enquiries(f: LeadFilters): LeadRow[] {
   const since = sinceOf(f.range);
   return ROWS.filter((r) => {
-    if (!f.showSuspect && r.suspect) return false;
     if (f.status && r.status !== f.status) return false;
     if (f.type && r.type !== f.type) return false;
     if (since && r.created_at < since) return false;
@@ -168,7 +166,7 @@ export function makeDemoLeads(): LeadsApi {
     async followUps() {
       await wait();
       const today = todayIst();
-      return ROWS.filter((r) => r.status !== 'closed' && !r.suspect && r.follow_up_at && r.follow_up_at <= today)
+      return ROWS.filter((r) => r.status !== 'closed' && r.follow_up_at && r.follow_up_at <= today)
         .sort((a, b) => a.follow_up_at!.localeCompare(b.follow_up_at!)).slice(0, 50);
     },
     replies: {
@@ -194,11 +192,10 @@ export function makeDemoLeads(): LeadsApi {
     },
     async partRequests(since) {
       await wait();
-      return ROWS.filter((r) => r.type === 'part_request' && !r.suspect && r.created_at >= since).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 100);
+      return ROWS.filter((r) => r.type === 'part_request' && r.created_at >= since).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 100);
     },
     async remove(id) { await wait(); ROWS = ROWS.filter((r) => r.id !== id); },
-    async newCount() { return ROWS.filter((r) => r.status === 'new' && !r.suspect).length; },
-    async suspectCount() { return people({ search: '', type: '', status: '', range: 'all', showSuspect: true }).filter((p) => p.suspect).length; },
+    async newCount() { return ROWS.filter((r) => r.status === 'new').length; },
     async exportPeople(f) { await wait(); return people(f); },
   };
 }

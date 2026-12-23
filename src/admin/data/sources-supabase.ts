@@ -15,14 +15,13 @@ export function makeSupabaseSources(): SourcesApi {
   const inflight = new Map<number, Promise<RawSources>>();
 
   /** Pages through one table, newest first, until the window is read or `max` rows are held. */
-  async function pull<T>(table: string, cols: string, since: string, max: number, mapRow: (r: Record<string, unknown>) => T, tweak?: (q: any) => any) {
+  async function pull<T>(table: string, cols: string, since: string, max: number, mapRow: (r: Record<string, unknown>) => T) {
     const c = await getClient();
     const out: T[] = [];
     let capped = false;
     for (let from = 0; from < max; from += STEP) {
       const to = Math.min(from + STEP, max) - 1;
-      let q = c.from(table).select(cols).gte('created_at', since).order('created_at', { ascending: false });
-      if (tweak) q = tweak(q);
+      const q = c.from(table).select(cols).gte('created_at', since).order('created_at', { ascending: false });
       const rows = ((await run<any>(() => q.range(from, to))) as Record<string, unknown>[]);
       for (const r of rows) out.push(mapRow(r));
       if (rows.length < to - from + 1) return { out, capped };
@@ -42,7 +41,7 @@ export function makeSupabaseSources(): SourcesApi {
       })),
       pull<LeadPoint>('enquiries', 'created_at,type,source,page_path', since, MAX_LEADS, (r) => ({
         t: Date.parse(String(r.created_at)), type: String(r.type ?? 'other'), src: String(r.source ?? 'form'), path: String(r.page_path ?? '/'),
-      }), (q) => q.eq('suspect', false)),
+      })),
     ]);
     const oldest = (rows: { t: number }[], capped: boolean) => (capped && rows.length ? Math.min(...rows.map((x) => x.t)) : from);
     return {
