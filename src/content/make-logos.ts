@@ -48,11 +48,12 @@ const FILES: Record<string, [number, number, number, number]> = {
   'volkswagen': [166, 168, 278, 280],
 };
 
+// srcXl stays on the site (no img()): the glint on the maker pages uses it as a CSS mask, which needs CORS, and the image CDN sends no CORS header.
 export interface MakeBadge { src: string; srcSm: string; srcXl: string; w: number; h: number; xw: number; xh: number }
 
 export function makeBadge(slug: string): MakeBadge | null {
   const f = FILES[slug];
-  return f ? { src: img(`/makes/${slug}.webp`), srcSm: img(`/makes/${slug}-sm.webp`), srcXl: img(`/makes/${slug}-xl.webp`), w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
+  return f ? { src: img(`/makes/${slug}.webp`), srcSm: img(`/makes/${slug}-sm.webp`), srcXl: `/makes/${slug}-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
 }
 
 /** Display size as fractions of the box height, for a box `ratio` times wider than tall. */
