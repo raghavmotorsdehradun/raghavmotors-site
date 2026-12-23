@@ -15,12 +15,13 @@ One file per admin screen, mounted by `admin/App.tsx` from the hash route. Each 
 - `PhotoQueue.tsx`: `PhotoQueueScreen`, `buildQueue`, `photoQueueCount`. Products without own photo, most asked first; take or pick a photo, prepare it with `photos/pipeline.ts`, upload as cover.
 - `Replies.tsx`: `RepliesScreen` saved WhatsApp replies with `{name}` and `{part}` placeholders.
 - `LowStock.tsx`: `LowStockScreen`, `lowStockCount(cat)` products at or below their "running low at" number.
-- `History.tsx`: `HistoryScreen`, paged change log. `Deleted.tsx`: `DeletedScreen`, recently deleted (30 days) with restore. `More.tsx`: `MoreScreen`: "Website look" (Dark / Light `Segmented`, saves on tap through `store.settings.setTheme`, toast, applies the look to the admin; "Preview first" links open `/?theme=dark|light` on the public site, sent to the main domain when the admin runs on `admin.<domain>`), "Review counts" (Google and Justdial number fields with the number on the site now, one Save that writes only what changed, `store.settings.setReviewCounts`; a plain message and disabled fields while the database has no columns), then the menu of the rest plus sign out.
-- `common.tsx`: `PageHead`, `readQuery`, `writeQuery`, `errText`, `useTitle`.
+- `History.tsx`: `HistoryScreen`, paged change log. `Deleted.tsx`: `DeletedScreen`, recently deleted (30 days) with restore. `More.tsx`: `MoreScreen`, only a menu of what has no tab, in named groups (Website, Products, Customers, Records and account), sign out last. No forms here.
+- `Website.tsx`: `ReviewsScreen` (`#/reviews`, linked from a Home button and first in More: Google and Justdial number fields with the number on the site now, links to look them up, one Save that writes only what changed through `store.settings.setReviewCounts`, asks before leaving with unsaved numbers; a plain message and disabled fields while the database has no columns) and `LookScreen` (`#/look`: Dark / Light `Segmented`, saves on tap through `store.settings.setTheme`; "Preview first" links open `/?theme=dark|light` on the public site).
+- `common.tsx`: `PageHead`, `siteHref` (public page address, also from `admin.<domain>`), `readQuery`, `writeQuery`, `errText`, `useTitle`.
 - `leads.css`, `extra.css`: styles for Leads and for follow-ups, replies, most asked and the photo queue. Tokens only (`src/styles/tokens.css`). WhatsApp green only on WhatsApp actions. Light overrides for these files live in the LIGHT ADMIN block of `src/styles/admin.css`.
 
 ## How it fits together
-`App.tsx` loads `ProductEditor`, `Leads`, `LowStock`, `Asked`, `Sources`, `PhotoQueue` and `Replies` lazily. The other screens are imported directly. Screens never call Supabase themselves except through `store` and `data/enquiries-api.ts`.
+Phone first: touch targets are at least 44px and nothing may scroll sideways at 360px. `App.tsx` loads `ProductEditor`, `Leads`, `LowStock`, `Asked`, `Sources`, `PhotoQueue` and `Replies` lazily. The other screens are imported directly. Screens never call Supabase themselves except through `store` and `data/enquiries-api.ts`.
 
 ## Gotchas and rules
 - Screens that hold a draft (editor, Featured, lead note) call `useLeaveGuard`.
