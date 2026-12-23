@@ -29,7 +29,7 @@ Without `TURNSTILE_SECRET` leads are saved normally (suspect stays false). Witho
 Do step 4 last: with it on and the Worker secrets missing, no lead can be saved (WhatsApp still opens).
 
 ## Admin
-`enquiries.suspect` and the `suspect` column of `admin_enquiry_list` / `admin_leads` (a person is suspect only if all their enquiries are). The Leads screen hides suspects by default with a "Show suspected spam (n)" switch.
+`enquiries.suspect` and the `suspect` column of `admin_enquiry_list` / `admin_leads` (a person is suspect only if all their enquiries are). The admin shows and counts every lead, marked or not (garv, 23 Dec 2026: hiding them hid real leads). Only "Most asked" (`admin_most_asked` in the database) still leaves marked ones out.
 
 ## Local testing
 `TURNSTILE_VERIFY_URL` (server env only) points the route at a stand-in for Cloudflare's siteverify; leave it unset in production.

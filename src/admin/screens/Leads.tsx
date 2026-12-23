@@ -75,17 +75,15 @@ export function LeadsScreen() {
   const [err, setErr] = useState('');
   const [busyMore, setBusyMore] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [showSuspect, setShowSuspect] = useState(false);
   const [sheet, setSheet] = useState(false);
-  const [suspects, setSuspects] = useState(0);
   const search = useDebounced(f.search);
   const seq = useRef(0);
   useEffect(() => saved.set(f), [f]);
 
   const filters = useCallback((): LeadFilters => ({
-    search, type: f.type, status: f.status, range: f.range, showSuspect, dueOnly: !!f.due,
+    search, type: f.type, status: f.status, range: f.range, dueOnly: !!f.due,
     person: person ? { phone: person.phone, email: person.email } : null,
-  }), [search, f.type, f.status, f.range, f.due, showSuspect, person]);
+  }), [search, f.type, f.status, f.range, f.due, person]);
 
   const load = useCallback(async (page: number) => {
     const my = ++seq.current;
@@ -108,7 +106,6 @@ export function LeadsScreen() {
       setState('error');
     }
   }, [api, f.view, person, filters]);
-  useEffect(() => { api.suspectCount().then(setSuspects).catch(() => {}); }, [api, state]);
   useEffect(() => { setState((s) => (s === 'ready' ? s : 'loading')); void load(0); }, [load]);
 
   const showingPeople = f.view === 'people' && !person;
@@ -147,7 +144,7 @@ export function LeadsScreen() {
 
   const noun = showingPeople ? ['person', 'people'] as const : ['enquiry', 'enquiries'] as const;
 
-  const activeFilters = (f.type ? 1 : 0) + (f.status ? 1 : 0) + (f.range !== 'all' ? 1 : 0) + (showSuspect ? 1 : 0);
+  const activeFilters = (f.type ? 1 : 0) + (f.status ? 1 : 0) + (f.range !== 'all' ? 1 : 0);
   const countText = state === 'ready' ? (filtered || person ? `${total} ${total === 1 ? noun[0] : noun[1]} found` : plural(total, noun[0], noun[1])) : ' ';
   const typeSel = (id: string) => (
     <div class="a-select-wrap">
@@ -178,12 +175,6 @@ export function LeadsScreen() {
       <Icon name="chevron" size={16} />
     </div>
   );
-  const spamBox = (suspects > 0 || showSuspect) && (
-    <label class="ld-suspect">
-      <input type="checkbox" checked={showSuspect} onChange={(e) => setShowSuspect((e.target as HTMLInputElement).checked)} />
-      <span>Show suspected spam ({suspects})</span>
-    </label>
-  );
 
   return (
     <div class="ld-screen">
@@ -203,7 +194,6 @@ export function LeadsScreen() {
         <div class="ld-quick"><button type="button" aria-pressed={!!f.due} onClick={() => set('due', !f.due)}>Follow-ups due</button></div>
         <div class="ld-dt-only ld-inline">{typeSel('ld-t')}{statusSel('ld-s')}{rangeSel('ld-r')}</div>
         <button type="button" class="a-btn ld-fbtn ld-ph-only" onClick={() => setSheet(true)}>Filters{activeFilters > 0 ? ` (${activeFilters})` : ''}</button>
-        <div class="ld-dt-only">{spamBox}</div>
         <div class="ld-count" aria-live="polite">{countText}</div>
       </section>
       {person && (
@@ -222,7 +212,6 @@ export function LeadsScreen() {
               <button type="button" aria-pressed={f.range === v} class={f.range === v ? 'is-on' : ''} onClick={() => set('range', v)}>{RANGE_LABEL[v]}</button>
             ))}
           </div>
-          {spamBox}
           {filtered && <button type="button" class="a-textbtn" onClick={() => { setPerson(null); clear(); }}>Clear search and filters</button>}
         </Sheet>
       )}

@@ -34,7 +34,7 @@ export interface LeadRow {
   photo_paths: string[];
   photo_count: number;
   photos_expire_at: string;
-  /** Spam check could not vouch for it (docs/spam-protection.md). Hidden by default. */
+  /** Spam check could not vouch for it (docs/spam-protection.md). Never hides a lead in the admin (garv, 23 Dec 2026). */
   suspect: boolean;
   /** The day (India time, 'YYYY-MM-DD') the shop wants to follow up, or null. */
   follow_up_at: string | null;
@@ -68,8 +68,6 @@ export interface LeadFilters {
   type: EnquiryType | '';
   status: EnquiryStatus | '';
   range: Range;
-  /** Include suspected spam (hidden by default). */
-  showSuspect?: boolean;
   /** Only enquiries (or people) with a follow-up due today or earlier that are not closed. */
   dueOnly?: boolean;
   /** Only this person's enquiries (their phone and/or email). */
@@ -85,19 +83,17 @@ export interface LeadsApi {
   photoUrls(paths: string[]): Promise<(string | null)[]>;
   /** Status and note are always sent; follow_up_at only when given (null clears it). */
   update(id: string, v: { status: EnquiryStatus; admin_note: string | null; follow_up_at?: string | null }): Promise<void>;
-  /** Open, non-suspect enquiries whose follow-up day is today (India time) or earlier, oldest first, 50 at most. */
+  /** Open enquiries whose follow-up day is today (India time) or earlier, oldest first, 50 at most. */
   followUps(): Promise<LeadRow[]>;
   replies: RepliesApi;
   /** Products customers asked about since the given time (ISO), most asked first. */
   mostAsked(since: string): Promise<MostAskedRow[]>;
   /** Demo only: gives the sample "most asked" rows real catalogue products to point at. A no-op with Supabase. */
   demoSeed?(products: { slug: string; name: string }[]): void;
-  /** Part requests (type part_request, not suspect) since the given time, newest first, 100 at most. */
+  /** Part requests (type part_request) since the given time, newest first, 100 at most. */
   partRequests(since: string): Promise<LeadRow[]>;
   remove(id: string, photoPaths: string[]): Promise<void>;
   newCount(): Promise<number>;
-  /** How many people are hidden as suspected spam. */
-  suspectCount(): Promise<number>;
   /** Every person matching the filters (for the CSV). */
   exportPeople(f: LeadFilters): Promise<PersonRow[]>;
 }
