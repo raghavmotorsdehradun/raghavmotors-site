@@ -14,6 +14,9 @@ import ServicePhoto from '../components/services/ServicePhoto.astro';
 import ResultGrid from '../components/listing/ResultGrid.astro';
 import Faq from '../components/seo/Faq.astro';
 import CarPicker from '../components/battery/CarPicker.astro';
+import JumpFigure from '../components/figures/JumpFigure.astro';
+import BatteryLeftFigure from '../components/figures/BatteryLeftFigure.astro';
+import BatteryRightFigure from '../components/figures/BatteryRightFigure.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { jumpStart, delivery } from '../content/shop';
@@ -62,7 +65,7 @@ const facts = [
           {facts.map((x) => (
             <li class="fact">
               {x.href
-                ? <a href={x.href}><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</a>
+                ? <a class="glass-chip glass-press" href={x.href}><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</a>
                 : <span><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</span>}
             </li>
           ))}
@@ -75,13 +78,17 @@ const facts = [
       <div class="grid" data-enter>
         <div class="col">
           {cat && (
-            <FormStep n={1} title="Your car" id="bp-st-car">
+            <FormStep n={0} title="Your car" id="bp-st-car">
               <CarPicker makes={makes} category={cat.slug} />
+              <ul class="poles" role="list">
+                <li><BatteryLeftFigure /><span>Left positive</span></li>
+                <li><BatteryRightFigure /><span>Right positive</span></li>
+              </ul>
             </FormStep>
           )}
         </div>
         <div class="col side">
-          <AskPanel settings={settings} message={wa} n={cat ? 2 : 1} />
+          <AskPanel settings={settings} message={wa} n={0} />
         </div>
       </div>
     </div>
@@ -92,7 +99,7 @@ const facts = [
       <h2 id="bp-brands" class="eyebrow">Battery brands</h2>
       <ul class="chips" role="list">
         {brandLinks.map((b) => (
-          <li><a class="chip" href={b.href}>{b.name}<span class="n">{(b.count ?? 0).toLocaleString('en-IN')}</span><Icon name="arrow-right" size={14} /></a></li>
+          <li><a class="chip glass-chip glass-press" href={b.href}>{b.name}<span class="n">{(b.count ?? 0).toLocaleString('en-IN')}</span><Icon name="arrow-right" size={14} /></a></li>
         ))}
       </ul>
     </section>
@@ -109,7 +116,8 @@ const facts = [
   )}
 
   <section class="wrap block" aria-labelledby="bp-now">
-    <div class="now">
+    <div class="now glass-card">
+        <JumpFigure class="now-fig" />
       <div class="now-copy">
         <h2 id="bp-now" class="t-sub">Battery dead right now?</h2>
         <p>{jumpStart.pointer} The jump-start team can test the battery and fit a new one on the spot.</p>
@@ -133,15 +141,18 @@ const facts = [
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
   .head h1, .head .eyebrow { margin: 0; }
   .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
-  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
-  .fact > * {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
-    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; text-decoration: none;
-    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
-  }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; padding: 0; }
+  .fact > * { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
+  .fact > a { min-height: 44px; padding: 0 14px 0 12px; text-decoration: none; }
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
-  @media (hover: hover) { .fact a:hover { border-color: var(--accent); } }
-  .hero > :global(.top-photo) { margin-top: 18px; }
+  .hero > :global(.top-photo) { margin-top: 14px; }
+  /* phones: the car picker comes first; the photo follows the two panels */
+  @media (max-width: 899.98px) {
+    .bp-page { display: flex; flex-direction: column; }
+    .hero { display: contents; }
+    .head { padding-inline: var(--gutter); }
+    .hero > :global(.top-photo) { order: 1; margin: 6px var(--gutter) 0; }
+  }
   .grid { display: grid; gap: 14px; padding-block: 14px 8px; }
   .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
@@ -153,8 +164,6 @@ const facts = [
   .chip {
     display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px;
     font-size: 16px; font-weight: 500; color: var(--text); text-decoration: none;
-    background: var(--grad-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
-    transition: border-color var(--dur-fast) var(--ease-out);
   }
   .chip .n { font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
@@ -164,9 +173,11 @@ const facts = [
   }
 
   .now {
-    display: flex; flex-direction: column; gap: 18px; padding: 24px 20px;
-    background: var(--tint-lime), var(--surface-1) var(--grad-panel); border: 1px solid var(--accent-line); box-shadow: var(--shadow-1);
+    display: flex; flex-direction: column; gap: 16px; padding: 20px;
   }
+  .now :global(.now-fig) { align-self: center; }
+  .poles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .poles li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }
   .now-copy h2 { margin: 0 0 8px; }
   .now-copy p { margin: 0; max-width: 56ch; font-size: 15px; line-height: 1.5; color: var(--text-2); }
   .now-links { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
@@ -178,13 +189,11 @@ const facts = [
     .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; }
     .hero > :global(.top-photo) { margin-top: 36px; aspect-ratio: 16 / 10; }
     .lead { font-size: 18px; }
-    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .fact > * { font-size: 15px; }
     .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 20px 8px; }
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .now { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
     .now-links { flex-direction: row; align-items: center; gap: 28px; flex: none; }
     .now-links .btn-primary { width: auto; min-width: 200px; }
   }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .now { border-radius: var(--radius-card); }
 </style>

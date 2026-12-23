@@ -12,6 +12,7 @@ import '../styles/type.css';
 import '../styles/scroll-fx.css';
 import '../styles/articles.css';
 import '../styles/theme-light.css';
+import '../styles/glass.css';
 import ArticlesHeader from '../components/articles/ArticlesHeader.astro';
 import ArticlesFooter from '../components/articles/ArticlesFooter.astro';
 import NavLoader from '../components/NavLoader.astro';
@@ -110,6 +111,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <ArticlesFooter settings={settings} />
     {bar && (
       <nav class="ag-cta-bar" aria-label="Contact the shop">
+        <span class="ag-cb-glass glass" aria-hidden="true"></span>
         <ContactLink channel="whatsapp" source="other" whatsapp={settings.whatsapp} text={bar} label="Need this part? Ask on WhatsApp" />
         <ContactLink channel="call" source="other" phone={settings.phone} label="Call" />
       </nav>

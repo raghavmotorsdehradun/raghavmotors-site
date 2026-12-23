@@ -19,6 +19,7 @@ const { settings: s, topic } = Astro.props;
 const WA = 'Hi Raghav Motors, I was reading your car guides and have a question: ';
 ---
 <header class="ag-header">
+  <span class="ag-glass glass" aria-hidden="true"></span>
   <div class="ag-bar wrap">
     <a class="ag-brand" href={routes.articles.home()} aria-label={`${s.shop_name} car guides, home`}>
       <Logo variant="horizontal" name={s.shop_name} class="ag-logo" />
@@ -42,7 +43,7 @@ const WA = 'Hi Raghav Motors, I was reading your car guides and have a question:
           <Icon name="close" class="ag-i-close" />
           <span class="ag-menu-word">Topics <Icon name="chevron-down" size={16} /></span>
         </summary>
-        <div class="ag-panel">
+        <div class="ag-panel glass-sheet">
           <nav class="wrap" aria-label="Guide topics">
             <p class="eyebrow ag-panel-h">Topics</p>
             <ul class="ag-topics" role="list">
@@ -70,7 +71,7 @@ const WA = 'Hi Raghav Motors, I was reading your car guides and have a question:
   </div>
 </header>
 
-<dialog class="ag-search" data-ag-search aria-label="Search the guides" data-index={routes.articles.searchIndex}>
+<dialog class="ag-search glass-sheet" data-ag-search aria-label="Search the guides" data-index={routes.articles.searchIndex}>
   <div class="wrap ag-search-in">
     <div class="ag-search-top">
       <label for="ag-q" class="eyebrow">Search the guides</label>

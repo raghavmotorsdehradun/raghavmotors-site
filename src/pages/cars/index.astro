@@ -35,12 +35,12 @@ const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
   <PageBand title="Shop by car" noCrumbs crumbs={[{ label: 'Home', href: routes.home }, { label: 'Shop by car' }]} />
   <Steps label="Shop by car steps" steps={[{ label: 'Make', current: true }, { label: 'Model' }, { label: 'Parts' }]} />
   <section class="wrap block" aria-labelledby="h-makers">
-    <h2 id="h-makers" class="t-eyebrow head">Choose your car make</h2>
+    <h2 id="h-makers" class="head">Choose your car make</h2>
     {makes.length === 0 && <p class="none">No cars are listed yet. Send us your car model and the part you need.</p>}
     {main.length > 0 && <PickGrid items={main} label="Car makes" />}
     {more.length > 0 && (
       <>
-        <h3 class="t-eyebrow head more">More makes</h3>
+        <h3 class="head more">More makes</h3>
         <PickGrid items={more} label="More car makes" size="sm" />
       </>
     )}
@@ -50,7 +50,7 @@ const more = makes.slice(MAIN).map((x) => ({ ...x, img: null }));
 </Base>
 <style>
   .block { padding-top: 24px; }
-  .head { margin: 0 0 12px; color: var(--text-muted); font-size: var(--t-eyebrow); font-weight: 400; }
+  .head { margin: 0 0 12px; color: var(--text-muted); font-size: 14px; font-weight: 600; }
   .head.more { margin-top: 32px; }
   .none { font-size: 15px; color: var(--text-muted); padding: 8px 0 16px; }
   .end { padding-top: 40px; }

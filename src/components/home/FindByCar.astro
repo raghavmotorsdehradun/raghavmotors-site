@@ -26,7 +26,7 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
 {makes.length > 0 && (
   <Rail id="fbc-h" title="Find parts for" accent="your car" href={routes.cars} linkText="All cars" per={[2.4, 4, 7]} label="car brands" class="fbc-sec"
     attrs={{ id: 'find-car', 'data-find-car': '', tabindex: '-1' }}>
-    <form slot="extra" class="finder" action="/cars/go" method="get" data-fbc-form aria-label="Find parts by make and model">
+    <form slot="extra" class="finder glass-card" action="/cars/go" method="get" data-fbc-form aria-label="Find parts by make and model">
       <label class="sr-only" for="fbc-make">Make</label>
       <select id="fbc-make" name="make" class="input sel" data-fbc-make>
         <option value="">Make</option>
@@ -41,13 +41,13 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
     {tiles.map((m) => {
       const b = makeBadge(m.slug)!; const z = badgeSize(b, 2);
       return (
-        <li><a class="make" href={routes.make(m.slug)} data-light data-fbc-pick={m.slug}>
+        <li><a class="make glass-card glass-press" href={routes.make(m.slug)} data-light data-fbc-pick={m.slug}>
           <span class="mk-stage" style={`--bw:${z.w};--bh:${z.h}`}><img src={b.src} srcset={`${b.srcSm} 1x, ${b.src} 2x`} alt="" width={b.w} height={b.h} loading="lazy" decoding="async" /></span>
           <span class="mk-name">{m.name}</span>
         </a></li>
       );
     })}
-    <li><a class="make all" href={routes.cars} data-light><span class="all-n">{makes.length}</span><span class="mk-name">All car brands <Icon name="arrow-right" size={18} class="arrow" /></span></a></li>
+    <li><a class="make all glass-card glass-press" href={routes.cars} data-light><span class="all-n">{makes.length}</span><span class="mk-name">All car brands <Icon name="arrow-right" size={18} class="arrow" /></span></a></li>
   </Rail>
 )}
 <script>
@@ -60,10 +60,7 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
   .fbc-sec .make {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
     aspect-ratio: 1 / 1.05; padding: 12px 10px 14px;
-    background: radial-gradient(70% 55% at 50% 38%, rgba(242, 240, 235, 0.08), transparent 72%), var(--surface-1) var(--grad-panel);
-    border: 1px solid var(--line); box-shadow: var(--shadow-1);
     color: var(--text); text-decoration: none; text-align: center;
-    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
   .fbc-sec .mk-stage { --box: 46px; position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
   .fbc-sec .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 6%; width: calc(var(--bw) * var(--box) * 0.9); height: 7px;
@@ -71,20 +68,21 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
   .fbc-sec .mk-stage img { position: relative; z-index: 1; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 92%;
     object-fit: contain; transition: transform var(--dur) var(--ease-out); }
   .fbc-sec .mk-name { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 1.2; }
-  .fbc-sec .make.all { justify-content: center; gap: 6px; border-color: var(--accent); background: var(--tint-lime), var(--surface-1); box-shadow: none; color: var(--accent); }
+  .fbc-sec .make.all { justify-content: center; gap: 6px; color: var(--accent); }
+  html:root .fbc-sec .make.all { border-color: var(--accent); background: var(--tint-lime), var(--card-bg); }
   .fbc-sec .all-n { font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.03em; }
   .fbc-sec .make.all .mk-name { font-weight: 600; }
-  .fbc-sec .make.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-2); }
+  html:root .fbc-sec .make.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-2); }
   .fbc-sec .make.is-picked .mk-name { color: var(--accent); }
   @media (hover: hover) {
-    .fbc-sec .make:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(var(--lift)); box-shadow: var(--shadow-2); }
+    .fbc-sec .make:hover { color: var(--text); transform: translateY(var(--lift)); }
     .fbc-sec .make:hover .mk-stage img { transform: translateY(-3px) scale(1.05); }
-    .fbc-sec .make.all:hover { color: var(--accent); border-color: var(--accent); }
+    .fbc-sec .make.all:hover { color: var(--accent); }
   }
   @media (prefers-reduced-motion: reduce) { .fbc-sec .make:hover, .fbc-sec .make:hover .mk-stage img { transform: none; } }
 
   /* for people who know their model: Make / Model / Show parts, under the heading */
-  .fbc-sec .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
+  .fbc-sec .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 8px; padding: 8px; }
   .fbc-sec .finder .sel { box-shadow: none; }
   .fbc-sec .finder .sel:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
   .fbc-sec .finder .go, .fbc-sec .finder .go:hover { box-shadow: none; }
@@ -98,14 +96,12 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
     .fbc-sec .mk-name { font-size: 16px; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  html[data-theme='light'] .fbc-sec .make { border-radius: var(--radius-card); background: radial-gradient(70% 55% at 50% 38%, #f6f5f1, transparent 72%), #ffffff; }
   html[data-theme='light'] .fbc-sec .mk-stage::after { background: radial-gradient(closest-side, rgba(28, 26, 20, 0.22), transparent); }
-  html[data-theme='light'] .fbc-sec .make.all { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
-  @media (hover: hover) { html[data-theme='light'] .fbc-sec .make:hover { border-color: var(--line-strong); } html[data-theme='light'] .fbc-sec .make.all:hover { color: var(--accent-ink); border-color: var(--accent-fill); } }
-  html[data-theme='light'] .fbc-sec .make.is-picked { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow-2); }
+  html:root[data-theme='light'] .fbc-sec .make.all { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  @media (hover: hover) { html[data-theme='light'] .fbc-sec .make.all:hover { color: var(--accent-ink); } }
+  html:root[data-theme='light'] .fbc-sec .make.is-picked { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow-2); }
   html[data-theme='light'] .fbc-sec .make.is-picked .mk-name { color: var(--text); }
-  /* the finder sits on a soft grey tray, white fields, a lime "Show parts" pill (the reference's finder bar) */
-  html[data-theme='light'] .fbc-sec .finder { padding: 10px; border-radius: calc(var(--radius-card) + 4px); background: var(--surface-3); }
+  /* light: white fields, a lime "Show parts" pill */
   html[data-theme='light'] .fbc-sec .finder .sel { border-color: var(--line-strong); background-color: #ffffff; }
   html[data-theme='light'] .fbc-sec .finder .sel:focus-visible { outline: 2px solid var(--focus); border-color: var(--focus); }
   html[data-theme='light'] .fbc-sec .finder .go { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }

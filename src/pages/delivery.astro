@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FormStep from '../components/enquiry/FormStep.astro';
 import AskPanel from '../components/services/AskPanel.astro';
+import ParcelFigure from '../components/figures/ParcelFigure.astro';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
 import { displayPhone } from '../lib/format';
@@ -53,7 +54,10 @@ const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, yea
           </ul>
           <p class="further">Somewhere else? Ask us.</p>
           <p class="how">Tell us the part, your car and where it should go. We check the part and sort out the delivery with you.</p>
-          <a class="link-arrow more" href={routes.categories}>Browse all parts <Icon name="arrow-right" size={16} /></a>
+          <div class="tail">
+            <a class="link-arrow more" href={routes.categories}>Browse all parts <Icon name="arrow-right" size={16} /></a>
+            <ParcelFigure width={96} />
+          </div>
         </FormStep>
         <div class="side">
           <AskPanel settings={settings} message={wa} />
@@ -63,13 +67,13 @@ const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, yea
 
     <section class="wrap places" aria-labelledby="h-places" data-enter>
       <h2 id="h-places" class="t-section">Places we send parts to</h2>
-      <dl class="areas">
+      <dl class="areas glass-card">
         {delivery.groups.map((g) => (
           <div class="area">
             <dt>{g.name}</dt>
             <dd><ul role="list">{g.places.map((t) => {
               const town = towns.find((x) => x.name === t);
-              return <li>{town ? <a href={routes.deliveryTown(town.slug)}>{t}<Icon name="arrow-right" size={13} /></a> : t}</li>;
+              return <li>{town ? <a class="glass-chip glass-press" href={routes.deliveryTown(town.slug)}>{t}<Icon name="arrow-right" size={13} /></a> : t}</li>;
             })}</ul></dd>
           </div>
         ))}
@@ -87,27 +91,22 @@ const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, yea
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
   .head h1 { margin: 0; }
   .lead { margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
-  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
-  .fact > * {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
-    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap;
-    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
-  }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; padding: 0; }
+  .fact > * { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
 
   .grid { display: grid; gap: 14px; padding-block: 20px 8px; }
   .side { min-width: 0; }
   .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .points li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: var(--text); }
-  .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); }
-  .areas { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .tick { flex: 0 0 22px; width: 22px; height: 22px; margin-top: -1px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--tint-lime); border-radius: var(--r-xs); }
+  .areas { margin: 0; padding: 16px 12px; display: flex; flex-direction: column; gap: 14px; }
   .area { display: flex; flex-direction: column; gap: 8px; }
-  .area dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+  .area dt { font-size: 13px; font-weight: 600; color: var(--text-2); }
   .area dd { margin: 0; }
   .area ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .area li > a {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; font-size: 14px; color: var(--text); text-decoration: none; white-space: nowrap;
-    border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(242, 240, 235, 0.03);
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font-size: 14px; color: var(--text); text-decoration: none; white-space: nowrap;
   }
   .area li > a :global(svg) { color: var(--text-muted); }
   @media (hover: hover) { .area li > a:hover { border-color: var(--accent); } }
@@ -115,13 +114,14 @@ const wa = 'Hi Raghav Motors, I need a part delivered.\nMy car (make, model, yea
   .places h2 { margin: 0; }
   .further { margin: 0; font-size: 15px; color: var(--text); }
   .how { margin: 0; padding-top: 16px; border-top: var(--rule); max-width: 52ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
-  .more { font-size: 15px; align-self: flex-start; }
+  .more { font-size: 15px; }
+  .tail { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 
   @media (min-width: 900px) {
     .dl-page { padding-bottom: 72px; }
     .head { padding-block: 36px 0; gap: 14px; }
     .lead { font-size: 18px; }
-    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .fact > * { font-size: 15px; }
     .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 28px 8px; }
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .points li { font-size: 17px; }

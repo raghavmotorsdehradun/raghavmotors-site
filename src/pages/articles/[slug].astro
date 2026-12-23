@@ -107,13 +107,13 @@ const ld = [
 
     <div class="wrap ag-layout">
       <div class="ag-main">
-        <section class="ag-quick" aria-labelledby="h-quick">
+        <section class="ag-quick glass-card" aria-labelledby="h-quick">
           <h2 id="h-quick">Quick answer</h2>
           <p>{d.quickAnswer}</p>
         </section>
 
         {toc.length >= 3 && (
-          <details class="ag-toc-m ag-toc" open>
+          <details class="ag-toc-m ag-toc glass-card">
             <summary>In this guide <Icon name="chevron-down" size={18} /></summary>
             <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </details>
@@ -122,7 +122,7 @@ const ld = [
         <div class="ag-prose" data-ag-prose><Content /></div>
 
         {shopCards.length > 0 && (
-          <aside class="ag-buy" data-ag-shop aria-labelledby="h-shop">
+          <aside class="ag-buy glass-card" data-ag-shop aria-labelledby="h-shop">
             <div class="ag-shop-head">
               <h2 id="h-shop">Shop this part</h2>
               <span>Real parts from the shop</span>
@@ -148,7 +148,7 @@ const ld = [
         {parts.length > 0 && (
           <section class="ag-block" aria-labelledby="h-parts">
             <h2 id="h-parts">Parts for this job</h2>
-            <ul class="ag-parts" role="list">
+            <ul class="ag-parts glass-card" role="list">
               {parts.map((c) => (
                 <li>
                   <a href={routes.shop(routes.category(c.slug))}>
@@ -162,7 +162,7 @@ const ld = [
           </section>
         )}
         {shopLink && (
-          <a class="ag-shoplink" href={shopLink.href}>
+          <a class="ag-shoplink glass-card glass-press" href={shopLink.href}>
             <span class="ag-shoplink-t"><b>{shopLink.label}</b><small>At the shop on Rajpur Road, Dehradun</small></span>
             <Icon name="arrow-right" size={20} />
           </a>
@@ -170,12 +170,12 @@ const ld = [
 
         <section class="ag-block" aria-labelledby="h-faq">
           <h2 id="h-faq">Common questions</h2>
-          <div class="ag-faq">
+          <div class="ag-faq glass-card">
             {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
         </section>
 
-        <section class="ag-block ag-ask" aria-labelledby="h-ask">
+        <section class="ag-block ag-ask glass-card" aria-labelledby="h-ask">
           <h2 id="h-ask">Still not sure? Ask us.</h2>
           <p>Send your car and the problem. Our shop on Rajpur Road, Dehradun can help with the right part for your car.</p>
           <div class="ag-ask-btns">
@@ -189,7 +189,7 @@ const ld = [
 
       {toc.length >= 3 && (
         <aside class="ag-aside" aria-label="Contents">
-          <nav class="ag-toc ag-toc-d">
+          <nav class="ag-toc ag-toc-d glass-card">
             <h2>In this guide</h2>
             <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </nav>
@@ -215,9 +215,26 @@ const ld = [
     const third = h2s[2];
     if (third) third.before(shop); else if (h2s.length === 2) proseEl.append(shop);
   }
-  // Wide tables scroll sideways on phones: make them reachable by keyboard (axe scrollable-region-focusable).
-  proseEl?.querySelectorAll<HTMLElement>('table').forEach((t) => {
-    if (t.scrollWidth > t.clientWidth) { t.tabIndex = 0; }
+  // Wide tables scroll sideways on phones: a focusable scroll area (axe scrollable-region-focusable) with a
+  // fade and arrow on the side that has more (articles.css .ag-scroll).
+  proseEl?.querySelectorAll<HTMLElement>(':scope > table').forEach((t) => {
+    const box = document.createElement('div');
+    const view = document.createElement('div');
+    box.className = 'ag-scroll';
+    view.className = 'ag-scroll-v';
+    t.before(box);
+    view.append(t);
+    box.append(view);
+    const mark = () => {
+      const over = view.scrollWidth > view.clientWidth + 1;
+      box.toggleAttribute('data-more', over && view.scrollLeft + view.clientWidth < view.scrollWidth - 1);
+      box.toggleAttribute('data-back', over && view.scrollLeft > 1);
+      if (over) { view.tabIndex = 0; view.setAttribute('role', 'region'); view.setAttribute('aria-label', 'Table'); }
+      else { view.removeAttribute('tabindex'); view.removeAttribute('role'); view.removeAttribute('aria-label'); }
+    };
+    view.addEventListener('scroll', mark, { passive: true });
+    new ResizeObserver(mark).observe(view);
+    mark();
   });
   // Gentle reveal: blocks of the text that start below the fold rise in as they arrive (opacity/transform only).
   if (proseEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -225,7 +242,7 @@ const ld = [
     const io2 = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('ag-in'); io2.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
-    proseEl.querySelectorAll<HTMLElement>(':scope > :is(p, ul, ol, table, figure, blockquote, h3, h2)').forEach((el) => {
+    proseEl.querySelectorAll<HTMLElement>(':scope > :is(p, ul, ol, .ag-scroll, figure, blockquote, h3, h2)').forEach((el) => {
       if (el.getBoundingClientRect().top < vh) { el.classList.add('ag-in'); return; }
       if (el.tagName !== 'H2') el.classList.add('ag-pre');
       io2.observe(el);

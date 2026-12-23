@@ -6,14 +6,14 @@
  * and every page in the tab then uses it, so the owner can preview the other theme on the live site.
  * No visible switch on the public site. Server pages stay identical for every visitor (edge cache safe).
  */
-import { THEME_COLOR, type SiteTheme } from '../lib/theme';
+import { CANVAS_COLOR, type SiteTheme } from '../lib/theme';
 
 interface Props { theme: SiteTheme }
 const { theme } = Astro.props;
 ---
-<meta name="theme-color" content={THEME_COLOR[theme]} />
+<meta name="theme-color" content={CANVAS_COLOR[theme]} />
 <meta name="color-scheme" content={theme} />
-<script is:inline define:vars={{ colors: THEME_COLOR }}>
+<script is:inline define:vars={{ colors: CANVAS_COLOR }}>
   try {
     var d = document.documentElement, k = 'rm-theme', m = /[?&]theme=(light|dark)(?:&|$)/.exec(location.search);
     if (m) sessionStorage.setItem(k, m[1]);
@@ -23,5 +23,14 @@ const { theme } = Astro.props;
       document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[t]);
       document.querySelector('meta[name="color-scheme"]').setAttribute('content', t);
     }
+  } catch (e) {}
+</script>
+<script is:inline>
+  /* weak phones get solid surfaces instead of blur (styles/glass.css, html.glass-lite). Runs before the
+     first paint; the HTML itself is the same for everyone (edge cache safe). Apple devices report few
+     cores but blur cheaply, so the core count only counts elsewhere. */
+  try {
+    var n = navigator;
+    if (n.deviceMemory <= 2 || (n.hardwareConcurrency <= 4 && !/iPhone|iPad|iPod|Macintosh/.test(n.userAgent))) document.documentElement.classList.add('glass-lite');
   } catch (e) {}
 </script>

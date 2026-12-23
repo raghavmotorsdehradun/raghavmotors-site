@@ -102,7 +102,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     <div class="wrap grv-wrap"><div class="grv-row" data-grv tabindex="0" role="region" aria-label="Google and Justdial reviews. Tap a review to stop the row; arrow keys move between reviews.">
       <ul class="grv-list" role="list">
         {reviews.map((r) => (
-          <li class="grv-card">
+          <li class="grv-card glass-card">
             <div class="c-top">
               <span class="c-av" aria-hidden="true">{initial(r.name)}</span>
               <span class="c-who">
@@ -163,7 +163,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
      then the two scores as one quiet line of links (owner, 3 Dec 2026) */
   .grv .lh-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
   .grv .lh-write { display: none; }
-  .grv .lh-scores { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
+  .grv .lh-scores { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
   .grv .lh-score { display: inline-flex; align-items: center; gap: 10px; min-height: var(--target); color: var(--text); text-decoration: none; }
   .grv .lh-num { font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -0.4px; }
   .grv .lh-meta { font-size: var(--t-small); color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast); }
@@ -196,7 +196,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   /* room under the cards for their shadow, without moving what follows */
   .grv .grv-row { margin-bottom: -18px; }
   .grv .grv-card { scroll-snap-align: start; flex: 0 0 auto; width: min(82vw, 320px); display: flex; flex-direction: column; gap: 16px;
-    padding: 20px; background: var(--surface-2) var(--grad-raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-1); }
+    padding: 20px; }
   .grv .c-top { display: flex; align-items: center; gap: 12px; }
   .grv .c-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
     background: var(--surface-3); color: var(--accent); font-weight: 600; font-size: 17px; }
@@ -210,7 +210,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .grv .g-ico { flex: none; width: 14px; height: 14px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/%3E%3Cpath fill='%234285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/%3E%3Cpath fill='%23FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/%3E%3Cpath fill='%2334A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/%3E%3C/svg%3E"); }
   /* source badge, same pill for both: the source's mark, then its name */
   .grv .c-src { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
-    color: var(--text-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 9px 4px 6px; line-height: 1; }
+    color: var(--text-2); padding-top: 4px; line-height: 1; }
   .grv .c-text { margin: 0; }
   .grv .c-lg { font-size: 12px; color: var(--text-muted); }
   .grv .c-rate { display: flex; align-items: center; gap: 10px; margin-top: -4px; }
@@ -226,15 +226,11 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 
   /* compact (contact page and home): no band background, scores in a row */
   .grv.is-compact { margin-top: 0; padding-block: 0; background: none; border: 0; }
-  .grv.is-compact .grv-row { margin-top: 16px; }
-  .grv.is-compact .grv-card { width: min(78vw, 300px); padding: 16px; gap: 12px; border-radius: var(--radius); }
+  .grv.is-compact .grv-row { margin-top: 8px; }
+  .grv.is-compact .grv-card { width: min(78vw, 300px); padding: 14px 16px; gap: 10px; }
   .grv.is-compact .c-av { width: 34px; height: 34px; font-size: 15px; }
   .grv.is-compact .c-text p { font-size: 15px; line-height: 1.45; -webkit-line-clamp: 4; line-clamp: 4; }
   .grv.is-compact .c-more { min-height: var(--target); margin-block: auto -10px; }
-  .grv.is-large .grv-card { border: 1px solid transparent;
-    background: linear-gradient(180deg, #202024, #17171a) padding-box,
-      linear-gradient(150deg, rgba(212, 245, 66, 0.45), rgba(242, 240, 235, 0.14) 35%, rgba(242, 240, 235, 0.04) 70%, rgba(212, 245, 66, 0.18)) border-box;
-    box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(242, 240, 235, 0.06); }
   .grv.is-compact:not(.is-large) .grv-title { font-size: 20px; }
   .grv.is-large .grv-title { font-weight: inherit; }
 
@@ -278,9 +274,5 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
   html[data-theme='light'] .grv { background: radial-gradient(120% 80% at 15% 0%, rgba(212, 245, 66, 0.16), transparent 60%), var(--surface-3); border-color: transparent; }
   html[data-theme='light'] .grv.is-compact { background: none; }
-  html[data-theme='light'] .grv .grv-card, html[data-theme='light'] .grv.is-large .grv-card {
-    background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-1);
-  }
   html[data-theme='light'] .grv .c-av { background: var(--accent-fill); color: var(--accent-ink); }
-  html[data-theme='light'] .grv .c-src { background: #ffffff; }
 </style>

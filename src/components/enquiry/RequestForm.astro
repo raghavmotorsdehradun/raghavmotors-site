@@ -9,10 +9,11 @@ import Icon from '../Icon.astro';
 import ContactLink from '../ContactLink.astro';
 import FormStep from './FormStep.astro';
 import EnquiryFields from './EnquiryFields.astro';
+import AltNumbers from './AltNumbers.astro';
 import ModelField from './ModelField.astro';
 import PhotoPicker from './PhotoPicker.astro';
 import { requestMessage, withEnquiry, type RequestFields } from './message';
-import { altPhones, displayPhone } from '../../lib/format';
+import { displayPhone } from '../../lib/format';
 import { waHref } from '../../lib/whatsapp';
 import type { CarChoice, ShopSettings } from '../../lib/data/types';
 
@@ -42,7 +43,6 @@ const message = withEnquiry(requestMessage(f, kind), { name: f.name });
 const ready = f.part.length > 0;
 const sendHref = ready ? waHref(settings.whatsapp, message) : '#part';
 const submitted = sp.has('make') || sp.has('part') || sp.has('model');
-const alts = altPhones(settings);
 ---
 <form
   method="get"
@@ -67,13 +67,13 @@ const alts = altPhones(settings);
         <ModelField cars={cars} make={f.make} model={f.model} />
         <div class="field year">
           <label class="field-label" for="year">Year</label>
-          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="YYYY" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" />
+          <input id="year" name="year" class="input" value={f.year} inputmode="numeric" placeholder="YYYY" maxlength="4" pattern="(19|20)[0-9]{2}" autocomplete="off" enterkeyhint="next" />
         </div>
       </div>
       {order && (
         <div class="field">
           <label class="field-label" for="vin">Chassis number <span class="opt-l">(optional)</span></label>
-          <input id="vin" name="vin" class="input mono" value={f.vin} maxlength="20" placeholder="17 letters and numbers" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <input id="vin" name="vin" class="input mono" value={f.vin} maxlength="20" placeholder="17 letters and numbers" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" />
         </div>
       )}
       <div class="field">
@@ -111,8 +111,8 @@ const alts = altPhones(settings);
       <div class="or" aria-hidden="true"><span>or call</span></div>
       <div class="call-list" aria-label="Or call">
         <ContactLink channel="call" source="cant_find" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-        {alts.map((alt) => <ContactLink channel="call" source="cant_find" phone={alt} label={`Call ${displayPhone(alt)}`} />)}
       </div>
+      <AltNumbers settings={settings} source="cant_find" />
       <p class="a-t">{settings.hours_text}. {settings.supply_note}.</p>
     </FormStep>
   </div>
@@ -129,7 +129,7 @@ const alts = altPhones(settings);
   .pair .year .input { padding-inline: 10px; text-align: center; }
   @media (max-width: 419.98px) {
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .pair .year { grid-column: 1; }
+    .pair .year { grid-column: 1 / -1; }
     .pair .year .input { text-align: left; padding-inline: 14px; }
   }
   /* Your details in two rows: name and mobile, then email. */
@@ -145,7 +145,7 @@ const alts = altPhones(settings);
   .opt-l { color: var(--text-muted); font-weight: 400; }
   .get { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .get legend { grid-column: 1 / -1; padding: 0; margin-bottom: 8px; }
-  .opt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 15px; color: var(--text-2); }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1px solid var(--line-input); border-radius: var(--radius); background: var(--surface-2); cursor: pointer; font-size: 15px; color: var(--text-2); }
   .opt:has(input:checked) { border-color: var(--accent); color: var(--text); }
   .opt input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
   @media (max-width: 359px) { .get { grid-template-columns: 1fr; } }
@@ -153,7 +153,7 @@ const alts = altPhones(settings);
   .err { margin: 8px 0 0; font-size: var(--t-small); font-weight: 500; line-height: 1.4; color: var(--danger); }
   .err[hidden] { display: none; }
   .preview[hidden] { display: none; }
-  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow-inset); padding: 14px 16px; }
+  .preview { display: flex; flex-direction: column; gap: 8px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow-inset); padding: 14px 16px; border-radius: var(--radius); }
   .msg { font-size: 15px; line-height: 1.5; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
   .actions { display: flex; flex-direction: column; gap: 12px; }
   .send { min-height: 64px; font-size: 18px; gap: 10px; }
@@ -165,14 +165,11 @@ const alts = altPhones(settings);
   :global(html:not(.js)) .nojs-only { display: flex; }
 
   .send-step :global(.fstep-body) { gap: 14px; }
-  .or { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .or { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .a-t { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
-  .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  /* three numbers (6 Dec 2026): the odd last button takes the full row */
-  .call-list > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+  .call-list { display: grid; }
   .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
-  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
   @media (min-width: 900px) {
     .form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 24px 64px; }
@@ -180,6 +177,5 @@ const alts = altPhones(settings);
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .opt { border-color: var(--line-input); border-radius: var(--radius); background: var(--surface-1); }
   :global(html[data-theme='light']) .opt:has(input:checked) { border-color: var(--accent); }
 </style>

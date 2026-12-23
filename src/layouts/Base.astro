@@ -9,6 +9,7 @@ import '../styles/motion.css';
 import '../styles/type.css';
 import '../styles/scroll-fx.css';
 import '../styles/theme-light.css';
+import '../styles/glass.css';
 import '../styles/cat-photo.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -166,7 +167,14 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           var off = function () { el.style.viewTransitionName = ''; };
           t.finished.then(off, off);
         };
+        // header and bar get their transition names only for the length of a transition (motion.css)
+        var still = function (t) {
+          c.add('vt');
+          var off = function () { c.remove('vt'); };
+          t.finished.then(off, off);
+        };
         addEventListener('pageswap', function (e) {
+          if (e.viewTransition) still(e.viewTransition);
           var t = e.viewTransition, a = e.activation;
           if (!t || !a || !a.entry) return;
           var to = path(a.entry.url), here = location.pathname;
@@ -177,7 +185,8 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         });
         addEventListener('pagereveal', function (e) {
           var t = e.viewTransition;
-          if (!t) return;
+          if (!t) { c.remove('vt'); return; }
+          still(t);
           t.ready.catch(q); t.updateCallbackDone.catch(q); t.finished.catch(q);
           var n = w.navigation, from = n && n.activation && n.activation.from ? path(n.activation.from.url) : '';
           var here = location.pathname;

@@ -11,6 +11,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import FormStep from '../../components/enquiry/FormStep.astro';
 import AskPanel from '../../components/services/AskPanel.astro';
+import ParcelFigure from '../../components/figures/ParcelFigure.astro';
 import Faq from '../../components/seo/Faq.astro';
 import BestsellerRail from '../../components/towns/BestsellerRail.astro';
 import { getData } from '../../lib/data';
@@ -86,7 +87,7 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
 
     <div class="wrap">
       <div class="grid" data-enter>
-        <FormStep n={1} title="How to order" id="st-order">
+        <FormStep n={0} title="How to order" id="st-order">
           <ol class="steps" role="list">
             {steps.map((s, i) => (
               <li>
@@ -98,9 +99,10 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
               </li>
             ))}
           </ol>
+          <ParcelFigure width={96} class="parcel" />
         </FormStep>
         <div class="side">
-          <AskPanel settings={settings} message={wa} />
+          <AskPanel settings={settings} message={wa} n={0} />
         </div>
       </div>
     </div>
@@ -113,7 +115,7 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
     </div>
     {tree.length > 0 && (
       <ul class="chips" role="list">
-        {tree.map((c) => <li><a class="chip" href={routes.category(c.slug)}>{c.name}<Icon name="arrow-right" size={14} /></a></li>)}
+        {tree.map((c) => <li><a class="chip glass-chip glass-press" href={routes.category(c.slug)}>{c.name}<Icon name="arrow-right" size={14} /></a></li>)}
       </ul>
     )}
   </section>
@@ -127,8 +129,8 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
     </div>
     {topMakes.length > 0 && (
       <ul class="chips" role="list">
-        {topMakes.map((m) => <li><a class="chip" href={routes.make(m.slug)}>{m.name}<Icon name="arrow-right" size={14} /></a></li>)}
-        <li><a class="chip" href={routes.brands}>Browse by brand<Icon name="arrow-right" size={14} /></a></li>
+        {topMakes.map((m) => <li><a class="chip glass-chip glass-press" href={routes.make(m.slug)}>{m.name}<Icon name="arrow-right" size={14} /></a></li>)}
+        <li><a class="chip glass-chip glass-press" href={routes.brands}>Browse by brand<Icon name="arrow-right" size={14} /></a></li>
       </ul>
     )}
     <p class="note">{rangeLine}</p>
@@ -136,17 +138,17 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
 
   <section class="wrap also" aria-label={`More for ${town.name}`}>
     <ul class="notes" role="list">
-      <li>
+      <li class="glass-card">
         <h3>Workshops and taxi operators</h3>
         <p>Running a workshop or a fleet in {town.name}? Send one parts list for the day.</p>
         <a class="link-arrow" href={routes.workshops}>For workshops <Icon name="arrow-right" size={16} /></a>
       </li>
-      <li>
+      <li class="glass-card">
         <h3>Car batteries</h3>
         <p>Amaron, Exide, Bosch and more. Ask us which battery your car needs.</p>
         <a class="link-arrow" href={routes.carBattery}>Car batteries <Icon name="arrow-right" size={16} /></a>
       </li>
-      <li>
+      <li class="glass-card">
         <h3>Jump start</h3>
         <p>Jump start help is for Dehradun only. To {town.name} we send batteries and parts.</p>
         <a class="link-arrow" href={routes.jumpStart}>About jump start <Icon name="arrow-right" size={16} /></a>
@@ -159,8 +161,8 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   <section class="wrap places" aria-labelledby="h-places">
     <h2 id="h-places" class="eyebrow">{siblings.length ? `Also sent to ${town.phrase}` : 'Delivery'}</h2>
     <ul class="pills" role="list">
-      {siblings.map((t) => <li><a href={routes.deliveryTown(t.slug)}>{t.name}</a></li>)}
-      <li><a class="all" href={routes.delivery}>All places we send parts to <Icon name="arrow-right" size={14} /></a></li>
+      {siblings.map((t) => <li><a class="glass-chip glass-press" href={routes.deliveryTown(t.slug)}>{t.name}</a></li>)}
+      <li><a class="all glass-chip glass-press" href={routes.delivery}>All places we send parts to <Icon name="arrow-right" size={14} /></a></li>
     </ul>
     <p class="note">{delivery.localText} {delivery.otherText}</p>
   </section>
@@ -175,12 +177,8 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 12px; }
   .head h1 { margin: 0; }
   .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
-  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; }
-  .fact > * {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
-    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap;
-    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px; box-shadow: var(--shadow-1);
-  }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; padding: 0; }
+  .fact > * { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
 
   .grid { display: grid; gap: 14px; padding-block: 20px 8px; }
@@ -191,6 +189,7 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   .steps h3 { margin: 0; font-size: 17px; color: var(--text); }
   .steps p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
   .steps .link-arrow { white-space: nowrap; }
+  :global(.parcel) { align-self: flex-end; }
 
   .what { padding-top: 40px; display: flex; flex-direction: column; gap: 14px; }
   .what-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
@@ -200,8 +199,6 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   .chip {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
     font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none;
-    background: var(--grad-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-1);
-    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   .chip :global(svg) { color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
   @media (hover: hover) {
@@ -211,8 +208,8 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   .note { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
 
   .also { padding-top: 40px; }
-  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .notes li { background: var(--surface-1); padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .notes li { padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .notes h3 { margin: 0; font-size: 17px; color: var(--text); }
   .notes p { margin: 0 0 4px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 
@@ -220,10 +217,9 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   .places h2 { margin: 0; }
   .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .pills a {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; font-size: 14px; color: var(--text); text-decoration: none;
-    border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(242, 240, 235, 0.03);
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font-size: 14px; color: var(--text); text-decoration: none;
   }
-  .pills a.all { color: var(--accent); border-color: var(--accent-line); }
+  :global(html:root) .pills a.all { color: var(--accent); border-color: var(--accent-line); }
   @media (hover: hover) { .pills a:hover { border-color: var(--accent); } }
 
   @media (min-width: 768px) {
@@ -233,11 +229,9 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
   @media (min-width: 900px) {
     .head { padding-block: 36px 0; gap: 14px; }
     .lead { font-size: 18px; }
-    .fact > * { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .fact > * { font-size: 15px; }
     .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 28px 8px; }
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
     .places { padding-bottom: 72px; }
   }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .notes { border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-1); }
 </style>

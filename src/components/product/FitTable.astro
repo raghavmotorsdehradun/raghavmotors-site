@@ -61,6 +61,7 @@ const models = (n: number) => `${n} ${n === 1 ? 'model' : 'models'}`;
   .count { font-size: 14px; color: var(--text-muted); white-space: nowrap; }
   summary :global(.chev) { flex-shrink: 0; color: var(--text-2); transition: transform var(--dur, 200ms) var(--ease-out, ease); }
   details[open] summary :global(.chev) { transform: rotate(180deg); }
+  summary:active { scale: 0.99; }
   summary:hover .make { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .models { padding: 0 0 12px 14px; border-left: 1px solid var(--line-strong); margin: 0 0 12px 2px; }

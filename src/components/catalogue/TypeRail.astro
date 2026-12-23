@@ -22,7 +22,7 @@ const { items, label, variant = 'row', title } = Astro.props;
   <ul role="list">
     {items.map((t) => (
       <li>
-        <a class:list={['stop', { on: t.active }]} href={t.href} aria-current={t.active ? 'page' : undefined}>
+        <a class:list={['stop', 'glass-press', { on: t.active }]} href={t.href} aria-current={t.active ? 'page' : undefined}>
           <span class="pic"><CategoryArt slug={t.artSlug} parent={t.artParent} src={t.img} size={40} /></span>
           <span class="lbl">{t.label}{typeof t.count === 'number' && <span class="n">{t.count.toLocaleString('en-IN')}</span>}</span>
         </a>
@@ -58,10 +58,10 @@ const { items, label, variant = 'row', title } = Astro.props;
     transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur) var(--ease-expo);
   }
   .pic {
-    flex: none; display: block; width: 40px; height: 40px; border-radius: 8px; overflow: hidden;
+    flex: none; display: block; width: 40px; height: 40px; border-radius: var(--r-sm); overflow: hidden;
     box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--dur-fast) var(--ease-out);
   }
-  .pic :global(.cphoto) { --cat-r: 8px; box-shadow: none; opacity: 0.85; transition: opacity var(--dur-fast); }
+  .pic :global(.cphoto) { --cat-r: var(--r-sm); box-shadow: none; opacity: 0.85; transition: opacity var(--dur-fast); }
   .lbl { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 500; }
   .n { font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); font-weight: 400; }
   .stop.on { color: var(--text); }
@@ -81,7 +81,7 @@ const { items, label, variant = 'row', title } = Astro.props;
   .list { border-bottom: var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
   .ttl { margin: 0 0 8px; font-size: var(--t-sub); font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
   .list ul { flex-direction: column; gap: 2px; margin: 0; padding: 0; overflow: visible; }
-  .list .stop, .list li:first-child .stop { min-height: 48px; padding: 4px 10px 4px 12px; gap: 12px; }
+  .list .stop, .list li:first-child .stop { min-height: 48px; padding: 4px 10px 4px 12px; gap: 12px; border-radius: var(--r-sm); }
   .list .stop::after { left: 0; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; transform: scaleY(0); transform-origin: 50% 0; }
   .list .stop.on { background: var(--tint-lime); }
   .list .stop.on::after { transform: scaleY(1); }

@@ -24,14 +24,14 @@ export interface RangeItem {
 }
 /** compact: the tiles become rows (small picture beside the name) at every width, so a long set does not push what follows far down. The default look is unchanged. */
 interface Props { items: RangeItem[]; label: string; numbered?: boolean; compact?: boolean }
-const { items, label, numbered = true, compact = false } = Astro.props;
+const { items, label, numbered = false, compact = false } = Astro.props;
 const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'parts'}`;
 const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +${t.length - 3}` : t.join(', '));
 ---
 <ul class:list={['range', { compact }]} role="list" aria-label={label} data-enter>
   {items.map((p, i) => (
     <li>
-      <a class="tile" href={p.href}>
+      <a class="tile glass-card glass-press" href={p.href}>
         <span class="stage">
           {numbered && <span class="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
           <span class="art"><CategoryArt slug={p.artSlug} parent={p.artParent} src={p.img} size={200} /></span>
@@ -52,9 +52,7 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
   .range { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tile {
     position: relative; display: flex; flex-direction: column; height: 100%;
-    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-1);
     color: var(--text); text-decoration: none; overflow: hidden;
-    transition: border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
   /* the lime rule along the foot, drawn on hover / focus */
   .tile::after {
@@ -74,8 +72,8 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
   .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .count { white-space: nowrap; }
   .meta :global(.go) { flex: none; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
+  .stage :global(.cphoto) { --cat-r: var(--r-sm); }
   .types { display: none; font-size: 13px; line-height: 1.35; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tile:active { transform: scale(0.985); }
   .tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .tile:focus-visible::after { transform: scaleX(1); }
   @media (hover: hover) {
@@ -124,6 +122,16 @@ const typeLine = (t: string[]) => (t.length > 3 ? `${t.slice(0, 3).join(', ')} +
     .compact { gap: 14px; }
     .compact .cname { font-size: 19px; }
   }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .tile { border-radius: var(--radius-card); overflow: hidden; }
+  /* narrow phones: a smaller picture, so "Suspension" and "Accessories" stay whole */
+  @media (max-width: 374.98px) {
+    .compact .tile .stage { width: 44px; padding: 4px; }
+    .compact .body { padding-inline: 4px 6px; }
+    .compact .cname { font-size: 13px; letter-spacing: -0.1px; }
+  }
+  /* tablets and small laptops: three columns leave too little room for a 104px picture (names broke mid-word) */
+  @media (min-width: 768px) and (max-width: 1099.98px) {
+    .compact .stage { width: 72px; padding: 6px; }
+    .compact .body { padding: 10px 10px 10px 4px; }
+    .compact .cname { font-size: 15px; }
+  }
 </style>

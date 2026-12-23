@@ -18,7 +18,7 @@ const style = split ? `--faq-cols: ${split.split(/\s+/).map((c) => `minmax(0, ${
 {items.length > 0 && (
   <section class:list={['wrap faq', { split }]} aria-labelledby={id} style={style}>
     <h2 id={id} class="eyebrow head">{heading}</h2>
-    <div class="cols">
+    <div class="cols glass-card">
       {cols.map((col) => (
         <div class="list">
           {col.map((f) => (
@@ -35,8 +35,9 @@ const style = split ? `--faq-cols: ${split.split(/\s+/).map((c) => `minmax(0, ${
 <style>
   .faq { padding-top: 40px; padding-bottom: 8px; }
   .head { margin: 0 0 14px; }
-  .list { border-top: var(--rule); max-width: 760px; }
+  .cols { max-width: 760px; padding: 0 16px; --card-r: var(--r-md); }
   details { border-bottom: var(--rule); }
+  .list:last-child details:last-child { border-bottom: 0; }
   summary {
     display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0;
     cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; letter-spacing: -0.2px; line-height: 1.3; color: var(--text);
@@ -50,13 +51,14 @@ const style = split ? `--faq-cols: ${split.split(/\s+/).map((c) => `minmax(0, ${
   details p { margin: 0 0 16px; max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--text-2); }
   @media (hover: hover) { summary:hover .pm { color: var(--accent); } }
   /* Split: one list on phones (the second column's top rule is dropped so it reads as one list). */
-  .split .list { max-width: none; }
-  .split .list + .list { border-top: 0; }
+  .split .cols { max-width: none; }
   @media (min-width: 768px) { .faq { padding-top: 56px; } .head { margin-bottom: 16px; } }
   /* Desktop: two independent columns (flex lists, not shared rows), so opening one question
      never leaves a gap in the other column. */
   @media (min-width: 900px) {
-    .split .cols { display: grid; grid-template-columns: var(--faq-cols, 1fr 1fr); gap: 20px; align-items: start; }
-    .split .list + .list { border-top: var(--rule); }
+    .split .cols { display: grid; grid-template-columns: var(--faq-cols, 1fr 1fr); gap: 20px; align-items: start; padding: 0; background: none; border: 0; box-shadow: none; }
+    .split .list { padding: 0 20px; background: var(--card-bg); border: 1px solid var(--card-edge); border-radius: var(--r-md); box-shadow: var(--card-shadow); }
+    .split .list details:last-child { border-bottom: 0; }
+    :global(html:root) .split .cols { background: none; border: 0; box-shadow: none; }
   }
 </style>

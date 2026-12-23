@@ -135,11 +135,11 @@ const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
 <Base settings={settings} title={title} noindex={noindex} path={canonical} description={description} barText={barText}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])]), ...(itemList ? [itemList] : [])]}>
   <div data-set-car={setCar} hidden></div>
-  <PageBand title={chosen ? `${chosen.name} for ${car}` : car} text={chosen ? intro : null} noCrumbs badge={chosen ? null : makeBadge(make.slug)} crumbs={crumbs} />
+  <PageBand title={chosen ? `${chosen.name} for ${car}` : car} text={chosen ? intro : null} short noCrumbs badge={chosen ? null : makeBadge(make.slug)} crumbs={crumbs} />
   <Steps label="Shop by car steps" steps={[
     { label: 'Make', value: make.name, href: routes.cars },
     { label: 'Model', value: model.name, href: routes.make(make.slug) },
-    { label: 'Parts', current: true, value: noParts ? 'Ask us' : countText ?? 'All parts' },
+    { label: 'Parts', current: true, value: noParts ? 'Ask us' : undefined },
   ]} />
 
   {showTiles && (
@@ -182,6 +182,7 @@ const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
   .cats { padding-top: 16px; }
   .cats h2 { margin: 0 0 12px; }
   .more { padding-top: 24px; text-align: center; }
+  .more a { min-height: 44px; }
   .end { padding-top: 40px; }
   @media (min-width: 768px) { .end { padding-top: 56px; } }
 </style>

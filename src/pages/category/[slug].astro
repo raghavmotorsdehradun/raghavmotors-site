@@ -96,7 +96,7 @@ const spec = {
 };
 
 const active = [
-  ...(car ? [{ label: `Fits ${carName(car)}`, href: withQuery(here, { ...stay, model: null }), active: true }] : []),
+  ...(car ? [{ label: `Fits ${carName(car)}`, href: withQuery(here, { ...stay, model: null }), active: true, car: true }] : []),
   ...picked.map((b) => ({ label: b.name, href: withQuery(here, { ...stay, brand: keep.brand.filter((x) => x !== b.slug) }), active: true })),
   ...sizes.map((v) => ({ label: v, href: withQuery(here, { ...stay, size: sizes.filter((x) => x !== v) }), active: true })),
 ];
@@ -145,7 +145,8 @@ const steps: Step[] = picker
   : [
       { label: 'Category', value: top.name, href: routes.categories },
       ...(multi ? [{ label: 'Type', value: isTop ? 'All' : category.name, href: routes.category(top.slug) }] : []),
-      { label: 'Parts', current: true, value: empty ? 'Ask us' : (total !== null ? `${total.toLocaleString('en-IN')} ${total === 1 ? 'part' : 'parts'}` : 'All parts') },
+      // the count is under the heading already
+      { label: 'Parts', current: true, value: empty ? 'Ask us' : undefined },
     ];
 const ld = [breadcrumbSchema([
   { name: 'Home', path: routes.home },
@@ -169,13 +170,13 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
 ---
 <Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered} barText={barText}
   path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
-  <PageBand title={category.name} crumbs={crumbs} art={art} />
+  <PageBand title={category.name} crumbs={crumbs} art={art} short={!picker} />
   <Steps label="Category steps" steps={steps} />
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
       <MyCar class="mc" prompt="to count the parts that fit it" showAction />
       <h2 id="h-types" class="sr-only">Choose a type of {top.name.toLowerCase()}</h2>
-      <a class="all" href={allHref}>
+      <a class="all glass-card glass-press" href={allHref}>
         <span class="all-k">All {top.name.toLowerCase()}</span>
         {typeof allCount === 'number' && <span class="all-n">{allCount.toLocaleString('en-IN')} {allCount === 1 ? 'part' : 'parts'}{car && <> for your {car.model.name}</>}</span>}
         <Icon name="arrow-right" size={20} class="all-go" />
@@ -183,7 +184,7 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
       <RangeGrid items={typeTiles} label={`${top.name} types`} />
       {brandLinks.length > 1 && (
         <div class="brands">
-          <h3 class="eyebrow bh">Brands</h3>
+          <h3 class="bh">Brands</h3>
           <Chips chips={brandLinks} label={`${top.name} brands`} />
         </div>
       )}
@@ -240,8 +241,7 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
   .block :global(.mc) { margin-bottom: 16px; }
   .all {
     display: flex; align-items: center; gap: 12px; min-height: 60px; margin-bottom: 10px; padding: 10px 16px;
-    border: 1px solid var(--line-strong); background: var(--surface-1) var(--grad-panel); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+    color: var(--text); text-decoration: none;
   }
   .all-k { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
   .all-n { margin-left: auto; font-size: 14px; color: var(--accent); font-variant-numeric: var(--num); text-align: right; }
@@ -249,7 +249,7 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
   @media (hover: hover) { .all:hover { border-color: var(--accent-line); box-shadow: var(--shadow-2); } .all:hover :global(.all-go) { transform: translateX(4px); } }
   .all:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .brands { padding-top: 32px; }
-  .bh { margin: 0 0 10px; color: var(--text-muted); }
+  .bh { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
   .block .end { padding-top: 40px; }
   @media (min-width: 768px) {
     .block { padding-top: 24px; }

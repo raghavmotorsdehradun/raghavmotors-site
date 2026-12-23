@@ -19,6 +19,7 @@ import { makeBadge, badgeSize } from '../content/make-logos';
 import { breadcrumbSchema } from '../components/seo/schema';
 import { clip } from '../components/seo/meta';
 import { displayPhone } from '../lib/format';
+import PhotoFigure from '../components/figures/PhotoFigure.astro';
 
 const data = getData();
 const [settings, cars] = await Promise.all([data.getSettings(), data.getCarsWithParts()]);
@@ -52,18 +53,19 @@ const badges = LUX.map((s) => ({ s, b: makeBadge(s) })).filter((x) => x.b).map((
 
   <section class="wrap how" id="how" aria-labelledby="h-how">
     <h2 id="h-how" class="t-section">How it works</h2>
-    <ol class="steps" data-enter>
+    <ol class="steps glass-card" data-enter>
       {steps.map((s, i) => (
         <li class="step">
           <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div><h3>{s.title}</h3><p>{s.text}</p></div>
+          {i === 0 && <PhotoFigure width={76} />}
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="lux" aria-labelledby="h-lux">
-    <div class="wrap lux-in">
+  <section class="wrap lux" aria-labelledby="h-lux">
+    <div class="lux-in glass-card">
       <div class="lux-copy">
         <p class="eyebrow">Luxury and imported cars</p>
         <h2 id="h-lux" class="t-section">Parts for premium cars, on order</h2>
@@ -91,14 +93,15 @@ const badges = LUX.map((s) => ({ s, b: makeBadge(s) })).filter((x) => x.b).map((
   .order { scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
 
   .how { padding-top: 28px; scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
-  .steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
-  .step { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+  .steps { list-style: none; margin: 16px 0 0; padding: 0 16px; display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; }
   .n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); padding-top: 3px; }
   .step h3 { margin: 0; font-size: 18px; color: var(--text); }
   .step p { margin: 4px 0 0; color: var(--text-2); line-height: 1.5; }
 
-  .lux { margin-top: 28px; border-block: 1px solid var(--line); background: radial-gradient(ellipse 70% 120% at 85% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%), var(--surface); }
-  .lux-in { display: grid; gap: 22px; padding-block: 32px; }
+  .lux { margin-top: 28px; }
+  .lux-in { display: grid; gap: 22px; padding: 22px 18px; --card-r: var(--r-lg); }
   .lux-copy p:last-child { margin: 10px 0 0; color: var(--text-2); line-height: 1.55; max-width: 52ch; }
   .lux-copy h2 { margin: 6px 0 0; }
   .badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
@@ -115,7 +118,7 @@ const badges = LUX.map((s) => ({ s, b: makeBadge(s) })).filter((x) => x.b).map((
     .how { padding-top: 56px; }
     .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .lux { margin-top: 56px; }
-    .lux-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 40px; padding-block: 48px; }
+    .lux-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 40px; padding: 40px; }
     .badges { justify-content: flex-end; }
     .ws { margin-top: 40px; }
   }

@@ -105,8 +105,7 @@ if (p && carCounts) {
     barWaLabel={PRICE_LABEL}
   >
     <div class="wrap product">
-      <div class="media"><ProductGallery images={p.images} name={p.name} product={p} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}
-        {realPhotos.length === 0 && <a class="row-link photoask" href={photoRequest(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}><span>Ask for a photo on WhatsApp</span><Icon name="arrow-right" size={18} class="arrow" /></a>}</div>
+      <div class="media"><ProductGallery images={p.images} name={p.name} product={p} />{p.photoNote && <p class="t-label photonote">{p.photoNote}</p>}</div>
 
       <div class="info">
         <section class="head" aria-labelledby="pname">
@@ -116,6 +115,16 @@ if (p && carCounts) {
             <a href={routes.category(p.category.slug)}>{p.category.name}</a>
           </p>
           <h1 id="pname" class:list={['name', { long }]}>{p.name}</h1>
+          <div class="actions" data-own-contact>
+            <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} label={PRICE_LABEL} />
+            <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
+          </div>
+          {realPhotos.length === 0 && <a class="row-link photoask" href={photoRequest(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}><span>Ask for a photo on WhatsApp</span><Icon name="arrow-right" size={18} class="arrow" /></a>}
+          <a class="row-link ask" href={fitQuestion(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}>
+            <span>Not sure it fits? Tell us your car and we'll check.</span>
+            <Icon name="arrow-right" size={18} class="arrow" />
+          </a>
+
           {p.partNumber && <div class:list={['pn', { longpn: p.partNumber.length > 17 }]}><PartNumber variant="chip" value={p.partNumber} /></div>}
 
           {(p.isUniversal || makers.length > 0) && (
@@ -150,14 +159,6 @@ if (p && carCounts) {
 
           {!p.isUniversal && <MyCar class="mycar-p" fit prompt="to check it fits" />}
 
-          <div class="actions" data-own-contact>
-            <ContactLink channel="whatsapp" source="product" whatsapp={settings.whatsapp} text={links!.text} productId={p.id} label={PRICE_LABEL} />
-            <ContactLink channel="call" source="product" phone={settings.phone} productId={p.id} />
-          </div>
-          <a class="row-link ask" href={fitQuestion(settings, p)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="product" data-product={p.id}>
-            <span>Not sure it fits? Tell us your car and we'll check.</span>
-            <Icon name="arrow-right" size={18} class="arrow" />
-          </a>
           <BoughtWith p={p} data={data} />
         </section>
 
@@ -210,24 +211,33 @@ if (p && carCounts) {
 )}
 <style>
   .product { padding-top: 0; }
-  .media { margin-inline: calc(-1 * var(--gutter)); }
-  .info { display: flex; flex-direction: column; gap: 36px; padding-top: 16px; min-width: 0; container-type: inline-size; }
-  .head { display: flex; flex-direction: column; gap: 10px; }
+  .media { min-width: 0; }
+  /* phones: the square photo (or placeholder) is only as tall as leaves the name and "Get price" on the first screen */
+  @media (max-width: 599.98px) {
+    .media {
+      --shot: min(100%, clamp(200px, calc(100svh - var(--header-h) - var(--bar-h) - 236px), 420px));
+      width: var(--shot); margin-inline: auto; padding-top: 4px;
+    }
+  }
+  .media :global(.gallery) { border-radius: var(--r-md); overflow: hidden; }
+  .info { display: flex; flex-direction: column; gap: 36px; padding-top: 10px; min-width: 0; container-type: inline-size; }
+  .head { display: flex; flex-direction: column; gap: 8px; }
   .crumb { font-size: 14px; color: var(--text-muted); }
+  :global(html:root) .info .crumb { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
   .crumb a { color: var(--text-2); }
   .crumb a.brandlink { color: inherit; text-decoration: none; }
   .crumb a.brandlink:hover { text-decoration: underline; }
   .crumb a { display: inline-block; padding-block: 12px; margin-block: -12px; }
   /* the display-heading rule in type.css uppercases #pname: part names keep their own case ("68Ah", "BX8.5d") */
   :global(html:root h1#pname.name) { text-transform: none; font-weight: 600; letter-spacing: -0.01em; line-height: 1.05; }
-  .photonote { padding: 10px var(--gutter) 0; margin: 0; }
-  @media (min-width: 900px) { .photonote { padding-inline: 0; } }
-  .name { font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -0.7px; overflow-wrap: anywhere; text-wrap: balance; }
-  .name.long { font-size: 28px; line-height: 1.06; letter-spacing: -0.55px; }
+  .photonote { padding: 10px 0 0; margin: 0; }
+  .name { font-weight: 500; font-size: 26px; line-height: 1.08; letter-spacing: -0.5px; overflow-wrap: anywhere; text-wrap: balance; }
+  .name.long { font-size: 23px; line-height: 1.12; letter-spacing: -0.4px; }
   .fitsrow { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
   .makers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .maker { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 11px; font-size: 14px; border: 1px solid var(--line-strong); color: var(--text); text-decoration: none; background: rgba(242, 240, 235, 0.03); }
-  a.maker:hover { border-color: var(--accent); color: var(--text); }
+  .maker { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; font-size: 14px; border: 1px solid var(--card-edge); border-radius: var(--radius-btn); color: var(--text); text-decoration: none; background: var(--card-bg); box-shadow: var(--card-shadow); }
+  a.maker:active, .makers .more:active { scale: 0.97; }
+  @media (hover: hover) { a.maker:hover { border-color: var(--accent); color: var(--text); } }
   /* "General fit, ask us" is plain text, not a chip: it is not a link */
   .general { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; color: var(--text-2); }
   /* long part numbers wrap at their hyphens only */
@@ -235,9 +245,9 @@ if (p && carCounts) {
   .head :global(.pn-chip .v) { overflow-wrap: break-word; }
   .longpn :global(.pn-chip .v) { font-size: 13px; }
   @media (min-width: 420px) { .longpn :global(.pn-chip .v) { font-size: 15px; } }
-  .makers .more { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 4px; font-size: 14px; color: var(--text); }
+  .makers .more { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 4px; font-size: 14px; color: var(--text); }
   .optlist { display: flex; flex-wrap: wrap; gap: 8px; }
-  .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); }
+  .optlist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border: var(--rule); border-radius: var(--radius); }
   .optpn { font-size: 12px; color: var(--text-muted); }
   .gone { margin: 0; font-size: 16px; font-weight: 500; color: var(--text); }
   .stock { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 12px 0; border-block: var(--rule); margin-top: 4px; }
@@ -250,10 +260,10 @@ if (p && carCounts) {
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
   .lower { padding-top: 40px; display: flex; flex-direction: column; gap: 28px; }
   .ask { font-size: 15px; margin-top: 4px; }
-  .photoask { margin: 0 var(--gutter); font-size: 15px; }
-  @media (min-width: 900px) { .photoask { margin-inline: 0; } }
+  .photoask { font-size: 15px; }
+  .head :global(.pn-chip) { margin-top: 2px; }
   /* portrait tablet: the photo would fill the screen, so cap it and the name and buttons come up the page */
-  @media (min-width: 600px) and (max-width: 899px) { .media { max-width: 440px; margin-inline: 0; } .photonote { padding-inline: 0; } .photoask { margin-inline: 0; } }
+  @media (min-width: 600px) and (max-width: 899px) { .media { max-width: 440px; padding-top: 8px; } .photonote { padding-inline: 0; } }
   .related { padding-top: var(--section-gap); }
   /* the close: guides, reviews, shop facts, after everything about the part */
   .close { padding-top: var(--section-gap); }
@@ -261,12 +271,12 @@ if (p && carCounts) {
   @media (min-width: 900px) { .close-in { gap: 64px; } }
   .related .h2 { margin-bottom: 14px; }
   .scroller {
-    display: flex; gap: 12px; margin: 0; padding: 0 var(--gutter) 4px; list-style: none;
+    display: flex; gap: 12px; margin: 0; padding: 4px var(--gutter) 24px; list-style: none;
     overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
     scroll-padding-inline: var(--gutter);
   }
   .scroller::-webkit-scrollbar { display: none; }
-  .scroller li { flex: 0 0 172px; scroll-snap-align: start; min-width: 0; }
+  .scroller li { flex: 0 0 172px; display: grid; scroll-snap-align: start; min-width: 0; }
 
   @media (min-width: 900px) {
     .product { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 32px; }
@@ -279,7 +289,4 @@ if (p && carCounts) {
     /* Desktop: the related cards share the content width instead of running past the gutter. */
     .scroller li { flex: 1 1 0; min-width: 160px; max-width: 280px; }
   }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .maker { border-radius: var(--radius-btn); background: var(--surface-1); }
-  :global(html[data-theme='light']) .optlist li { border-radius: var(--radius); }
 </style>

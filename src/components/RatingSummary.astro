@@ -44,8 +44,10 @@ const star = 'M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4
   .rs-h { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin: 0 0 14px; }
   .rs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
   .rs-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; padding: 16px 14px;
-    border: 1px solid var(--line-strong); background: rgba(242, 240, 235, 0.02); color: var(--text); text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-out); }
+    border: 1px solid var(--card-edge); border-radius: var(--r-md); background: var(--card-bg); box-shadow: var(--card-shadow); color: var(--text); text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out); }
+  .rs-tile:active { scale: 0.98; }
+  .rs-tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .rs-src { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text-2); }
   .rs-g { flex: none; }
   .rs-jd { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: #ff6e00; color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
@@ -68,6 +70,5 @@ const star = 'M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4
     .rs-num { font-size: 52px; }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .rs-tile { border-color: var(--line); border-radius: var(--radius-card); background: var(--surface-1); box-shadow: var(--shadow-1); }
   @media (hover: hover) { :global(html[data-theme='light']) .rs-tile:hover { border-color: var(--accent); } }
 </style>

@@ -30,7 +30,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
 <ul class:list={['picks', size]} role="list" data-enter={size === 'lg' ? '' : undefined} aria-label={label}>
   {items.map((p) => (
     <li>
-      <a class:list={['pick', { all: p.all, 'has-img': !p.badge && !!(p.img || p.artSlug), 'has-badge': !!p.badge, 'no-badge': anyBadge && !p.badge }]} href={p.href}>
+      <a class:list={['pick', 'glass-card', 'glass-press', { all: p.all, 'has-img': !p.badge && !!(p.img || p.artSlug), 'has-badge': !!p.badge, 'no-badge': anyBadge && !p.badge }]} href={p.href}>
         {p.badge && (() => { const z = badgeSize(p.badge!, size === 'lg' ? 2.2 : 2.3); return (
           <span class="stage" style={`--bw:${z.w};--bh:${z.h}`}>
             <img class="badge" src={size === 'lg' ? p.badge!.src : p.badge!.srcSm} srcset={size === 'lg' ? `${p.badge!.srcSm} 1x, ${p.badge!.src} 2x` : undefined} alt="" width={p.badge!.w} height={p.badge!.h} loading="lazy" decoding="async" />
@@ -57,12 +57,11 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   .pick {
     position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     height: 100%; min-height: 104px; padding: 14px 14px 12px;
-    background: radial-gradient(90% 90% at 85% 100%, var(--surface-3) 0%, transparent 70%), var(--surface-1) var(--grad-panel);
-    border: 1px solid var(--line); color: var(--text); text-decoration: none; box-shadow: var(--shadow-1);
-    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+    color: var(--text); text-decoration: none;
   }
   .lg .pick:not(.has-img) { min-height: 92px; }
-  .pick.all { background: transparent; border-color: var(--line-strong); box-shadow: none; }
+  .pick.all { border-color: var(--line-strong); }
+  .pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .name { font-size: 18px; font-weight: 500; letter-spacing: -0.2px; line-height: 1.15; overflow-wrap: anywhere; padding-right: 22px; }
   .meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; line-height: 1.3; color: var(--text-muted); font-variant-numeric: var(--num); }
   .pick.has-img .meta { padding-right: 64px; }
@@ -71,7 +70,7 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
   .pick .art { width: 56px; height: 56px; }
   .pick img { position: absolute; right: 10px; bottom: 10px; width: 56px; height: 56px; object-fit: contain; pointer-events: none; }
   .pick :global(.go) { position: absolute; top: 14px; right: 12px; color: var(--text-muted); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
-  .sm .pick { min-height: 56px; flex-direction: row; align-items: center; padding: 8px 36px 8px 12px; background: var(--surface-1) var(--grad-panel); }
+  .sm .pick { min-height: 56px; flex-direction: row; align-items: center; padding: 8px 36px 8px 12px; --card-r: var(--r-sm); }
   .sm .name { font-size: 15px; padding-right: 0; }
   .sm .meta { margin-left: auto; font-size: 12px; }
   /* small phones: name above the count, and a make name is never broken in the middle of a word */
@@ -132,7 +131,6 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .pick .stage img.badge, .stage::after { transition: none; }
     .lg .pick:hover .stage img.badge { transform: none; }
   }
-  .pick:active { background: var(--surface-3); }
   /* small phones: the picture is smaller and the tile taller, so the name never runs under it and the count stays on one line */
   @media (max-width: 479.98px) {
     .lg .pick.has-img { min-height: 124px; }
@@ -170,7 +168,4 @@ const fmt = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'part' : 'p
     .picks.lg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .picks.sm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .pick { border-radius: var(--radius-card); }
-  :global(html[data-theme='light']) .pick.all { background: var(--surface-3); border-color: transparent; }
 </style>

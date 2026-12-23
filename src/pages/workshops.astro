@@ -9,10 +9,11 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageBand from '../components/catalogue/PageBand.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
+import AltNumbers from '../components/enquiry/AltNumbers.astro';
 import { sampleDrawing } from '../components/catalogue/lib';
 import { getData } from '../lib/data';
 import { routes } from '../lib/routes';
-import { telHref, displayPhone, altPhones } from '../lib/format';
+import { telHref, displayPhone } from '../lib/format';
 import { waHref } from '../lib/whatsapp';
 import { delivery, story } from '../content/shop';
 import { googleRating, justdial } from '../content/reviews';
@@ -22,7 +23,6 @@ const [settings, tree] = await Promise.all([data.getSettings(), data.getCategory
 const INTRO = `Hi ${settings.shop_name}`;
 const TAIL = 'Parts list for my workshop / my fleet:';
 const MESSAGE = `${INTRO}. ${TAIL}`;
-const alts = altPhones(settings);
 const audience = [
   { icon: 'list', title: 'Workshops and garages', text: 'The day\'s parts in one message. Order again on the same chat.' },
   { icon: 'car', title: 'Cab and taxi operators', text: 'Oils, filters, brakes, bulbs and batteries for the cars in your fleet.' },
@@ -54,31 +54,6 @@ const steps = [
     <a class="btn-primary go" href="#list"><span>Send your list</span><Icon name="arrow-down" size={18} /></a>
   </div>
 
-  <section class="wrap who" aria-labelledby="h-who">
-    <h2 id="h-who" class="eyebrow">Who it's for</h2>
-    <ul class="grid" role="list" data-enter>
-      {audience.map((a) => (
-        <li class="perk">
-          <span class="ic" aria-hidden="true"><Icon name={a.icon} size={22} stroke={1.8} /></span>
-          <h3>{a.title}</h3>
-          <p>{a.text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="wrap how" aria-labelledby="h-how">
-    <h2 id="h-how" class="t-section">How it works</h2>
-    <ol class="steps" role="list" data-enter>
-      {steps.map((s, i) => (
-        <li class="step">
-          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <div><h3>{s.title}</h3><p>{s.text}</p></div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
   <div class="wrap layout" id="list">
     <div class="intro">
       <h2 class="t-section">Send your list</h2>
@@ -98,12 +73,12 @@ const steps = [
             <a class="link-arrow" href={routes.categories}>All categories <Icon name="arrow-right" size={16} /></a>
           </div>
           <ul class="chips" role="list" data-stagger>
-            {tree.map((c) => <li><a href={routes.category(c.slug)}>{c.name}</a></li>)}
+            {tree.map((c) => <li><a class="glass-chip glass-press" href={routes.category(c.slug)}>{c.name}</a></li>)}
           </ul>
         </section>
       )}
     </div>
-    <form class="cta" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-intro={INTRO} data-tail={TAIL} data-message={MESSAGE}>
+    <form class="cta glass-card" data-enter novalidate data-workshop-form data-wa={settings.whatsapp} data-intro={INTRO} data-tail={TAIL} data-message={MESSAGE}>
       <div class="enq-wrap"><EnquiryFields prefix="ws" nameLabel="Your name or workshop" /></div>
       <p class="status" data-send-status role="status" aria-live="polite"></p>
       <a class="btn-wa send" href={waHref(settings.whatsapp, MESSAGE)} data-own-contact data-send data-tap="whatsapp" data-source="workshops" target="_blank" rel="noopener">
@@ -112,42 +87,72 @@ const steps = [
       <p class="or" aria-hidden="true"><span>Or call</span></p>
       <div class="calls">
         <a class="btn-call call" href={telHref(settings.phone)} data-tap="call" data-source="workshops"><Icon name="phone" size={16} stroke={1.8} />Call {displayPhone(settings.phone)}</a>
-        {alts.map((alt) => <a class="btn-call call" href={telHref(alt)} data-tap="call" data-source="workshops"><Icon name="phone" size={16} stroke={1.8} />Call {displayPhone(alt)}</a>)}
       </div>
+      <AltNumbers settings={settings} source="workshops" />
       <p class="t-label hrs">{settings.supply_note}.</p>
     </form>
   </div>
+
+  <section class="wrap who" aria-labelledby="h-who">
+    <h2 id="h-who" class="eyebrow">Who it's for</h2>
+    <ul class="grid" role="list" data-enter>
+      {audience.map((a) => (
+        <li class="perk glass-card">
+          <span class="ic" aria-hidden="true"><Icon name={a.icon} size={22} stroke={1.8} /></span>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap how" aria-labelledby="h-how">
+    <h2 id="h-how" class="t-section">How it works</h2>
+    <ol class="steps glass-card" role="list" data-enter>
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{s.title}</h3><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
   <script>import '../scripts/workshops-form';</script>
 </Base>
 <style>
   .cta-row { padding-top: 4px; }
+  /* phones: the form is right below the band, so the jump button would only repeat it */
+  @media (max-width: 899.98px) { .cta-row { display: none; } }
   .go { display: inline-flex; align-items: center; gap: 10px; }
 
   /* who it's for: the same lit panels as /order-service */
   .who { padding-top: 32px; }
   .who h2 { margin: 0 0 14px; }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .perk { background: var(--surface, var(--bg)); padding: 20px 18px; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
-  .ic { grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--accent); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.08), transparent 60%), var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 18px rgba(0,0,0,0.35); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .perk { padding: 18px 16px; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
+  .ic { grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--accent); background: var(--tint-lime); border: 1px solid var(--accent-line); }
   .perk h3 { margin: 2px 0 0; font-size: 17px; line-height: 1.25; color: var(--text); }
   .perk p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 
   .how { padding-top: 40px; }
-  .steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+  .steps { list-style: none; margin: 16px 0 0; padding: 0 16px; display: grid; gap: 0; }
+  .step:first-child { border-top: 0; }
   .step { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
   .n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); padding-top: 3px; }
   .step h3 { margin: 0; font-size: 18px; color: var(--text); }
   .step p { margin: 4px 0 0; color: var(--text-2); line-height: 1.5; }
 
-  .layout { display: flex; flex-direction: column; gap: 28px; padding-top: 40px; padding-bottom: 40px; scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
-  .intro { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .layout { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; padding-bottom: 8px; scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
+  .intro { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  /* phones: heading, one line, then the form; who we are and what we supply follow it */
+  @media (max-width: 899.98px) { .intro { display: contents; } .trust, .supply { order: 1; } }
   .intro h2 { margin: 0; }
   .trust { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: var(--rule); }
   .trust h3 { margin: 0; }
   .trust ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); line-height: 1.5; font-size: 15px; }
   .trust a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-input); text-underline-offset: 3px; }
   .reach { max-width: 60ch; line-height: var(--lh-body); margin: 0; color: var(--text-2); }
-  .cta { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 20px 16px; background: var(--lit), var(--surface-1) var(--grad-panel); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+  .cta { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 14px; }
   .enq-wrap { display: none; }
   :global(html.js) .enq-wrap { display: block; margin-bottom: 4px; }
   .cta :global(.enq) { border-top: 0; padding-top: 0; }
@@ -155,19 +160,17 @@ const steps = [
   .send[aria-busy='true'] { opacity: 0.85; pointer-events: none; }
   .status { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--text-2); }
   .status:empty { display: none; }
-  .or { display: flex; align-items: center; gap: 12px; margin: 2px 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .or { display: flex; align-items: center; gap: 12px; margin: 2px 0; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .calls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .calls .call { gap: 8px; font-size: 15px; min-width: 0; }
-  .calls .call:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .calls { display: grid; }
+  .calls .call { gap: 8px; font-size: 15px; min-width: 0; min-height: 52px; }
   .hrs { line-height: 1.45; margin: 0; text-align: center; }
   .supply { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: var(--rule); }
   .sup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .sup-head h3 { margin: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); text-decoration: none; font-size: 14px; color: var(--text); transition: border-color var(--dur-fast), color var(--dur-fast); }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-size: 14px; }
   @media (hover: hover) { .chips a:hover { border-color: var(--accent); color: var(--accent); } }
-  @media (max-width: 359.98px) { .calls { grid-template-columns: 1fr; } }
   @media (min-width: 640px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
   }
@@ -185,10 +188,4 @@ const steps = [
     .cta { position: sticky; top: calc(var(--header-h) + 24px); padding: 28px; }
   }
   @media (prefers-reduced-motion: reduce) { .go { transition: none; } }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .ic { color: var(--accent-fill); background: var(--text); box-shadow: 0 6px 14px -6px rgba(28, 26, 20, 0.4); }
-  :global(html[data-theme='light']) .perk { background: var(--surface-1); }
-  :global(html[data-theme='light']) .grid { border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-1); }
-  :global(html[data-theme='light']) .cta { border-radius: var(--radius-card); }
-  :global(html[data-theme='light']) .chips a { border-radius: var(--radius-btn); background: var(--surface-1); }
 </style>

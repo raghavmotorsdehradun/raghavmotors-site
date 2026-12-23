@@ -15,7 +15,7 @@ const { action, hidden = {}, clearHref, activeCount, ...spec } = Astro.props;
 ---
 <aside class="rail" aria-labelledby="rail-h">
   <slot name="top" />
-  <form method="get" action={action} data-filter-rail>
+  <form class="glass-card" method="get" action={action} data-filter-rail>
     {Object.entries(hidden).map(([k, v]) => v ? <input type="hidden" name={k} value={v} /> : null)}
     <div class="head">
       <h2 id="rail-h">Refine</h2>
@@ -36,10 +36,11 @@ const { action, hidden = {}, clearHref, activeCount, ...spec } = Astro.props;
       scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; padding-right: 8px;
     }
   }
+  form { padding: 14px 16px 16px; --card-r: var(--r-md); }
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 6px; }
   .head h2 { font-size: var(--t-sub); letter-spacing: var(--tr-sub); font-weight: 600; }
-  .clear { font-size: 14px; color: var(--text-2); text-underline-offset: 4px; }
-  .clear:hover { color: var(--accent); }
+  .clear { display: inline-flex; align-items: center; min-height: var(--target); font-size: 14px; color: var(--text-2); text-underline-offset: 4px; }
+  @media (hover: hover) { .clear:hover { color: var(--accent); } }
   .apply { width: 100%; justify-content: center; margin-top: 8px; cursor: pointer; }
   :global(html.js) .apply { display: none; }
 </style>

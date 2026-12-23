@@ -10,13 +10,15 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ContactLink from '../components/ContactLink.astro';
 import FormStep from '../components/enquiry/FormStep.astro';
+import AltNumbers from '../components/enquiry/AltNumbers.astro';
+import JumpFigure from '../components/figures/JumpFigure.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import ModelField from '../components/enquiry/ModelField.astro';
 import { withEnquiry } from '../components/enquiry/message';
 import { FUEL_TYPES, fuelOf, jumpMessage, MAPS_LINK } from '../components/jump/message';
 import { jumpStart } from '../content/shop';
 import { getData } from '../lib/data';
-import { altPhones, displayPhone } from '../lib/format';
+import { displayPhone } from '../lib/format';
 import { routes } from '../lib/routes';
 import { waHref } from '../lib/whatsapp';
 import { jumpStartSchema } from '../components/seo/schema';
@@ -41,7 +43,6 @@ const f = {
 const name = get('name', 60);
 const message = withEnquiry(jumpMessage(f), { name });
 const sendHref = waHref(settings.whatsapp, message);
-const alts = altPhones(settings);
 const batteryOpen = Boolean(f.batteryBrand || f.batteryAge);
 const submitted = sp.has('make') || sp.has('area') || sp.has('model');
 const FUEL_ICON = { Petrol: 'pump', Diesel: 'drop', CNG: 'cylinder', Hybrid: 'leaf', EV: 'plug' } as const;
@@ -74,8 +75,11 @@ const faqs: FaqItem[] = [
         <div class="fact"><dt class="sr-only">{x.label}</dt><dd><Icon name={x.icon} size={15} stroke={1.8} class="fi" />{x.value}</dd></div>
       ))}
     </dl>
-    {/* Stranded at night, one hand free: the call is on the first screen, before the form (the page has no bottom bar). */}
-    <ContactLink channel="call" source="jump_start" phone={settings.phone} class="top-call" />
+    {/* Stranded at night, one hand free: Call and WhatsApp are on the first screen, before the form (the page has no bottom bar). */}
+    <div class="top-actions">
+      <ContactLink channel="call" source="jump_start" phone={settings.phone} />
+      <ContactLink channel="whatsapp" source="jump_start" whatsapp={settings.whatsapp} text={message} />
+    </div>
   </div>
 
   <div class="wrap">
@@ -89,6 +93,22 @@ const faqs: FaqItem[] = [
     >
       <div class="steps">
         <FormStep n={1} title="Your car and location" id="st-car">
+          <div class="field">
+            <label class="field-label" for="area">Area or landmark</label>
+            <div class="area-row">
+              <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="off" autocapitalize="words" aria-describedby="loc-status" />
+              <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)} aria-label="Use my location">
+                <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
+              </button>
+            </div>
+            <input type="hidden" name="loc" value={f.loc} />
+            <p class="loc-added js-only" data-loc-added tabindex="-1" hidden={!f.loc}>
+              <span class="loc-main"><Icon name="check" size={16} stroke={2} class="ok" /><strong>Location added</strong><button type="button" class="remove" data-loc-remove>Remove</button></span>
+              <span class="loc-line mono" data-loc-line>{f.loc}</span>
+            </p>
+            <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
+          </div>
+
           <div class="pair">
             <div class="field">
               <label class="field-label" for="make">Car make</label>
@@ -109,22 +129,6 @@ const faqs: FaqItem[] = [
               ))}
             </div>
           </fieldset>
-          <div class="field">
-            <label class="field-label" for="area">Area or landmark</label>
-            <div class="area-row">
-              <input id="area" name="area" class="input" value={f.area} placeholder="e.g. near Clock Tower" autocomplete="off" autocapitalize="words" aria-describedby="loc-status" />
-              <button type="button" class="btn-ghost locate js-only" data-locate hidden={Boolean(f.loc)} aria-label="Use my location">
-                <Icon name="locate" size={20} stroke={1.8} /><span>Use my location</span>
-              </button>
-            </div>
-            <input type="hidden" name="loc" value={f.loc} />
-            <p class="loc-added js-only" data-loc-added tabindex="-1" hidden={!f.loc}>
-              <span class="loc-main"><Icon name="check" size={16} stroke={2} class="ok" /><strong>Location added</strong><button type="button" class="remove" data-loc-remove>Remove</button></span>
-              <span class="loc-line mono" data-loc-line>{f.loc}</span>
-            </p>
-            <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
-          </div>
-
           <details class="battery" open={batteryOpen}>
             <summary><span>Battery details <span class="opt">(optional)</span></span><Icon name="chevron-down" size={18} class="chev" /></summary>
             <div class="pair">
@@ -155,12 +159,13 @@ const faqs: FaqItem[] = [
           <div class="or" aria-hidden="true"><span>or call</span></div>
           <div class="call-list" aria-label="Or call">
             <ContactLink channel="call" source="jump_start" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-            {alts.map((alt) => <ContactLink channel="call" source="jump_start" phone={alt} label={`Call ${displayPhone(alt)}`} />)}
           </div>
+          <AltNumbers settings={settings} source="jump_start" />
         </FormStep>
       </div>
     </form>
   </div>
+  <div class="wrap fig"><JumpFigure /></div>
   <Faq items={faqs} split="1.15fr 1fr" />
   <div class="wrap"><GuideLinks slugs={['how-to-jump-start-car', 'car-wont-start']} shopLink="/jump-start" n={2} /></div>
   <script>import '../scripts/jump-start';</script>
@@ -172,15 +177,15 @@ const faqs: FaqItem[] = [
      lit chips (panel gradient, soft shadow, lime icon). */
   .head { padding-block: 20px 0; display: flex; flex-direction: column; gap: 14px; }
   .head h1 { margin: 0; }
-  /* phones and tablets only: the desktop header already shows the number and the form fits one screen */
-  @media (min-width: 900px) { .head :global(.top-call) { display: none; } }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-  .fact dd {
-    margin: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px;
-    font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap;
-    background: var(--grad-raised); border: 1px solid rgba(212, 245, 66, 0.22); border-radius: 999px;
-    box-shadow: var(--shadow-1);
-  }
+  .top-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .top-actions :global(a) { min-height: 56px; padding-inline: 6px; }
+  /* 320 to 359: the columns size to their text, as the bottom bar does, so both still fit side by side */
+  @media (max-width: 359.98px) { .top-actions { grid-template-columns: auto minmax(0, 1fr); gap: 4px; } .top-actions :global(a) { font-size: 14px; gap: 5px; padding-inline: 8px; } }
+  /* phones and tablets only: the desktop header already shows both and the form fits one screen */
+  @media (min-width: 900px) { .top-actions { display: none; } }
+  .fig { display: flex; justify-content: center; padding-top: 4px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+  .fact dd { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
   .fact :global(.fi) { color: var(--accent); flex-shrink: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -196,7 +201,7 @@ const faqs: FaqItem[] = [
   .fuel legend { padding: 0; }
   /* Fuel: one joined segmented control (like a gear selector). Each option has an icon and its name;
      the chosen one fills lime with dark text, so the pick is unmistakable at a glance. */
-  .seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line-input); background: var(--surface-2) var(--grad-raised); box-shadow: var(--sheen), 0 2px 4px rgba(0, 0, 0, 0.35); }
+  .seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-input); background: var(--surface-2) var(--grad-raised); box-shadow: var(--sheen), 0 2px 4px rgba(0, 0, 0, 0.35); }
   .seg-opt { position: relative; min-width: 0; }
   .seg-opt + .seg-opt { border-left: 1px solid var(--line-input); }
   .seg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -211,22 +216,24 @@ const faqs: FaqItem[] = [
   .seg-opt input:checked + span { background: var(--accent-fill); box-shadow: 0 8px 22px -12px rgba(212, 245, 66, 0.5); }
   .seg-opt input:checked + span .seg-t, .seg-opt input:checked + span :global(.seg-ic) { color: var(--accent-ink); opacity: 1; }
   .seg-opt input:checked + span .seg-t { font-weight: 600; }
-  .seg-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; position: relative; z-index: 1; }
+  .seg-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; position: relative; z-index: 1; }
   @media (min-width: 560px) {
     .seg-opt > span { flex-direction: row; gap: 8px; min-height: 56px; font-size: 15px; }
   }
 
   .area-row { display: flex; gap: 8px; }
   .area-row .input { flex: 1 1 auto; min-width: 0; }
+  /* phones: the location button is full width and says what it does */
+  @media (max-width: 559.98px) { .area-row { flex-direction: column; } .locate { min-height: 52px; width: 100%; } }
   .locate { flex: 0 0 auto; justify-content: center; gap: 8px; padding-inline: 14px; font-size: 15px; white-space: nowrap; }
   .locate[hidden], .loc-added[hidden] { display: none; }
   .locate[aria-busy='true'] { color: var(--text-2); }
-  .loc-added { margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--accent-line); }
+  .loc-added { margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--accent-line); border-radius: var(--radius); }
   .loc-added:focus { outline: none; }
   .loc-added:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .loc-main { display: flex; align-items: center; gap: 8px; min-height: 28px; }
   .loc-main :global(.ok) { color: var(--accent); flex-shrink: 0; }
-  .remove { margin-left: auto; min-height: 40px; padding: 0 4px; background: none; border: 0; color: var(--text); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  .remove { margin-left: auto; min-height: 44px; padding: 0 4px; background: none; border: 0; color: var(--text); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
   .loc-line { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; line-height: 1.4; }
   .status { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
   .status:empty { display: none; }
@@ -265,21 +272,14 @@ const faqs: FaqItem[] = [
   :global(html.js) .js-only { display: flex; }
   :global(html.js) .js-only[hidden] { display: none; }
 
-  .or { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+  .or { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
   .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .call-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  /* three numbers (6 Dec 2026): the odd last button takes the full row */
-  .call-list > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+  .call-list { display: grid; }
   .call-list :global(.btn-call) { min-height: 52px; font-size: 15px; padding-inline: 8px; }
-  @media (max-width: 359px) { .call-list { grid-template-columns: 1fr; } }
 
-  @media (max-width: 480px) {
-    .locate span { display: none; }
-    .locate { width: 52px; padding: 0; }
-  }
   @media (min-width: 900px) {
     .head { padding-block: 36px 0; }
-    .fact dd { font-size: 15px; min-height: 40px; padding: 0 16px 0 14px; }
+    .fact dd { font-size: 15px; }
     .form {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 20px; align-items: start; padding-block: 24px 64px;
@@ -287,6 +287,6 @@ const faqs: FaqItem[] = [
     .side { position: sticky; top: calc(var(--header-h) + 24px); }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .seg { border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 2px rgba(28, 26, 20, 0.06); }
+  :global(html[data-theme='light']) .seg { box-shadow: 0 1px 2px rgba(28, 26, 20, 0.06); }
   :global(html[data-theme='light']) .seg-opt input:checked + span { box-shadow: none; }
 </style>

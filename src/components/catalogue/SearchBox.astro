@@ -6,7 +6,7 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
 ---
 <form class="sb" role="search" method="get" action="/search">
   <label for={id}>Search by part name, part number or car</label>
-  <div class="field">
+  <div class="field glass-card">
     <input
       id={id} name="q" type="search" value={q} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
       role="combobox" aria-expanded="false" aria-controls={`${id}-list`} aria-autocomplete="list" data-search-input
@@ -22,18 +22,19 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
 <style>
   .sb { position: relative; }
   label { display: block; font-size: var(--t-label); color: var(--text-muted); margin-bottom: 4px; }
-  .field { position: relative; display: flex; align-items: center; border-bottom: 1.5px solid var(--text); transition: border-color var(--dur-fast); }
-  .field:focus-within { border-color: var(--accent); }
+  .field { position: relative; display: flex; align-items: center; padding: 0 4px 0 18px; --card-r: var(--r-lg); }
+  .field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
   input {
-    flex: 1; min-width: 0; height: 64px; border: 0; background: transparent; border-radius: 0; padding: 0; color: var(--text);
-    font-size: 22px; letter-spacing: -0.3px; font-weight: 500; outline: none; appearance: none; -webkit-appearance: none;
+    flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; border-radius: 0; padding: 0; color: var(--text);
+    font-size: 20px; letter-spacing: -0.3px; font-weight: 500; outline: none; appearance: none; -webkit-appearance: none;
   }
   input::placeholder { color: var(--text-muted); opacity: 1; font-weight: 400; font-size: 17px; letter-spacing: -0.1px; }
   input::-webkit-search-cancel-button { display: none; }
-  button { width: var(--target); height: 64px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text); margin-right: -10px; }
+  button { width: var(--target); height: 48px; border: 0; border-radius: var(--r-pill); background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text); cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .list {
-    position: absolute; z-index: 30; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none;
-    background: var(--surface-2); border: 1px solid var(--line-strong); border-top: 0; max-height: 60vh; overflow-y: auto; box-shadow: var(--shadow-pop);
+    position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 0; list-style: none;
+    background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-md); max-height: 60vh; overflow-y: auto; box-shadow: var(--shadow-pop);
   }
   .list :global(li) { border-bottom: var(--rule); }
   .list :global(li:last-child) { border-bottom: 0; }
@@ -44,5 +45,5 @@ const { q = '', model = null, autofocus = false, id = 'q' } = Astro.props;
   .list :global(.sg-meta) { font-family: var(--font-mono); font-variant-numeric: var(--num); font-size: 12px; color: var(--text-muted); }
   .list :global(.sg-all) { font-size: 15px; font-weight: 500; }
   @media (hover: hover) { .list :global(li:hover) { background: var(--surface-3); } .list :global(a:hover) { color: var(--text); } }
-  @media (min-width: 768px) { input { font-size: 34px; letter-spacing: -0.5px; height: 84px; } input::placeholder { font-size: 22px; } button { height: 84px; } }
+  @media (min-width: 768px) { input { font-size: 30px; letter-spacing: -0.5px; height: 72px; } input::placeholder { font-size: 22px; } button { height: 64px; } }
 </style>

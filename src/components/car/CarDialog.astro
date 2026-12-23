@@ -6,7 +6,7 @@
  */
 import Icon from '../Icon.astro';
 ---
-<dialog class="cardlg" aria-labelledby="cardlg-h" data-car-dialog>
+<dialog class="cardlg glass-sheet" aria-labelledby="cardlg-h" data-car-dialog>
   <form method="dialog" class="form" data-car-form>
     <header class="head">
       <h2 id="cardlg-h">My car</h2>
@@ -57,8 +57,8 @@ import Icon from '../Icon.astro';
 </script>
 <style>
   .cardlg {
-    margin: auto 0 0; padding: 0; border: 0; border-top: 1px solid var(--line-strong);
-    width: 100%; max-width: none; background: var(--surface-2) var(--grad-raised); color: var(--text); box-shadow: var(--shadow-pop);
+    margin: auto 0 0; padding: 0; border-radius: var(--r-xl) var(--r-xl) 0 0;
+    width: 100%; max-width: none; color: var(--text);
   }
   .cardlg::backdrop { background: rgba(0, 0, 0, 0.72); }
   .cardlg[open] { animation: cd-up 360ms var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both; }
@@ -70,23 +70,24 @@ import Icon from '../Icon.astro';
   @keyframes cd-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes cd-fade-out { from { opacity: 1; } to { opacity: 0; } }
   .form { display: flex; flex-direction: column; }
-  .head { display: flex; align-items: center; padding: 0 4px 0 20px; min-height: 60px; border-bottom: var(--rule); }
+  .head { display: flex; align-items: center; padding: 0 12px 0 20px; min-height: 64px; border-bottom: 1px solid var(--glass-edge); }
   .head h2 { font-size: var(--t-h3); font-weight: 500; letter-spacing: var(--tr-h3); margin-right: auto; }
-  .x { width: var(--target); height: var(--target); display: flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--text); cursor: pointer; }
+  .x { width: var(--target); height: var(--target); display: flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: var(--r-pill); color: var(--text); cursor: pointer; }
+  .x:focus-visible { outline-offset: -2px; }
   .body { padding: 20px; display: grid; gap: 16px; }
   .field { display: flex; flex-direction: column; min-width: 0; }
   .err { margin: 0; color: var(--text-2); font-size: var(--t-small); }
   .err[hidden], .remove[hidden] { display: none; }
-  .foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: var(--rule); display: grid; gap: 4px; }
+  .foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--glass-edge); display: grid; gap: 4px; }
   .save {
-    width: 100%; min-height: var(--btn-h); border: 0; background: var(--accent-fill); color: var(--accent-ink);
+    width: 100%; min-height: var(--btn-h); border: 0; background: var(--accent-fill); color: var(--accent-ink); border-radius: var(--r-pill);
     font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;
   }
   .save:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   .remove { min-height: var(--target); background: none; border: 0; color: var(--text-2); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   @media (hover: hover) { .remove:hover, .x:hover { color: var(--accent); } }
   @media (min-width: 768px) {
-    .cardlg { margin: 0 0 0 auto; width: 420px; height: 100dvh; max-height: none; border-top: 0; border-left: 1px solid var(--line-strong); }
+    .cardlg { margin: 8px 8px 8px auto; width: 420px; height: calc(100dvh - 16px); max-height: none; border-radius: var(--r-xl); }
     .cardlg[open] { animation-name: cd-in; }
     .cardlg.is-closing { animation-name: cd-out; }
     @keyframes cd-in { from { transform: translateX(100%); } to { transform: none; } }
@@ -97,7 +98,4 @@ import Icon from '../Icon.astro';
     .foot { padding-inline: 28px; }
   }
   @media (prefers-reduced-motion: reduce) { .cardlg[open], .cardlg[open]::backdrop, .cardlg.is-closing { animation: none; } }
-  /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .save { border-radius: var(--radius-btn); }
-  @media (max-width: 767px) { :global(html[data-theme='light']) .cardlg { border-radius: 20px 20px 0 0; } }
 </style>

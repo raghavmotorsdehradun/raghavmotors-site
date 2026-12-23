@@ -87,7 +87,7 @@ const spec = {
   sizes: { label: 'Pack size', selected: sizes, options: facets.sizes.map((x) => ({ value: x.value, label: x.value, count: x.count })) },
 };
 const active = [
-  ...(car ? [{ label: `Fits ${carName(car)}`, href: href({ model: null }), active: true }] : []),
+  ...(car ? [{ label: `Fits ${carName(car)}`, href: href({ model: null }), active: true, car: true }] : []),
   ...(cat ? [{ label: cat.name, href: href({ category: null }), active: true }] : []),
   ...picked.map((b) => ({ label: b.name, href: href({ brand: keep.brand.filter((x) => x !== b.slug) }), active: true })),
   ...sizes.map((v) => ({ label: v, href: href({ size: sizes.filter((x) => x !== v) }), active: true })),
@@ -108,7 +108,7 @@ const jumpAsk = /\b(jump|jumpstart|booster|dead|discharged?|not start\w*|won'?t 
 const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, typed: true }) : undefined;
 ---
 <Base settings={settings} title={title} description="Search car parts at Raghav Motors, Dehradun, by part name, part number or car." noindex barText={barText}>
-  <section class="wrap top">
+  <section class:list={['wrap top', { asked: hasQuery }]}>
     <h1 class="sr-only">{q ? `Results for ${q}` : 'Search parts'}</h1>
     <SearchBox q={q} model={carKey} autofocus={!q && !filtered} />
   </section>
@@ -126,6 +126,7 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
       heading={noResults ? (q ? `No parts found for “${q}”` : 'No parts match those filters') : heading}
       count={noResults ? null : countText}
       active={active}
+      noBar={noResults && !filtered}
     >
       {jumpAsk && (
         <a class="row-link jump" href={routes.jumpStart}><span>Car won't start? Jump start help, 24x7 across Dehradun</span><Icon name="arrow-right" size={18} class="arrow" /></a>
@@ -173,8 +174,10 @@ const barText = q ? contextMessage({ what: q, car: car ? carName(car) : null, ty
 </Base>
 <style>
   .top { padding-top: 24px; padding-bottom: 16px; }
+  .top.asked { padding-top: 10px; padding-bottom: 8px; }
   .none { display: flex; flex-direction: column; gap: 24px; }
   .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 560px; }
+  @media (max-width: 419.98px) { .ask { grid-template-columns: minmax(0, 1fr); } }
   .ask :global(a) { min-height: 54px; }
   .tips { margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 15px; line-height: 1.5; display: grid; gap: 4px; }
   .tips a { color: var(--text); }

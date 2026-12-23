@@ -60,7 +60,7 @@ const description = list.length
   {groups.length > 0 && (
     <nav class="wrap jump" aria-label="Brands by part">
       <ul role="list">
-        {groups.map((g) => <li><a href={`#${anchor(g.cat.slug)}`}>{g.cat.name}<span>{g.brands.length}</span></a></li>)}
+        {groups.map((g) => <li><a class="glass-chip glass-press" href={`#${anchor(g.cat.slug)}`}>{g.cat.name}<span>{g.brands.length}</span></a></li>)}
       </ul>
     </nav>
   )}
@@ -85,7 +85,7 @@ const description = list.length
                   const live = copy === 0 && first;
                   return (
                     <li aria-hidden={live || copy === 1 ? undefined : 'true'}>
-                      <a class="tile" href={href} tabindex={live ? undefined : -1}>
+                      <a class="tile glass-card glass-press" href={href} tabindex={live ? undefined : -1}>
                         <span class="stage" aria-hidden="true">
                           {logo
                             ? <>
@@ -115,7 +115,7 @@ const description = list.length
   {az.length > 0 && (
     <section class="wrap az" aria-labelledby="h-az">
       <h2 id="h-az" class="t-sub">All brands, A to Z</h2>
-      <ul role="list">
+      <ul class="glass-card" role="list">
         {az.map(({ brand, count }) => <li><a href={routes.brand(brand.slug)}><span>{brand.name}</span><span class="n">{fmt(count)}</span></a></li>)}
       </ul>
     </section>
@@ -128,22 +128,21 @@ const description = list.length
 <style>
   /* jump row: the part groups, scrolls sideways on phones */
   .jump { padding-top: 16px; }
-  .jump ul { margin: 0; padding: 0 0 4px; list-style: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .jump ul { margin: 0; padding: 0 0 8px; list-style: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
   .jump ul::-webkit-scrollbar { display: none; }
   .jump a {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; white-space: nowrap;
-    border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text); text-decoration: none; font-size: 14px;
-    transition: border-color var(--dur-fast), color var(--dur-fast);
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; white-space: nowrap;
+    text-decoration: none; font-size: 14px;
   }
   .jump a span { font-size: 12px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .jump a:hover, .jump a:focus-visible { border-color: var(--accent); color: var(--accent); }
   .none { padding: 24px 0; color: var(--text-muted); }
 
   .group { padding-top: 22px; scroll-margin-top: 80px; }
-  .ghead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: var(--rule); }
-  .gname { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.2px; line-height: 1.2; }
-  .gn { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--text-muted); font-variant-numeric: var(--num); white-space: nowrap; }
-  .gall { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13px; color: var(--text-2); text-decoration: none; transition: color var(--dur-fast); }
+  .ghead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: var(--rule); }
+  .gname { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-width: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.2px; line-height: 1.2; }
+  .gn { font-size: 12px; font-weight: 500; color: var(--text-muted); font-variant-numeric: var(--num); white-space: nowrap; }
+  .gall { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 13px; color: var(--text-2); text-decoration: none; transition: color var(--dur-fast); }
   .gall:hover, .gall:focus-visible { color: var(--accent); }
 
   /* one row per group: a moving ticker (the list twice, sliding exactly one list) or a still tile */
@@ -161,9 +160,7 @@ const description = list.length
 
   .tile {
     position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
-    background: var(--surface-1) var(--grad-panel); border: 1px solid var(--line);
-    color: var(--text); text-decoration: none;
-    transition: border-color var(--dur) var(--ease-out);
+    color: var(--text); text-decoration: none; --card-r: var(--r-md);
   }
   .tile::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
@@ -197,7 +194,7 @@ const description = list.length
 
   .az { padding-top: 40px; }
   .az h2 { margin: 0 0 12px; }
-  .az ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; border-top: var(--rule); }
+  .az ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; padding: 4px 14px; }
   .az a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; border-bottom: var(--rule); color: var(--text); text-decoration: none; font-size: 15px; }
   .az .n { font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
   .az a:hover, .az a:focus-visible { color: var(--accent); }
@@ -230,7 +227,6 @@ const description = list.length
     .az ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  :global(html[data-theme='light']) .tile { border-radius: var(--radius-card); overflow: hidden; }
   :global(html[data-theme='light']) .stage { background: radial-gradient(70% 80% at 50% 25%, #ffffff, transparent 70%), linear-gradient(180deg, #f7f6f2 0%, var(--stage) 100%); }
   :global(html[data-theme='light']) .stage img { filter: drop-shadow(0 6px 8px rgba(28, 26, 20, 0.16)); }
   :global(html[data-theme='light']) .word { text-shadow: none; }
