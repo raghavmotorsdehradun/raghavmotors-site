@@ -59,7 +59,7 @@ const others: ServiceTile[] = [
 ].slice(0, 4);
 const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
 ---
-<Base settings={settings} title={c.title} description={description} path={here}
+<Base settings={settings} barText={wa} title={c.title} description={description} path={here}
   jsonLd={[
     breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Services', path: routes.services }, { name: entry.name, path: here }]),
     serviceSchema(entry.name, c.slug, `${entry.text} At the shop on Rajpur Road, Dehradun.`),

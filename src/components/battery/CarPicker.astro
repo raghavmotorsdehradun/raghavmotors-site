@@ -1,9 +1,8 @@
 ---
 /**
  * "Your car" step of /car-battery: ONE native select, the car models grouped by make, and a GET form to
- * /cars/go?car=<make>/<model>&category=<battery category slug>. It works without JavaScript and needs
- * none: the list is in the HTML (grouped, so a phone shows its own picker). The visitor lands on the
- * model page filtered to the battery category. Bare form: no helper lines.
+ * /cars/go?car=<make>/<model>&category=<battery category slug>. It works without JavaScript: the list is in the HTML (grouped, so a phone shows its own picker). The visitor lands on the
+ * model page filtered to the battery category. A car the visitor saved earlier is already chosen. Bare form: no helper lines.
  */
 import Icon from '../Icon.astro';
 import type { MakeWithModels } from '../../lib/data/types';
@@ -30,3 +29,14 @@ const groups = makes.filter((m) => m.models.length > 0);
   .picker { display: flex; flex-direction: column; gap: 14px; }
   .go { width: 100%; justify-content: center; min-height: 54px; }
 </style>
+<script>
+  import { getCar } from '../../scripts/car-context';
+  const sel = document.querySelector<HTMLSelectElement>('.picker select[name="car"]');
+  const fill = () => {
+    const c = getCar();
+    const v = c?.modelSlug ? `${c.makeSlug}/${c.modelSlug}` : '';
+    if (sel && v && [...sel.options].some((o) => o.value === v)) sel.value = v;
+  };
+  fill();
+  document.addEventListener('rm:car', fill);
+</script>

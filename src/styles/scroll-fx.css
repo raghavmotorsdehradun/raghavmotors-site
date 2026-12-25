@@ -43,7 +43,7 @@
      playing (that is already the entrance), so the morph target is never clipped. */
   .js .gallery[data-img-reveal='load'] .track { animation: fx-unveil var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) backwards; }
   .js .gallery[data-img-reveal='load'] .slide:first-child img { animation: fx-zoom var(--dur-slow, 900ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) backwards; }
-  :root:active-view-transition .gallery[data-img-reveal='load'] :is(.track, .slide:first-child img) { animation: none; }
+  .js.arrived .gallery[data-img-reveal='load'] :is(.track, .slide:first-child img) { animation: none; }
 
   /* ---- listing grids: tiles that start below the fold rise in by column ---- */
   .js .fx-t:not(.fx-in) { opacity: 0; transform: translate3d(0, 18px, 0); }
@@ -66,5 +66,3 @@
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fx-echo { display: block; } }
 
-/* ---- count-up numbers ---- */
-[data-count] { font-variant-numeric: tabular-nums; display: inline-block; }

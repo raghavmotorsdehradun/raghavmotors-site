@@ -260,6 +260,7 @@ if (p && carCounts) {
   .h2 { font-weight: 500; font-size: var(--t-sub); letter-spacing: var(--tr-sub); line-height: 1.2; margin-bottom: 12px; }
   .lower { padding-top: 40px; display: flex; flex-direction: column; gap: 28px; }
   .ask { font-size: 15px; margin-top: 4px; }
+  @media (max-width: 420px) { .ask { min-height: 56px; } } /* two lines or one: a saved car changes the words, not the page */
   .photoask { font-size: 15px; }
   .head :global(.pn-chip) { margin-top: 2px; }
   /* portrait tablet: the photo would fill the screen, so cap it and the name and buttons come up the page */

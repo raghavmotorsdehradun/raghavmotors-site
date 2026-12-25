@@ -67,7 +67,7 @@ if (pick.length) {
           setTimeout(() => { el.style.transitionDelay = ''; }, 900);
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
+      { rootMargin: '0px 0px 12% 0px', threshold: 0 },
     );
     const KIDS = 'li.bin, a.card, a.row, [data-stagger] > *';
     for (const el of pick) {
@@ -75,7 +75,7 @@ if (pick.length) {
       el.querySelectorAll<HTMLElement>(KIDS).forEach((k) => {
         if (k.parentElement?.closest(KIDS)) return; // only the outermost item moves
         k.classList.add('rv-kid');
-        k.style.setProperty('--si', String(Math.min(i++, 8)));
+        k.style.setProperty('--si', String(Math.min(i++, 4)));
       });
       el.classList.add('rv');
       io.observe(el);

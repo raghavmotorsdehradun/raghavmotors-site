@@ -3,7 +3,7 @@
  * "Your car" pill + Filter button (MockCategory). Server-rendered from the URL only (pages are
  * edge-cached and never vary on the visitor):
  *   - ?model= present: "My car: Swift" (tap to change, my-car.ts) and a close icon that removes it
- *   - otherwise "Add your car" (opens the car picker); car-pill.ts turns it into "Only for my
+ *   - otherwise "Add your car" (opens the car picker); car-pill.ts turns it into "Show only
  *     Swift" when a car is remembered. Without JS both open the filter sheet (#filters).
  */
 import Icon from '../Icon.astro';
@@ -57,9 +57,9 @@ const { carShort, car, clearHref, activeCount } = Astro.props;
   }
   .pill:focus-visible, .filter:focus-visible, .pill-x:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
   .pill .txt { display: flex; gap: 0.3em; min-width: 0; overflow: hidden; white-space: nowrap; }
-  /* the words give way to the car, never the other way round: "Only for my Swift" always names the model */
+  /* the words give way to the car, never the other way round: "Show only Swift" always names the model */
   .pill .txt b, .pill .txt :global(b) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  /* "Only for my" (built by car-pill.ts, hence :global) shrinks first, so a 320px phone still shows "Only for… Omni" */
+  /* "Show only" (built by car-pill.ts, hence :global) shrinks first, so a 320px phone still shows "Show o… Omni" */
   .pill .txt :global(.w) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .pill .txt :global(.w + b) { flex: 0 0 auto; max-width: 100%; }
   .pill b { font-weight: 600; }

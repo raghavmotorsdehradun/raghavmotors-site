@@ -84,7 +84,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                   <span class="st-base">{stars.map(() => <svg width="22" height="22"><use href="#grv-star" /></svg>)}</span>
                   <span class="st-fill">{stars.map(() => <svg width="22" height="22"><use href="#grv-star" /></svg>)}</span>
                 </span>
-                <span class="grv-count"><span data-count={sc.n}>{sc.n}</span>{sc.unit}</span>
+                <span class="grv-count">{sc.n}{sc.unit}</span>
               </span>
             </span>
             <span class="grv-links">

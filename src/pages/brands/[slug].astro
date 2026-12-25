@@ -70,7 +70,7 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands', href: r
 const waText = `Hi Raghav Motors, I'm looking for ${brand.name}${chosen ? ' ' + chosen.name.toLowerCase() : ''}.\nMy car (make, model, year):`;
 const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
 ---
-<Base settings={settings} title={title} description={desc} noindex={extra} path={canonical}
+<Base settings={settings} barText={waText} title={title} description={desc} noindex={extra} path={canonical}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: routes.brands }, { name: brand.name, path: here }])]}>
   <PageBand title={brand.name} crumbs={crumbs} text={intro} short />
   <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>

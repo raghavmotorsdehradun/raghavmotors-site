@@ -157,3 +157,6 @@ html:root .ag-footer {
 /* weak phones (class set before first paint by components/ThemeHead.astro) */
 html:root.glass-lite { --glass-bg: var(--glass-solid); --glass-bg-strong: var(--glass-solid); }
 html:root.glass-lite :is(.glass, .glass-sheet) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* no blue flash on tap: every control has its own pressed state */
+html:root { -webkit-tap-highlight-color: transparent; }

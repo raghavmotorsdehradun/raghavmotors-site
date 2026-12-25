@@ -77,7 +77,7 @@ const words: Record<string, { name: string; quote: string }[]> = {
 };
 const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make, model, year):`;
 ---
-<Base settings={settings} title={title} description={description} path={here}
+<Base settings={settings} barText={wa} title={title} description={description} path={here}
   jsonLd={[
     breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Delivery', path: routes.delivery }, { name: town.name, path: here }]),
     faqPage(faqs),

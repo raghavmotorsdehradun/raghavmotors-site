@@ -11,4 +11,4 @@ The shared product listing frame used by category, search and shop-by-car pages:
 
 ## Gotchas and rules
 - `FilterSpec` type lives in the filter components; keep field names equal to what `catalogue/lib.ts` `resolveFilters` reads.
-- `Listing.astro` shows a "Pick your car" prompt (`.carask`, a `[data-car-change]` button) above the results on phones and tablets (under 1000px; on desktop the MyCar strip asks instead) when the list has over 50 parts and no `?model=` (garv, 7 Dec 2026). With a car remembered but not applied, the MyCar strip / car pill still offer "Only for my <model>".
+- `Listing.astro` shows a "Pick your car" prompt (`.carask`, a `[data-car-change]` button) above the results on phones and tablets (under 1000px; on desktop the MyCar strip asks instead) when the list has over 50 parts and no `?model=` (garv, 7 Dec 2026). With a car remembered but not applied, the MyCar strip / car pill still offer "Show only <model>".

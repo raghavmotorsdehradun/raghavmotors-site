@@ -39,10 +39,10 @@ Saira type, lime accent. Read CLAUDE.md and the design skill
 - Mobile: rework the title + image area (same issues).
 
 ## Marketing: send readers to the shop (do this in the same pass)
-- Inline "Shop this part" product cards inside articles: after the first or second section, show
+- (Cut 25 Dec 2026: the cards were picked by word match and often unrelated. "Parts for this job" stays.) Inline "Shop this part" product cards inside articles: after the first or second section, show
   2 to 4 real products from the article's shopCategories (getData() products in that category,
   with photo, name, brand, "View part" linking to /part/<slug>), plus "See all <category>".
-- A slim sticky bottom bar on phones on article pages: "Need this part? Ask on WhatsApp" + Call.
+- A slim sticky bottom bar on phones on article pages: "Ask us on WhatsApp" + Call.
 - Contextual links: shopLink pointers styled as a clear banner (e.g. Jump start, Car service).
 - Guides home: a band promoting the shop (shop by car / categories) without overpowering.
 - No prices, never "counter", never imply parts are sourced from anyone.

@@ -494,6 +494,3 @@ html[data-theme='light'] .ag-showmore { background: var(--surface-1); border-rad
 html[data-theme='light'] .ag-prose blockquote { border-radius: var(--radius); }
 /* category photos: styles/cat-photo.css is not loaded on the guides, so round them here */
 html[data-theme='light'] .ag .cphoto { border-radius: var(--radius); overflow: hidden; }
-@media (max-width: 767px) {
-  html[data-theme='light'] .ag-cta-bar { background: rgba(255, 255, 255, 0.97); border-top-color: var(--line); box-shadow: 0 -12px 28px -16px rgba(28, 26, 20, 0.3); }
-}

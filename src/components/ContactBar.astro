@@ -21,7 +21,7 @@ interface Props {
 }
 const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.props;
 ---
-<nav class="contact-bar" aria-label="Contact the shop">
+<nav class:list={['contact-bar', { 'is-start': waLabel === PRICE_LABEL }]} aria-label="Contact the shop">
   <span class="cb-glass glass" aria-hidden="true"></span>
   <ContactLink channel="whatsapp" source="sticky_bar" whatsapp={settings.whatsapp} text={text} productId={productId} label={waLabel} />
   <ContactLink channel="call" source="sticky_bar" phone={settings.phone} productId={productId} />
@@ -56,6 +56,12 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
   @media (prefers-reduced-motion: reduce) {
     .contact-bar, .contact-bar.is-tucked { transition: none; }
   }
+  /* product pages open with their own button on screen: the bar waits for the script to say so instead of flashing
+     (without the script it simply arrives after 2.5 s) */
+  @media (min-height: 481px) {
+    :global(html.js) .contact-bar.is-start { animation: bar-hold 2.5s step-end; }
+  }
+  @keyframes bar-hold { from { visibility: hidden; transform: translateY(calc(100% + 16px)); } to { visibility: visible; transform: none; } }
   @media (min-width: 1024px) {
     .contact-bar { display: none; }
   }
@@ -83,7 +89,8 @@ const { settings, text = GENERAL_MESSAGE, productId = null, waLabel } = Astro.pr
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) e.intersectionRatio >= 0.99 ? seen.add(e.target) : seen.delete(e.target);
       bar.classList.toggle('is-tucked', seen.size > 0);
+      bar.classList.remove('is-start');
     }, { rootMargin: `-${top}px 0px -${area}px 0px`, threshold: [0, 0.99, 1] });
     own.forEach((el) => io.observe(el));
-  }
+  } else bar?.classList.remove('is-start');
 </script>
