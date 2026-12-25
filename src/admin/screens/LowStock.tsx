@@ -8,8 +8,6 @@ import { PageHead, errText, useTitle } from './common';
 const lowList = (cat: AdminCatalogue): AdminProduct[] =>
   cat.products.filter(isLow).sort((a, b) => (a.qty ?? 0) - (b.qty ?? 0) || a.name.localeCompare(b.name));
 
-export const lowStockCount = (cat: AdminCatalogue): number => cat.products.reduce((n, p) => n + (isLow(p) ? 1 : 0), 0);
-
 export function LowStockScreen() {
   useTitle('Running low');
   const { catalogue: cat, store, reload, toast } = useAdmin();

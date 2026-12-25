@@ -1,45 +1,30 @@
-import { useEffect, useState } from 'preact/hooks';
-import { reviewsFrom } from '../../lib/review-counts';
-import { useAdmin } from '../ctx';
 import { rememberedTheme } from '../theme';
 import { Icon, type IconName } from '../ui';
 import { PageHead, siteHref, useTitle } from './common';
 
-interface Item { href: string; label: string; hint: string; icon: IconName; ext?: boolean }
+interface Item { href: string; label: string; hint?: string; icon: IconName; ext?: boolean }
 
-/** Everything that has no tab of its own, grouped by what it is about. Most used first. */
+/** Everything that has no tab and no place on Home, grouped by what it is about. The least used go last. */
 export function MoreScreen({ email, onSignOut }: { email: string; onSignOut: () => void }) {
   useTitle('More');
-  const { store } = useAdmin();
-  const [counts, setCounts] = useState('Google and Justdial numbers');
-  useEffect(() => {
-    let live = true;
-    store.settings.getReviewCounts().then((c) => {
-      const r = reviewsFrom(c ?? {});
-      if (live) setCounts(`Google ${r.googleRating.count}, Justdial ${r.justdial.count}`);
-    }, () => {});
-    return () => { live = false; };
-  }, [store]);
 
   const groups: { id: string; title: string; items: Item[] }[] = [
     { id: 'website', title: 'Website', items: [
-      { href: '#/reviews', label: 'Review counts', hint: counts, icon: 'edit' },
       { href: '#/look', label: 'Website look', hint: rememberedTheme() === 'light' ? 'Light' : 'Dark', icon: 'eye' },
-      { href: siteHref('/'), label: 'View website', hint: 'Opens the public site', icon: 'site', ext: true },
+      { href: siteHref('/'), label: 'View website', icon: 'site', ext: true },
     ] },
     { id: 'stock', title: 'Products', items: [
-      { href: '#/photos', label: 'Photo queue', hint: 'Take photos for products that have none', icon: 'camera' },
-      { href: '#/low', label: 'Running low', hint: 'Counted parts that need restocking', icon: 'low' },
-      { href: '#/categories', label: 'Categories', hint: 'Add, rename, hide and reorder', icon: 'grid' },
-      { href: '#/deleted', label: 'Recently deleted', hint: 'Bring back a product within 30 days', icon: 'bin' },
+      { href: '#/categories', label: 'Categories', icon: 'grid' },
+      { href: '#/photos', label: 'Photo queue', icon: 'camera' },
+      { href: '#/deleted', label: 'Recently deleted', icon: 'bin' },
+      { href: '#/low', label: 'Running low', icon: 'low' },
     ] },
     { id: 'customers', title: 'Customers', items: [
-      { href: '#/asked', label: 'Most asked', hint: 'What customers ask about most', icon: 'trend' },
-      { href: '#/sources', label: 'Where enquiries come from', hint: 'Which pages and buttons bring WhatsApp and calls', icon: 'pin' },
-      { href: '#/replies', label: 'Saved replies', hint: 'Ready WhatsApp messages for leads', icon: 'reply' },
+      { href: '#/asked', label: 'Most asked', icon: 'trend' },
+      { href: '#/replies', label: 'Saved replies', icon: 'reply' },
     ] },
     { id: 'account', title: 'Records and account', items: [
-      { href: '#/history', label: 'History', hint: 'Everything that was changed', icon: 'clock' },
+      { href: '#/history', label: 'History', icon: 'clock' },
     ] },
   ];
   return (
@@ -53,7 +38,7 @@ export function MoreScreen({ email, onSignOut }: { email: string; onSignOut: () 
               <li>
                 <a href={i.href} target={i.ext ? '_blank' : undefined} rel={i.ext ? 'noopener' : undefined}>
                   <Icon name={i.icon} size={22} />
-                  <span><strong>{i.label}</strong><small>{i.hint}</small></span>
+                  <span><strong>{i.label}</strong>{i.hint && <small>{i.hint}</small>}</span>
                   <Icon name="chevron" size={18} />
                 </a>
               </li>
