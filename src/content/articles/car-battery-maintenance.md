@@ -15,6 +15,7 @@ hero:
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_battery.jpg"
 tags: ["battery terminals", "battery corrosion", "battery charging", "car storage"]
 shopCategories: ["car-batteries", "gadgets-tools"]
+shopLink: "/car-battery"
 related: ["car-battery-life-signs", "what-drains-car-battery", "choose-car-battery", "how-to-jump-start-car"]
 faq:
   - q: "What is the white powder on my battery terminals?"

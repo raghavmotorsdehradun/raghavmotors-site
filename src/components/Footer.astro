@@ -41,12 +41,12 @@ const addr = shortAddress(s);
 const cut = addr.search(/,\s*(opp|opposite|near)\b/i);
 const addrMain = cut > 0 ? addr.slice(0, cut) : addr;
 const addrRest = cut > 0 ? addr.slice(cut).replace(/^,\s*/, '') : '';
-// Accessories and batteries: link their real categories when they exist (found as the home page does)
+// Accessories and batteries: link their real categories when they exist (found as the home page does); batteries go to the battery finder
 const flat: CategoryRow[] = (await getData().getCategoryTree()).flatMap((c) => [c, ...c.children]);
 const extra = [/accessor/, /batter/]
   .map((re) => flat.find((c) => re.test(c.slug)))
   .filter(Boolean)
-  .map((c) => ({ href: routes.category(c!.slug), label: c!.name }));
+  .map((c) => (/batter/.test(c!.slug) ? { href: routes.carBattery, label: 'Car batteries' } : { href: routes.category(c!.slug), label: c!.name }));
 const shop: { href: string; label: string; bolt?: boolean }[] = [
   { href: routes.categories, label: 'All categories' },
   { href: routes.cars, label: 'Shop by car' },

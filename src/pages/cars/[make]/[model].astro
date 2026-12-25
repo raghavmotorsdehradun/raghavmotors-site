@@ -123,7 +123,6 @@ const itemList = categoryOnly && page === 1 && items.length > 0 ? {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: `${chosen!.name} for ${car}`,
-  numberOfItems: total,
   itemListElement: items.slice(0, 12).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(routes.product(p.slug)), name: p.name })),
 } : null;
 const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
@@ -131,7 +130,7 @@ const barText = contextMessage({ what: chosen ? chosen.name : 'a part', car });
 <Base settings={settings} title={title} noindex={noindex} path={canonical} description={description} barText={barText}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Shop by car', path: routes.cars }, { name: make.name, path: routes.make(make.slug) }, { name: model.name, path: here }, ...(categoryOnly ? [{ name: chosen!.name, path: catHere }] : [])]), ...(itemList ? [itemList] : [])]}>
   <div data-set-car={setCar} hidden></div>
-  <PageBand title={chosen ? `${chosen.name} for ${car}` : car} text={chosen ? intro : null} short noCrumbs badge={chosen ? null : makeBadge(make.slug)} crumbs={crumbs} />
+  <PageBand title={chosen ? `${chosen.name} for ${car}` : car} text={chosen ? intro : noParts ? null : 'Spare parts at the shop on Rajpur Road, Dehradun.'} short noCrumbs badge={chosen ? null : makeBadge(make.slug)} crumbs={crumbs} />
   <Steps label="Shop by car steps" steps={[
     { label: 'Make', value: make.name, href: routes.cars },
     { label: 'Model', value: model.name, href: routes.make(make.slug) },

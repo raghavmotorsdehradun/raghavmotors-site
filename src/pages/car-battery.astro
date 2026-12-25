@@ -13,6 +13,7 @@ import AskPanel from '../components/services/AskPanel.astro';
 import ServicePhoto from '../components/services/ServicePhoto.astro';
 import ResultGrid from '../components/listing/ResultGrid.astro';
 import Faq from '../components/seo/Faq.astro';
+import GuideLinks from '../components/articles/GuideLinks.astro';
 import CarPicker from '../components/battery/CarPicker.astro';
 import JumpFigure from '../components/figures/JumpFigure.astro';
 import BatteryLeftFigure from '../components/figures/BatteryLeftFigure.astro';
@@ -129,6 +130,7 @@ const facts = [
   </section>
 
   <Faq items={copy.faqs} split="1.15fr 1fr" />
+  <div class="wrap"><GuideLinks shopLink={routes.carBattery} /></div>
 </Base>
 <style>
   .bp-page {

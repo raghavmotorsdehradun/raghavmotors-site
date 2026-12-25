@@ -150,8 +150,12 @@ const ld = [breadcrumbSchema([
   ...(parent ? [{ name: parent.name, path: routes.category(parent.slug) }] : []),
   { name: category.name, path: here },
 ])];
+// A category with a single type (Batteries > Car Batteries) shows the same parts on both addresses:
+// the top category is the one search engines should keep (same rule in lib/seo/sitemap.ts).
+const only = children.length === 1 ? children[0]! : null;
+const canon = only ? routes.category(top.slug) : here;
 // Intro and FAQ (src/content/seo-copy.ts): only on the plain, unfiltered first page.
-const copy = !filtered && page === 1 ? categoryCopy[category.slug] : undefined;
+const copy = !filtered && page === 1 ? categoryCopy[category.slug] ?? (only ? categoryCopy[only.slug] : undefined) : undefined;
 if (copy) ld.push(faqPage(copy.faqs));
 // Description: the written intro where there is one; otherwise the part type with its best-stocked brands, so no two category pages share a description.
 const topBrands = facets.brands.slice(0, 3).flatMap((f) => { const b = brandById.get(f.id); return b ? [b.name] : []; });
@@ -163,7 +167,7 @@ const desc = (page > 1 ? `Page ${page}. ` : '') + (copy
 const barText = contextMessage({ what: category.name, car: car ? carName(car) : null });
 ---
 <Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered} barText={barText}
-  path={page > 1 && !filtered ? withQuery(here, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(here, { all: isTop ? allFlag : null })}>
+  path={page > 1 && !filtered ? withQuery(canon, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(canon, { all: isTop ? allFlag : null })}>
   <PageBand title={category.name} crumbs={crumbs} art={art} short={!picker} />
   <Steps label="Category steps" steps={steps} />
   {picker ? (

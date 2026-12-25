@@ -15,6 +15,7 @@ hero:
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Interior_of_a_car_showing_a_ceiling_light_and_a_rearview_mirror_in_low_light_conditions.jpg"
 tags: ["battery drain", "parasitic draw", "flat battery", "dash cam"]
 shopCategories: ["car-batteries", "relays-switches-fuses"]
+shopLink: "/car-battery"
 related: ["car-battery-life-signs", "car-battery-maintenance", "alternator-problems", "how-to-jump-start-car"]
 faq:
   - q: "How much current should a parked car draw?"

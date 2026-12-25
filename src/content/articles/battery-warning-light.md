@@ -15,6 +15,7 @@ hero:
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Warning_lights_on_a_vehicle%27s_dashboard_glow_brightly,_indicating_possible_engine_problems._The_display_shows_the_time_as_1806_on_September_4,_2020,_creating_urgency.jpg"
 tags: ["battery light", "charging system", "alternator belt", "warning light"]
 shopCategories: ["car-batteries", "fan-drive-belts"]
+shopLink: "/car-battery"
 related: ["alternator-problems", "car-battery-life-signs", "dashboard-warning-lights", "how-to-jump-start-car"]
 faq:
   - q: "Why is my battery light on while driving?"

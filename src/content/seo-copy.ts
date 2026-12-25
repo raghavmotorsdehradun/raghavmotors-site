@@ -17,8 +17,21 @@ export interface CategoryCopy { intro: string; faqs: Faq[] }
  * do not get "for cars" again; a few names get the wording people actually search for.
  */
 const TITLE_WORDS: Record<string, string> = {
-  // the brands named here are the ones the battery category copy names (Amaron, Exide, Bosch)
-  'batteries': 'Amaron, Exide and Bosch car batteries',
+  // only the brands the catalogue has batteries of (25 Dec 2026: no Bosch battery is listed)
+  'batteries': 'Amaron and Exide car batteries',
+  'brakes': 'Car brake parts',
+  'clutch': 'Car clutch parts',
+  'lighting': 'Car lights and bulbs',
+  'ignition': 'Car ignition parts',
+  'electricals': 'Car electrical parts',
+  'suspension-steering': 'Car suspension and steering parts',
+  'cooling-ac': 'Car AC and cooling parts',
+  'mounts': 'Engine and strut mounts for cars',
+  'bushes': 'Suspension bushes for cars',
+  'struts': 'Car suspension struts',
+  'belts-pulleys': 'Fan belts and drive belts',
+  'wipers': 'Car wiper blades',
+  'mirrors': 'Car side mirrors',
   'car-care': 'Car care products',
   'cleaners-polish': 'Car polish and cleaners',
   'other-accessories': 'More car accessories',
@@ -38,6 +51,12 @@ export function categoryTitle(name: string, slug: string): string {
   const words = TITLE_WORDS[slug];
   if (words) return `${words} in Dehradun`;
   return /^car\b/i.test(name) ? `${name} in Dehradun` : `${name} for cars in Dehradun`;
+}
+
+/** The same words after a brand's name: "Bosch" + "brake parts", "Mobil" + "engine oil and fluids". */
+export function brandRangeWords(name: string, slug: string): string {
+  if (/batter/.test(slug)) return 'car batteries';
+  return (TITLE_WORDS[slug] ?? name).replace(/^(?:More |Other )?car (?=\S)/i, '').replace(/ for cars$/, '').replace(/&/g, 'and').replace(/\b[A-Z](?=[a-z])/g, (c) => c.toLowerCase());
 }
 
 const list = (xs: readonly string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : (xs[0] ?? ''));
@@ -181,7 +200,7 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   'belts-pulleys': {
-    intro: 'Fan and drive belts and timing belts for cars in Dehradun, from Optibelt. Match the belt number to your engine, or ask us.',
+    intro: 'Fan and drive belts for cars in Dehradun, from Optibelt. Match the belt number to your engine, or ask us.',
     faqs: [
       fits('belt', ' Match the belt number to your engine.'),
       genuine('belts'),

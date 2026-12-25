@@ -36,7 +36,8 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
     case 'categories': {
       const tree = await data.getCategoryTree();
       const lastmod = lastmodFor(); // lists of catalogue parts: they change when the catalogue does
-      return tree.flatMap((c) => [{ path: routes.category(c.slug), lastmod }, ...c.children.map((k) => ({ path: routes.category(k.slug), lastmod }))]);
+      // a single type repeats its category exactly: the type page points here with its canonical, so it stays out
+      return tree.flatMap((c) => [{ path: routes.category(c.slug), lastmod }, ...(c.children.length > 1 ? c.children : []).map((k) => ({ path: routes.category(k.slug), lastmod }))]);
     }
     case 'cars': {
       const [makes, counts, tree, perModel] = await Promise.all([data.getMakes(), data.getCarPartCounts(), data.getCategoryTree(), data.getModelCategoryCounts?.() ?? Promise.resolve(null)]);

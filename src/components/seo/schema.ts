@@ -206,7 +206,6 @@ export function brandListSchema(name: string, path: string, brands: { name: stri
     url: absoluteUrl(path),
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: brands.length,
       itemListElement: brands.map((b, i) => ({
         '@type': 'ListItem',
         position: i + 1,

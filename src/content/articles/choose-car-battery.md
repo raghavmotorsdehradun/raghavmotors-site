@@ -15,7 +15,7 @@ hero:
   sourceUrl: "https://www.flickr.com/photos/98545783@N00/2198064975"
 tags: ["car battery", "Ah rating", "CCA", "AGM", "EFB"]
 shopCategories: ["car-batteries"]
-shopLink: "/services/battery-replacement"
+shopLink: "/car-battery"
 related: ["car-battery-life-signs", "car-battery-maintenance", "what-drains-car-battery", "alternator-problems"]
 faq:
   - q: "Can I fit a battery with a higher Ah rating than the original?"

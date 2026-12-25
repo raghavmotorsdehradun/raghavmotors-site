@@ -38,7 +38,7 @@ const flat = tree.flatMap((t) => [t, ...t.children]);
 const cats = c.categories.map((re) => flat.find((x) => re.test(x.slug))).filter((x): x is NonNullable<typeof x> => !!x);
 const brandLinks = c.brands.map((s) => brands.find((b) => b.slug === s)).filter((b): b is NonNullable<typeof b> => !!b);
 const faqs = faqsFor(c, { hours: settings.hours_text, address, phones });
-const description = clip(`${c.lead} ${settings.hours_text}. Call or WhatsApp ${displayPhone(settings.phone)}.`);
+const description = clip(`${c.lead} Raghav Motors, Rajpur Road${/Dehradun/.test(c.lead) ? '' : ', Dehradun'}. ${settings.hours_text}. Call or WhatsApp ${displayPhone(settings.phone)}.`);
 const parts = [
   ...cats.map((x) => ({ href: routes.category(x.slug), label: x.name })),
   ...brandLinks.map((b) => ({ href: routes.brand(b.slug), label: `${b.name} batteries` })),

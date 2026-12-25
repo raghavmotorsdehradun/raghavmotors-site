@@ -3,9 +3,10 @@
  * type (subcategory), key spec ("55 Ah", "20W-50"), side or pack options, part number, the cars it is
  * listed for. No prices, nothing about where parts come from. The H1 stays the clean product name.
  *
- * Titles: the name leads. A part number goes after the name (it tells same-name parts apart); a part
- * with none gets its first car, or its options' numbers, or a spec the name lacks. The layout adds
- * " | Raghav Motors" when the result is short enough.
+ * Titles: the name leads, then the main car when there is room ("Bosch Front Brake Discs for Hyundai Creta,
+ * F 002 H26 014-8F8"), because people search by car. The part number goes last (it tells same-name parts
+ * apart); a part with none gets its first car, or its options' numbers, or a spec the name lacks. Belts use the
+ * number the way people type it (6PK1750). The layout adds " | Raghav Motors" when the result is short enough.
  * Descriptions: one real sentence group, at most 158 characters (what search shows): what it is, brand,
  * key spec, cars, then the call to action. Optional bits drop in a fixed order when space runs out, so
  * the ending always stays.
@@ -15,6 +16,8 @@ import { GENERAL_FIT, carFullName, fitSummary } from '../format';
 import { specRows } from '../specs';
 
 const MAX_DESC = 158;
+const MAX_TITLE = 65;
+const MAX_CARS = 12;
 const has = (hay: string, needle: string) => hay.toLowerCase().includes(needle.toLowerCase());
 /** Same, ignoring spaces: "40 Ah" is in "Battery 40Ah". */
 const hasLoose = (hay: string, needle: string) => has(hay.replace(/\s+/g, ''), needle.replace(/\s+/g, ''));
@@ -24,7 +27,27 @@ export function optionPartNumbers(p: ProductDetail): string[] {
   return !p.partNumber ? [...new Set((p.options?.values ?? []).map((v) => v.partNumber).filter((x): x is string => !!x))].slice(0, 2) : [];
 }
 
+/** "for Hyundai Creta": the first listed car whose title still fits; the comma keeps it apart from the number. */
+function titleWithCar(p: ProductDetail, name: string): string | null {
+  if (!p.partNumber || p.isUniversal || has(name, ' for ') || has(name, p.partNumber)) return null;
+  const f = p.fitments.find((x) => x.model);
+  if (!f?.model || has(name, f.model)) return null;
+  // a bulb or wiper listed for a long row of cars is not "for" the first of them
+  if (new Set(p.fitments.map((x) => `${x.make} ${x.model}`)).size > MAX_CARS) return null;
+  const car = carFullName(f.make, f.model);
+  const [part, ...rest] = name.split(/, /); // "Gabriel Rear Brake Pads for Audi Q3, With shim, AM-BP363277R"
+  return [car, car.replace(/^Maruti Suzuki /, 'Maruti ')].map((c) => [`${part} for ${c}`, ...rest, p.partNumber].join(', ')).find((t) => t.length <= MAX_TITLE) ?? null;
+}
+
+/** "Optibelt Ribbed Belt, 6 ribs, 1750 mm" + "6 PK 1750" -> "Optibelt 6PK1750 ribbed belt, 6 ribs, 1750 mm". */
+function beltTitle(p: ProductDetail): string | null {
+  const m = /^(.+?) Ribbed Belt(,.*)?$/i.exec(p.name);
+  return m && p.partNumber && /^\d+ ?PK ?\d+$/i.test(p.partNumber) ? `${m[1]} ${p.partNumber.replace(/\s+/g, '')} ribbed belt${m[2] ?? ''}` : null;
+}
+
 export function productTitle(p: ProductDetail, shopName: string): string {
+  const belt = beltTitle(p);
+  if (belt) return belt;
   const optionPns = optionPartNumbers(p);
   const firstCar = !p.partNumber && !p.isUniversal ? p.fitments.find((f) => f.model) : undefined;
   let core: string;
@@ -39,7 +62,8 @@ export function productTitle(p: ProductDetail, shopName: string): string {
     }
   }
   // A short title that lacks the brand gets it in front (titles stay under about 65 characters with the shop name).
-  return p.brand && !has(p.name, p.brand) && p.brand.length + core.length < 46 ? `${p.brand} ${core}` : core;
+  const branded = p.brand && !has(p.name, p.brand) && p.brand.length + core.length < 46;
+  return titleWithCar(p, branded ? `${p.brand} ${p.name}` : p.name) ?? (branded ? `${p.brand} ${core}` : core);
 }
 
 export interface ProductMeta {

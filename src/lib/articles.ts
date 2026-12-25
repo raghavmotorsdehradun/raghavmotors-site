@@ -29,6 +29,7 @@ export const SHOP_LINK_LABEL: Record<string, string> = {
   '/services/car-service': 'Car service at the shop',
   '/services/denting-painting': 'Denting and painting',
   '/services/battery-replacement': 'Battery replacement',
+  '/car-battery': 'Find a battery for your car',
   '/services/roadside-help': 'Roadside help',
   '/request': "Can't find your part? Ask us",
   '/delivery': 'Delivery areas',
