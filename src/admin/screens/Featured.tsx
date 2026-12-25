@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useAdmin } from '../ctx';
-import type { AdminProduct } from '../store/types';
+import type { AdminCatalogue, AdminProduct } from '../store/types';
 import { Icon, Sheet, StatusChip, Thumb, plural } from '../ui';
 import { moveTo } from '../lib';
 import { PageHead, errText, useTitle } from './common';
@@ -10,16 +10,25 @@ import BESTSELLERS from '../../lib/data/bestsellers.json';
 /** The home page shows at most this many (index.astro getBestsellers(12)). */
 const SHOWN = 12;
 
+/** The saved list; with nothing saved, the list the home page shows now (bestsellers.json). */
+function currentIds(cat: AdminCatalogue): string[] {
+  if (cat.featured.length) return cat.featured;
+  const bySlug = new Map(cat.products.map((p) => [p.slug, p]));
+  return BESTSELLERS.slugs.map((s) => bySlug.get(s)).filter((p): p is AdminProduct => !!p && p.status === 'published').slice(0, SHOWN).map((p) => p.id);
+}
+
+/** How many of them the home page row shows. */
+export function shownCount(cat: AdminCatalogue): number {
+  const live = new Set(cat.products.filter((p) => p.status === 'published').map((p) => p.id));
+  return Math.min(SHOWN, currentIds(cat).filter((id) => live.has(id)).length);
+}
+
 export function FeaturedScreen() {
   useTitle('Bestsellers');
   const { catalogue: cat, store, reload, toast } = useAdmin();
-  // Nothing saved yet: start from the list the home page shows now (bestsellers.json), so the shop edits that.
+  // Nothing saved yet: the shop edits the list the home page shows now.
   const isDefault = cat.featured.length === 0;
-  const saved = useMemo(() => {
-    if (!isDefault) return cat.featured;
-    const bySlug = new Map(cat.products.map((p) => [p.slug, p]));
-    return BESTSELLERS.slugs.map((s) => bySlug.get(s)).filter((p): p is AdminProduct => !!p && p.status === 'published').slice(0, SHOWN).map((p) => p.id);
-  }, [cat.featured, cat.products, isDefault]);
+  const saved = useMemo(() => currentIds(cat), [cat.featured, cat.products]);
   const [ids, setIds] = useState<string[]>(saved);
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);

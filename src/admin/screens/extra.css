@@ -1,24 +1,15 @@
 /* Follow-ups, saved replies, Most asked and the photo queue. Tokens only (src/styles/tokens.css). */
 
-/* ---------- follow-up tag + Home card ---------- */
+/* ---------- follow-up tag ---------- */
 .fu-tag { display: inline-block; flex: none; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 2px 7px; border: 1px solid var(--line-input); color: var(--text-2); white-space: nowrap; }
 .fu-tag.is-today { border-color: var(--accent); color: var(--accent); }
 .fu-tag.is-late { border-color: var(--danger); color: var(--danger); }
-.fu-card { margin-bottom: 8px; }
-body.a-app .fu-list { list-style: none; margin: 0; padding: 0 16px; border-top: 1px solid var(--line); }
-.fu-row { display: flex; align-items: center; border-bottom: 1px solid var(--line); min-height: 64px; }
-.fu-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 8px 8px 8px 0; color: var(--text); text-decoration: none; align-self: stretch; justify-content: center; }
-.fu-main:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.fu-l1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.fu-nm { font-size: 16px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fu-l2 { font-size: 14px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ld-l2 .fu-tag, .ld-ask .fu-tag { margin-right: 6px; }
 .ld-fu-line { display: flex; margin-top: 2px; }
 .ld-quick { grid-column: 1 / -1; display: flex; }
 .ld-quick button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text-2); font-size: 14px; }
 .ld-quick button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); font-weight: 600; background: var(--tint-lime); }
 @media (min-width: 900px) {
-  body.a-app .fu-list { padding: 0; }
   .ld-quick { grid-column: auto; }
   .ld-table .fu-tag { margin-right: 6px; padding: 1px 6px; }
 }
