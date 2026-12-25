@@ -138,6 +138,11 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       (function (d, w) {
         var c = d.documentElement.classList;
         c.add('js');
+        /* Home intro (Hero.astro): the car drives in once per visit (browser tab). Coming back to the home
+           page in the same visit shows the finished drawing and the words at once. */
+        if (location.pathname === '/') try {
+          if (sessionStorage.getItem('rm-intro')) c.add('intro-done'); else sessionStorage.setItem('rm-intro', '1');
+        } catch (e) { /* storage blocked: the intro plays */ }
         var q = function () {};
         if (!('CSSViewTransitionRule' in w)) {
           // No cross-document View Transitions: a short rise-in on same-site arrivals instead.

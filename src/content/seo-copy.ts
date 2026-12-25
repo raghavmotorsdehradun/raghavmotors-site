@@ -9,7 +9,16 @@
 import { delivery, rangeLine, services, jumpStart } from './shop';
 
 export interface Faq { q: string; a: string }
-export interface CategoryCopy { intro: string; faqs: Faq[] }
+export interface CategoryCopy {
+  intro: string;
+  faqs: Faq[];
+  /** One line under the page name. Takes the place of the intro at the foot (which stays the search description). */
+  lead?: string;
+  /** Other categories people look for on this page (slugs; one that is hidden or gone is left out). */
+  more?: readonly string[];
+  /** Real reviews (exact fragments) and Instagram jobs, as on the service pages. */
+  proof?: { quotes: readonly { name: string; quote: string }[]; jobs?: readonly string[] };
+}
 
 /**
  * Search title for a category page (without the shop name), in the words people type:
@@ -48,6 +57,8 @@ const TITLE_WORDS: Record<string, string> = {
   'other-parts': 'Other car parts',
 };
 export function categoryTitle(name: string, slug: string): string {
+  // people search for the shop itself: "car accessories shop dehradun" (Search Console, Dec 2026)
+  if (slug === 'car-accessories') return 'Car accessories shop in Dehradun';
   const words = TITLE_WORDS[slug];
   if (words) return `${words} in Dehradun`;
   return /^car\b/i.test(name) ? `${name} in Dehradun` : `${name} for cars in Dehradun`;
@@ -61,7 +72,6 @@ export function brandRangeWords(name: string, slug: string): string {
 
 const list = (xs: readonly string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : (xs[0] ?? ''));
 const batteryService = services.find((s) => s.name === 'Battery change and replacement')!;
-const accessories = services.find((s) => s.name === 'Accessories and car care products')!;
 
 /** "Yes, we deliver in Dehradun. We also send parts to ... Other places on request." Built from shop.ts. */
 const deliverAnswer = `Yes, we deliver in ${delivery.local}. We also send parts to ${list(delivery.groups.map((g) => `${g.phrase} (${list(g.places)})`))}. ${delivery.otherText}`;
@@ -100,9 +110,19 @@ export const categoryCopy: Record<string, CategoryCopy> = {
     ],
   },
   'car-accessories': {
-    intro: 'Car accessories in Dehradun: floor mats, car covers, gadgets and more, from Galio, Uno Minda and other brands. Visit the shop on Rajpur Road or ask on WhatsApp.',
+    lead: 'Floor mats, car covers, LED bulbs and music systems at our shop on Rajpur Road, Dehradun.',
+    intro: 'Car accessories shop on Rajpur Road, Dehradun: floor mats, car covers, LED bulbs, music systems and car care. Open 10 AM to 8 PM, all 7 days.',
+    more: ['music-systems', 'led-bulbs', 'horns', 'wiper-blades', 'cleaners-polish', 'air-fresheners'],
+    proof: {
+      quotes: [
+        { name: 'shivansh thapli', quote: 'Would recommend this shop if you wanna get the best accessories at the best price range.' },
+        { name: 'vaibhav panwar', quote: "I had LED lights installed on my car by Raghav Motors and I'm extremely satisfied." },
+        { name: 'Siddharth Grover', quote: 'Nice shop with full accessories, the guy is polite and humble' },
+      ],
+      jobs: ['DdqFoR5hD76', 'DakNzi5S0nM'],
+    },
     faqs: [
-      { q: 'What car accessories do you sell?', a: `${accessories.text} Browse the list on this page, or ask us if you cannot see what you need.` },
+      { q: 'What car accessories do you sell?', a: 'Floor mats, car covers, neck cushions, door guards, rain visors, horns, LED bulbs, music systems and car care products. Ask us if you cannot see what you need.' },
       { q: 'Which accessories fit my car?', a: `Choose your car on the site to see what is listed for it. ${ask}` },
       deliver('car accessories'),
       hours,
