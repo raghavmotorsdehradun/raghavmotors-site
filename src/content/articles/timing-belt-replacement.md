@@ -45,8 +45,6 @@ There is a part inside your engine that you cannot see and that gives no real wa
 
 The belt or chain links the crankshaft to the camshaft, so the valves open and close at exactly the right moment as the pistons move. It is a precise job, and a few teeth of slip can upset the whole engine.
 
-This guide explains how to tell which one your car has, when each should be replaced, what happens if one fails and what the work involves.
-
 ## What is the difference between a timing belt and a timing chain?
 
 | | Timing belt | Timing chain |
@@ -168,5 +166,3 @@ If you are buying a used car, ask for proof of the last timing belt change in km
 - Keep up regular oil changes if your car has a chain, since oil lubricates it
 - Fix coolant or oil leaks near the belt, because they damage rubber
 - Keep records in the service book
-
-If you are in Dehradun, we can look up the belt kit and part number for your car with you.

@@ -15,6 +15,7 @@ hero:
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Interior_of_a_car_showing_a_ceiling_light_and_a_rearview_mirror_in_low_light_conditions.jpg"
 tags: ["battery drain", "parasitic draw", "flat battery", "dash cam"]
 shopCategories: ["car-batteries", "relays-switches-fuses"]
+shopLink: "/car-battery"
 related: ["car-battery-life-signs", "car-battery-maintenance", "alternator-problems", "how-to-jump-start-car"]
 faq:
   - q: "How much current should a parked car draw?"
@@ -47,8 +48,6 @@ sources:
 You park the car in the evening and it starts perfectly. Next morning there is only a click, and you are sure nothing was left on. A battery that goes flat overnight either cannot hold its charge, or something is quietly pulling current while the car sleeps.
 
 Even with the key out, a modern car is never fully off. The alarm, central locking receiver, clock and radio memory take a small trickle. That is normal. A drain is when something takes far more than that trickle.
-
-This guide explains what a normal draw looks like, the usual causes of a drain, how to test for one safely, and when to call an auto electrician.
 
 ## How much current should a parked car draw?
 
@@ -111,7 +110,7 @@ Yes, as long as the car starts, because the alternator recharges the battery whe
 - **Repair or replace the alternator** if it leaks current through a diode.
 - **Replace the battery** if it has been deeply discharged many times and no longer holds charge.
 
-Removing a badly wired dash cam or phone charger you can do straight away. Tracing a drain through the fuses suits a patient owner with a meter. Anything inside a module, the main wiring or an anti-theft system belongs with an auto electrician. If you are in Dehradun, we can help you check the battery and fuse ratings for your car.
+Removing a badly wired dash cam or phone charger you can do straight away. Tracing a drain through the fuses suits a patient owner with a meter. Anything inside a module, the main wiring or an anti-theft system belongs with an auto electrician.
 
 ## What should Indian and hill drivers watch for?
 

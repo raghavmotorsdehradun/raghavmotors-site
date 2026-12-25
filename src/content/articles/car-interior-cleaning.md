@@ -45,8 +45,6 @@ The inside of a car collects dust, crumbs, sweat, spilled chai and monsoon damp 
 
 A clean cabin does more than look nice. It makes the car pleasant to drive, protects seats and trim from wear, helps resale value and, because you touch the steering wheel and door handles constantly, is also more hygienic.
 
-This guide explains how to clean seats, dashboard, glass and mats in a sensible order, how to handle stains and smells, and how to keep dust and damp under control.
-
 ## What do you need?
 
 - A vacuum cleaner with a crevice tool, or a workshop-style vacuum
@@ -119,7 +117,7 @@ Child seats leave marks and crumbs, and spilled milk turns sour fast in a warm c
 
 ## How is interior care different in India?
 
-Dust is constant, so wipe and vacuum more often than the books assume. In the monsoon, wet shoes and umbrellas bring water into the cabin. Rubber or deep-tray mats keep carpet dry, and a spare towel in the boot helps. Plastic dashboards also take a beating from the sun in summer, so a sunshade and a quick wipe to remove dust helps prevent cracks. In Dehradun, mud from hill trips gets into footwells, so shake out and vacuum before it dries and hardens. If you are in Dehradun, we can help you pick floor mats and cleaners that suit your car.
+Dust is constant, so wipe and vacuum more often than the books assume. In the monsoon, wet shoes and umbrellas bring water into the cabin. Rubber or deep-tray mats keep carpet dry, and a spare towel in the boot helps. Plastic dashboards also take a beating from the sun in summer, so a sunshade and a quick wipe to remove dust helps prevent cracks. In Dehradun, mud from hill trips gets into footwells, so shake out and vacuum before it dries and hardens.
 
 ## How often should you do each job?
 

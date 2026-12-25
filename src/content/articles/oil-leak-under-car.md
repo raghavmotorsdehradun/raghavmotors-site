@@ -45,8 +45,6 @@ You come out in the morning and there is a dark, wet patch under the car. It mig
 
 Every fluid in your car has a typical colour, smell and feel, and every leak sits in a typical place. Reading those three clues together tells you most of what you need to know before you open the bonnet.
 
-This guide explains how to identify the fluid by colour, how to confirm it with a simple overnight test, whether you can keep driving and what the repair options usually look like.
-
 ## How do you confirm the leak is from your car?
 
 Slide a clean sheet of white card or flattened cardboard under the engine area and leave it overnight. In the morning you can see the true colour, the size of the spot and where it fell. Dab a clean paper towel into the fluid and smell it. RepairPal suggests that a puddle wider than about 7 to 8 cm needs prompt attention, while a small drip is less urgent unless it is brake fluid or fuel.
@@ -173,5 +171,3 @@ Potholes, speed breakers and gravel roads knock the underside. A cracked sump gu
 - Check fluid levels monthly and before a hill trip
 - Avoid scraping the underside on high speed breakers
 - Replace cracked hoses and perished belts before they fail
-
-If you are in Dehradun and want to match a seal, hose or fluid to your car, we can help with the part number.

@@ -45,8 +45,6 @@ Seat covers are among the most popular accessories for Indian cars. They protect
 
 Many cars today have airbags built into the front seats, and the seat is designed to open at a precise point when the bag inflates. A cover that does not allow this can block or redirect the airbag.
 
-This guide explains how to check your airbags, what the main materials offer, how to choose a good fit, and how to look after covers.
-
 ## Are seat covers safe with airbags?
 
 Many seat covers were not designed to work with a car's restraint system. Side airbags in the front seats are built into the outer side of the seatback, and the seat's own upholstery has a special seam or weak zone that tears open when the bag inflates. An ordinary cover over that point can block or redirect the airbag. Industry bodies such as the IIHS in the United States have warned about this, and Indian motoring media have reported on owner experiences.
@@ -151,7 +149,7 @@ A clean, unmarked original seat under a cover helps resale, while a stained one 
 
 ## Should you use seat covers at all?
 
-If your seats have side airbags and you cannot find covers that are properly compatible, the safe choice is to skip them and look after the original upholstery with a regular clean. For cars without seat airbags, good fitted covers can protect the seats well. If you are in Dehradun, we can help you with seat-care products and accessories for your car, and you should confirm airbag compatibility with the cover maker before buying.
+If your seats have side airbags and you cannot find covers that are properly compatible, the safe choice is to skip them and look after the original upholstery with a regular clean. For cars without seat airbags, good fitted covers can protect the seats well.
 
 ## Quick checklist
 

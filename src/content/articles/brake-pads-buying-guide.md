@@ -134,7 +134,7 @@ There is no single figure. Pad life depends on the car, the pad material, your b
 
 City traffic in Dehradun means constant stop and go, which favours a pad that is quiet and clean. The long descents to Mussoorie or from Uttarkashi put heat into the pads. If you drive hills often or carry a full load, ask about pads that handle heat well, and use engine braking so the pads are not doing all the work.
 
-Dust and monsoon water on the road mean discs and pads should be looked at after rough or wet trips. If you are in Dehradun, we can check the part number for your car and show you what fits.
+Dust and monsoon water on the road mean discs and pads should be looked at after rough or wet trips.
 
 ## Quick checklist before buying
 

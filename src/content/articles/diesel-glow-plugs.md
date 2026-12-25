@@ -4,6 +4,7 @@ description: "How glow plugs help a diesel start in the cold, the signs of faili
 topic: filters
 type: explainer
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Workshop job"
 quickAnswer: "A diesel engine ignites fuel by compression heat, and in the cold it needs help from glow plugs that pre-heat each cylinder. Failing plugs cause hard cold starts, rough idle, white smoke and a flashing glow plug light. Replace them as a set, and have it done carefully, since a seized plug can snap off in the engine."
@@ -44,8 +45,6 @@ sources:
 On a cold winter morning, a diesel that normally starts at once cranks for longer, runs rough for a minute and puffs white smoke from the exhaust. Many owners think the battery is weak. Sometimes it is, and sometimes the glow plugs are tired.
 
 A diesel engine has no spark plugs. It ignites fuel by compressing air until it is hot enough to burn. DENSO notes that the combustion chamber must reach at least 232 degrees Celsius for ignition, and in the cold the compression alone may not manage it. Glow plugs are small electric heaters, one per cylinder, that supply the extra heat. eBay Motors says they can reach about 1,300 degrees Celsius.
-
-This guide explains how glow plugs work, the signs of failure, whether you can keep driving and how to replace them without damage.
 
 ## How do glow plugs work?
 
@@ -167,6 +166,4 @@ Dehradun's winter mornings are cool, and the hills are colder still, so glow plu
 - Keep the battery in good condition
 - Replace plugs at the interval in the manual
 - Use good-quality diesel and keep the fuel filter fresh
-- Do not repeatedly crank for long periods, which drains the battery and floods the engine
-
-If you are in Dehradun, we can help you find glow plugs for your diesel by part number.
+- Do not repeatedly crank for long periods, which drains the battery

@@ -51,8 +51,6 @@ A car has two air filters, and people often mix them up. One protects the engine
 
 The engine air filter sits in a housing under the bonnet and cleans the air before it reaches the engine. The cabin filter sits behind the glovebox or under the dashboard and cleans the air that comes through the vents. Both are small parts that quietly collect a lot of dirt, especially on Indian roads.
 
-This guide explains what each filter does, the signs of a clogged one, how to check them and how often to replace them.
-
 ## What does the engine air filter do?
 
 It keeps dust and debris out of the engine intake. NAPA notes that a clogged filter reduces performance and raises emissions, and links it to higher fuel use. FuelEconomy.gov adds that on modern injected engines, replacing a clogged filter mainly improves acceleration rather than mileage. It is usually a panel, round or cone-shaped element in a plastic housing near the front of the engine.
@@ -156,5 +154,3 @@ Indian roads are dusty for much of the year, with construction, unpaved shoulder
 - Keep the airbox and ducts clean
 - Use the correct part number for your engine and model
 - Use fresh air mode instead of recirculate for most of the drive
-
-If you are in Dehradun, we can help you find the right air and cabin filters for your car by part number.

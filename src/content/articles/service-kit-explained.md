@@ -4,6 +4,7 @@ description: "What oil, oil filter, air filter, cabin filter and other items a c
 topic: care
 type: guide
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "A basic service kit usually has engine oil, an oil filter and a drain plug washer. Larger services add the air filter, cabin filter, fuel filter, spark plugs and brake fluid, depending on your car and its schedule. The exact list and the intervals are in your owner's manual, so check it before you buy anything."
@@ -86,7 +87,7 @@ The air filter and cabin filter are usually checked or replaced here. Brake & Fr
 
 Adds items on longer cycles. Hyundai India's periodic maintenance charts, for example, list air filter, fuel filter, AC filter, engine oil and filter, coolant, spark plug and brake oil for petrol cars, with diesel omitting the spark plug. Intervals are given in kilometres or years, whichever comes first, and vary by model. That is a good reminder that your own manual is the only reliable list.
 
-## Intervals: what the sources say
+## How often to change each part
 
 - Bosch recommends replacing the cabin filter every 15,000 km or at least once a year, as well as following manufacturer specifications.
 - Brake & Front End gives a general guideline for cabin filters of about 19,000 to 24,000 km (12,000 to 15,000 miles) or annually, with shorter intervals in dusty areas. It notes that odour-absorbing carbon filters are generally changed about once a year.
@@ -115,5 +116,3 @@ Dust, smog, stop-start traffic and heat all load the filters and oil. Short city
 - Ask what the kit includes, line by line.
 - Ask to see the old filters.
 - Keep the stamped service book or digital record.
-
-If you are in Dehradun, we can help you match the filters and oil to your car by its part numbers.

@@ -17,6 +17,7 @@ import { breadcrumbSchema } from '../../components/seo/schema';
 import { clip } from '../../components/seo/meta';
 import { PAGE_SIZE, pageNumber, pageOverflow, withQuery, withoutTrailingSlash } from '../../components/catalogue/lib';
 import { joinNames } from '../../components/brand/lib';
+import { brandRangeWords } from '../../content/seo-copy';
 
 const slashTo = withoutTrailingSlash(Astro.url);
 if (slashTo) return Astro.redirect(slashTo, 301);
@@ -46,13 +47,18 @@ if (items.length === 0) return Astro.rewrite('/404');
 const known = new Set(['category', 'page']);
 const extra = [...sp.keys()].some((k) => !known.has(k)) || (catSlug !== null && !chosen);
 const batteryOnly = tops.length > 0 && tops.every((c) => /batter/i.test(c.name));
-const thing = batteryOnly ? 'car batteries' : 'car parts';
+// What the brand really sells here: its one part type, its one category, oils and car care, or car parts.
+const typeCounts = tops.length === 1 ? (await data.getFacets({ q: '', brandIds: [brand.id], typeParentId: tops[0]!.id })).types : {};
+const types = tops.length === 1 ? tops[0]!.children.filter((c) => (typeCounts[c.id] ?? 0) > 0) : [];
+const oneOf = types.length === 1 ? types[0]! : tops.length === 1 ? tops[0]! : null;
+const oily = tops.length > 1 && tops.every((c) => /oil|car-care/.test(c.slug));
+const thing = oneOf ? brandRangeWords(oneOf.name, oneOf.slug) : oily ? 'engine oil and car care' : 'car parts';
 const baseTitle = chosen ? `${brand.name} ${chosen.name} in Dehradun` : `${brand.name} ${thing} in Dehradun`;
 const title = page > 1 ? `${baseTitle}, page ${page}` : baseTitle;
-const catNames = batteryOnly ? [] : tops.slice(0, 4).map((c) => c.name.toLowerCase());
+const catNames = batteryOnly || oneOf || oily ? [] : tops.slice(0, 4).map((c) => c.name.toLowerCase());
 const intro = chosen
   ? `${brand.name} ${chosen.name.toLowerCase()} at Raghav Motors.`
-  : `${brand.is_oem ? 'Genuine ' : ''}${brand.name} parts at Raghav Motors${catNames.length ? `: ${joinNames(catNames)}` : ''}.`;
+  : `${brand.is_oem ? 'Genuine ' : ''}${brand.name} ${thing === 'car parts' ? 'parts' : thing} at Raghav Motors${catNames.length ? `: ${joinNames(catNames)}` : ''}.`;
 const desc = clip((page > 1 ? `Page ${page}. ` : '') + (chosen
   ? `${brand.name} ${chosen.name.toLowerCase()} for cars at Raghav Motors, Rajpur Road, Dehradun. See which cars each part fits, then ask on WhatsApp.`
   : `${brand.name} ${thing} at Raghav Motors, Rajpur Road, Dehradun${catNames.length ? `: ${joinNames(catNames)}` : ''}. See which cars each part fits, then ask on WhatsApp.`));
@@ -64,7 +70,7 @@ const crumbs = [{ label: 'Home', href: routes.home }, { label: 'Brands', href: r
 const waText = `Hi Raghav Motors, I'm looking for ${brand.name}${chosen ? ' ' + chosen.name.toLowerCase() : ''}.\nMy car (make, model, year):`;
 const canonical = withQuery(here, { ...keep, page: page > 1 ? page : null });
 ---
-<Base settings={settings} title={title} description={desc} noindex={extra} path={canonical}
+<Base settings={settings} barText={waText} title={title} description={desc} noindex={extra} path={canonical}
   jsonLd={[breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Brands', path: routes.brands }, { name: brand.name, path: here }])]}>
   <PageBand title={brand.name} crumbs={crumbs} text={intro} short />
   <p class="wrap notsure">Not sure which one fits your car? <a href={waHref(settings.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other">Ask on WhatsApp</a></p>

@@ -4,6 +4,7 @@ description: "Seven common car care beliefs checked against reliable sources: wa
 topic: care
 type: explainer
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Most car care myths are half true for older cars or for other countries. Modern engines need only a short warm-up, the tyre sidewall number is a maximum rather than a target, and premium fuel only helps if your manual asks for it. Your owner's manual is the best guide for oil intervals, fuel grade and tyre pressure."
@@ -19,7 +20,7 @@ related: ["engine-oil-change-interval", "tyre-pressure-guide", "car-maintenance-
 faq:
   - q: "Do I need to warm up my car before driving?"
     a: "Not for long. AAA says idling for roughly the time it takes to fasten your seatbelt and adjust the mirrors is enough to circulate oil in a modern fuel-injected car. Drive off gently and keep the revs low until the engine warms up."
-  - q: "Should I change engine oil every 3,000 km?"
+  - q: "Should I change engine oil every 3,000 miles (about 5,000 km)?"
     a: "Follow your owner's manual. Consumer Reports says most vehicles driven normally can go much further than the old 3,000-mile rule. Tough Indian conditions such as dust, heat and heavy traffic may fall under the manual's severe-use schedule."
   - q: "Does premium petrol improve performance?"
     a: "Only if the engine is designed for it. Consumer Reports says higher octane resists knock but does not add power in engines that do not need it. Use the grade your manual specifies."
@@ -51,7 +52,7 @@ This guide checks seven common ones against reliable sources. Most of the source
 | Belief | Verdict |
 |---|---|
 | The engine needs a long warm-up | Mostly a myth for modern cars |
-| Change engine oil every 3,000 km | Outdated as a blanket rule |
+| Change engine oil every 3,000 miles (about 5,000 km) | Outdated as a blanket rule |
 | Premium petrol is better for every car | A myth unless your manual asks for it |
 | Fill tyres to the number on the sidewall | A myth, and a risky one |
 | Nitrogen keeps tyres at pressure | Little practical benefit |
@@ -66,7 +67,7 @@ AAA says that idling for about the time it takes to fasten your seatbelt and set
 
 The caveat is older carbureted cars, which AAA says may need a couple of minutes. On a cold Dehradun winter morning with fog on the windscreen, you may idle a little longer to clear the glass, which is a visibility reason rather than an engine one. Never leave a car idling in a closed garage.
 
-## Myth 2: change the oil every 3,000 km
+## Myth 2: change the oil every 3,000 miles (about 5,000 km)
 
 Consumer Reports calls the 3,000-mile rule a myth for most normally driven cars, and notes that many newer cars have oil-life monitors that stretch intervals. This is a good example of a rule that was true for older oils and engines.
 
@@ -100,5 +101,3 @@ Waiting for a warning is a poor plan, because makers publish service schedules f
 - Check whether it came from a source that sells something.
 - Look in your owner's manual first.
 - Prefer a reasoned answer from a workshop to a blanket rule.
-
-If you are in Dehradun and are unsure which oil your car needs, we can help you check the grade in your manual.

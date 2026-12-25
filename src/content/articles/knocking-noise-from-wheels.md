@@ -43,8 +43,6 @@ You notice a low hum from the wheels that was not there last month. Or a knock o
 
 Each wheel turns on a sealed ring of steel balls or rollers called a wheel bearing, which lets it spin with very little friction while carrying the weight of the car. Next to it sit the brakes, the drive shaft and CV joint, and the suspension joints, and any of these can make noises that seem to come from the wheel.
 
-This guide explains how to tell a wheel bearing from other wheel noises, what each sound usually means, how to check, and what to do about it.
-
 ## What does each wheel noise mean?
 
 | Sound | When it happens | Likely cause |
@@ -142,8 +140,6 @@ Ask the workshop to show you the play at the wheel, or the torn boot or worn par
 | Wheel alignment | After suspension or bearing work |
 
 O'Reilly notes that older roller bearings need the hub, brakes and spindle nut removed and a precise preload, and sealed hub bearings often need a press. Both are best done in a workshop.
-
-If you are in Dehradun, we can check the bearing or hub part number for your car.
 
 ## What wheel noises are common on Indian and hill roads?
 

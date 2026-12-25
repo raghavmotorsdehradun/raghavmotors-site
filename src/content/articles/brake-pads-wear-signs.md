@@ -43,8 +43,6 @@ Your brake pedal feels the same as ever, but there is a faint squeal when you sl
 
 Brake pads are blocks of friction material on a steel backing plate. When you press the pedal, the caliper squeezes them against the spinning disc, and each stop wears away a little of the pad. A new pad has roughly 10 to 12 mm of material, and it is time to replace it at about 3 mm.
 
-This guide explains the signs of worn pads, what makes them wear faster, how to check them yourself, what you can keep driving on, and when to replace more than just the pads.
-
 ## How do you know when brake pads are worn?
 
 The signs usually arrive in a certain order. A quiet squeal comes first, then a longer stopping distance, then a grinding sound once the material is gone.
@@ -117,7 +115,7 @@ Pads are always changed as a full set on the same axle, never one wheel alone. R
 
 ## How are brake pads replaced?
 
-Replacing pads is routine for a workshop but easy to get wrong at home. The pistons must be pushed back evenly, the guide pins cleaned and greased, the clips fitted correctly and the fluid level watched as it rises. New pads then need a gentle bedding-in drive. If you are not confident, leave it to a workshop. If you are in Dehradun, we can check the part number for your car.
+Replacing pads is routine for a workshop but easy to get wrong at home. The pistons must be pushed back evenly, the guide pins cleaned and greased, the clips fitted correctly and the fluid level watched as it rises. New pads then need a gentle bedding-in drive. If you are not confident, leave it to a workshop.
 
 ## What affects pad life on Indian and hill roads?
 

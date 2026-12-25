@@ -43,8 +43,6 @@ You switch on the AC on a hot afternoon and the air is barely cool, or it is col
 
 A car's air conditioner works by circulating refrigerant. A compressor, driven by the engine, pressurises it. The condenser at the front releases the heat, and the evaporator behind the dashboard cools the air that comes through the vents. Anything that interrupts that cycle, from low gas to a blocked filter, makes the cabin warm.
 
-This guide explains the common causes of weak or warm air, the checks you can do yourself, whether you can keep driving and what the repair options are.
-
 ## What are the signs of an AC problem?
 
 - Air from the vents is warm or only slightly cool
@@ -158,5 +156,3 @@ Dust clogs the condenser and cabin filter quickly, and stop-start traffic limits
 - Keep the condenser front clean of leaves and dust
 - Have the system checked at the start of each warm season
 - Do not ignore small drops in cooling, since a leak gets worse
-
-If you are in Dehradun, we can help you find the right cabin filter for your car by part number.

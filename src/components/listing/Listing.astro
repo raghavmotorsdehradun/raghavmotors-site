@@ -114,7 +114,7 @@ const askCar = !car && typeof total === 'number' && total > ASK_CAR_OVER;
     min-height: var(--target); margin-bottom: 12px; padding: 6px 14px; --card-r: var(--r-sm);
     color: var(--text); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer;
   }
-  /* a remembered car (my-car.ts has filled the strip): the pill already offers "Only for my <model>" */
+  /* a remembered car (my-car.ts has filled the strip): the pill already offers "Show only <model>" */
   :global(.mc:has([data-mc-has]:not([hidden])) ~ .listing .carask) { display: none; }
   .carask :global(svg) { flex: none; color: var(--accent); }
   .carask:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

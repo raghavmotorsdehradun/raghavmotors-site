@@ -45,8 +45,6 @@ Walk round your car and look at the side of any tyre. There is a line of letters
 
 Every part of that line means something, and together the codes tell you what size to buy, how much weight the tyre can carry, how fast it is rated for and when it was made. Getting any of these wrong when you buy can leave you with tyres that do not suit the car.
 
-This guide explains the size code, load index, speed rating, the date code and the other markings, with a worked example.
-
 ## What does 205/55 R16 91V mean?
 
 Read the size from left to right.
@@ -114,8 +112,6 @@ Tyre age matters because rubber ages with time. Kia's manual says to replace tyr
 4. Match or exceed the load index, and match the speed rating.
 5. Check the DOT code on the tyres you are offered. Ask for ones made recently.
 6. Fit all four tyres to the same size and speed rating where you can.
-
-If you are in Dehradun, we can help you match the tyre and wheel part numbers for your car.
 
 ## What to tell the tyre shop
 

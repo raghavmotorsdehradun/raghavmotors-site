@@ -46,8 +46,6 @@ A bottle of gearbox fluid looks much like any other. Often it is red or green, t
 
 Every one of them has to do several jobs at once: lubricate gears, carry heat away, operate the hydraulics and control how clutches or belts grip. The grip is where they part ways.
 
-This guide explains what ATF, CVT fluid and DCT oil are designed for, why you should never guess, and what to watch for in Indian driving conditions.
-
 ## What does each fluid actually do?
 
 Think of the fluid as part of the machinery, not just a lubricant. Automatic transmission fluid (ATF) is used in conventional torque-converter automatics. According to the STLE, it transfers power through the torque converter, builds hydraulic pressure to change gear and carries friction modifiers that decide how clutches engage.

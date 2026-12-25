@@ -9,7 +9,6 @@ import { delivery, services, story } from '../content/shop';
 import GoogleReviews from '../components/home/GoogleReviews.astro';
 import { routes } from '../lib/routes';
 import ContactLink from '../components/ContactLink.astro';
-import { GENERAL_MESSAGE } from '../lib/whatsapp';
 import { justdial } from '../content/reviews';
 import { breadcrumbSchema, contactPageSchema } from '../components/seo/schema';
 
@@ -23,8 +22,10 @@ const socials = [
   { href: justdial.url, label: justdial.label },
 ].filter(Boolean) as { href: string; label: string }[];
 const alts = altPhones(settings);
+const QUESTION = 'Hi Raghav Motors, I have a question:';
 ---
 <Base
+  barText={QUESTION}
   footerFacts={false}
   settings={settings}
   title="About the shop, Rajpur Road, Dehradun"
@@ -40,7 +41,7 @@ const alts = altPhones(settings);
       <h1 class="t-page">The shop on Rajpur Road</h1>
       <div class="actions">
         <ContactLink channel="call" source="contact" phone={settings.phone} label={`Call ${displayPhone(settings.phone)}`} />
-        <ContactLink channel="whatsapp" source="contact" whatsapp={settings.whatsapp} text={GENERAL_MESSAGE} />
+        <ContactLink channel="whatsapp" source="contact" whatsapp={settings.whatsapp} text={QUESTION} />
       </div>
       <div class="about" data-reveal data-stagger>
         <p>{story.short} {story.long}</p>

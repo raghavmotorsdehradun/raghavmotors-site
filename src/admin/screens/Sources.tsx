@@ -1,4 +1,5 @@
-/** Where enquiries come from: WhatsApp taps, call taps and saved leads, by page, button, town and time of day. */
+/** Analytics (#/analytics, also #/sources): WhatsApp taps, call taps and saved leads, by page, button, town and time of day. */
+import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAdmin } from '../ctx';
 import { sourcesApi } from '../data/sources-api';
@@ -26,7 +27,7 @@ function useQueryPage(): string | null {
 }
 
 export function SourcesScreen() {
-  useTitle('Where enquiries come from');
+  useTitle('Analytics');
   const { catalogue } = useAdmin();
   const api = sourcesApi();
   const [days, setDays] = useState<Days>(() => (['7', '30', '90'].includes(saved.get()) ? (Number(saved.get()) as Days) : 30));
@@ -47,7 +48,7 @@ export function SourcesScreen() {
 
   const sum = useMemo(() => (raw ? summarise(raw, names) : null), [raw, names]);
 
-  const head = <PageHead title="Where enquiries come from" sub="Which pages and buttons people use to message or call the shop, and when." />;
+  const head = <PageHead title="Analytics" sub="Taps on WhatsApp and Call, not confirmed messages." />;
   if (err) return <div class="sr-screen">{head}<div class="a-pad"><Notice tone="error" action={{ label: 'Retry', run: () => load(true) }}>{err}</Notice></div></div>;
   if (!raw || !sum) return <div class="sr-screen">{head}<Spinner /></div>;
   if (page) return <Drill raw={raw} path={page} name={pageName(page, names)} />;
@@ -65,10 +66,14 @@ export function SourcesScreen() {
         : (
           <>
             <Pages rows={sum.pages} />
-            <Bars id="kind" title="By kind of page" note="Which parts of the website bring the most enquiries." rows={sum.kinds} />
-            <Bars id="btn" title="By button" note="Which button was tapped. Leads are not counted here, only taps." rows={sum.buttons.filter((r) => taps(r) > 0)} />
             <Towns rows={sum.towns} />
-            <When s={sum} />
+            <Fold title="By button">
+              <Bars note="Which button was tapped. Leads are not counted here." rows={sum.buttons.filter((r) => taps(r) > 0)} />
+            </Fold>
+            <Fold title="By kind of page">
+              <Bars note="Which parts of the website get the most taps." rows={sum.kinds} />
+            </Fold>
+            <Fold title="When people ask"><When s={sum} /></Fold>
           </>
         )}
     </div>
@@ -129,7 +134,7 @@ function Pages({ rows }: { rows: Row[] }) {
       <ul class="sr-list" role="list">
         {list.map((r) => (
           <li>
-            <a class="sr-row is-link" href={`#/sources?page=${encodeURIComponent(r.key)}`}>
+            <a class="sr-row is-link" href={`#/analytics?page=${encodeURIComponent(r.key)}`}>
               <span class="sr-name">{r.name}</span>
               <span class="sr-num">{num(taps(r))}</span>
               <Bar r={r} max={max} />
@@ -144,12 +149,21 @@ function Pages({ rows }: { rows: Row[] }) {
   );
 }
 
-function Bars({ id, title, note, rows }: { id: string; title: string; note: string; rows: Row[] }) {
-  const max = Math.max(1, ...rows.map(taps));
-  if (!rows.length) return null;
+/** A closed-by-default part of the page (native disclosure). */
+function Fold({ title, children }: { title: string; children: ComponentChildren }) {
   return (
-    <section class="sr-sec" aria-labelledby={`sr-h-${id}`}>
-      <h2 class="a-h2" id={`sr-h-${id}`}>{title}</h2>
+    <details class="sr-fold">
+      <summary><h2>{title}</h2><Icon name="chevron" size={18} /></summary>
+      {children}
+    </details>
+  );
+}
+
+function Bars({ note, rows }: { note: string; rows: Row[] }) {
+  const max = Math.max(1, ...rows.map(taps));
+  if (!rows.length) return <p class="a-hint a-pad">No taps in this time.</p>;
+  return (
+    <>
       <p class="sr-note a-hint a-pad">{note}</p>
       <ul class="sr-list" role="list">
         {rows.map((r) => (
@@ -161,7 +175,7 @@ function Bars({ id, title, note, rows }: { id: string; title: string; note: stri
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }
 
@@ -175,7 +189,7 @@ function Towns({ rows }: { rows: Row[] }) {
         <ul class="sr-list" role="list">
           {rows.map((r) => (
             <li>
-              <a class="sr-row is-link" href={`#/sources?page=${encodeURIComponent(r.path ?? '')}`}>
+              <a class="sr-row is-link" href={`#/analytics?page=${encodeURIComponent(r.path ?? '')}`}>
                 <span class="sr-name">{r.name}</span>
                 <span class="sr-num">{num(taps(r))}</span>
                 <Bar r={r} max={max} />
@@ -195,8 +209,7 @@ function When({ s }: { s: Summary }) {
   const maxH = Math.max(1, ...s.hours), maxD = Math.max(1, ...s.weekdays);
   const late = s.allTaps ? Math.round((s.lateTaps / s.allTaps) * 100) : 0;
   return (
-    <section class="sr-sec" aria-labelledby="sr-h-when">
-      <h2 class="a-h2" id="sr-h-when">When people ask</h2>
+    <>
       <p class="sr-note a-hint a-pad">Times are India time.
         {s.busiestHour !== null && s.busiestDay !== null && <> Most taps come around {hourLabel(s.busiestHour)}, and the busiest day is {WEEKDAYS[s.busiestDay]}.</>}
         {s.allTaps > 0 && <> {late}% of taps were after the shop closed (8 pm) or before it opened (10 am).</>}</p>
@@ -219,7 +232,7 @@ function When({ s }: { s: Summary }) {
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }
 
@@ -232,7 +245,7 @@ function Drill({ raw, path, name }: { raw: RawSources; path: string; name: strin
   const best = rows.reduce((b, r) => (r.wa + r.call > b.wa + b.call ? r : b), rows[0]!);
   return (
     <div class="sr-screen">
-      <div class="a-pad"><a class="a-link sr-back" href="#/sources">Back to all pages</a></div>
+      <div class="a-pad"><a class="a-link sr-back" href="#/analytics">Back to all pages</a></div>
       <PageHead title={name} sub={`${KIND_LABEL[kindOf(path)]}. Last ${raw.days} days, India time.`} />
       <div class="sr-tiles">
         <div class="sr-tile"><span class="sr-tile-n">{num(total.wa)}</span><span class="sr-tile-l">WhatsApp taps</span></div>

@@ -4,6 +4,7 @@
  *  - price message: "for my <car>" when the part is listed for the car, "Please check if it fits my <car>"
  *    when it is not (general-fit parts never get a car);
  *  - "Not sure it fits?": "My car: <car>" whenever a car is saved.
+ * The row under the buttons then says whether the part is listed for that car, where the visitor is looking.
  */
 import { carLabel, fitsCar, getCar, type FitRow } from './car-context';
 
@@ -34,6 +35,14 @@ if (box) {
     document.querySelectorAll<HTMLAnchorElement>('a[data-wa-kind]').forEach((a) => {
       a.setAttribute('href', a.dataset.waKind === 'ask' ? ask : price);
     });
+    const row = document.querySelector<HTMLElement>('.row-link.ask > span');
+    if (row) {
+      row.dataset.base ??= row.textContent!;
+      const mine = car ? carLabel(car, true) : '';
+      row.textContent = !car || universal ? row.dataset.base
+        : fitsCar(car, fits) ? `Fits your ${mine}. Ask us anything else.`
+        : `Not listed for your ${mine}. Ask us to check.`;
+    }
   };
   apply();
   document.addEventListener('rm:car', apply);

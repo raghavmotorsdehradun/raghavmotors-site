@@ -45,8 +45,6 @@ Low engine oil can wreck an engine, sometimes within a short drive, and the chec
 
 The dipstick is a simple gauge. The oil mark shows how much oil is in the sump, and the oil's colour, smell and feel show what condition it is in. Reading it properly depends on a few habits: level ground, a short wait and a second pull of the stick.
 
-This guide explains how to check engine oil level and condition step by step, how to top up safely and when a low level means something is wrong.
-
 ## What do you need to check the oil?
 
 - A clean, lint-free cloth or paper towel
@@ -148,5 +146,3 @@ If you have stopped at a viewpoint on a climb, wait a few minutes with the engin
 ## How often should you check on Indian and hill roads?
 
 Check the oil before a trip to Mussoorie, Chakrata or the Uttarkashi road. Steep climbs load the engine, and a quarter-empty sump is a poor way to start. In summer, check it a little more often if you sit in heavy traffic for long hours. Many cars used hard in dusty conditions or with high mileage use some oil between changes, so a monthly look is a good habit, in line with AAA's advice to check about once a month.
-
-If you are in Dehradun and are unsure which oil your car takes, bring the details and we can find the right specification for you.

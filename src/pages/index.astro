@@ -67,7 +67,7 @@ type Tile = { name: string; text: string | null; href: string | null; icon: stri
 // garv, 7 Dec 2026 (shorter home): three tiles only. Accessories are in Shop by category; every service is on /services.
 const tiles: Tile[] = [
   { name: 'Jump start', text: 'Day or night, all of Dehradun.', href: routes.jumpStart, icon: 'bolt', js: true },
-  ...(batteries ? [{ name: batteries.name, text: 'Amaron, Exide, Bosch and more, fitted for you.', href: routes.service('battery-replacement'), icon: 'battery' }] : []),
+  ...(batteries ? [{ name: batteries.name, text: 'Amaron, Exide, Bosch and more, fitted for you.', href: routes.carBattery, icon: 'battery' }] : []),
   { name: 'Car services', text: 'Servicing, denting and painting, roadside help.', href: routes.services, icon: 'wrench' },
 ];
 ---
@@ -75,7 +75,7 @@ const tiles: Tile[] = [
   settings={settings}
   headerTone="hero"
   footerFacts={false}
-  title="Car parts, accessories and batteries in Dehradun"
+  title="Car spare parts, batteries and accessories in Dehradun"
   description={`Car parts, accessories and batteries on Rajpur Road, Dilaram Bazaar, Dehradun. ${story.short} ${s.hours_text}. ${googleRating.rating} on Google from ${googleRating.count} reviews.`}
 >
   <Hero settings={settings} tree={tree} />

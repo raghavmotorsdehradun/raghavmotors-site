@@ -48,8 +48,6 @@ The engine screams but the car barely moves. The pedal feels strange. A gear wil
 
 The clutch connects the engine to the gearbox when you want drive, and disconnects it when you change gear or stop. A friction plate, pressed against the flywheel by a pressure plate, carries the power. A release bearing and a hydraulic system or cable operate it from the pedal.
 
-This guide explains the signs, what each one usually means, whether you can keep driving, and what the repair options are.
-
 ## What are the signs of a clutch problem?
 
 | Symptom | When it happens | Likely cause |
@@ -109,7 +107,7 @@ It depends on the fault. A slipping clutch will keep going for a while but get s
 - **Fix oil leaks** at the rear main seal or input shaft seal
 - **Replace the dual-mass flywheel** if it is the source of rattle
 
-RepairPal notes a clutch replacement is a big job best left to a professional, because the gearbox must be removed, and a hydraulic system usually needs bleeding afterwards. If you are in Dehradun, we can check the clutch and cylinder part numbers for your car by model and year.
+RepairPal notes a clutch replacement is a big job best left to a professional, because the gearbox must be removed, and a hydraulic system usually needs bleeding afterwards.
 
 ## What should Indian and hill drivers know?
 

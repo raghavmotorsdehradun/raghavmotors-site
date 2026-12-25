@@ -49,8 +49,6 @@ You turn the key and the car does nothing useful. Maybe there is a click, maybe 
 
 A starting engine needs three things: enough battery power to turn the starter, a working starter and circuit, and then fuel, air and spark to fire. A fault in the first two gives clicks and silence. A fault in the third gives an engine that cranks but does not start.
 
-This guide explains what each sound means, what you can check in a few minutes, whether you can try a jump start, and when to call a mechanic.
-
 ## What does each starting sound mean?
 
 | What you hear | When it happens | Likely cause |

@@ -45,8 +45,6 @@ You pull the handbrake and the lever keeps coming, click after click, long past 
 
 The handbrake, also called the parking brake, is a mechanical brake that works through a cable to the rear wheels. It does not use brake fluid, so it can still hold the car when the hydraulic system cannot, and it is what keeps your car where you left it.
 
-This guide explains why a handbrake stops holding, how to test it safely, how the adjustment works and when to leave it to a workshop.
-
 ## How does a handbrake work?
 
 When you pull the lever, cables transfer the force to the rear brakes. On cars with rear drums, the cable pulls a lever inside the drum that spreads the two shoes against the drum. On cars with rear discs, each caliper has a small mechanical lever that pushes the piston and pad onto the disc. A nut or bolt near the lever sets the cable tension.
@@ -154,8 +152,6 @@ A workshop can adjust the system, replace the cable, renew rear shoes or pads, a
 Parking on a slope is a daily event in Dehradun's hill roads and old lanes, and also on ramps and flyover slopes in town. The handbrake holds the car there. Monsoon water and mud get into cable casings, and winter cold can freeze damp cables on the hill routes.
 
 A handbrake that is never used is the one most likely to seize, because the cable and adjuster never move. Use it every time you park, and release it fully before driving. On a steep road, also leave the car in first gear (or reverse facing downhill), or in P on an automatic. Facing downhill, turn the front wheels towards the kerb. Facing uphill, turn them away from the kerb so the car rolls back against it.
-
-If you are in Dehradun, we can check cable and brake part numbers for your car.
 
 ## Looking after your handbrake
 

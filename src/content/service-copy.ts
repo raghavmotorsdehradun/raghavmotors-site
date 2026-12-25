@@ -31,6 +31,8 @@ export interface ServiceCopy {
   categories: RegExp[];
   brands: string[];
   jump?: boolean;
+  /** Real reviews about this job (exact words from reviews.ts) and the shop's own reels (instagram.ts). None yet: leave it out. */
+  proof?: { quotes: { name: string; quote: string }[]; jobs?: string[] };
   /** Service specific questions (the common ones are added by faqsFor). */
   faqs: Faq[];
 }
@@ -39,9 +41,9 @@ export const serviceCopy: ServiceCopy[] = [
   {
     slug: 'car-service',
     h1: 'Car service',
-    title: 'Car service and maintenance in Dehradun',
+    title: 'Car repair and service in Dehradun',
     need: 'a car service',
-    lead: 'Oil, filters, brakes and regular servicing.',
+    lead: 'Repairs and regular servicing: oil, filters and brakes.',
     points: ['Engine oil and oil filter change', 'Air and cabin filter change', 'Brake pads and brake check', 'Full service when it is due'],
     how: "Send your car's make, model and year, and what it needs.",
     photo: { name: 'car-service-v3', alt: 'A car on a lift under bright lights in a modern service bay' },
@@ -51,6 +53,13 @@ export const serviceCopy: ServiceCopy[] = [
       { q: 'What does a car service include?', a: 'Engine oil and oil filter change, air and cabin filters, and a brake check, plus anything else your car is due for.' },
       { q: 'Do you have the parts for my car?', a: `${rangeLine} Tell us your car and we'll help you pick.` },
     ],
+    proof: {
+      quotes: [
+        { name: 'Shaukin Ansari', quote: 'Got my car serviced and clutch plate change from them My car is very smooth now' },
+        { name: 'Deepak Thapa', quote: 'I got my creta serviced from them I can feel the difference in my car after getting serviced from them' },
+      ],
+      jobs: ['DbGLKTzho9k', 'DeTefkHh42n'],
+    },
   },
   {
     slug: 'denting-painting',
@@ -85,6 +94,13 @@ export const serviceCopy: ServiceCopy[] = [
       { q: 'Which battery is right for my car?', a: "It depends on the car and its engine. We mostly fit Amaron, Exide and Bosch, and other brands on request. Send us the make, model and year and we'll tell you." },
       { q: "My car won't start. Can you help?", a: `Yes. ${jumpStart.pointer} Call or WhatsApp us and tell us where you are.` },
     ],
+    proof: {
+      quotes: [
+        { name: 'Abhijeet Mishra', quote: 'They replaced the battery promptly despite the bad weather' },
+        { name: 'Rishu Kanojia', quote: 'they installed the battery at my doorstep' },
+      ],
+      jobs: ['DYNY6wAzK5r', 'Dfoj54KNTBu'],
+    },
   },
   {
     slug: 'roadside-help',
@@ -102,6 +118,13 @@ export const serviceCopy: ServiceCopy[] = [
       { q: 'Do you come to my car?', a: 'Yes. A mechanic comes to you with the parts your car needs.' },
       { q: "What if my car won't start?", a: `${jumpStart.pointer} Call or WhatsApp us and tell us where you are.` },
     ],
+    proof: {
+      quotes: [
+        { name: 'Pragati arbps', quote: 'My car broke down unexpectedly at night. I found their number on Google, and they arrived very quickly.' },
+        { name: 'Sanyam Grover', quote: 'they have helped me 2-3 times in very isolated locations with service and technicians as well' },
+      ],
+      jobs: ['DeWB1fJRZYT', 'DTM5gO-gW8d'],
+    },
   },
 ];
 

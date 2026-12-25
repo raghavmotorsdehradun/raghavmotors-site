@@ -48,8 +48,6 @@ There is a small puddle of sweet-smelling coolant at the front of the engine, or
 
 The water pump pushes coolant around the engine and radiator. It is driven by a belt, either the accessory belt or the timing belt depending on the engine, and it contains a bearing and a seal. If it leaks or stops circulating coolant, the engine overheats within minutes.
 
-This guide explains the warning signs, what causes pump failure, whether you can keep driving, and why the pump is often replaced together with the timing belt.
-
 ## What are the signs of a failing water pump?
 
 - **Coolant leak** near the front of the engine, a sweet smell, or crusty residue at the weep hole
@@ -162,5 +160,3 @@ A pump that is already weak is much more likely to fail on a long climb than on 
 - Replace the pump with the timing belt on belt-driven designs
 - Keep drive belts in good condition and correctly tensioned
 - Treat any overheating as a reason for an inspection
-
-If you are in Dehradun, we can help you find the right pump or belt kit from your car's part number.

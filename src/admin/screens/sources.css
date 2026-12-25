@@ -1,4 +1,4 @@
-/* Where enquiries come from. Tokens only (src/styles/tokens.css). WhatsApp green is not used: bars use the accent. */
+/* Analytics. Tokens only (src/styles/tokens.css). WhatsApp green is not used: bars use the accent. */
 .sr-screen { padding-bottom: 32px; }
 .sr-bar { padding: 0 16px 14px; }
 .sr-empty { padding-block: 12px; }
@@ -7,6 +7,19 @@
 body.a-app .sr-note, body.a-app .sr-legend { padding-block: 0; margin: 0 0 10px; }
 .sr-sub-h { font-size: 13px; color: var(--text-muted); padding: 6px 16px 0; margin: 0; }
 .sr-back { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* closed-by-default parts */
+.sr-fold { margin-top: 8px; border-block: 1px solid var(--line); }
+.sr-fold + .sr-fold { border-top: 0; margin-top: 0; }
+.sr-sec + .sr-fold { margin-top: 26px; }
+.sr-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; cursor: pointer; list-style: none; }
+.sr-fold summary::-webkit-details-marker { display: none; }
+.sr-fold summary h2 { font-size: 16px; font-weight: 600; }
+.sr-fold summary svg { color: var(--text-muted); flex: none; }
+.sr-fold[open] summary svg { transform: rotate(180deg); }
+.sr-fold summary:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.sr-fold[open] { padding-bottom: 14px; }
+@media (hover: hover) { .sr-fold summary:hover { background: var(--surface-1); } }
 
 /* totals */
 .sr-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
@@ -18,6 +31,8 @@ body.a-app .sr-note, body.a-app .sr-legend { padding-block: 0; margin: 0 0 10px;
 .sr-chg.is-down { color: var(--text-2); }
 .sr-arrow { font-weight: 700; }
 .sr-was { color: var(--text-muted); }
+
+.sr-tiles + .a-h2 { padding-top: 20px; }
 
 /* lists with a bar */
 body.a-app .sr-list { list-style: none; margin: 0; padding: 0 16px; border-top: 1px solid var(--line); }
@@ -66,10 +81,14 @@ body.a-app .sr-list { list-style: none; margin: 0; padding: 0 16px; border-top: 
 
 @media (min-width: 900px) {
   .sr-sub-h { padding-inline: 0; }
+  body.a-app .sr-screen > .a-pad, body.a-app .sr-screen > .a-hint { padding-inline: 0; }
   .sr-bar { padding-inline: 0; max-width: 420px; }
   body.a-app .sr-list { padding: 0; max-width: 760px; }
   .sr-hours, .sr-daily, .sr-haxis { margin-inline: 0; max-width: 760px; }
   .sr-tiles { border: 1px solid var(--line); max-width: 760px; }
   .sr-tile-n { font-size: 44px; }
-  .sr-sec .a-pad, .sr-sec .sr-note { max-width: 760px; }
+  .sr-sec .a-pad, .sr-sec .sr-note { max-width: 760px; padding-inline: 0; }
+  .sr-fold { max-width: 760px; }
+  .sr-fold summary { padding-inline: 0; }
+  .sr-fold .a-pad, .sr-fold .sr-note, .sr-fold .sr-sub-h { padding-inline: 0; }
 }

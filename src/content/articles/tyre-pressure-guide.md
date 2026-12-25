@@ -45,8 +45,6 @@ You look at your tyres and they seem fine. A radial tyre can look perfectly roun
 
 Tyre pressure is the air pressure inside the tyre. It sets how much of the tread touches the road, how the tyre flexes, how hot it runs and how much it resists rolling. Get it wrong and wear, grip, fuel use and safety all suffer.
 
-This guide explains where to find the right figure for your car, how to check it properly, what happens when it is wrong, and how Indian heat, loads and hill roads change the picture.
-
 ## What is the right tyre pressure for your car?
 
 The right figure is set by the car maker for your car and your tyre size. Find it in one of these places:
@@ -119,8 +117,6 @@ Our guide on tyre wear patterns shows how to read the wear on the tread.
 - **A little low or high:** yes, drive carefully to the nearest air pump and correct it.
 - **A tyre clearly flat, bulging, or losing air quickly:** stop and fit the spare or call for help.
 - **A warning light that does not go out after you have corrected the pressure:** have the tyres and the system checked.
-
-If you are in Dehradun, we can check the tyre size and wheel part numbers for your car.
 
 ## What to tell the tyre shop or mechanic
 

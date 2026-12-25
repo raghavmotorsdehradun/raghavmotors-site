@@ -51,8 +51,6 @@ The first heavy shower after a hot, dry summer is when most people discover thei
 
 The rubber edge of a wiper blade is what clears the water. UV light, heat, ozone and dust harden it and wear it away, so in India it ages quickly, especially if the car is parked in the sun.
 
-This guide explains when to replace blades, the types you can choose from, how to find the right size, and how to fit them safely.
-
 ## When do wiper blades need replacing?
 
 AA1Car lists the signs: chattering, streaking, rubber that is cracked, brittle, torn, split or deformed, and a nicked or worn edge. AAA adds squeaking, and blades that bounce across the glass after hot weather hardens the rubber.
@@ -93,7 +91,7 @@ Wipers that are too short leave glass uncleared, and ones that are too long can 
 
 ## Genuine or approved aftermarket: does it matter?
 
-A blade that matches the original length and connector, from a maker with a reasonable reputation, is a sensible choice. Blades of unclear quality that are hard to fit, or have no clear size, are often a waste. If you are in Dehradun, we can check the wiper blade size for your car.
+A blade that matches the original length and connector, from a maker with a reasonable reputation, is a sensible choice. Blades of unclear quality that are hard to fit, or have no clear size, are often a waste.
 
 ## How do you replace a wiper blade?
 

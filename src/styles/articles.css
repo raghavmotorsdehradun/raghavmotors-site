@@ -448,22 +448,6 @@ html:root .ag-quick { background: var(--tint-lime), var(--card-bg); }
 .ag-shoplink svg { color: var(--accent); flex-shrink: 0; transition: transform var(--dur) var(--ease-out); }
 @media (hover: hover) { .ag-shoplink:hover svg { transform: translateX(4px); } }
 
-/* "Shop this part": real products inside the article */
-.ag .ag-buy { margin-block: 2.4em; padding: 16px 14px 12px; }
-.ag .ag-shop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-bottom: 14px; }
-.ag .ag-shop-head h2 { margin: 0; padding: 0; font-weight: 600; letter-spacing: -0.02em; font-size: 21px; line-height: 1.1; color: var(--text); }
-.ag .ag-shop-head h2::before { display: none; }
-.ag .ag-shop-head span { font-size: 13px; color: var(--text-muted); }
-.ag .ag-shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; margin: 0; padding: 0; list-style: none; }
-.ag .ag-shop-grid > li { margin: 0; padding: 0; }
-.ag .ag-shop-grid > li::before { content: none; }
-.ag .ag-shop-grid a { display: grid; gap: 4px; align-content: start; color: var(--text); text-decoration: none; }
-.ag .ag-shop-n { font-size: 15px; font-weight: 600; line-height: 1.25; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ag .ag-shop-b { font-size: 13px; color: var(--text-muted); }
-.ag .ag-shop-v { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--accent); min-height: 32px; }
-.ag .ag-shop-all { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 8px 0 0; padding: 0; }
-@media (hover: hover) { .ag .ag-shop-grid a:hover .ag-shop-n { color: var(--accent); } }
-@media (min-width: 700px) { .ag .ag-shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ag .ag-buy { padding: 22px 22px 14px; } }
 
 /* slim sticky bar, phones only */
 .ag-cta-bar { display: none; }
@@ -507,10 +491,6 @@ html[data-theme='light'] .ag-wa { border-radius: var(--radius-btn); }
 html[data-theme='light'] .ag-search-bar { border-radius: var(--radius); }
 html[data-theme='light'] .ag-chips a { background: var(--surface-1); border-radius: var(--radius-btn); }
 html[data-theme='light'] .ag-showmore { background: var(--surface-1); border-radius: var(--radius-btn); }
-html[data-theme='light'] .ag .ag-shop-grid .stage { border-radius: var(--radius); }
 html[data-theme='light'] .ag-prose blockquote { border-radius: var(--radius); }
 /* category photos: styles/cat-photo.css is not loaded on the guides, so round them here */
 html[data-theme='light'] .ag .cphoto { border-radius: var(--radius); overflow: hidden; }
-@media (max-width: 767px) {
-  html[data-theme='light'] .ag-cta-bar { background: rgba(255, 255, 255, 0.97); border-top-color: var(--line); box-shadow: 0 -12px 28px -16px rgba(28, 26, 20, 0.3); }
-}

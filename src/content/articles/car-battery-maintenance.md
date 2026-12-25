@@ -15,6 +15,7 @@ hero:
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Car_battery.jpg"
 tags: ["battery terminals", "battery corrosion", "battery charging", "car storage"]
 shopCategories: ["car-batteries", "gadgets-tools"]
+shopLink: "/car-battery"
 related: ["car-battery-life-signs", "what-drains-car-battery", "choose-car-battery", "how-to-jump-start-car"]
 faq:
   - q: "What is the white powder on my battery terminals?"
@@ -47,8 +48,6 @@ sources:
 A car battery asks for very little, so it gets forgotten until the day it fails. Loose clamps, white crust on the terminals and a battery that has sat flat for weeks are behind a large share of "dead battery" mornings, and all of them are avoidable.
 
 The battery gives the starter a big burst of current and steadies the car's electrics. Its connections have to be clean and tight to carry that current, and it has to be kept topped up by regular driving.
-
-This guide explains how to check and clean the battery safely, how to keep it charged, and how to store a car that will stand unused for weeks.
 
 ## What do you need to look after a battery?
 
@@ -120,4 +119,4 @@ Stop and see a workshop if the case is cracked, swollen or leaking, if the termi
 
 ## What matters on Indian and hill roads?
 
-Heat and dust are the usual enemies. Park in shade where you can, and wipe dust and moisture off the top of the battery before the monsoon. Rain and humidity speed up corrosion on terminals, so a quick look after the rains is worthwhile. Exide Care also suggests parking in covered, ventilated spots because heat strains the battery. If the car stays at the foot of the hills while you are away for weeks, follow the storage steps above. If you are in Dehradun, we can help you choose the right battery or charger for your car.
+Heat and dust are the usual enemies. Park in shade where you can, and wipe dust and moisture off the top of the battery before the monsoon. Rain and humidity speed up corrosion on terminals, so a quick look after the rains is worthwhile. Exide Care also suggests parking in covered, ventilated spots because heat strains the battery. If the car stays at the foot of the hills while you are away for weeks, follow the storage steps above.

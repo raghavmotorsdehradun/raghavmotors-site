@@ -45,8 +45,6 @@ You flick the headlights on at dusk and one side stays dark. Or both go out on a
 
 A headlight system has a bulb in a socket, a fuse, usually a relay, a switch on the steering column, and wiring and earth connections. Each low beam and high beam often has its own fuse.
 
-This guide explains how to work out which part has failed, what you can fix yourself, whether you can keep driving, and what the repair options are.
-
 ## Which headlight fault do you have?
 
 | Symptom | When it happens | Likely cause |
@@ -104,7 +102,7 @@ You can, in daylight, but you should get it fixed soon. At night, one headlight 
 - **Repair wiring or earths.**
 - **Replace the headlamp assembly** if it is cracked or the housing is damaged.
 
-Bulbs and fuses are easy jobs for most owners, though some cars need the bumper or battery moved. If your car has sealed LED headlamps, a failed unit is usually replaced as a whole, which is a workshop job. If you are in Dehradun, we can check the correct bulb type and part number for your car.
+Bulbs and fuses are easy jobs for most owners, though some cars need the bumper or battery moved. If your car has sealed LED headlamps, a failed unit is usually replaced as a whole, which is a workshop job.
 
 ## What should you remember on Indian and hill roads?
 

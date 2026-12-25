@@ -46,8 +46,6 @@ A diesel engine makes soot. Without filtering, it would leave the exhaust as bla
 
 The catch is that the filter must clean itself, and it can only do that when it gets hot enough for long enough. For people who mostly drive short distances in town, this is where trouble begins.
 
-This guide explains how the DPF works, what the warning light means, and how to keep the filter healthy.
-
 ## How does a DPF work?
 
 The DPF sits in the exhaust and traps soot as the exhaust gas passes through it. Over time the trapped soot builds up. To clear it, the car burns the soot off, turning it into a small amount of ash that leaves through the exhaust. That process is called regeneration.

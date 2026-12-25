@@ -46,8 +46,6 @@ If you drive a BS6 diesel, you may have seen a message on the dashboard asking y
 
 AdBlue is the fluid that lets your diesel meet modern emission limits. Running out is an easy mistake to make and an annoying one, because the car may eventually refuse to start.
 
-This guide explains what AdBlue is, how to top up, and the mistakes to avoid.
-
 ## What is AdBlue?
 
 AdBlue is the trade name for diesel exhaust fluid (DEF). Per BASF, it is a high-purity solution of 32.5 per cent urea in water. Volvo gives the same split, around 67.5 per cent water to 32.5 per cent urea. The name AdBlue is a registered trademark of the German VDA, while the fluid itself is covered by the standard ISO 22241.

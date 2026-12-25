@@ -43,8 +43,6 @@ You are on a stretch of open road, the speedometer climbs, and the steering whee
 
 The steering wheel is the part of the car most sensitive to trouble at the front, because the front wheels, tyres, brakes and steering parts all talk to it directly. Anything that is out of balance, bent or loose at the front tends to arrive as a shake in your hands.
 
-This guide explains what causes steering wheel vibration at different speeds and in different situations, what you can check yourself, and which causes need quick attention.
-
 ## What does each steering wheel vibration pattern mean?
 
 | Pattern | Likely cause | Urgency |
@@ -118,8 +116,6 @@ A workshop can then lift the car and rock each front wheel by hand. Delphi descr
 | Worn tie rod ends, ball joints or bushes | Replace the worn part, then align |
 | Worn wheel bearing | Replace bearing or hub |
 | Worn CV joint | Replace the joint or axle |
-
-If you are in Dehradun, we can check the part numbers for your car once the cause is known.
 
 ## What causes steering wheel shake on Indian and hill roads?
 

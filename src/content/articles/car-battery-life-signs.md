@@ -52,8 +52,6 @@ A battery that is dying rarely says so loudly. The engine cranks a little slower
 
 The battery gives the starter motor a large burst of current to turn the engine, and it steadies the car's electrics while the alternator does the real work. Lead plates inside wear a little with every hot day, deep discharge and short trip, until the battery cannot hold enough charge to start the car.
 
-This guide explains how long a battery usually lasts in India, the signs that one is near the end, the likely causes, a simple voltage check, and when to repair or replace.
-
 ## What are the signs of a dying car battery?
 
 - Slow, heavy cranking, especially on the first start of the day
@@ -122,7 +120,7 @@ If you must travel, switch off the AC and other non-essential loads to reduce st
 
 Cleaning terminals is a job for owners (see [car battery care](/articles/car-battery-maintenance)). > **Safety:** A swollen, cracked or leaking battery should not be jump started or charged. Replace it. Acid burns skin and eyes and the battery can give off flammable gas.
 
-Replacement is simple on many cars, but acid burns skin and eyes and the battery can give off flammable gas, so use a workshop if unsure. Some cars, especially those with start-stop, need the right battery type (EFB or AGM) and may need it registered with the car's electronics. If you are in Dehradun, we can check the battery size and specification for your car.
+Replacement is simple on many cars, but acid burns skin and eyes and the battery can give off flammable gas, so use a workshop if unsure. Some cars, especially those with start-stop, need the right battery type (EFB or AGM) and may need it registered with the car's electronics.
 
 ## How do Indian and hill conditions affect batteries?
 

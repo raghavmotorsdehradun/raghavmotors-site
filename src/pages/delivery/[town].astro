@@ -13,6 +13,7 @@ import FormStep from '../../components/enquiry/FormStep.astro';
 import AskPanel from '../../components/services/AskPanel.astro';
 import ParcelFigure from '../../components/figures/ParcelFigure.astro';
 import Faq from '../../components/seo/Faq.astro';
+import CustomerWords from '../../components/seo/CustomerWords.astro';
 import BestsellerRail from '../../components/towns/BestsellerRail.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
@@ -66,12 +67,17 @@ const steps = [
 const faqs = [
   { q: `Do you send parts to ${town.name}?`, a: `Yes. We send parts to ${town.name} from our shop at ${address}. Message us the part and your car to start.` },
   { q: `How do I order parts for ${town.name}?`, a: `Message us on WhatsApp at ${phone} with your car's make, model and year and the part you need, or call ${phones}. You can also send a photo of the old part or a parts list.` },
-  { q: 'Which brands do you keep?', a: `${rangeLine} See the brands page for the full list, or ask us about a brand you want.` },
-  { q: 'Can I send a photo of the part?', a: `Yes. Send a photo of the old part on WhatsApp or on the request page, with your car's make, model and year, and we will tell you if we have it.` },
 ];
+// Reviews that name the town (exact words from content/reviews.ts). Only Mussoorie has any so far.
+const words: Record<string, { name: string; quote: string }[]> = {
+  mussoorie: [
+    { name: 'balam rawat', quote: 'My car was stuck near mussoorie and they provided me parts at my location within minutes from their location good and genuine service by Raghav Motors' },
+    { name: 'Ravi Rajput', quote: 'My car was stuck in mussorie and Raghav Motors helped me within a single call and sent me parts at my location' },
+  ],
+};
 const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make, model, year):`;
 ---
-<Base settings={settings} title={title} description={description} path={here}
+<Base settings={settings} barText={wa} title={title} description={description} path={here}
   jsonLd={[
     breadcrumbSchema([{ name: 'Home', path: routes.home }, { name: 'Delivery', path: routes.delivery }, { name: town.name, path: here }]),
     faqPage(faqs),
@@ -107,6 +113,8 @@ const wa = `Hi Raghav Motors, I need a part sent to ${town.name}.\nMy car (make,
       </div>
     </div>
   </div>
+
+  {words[town.slug] && <CustomerWords id="h-words" title={`From customers near ${town.name}`} quotes={words[town.slug]!} />}
 
   <section class="wrap what" aria-labelledby="h-what">
     <div class="what-head">

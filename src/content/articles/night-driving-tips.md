@@ -49,8 +49,6 @@ Night driving feels fine until a truck comes round a bend with its high beam on,
 
 In the dark your eyes pick up less detail and judge distance and speed poorly, while glare and tiredness make it worse. The advice here draws on AAA, Geico and other motoring bodies, mostly from the US, but the point applies on any road: you see less, so you have less room and time to stop.
 
-This guide explains how to prepare the car, how to drive at night, and what to watch for on highways and hill roads.
-
 ## Why is driving at night riskier?
 
 - You can see only as far as your headlights reach
@@ -104,8 +102,6 @@ In and around Dehradun, a lot of night driving is exactly that: unlit two-lane h
 - Allow extra time. A long hill descent is tiring, so take breaks.
 - In winter fog, use dipped beam, and fog lamps only if visibility is seriously reduced (see [fog lamps](/articles/fog-lamps-use)).
 - Before a long night trip, check coolant, tyres, fuel and the spare, and tell someone your route.
-
-If you are in Dehradun, we can check the bulb type and part number for your car.
 
 ## What is the quick night-driving checklist?
 

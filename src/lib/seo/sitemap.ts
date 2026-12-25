@@ -36,7 +36,8 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
     case 'categories': {
       const tree = await data.getCategoryTree();
       const lastmod = lastmodFor(); // lists of catalogue parts: they change when the catalogue does
-      return tree.flatMap((c) => [{ path: routes.category(c.slug), lastmod }, ...c.children.map((k) => ({ path: routes.category(k.slug), lastmod }))]);
+      // a single type repeats its category exactly: the type page points here with its canonical, so it stays out
+      return tree.flatMap((c) => [{ path: routes.category(c.slug), lastmod }, ...(c.children.length > 1 ? c.children : []).map((k) => ({ path: routes.category(k.slug), lastmod }))]);
     }
     case 'cars': {
       const [makes, counts, tree, perModel] = await Promise.all([data.getMakes(), data.getCarPartCounts(), data.getCategoryTree(), data.getModelCategoryCounts?.() ?? Promise.resolve(null)]);
@@ -47,7 +48,9 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
         // model + one top category with at least 3 parts: the same rule the model page uses to index itself
         const typed = (md: (typeof live)[number]) => {
           const row = perModel?.get(md.id);
-          return row ? tree.filter((c) => (row[c.id] ?? 0) >= 3).map((c) => ({ path: `${routes.model(m.slug, md.slug)}?category=${c.slug}` })) : [];
+          // all of its parts in one category: that view repeats the car's own page (canonical points there)
+          if (!row || tree.filter((c) => (row[c.id] ?? 0) > 0).length < 2) return [];
+          return tree.filter((c) => (row[c.id] ?? 0) >= 3).map((c) => ({ path: `${routes.model(m.slug, md.slug)}?category=${c.slug}` }));
         };
         return [{ path: routes.make(m.slug) }, ...live.flatMap((md) => [{ path: routes.model(m.slug, md.slug) }, ...typed(md)])];
       });

@@ -45,8 +45,6 @@ A tyre that loses pressure slowly rarely announces it. The car starts to feel he
 
 Checking and correcting pressure is the simplest bit of car care you can do. A small portable inflator turns that from a trip to a petrol pump into a two-minute job at home, and can get you to a tyre shop with a slow leak.
 
-This guide explains whether an inflator is worth it, what the specifications mean, how to choose one, and how to use it safely.
-
 ## Why does tyre pressure matter?
 
 Correct pressure helps handling, braking, tyre life, fuel economy and safety. Under-inflated tyres wear faster, run hotter and are more likely to fail. Tyre pressure monitoring systems, where fitted, only warn you when pressure is a quarter or more below the recommended figure, which is well below the ideal. Check pressures at least once a month, on cold tyres, and include the spare. See our guide on tyre pressure.
@@ -135,7 +133,7 @@ Inflate the tyre to the right pressure, then check it again after an hour and th
 
 ## How does this suit Indian conditions?
 
-Potholes, kerbs and speed breakers cause slow leaks and damaged valves, and a tyre shop is easy to find in a city but not on a hill road at night. A small inflator in the boot helps you reach one. In summer, tyres run hotter and pressure rises, so check cold, and in winter cold air reduces pressure, so check after cold nights. If you are in Dehradun, we can help you with tyre gauges, inflators and valve caps for your car.
+Potholes, kerbs and speed breakers cause slow leaks and damaged valves, and a tyre shop is easy to find in a city but not on a hill road at night. A small inflator in the boot helps you reach one. In summer, tyres run hotter and pressure rises, so check cold, and in winter cold air reduces pressure, so check after cold nights.
 
 ## What mistakes should you avoid?
 

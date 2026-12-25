@@ -10,8 +10,6 @@
  *     --mx / --my once per frame; the lime highlight itself is CSS (::before, opacity fade).
  *  4. Grids: tiles of [data-fx-grid] below the fold rise in by COLUMN (stagger = index modulo
  *     column count, capped at 6) so a long grid does not ripple row after row.
- *  5. Count-up: [data-count] numbers count up once when they scroll into view (final value is in
- *     the HTML, so no-JS and reduced motion show it as is).
  * prefers-reduced-motion: nothing here runs. No new scroll listener: only onScroll().
  */
 import { f1, onScroll, prog, reduced } from './scroll-engine';
@@ -126,33 +124,5 @@ if (!reduced) {
       py = e.clientY;
       if (!queued) { queued = true; requestAnimationFrame(paint); }
     }, { passive: true });
-  }
-
-  /* ---- 5. count-up ---- */
-  const counts = [...document.querySelectorAll<HTMLElement>('[data-count]')].filter(below);
-  if (counts.length && 'IntersectionObserver' in window) {
-    const ease = (t: number) => 1 - Math.pow(1 - t, 4);
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target as HTMLElement;
-        io.unobserve(el);
-        const to = Number(el.dataset.count);
-        if (!Number.isFinite(to)) continue;
-        const t0 = performance.now();
-        const run = (now: number) => {
-          const t = Math.min(1, (now - t0) / 1400);
-          el.textContent = String(Math.round(to * ease(t)));
-          if (t < 1) requestAnimationFrame(run);
-          else el.textContent = String(to);
-        };
-        requestAnimationFrame(run);
-      }
-    }, { threshold: 0.6 });
-    for (const el of counts) {
-      el.style.minWidth = `${el.offsetWidth}px`; // no layout shift while the digits change
-      el.textContent = '0';
-      io.observe(el);
-    }
   }
 }

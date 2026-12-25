@@ -47,8 +47,6 @@ You ordered a filter that looked identical to the old one, and it did not fit. O
 
 The same model name can cover several engines, fuel types, transmissions and production changes. A part that fits a petrol 2019 car may not fit the diesel version of the same year, and a mid-year change can alter it again.
 
-This guide explains what details identify your car, where to find the VIN and part numbers, and how to confirm a part before you buy.
-
 ## What details identify your car exactly?
 
 Collect these before you ask for any part:
@@ -138,7 +136,7 @@ If the part is hard to identify, hidden or part of an assembly, a mechanic can o
 
 ## What is different for Indian cars?
 
-Many popular models in India are sold in several fuel types and trims, with updates during the production run. Cars imported or modified, and cars sold in other markets under the same name, can use different parts. When in doubt, the VIN or a photograph of the old part settles it. If you are in Dehradun, we can check the part number for your car if you send us your model, year, fuel type and photos of the old part.
+Many popular models in India are sold in several fuel types and trims, with updates during the production run. Cars imported or modified, and cars sold in other markets under the same name, can use different parts. When in doubt, the VIN or a photograph of the old part settles it.
 
 ## What mistakes should you avoid?
 

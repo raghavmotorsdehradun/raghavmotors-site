@@ -45,8 +45,6 @@ Open any car care shelf and you will find polish, wax, sealant, ceramic spray, c
 
 Your car's paint is a colour coat with a clear coat on top, and the clear coat does the work of protecting everything beneath it. Every product here either repairs that clear coat, adds a thin layer over it, or covers it with something harder.
 
-This guide explains what polish, wax, sealant, ceramic coating and paint protection film each do, how long they last, and which suits an Indian car that sits in sun, dust and rain.
-
 ## What is the difference between polish and wax?
 
 Polish is a mild abrasive. It removes a very thin layer of paint to take out fine scratches, swirl marks and dullness, which restores gloss. It does not protect the paint afterwards. Wax is a protective layer applied on top, and it does not remove anything.
@@ -91,8 +89,6 @@ PPF is a clear plastic film stuck onto the paint by a professional, either on th
 ## What suits Indian conditions?
 
 Strong sun, dust, bird droppings, monsoon rain and, on hill roads, flying gravel are the real threats. For most cars, regular careful washing plus a wax or sealant every few months is enough. If you drive a lot on highways, the front bumper and bonnet take the chips, and film on those panels is where PPF makes the most sense. Parking in shade and under a clean breathable cover also reduces paint wear. See our guide on car covers and the one on washing at home.
-
-If you are in Dehradun, we can help you choose polish and wax products for your car's paint.
 
 ## How should you prepare paint before any protection goes on?
 

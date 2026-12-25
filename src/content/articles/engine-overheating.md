@@ -48,8 +48,6 @@ The temperature needle is above its usual place, or there is steam coming from u
 
 The engine makes a great deal of heat, and the cooling system (coolant, radiator, fan, thermostat and water pump) carries it away. When any part of that fails, the temperature climbs quickly. What you do in the first minute decides whether the repair is small or very large.
 
-This guide explains what to do on the road, what the warning signs look like, the common causes and when the car is safe to drive again.
-
 ## What are the signs of an overheating engine?
 
 - The gauge moves above its normal middle position or into the red
@@ -192,5 +190,3 @@ Mud and leaves packed into the front of the radiator and the condenser reduce ai
 - Have hoses, cap, belts and fan checked at every service
 - Fix small leaks early
 - Watch the temperature gauge, especially on climbs
-
-If you are in Dehradun and want to match coolant, hoses or a radiator cap to your car, we can check the part numbers with you.

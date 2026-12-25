@@ -43,8 +43,6 @@ The car lurches as it changes up. It hesitates for a moment when you press the a
 
 An AMT, or automated manual transmission, is an ordinary manual gearbox with sensors, a computer and actuators that press the clutch and move the gear lever for you. That design makes it light, simple and economical, but it also means a small pause at each shift is normal. Anything that has changed from how the car felt when you bought it deserves attention.
 
-This guide explains what is normal, what points to a fault, how to drive an AMT gently, and when to go to a workshop.
-
 ## What is normal and what is not?
 
 Some jerkiness is part of the design. The computer cannot lift your foot as smoothly as an experienced driver, so you may feel a nod at each upshift, especially at low speed or under light throttle. Easing off the accelerator for a moment as the car shifts often softens it.
@@ -109,5 +107,3 @@ For hill starts, DriveSpark suggests that on gentle slopes you hold the brake, s
 - Fix oil leaks promptly so the clutch stays clean.
 - Follow the gearbox oil interval in your owner's manual.
 - Ask for software updates and clutch relearns after relevant repairs.
-
-If you are in Dehradun and need the right gear oil or clutch parts identified for your car, we can check the part number with you.

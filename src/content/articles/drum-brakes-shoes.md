@@ -45,8 +45,6 @@ Open the wheel arch of many hatchbacks and sedans on Indian roads and you will f
 
 A drum brake slows the wheel by pushing friction material against a rotating drum. It sits out of sight, so most owners never think about it until the handbrake feels loose or the rear starts to scrape.
 
-This guide explains what is inside a drum brake, how it works, when the brake shoes need changing, and how it differs from a disc brake.
-
 ## How does a drum brake work?
 
 The drum is bolted to the wheel hub and turns with the wheel. Inside it, fixed to a backing plate, sit two curved brake shoes with friction lining on their outer face.
@@ -140,8 +138,6 @@ Drum brakes used to be machined to restore the surface, but this makes the drum 
 On long hill roads such as the Mussoorie or Uttarkashi routes, the front brakes handle most of the heat, but the rear drums are also working. A drum that is badly out of adjustment can drag, heat up and wear unevenly. Dust and water from monsoon roads can get inside, so a rear wheel that squeals after a wet spell is worth checking.
 
 Parking on slopes is common in the hills, and the handbrake works the rear shoes. If the handbrake travel has grown, the shoes may be worn or out of adjustment.
-
-If you are in Dehradun, we can check the part numbers for your car's rear brake shoes and drums.
 
 ## Looking after drum brakes
 

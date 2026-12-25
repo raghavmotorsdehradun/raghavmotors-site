@@ -24,9 +24,10 @@ Read CLAUDE.md first (shop facts, hard rules). Rules that matter most here:
 - **No prices or costs anywhere** (no ₹ figures, no "costs around"). Say "ask us for a price".
 - Never say or imply the shop sources, orders in, or gets parts from anyone. Never use the word
   "counter". Never claim brand partnerships, authorised dealer status, ratings or customer numbers.
-- Do not mention Raghav Motors inside the body more than once, and only naturally (for example
-  "If you are in Dehradun, we can check the part number for your car."). The page layout adds the
-  WhatsApp/Call box and the "Parts for this job" links, so don't write sales copy.
+- Do not mention Raghav Motors in the body unless there is something real to say. The page layout adds the
+  WhatsApp/Call box and the "Parts for this job" links, so no sales copy, no "If you are in Dehradun, we
+  can..." line and no "This guide explains..." paragraph (both cut from every guide on 25 Dec 2026).
+- Write what is true for the reader, not how it was researched: no "the sources we read" or "we could not find".
 - Safety: where a job is risky (brakes, airbags, jacking, battery acid, hot coolant, fuel), say so
   plainly and say when it is a workshop job. Never encourage unsafe DIY.
 - Tone: calm, expert, plain English, short paragraphs, second person. No hype, no clichés ("in

@@ -46,8 +46,6 @@ The service reminder arrives, you book a slot, and a few hours later you get a j
 
 A service is a planned set of inspections, replacements and adjustments, done at distance or time limits set by the car maker. The list grows as the car ages: early services are simple checks, and the bigger ones add fluids, filters and spark plugs.
 
-This guide explains what is checked at each stage, the difference between minor and major services, how severe conditions change the schedule, and how to read a job card.
-
 ## What does a car service include?
 
 A service is a set of maintenance jobs done at fixed distance or time intervals set by the car maker. It has three parts:

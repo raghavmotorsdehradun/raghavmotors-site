@@ -43,8 +43,6 @@ You press the horn at a blind bend and nothing happens. Or there is a weak buzz,
 
 The horn circuit is simple. Pressing the switch in the steering wheel sends a signal through a spiral cable (the clock spring) to a relay, which then powers the horn unit mounted behind the grille or bumper. A fuse protects the circuit.
 
-This guide explains the likely causes in order, how to check the fuse, relay and horn yourself, whether you can keep driving, and what the repair options are.
-
 ## Why has my car horn stopped working?
 
 | Symptom | When it happens | Likely cause |
@@ -98,7 +96,7 @@ You can drive, but you should not for long. The horn is a safety item. On crowde
 - **Repair the wiring or clean connectors.**
 - **Replace the horn switch or clock spring.** A workshop job.
 
-Fitting loud aftermarket horns wired in a hurry is a common reason for blown fuses and relays. If you are in Dehradun, we can check the horn and relay part numbers for your car.
+Fitting loud aftermarket horns wired in a hurry is a common reason for blown fuses and relays.
 
 ## What matters on Indian and hill roads?
 

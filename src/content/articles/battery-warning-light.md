@@ -15,6 +15,7 @@ hero:
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Warning_lights_on_a_vehicle%27s_dashboard_glow_brightly,_indicating_possible_engine_problems._The_display_shows_the_time_as_1806_on_September_4,_2020,_creating_urgency.jpg"
 tags: ["battery light", "charging system", "alternator belt", "warning light"]
 shopCategories: ["car-batteries", "fan-drive-belts"]
+shopLink: "/car-battery"
 related: ["alternator-problems", "car-battery-life-signs", "dashboard-warning-lights", "how-to-jump-start-car"]
 faq:
   - q: "Why is my battery light on while driving?"
@@ -45,8 +46,6 @@ sources:
 You are driving along and a small red battery symbol lights up on the dashboard. The car feels fine, so it is tempting to carry on. That is exactly when it deserves attention.
 
 The light does not mean the battery is flat. It means the charging system is not producing enough current to run the car and charge the battery. The alternator, its belt and its wiring are the usual suspects. Until it is fixed, the car is running on stored battery power.
-
-This guide explains what the light means, the likely causes, what to do straight away, whether you can keep driving, and what the repair options are.
 
 ## What does the battery warning light mean?
 
@@ -103,7 +102,7 @@ If it is a short, low-speed trip to a nearby garage, in daylight, with electrics
 - **Replace the battery.** If it fails a load test or will not hold charge.
 - **Repair wiring or the warning circuit.**
 
-Cleaning terminals and checking a belt are jobs many owners can do, but belts, alternators and wiring should be done by a workshop if you are unsure. If you are in Dehradun, we can check the correct belt or battery for your car.
+Cleaning terminals and checking a belt are jobs many owners can do, but belts, alternators and wiring should be done by a workshop if you are unsure.
 
 ## What should you know on Indian and hill roads?
 

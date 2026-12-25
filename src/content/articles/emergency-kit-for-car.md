@@ -44,8 +44,6 @@ Most breakdowns are not dramatic. A puncture on a quiet stretch, a dead battery 
 
 A kit does not need to be large or elaborate. It needs to be complete enough for the common problems, checked now and then, and stored where you can reach it.
 
-This guide explains what to keep in the car, what to add for the monsoon, winter and hill trips, and how to look after the kit.
-
 ## What should every car carry?
 
 ### For a flat tyre
@@ -105,7 +103,7 @@ Check the spare regularly. A flat spare is no use, and many people never check i
 
 ## What is different in India?
 
-Mobile coverage can drop on hill roads and some highway stretches, so keep a printed list of numbers and tell someone your route. Help can take time on quiet stretches. A portable jump starter helps when you are alone, and a tyre inflator helps with the many slow punctures caused by potholes. A small car fire extinguisher is something many owners choose to carry, but check its type and expiry date and secure it so it cannot roll. If you are in Dehradun, we can help you find suitable bulbs, fuses and a jump starter for your car.
+Mobile coverage can drop on hill roads and some highway stretches, so keep a printed list of numbers and tell someone your route. Help can take time on quiet stretches. A portable jump starter helps when you are alone, and a tyre inflator helps with the many slow punctures caused by potholes. A small car fire extinguisher is something many owners choose to carry, but check its type and expiry date and secure it so it cannot roll.
 
 ## What should you look for in a portable jump starter?
 

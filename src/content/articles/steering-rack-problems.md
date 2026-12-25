@@ -43,8 +43,6 @@ The steering has started to feel different. Perhaps the wheel is heavier at park
 
 The steering rack is the part that does the real work of turning the wheels. When it is worn or leaking, the car can still move, but you lose precision and, in the worst case, assistance.
 
-This guide explains what the rack does, which signs point to it, the common causes, and why the repair belongs in a workshop.
-
 ## What does a steering rack do?
 
 Most cars sold in India use rack and pinion steering. A small gear (the pinion) at the end of the steering column meshes with a toothed bar (the rack). Turn the wheel and the bar slides left or right. At each end of the bar a tie rod pushes or pulls the steering arm on the wheel.
@@ -120,7 +118,7 @@ For a small boot tear or a faint seep, a short careful drive to a workshop is re
 - **Hoses and fittings:** a leaking line can be replaced without touching the rack.
 - **Rack itself:** worn teeth or internal seal damage normally means replacing the rack or fitting a reconditioned one, since the seals are hard to reach.
 
-NAPA notes that workshops often fit a reconditioned rack when fixing leaks for this reason. After any rack work, the wheels need an alignment. If you are in Dehradun, we can help you match the right steering part to your car's make and model.
+NAPA notes that workshops often fit a reconditioned rack when fixing leaks for this reason. After any rack work, the wheels need an alignment.
 
 ## On Indian and hill roads
 

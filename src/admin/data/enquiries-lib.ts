@@ -245,9 +245,6 @@ export function dayShort(day: string): string {
   return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(new Date(day + 'T00:00:00Z'));
 }
 
-/** "2 days late", "1 day late", or '' when due today or later. */
-export const lateText = (day: string) => { const n = daysLate(day); return n > 0 ? `${n} ${n === 1 ? 'day' : 'days'} late` : ''; };
-
 /** Fill {name} and {part} in a saved reply. No name: "Hi {name}," becomes "Hi,". */
 export function fillReply(body: string, name: string | null, part: string | null): string {
   const who = (name ?? '').trim();

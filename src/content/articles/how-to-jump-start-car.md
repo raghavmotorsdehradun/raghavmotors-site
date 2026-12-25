@@ -46,8 +46,6 @@ A flat battery is the most common reason a car will not start, and a jump start 
 
 Jump starting borrows current from a healthy battery to turn your engine. Done in the right order it is safe and takes about ten minutes. Done carelessly it can blow fuses, damage electronics or ignite gas around the battery.
 
-This guide explains what you need, the exact clamp order, the mistakes to avoid and what to do after the engine starts.
-
 ## What do you need to jump start a car?
 
 - A set of jumper cables in good condition, with no fraying and no rusted clamps

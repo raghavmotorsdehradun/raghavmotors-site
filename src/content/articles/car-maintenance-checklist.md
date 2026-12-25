@@ -46,8 +46,6 @@ Most car trouble does not arrive without warning. A tyre looks a little flat, th
 
 A routine does not need to be long. Checking the same few things at fixed intervals, weekly, monthly and at every service, is the simplest way to catch faults while they are still small and easy to fix.
 
-This guide explains what to look at each week and each month, what to leave to the workshop at every service, and how Indian and hill driving changes the routine.
-
 ## What should you check every week?
 
 You do not need tools for this. Do it on a day you are already going to the car, say Sunday morning.
@@ -96,7 +94,7 @@ Brake fluid and coolant are changed on a time basis as well as by distance. Some
 
 Your car probably works harder than the manual's "normal" case. Stop-start traffic, dust, potholes, speed breakers, heat in summer and heavy rain make most Indian driving fall under the "severe" conditions that many makers describe in their manuals. If you drive up to Mussoorie or on the Rishikesh and Uttarkashi roads, long climbs and descents add heat to the engine, coolant, brakes and clutch.
 
-In practice this means checking the air filter and tyres more often than the minimum, keeping an eye on brake pad thickness before the hills, and not stretching an oil change to the last kilometre. If you are in Dehradun, we can check the part number for your car when you are ready to replace any of the items above.
+In practice this means checking the air filter and tyres more often than the minimum, keeping an eye on brake pad thickness before the hills, and not stretching an oil change to the last kilometre.
 
 ## What should you check before each season?
 

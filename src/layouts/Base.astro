@@ -186,6 +186,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         addEventListener('pagereveal', function (e) {
           var t = e.viewTransition;
           if (!t) { c.remove('vt'); return; }
+          c.add('arrived'); // came through a page transition: the photo has already made its entrance (scroll-fx.css)
           still(t);
           t.ready.catch(q); t.updateCallbackDone.catch(q); t.finished.catch(q);
           var n = w.navigation, from = n && n.activation && n.activation.from ? path(n.activation.from.url) : '';
@@ -206,7 +207,7 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <main id="main">
       <slot />
     </main>
-    <Footer settings={settings} facts={footerFacts} />
+    <Footer settings={settings} facts={footerFacts} waText={barText} />
     {showBar && <ContactBar settings={settings} text={barText} productId={barProductId} waLabel={barWaLabel} />}
     <NavLoader />
     <CarDialog />

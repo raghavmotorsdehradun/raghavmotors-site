@@ -48,8 +48,6 @@ Floor mats are the simplest way to protect a car's interior, and also one of the
 
 The right mat keeps the carpet clean and the cabin dry. The wrong one slides, hides the pedals or traps water against the floor, which leads to smells, rust and, at worst, a safety hazard.
 
-This guide explains the main types of mats, how to compare them, how to choose one that fits your car, and the pedal safety rule that matters most.
-
 ## What does a floor mat do?
 
 A mat takes the wear from shoes, stops dirt and moisture reaching the original carpet, and makes cleaning quicker. Mats that fit properly and have raised edges also catch spilled drinks and muddy water. They do not make a car waterproof, so a wet cabin still needs drying.
@@ -93,7 +91,7 @@ Follow these rules, which carmakers and road-safety bodies such as the US NHTSA 
 
 ## What suits Indian conditions?
 
-Dust, monsoon mud and wet shoes are the big problems, so mats with raised edges and a water-resistant surface earn their keep. If you drive to the hills often, you will track in mud and gravel, and a deep-edged mat that can be taken out and hosed down is easier to live with. In the monsoon, lift mats regularly and make sure the carpet beneath is dry, because water trapped under a mat causes smells and eventually rust. If you are in Dehradun, we can check the model and variant of your car so you know which mat shape and size suits it.
+Dust, monsoon mud and wet shoes are the big problems, so mats with raised edges and a water-resistant surface earn their keep. If you drive to the hills often, you will track in mud and gravel, and a deep-edged mat that can be taken out and hosed down is easier to live with. In the monsoon, lift mats regularly and make sure the carpet beneath is dry, because water trapped under a mat causes smells and eventually rust.
 
 ## Why does the steering side matter in India?
 

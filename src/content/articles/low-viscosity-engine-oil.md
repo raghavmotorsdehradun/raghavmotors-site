@@ -4,6 +4,7 @@ description: "Why some newer engines call for thin oils like 0W-20 and 0W-16, wh
 topic: engine
 type: explainer
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Thin oils such as 0W-20 and 0W-16 flow quickly and cut internal friction, which can help fuel economy and cold starts. They are specified only for engines built with the tight clearances and oil pumps to suit them. Use the grade in your owner's manual: a thin oil in an engine designed for a thicker one, or the reverse, is not a safe experiment."
@@ -42,8 +43,6 @@ sources:
 If you have seen 0W-20 or 0W-16 in a newer car's manual, you may have wondered whether it is a misprint. For decades the familiar grades were 10W-30, 15W-40 and 20W-50, and a thick oil felt like a safe oil.
 
 Carmakers are now writing thinner grades into manuals for some engines. They have reasons, and they are good ones, but only for the engines designed for them.
-
-This guide explains what the numbers mean, why thin oils exist, and why the right choice is the one in your manual.
 
 ## What do the numbers on an oil can mean?
 
@@ -90,13 +89,13 @@ The specification matters as well as the grade. Thin oils are made to meet parti
 
 ## Can you use a thin oil in an older car?
 
-Do not do it on your own. An older engine was designed around a thicker oil, and the maker's manual reflects that. Switching to a thin one is not an upgrade, and nothing in the sources here supports it. The same applies in the other direction: do not put thick oil into an engine designed for 0W-20 because thick feels safer. Mobil is clear that engines have varying lubrication needs, and its advice about savings applies to the lower grade your engine is designed for.
+Do not do it on your own. An older engine was designed around a thicker oil, and the maker's manual reflects that. Switching to a thin one is not an upgrade. The same applies in the other direction: do not put thick oil into an engine designed for 0W-20 because thick feels safer. Mobil is clear that engines have varying lubrication needs, and its advice about savings applies to the lower grade your engine is designed for.
 
 > **Safety:** If your manual lists a thin grade and your workshop wants to use something thicker "for Indian conditions", ask them to show the specification they are following. A grade chosen on habit rather than on the manual is a gamble.
 
 ## On Indian and hill roads
 
-Heat and traffic are the usual concerns in India, and they are the reason some people worry about thin oil. Sources here do not say that Indian conditions change the answer. Your manual is written for the engine, and some list different grades for different climates. If yours does, the hot-weather grade is the sensible one for a Dehradun summer, and the cold-weather grade can suit winter mornings if the manual allows it.
+Heat and traffic are the usual concerns in India, and they are the reason some people worry about thin oil. They do not change the answer. Your manual is written for the engine, and some list different grades for different climates. If yours does, the hot-weather grade is the sensible one for a Dehradun summer, and the cold-weather grade can suit winter mornings if the manual allows it.
 
 On long hill climbs, check the oil level before you go. Thin oil is not an excuse to skip the dipstick, and a low level is worse than any grade.
 
@@ -107,5 +106,3 @@ On long hill climbs, check the oil level before you go. Thin oil is not an excus
 - Do not move to a thinner or thicker oil on a friend's advice
 - Keep the service interval in the manual
 - Change the oil filter along with the oil
-
-If you are in Dehradun, we can check the grade for your model and year.

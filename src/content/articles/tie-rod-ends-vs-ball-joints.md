@@ -46,8 +46,6 @@ If you have ever been told that your car needs a tie rod end, a ball joint, or b
 
 They do different jobs, though. One steers the wheel and the other lets it move with the road. Understanding the difference helps you read a workshop's diagnosis and describe a noise accurately.
 
-This guide explains where each part is, how they fail, and why neither is a part to put off.
-
 ## What is a tie rod end?
 
 The tie rod end is the outer end of the steering linkage. When you turn the steering wheel, the steering rack pushes or pulls a rod on each side. The outer tie rod end connects that rod to the wheel's hub carrier (the knuckle) and swings the wheel to the left or right. MOOG describes the inner end as attached to the rack and the outer end to the wheel spindle.
@@ -111,7 +109,7 @@ Treat any knock from the front end as a reason to book an inspection. Tire Revie
 
 Tire Review adds that many newer joints use fasteners that need an exact torque and sometimes a further turn, and are not reused. This is why the job belongs in a workshop, not a driveway.
 
-Left and right tie rods can have threads that run in opposite directions, so the side must be confirmed before fitting. If you are in Dehradun, we can check part numbers for your car before the work starts.
+Left and right tie rods can have threads that run in opposite directions, so the side must be confirmed before fitting.
 
 ## On Indian and hill roads
 

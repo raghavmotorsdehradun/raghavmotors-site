@@ -4,6 +4,7 @@ description: "Engine oil change intervals in km and months, why dust, heat and s
 topic: engine
 type: guide
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Follow the distance and the time limit in your owner's manual, whichever comes first. Many cars sold in India list 10,000 km or one year, while some list more. If your driving is mostly short trips, heavy traffic, dust or hill climbs, the manual's severe-use schedule, or an earlier change, is the safer choice."
@@ -18,7 +19,7 @@ shopCategories: ["engine-oil", "oil-filters"]
 shopLink: "/services/car-service"
 related: ["engine-oil-grades-explained", "synthetic-vs-mineral-oil", "check-engine-oil-level", "oil-filter-guide"]
 faq:
-  - q: "Is the old 3,000 km rule still valid?"
+  - q: "Is the old 3,000-mile (5,000 km) rule still valid?"
     a: "No. It comes from older engines and oils. Modern engines and oils are built for much longer intervals, and the figure to follow is in your owner's manual."
   - q: "My car does only a few hundred km a month. Do I still need to change oil?"
     a: "Yes. Oil ages with time as well as distance, and short trips leave moisture and fuel in the oil. Change it at the time limit in the manual, usually one year, even if the distance is low."
@@ -48,8 +49,6 @@ sources:
 Ask five people how often to change engine oil and you will hear five different numbers: 5,000 km from one mechanic, 7,500 from another, 10,000 from the manual and something else from a friend with a similar car.
 
 Oil ages in two ways. Distance matters, because it is heated and sheared millions of times. Time matters too, because oil absorbs moisture and combustion by-products even while the car sits in the garage. That is why makers give both a distance and a time limit.
-
-This guide explains what makers actually say, what counts as severe use on Indian roads and how to decide for your own car.
 
 ## Why does engine oil need changing at all?
 
@@ -150,5 +149,3 @@ Yes. It holds the dirt that the oil has collected, and a clogged or old one can 
 - Change the filter with the oil
 - Use the grade and quality code the manual asks for
 - Keep a note of the date and odometer reading of the last change
-
-If you are in Dehradun and unsure which oil and filter suit your car, bring the car or the registration details and we can check the part numbers with you.

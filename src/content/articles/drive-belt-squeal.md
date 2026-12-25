@@ -45,8 +45,6 @@ A high squeal from under the bonnet when you start the car, turn the steering or
 
 That belt, often called the drive belt, accessory belt or serpentine belt, wraps around several pulleys and turns the alternator, the AC compressor, the power steering pump and on many cars the water pump. A tensioner keeps it tight. NAPA says that normal serpentine belt operation should be nearly silent.
 
-This guide explains what the noises mean, how to inspect the belt and tensioner, whether you can keep driving and when to repair or replace.
-
 ## What does a squealing or chirping belt mean?
 
 - **Squealing:** the belt is slipping over the pulleys instead of turning them. Causes include a worn belt, a weak tensioner, or contamination
@@ -159,5 +157,3 @@ Heat, dust and monsoon mud age belts faster, and a belt that works hard to drive
 - Fix oil and coolant leaks promptly
 - Replace the tensioner with the belt on a higher-mileage car
 - Use the right belt for your engine, with the correct length and rib count
-
-If you are in Dehradun, we can look up the right drive belt for your car by part number.

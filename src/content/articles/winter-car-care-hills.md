@@ -4,6 +4,7 @@ description: "Prepare your car for cold mornings, fog and frost: battery, coolan
 topic: care
 type: guide
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Cold weakens batteries, thickens oil and fogs glass. Before winter, get the battery load-tested, check coolant strength, set tyre pressures when cold, replace tired wipers, and make sure the demister and heater work. For high, freezing roads, add a jump starter and ask about anti-gel diesel."
@@ -25,7 +26,7 @@ faq:
   - q: "Do I need winter tyres in Dehradun?"
     a: "For normal town and valley use, no. For roads with regular snow or ice, such as higher parts of the hills, tyre choice and chains matter. Check local conditions and your tyre's condition and pressure first."
   - q: "What should I do if the car does not start on a cold morning?"
-    a: "Do not keep cranking, which drains the battery. Turn off lights and accessories, wait a minute and try once more. If it still fails, use a jump starter or call for help. Our jump start page explains the process."
+    a: "Do not keep cranking, which drains the battery. Turn off lights and accessories, wait a minute and try once more. If it still fails, use a jump starter or call for help. Our guide on how to jump start a car explains the steps."
   - q: "How do I know my battery is weak before it fails?"
     a: "Slow cranking, dim headlights at idle and flickering dashboard lights are early signs. A load test at a workshop gives a clear answer."
   - q: "Does coolant need changing before winter?"
@@ -45,8 +46,6 @@ sources:
 The first cold morning of the year is when many cars fail to start. The engine turns slowly, the lights dim, and the car that was fine in October needs a jump start in December.
 
 Cold thickens oil, slows the chemical reaction in the battery and fogs the glass. In Dehradun the nights are cold but not extreme, while the roads up towards Mussoorie and beyond add frost, fog and shaded wet patches.
-
-This guide explains what to check before winter, how to deal with cold starts and fog, what is different for diesel cars, and how to prepare for hill roads.
 
 ## Why does the battery matter most in winter?
 
@@ -120,8 +119,6 @@ Diesel can thicken and form wax crystals in severe cold, which clogs the fuel fi
 ## How should you drive on hill roads in winter?
 
 Fog, black ice and shaded patches that stay wet all day are the real hazards. Slow down earlier than you would in summer, brake gently in a straight line, and drop to a lower gear on descents rather than riding the brakes. Do not start a hill drive in dense fog when you can wait an hour. Carry a torch, a blanket, water, a tow rope and a jump starter, and keep the fuel tank at least half full.
-
-If you are in Dehradun, we can check the part number for your battery or wipers so you can replace them before the cold nights.
 
 ## What is the quick winter checklist?
 

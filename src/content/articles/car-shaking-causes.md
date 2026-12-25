@@ -4,6 +4,7 @@ description: "A car that shakes is telling you something. Find the cause by when
 topic: troubleshooting
 type: troubleshooting
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Workshop job"
 quickAnswer: "Note when the shake happens. At idle it is usually the engine or its mounts. At steady highway speed it is most often wheels and tyres. Under acceleration look at the drive shafts, CV joints and mounts, and when braking suspect the brake discs. Shaking while braking, or with a loose-feeling wheel, should be checked straight away."
@@ -43,8 +44,6 @@ Your car used to feel smooth. Now there is a shudder through the seat, a buzz in
 
 A running car always makes some vibration, but its engine, wheels, brakes and suspension are designed to keep it from reaching you. When something wears, loosens or goes out of balance, the shake gets through. The trick to finding the cause is the situation in which it appears.
 
-This guide explains what causes a car to shake at idle, at speed, under acceleration and when braking, what you can check, and which cases cannot wait.
-
 ## What causes a car to shake? A quick guide
 
 | When it shakes | Where you feel it | Likely cause |
@@ -78,7 +77,7 @@ A worn timing belt or stretched chain can cause shaking and serious engine damag
 At steady speed, wheels and tyres are the first place to look.
 
 ### Out-of-balance wheels
-Sources say these often shake the car in a band of speed, roughly 80 to 110 km/h, and the shake can ease off above or below it. Front wheels show in the steering wheel, rear wheels in the seat.
+These often shake the car in a band of speed, roughly 80 to 110 km/h, and the shake can ease off above or below it. Front wheels show in the steering wheel, rear wheels in the seat.
 
 ### Tyre damage or uneven wear
 A bulge, flat spot, worn tread or tread separation can all shake the car. Low tyre pressure can add to it.
@@ -140,8 +139,6 @@ Braking shake affects how well the car stops. Do not leave it for months.
 | Worn spark plugs or injectors | New plugs, injector cleaning or replacement |
 | Failed engine mounts | Replace the mounts |
 | Worn CV joint or axle | Replace the boot, joint or axle |
-
-If you are in Dehradun, we can look up the right part number for your car once the workshop has found the fault.
 
 ## What shakes cars on Indian and hill roads?
 

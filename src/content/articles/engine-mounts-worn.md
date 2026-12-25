@@ -46,8 +46,6 @@ The car shudders at traffic lights, the whole cabin hums at idle, or there is a 
 
 Engine and gearbox mounts connect the powertrain to the body. They hold the engine firmly while isolating the cabin from vibration. Each mount contains a rubber bushing, and some designs add fluid chambers to damp vibration over a wider range. As the rubber ages, cracks, goes soft or the fluid leaks, the engine is free to move and shake.
 
-This guide explains the signs of worn mounts, how to check them, whether you can keep driving and what replacement involves.
-
 ## What are the signs of a bad engine mount?
 
 - Excess vibration at idle, at start-up or on heavy acceleration
@@ -162,5 +160,3 @@ Potholes, speed breakers and broken roads give mounts a hard life. Stop-start ci
 - Drive smoothly, with gentle clutch use
 - Have the mounts checked at services
 - Replace a cracked or leaking mount before it takes other parts with it
-
-If you are in Dehradun, we can help identify the right mount for your car by part number.

@@ -607,6 +607,8 @@ def description(name: str, p: dict, sub: str, specs: dict, n_fits: int) -> str |
         what = _kind(name)
     if sub == "Oil Filters" and re.search(r"steering|transmission|gear", name, re.I):
         what = _kind(name) if re.search(r"steering oil filter", name, re.I) else None
+    if sub == "Brake Cylinders & Calipers" and re.search(r"master|booster", name, re.I):
+        what = "Turns your push on the brake pedal into fluid pressure that works the brakes."
     if what:
         bits.append(what)
     w = specs.get("warranty")

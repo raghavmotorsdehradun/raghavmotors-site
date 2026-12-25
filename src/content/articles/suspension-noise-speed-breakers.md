@@ -45,8 +45,6 @@ You slow for a speed breaker, roll over it, and something underneath goes clunk.
 
 The suspension is a set of arms, links, joints, rubber bushes and mounts that hold the wheels to the car and let them move. When a rubber bush wears or a joint loosens, metal moves against metal, and you hear it as a knock or clunk, especially over bumps.
 
-This guide explains what the common causes are, which noises are worth acting on quickly, how to narrow it down, and what to tell the workshop.
-
 ## What causes a clunk over speed breakers?
 
 iFixit describes the basic mechanism: worn rubber bushings and escaped grease let metal parts rub together, causing knocks and clicks that grow louder over time. Which part is at fault shows in where, when and how the noise happens.
@@ -131,7 +129,7 @@ A recording of the noise on your phone, taken by a passenger, can help the mecha
 
 Speed breakers in India come in all heights, many unmarked, and potholes appear after every monsoon. Crossing them quickly, with a full load, hammers links, bushes and mounts. Hill roads add broken edges and loose stones.
 
-Slow down to a crawl, take the breaker straight, and release the brake just before the front wheels climb on, not while they are on it. Hard braking on the slope loads the front suspension at its worst moment. After a particularly hard hit, listen for new noises and look for a bent wheel or a tyre bulge. If you are in Dehradun, we can check the part numbers for the links, bushes and mounts your car uses.
+Slow down to a crawl, take the breaker straight, and release the brake just before the front wheels climb on, not while they are on it. Hard braking on the slope loads the front suspension at its worst moment. After a particularly hard hit, listen for new noises and look for a bent wheel or a tyre bulge.
 
 ## What can you do before the visit?
 

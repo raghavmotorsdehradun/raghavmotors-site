@@ -48,8 +48,6 @@ The engine shakes at a red light, stumbles when you press the accelerator, and t
 
 A cylinder misfires when its fuel does not ignite properly. Three things have to be right: a strong spark, the correct amount of fuel and enough compression. When one fails, the engine runs on fewer cylinders, shakes and loses power, and unburnt fuel goes into the exhaust.
 
-This guide explains the common causes, how to tell them apart, whether you can keep driving and what the repair options are.
-
 ## What are the signs of a misfire?
 
 - Shaking or a lumpy idle
@@ -165,5 +163,3 @@ Heat in summer traffic stresses coils, and monsoon moisture can find cracks in c
 - Keep the engine bay clean and dry, and fix oil leaks onto plugs
 - Do not ignore a flickering check engine light
 - Have coils and leads inspected on older cars
-
-If you are in Dehradun, we can help you match coils and spark plugs to your car by part number.

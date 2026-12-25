@@ -109,7 +109,7 @@ Some automatics are described as "lifetime fill", but the fluid still ages. Chec
 7. Battery terminals and a battery test
 8. A written note of what was checked and what is due next
 
-Writing the dates and distances of each item in your service book lets you plan ahead. If you are in Dehradun, we can help you find the right filter, wiper size or brake fluid grade for your car.
+Writing the dates and distances of each item in your service book lets you plan ahead.
 
 ## On Indian and hill roads
 

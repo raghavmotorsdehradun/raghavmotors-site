@@ -22,8 +22,10 @@ interface Props {
   settings: ShopSettings;
   /** false on pages that already show the address, hours and phones (home, contact): the footer then leaves them out. */
   facts?: boolean;
+  /** The page's own WhatsApp message, same as its header and bottom bar. */
+  waText?: string;
 }
-const { settings: s, facts = true } = Astro.props;
+const { settings: s, facts = true, waText = GENERAL_MESSAGE } = Astro.props;
 const socials = [
   s.instagram_url && { href: s.instagram_url, label: 'Instagram' },
   s.facebook_url && { href: s.facebook_url, label: 'Facebook' },
@@ -41,12 +43,12 @@ const addr = shortAddress(s);
 const cut = addr.search(/,\s*(opp|opposite|near)\b/i);
 const addrMain = cut > 0 ? addr.slice(0, cut) : addr;
 const addrRest = cut > 0 ? addr.slice(cut).replace(/^,\s*/, '') : '';
-// Accessories and batteries: link their real categories when they exist (found as the home page does)
+// Accessories and batteries: link their real categories when they exist (found as the home page does); batteries go to the battery finder
 const flat: CategoryRow[] = (await getData().getCategoryTree()).flatMap((c) => [c, ...c.children]);
 const extra = [/accessor/, /batter/]
   .map((re) => flat.find((c) => re.test(c.slug)))
   .filter(Boolean)
-  .map((c) => ({ href: routes.category(c!.slug), label: c!.name }));
+  .map((c) => (/batter/.test(c!.slug) ? { href: routes.carBattery, label: 'Car batteries' } : { href: routes.category(c!.slug), label: c!.name }));
 const shop: { href: string; label: string; bolt?: boolean }[] = [
   { href: routes.categories, label: 'All categories' },
   { href: routes.cars, label: 'Shop by car' },
@@ -102,7 +104,7 @@ const help: { href: string; label: string; blank?: boolean }[] = [
         <ul role="list" class="nums">
           <li><a class="mono" href={telHref(s.phone)} data-tap="call" data-source="other">{displayPhone(s.phone)}</a></li>
           {alts.map((alt) => <li><a class="mono" href={telHref(alt)} data-tap="call" data-source="other">{displayPhone(alt)}</a></li>)}
-          <li><a class="wa" href={waHref(s.whatsapp, GENERAL_MESSAGE)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other" aria-label="Ask on WhatsApp">WhatsApp</a></li>
+          <li><a class="wa" href={waHref(s.whatsapp, waText)} target="_blank" rel="noopener" data-tap="whatsapp" data-source="other" aria-label="Ask on WhatsApp">WhatsApp</a></li>
         </ul>
       </div>
     </div>}

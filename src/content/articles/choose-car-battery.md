@@ -15,7 +15,7 @@ hero:
   sourceUrl: "https://www.flickr.com/photos/98545783@N00/2198064975"
 tags: ["car battery", "Ah rating", "CCA", "AGM", "EFB"]
 shopCategories: ["car-batteries"]
-shopLink: "/services/battery-replacement"
+shopLink: "/car-battery"
 related: ["car-battery-life-signs", "car-battery-maintenance", "what-drains-car-battery", "alternator-problems"]
 faq:
   - q: "Can I fit a battery with a higher Ah rating than the original?"
@@ -48,8 +48,6 @@ sources:
 A shelf of car batteries is a wall of numbers: Ah, CCA, group codes, warranty months. It is easy to pick on brand or on the biggest figure, and still end up with a battery that does not fit or does not suit your car.
 
 The battery supplies a large burst of current to the starter motor and steadies the electrical system while the engine runs. Cars with start-stop, many electronics or a big music system ask more of it than a basic older car, so the right type matters as much as the size.
-
-This guide explains what the numbers mean, how the battery types differ, how to match a replacement to your car, and what to check before you buy.
 
 ## What do Ah, CCA and the other numbers mean?
 
@@ -98,7 +96,7 @@ Many branded batteries are made to the same dimensions and specifications as the
 
 ## Does the Indian climate or the hills change the choice?
 
-In the plains, heat and long idling in traffic shorten battery life, so a warranty period that suits hot-climate use is worth checking. Royal Sundaram notes a typical life of about 3 to 5 years, with less in hotter regions. If you live around Dehradun or drive often to Mussoorie and higher, CCA matters a little more because winter mornings are cold. In that case, do not pick the lowest CCA figure that fits. If you are in Dehradun, we can check the battery size and polarity for your car.
+In the plains, heat and long idling in traffic shorten battery life, so a warranty period that suits hot-climate use is worth checking. Royal Sundaram notes a typical life of about 3 to 5 years, with less in hotter regions. If you live around Dehradun or drive often to Mussoorie and higher, CCA matters a little more because winter mornings are cold. In that case, do not pick the lowest CCA figure that fits.
 
 ## What is the quick buying checklist?
 

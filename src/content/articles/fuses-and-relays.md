@@ -51,8 +51,6 @@ When the horn goes silent, a power window stops, the cigarette lighter socket go
 
 A fuse is a deliberate weak link: a thin strip of metal that melts if too much current flows, protecting the wiring behind it. A relay is a switch that lets a small current from a button control a big current for something hungry, like the horn or headlights.
 
-This guide explains how to find the fuse box, identify and replace a blown fuse, test a relay, and know when to stop and call an electrician.
-
 ## What do you need to check a fuse?
 
 - The owner's manual, which shows the fuse box locations and diagrams
@@ -122,4 +120,4 @@ It depends on what the fuse protects. A dead cigarette-lighter socket or rear wi
 
 Monsoon water and humidity can get into fuse boxes, especially those in the engine bay or low in the footwell, and cause corrosion and intermittent faults. If you drive through standing water, check the fuse boxes afterwards. Keep a few spare fuses and a puller in the glovebox, because help can be far away on the road to Mussoorie or beyond.
 
-Cars in India often carry aftermarket lights, music systems and chargers wired in by the roadside, and those are a common reason for fuses blowing repeatedly. If you are in Dehradun, we can check the fuse and relay part numbers for your car.
+Cars in India often carry aftermarket lights, music systems and chargers wired in by the roadside, and those are a common reason for fuses blowing repeatedly.

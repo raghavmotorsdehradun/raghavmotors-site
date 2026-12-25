@@ -45,8 +45,6 @@ You turn the wheel at a parking spot and it is suddenly much heavier than yester
 
 Power steering uses a pump and fluid, or an electric motor, to make the wheels easy to turn. Older and many budget cars use hydraulic systems. A growing number of newer cars use electric ones. Spinny reports that most new cars sold in India now use electric power steering. Each type fails in its own way.
 
-This guide explains how to tell which system your car has, what each sign means, what you can check yourself, and when you should stop driving.
-
 ## How do hydraulic and electric power steering differ?
 
 | | Hydraulic | Electric |
@@ -128,7 +126,7 @@ Loss of assist does not mean loss of steering, but a heavy wheel can slow your r
 
 Leaking parts usually need replacing rather than patching. Fluid change intervals vary widely between sources, so follow your owner's manual. Spinny suggests checking the fluid regularly on hydraulic systems, for example at every oil change.
 
-Electric steering faults need diagnostic tools, and after a battery disconnection or alignment the sensors may need calibration. Leave them to a workshop. If you are in Dehradun, we can check the belt and steering part numbers for your car.
+Electric steering faults need diagnostic tools, and after a battery disconnection or alignment the sensors may need calibration. Leave them to a workshop.
 
 ## What to tell the mechanic
 

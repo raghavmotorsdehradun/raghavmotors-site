@@ -4,6 +4,7 @@ description: "How to choose manual gearbox oil: viscosity, GL-4 vs GL-5, why not
 topic: engine
 type: guide
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Workshop job"
 quickAnswer: "Use the gearbox oil grade and API rating your owner's manual specifies, often a 75W or 80W grade with GL-4 for a synchromesh manual gearbox. GL-5 is not a safe substitute unless the maker approves it, and mixing types is best avoided. Follow the manual's change schedule, and have the level checked if you see leaks or the gears turn notchy."
@@ -43,8 +44,6 @@ The engine oil gets all the attention. The gearbox sits below it, quietly workin
 
 The oil in a manual gearbox cuts friction between gears, protects the bearings and helps the synchronisers do their job. When it ages or the level drops, the first sign is often a stiffer, noisier shift.
 
-This guide explains how to choose the right oil, what a proper change involves, and what to ask your workshop.
-
 ## What does manual gearbox oil do?
 
 Castrol lists the jobs its manual transmission fluids are designed for: wear protection, synchroniser performance, resistance to oxidation and heat, and smooth shifting. A gearbox has gears under heavy load and synchroniser rings that match gear speeds. The oil has to protect the first without making the second slip.
@@ -57,7 +56,7 @@ Not every gearbox uses the same fluid. Castrol's range includes oils for synchro
 
 ### Viscosity: 75W-90, 80W-90 and similar
 
-The number before the W describes cold-start flow, and the second number reflects thickness at operating temperature, as one guide on viscosity grades explains. Use what the manual specifies. A thicker oil than specified increases drag, can stiffen shifting and can worsen fuel economy.
+The number before the W describes cold-start flow, and the second number reflects thickness at operating temperature. Use what the manual specifies. A thicker oil than specified increases drag, can stiffen shifting and can worsen fuel economy.
 
 ### API rating: GL-4 and GL-5
 
@@ -121,5 +120,3 @@ If you carry heavy loads or tow, keep to the schedule in your manual.
 - Do not mix types or brands, and do a full change
 - Check the level if you see leaks or notice a change in shifting
 - Keep a record of the date and kilometres of each change
-
-If you are in Dehradun, we can help you match gearbox oil to your car by model and year.

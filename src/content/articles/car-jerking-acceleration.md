@@ -49,8 +49,6 @@ You press the accelerator and the car stumbles, hesitates or bucks, then catches
 
 An engine runs smoothly when air, fuel and spark arrive in the right amounts at the right moment. When one of them is off, a cylinder misfires or the engine is starved, and you feel it as a jerk. On a manual car, the clutch can add its own judder when pulling away.
 
-This guide explains the common causes, how to narrow them down, whether you can keep driving, and what the repair options are.
-
 ## What are the signs and likely causes?
 
 | Symptom | When it happens | Likely cause |
@@ -127,7 +125,7 @@ For a short, gentle drive to a workshop, usually yes, if the car runs smoothly e
 - **Replace the clutch**, if it is the cause
 - **Service the transmission** or repair its controls
 
-RAC notes that if the cause is as simple as spark plugs you may have the knowhow to change them yourself, but otherwise leave diagnosis to a garage. If you are in Dehradun, we can check the correct plug, coil and filter part numbers for your car.
+RAC notes that if the cause is as simple as spark plugs you may have the knowhow to change them yourself, but otherwise leave diagnosis to a garage.
 
 ## What should Indian and hill drivers know?
 

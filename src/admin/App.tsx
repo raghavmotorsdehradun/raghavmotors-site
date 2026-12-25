@@ -29,7 +29,7 @@ const toolMods: Record<string, { mods: Record<string, () => Promise<Mod>>; name:
   asked: { mods: import.meta.glob('./screens/Asked.tsx') as Record<string, () => Promise<Mod>>, name: 'AskedScreen' },
   photos: { mods: import.meta.glob('./screens/PhotoQueue.tsx') as Record<string, () => Promise<Mod>>, name: 'PhotoQueueScreen' },
   replies: { mods: import.meta.glob('./screens/Replies.tsx') as Record<string, () => Promise<Mod>>, name: 'RepliesScreen' },
-  sources: { mods: import.meta.glob('./screens/Sources.tsx') as Record<string, () => Promise<Mod>>, name: 'SourcesScreen' },
+  analytics: { mods: import.meta.glob('./screens/Sources.tsx') as Record<string, () => Promise<Mod>>, name: 'SourcesScreen' },
 };
 
 function useLazy(mods: Record<string, () => Promise<Mod>>, want = true): Mod | null | 'missing' {
@@ -56,7 +56,7 @@ function startHash(): string {
 }
 function fixHash(h: string): string {
   if (!h || h === '#') return '#/';
-  return h.replace(/^#\/enquiries/, '#/leads');
+  return h.replace(/^#\/enquiries/, '#/leads').replace(/^#\/sources/, '#/analytics');
 }
 
 function useHash(ask: () => Promise<boolean>): [string, (h: string) => void] {
@@ -74,29 +74,25 @@ function useHash(ask: () => Promise<boolean>): [string, (h: string) => void] {
   return [hash, go];
 }
 
-interface NavItem { href: string; label: string; icon: IconName; test: (route: string) => boolean }
+interface NavItem { href: string; label: string; icon: IconName; routes: string[] }
 /** Screens reached from More: the More tab stays lit and the phone's top bar gets a way back. */
-const MORE_SCREENS = ['reviews', 'look', 'categories', 'history', 'deleted', 'low', 'asked', 'sources', 'photos', 'replies'];
-const TABS: NavItem[] = [
-  { href: '#/', label: 'Home', icon: 'home', test: (r) => r === '' },
-  { href: '#/products', label: 'Products', icon: 'box', test: (r) => r === 'products' },
-  { href: '#/bestsellers', label: 'Bestsellers', icon: 'star', test: (r) => r === 'bestsellers' || r === 'featured' },
-  { href: '#/leads', label: 'Leads', icon: 'chat', test: (r) => r === 'leads' },
-  { href: '#/more', label: 'More', icon: 'more', test: (r) => r === 'more' || MORE_SCREENS.includes(r) },
+const MORE_SCREENS = ['look', 'categories', 'history', 'deleted', 'low', 'asked', 'photos', 'replies'];
+/** Screens reached from Home on a phone: the top bar goes back there. */
+const HOME_SCREENS = ['bestsellers', 'featured', 'reviews'];
+const HOME: NavItem = { href: '#/', label: 'Home', icon: 'home', routes: [''] };
+const PRODUCTS: NavItem = { href: '#/products', label: 'Products', icon: 'box', routes: ['products'] };
+const LEADS: NavItem = { href: '#/leads', label: 'Leads', icon: 'chat', routes: ['leads'] };
+const ANALYTICS: NavItem = { href: '#/analytics', label: 'Analytics', icon: 'trend', routes: ['analytics'] };
+const MORE: NavItem = { href: '#/more', label: 'More', icon: 'more', routes: ['more', ...MORE_SCREENS] };
+const TABS: NavItem[] = [{ ...HOME, routes: ['', ...HOME_SCREENS] }, PRODUCTS, LEADS, ANALYTICS, MORE];
+/** The laptop rail has room for Bestsellers, so it lights there instead of Home. */
+const RAIL: NavItem[] = [
+  { ...HOME, routes: ['', 'reviews'] }, PRODUCTS, LEADS,
+  { href: '#/bestsellers', label: 'Bestsellers', icon: 'star', routes: ['bestsellers', 'featured'] },
+  ANALYTICS, MORE,
 ];
-const RAIL_MORE: NavItem[] = [
-  { href: '#/reviews', label: 'Review counts', icon: 'edit', test: (r) => r === 'reviews' },
-  { href: '#/look', label: 'Website look', icon: 'eye', test: (r) => r === 'look' },
-  { href: '#/low', label: 'Running low', icon: 'low', test: (r) => r === 'low' },
-  { href: '#/asked', label: 'Most asked', icon: 'trend', test: (r) => r === 'asked' },
-  { href: '#/sources', label: 'Where enquiries come from', icon: 'pin', test: (r) => r === 'sources' },
-  { href: '#/photos', label: 'Photo queue', icon: 'camera', test: (r) => r === 'photos' },
-  { href: '#/replies', label: 'Saved replies', icon: 'reply', test: (r) => r === 'replies' },
-  { href: '#/categories', label: 'Categories', icon: 'grid', test: (r) => r === 'categories' },
-  { href: '#/history', label: 'History', icon: 'clock', test: (r) => r === 'history' },
-  { href: '#/deleted', label: 'Recently deleted', icon: 'bin', test: (r) => r === 'deleted' },
-];
-const RAIL: NavItem[] = [...TABS.slice(0, 4), ...RAIL_MORE];
+/** "page" on the screen itself, "true" on the section a screen sits under. */
+const current = (n: NavItem, route: string) => (n.href === `#/${route}` ? 'page' : n.routes.includes(route) ? 'true' : undefined);
 
 export default function App() {
   const [store, setStore] = useState<AdminStore | null>(null);
@@ -227,7 +223,7 @@ export default function App() {
   else if (route === 'reviews') screen = <ReviewsScreen />;
   else if (route === 'look') screen = <LookScreen />;
   else if (route === 'more') screen = <MoreScreen email={email} onSignOut={doSignOut} />;
-  else screen = <Home newLeads={leads && leads !== 'missing' ? newLeads : null} />;
+  else screen = <Home />;
 
   const badge = (it: NavItem) => (it.href === '#/leads' && newLeads > 0 ? <span class="a-tab-n" aria-label={`, ${newLeads} new`}>{newLeads > 99 ? '99+' : newLeads}</span> : null);
 
@@ -238,11 +234,8 @@ export default function App() {
         <aside class="a-rail" aria-label="Admin sections">
           <a class="a-rail-brand" href="#/"><img src="/logo-mark.svg" alt="" width="28" height="28" /><span>Raghav Motors<small>Admin</small></span></a>
           <nav class="a-rail-nav">
-            {RAIL.map((n, i) => (
-              <>
-                {i === 4 && <div class="a-rail-sep" role="presentation" />}
-                <a href={n.href} aria-current={n.test(route) ? 'page' : undefined}><Icon name={n.icon} size={20} />{n.label}{badge(n)}</a>
-              </>
+            {RAIL.map((n) => (
+              <a href={n.href} aria-current={current(n, route)}><Icon name={n.icon} size={20} />{n.label}{badge(n)}</a>
             ))}
           </nav>
           <div class="a-rail-foot">
@@ -256,6 +249,8 @@ export default function App() {
             <header class="a-top">
               {MORE_SCREENS.includes(route)
                 ? <a class="a-topback" href="#/more"><Icon name="back" size={20} />More</a>
+                : HOME_SCREENS.includes(route)
+                ? <a class="a-topback" href="#/"><Icon name="back" size={20} />Home</a>
                 : <a class="a-brand" href="#/"><img src="/logo-mark.svg" alt="" width="24" height="24" />Raghav Motors <span class="a-brand-sub">Admin</span></a>}
             </header>
           )}
@@ -264,7 +259,7 @@ export default function App() {
         {!isForm && (
           <nav class="a-tabs" aria-label="Admin sections">
             {TABS.map((n) => (
-              <a href={n.href} aria-current={n.test(route) ? 'page' : undefined}><span class="a-tab-ic"><Icon name={n.icon} size={22} />{badge(n)}</span><span>{n.label}</span></a>
+              <a href={n.href} aria-current={current(n, route)}><span class="a-tab-ic"><Icon name={n.icon} size={22} />{badge(n)}</span><span>{n.label}</span></a>
             ))}
           </nav>
         )}

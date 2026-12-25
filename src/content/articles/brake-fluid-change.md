@@ -48,8 +48,6 @@ You press the brake pedal and the car slows, so it is natural to assume the flui
 
 Brake fluid carries the force of your foot from the pedal to the calipers or wheel cylinders at each wheel. It has to stay liquid in cold weather and must not boil when the brakes are very hot. The trouble is that it slowly soaks up water from the air, and that changes its behaviour.
 
-This guide explains why brake fluid goes bad, what the DOT grades mean, how often to change it, and why it matters on hill roads.
-
 ## What does brake fluid do?
 
 Liquids do not compress, so pressure on the pedal reaches the pads and shoes almost instantly. Air and vapour do compress. If any part of the fluid turns to vapour, some of your pedal travel is spent squeezing bubbles and the pedal feels spongy.

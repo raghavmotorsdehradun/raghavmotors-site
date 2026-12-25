@@ -43,8 +43,6 @@ You are driving and suddenly there is a smell of something burning. It might be 
 
 Your nose is a decent diagnostic tool. Rubber, oil, coolant, plastic and clutch material all smell different when they get too hot, and each points to a different part of the car. Some are warnings you can book in for later. Others mean stop the car now.
 
-This guide explains what each burning smell usually means, how urgent it is, what you can check safely, and what a workshop will do.
-
 ## What does each burning smell mean?
 
 | Smell | Likely cause | How urgent |
@@ -124,8 +122,6 @@ Brakes are meant to run hot, so a smell after a long descent is common. If you s
 | Electrical short | Trace the wiring fault, replace the damaged part or fuse |
 | Sticking brake | Service or replace caliper, pads |
 | Slipping clutch | Replace the clutch kit |
-
-If you are in Dehradun, we can look up the right belt, hose or pad part number for your car.
 
 ## What burning smells are common on Indian and hill roads?
 

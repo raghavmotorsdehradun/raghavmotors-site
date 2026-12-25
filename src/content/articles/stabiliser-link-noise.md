@@ -4,6 +4,7 @@ description: "Why a worn stabiliser link rattles over small bumps and broken roa
 topic: suspension
 type: troubleshooting
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Basic tools"
 quickAnswer: "A stabiliser link (drop link) joins the anti-roll bar to the suspension. When its ball joints or bushes wear, you hear a light rattle or knock over small bumps and broken roads, sometimes with more body roll in corners. The car is usually safe to drive for a short time, but a snapped link should be replaced promptly."
@@ -26,7 +27,7 @@ faq:
   - q: "Do I have to replace stabiliser links in pairs?"
     a: "It is not strictly required, but the other side has done the same distance on the same roads. Many workshops suggest replacing both sides together."
   - q: "Do stabiliser links need a wheel alignment afterwards?"
-    a: "Sources differ. A link does not set the wheel angles, but some advise a front-end check after any front suspension work. Ask your workshop."
+    a: "Not always. A link does not set the wheel angles, but some advise a front-end check after any front suspension work. Ask your workshop."
 sources:
   - title: "Anti-roll bar link maintenance and replacement"
     publisher: "RAC"
@@ -45,8 +46,6 @@ sources:
 It starts as a faint rattle from the front on a broken stretch of road. It goes away on smooth tarmac and on big potholes, and you only hear it over small, quick bumps. Nothing feels wrong with the steering or the brakes, so it is easy to ignore.
 
 Very often that rattle is a stabiliser link, a short rod with a joint at each end, which goes unnoticed while it works and makes a lot of noise when it does not. It is among the most common causes of front-end rattles.
-
-This guide explains what the link does, how to recognise its sound, how it differs from other suspension noises, and when to get it replaced.
 
 ## What does a stabiliser link do?
 
@@ -103,7 +102,7 @@ Links are not repaired. The whole link is replaced, and the bushes on the anti-r
 - **Link with bar bushes:** if the deeper knock is also present
 - **Both sides:** worth considering, as the other link has seen the same roads
 
-Links come in different lengths, thread sizes and joint types, and left and right can differ. Compare the new part with the old one before it is fitted, and match the part number to your model. If you are in Dehradun, we can look up the right link for your car.
+Links come in different lengths, thread sizes and joint types, and left and right can differ. Compare the new part with the old one before it is fitted, and match the part number to your model.
 
 A link replacement is a manageable job for a workshop. It involves removing the wheel, holding the link's centre while tightening the nuts to the specified torque, and refitting. RAC advises having it done professionally on cars with more complex designs. After any front suspension work, ask whether a front-end check is advisable.
 

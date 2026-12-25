@@ -4,6 +4,7 @@ description: "What fog lamps do, when to switch them on and off, front versus re
 topic: lights
 type: buying
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Fog lamps are for seriously reduced visibility, such as dense fog, heavy rain or dust, not for ordinary night driving. A low, wide front beam lights the road surface, and a bright rear lamp helps drivers behind see you. Switch them off as soon as visibility improves, because they dazzle others and the rear one can hide your brake lights. Choose lamps made for your car and keep them aimed low."
@@ -46,14 +47,12 @@ Winter mornings around Dehradun, Haridwar and the foothills can bring dense fog,
 
 A fog lamp does a different job from a headlight. A front fog lamp throws a low, wide beam that lights the road surface under the fog. A rear fog lamp is a very bright red light that lets drivers behind see you. In clear conditions they add nothing and can cause harm.
 
-This guide explains what fog lamps do, when to switch them on and off, and how to choose the right ones if you need to replace or add them.
-
 ## What do fog lamps do?
 
 - **Front fog lamps** sit low on the bumper and shine a wide, low beam directly in front of the car. Carwow notes that because they are mounted lower than headlights, they cut under mist, fog, rain or dust.
 - **Rear fog lamps** use very bright bulbs to make you visible to the vehicle behind in fog or heavy spray.
 
-Not every car has both. Many cars have front fog lamps only, and a rear fog lamp is less common, so check your owner's manual for what yours has and which switch controls it. Rules differ between countries (the RAC describes the UK rules), and we have not confirmed the Indian rules on fog lamp use, so follow your manual and local traffic rules.
+Not every car has both. Many cars have front fog lamps only, and a rear fog lamp is less common, so check your owner's manual for what yours has and which switch controls it. Follow your manual and local traffic rules on when to use them.
 
 ![Illustration of a fog lamp lit on a dark stage](/articles/img/fog-lamps-use-art-1200.webp "Drawing: Raghav Motors")
 
@@ -85,7 +84,7 @@ If your car has a rear fog lamp, it is brighter than an ordinary tail light, so 
 
 ## Genuine or approved aftermarket: does it matter?
 
-A genuine or well-made approved lamp fits properly, seals against water and gives the beam pattern the car was designed for. Poor-quality lamps wired in a hurry are a common source of blown fuses and flickering. Whichever you pick, buy one that fits your model and has a clear specification. If you are in Dehradun, we can check the correct fog lamp and bulb for your car.
+A genuine or well-made approved lamp fits properly, seals against water and gives the beam pattern the car was designed for. Poor-quality lamps wired in a hurry are a common source of blown fuses and flickering. Whichever you pick, buy one that fits your model and has a clear specification.
 
 ## How do you fit and care for fog lamps?
 

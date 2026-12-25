@@ -35,10 +35,6 @@ export function buildQueue(cat: AdminCatalogue, asks: Map<string, number>, categ
     (asks.get(b.slug) ?? 0) - (asks.get(a.slug) ?? 0) || rank(a.categoryId) - rank(b.categoryId) || a.name.localeCompare(b.name));
 }
 
-export function photoQueueCount(cat: AdminCatalogue): number {
-  return cat.products.filter(needsPhoto).length;
-}
-
 type Stage = 'decode' | 'model' | 'cutout' | 'compose' | 'encode';
 const STAGE_TEXT: Record<Stage, string> = {
   decode: 'Preparing', model: 'Downloading cleaner (first time only)', cutout: 'Removing background', compose: 'Framing', encode: 'Saving',

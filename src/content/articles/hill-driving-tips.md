@@ -4,6 +4,7 @@ description: "How to use gears, brakes and the horn on hill roads, who gives way
 topic: care
 type: guide
 published: 2026-12-03
+updated: 2026-12-25
 featured: true
 difficulty: "Anyone can check"
 quickAnswer: "Climb and descend in the same low gear, let the engine hold you back on descents, brake early and gently before bends, give way to uphill traffic and larger vehicles, and never overtake near a bend or crest. Check brakes, tyres, coolant and fuel before you start the climb."
@@ -21,7 +22,7 @@ faq:
   - q: "Which gear should I use going down a steep hill?"
     a: "The same gear you would use to climb it, or lower if the car still gathers speed. In a manual car select it before the descent. In an automatic, use the low range or manual mode described in your owner's manual."
   - q: "Who has the right of way on a narrow hill road?"
-    a: "The usual courtesy is that uphill traffic goes first, and larger vehicles such as buses and trucks get space. Follow any road signs and use the safest wide spot to give way."
+    a: "The vehicle coming up. Where the road is too narrow for two, the driver going down should stop at the side and let it pass. Give buses and trucks extra space. Follow any road signs and use the safest wide spot to give way."
   - q: "Is it safe to coast downhill in neutral or with the engine off?"
     a: "No. You lose engine braking and, with the engine off, you may also lose power assistance to the brakes and steering. Stay in gear with the engine running."
   - q: "How do I stop the car from overheating on a long climb?"
@@ -46,8 +47,6 @@ Driving in the hills feels different from the plains. The road is narrow, visibi
 
 Most trouble on hill roads, from overheating engines to smoking brakes, comes from the wrong gear and too much speed into bends. A little preparation and a few habits make the drive safer and easier on the car.
 
-This guide explains how to use gears and brakes on climbs and descents, who gives way, when to overtake, and what to check on your car before you leave Dehradun.
-
 ## Why is hill driving harder on the car?
 
 Going uphill, gravity slows you down, and the steeper the road, the lower the gear you need to keep the engine pulling smoothly. Going downhill, gravity pushes the car faster, and the brakes become the only thing stopping it unless you use the engine to help. Brakes work by friction, friction makes heat, and too much heat causes brake fade, when the pedal is still there but the car does not slow as it should. Balance engine braking with the brakes, rather than relying on the pedal alone. For more depth, see our guide on hill descents.
@@ -70,7 +69,7 @@ Going uphill, gravity slows you down, and the steeper the road, the lower the ge
 
 ## Who has the right of way on a hill road?
 
-Uphill traffic generally has priority, since climbing vehicles lose momentum if forced to stop. Give way to buses and trucks, which have less room to manoeuvre. Pull into a wide spot and wait rather than reversing along a cliff edge.
+Where the road is too narrow for two, the vehicle coming up goes first, since climbing vehicles lose momentum if forced to stop. Give way to buses and trucks, which have less room to manoeuvre. Pull into a wide spot and wait rather than reversing along a cliff edge.
 
 A short horn at blind bends is normal practice on hill roads, and at night flicking the headlights or dipping them also warns others. Do not blast the horn continuously, particularly near hospitals, schools and silent zones.
 
@@ -127,8 +126,6 @@ Stop where you are if there is no safe width, and let the driver with the better
 ## What is special about roads from Dehradun?
 
 The Mussoorie climb gives long hairpin sections, and routes towards Chakrata, Rishikesh and Uttarkashi add rockfall zones, narrow ledges and water across the road in the rains. Landslide-prone patches can have loose stones, so watch the road surface as well as the traffic. Avoid long drives after dark if you do not know the road, since the headlight beam turns with the car and does not show what is round the corner.
-
-If you are in Dehradun, we can check the part number for brake pads and fluid for your car before your next trip.
 
 ## What is the one habit that matters most?
 

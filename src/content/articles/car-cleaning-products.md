@@ -48,8 +48,6 @@ Walk into any car care shop and the shelves are full: shampoos, foams, sprays, p
 
 You do not need most of it. A small kit and good technique do more for your paint than a shelf of products, and some products cause harm if used wrongly.
 
-This guide explains the products that matter, what you can skip, and how to avoid the common mistakes.
-
 ## What is in a sensible basic kit?
 
 | Product | What it does | Needed? |
@@ -168,7 +166,7 @@ Counterfeit car care products exist, as they do for parts and oils. Look for nea
 
 ## What suits Indian conditions?
 
-Dust, strong sun and monsoon mud are the main challenges. A pre-rinse with plenty of water, good microfibre and a regular wax or sealant do more than special products. Keep towels clean, because dusty cloths scratch. In hill areas, mud and tar get onto the lower panels, and tar remover and a wheel brush are worth having. If you are in Dehradun, we can help you pick a sensible kit for your car and explain what each product is for.
+Dust, strong sun and monsoon mud are the main challenges. A pre-rinse with plenty of water, good microfibre and a regular wax or sealant do more than special products. Keep towels clean, because dusty cloths scratch. In hill areas, mud and tar get onto the lower panels, and tar remover and a wheel brush are worth having.
 
 ## Quick checklist
 

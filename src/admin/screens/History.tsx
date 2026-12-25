@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAdmin } from '../ctx';
 import type { HistoryRow } from '../store/types';
-import { Notice, Spinner } from '../ui';
+import { Icon, Notice, Spinner } from '../ui';
 import { PageHead, errText, useTitle } from './common';
-import { HistoryItem } from './Home';
+import { timeAgo } from '../lib';
 
 export function HistoryScreen() {
   useTitle('History');
@@ -36,5 +36,20 @@ export function HistoryScreen() {
       <ul class="a-hist" role="list">{rows.map((r) => <HistoryItem key={r.id} row={r} linkable={known.has(r.entityId)} />)}</ul>
       {more && <div class="a-more"><button type="button" class="a-btn" disabled={state === 'loading'} onClick={() => load(page + 1)}>{state === 'loading' ? 'Loading…' : 'Show older changes'}</button></div>}
     </>
+  );
+}
+
+function HistoryItem({ row, linkable }: { row: HistoryRow; linkable: boolean }) {
+  const inner = (
+    <>
+      <span class="a-hist-act">{row.action}</span>
+      <span class="a-hist-label">{row.label}</span>
+      <span class="a-hist-when">{timeAgo(row.at)}{row.by ? ` · ${row.by.split('@')[0]}` : ''}</span>
+    </>
+  );
+  return (
+    <li class="a-hist-row">
+      {row.entity === 'product' && linkable ? <a href={`#/products/${row.entityId}`}>{inner}<Icon name="chevron" size={16} /></a> : <div>{inner}</div>}
+    </li>
   );
 }

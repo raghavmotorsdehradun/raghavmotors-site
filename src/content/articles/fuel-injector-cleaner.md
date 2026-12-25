@@ -45,8 +45,6 @@ A bottle on the shelf promises to clean injectors, restore pickup and save fuel.
 
 Fuel additives are not one thing. Some solve a clear problem, some have weak evidence, and some are sold to fix faults they cannot fix. The honest answer depends on your engine, its age and what is wrong.
 
-This guide explains the main types of additive, what they can and cannot do, and when a workshop is the better route.
-
 ## What are fuel additives?
 
 They are chemicals poured into the fuel tank, usually when it is full so they mix well. They are made for petrol or diesel and claim to clean injectors, valves and combustion chambers, remove water, protect against corrosion, or change how the fuel behaves.
@@ -102,7 +100,7 @@ Injector cleaners often say a government agency has registered the product. In t
 
 ## What suits Indian conditions?
 
-Stop-start city traffic and short trips can let deposits build up, but a regular service with the right oil, plugs and filters usually matters more than a bottle. For hill drives in winter, a diesel anti-gel additive is the clearest benefit. If you leave the car for months, a stabiliser makes sense. If you are in Dehradun, we can help you choose a suitable additive for your engine, or tell you if a service is the better route.
+Stop-start city traffic and short trips can let deposits build up, but a regular service with the right oil, plugs and filters usually matters more than a bottle. For hill drives in winter, a diesel anti-gel additive is the clearest benefit. If you leave the car for months, a stabiliser makes sense.
 
 ## What about ethanol-blended petrol and water in the fuel?
 
