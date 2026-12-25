@@ -41,9 +41,9 @@ export const serviceCopy: ServiceCopy[] = [
   {
     slug: 'car-service',
     h1: 'Car service',
-    title: 'Car service and maintenance in Dehradun',
+    title: 'Car repair and service in Dehradun',
     need: 'a car service',
-    lead: 'Oil, filters, brakes and regular servicing.',
+    lead: 'Repairs and regular servicing: oil, filters and brakes.',
     points: ['Engine oil and oil filter change', 'Air and cabin filter change', 'Brake pads and brake check', 'Full service when it is due'],
     how: "Send your car's make, model and year, and what it needs.",
     photo: { name: 'car-service-v3', alt: 'A car on a lift under bright lights in a modern service bay' },

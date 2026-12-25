@@ -62,7 +62,7 @@ export function businessSchema(s: ShopSettings): Json {
     currenciesAccepted: 'INR',
     contactPoint: { '@type': 'ContactPoint', telephone: e164India(s.phone), contactType: 'customer service' },
     foundingDate: '2000',
-    knowsAbout: ['Car spare parts', 'Car batteries', 'Car accessories', 'Engine oil', 'Brake pads', 'Car battery jump start', 'Car service', 'Denting and painting'],
+    knowsAbout: ['Car spare parts', 'Car batteries', 'Car accessories', 'Engine oil', 'Brake pads', 'Car battery jump start', 'Car repair', 'Car service', 'Denting and painting'],
     // Each service has its own page whose Service node carries this @id.
     makesOffer: [
       ...services.filter((x) => x.slug !== 'accessories').map((x) => ({ '@type': 'Offer', itemOffered: { '@id': absoluteUrl(`/services/${x.slug}#service`) } })),
