@@ -45,8 +45,6 @@ The car hesitates when you press the accelerator, loses power on a climb or stum
 
 The fuel filter removes dirt, rust and other debris from the fuel before it reaches the injectors. Many cars use two stages: a pre-filter in the tank and a filter in the line. Diesel filters are usually bigger, because they also separate water.
 
-This guide explains the symptoms of a clogged fuel filter, how petrol and diesel cars differ, whether you can keep driving and what the repair options are.
-
 ## What are the symptoms of a clogged fuel filter?
 
 - Hesitation or slow acceleration, especially under load
@@ -177,5 +175,3 @@ Fuel quality varies at roadside pumps, and tanks of older vehicles collect rust 
 - Avoid running the tank nearly empty
 - On diesels, drain water at the interval the manual specifies
 - Have a car that has stood for months checked before a long trip
-
-If you are in Dehradun, we can help you find the right fuel filter for your car by part number.

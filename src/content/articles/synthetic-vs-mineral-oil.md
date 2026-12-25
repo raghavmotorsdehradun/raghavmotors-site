@@ -48,8 +48,6 @@ Walk into any parts shop and you will see oils labelled mineral, semi-synthetic 
 
 All three can protect an engine, but they differ in how well they handle heat, cold and long use, and some modern engines are designed around fully synthetic oil. The best oil for your car is the one that matches the specification in the manual, not simply the most expensive.
 
-This guide explains how the three types differ, which engines suit which, and how to choose without overspending or putting the wrong oil in.
-
 ## What are mineral, semi-synthetic and fully synthetic oils?
 
 All engine oil starts with a base oil, which is mixed with additives for cleaning, wear protection and stability.
@@ -145,5 +143,3 @@ If your manual allows more than one type, the usual step is from mineral to semi
 - Choose synthetic for turbo, diesel with filter, hard use and cold starts
 - Keep to the interval, not the label
 - Buy sealed packs with batch codes
-
-If you are in Dehradun and not sure what your car calls for, we can check the oil specification for your model with you.

@@ -4,6 +4,7 @@ description: "How to look after a CNG car: kit checks, filter and spark plug car
 topic: care
 type: guide
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Workshop job"
 quickAnswer: "A CNG car needs regular kit checks, clean filters, healthy spark plugs and a cylinder that is tested on schedule. India's gas cylinder rules, as quoted by PNGRB, call for re-examination every three years, though some guides quote other intervals, so check your cylinder plate and ask the kit workshop. If you smell gas, switch off, keep flames away, get out and call a CNG kit workshop."
@@ -67,7 +68,7 @@ Cylinders are pressure vessels, and they are tested for that reason.
 
 PNGRB's press note on CNG vehicles says cylinders "shall be re-examined every three years as per Rule 35 Gas cylinder Rules, 2016". The same note says drivers must carry test records, and that cylinders and valves must comply with those rules. Indian Oil-Adani Gas, a CNG supplier, also describes a three-year hydro test, says the test date is punched on the cylinder and compliance plate, and says testing must be done at a PESO-authorised agency. It adds that skipping the test can lead to CNG being refused at stations.
 
-Other guides we read quote a five-year interval. We could not reconcile these in the sources we opened, and the stricter figure is the safer one to plan for. So:
+You may hear five years quoted. Plan for three, and go by the date on your own cylinder and plate:
 
 1. Find the test date on your cylinder and compliance plate.
 2. Ask your kit workshop which agency tests cylinders near you and what your state requires.
@@ -102,8 +103,6 @@ Keep the engine oil on schedule, and watch for rough idling and loss of power, w
 ## On Indian and hill roads
 
 Long climbs towards Mussoorie put heavy load on a CNG engine, and many CNG cars feel less lively than on petrol, so check your car on a slope before a long trip. Keep a margin of petrol in the tank so you can switch if gas runs low.. Our [long road trip checklist](/articles/long-road-trip-checklist) is worth a read before outstation trips, since CNG stations are usually fewer than petrol pumps.
-
-If you are in Dehradun, we can help you pick the right spark plug or filter for your car's number.
 
 ## Quick care list
 

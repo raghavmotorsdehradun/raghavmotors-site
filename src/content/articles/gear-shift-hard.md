@@ -46,8 +46,6 @@ The gear lever fights you. First or reverse will not go in without a crunch, thi
 
 When you change gear, the clutch disconnects the engine, the shift linkage moves a fork, and a synchroniser matches the speeds of the gear and shaft before they lock together. A fault in the clutch, the linkage, the oil or the gearbox itself makes this harder.
 
-This guide explains what the symptoms mean, the likely causes in order, how to narrow them down, and what the repair options are.
-
 ## What do the symptoms mean?
 
 | Symptom | When it happens | Likely cause |
@@ -110,7 +108,7 @@ If one gear is hard but the others work, you can drive carefully to a workshop, 
 - **Replace the clutch** if it does not release
 - **Repair or rebuild the gearbox**, replacing synchronisers, gears or bearings
 
-Oil and hydraulic fixes are modest jobs. Synchroniser and gearbox work are for a specialist. If you are in Dehradun, we can check the gearbox oil grade and clutch cylinder part numbers for your car.
+Oil and hydraulic fixes are modest jobs. Synchroniser and gearbox work are for a specialist.
 
 ## What should Indian and hill drivers know?
 

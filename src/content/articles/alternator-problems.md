@@ -46,8 +46,6 @@ The headlights dim every time you stop at a signal. The battery light flickers o
 
 The alternator is a generator driven by a belt from the engine. Once the engine runs it powers the lights, ignition, fans and everything else, and recharges the battery. The battery only starts the car; the alternator keeps it running.
 
-This guide explains the signs of an alternator problem, the usual causes, how to check charging voltage, whether you can keep driving, and what the repair options are.
-
 ## What are the signs of a bad alternator?
 
 - Battery or charging warning light on the dashboard
@@ -118,7 +116,7 @@ If you must move a short distance, switch off the AC, music and other non-essent
 - **Replace or rebuild the alternator.** Common when bearings or diodes fail.
 - **Replace the battery** too if it was repeatedly deeply discharged.
 
-Checking a belt and connections is within reach for many owners. Alternator replacement needs the battery disconnected and often belt removal, so it is usually a workshop job. If you are in Dehradun, we can check the part for your car by model and year.
+Checking a belt and connections is within reach for many owners. Alternator replacement needs the battery disconnected and often belt removal, so it is usually a workshop job.
 
 ## What should Indian and hill drivers know?
 

@@ -45,8 +45,6 @@ If you park in the open, your car faces sun, dust, bird droppings, sap and heavy
 
 The result depends on the cover you pick, how it fits and how you use it. A snug, breathable cover on a clean dry car does good. A loose, dirty or plastic cover can do harm.
 
-This guide explains what a cover does, when it helps and when it does not, what types are available, how to choose one, and how to use it safely.
-
 ## What does a car cover do?
 
 A cover shields the car from:
@@ -102,7 +100,7 @@ If you cover a car daily, the cover itself gets dusty, and putting it on and tak
 
 ## What suits Indian conditions?
 
-Strong sun, dust and heavy monsoon rain are the main reasons to cover a car in India. In summer, a reflective, breathable cover reduces heat and protects the dashboard and paint from UV. In the monsoon, a water-resistant breathable cover helps, but check regularly for damp, because the humid weather means moisture gets trapped. Under trees, bird droppings and sap are a danger to paint and a cover helps there. In windy hill areas, a loose cover will flap, so straps matter. If you are in Dehradun, we can help you choose a cover that fits your car's size and shape.
+Strong sun, dust and heavy monsoon rain are the main reasons to cover a car in India. In summer, a reflective, breathable cover reduces heat and protects the dashboard and paint from UV. In the monsoon, a water-resistant breathable cover helps, but check regularly for damp, because the humid weather means moisture gets trapped. Under trees, bird droppings and sap are a danger to paint and a cover helps there. In windy hill areas, a loose cover will flap, so straps matter.
 
 ## How do cover fabrics compare?
 

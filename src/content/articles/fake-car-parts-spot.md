@@ -50,8 +50,6 @@ A fake brake pad looks like a brake pad. A fake oil bottle looks like oil. That 
 
 Fake parts matter because many of them are safety parts. A badly made brake pad can overheat and fade, an oil filter that does not filter properly can damage the engine, and counterfeit oil may not protect it at all. Industry bodies in India have run awareness campaigns on this for years.
 
-This guide explains which parts are faked most, what to check on the box and the part, how to deal with sellers, and what to do if you suspect a fake.
-
 ## Which parts and oils are faked most?
 
 Industry campaigns list many categories, and the ones that matter most for safety and for the engine are:
@@ -116,8 +114,6 @@ Compare it with a bottle you trust. If the oil is darker, thinner, smells odd or
 - **Ask questions.** A good seller can say which brand it is, which cars it fits, and what the warranty is.
 - **Beware of bring-your-own parts.** Many workshops are cautious about fitting parts bought elsewhere, because a failed fake can harm both the car and the workshop, and may not be covered.
 - **Keep the packaging** until the part has been fitted and checked.
-
-If you are in Dehradun, we can check the part number for your car, so you know exactly what to compare the box and the part against.
 
 ## What does the ISI mark tell you?
 

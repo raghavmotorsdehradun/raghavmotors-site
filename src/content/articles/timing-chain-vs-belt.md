@@ -43,8 +43,6 @@ Open the service schedule of one car and you find a timing belt replacement at a
 
 The difference matters to you as an owner because it decides what you must plan for, what a failure looks like, and how much your oil habits count.
 
-This guide explains how belts and chains differ, how they wear, and what to ask your workshop.
-
 ## What does the timing drive do?
 
 In a four-stroke engine, the crankshaft turns with the pistons, and the camshaft opens the valves. The timing drive links them so the camshaft turns once for every two turns of the crankshaft, and always in the right position. If the link slips by even a few teeth, the engine runs badly or not at all.
@@ -106,8 +104,6 @@ You do not choose. The maker designs the engine around one or the other, and the
 - If you have a belt, follow the schedule by distance and by age, especially if you drive few kilometres a year.
 - If you have a chain, change the oil and filter on time with the grade in your manual. See our guide on engine oil change intervals.
 - Whichever you have, act on a new noise from the front of the engine at once.
-
-If you are in Dehradun, we can help you find the right belt kit or related part for your car, so give us the engine details from your manual or service book.
 
 ## On Indian conditions
 

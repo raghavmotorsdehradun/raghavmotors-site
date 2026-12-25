@@ -49,8 +49,6 @@ A shelf of car batteries is a wall of numbers: Ah, CCA, group codes, warranty mo
 
 The battery supplies a large burst of current to the starter motor and steadies the electrical system while the engine runs. Cars with start-stop, many electronics or a big music system ask more of it than a basic older car, so the right type matters as much as the size.
 
-This guide explains what the numbers mean, how the battery types differ, how to match a replacement to your car, and what to check before you buy.
-
 ## What do Ah, CCA and the other numbers mean?
 
 | Term | What it means | What to do |
@@ -98,7 +96,7 @@ Many branded batteries are made to the same dimensions and specifications as the
 
 ## Does the Indian climate or the hills change the choice?
 
-In the plains, heat and long idling in traffic shorten battery life, so a warranty period that suits hot-climate use is worth checking. Royal Sundaram notes a typical life of about 3 to 5 years, with less in hotter regions. If you live around Dehradun or drive often to Mussoorie and higher, CCA matters a little more because winter mornings are cold. In that case, do not pick the lowest CCA figure that fits. If you are in Dehradun, we can check the battery size and polarity for your car.
+In the plains, heat and long idling in traffic shorten battery life, so a warranty period that suits hot-climate use is worth checking. Royal Sundaram notes a typical life of about 3 to 5 years, with less in hotter regions. If you live around Dehradun or drive often to Mussoorie and higher, CCA matters a little more because winter mornings are cold. In that case, do not pick the lowest CCA figure that fits.
 
 ## What is the quick buying checklist?
 

@@ -45,8 +45,6 @@ Your temperature gauge is behaving oddly. It either takes forever to reach norma
 
 The thermostat is a temperature-controlled valve between the engine and the radiator. Shut, it lets a cold engine warm up quickly. Open, it sends hot coolant to the radiator so the engine holds a steady temperature. Think of a classroom window: closed when it is cold, opened as the room warms.
 
-This guide explains how to tell a stuck-open thermostat from a stuck-closed one, what else can look similar, whether you can keep driving and what the repair involves.
-
 ## What are the signs of a bad thermostat?
 
 ### Stuck open (engine runs too cool)

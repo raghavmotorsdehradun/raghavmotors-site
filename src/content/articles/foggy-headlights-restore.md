@@ -43,8 +43,6 @@ Your headlights used to throw a crisp white beam. Now the lenses look yellow or 
 
 Modern headlight lenses are plastic with a thin clear protective coating. Once that coating wears away, the plastic underneath oxidises and clouds. Sunlight, dust and age do most of the damage, and Indian sun is rough on plastic.
 
-This guide explains why it happens, how to restore a hazy lens at home step by step, how to make it last, and when it is time to replace the lamp instead.
-
 ## Why do headlights turn yellow and foggy?
 
 The RAC lists the causes:
@@ -123,8 +121,6 @@ You can, in daylight, but night driving gets less safe. A cloudy lens cuts the l
 - **Clean-and-coat kit.** The RAC mentions kits that clean the lens and apply two coats of protective coating.
 - **Professional restoration.** Useful for sealed or tricky units.
 - **Replace the lamp.** For cracked lenses, internal moisture or deep damage.
-
-If you are in Dehradun, we can check the lamp part number for your car if replacement is the answer.
 
 ## How do sun and weather affect headlights in India?
 

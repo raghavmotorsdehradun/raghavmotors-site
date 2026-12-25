@@ -49,8 +49,6 @@ The car slowed in the water, the engine coughed and went quiet. Or it kept runni
 
 The engine breathes through an air intake. If water gets in, it cannot be compressed like air, and the pistons can stop against it and bend parts inside. That is called hydrolock. Water can also spoil oils, brakes and electrics.
 
-This guide explains what to do straight after driving through deep water, which signs mean you should not drive on, what a workshop will check, and whether the car can be driven.
-
 ## What does flood water do to a car?
 
 An engine breathes through the air intake. On many cars the intake is high in the engine bay, but not on all of them, and a bow wave or a sudden slowdown can push water up to it. Water drawn into a cylinder does not compress the way air does. The piston stops against it, and the force can bend a connecting rod or crack a part. That is hydrolock.
@@ -74,7 +72,6 @@ Water can also:
 | ABS, airbag or engine lights | After the water | Wet sensors, connectors or control units |
 | Soft or pulling brakes | While braking | Wet or silted brake parts, possible fluid contamination |
 | Damp smell, fogged lamps | Hours later | Water in the cabin or lamp seals |
-
 
 As a rule of thumb, treat any one of these as a reason not to drive: a stall in the water, water above the sills or in the footwell, a warning light that was not on before, or milky or overfull oil.
 
@@ -106,7 +103,6 @@ If water reached the dashboard, the car may be beyond economic repair. A shorter
 ## Can you keep driving if the car starts?
 
 The safe answer is no, not until a workshop has inspected it. If the engine stalled in the water, do not restart it at all. If it never stalled and runs normally, drive gently only to a safe place and then have it checked.
-
 
 Many owners reason that if the car starts, it is fine. A running engine can still have water in the cylinders or contaminated oil, and it will quietly wear out bearings. Electrical faults from corrosion may take weeks to appear. Insurers and workshops generally prefer that you do not start the car at all until it has been inspected.
 

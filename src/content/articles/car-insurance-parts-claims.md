@@ -4,6 +4,7 @@ description: "Why your insurer pays less than the garage bill: how part deprecia
 topic: care
 type: explainer
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "When a claim needs replacement parts, many insurers deduct depreciation from the cost of each part, and you pay the difference. A zero-depreciation add-on removes that deduction, and a consumables add-on covers items like oil, nuts and bolts. Rules, limits and rates differ between insurers, so read the policy wording before you buy and again before you claim."
@@ -20,7 +21,7 @@ faq:
   - q: "Why does my insurer pay less than the repair bill?"
     a: "On a standard comprehensive policy, depreciation is deducted from the cost of replaced parts, and a deductible (excess) may also apply. The difference is paid by you unless you hold add-ons such as zero depreciation."
   - q: "Which parts are depreciated the most?"
-    a: "In the wordings we read, rubber, nylon, plastic parts, tyres, tubes, batteries and airbags are depreciated at 50 per cent, fibreglass at 30 per cent, and glass not at all. Other parts depend on the age of the car. Check your own wording, as insurers differ."
+    a: "In many policies, rubber, nylon, plastic parts, tyres, tubes, batteries and airbags are depreciated at 50 per cent, fibreglass at 30 per cent, and glass not at all. Other parts depend on the age of the car. Check your own wording, as insurers differ."
   - q: "Does zero depreciation cover everything?"
     a: "No. It removes the depreciation deduction on parts, but consumables, wear and tear, and mechanical breakdown are typically handled separately or excluded. Insurers also usually limit the number of claims per year and the age of the car."
   - q: "What is the consumables cover?"
@@ -58,9 +59,9 @@ This guide explains depreciation on parts, what the zero-depreciation and consum
 
 A part that is two years old is worth less than a new one. Under the standard approach, the insurer pays for a new part but deducts an amount for the age and wear of the part it replaces. You pay that deducted amount.
 
-The insurers' own policy documents we read follow a similar pattern:
+Insurers' own policy documents follow a similar pattern:
 
-| Type of part | Depreciation in the wordings we read |
+| Type of part | Usual depreciation (check your policy) |
 |---|---|
 | Rubber, nylon, plastic parts, tyres, tubes, batteries, airbags | 50 per cent |
 | Fibreglass components | 30 per cent |
@@ -126,5 +127,3 @@ If you drive on hill routes such as Mussoorie or Uttarkashi, or keep an older ca
 - Note the age limit on zero-dep and whether it can be renewed.
 - Find out which garages are on the cashless list near you.
 - Keep the policy wording where you can find it after an accident.
-
-If you are in Dehradun, we can help you identify the part numbers for your car so that you can compare a garage estimate with what you are being charged.

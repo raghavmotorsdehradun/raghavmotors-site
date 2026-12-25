@@ -48,8 +48,6 @@ An orange engine symbol lights up on the dashboard, and the car seems to be driv
 
 The check engine light, also called the malfunction indicator lamp, comes on when one of the car's control units or sensors detects a fault. It is usually linked to the engine or the emissions system, and it is usually amber or orange. The fault is stored as a code that can be read.
 
-This guide explains what steady and flashing mean, the common causes, whether you can keep driving and how to find out what is wrong.
-
 ## What does the check engine light mean?
 
 It tells you the car has stored a fault. It does not tell you what the fault is. Causes range from a loose fuel cap to a failing catalytic converter or worn timing parts, according to Edmunds.
@@ -175,5 +173,3 @@ Poor fuel quality, dust and heavy stop-start driving can all upset sensors and i
 - Use good-quality fuel from a busy pump
 - Fix small problems early
 - Do not ignore any change in how the car feels
-
-If you are in Dehradun, we can help you match plugs, coils or sensors to your car's part numbers once the code is known.

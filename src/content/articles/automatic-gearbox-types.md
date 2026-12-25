@@ -46,8 +46,6 @@ The badge on the boot may say AT, AMT, CVT or DCT, and the salesperson may have 
 
 Knowing which one you have helps in three practical ways. You will understand how the car behaves, you will know what service it needs, and you will not put the wrong fluid in it.
 
-This guide explains each type in plain language, how it suits Indian traffic, and what to look after.
-
 ## How does each type work?
 
 ### Torque-converter automatic (AT)

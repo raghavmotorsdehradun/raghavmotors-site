@@ -48,8 +48,6 @@ You switch on the AC and a smell of wet socks or a damp cupboard fills the car. 
 
 The cold part of the AC, the evaporator, sits behind the dashboard. It cools the air by pulling moisture out of it, and that moisture should drain out through a tube under the car. If water lingers, dust and spores settle on the damp surface and grow.
 
-This guide explains what causes the smell, how to tell a harmless musty odour from one that signals a fault, and how to clear it for good.
-
 ## What causes a musty smell from the car AC?
 
 Jalopnik and eBay Motors give the same basic picture:
@@ -150,5 +148,3 @@ Monsoon humidity and long periods of parking in damp weather let moisture sit in
 - Run the fan without AC for the last few minutes of a drive
 - Use fresh air mode more often than recirculate
 - Check the drain if you see less water under the car
-
-If you are in Dehradun, we can help you find the right cabin filter for your car by part number.

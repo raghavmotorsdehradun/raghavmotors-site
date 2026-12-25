@@ -51,8 +51,6 @@ You press the brake pedal and it feels wrong. It goes down further than usual, f
 
 The brakes are hydraulic. Your foot pushes a piston in the master cylinder, the fluid carries that pressure along the lines, and the calipers or wheel cylinders push pads and shoes against the discs and drums. Liquid does not compress, so the pedal feels firm. Air and vapour compress, and they make it soft.
 
-This guide explains the causes of a soft or spongy pedal, how to tell them apart, whether you can keep driving, and what the repair options are.
-
 ## What does a soft or spongy brake pedal feel like?
 
 | Symptom | When it happens | Likely cause |
@@ -117,7 +115,7 @@ AutoZone says plainly that it is unsafe to drive with spongy brakes, and that th
 | Replace the master cylinder | Pedal sinking, internal leak |
 | Adjust rear shoes or replace them | Excess pedal travel on drum-brake cars |
 
-Brake work is a workshop job. Bleeding sounds simple but needs the correct order and fluid, and ABS cars may need a scan tool. If you are in Dehradun, we can check the part number for your car.
+Brake work is a workshop job. Bleeding sounds simple but needs the correct order and fluid, and ABS cars may need a scan tool.
 
 ## Why is a soft pedal more dangerous on hill roads?
 

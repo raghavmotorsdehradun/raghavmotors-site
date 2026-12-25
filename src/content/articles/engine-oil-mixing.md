@@ -43,8 +43,6 @@ You open the bonnet, pull the dipstick and the oil is below the minimum mark. Th
 
 Engine oil is a base oil plus an additive package, and each maker balances that package differently. That is why mixing sounds risky. In practice the answer depends on what exactly you are mixing, and how often.
 
-This guide explains what changes when oils are mixed, which mixes are tolerable, and what to do afterwards.
-
 ## What actually happens when you mix oils?
 
 Modern oils that meet the same industry standard are generally compatible. They will not curdle or form lumps in the sump. The concern is quieter. Each brand's detergents, dispersants and anti-wear additives are designed to work together, and a blend may not deliver the protection either oil would give on its own, according to both Repsol and Motul.

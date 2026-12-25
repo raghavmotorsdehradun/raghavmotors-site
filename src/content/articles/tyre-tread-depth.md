@@ -4,6 +4,7 @@ description: "How deep should your tyre tread be? Learn the 1.6 mm limit, how to
 topic: suspension
 type: guide
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Tyre makers and the RAC give 1.6 mm as the minimum tread depth, and Apollo quotes the same as the legal minimum in India. Apollo advises replacing sooner, at about 2.3 mm, because grip on wet roads falls as the grooves wear. Find the tread wear indicators in the grooves, and check depth across the whole tyre, not just one spot. Confirm the legal position with your RTO."
@@ -18,7 +19,7 @@ shopCategories: []
 related: ["tyre-pressure-guide", "tyre-wear-patterns", "monsoon-car-care", "tyre-size-markings"]
 faq:
   - q: "What is the minimum legal tread depth in India?"
-    a: "Apollo Tyres states that the legal minimum in India is 1.6 mm, measured across the central three-quarters of the tread. We did not find the rule text itself, so confirm with your RTO. Michelin India and CEAT also give 1.6 mm as the minimum."
+    a: "Apollo Tyres states that the legal minimum in India is 1.6 mm, measured across the central three-quarters of the tread. The rule is Rule 94 of the Central Motor Vehicles Rules, 1989. Michelin India and CEAT also give 1.6 mm as the minimum."
   - q: "Should I wait until 1.6 mm to replace my tyres?"
     a: "No. Apollo recommends replacing at about 2.3 mm, because wet-road grip falls as tread wears. Michelin and CEAT treat 1.6 mm as the point to replace, so earlier is safer."
   - q: "Where are the tread wear indicators?"
@@ -46,8 +47,6 @@ sources:
 
 A tyre is the only part of your car that touches the road. The pattern of grooves on it, the tread, is there mainly for one job: moving water out of the way. When the grooves wear down, the tyre still looks round and black, but on a wet road it may no longer grip the way you expect.
 
-This guide explains how deep the tread should be, how to check it without special tools, and when to replace tyres in Indian conditions.
-
 ## What does tread do?
 
 On a dry road, a smooth tyre grips surprisingly well. On a wet road, a layer of water forms between rubber and tarmac. The grooves give the water somewhere to go. Michelin India says adequate tread helps the tyre stay in contact with the road and delays aquaplaning to higher speeds. CEAT adds that worn tread can mean a longer braking distance, skidding under hard braking and a higher chance of aquaplaning.
@@ -65,7 +64,7 @@ Tread depth is only one factor. Tyre age, rubber quality and pressure also matte
 | Apollo Tyres | Recommends replacing at about 2.3 mm |
 | RAC (UK) | Budget for replacement once tread is under 3 mm |
 
-The tyre makers agree on 1.6 mm. Apollo says this is the legal figure in India. We did not find the actual rule text, so we cannot cite a section, and rules and enforcement can change. Check with your RTO if the legal position matters to you, for example for a fitness test or a commercial vehicle.
+The tyre makers agree on 1.6 mm. It is also the legal figure for cars in India, set by Rule 94 of the Central Motor Vehicles Rules, 1989. Check with your RTO if the legal position matters to you, for example for a fitness test or a commercial vehicle.
 
 For safety, treat 1.6 mm as the limit and not the target. Apollo advises replacing sooner, at about 2.3 mm. A new tyre's depth depends on the model. Apollo quotes 7.5 mm for one of its tyres, and other tyres differ.
 

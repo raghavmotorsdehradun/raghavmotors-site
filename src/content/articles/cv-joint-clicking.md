@@ -45,8 +45,6 @@ You turn into a parking space or round a tight hill bend and hear a rhythmic cli
 
 Most hatchbacks and sedans sold in India are front-wheel drive. Each front wheel is driven by a shaft with a flexible joint at each end, called a constant velocity (CV) joint. The joints keep power flowing to the wheel while the suspension moves and the wheel steers. Each joint is packed with grease and sealed inside a rubber boot.
 
-This guide explains what causes the clicking, how to check the boots, whether you can keep driving, and what the repair options are.
-
 ## What does a CV joint noise sound like?
 
 | Symptom | When it happens | Likely cause |

@@ -45,8 +45,6 @@ The car floats after a speed breaker. The nose dips when you brake, and the body
 
 A shock absorber, or damper, controls how fast the springs move. The spring takes the bump, and the shock stops the car bouncing afterwards, so the tyres stay in contact with the road.
 
-This guide explains the signs of worn shock absorbers, how to check them, why it matters for safety, and when to replace them.
-
 ## What does a shock absorber do?
 
 Springs soak up bumps but would keep bouncing without a damper. The shock absorber is a piston moving through oil inside a tube, which turns the up-and-down movement into heat and settles the car quickly. Many cars use struts, which combine the shock and a spring seat in one unit.
@@ -148,7 +146,7 @@ Many hatchbacks and sedans use struts at the front. A strut is a shock absorber 
 
 Speed breakers, potholes, broken edges and rough patches after the monsoon work the dampers every day in Dehradun and on hill roads. Dampers are also worked hard on the Mussoorie road with a full family load, where body roll and dive at hairpins are exactly what worn shocks make worse.
 
-A car that is regularly loaded for trips, or driven on broken roads, may need its shocks checked earlier than the manual's schedule suggests. If you are in Dehradun, we can check the part numbers for the shocks and struts your car uses.
+A car that is regularly loaded for trips, or driven on broken roads, may need its shocks checked earlier than the manual's schedule suggests.
 
 ## Looking after your shocks
 

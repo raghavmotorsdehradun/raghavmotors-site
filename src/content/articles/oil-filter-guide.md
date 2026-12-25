@@ -46,8 +46,6 @@ An oil filter is a small canister that does a big job. It is changed at every oi
 
 Oil picks up dirt, metal particles and combustion by-products as it circulates. The filter catches them before the oil reaches the bearings and other critical parts. In a full-flow system, all the oil passes through the filter before reaching the engine.
 
-This guide explains how an oil filter works, how the types compare, how to choose the right one for your car and what to look for when buying.
-
 ## What does an oil filter do?
 
 Oil enters through small holes around the edge of the base, passes through the filter media and leaves through a large centre hole to the engine. The media, usually pleated paper or a synthetic blend, traps particles. Two valves matter:
@@ -159,5 +157,3 @@ Dust, heat and stop-start traffic all put more contamination into the oil, so th
 - Check bypass and anti-drainback valve specification
 - Choose a trusted brand and buy from a reliable seller
 - Check for leaks after fitting
-
-If you are in Dehradun, we can look up the right oil filter for your car by part number.

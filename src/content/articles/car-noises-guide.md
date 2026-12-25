@@ -116,7 +116,7 @@ Light ticking and clicking are normal as the engine and exhaust cool. A hiss or 
 
 ## On Indian and hill roads
 
-Speed breakers, potholes and broken edges loosen suspension parts, exhaust hangers and trim, so rattles and clunks appear sooner than on smooth roads. Dust and monsoon water cause brakes to squeal and belts to chirp for a few minutes. Long descents toward Dehradun heat the brakes, so grinding or squealing from the pads matters more there. If you are in Dehradun, we can help you match the right brake pads, belts or bushes to your car once the cause is known.
+Speed breakers, potholes and broken edges loosen suspension parts, exhaust hangers and trim, so rattles and clunks appear sooner than on smooth roads. Dust and monsoon water cause brakes to squeal and belts to chirp for a few minutes. Long descents toward Dehradun heat the brakes, so grinding or squealing from the pads matters more there.
 
 ## What not to do
 

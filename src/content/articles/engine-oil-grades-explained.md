@@ -48,8 +48,6 @@ You are at the shop, the shelf is full of cans labelled 5W-30, 10W-40, 0W-20, SN
 
 Engine oil must flow easily enough on a cold start to reach every bearing, yet stay thick enough to protect when the engine is hot and working hard. The viscosity grade describes exactly that balance, and a separate quality code tells you what the oil is built to protect against.
 
-This guide explains what the numbers and letters mean, how to read API and ACEA codes and how to pick the grade your car actually needs.
-
 ## What do the two numbers in 5W-30 mean?
 
 The grade you see in large print, such as 5W-30, is a viscosity grade set by the SAE standard. Viscosity is simply how easily the oil flows.

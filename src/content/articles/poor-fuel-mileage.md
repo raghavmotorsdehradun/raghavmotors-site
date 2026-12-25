@@ -48,8 +48,6 @@ You fill up the tank and notice that the car is covering fewer kilometres than i
 
 Fuel economy depends on three things: how the car is driven, the conditions it runs in and the condition of the car itself. The first two reduce mileage more than most owners expect, and the third is where a workshop can help.
 
-This guide explains the real causes of poor mileage, what you can check yourself, whether you can keep driving and what the repair options are.
-
 ## What are the usual causes of poor mileage?
 
 ### Driving style
@@ -177,5 +175,3 @@ Stop-start traffic in Dehradun and the plains, long idling and heavy AC use in s
 - Use the oil grade and service interval in the manual
 - Replace plugs and filters on time
 - Get warning lights scanned promptly
-
-If you are in Dehradun, we can help you find the right spark plugs, fuel filter or oil for your car by part number.

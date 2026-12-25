@@ -47,8 +47,6 @@ You are driving along and a small red battery symbol lights up on the dashboard.
 
 The light does not mean the battery is flat. It means the charging system is not producing enough current to run the car and charge the battery. The alternator, its belt and its wiring are the usual suspects. Until it is fixed, the car is running on stored battery power.
 
-This guide explains what the light means, the likely causes, what to do straight away, whether you can keep driving, and what the repair options are.
-
 ## What does the battery warning light mean?
 
 The battery-shaped light is the charging system light. It should glow briefly when you switch the ignition on, then go out once the engine runs. Stoneacre notes that if it stays on or flickers while driving, the charging system likely has a fault, and if it never lights at all, the bulb or the circuit may need repair.
@@ -104,7 +102,7 @@ If it is a short, low-speed trip to a nearby garage, in daylight, with electrics
 - **Replace the battery.** If it fails a load test or will not hold charge.
 - **Repair wiring or the warning circuit.**
 
-Cleaning terminals and checking a belt are jobs many owners can do, but belts, alternators and wiring should be done by a workshop if you are unsure. If you are in Dehradun, we can check the correct belt or battery for your car.
+Cleaning terminals and checking a belt are jobs many owners can do, but belts, alternators and wiring should be done by a workshop if you are unsure.
 
 ## What should you know on Indian and hill roads?
 

@@ -45,8 +45,6 @@ The music system that came with the car is often the least impressive part of it
 
 The trouble is where to start. A better head unit does not fix poor speakers, an amplifier does not help if the speakers are poor, and a big subwoofer in a car with weak wiring can cause electrical trouble.
 
-This guide explains what to upgrade first, how to match the parts, what fits your car, and which jobs should go to a professional installer.
-
 ## What should you upgrade first?
 
 Plan the whole system, then buy it in steps:
@@ -100,7 +98,7 @@ A pair of coaxial speakers that fit the existing openings is a reasonable aftern
 
 ## What suits Indian conditions?
 
-Heat, dust and rough roads are hard on car electronics. Look for a head unit with a display that stays readable in bright sunlight. Door panels may rattle on bad roads, so sound-deadening helps. If you are in Dehradun, we can help you work out which speaker sizes and dashboard slot your car's make and model take.
+Heat, dust and rough roads are hard on car electronics. Look for a head unit with a display that stays readable in bright sunlight. Door panels may rattle on bad roads, so sound-deadening helps.
 
 ## How do phones connect to a new head unit?
 

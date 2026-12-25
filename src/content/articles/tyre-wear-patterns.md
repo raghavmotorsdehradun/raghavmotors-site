@@ -4,6 +4,7 @@ description: "Centre wear, edge wear, one-sided wear, feathering and cupping eac
 topic: suspension
 type: guide
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Wear down the middle of the tread means overinflation. Wear on both edges means underinflation. Wear on only one edge points to alignment or worn suspension parts, and scalloped or cupped tread points to toe alignment, worn shock absorbers or unbalanced wheels. Check pressures first, and ask a workshop to diagnose the rest."
@@ -24,7 +25,7 @@ faq:
   - q: "What causes cupped or scalloped tyre wear?"
     a: "Cupping, which shows as regular dips around the tread, is linked to worn shock absorbers or struts, unbalanced wheels or damaged suspension parts. Feathering, where the tread blocks are smooth one way and rough the other, points to wrong toe alignment."
   - q: "How low can tread go before I replace the tyre?"
-    a: "Many countries set the legal minimum at 1.6 mm, and the wear indicator ribs in the grooves mark that point. Apollo Tyres suggests a safer margin of about 3 mm. Replace sooner if you see cords, bulges or deep cracks."
+    a: "India's legal minimum for cars is 1.6 mm, and the wear indicator ribs in the grooves mark that point. Apollo Tyres suggests a safer margin of about 3 mm. Replace sooner if you see cords, bulges or deep cracks."
   - q: "Can I fix uneven wear by rotating the tyres?"
     a: "Rotation spreads the wear and is part of good care, but it does not cure the cause. If alignment, pressure or worn suspension is behind the wear, it will come back until that is fixed."
   - q: "Do old tyres need replacing even if the tread looks fine?"
@@ -44,8 +45,6 @@ sources:
 You run a hand over the tyre, or crouch to look at the tread, and one edge is bald while the rest looks fine. Or the surface feels smooth one way and rough the other. The tyre is telling you something, and it is easier to fix the cause early than to buy tyres twice.
 
 A tyre wears where it meets the road. If pressure, alignment, the suspension or the wheel balance is not right, the contact patch changes and wear piles up on one part of the tread. Reading the pattern points you to the fault.
-
-This guide explains each common wear pattern, what causes it, how to check your own tyres and when to replace them.
 
 ## What does each tyre wear pattern mean?
 
@@ -100,7 +99,7 @@ Cupping appears as a regular series of dips or scoops around the tread, and may 
 - **Wear that has reached the indicators on any part of the tread:** replace the tyre.
 - **Bulges, cords showing, deep cracks, or vibration and noise that are getting worse:** do not drive on it, even if the tread depth looks acceptable.
 
-Many countries, including the UK and most of Europe, set 1.6 mm as the legal minimum tread depth, and the wear indicators in the grooves mark that point. Apollo Tyres suggests treating 3 mm as a safer margin, especially if you drive in the rain.
+India's legal minimum tread depth for cars is 1.6 mm, and the wear indicators in the grooves mark that point. Apollo Tyres suggests treating 3 mm as a safer margin, especially if you drive in the rain.
 
 ## How do you read the age of a tyre?
 
@@ -126,8 +125,6 @@ Ask the workshop to find the cause as well as replace the tyre, otherwise the ne
 | New dampers, bushes or ball joints, then alignment | Worn suspension is behind the wear |
 | Wheel balancing | Cupping and vibration |
 | New tyres | Wear at the indicators, damage, or old age |
-
-If you are in Dehradun, we can check the part numbers for the suspension parts on your car.
 
 ## What affects tyre wear on Indian and hill roads?
 

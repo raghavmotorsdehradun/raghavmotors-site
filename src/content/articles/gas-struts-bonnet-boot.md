@@ -43,8 +43,6 @@ The boot lid goes up and then, slowly, starts to come back down on your head. Or
 
 Gas struts, also called gas springs or lift supports, do their work quietly for years. Nobody notices them until a lid will not stay open, and by then the problem can be uncomfortable or unsafe.
 
-This guide explains how they work, why they weaken, and how to replace them without getting hurt.
-
 ## How does a gas strut work?
 
 A gas strut is a sealed steel cylinder with a rod that slides in and out. Inside is nitrogen under pressure. EngineerFix explains that pushing the rod in shrinks the space for the gas, which raises its pressure, and that pressure pushes the rod back out. A small amount of oil inside slows the movement so that the lid rises smoothly and does not fly open.
@@ -105,8 +103,6 @@ A strut that fits physically may not be right. Each one has a length, a stroke, 
 - Note the car's make, model and year
 - Say whether it is for the bonnet or the boot
 - Measure the length with the lid open and closed if the number has worn off
-
-If you are in Dehradun, we can match the right strut to your car from the part number.
 
 Replace both sides together. Capital One advises this unless the car has only one strut.
 

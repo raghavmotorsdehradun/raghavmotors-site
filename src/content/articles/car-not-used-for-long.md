@@ -49,8 +49,6 @@ Travel, a posting outside the city, illness or a second car that rarely moves: m
 
 Cars are happiest when driven. A battery slowly drains, tyres lose air and develop flat spots, brake discs rust, rubber and seals dry out and rodents move in. Most of it is avoidable with a couple of hours of preparation.
 
-This guide explains what goes wrong when a car sits, how to prepare it for weeks or months, and how to restart it safely.
-
 ## What goes wrong when a car sits unused?
 
 | Problem | Why it happens | How it shows up |
@@ -102,7 +100,7 @@ Not really. A few minutes of idling does not fully recharge the battery or burn 
 
 ## What does this mean in Dehradun and the hills?
 
-The monsoon is the main enemy of a parked car in this region. Damp builds up in the cabin, mould appears on seats, and rats move into engine bays in the cooler months. If the car will be left through the rains, a dry covered parking spot and a moisture absorber matter more than a shiny cover. In cold winter nights at higher places, the battery drains faster, so a maintainer or a periodic drive helps. Ask a neighbour or a family member to run the car on a drive now and then if you will be away. If you are in Dehradun, we can check the part number for a new battery or a cover for your car.
+The monsoon is the main enemy of a parked car in this region. Damp builds up in the cabin, mould appears on seats, and rats move into engine bays in the cooler months. If the car will be left through the rains, a dry covered parking spot and a moisture absorber matter more than a shiny cover. In cold winter nights at higher places, the battery drains faster, so a maintainer or a periodic drive helps. Ask a neighbour or a family member to run the car on a drive now and then if you will be away.
 
 ## What should you do for different lengths of time?
 

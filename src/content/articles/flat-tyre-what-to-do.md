@@ -44,8 +44,6 @@ The steering pulls, the car starts to thump, and you realise a tyre has gone fla
 
 Changing a wheel is a job most drivers can do with the jack and wheel brace that come with the car. The risky parts are where you stop, how you lift the car and whether the wheel is properly tight afterwards.
 
-This guide explains how to stop safely, change to the spare step by step, what to know about space-saver spares, and when to call for help instead.
-
 ## What should you do when a tyre goes flat?
 
 1. Hold the steering firmly and ease off the accelerator. Do not brake hard.
@@ -135,8 +133,6 @@ No. Even a short drive can destroy the tyre sidewall and damage the wheel rim. T
 - Tightening the nuts round in a circle rather than in a star pattern.
 - Driving on with a flat to reach a workshop.
 - Forgetting to check the spare's pressure until it is needed.
-
-If you are in Dehradun, we can look up tyre, wheel nut or jack parts for your car.
 
 ## What is different on Indian and hill roads?
 

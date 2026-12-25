@@ -45,8 +45,6 @@ You press the switch and the window does not move. Or it creeps up slowly, or dr
 
 A power window has a switch, a small electric motor and a regulator, the mechanism of cables or scissor arms that moves the glass along its tracks. A fuse protects the circuit. Any of these can fail, and the symptom tells you which.
 
-This guide explains how to tell the causes apart, what you can check yourself, whether you can keep driving, and what the repair options are.
-
 ## How do you tell what is wrong with a power window?
 
 | Symptom | When it happens | Likely cause |
@@ -105,7 +103,7 @@ If you disconnect the battery, some cars forget the one-touch and anti-pinch set
 - **Re-seat the glass on its track** when it has simply come off.
 - **Repair the wiring** where it flexes at the door.
 
-Door panel work needs care, since the clips break easily. If you are in Dehradun, we can check the correct switch, motor or regulator for your car by model and year.
+Door panel work needs care, since the clips break easily.
 
 ## What should Indian and hill drivers know?
 

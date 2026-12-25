@@ -43,8 +43,6 @@ Your car rides on springs and dampers, but a lot of how it feels comes from smal
 
 A bush is a cushion, normally a metal sleeve wrapped in rubber or polyurethane, fitted where a suspension arm or bar meets the body. It lets the part pivot freely, soaks up vibration and keeps metal from rubbing on metal. Mounts do the same job for the engine and gearbox, and stabiliser links connect the anti-roll bar to the suspension.
 
-This guide explains where these parts are, how they wear, what you will notice, and what a workshop will do about it.
-
 ## What are bushes, mounts and links?
 
 | Part | Where it is | What it does |
@@ -125,8 +123,6 @@ Ask which bushes are loose rather than saying "the suspension". It helps you com
 | New engine or gearbox mount | Vibration or clunk when starting off or changing gear |
 
 Some manufacturers require the fixings to be tightened with the car at normal ride height, on the ground. If this is skipped the bush is twisted from the start and fails early. Delphi gives the same advice. After a control arm or its bushes are changed, ask for a wheel alignment.
-
-If you are in Dehradun, we can check the part numbers for your car so the right bush or mount is matched to your model.
 
 ## What do bushes face on Indian and hill roads?
 

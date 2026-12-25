@@ -43,8 +43,6 @@ A rattle at idle that fades when you press the clutch. A rumble as you change ge
 
 The flywheel is a heavy disc on the end of the engine's crankshaft. It stores energy to keep the engine turning smoothly and gives the clutch something to grip. A dual-mass flywheel splits it into two parts joined by springs and dampers, so the pulses of the engine are softened before they travel into the gearbox.
 
-This guide explains where you find one, the signs of wear, what causes it, whether you can keep driving, and what the repair involves.
-
 ## Which cars have a dual-mass flywheel?
 
 RAC says it is common in modern diesels and turbocharged petrol cars. Parkers explains why: turbocharged engines, diesels especially, produce more vibration, so the flywheel works harder. Some Indian manual cars have one, others use a simple solid flywheel, and cars with dual-clutch or CVT gearboxes are controlled electronically. Whether yours has one depends on the model and engine, so ask the workshop to confirm by part number, or check the manual and the parts catalogue.
@@ -111,5 +109,3 @@ Slow crawling in traffic with the engine lugging, steep hill climbs in too high 
 - Keep engine and gearbox mounts, belts and sensors in good order.
 - Avoid heavy loads and towing beyond what the manual allows.
 - Fix a rough idle or misfire quickly, since it adds vibration.
-
-If you are in Dehradun, we can help identify the correct clutch part number for your car.

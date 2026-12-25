@@ -47,8 +47,6 @@ You ask for brake pads and hear "genuine, OE or company-approved?" A bill might 
 
 The labels do mean something, but they say less than people think. A part is only as good as who made it, what it was tested against, and whether it fits your exact car.
 
-This guide explains what genuine, OEM, OES and aftermarket mean, how to compare them fairly, and how to choose with confidence.
-
 ## What is a genuine part?
 
 A genuine part is sold under the carmaker's own brand, in its packaging, with the carmaker's part number. The carmaker did not necessarily manufacture it. Usually a supplier makes it to the carmaker's specification, and it goes into the carmaker's box. It is the closest you can get to the part your car was built with, and it normally comes with the carmaker's backing.
@@ -86,8 +84,6 @@ It depends on the part, the car and how you use it.
 - **Cars under warranty:** read the warranty. Ask the carmaker's service centre what they accept, and keep every bill.
 - **Older cars:** approved aftermarket makers often keep supplying parts long after the carmaker has stopped.
 - **Accessories:** the choice is wide, and fit and finish vary.
-
-If you are in Dehradun, we can check the part number for your car and explain the difference between the genuine and approved-maker options, from budget to premium.
 
 ## Why can the same part come in two different boxes?
 

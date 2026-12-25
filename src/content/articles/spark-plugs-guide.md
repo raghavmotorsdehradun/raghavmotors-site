@@ -4,6 +4,7 @@ description: "Copper, platinum and iridium spark plugs compared, the signs that 
 topic: filters
 type: guide
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Basic tools"
 quickAnswer: "Spark plugs ignite the fuel in a petrol engine. Copper plugs wear out first, while platinum and iridium plugs last far longer. Worn plugs cause rough idle, hesitation, poor mileage and hard starting. Use the type and change interval in your manual, since the wrong plug can upset the engine."
@@ -45,8 +46,6 @@ If your petrol car idles roughly, hesitates when you accelerate or burns more fu
 
 A spark plug creates a small spark inside the cylinder at exactly the right moment to light the air and fuel mixture. Over time the electrodes wear down, the gap widens and deposits build up, so the spark weakens and misfires begin. Diesel engines do not have spark plugs, because they ignite fuel by compression.
 
-This guide explains the types of spark plug, the signs of wear, how long they last and how to choose the right ones.
-
 ## What types of spark plug are there?
 
 | Type | Typical life | Notes |
@@ -56,7 +55,7 @@ This guide explains the types of spark plug, the signs of wear, how long they la
 | Iridium | Up to about 100,000 miles or more | Very hard, long lasting, common factory fit on newer engines |
 | Ruthenium and others | Up to about 120,000 miles | Specialist designs from some makers |
 
-The distances above are in miles, as the sources give them. For a rough km figure, multiply by 1.6. Your manual gives the exact figure for your engine.
+The distances above are in miles. For a rough km figure, multiply by 1.6. Your manual gives the exact figure for your engine.
 
 KBB says the owner's manual is the primary guide and that you should follow the automaker's recommendation when choosing plugs. If the manual specifies iridium, use iridium.
 
@@ -174,5 +173,3 @@ Short trips, heavy traffic and poor-quality fuel foul plugs faster. Hill driving
 - Use quality fuel
 - Have plugs and coils inspected when the engine misfires
 - Replace plugs as a set, never one at a time
-
-If you are in Dehradun, we can help you find the right spark plugs for your car by part number.

@@ -46,8 +46,6 @@ A long drive turns small faults into problems on the side of the road. A slightl
 
 Most of these faults can be found in an hour at home. Roadside organisations report that the same things keep causing breakdowns: batteries, cooling faults, tyres and running out of fuel.
 
-This guide explains which checks to do a few days before leaving, what to carry, and what to watch on Indian highways and hill routes.
-
 ## When should you do the checks?
 
 Leave time to fix what you find. If a service is due or nearly due, book it before the trip, and bring your service book. Make a note of any warning light, noise or behaviour that is out of the ordinary and mention it to the workshop.
@@ -106,7 +104,7 @@ Every dashboard warning light should come on at ignition and then go out. A ligh
 
 ## What is different on Indian highways and hill routes?
 
-Long Indian trips combine hot sun, heavy trucks, sudden speed breakers, and stretches without any workshop within reach. If you plan to cross into the hills, from Dehradun towards Mussoorie, Uttarkashi or Pauri, add checks on the brakes and coolant, since the descents are long and cell coverage can be patchy. Download the route offline, tell someone your plan, and leave early so you do not drive the hill sections in darkness or fog. If you are in Dehradun, we can check the part number for your car's battery, wipers or bulbs so you can carry the right spares.
+Long Indian trips combine hot sun, heavy trucks, sudden speed breakers, and stretches without any workshop within reach. If you plan to cross into the hills, from Dehradun towards Mussoorie, Uttarkashi or Pauri, add checks on the brakes and coolant, since the descents are long and cell coverage can be patchy. Download the route offline, tell someone your plan, and leave early so you do not drive the hill sections in darkness or fog.
 
 ## How do you plan the route and the stops?
 

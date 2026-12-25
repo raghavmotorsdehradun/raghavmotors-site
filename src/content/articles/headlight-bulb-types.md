@@ -4,6 +4,7 @@ description: "Halogen, HID and LED headlight bulbs compared, why LED or HID bulb
 topic: lights
 type: buying
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Halogen is the standard bulb in most Indian cars and is the safest replacement. HID and LED can be brighter and longer lasting, but fitting them as bulbs in a housing designed for halogen often scatters light into oncoming eyes. Indian motor vehicle law restricts altering a car away from the maker's specification, and no clear rule welcomes plug-in LED or HID bulbs in halogen lamps. The sensible route is the same type of bulb, or a complete approved lamp assembly fitted properly."
@@ -18,7 +19,7 @@ shopCategories: ["headlights", "bulbs", "led-bulbs"]
 related: ["headlight-not-working", "headlight-alignment", "foggy-headlights-restore", "night-driving-tips"]
 faq:
   - q: "Are LED headlight bulbs legal in India?"
-    a: "We did not find an official rule that names LED bulbs. Section 52 of the Motor Vehicles Act restricts altering a vehicle away from the manufacturer's specification, and the Supreme Court has stressed this in a case about structural changes. A plug-in LED bulb in a halogen housing is generally not what the car was approved with, so check with your RTO before fitting one. We are not giving legal advice."
+    a: "No rule we know of names LED bulbs, but Section 52 of the Motor Vehicles Act restricts altering a vehicle away from the manufacturer's specification, and the Supreme Court has stressed this in a case about structural changes. A plug-in LED bulb in a halogen housing is generally not what the car was approved with, so check with your RTO before fitting one. We are not giving legal advice."
   - q: "Why do some LED bulbs dazzle other drivers?"
     a: "A halogen reflector is designed around a filament in a particular spot. An LED bulb puts its light source somewhere different, so light scatters above the beam cut-off and into oncoming eyes."
   - q: "Which is brighter, halogen, HID or LED?"
@@ -54,8 +55,6 @@ Most people shop for headlight bulbs because the old one has failed, and then wo
 
 A headlight is a system: the bulb, the reflector or projector that shapes its light, and the lens. The beam pattern is designed around one particular bulb type, so changing the bulb alone changes the beam.
 
-This guide explains how halogen, HID and LED differ, what the Indian rules say about altering your car's lighting, and how to choose a replacement that is safe and sensible.
-
 ## What are the main headlight bulb types?
 
 | Type | How it works | Typical life | Notes |
@@ -76,10 +75,10 @@ A very bright but badly focused beam lights the trees, not the road, and dazzles
 
 ## What do the Indian rules say about LED and HID upgrades?
 
-Indian rules on this are not simple, so here is what we could and could not confirm.
+Indian rules on this are not simple. The main points:
 
 - **Section 52 of the Motor Vehicles Act.** This governs alterations. In a 2019 case about structural alterations (Regional Transport Officer v. K. Jayachandra, as LiveLaw reports it), the Supreme Court held that a vehicle cannot be altered so that the registration certificate particulars differ from the manufacturer's original specifications. The case was not about lights, but it shows how strictly the section is read. Some changes are permitted under other parts of the section and the rules.
-- **No bulb-specific ban found.** We did not find an official page that names plug-in LED or HID bulbs, and we have not checked the lighting standards (CMVR and AIS) clause by clause. Consumer sites and motoring articles describe fitting them into halogen housings as generally non-compliant, mainly because of glare, and describe a complete, E-marked projector or LED assembly fitted properly as the safer route.
+- **No bulb-specific ban found.** No official page we know of names plug-in LED or HID bulbs. Consumer sites and motoring articles describe fitting them into halogen housings as generally non-compliant, mainly because of glare, and describe a complete, E-marked projector or LED assembly fitted properly as the safer route.
 - **Colour and glare.** Articles on Indian rules say only white or yellowish-white front light is appropriate, and that glare can draw a challan. Coloured bulbs and roof-mounted light bars are best avoided.
 - **Insurance and warranty.** One article says insurers can reduce claims where an unapproved modification is involved. Treat that as a risk to check with your insurer, not as a settled rule.
 
@@ -96,7 +95,7 @@ We are not lawyers and rules differ in practice from one RTO to another. If you 
 
 ## Genuine or approved aftermarket: what is the difference?
 
-A genuine or maker-approved lamp assembly has been designed and tested as a system. A good aftermarket bulb of the same type as the original is a sensible choice. The risk lies in kits that change the technology without changing the housing, and in products with no approval marking or clear ratings. If you are in Dehradun, we can check the bulb type and part number for your car.
+A genuine or maker-approved lamp assembly has been designed and tested as a system. A good aftermarket bulb of the same type as the original is a sensible choice. The risk lies in kits that change the technology without changing the housing, and in products with no approval marking or clear ratings.
 
 ## How do you fit and care for headlight bulbs?
 

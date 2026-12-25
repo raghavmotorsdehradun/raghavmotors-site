@@ -45,8 +45,6 @@ The temperature needle creeps up in traffic, or the coolant tank keeps needing a
 
 The radiator is the car's heat exchanger. Hot coolant flows through thin tubes and fins, and air passing through carries the heat away. At speed, airflow through the grille is enough. In traffic, a cooling fan pulls air through instead.
 
-This guide explains the signs of a leaking or blocked radiator and a faulty fan, what to check yourself, whether you can keep driving and what the repair options are.
-
 ## What are the signs of radiator trouble?
 
 - Temperature gauge climbing in traffic or on hills, or a warning light
@@ -156,5 +154,3 @@ Dust clogs the fins, summer heat adds load, and long hours in traffic need the f
 - Check hoses and clamps at each service
 - Have an old cap tested
 - Treat frequent top-ups as a sign of a leak
-
-If you are in Dehradun, we can help match a radiator cap, hose or coolant to your car.

@@ -43,8 +43,6 @@ The engine catches, you feel a moment of relief, and then it coughs and dies. Tr
 
 A running engine needs air, fuel, spark and the right signals from its sensors. A car that fires and dies often has just enough to start, but not enough to keep going. A small amount of fuel in the rail, for example, can start the engine, but without fuel pressure it stops after a few seconds.
 
-This guide explains the common causes, what you can check yourself, whether you can keep driving, and what the repair options are.
-
 ## What does it mean when a car starts and dies?
 
 RepairPal says stalling usually means a problem with the air-fuel ratio, particularly if the engine cuts out at low speed or right after starting. Stalling at high speed is more often an ignition or charging system problem.
@@ -116,7 +114,7 @@ If the engine dies at every start, you are not going anywhere until it is fixed.
 - **Replace spark plugs or coils.**
 - **Repair the charging system.**
 
-Fuel and sensor problems are usually a workshop job. If you are in Dehradun, we can check the fuel filter and plug part numbers for your car.
+Fuel and sensor problems are usually a workshop job.
 
 ## What should Indian and hill drivers know?
 

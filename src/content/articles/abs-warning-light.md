@@ -45,8 +45,6 @@ You start the car and a small "ABS" light stays glowing on the dashboard. The ca
 
 ABS, the anti-lock braking system, stops the wheels from locking when you brake hard, so you can keep steering while you slow down. A computer watches the speed of each wheel, and when it finds a fault it switches the system off and lights the warning.
 
-This guide explains what the light means, the usual causes, whether you can keep driving, and what a workshop will do about it.
-
 ## What does the ABS warning light mean?
 
 It means the ABS computer has detected a problem and the anti-lock function may not work. Your ordinary brakes are a separate hydraulic system and still work. What you lose is the safety net in a panic stop.
@@ -127,8 +125,6 @@ A clear description saves time. Say:
 Dehradun roads show why ABS matters. A wet morning on the Mussoorie road, a monsoon downpour on Rajpur Road, or gravel at the edge of a hill bend are exactly where wheels lock. Without working ABS, a hard stop on a wet or loose surface can send the car straight on rather than round the bend.
 
 Sensors sit near the wheel, so mud, water and dust from rough roads and flooded streets reach them. After driving through deep water, a sensor fault can appear. Make a habit of watching the dashboard when you start the car on a cold morning, and do not take a long hill trip with the light on.
-
-If you are in Dehradun, we can help you find the right sensor for your car's make and model.
 
 ## Preventing ABS problems
 

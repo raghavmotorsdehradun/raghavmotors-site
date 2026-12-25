@@ -4,6 +4,7 @@ description: "Hanging, vent clip, spray and gel air fresheners compared, plus ho
 topic: buying
 type: buying
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "An air freshener only covers a smell. Find and clean the source first: damp mats, spills, a dirty cabin filter or a leak. Then use one small, subtle freshener such as a hanging card, vent clip or gel, placed where it does not block your view."
@@ -43,8 +44,6 @@ A new-car smell lasts a few weeks. After that, a car develops its own: wet umbre
 
 It rarely solves the problem. A freshener covers a smell for a while, but if the cause is still there, the car soon smells of both the cause and the perfume.
 
-This guide explains how to find the source of a smell, what types of freshener are available, and how to keep the car fresh without overpowering it.
-
 ## What causes bad smells in a car?
 
 | Smell | Likely cause | What to do |
@@ -67,7 +66,7 @@ Burning rubber, hot oil, petrol or a sweet syrup smell are warnings of a mechani
 5. **Change the cabin filter** if the smell comes from the vents.
 6. **Air the car** with the doors open in a dry place.
 
-Then add a light scent, not a heavy one. As one guide puts it, make the car smell clean first, then add something subtle.
+Then add a light scent, not a heavy one. Get the car clean first.
 
 ## What types of air freshener are there?
 
@@ -93,7 +92,7 @@ Your choice depends on how you use the car, how much scent you like and how the 
 
 ## What suits Indian conditions?
 
-Heat makes fresheners fade faster, and humidity in the monsoon brings damp smells. Dry the mats after every wet spell, keep a spare cloth in the car, and clear the drain holes. A dirty cabin filter is a common cause of musty AC smells in dusty cities, so replace it at the service interval or sooner. In Dehradun, mud and wet leaves from hill trips can bring smells in on shoes, so shake out the mats. If you are in Dehradun, we can check the part number for your car's cabin filter and suggest a suitable freshener.
+Heat makes fresheners fade faster, and humidity in the monsoon brings damp smells. Dry the mats after every wet spell, keep a spare cloth in the car, and clear the drain holes. A dirty cabin filter is a common cause of musty AC smells in dusty cities, so replace it at the service interval or sooner. In Dehradun, mud and wet leaves from hill trips can bring smells in on shoes, so shake out the mats.
 
 ## Are there unscented ways to keep the cabin fresh?
 

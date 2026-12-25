@@ -45,8 +45,6 @@ Your car drifts a little to the left on a straight road, or the steering wheel s
 
 Alignment is about the angle of each wheel. Balancing is about how evenly weight is spread around the wheel and tyre. One keeps the car tracking straight and the tyres wearing evenly. The other keeps the wheel spinning smoothly without a shake.
 
-This guide explains what each job does, how to tell which one you need, and what to expect on Indian and hill roads.
-
 ## What is wheel alignment?
 
 Wheel alignment means setting the suspension so the wheels sit at the angles the maker intended. It is not about the wheel itself being bent or heavy on one side. Three angles matter:
@@ -118,8 +116,6 @@ Yes, for a short time, but not for long. Poor alignment makes tyres drag and scr
 For alignment, the car is placed on a flat lift and sensors are clamped to the wheels. The machine reads the angles and compares them to the maker's figures for your model. The mechanic then adjusts tie rods and, where the car allows, other suspension links to bring the angles into range. For balancing, each wheel is taken off, spun on the machine and fitted with weights.
 
 Ask for the printout or screen reading of the angles before and after. It shows what was out of range and what was changed. Ask that the steering wheel be centred at the end, and test the car on a straight road before you pay.
-
-If you are in Dehradun, we can check the steering and suspension part numbers for your car.
 
 ## How do hill and monsoon roads affect alignment?
 

@@ -45,8 +45,6 @@ You let go of the steering wheel for a moment on a straight road and the car slo
 
 The wheels, tyres, brakes and suspension all have to be in step for a car to run straight. If one of them is different from its opposite number, the car leans towards that side. Some causes take two minutes to fix and others need a workshop.
 
-This guide explains the common causes of a car pulling to one side, the simple checks you can do yourself, and which repairs are likely.
-
 ## What causes a car to pull to one side?
 
 | Symptom | When it happens | Likely cause |
@@ -106,7 +104,7 @@ Roads slope to drain water, so every car drifts a little towards the edge. That 
 | New brake pads on both sides of an axle | Uneven pad wear |
 | Replacing worn steering or suspension parts | Loose parts that keep losing alignment |
 
-Alignment on a car with worn bushes, ball joints or tie rod ends will not hold, so a good workshop checks those parts first. If you are in Dehradun, we can check the part numbers for your car.
+Alignment on a car with worn bushes, ball joints or tie rod ends will not hold, so a good workshop checks those parts first.
 
 ## What to tell the mechanic
 

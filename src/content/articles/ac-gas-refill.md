@@ -45,8 +45,6 @@ Every summer, someone tells you that your car AC "just needs gas". Sometimes tha
 
 A car AC is a sealed circuit that holds refrigerant. The refrigerant does not get used up the way petrol does. It circulates, changes state to absorb and release heat, and stays in the system. If the level falls, it has escaped somewhere, slowly through the materials or quickly through a leak.
 
-This guide explains what a refill involves, how often it is needed, how to tell normal loss from a leak and which repair option makes sense.
-
 ## What is an AC gas refill?
 
 Technicians use a machine to remove the old refrigerant and lubricant from the system, then add fresh gas and lubricant to the amount the maker specifies. The AA describes this process and says a leak test is carried out if the pressure was found to be low. A more extensive service may also decontaminate the system, which helps with odours and bacteria.
@@ -145,5 +143,3 @@ Summer in Dehradun and the plains tests the system hardest, and a marginal charg
 - Keep the front of the condenser clean
 - Act on a drop in cooling early, since small leaks get worse
 - Use a workshop that recovers refrigerant properly
-
-If you are in Dehradun, we can help you match the cabin filter and other parts for your car.

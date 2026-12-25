@@ -48,8 +48,6 @@ You are driving along and a small orange symbol lights up. Or a red one. You do 
 
 Warning lights are connected to sensors around the car, from tyre pressure to engine temperature to the doors. They use a colour code like traffic lights. All of them glow for a moment when you switch on, as a self-check, and then go out. If one stays lit afterwards, the car is telling you something.
 
-This guide explains the colour code, the most common symbols and what to do for each, whether you can keep driving, and where to turn when the symbol is one you do not know.
-
 ## What do the colours mean?
 
 | Colour | Meaning | What to do |
@@ -117,8 +115,6 @@ It depends on the colour. With a red light, do not. Stop and get help, because c
 - **Repair or replace the faulty part**, such as a sensor, coil, alternator or brake component
 - **Replace the bulb or sensor** if the light itself is wrong
 - **Service the system**, such as oil and filter change if a service light is on
-
-If you are in Dehradun, we can check the sensor or part number for your car once you know what the light is pointing to.
 
 ## What should Indian and hill drivers know?
 

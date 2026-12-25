@@ -45,8 +45,6 @@ A car wash looks simple, and that is why so many cars end up with fine circular 
 
 Washing at home can be gentler than a rushed roadside wash, but only if the method is right. The paint is a thin layer of colour with a clear coat on top, and the clear coat is what takes the damage.
 
-This guide explains what you need, the order to wash in, how to dry the car, and what to avoid on dusty Indian roads and in the monsoon.
-
 ## What do you need to wash a car properly?
 
 - Two buckets, one for soapy water and one for rinsing the mitt.
@@ -99,7 +97,7 @@ Dust is the main enemy. A film of dust that bakes on in hot sun is gritty and be
 
 ## How do you look after the finish afterwards?
 
-Once the car is clean and dry, a coat of wax or sealant protects the paint, as long as you apply it in the shade. Rub it off with a clean microfibre towel folded in quarters, switching to a clean side as it drags. Read our guide on wax, polish and ceramic coating before choosing. If you are in Dehradun, we can help you pick suitable cleaners and cloths for your car.
+Once the car is clean and dry, a coat of wax or sealant protects the paint, as long as you apply it in the shade. Rub it off with a clean microfibre towel folded in quarters, switching to a clean side as it drags. Read our guide on wax, polish and ceramic coating before choosing.
 
 ## How do you wash a car when water is short?
 

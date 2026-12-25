@@ -49,8 +49,6 @@ You park the car in the evening and it starts perfectly. Next morning there is o
 
 Even with the key out, a modern car is never fully off. The alarm, central locking receiver, clock and radio memory take a small trickle. That is normal. A drain is when something takes far more than that trickle.
 
-This guide explains what a normal draw looks like, the usual causes of a drain, how to test for one safely, and when to call an auto electrician.
-
 ## How much current should a parked car draw?
 
 Once the modules have gone to sleep (20 to 30 minutes after locking), a car typically draws about 20 to 50 milliamps. Optima suggests about 25 mA is acceptable and treats anything over 100 mA as an electrical fault. At 100 mA or more, an ordinary battery can be too flat to start the car within a week or two, and a weak battery much sooner.
@@ -112,7 +110,7 @@ Yes, as long as the car starts, because the alternator recharges the battery whe
 - **Repair or replace the alternator** if it leaks current through a diode.
 - **Replace the battery** if it has been deeply discharged many times and no longer holds charge.
 
-Removing a badly wired dash cam or phone charger you can do straight away. Tracing a drain through the fuses suits a patient owner with a meter. Anything inside a module, the main wiring or an anti-theft system belongs with an auto electrician. If you are in Dehradun, we can help you check the battery and fuse ratings for your car.
+Removing a badly wired dash cam or phone charger you can do straight away. Tracing a drain through the fuses suits a patient owner with a meter. Anything inside a module, the main wiring or an anti-theft system belongs with an auto electrician.
 
 ## What should Indian and hill drivers watch for?
 

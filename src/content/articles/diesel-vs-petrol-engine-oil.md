@@ -43,8 +43,6 @@ Walk into any shop that sells oil and you will see cans marked for petrol, cans 
 
 It does, but less dramatically than many people think. Both kinds of oil do the same basic work: lubricate, cool, clean and protect. They are balanced differently because the two engines treat the oil differently.
 
-This guide explains what is different, how to read the labels, and how to choose the right oil for your car.
-
 ## Why do diesel engines need a different oil?
 
 A diesel engine burns fuel in a way that produces far more soot than a petrol engine. Some of that soot slips past the piston rings and ends up in the sump. Machinery Lubrication describes it as a heavy load on the oil. Diesel combustion also produces acids, and the oil has to neutralise them.
@@ -112,5 +110,3 @@ Oil on the dipstick of a diesel looks black soon after a change. That is the dis
 - Check API or ACEA codes and any manufacturer approval on the can
 - Choose a low-ash oil if your diesel has a particulate filter
 - Change the oil filter with the oil, using the part number for your car
-
-If you are in Dehradun, we can look up the grade and specification for your model and year.

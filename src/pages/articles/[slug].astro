@@ -3,14 +3,12 @@
  * One car guide. Frontmatter schema: src/content.config.ts. The layout renders the quick answer, contents,
  * "Parts for this job", the ask box, FAQ, and photo credit (sources stay in frontmatter, never rendered) from frontmatter (never from the body).
  */
-import type { ProductSummary } from '../../lib/data/types';
 import { render } from 'astro:content';
 import ArticlesLayout from '../../layouts/ArticlesLayout.astro';
 import ArticleCard from '../../components/articles/ArticleCard.astro';
 import CategoryArt from '../../components/home/CategoryArt.astro';
 import ContactLink from '../../components/ContactLink.astro';
 import Icon from '../../components/Icon.astro';
-import PartImage from '../../components/PartImage.astro';
 import {
   ARTICLE_TOPICS, DIY_LEVEL, SHOP_LINK_LABEL, TYPE_LABEL, fmtDate, getArticles, guidesAbsolute, guidesFile, heroSet, isoDate, readingMinutes, relatedTo,
 } from '../../lib/articles';
@@ -37,11 +35,6 @@ const rel = relatedTo(all, article, 4);
 const flat = tree.flatMap((c) => [{ ...c, parent: null as string | null }, ...c.children.map((k) => ({ ...k, children: [], parent: c.slug as string | null }))]);
 const parts = d.shopCategories.map((s) => flat.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
 const shopLink = d.shopLink ? { href: routes.shop(d.shopLink), label: SHOP_LINK_LABEL[d.shopLink] ?? 'More at the shop' } : null;
-// "Shop this part": 2 to 4 real products from the article's categories, taken in turn so each category shows
-const found = await Promise.all(parts.map((c) => getData().listProducts({ categoryId: c.id, limit: 4 }).then((r) => r.items).catch((): ProductSummary[] => [])));
-const shopCards: ProductSummary[] = [];
-for (let i = 0; i < 4; i++) for (const list of found) { const x = list[i]; if (x && shopCards.length < 4 && !shopCards.some((y) => y.id === x.id)) shopCards.push(x); }
-const shopMore = parts.filter((_, i) => (found[i]?.length ?? 0) > 0).slice(0, 2);
 const WA_BAR = `Hi, I'm reading your guide '${d.title}' and need the right part for my car: `;
 const WA = `Hi, I read your guide '${d.title}' and have a question: `;
 
@@ -121,29 +114,6 @@ const ld = [
 
         <div class="ag-prose" data-ag-prose><Content /></div>
 
-        {shopCards.length > 0 && (
-          <aside class="ag-buy glass-card" data-ag-shop aria-labelledby="h-shop">
-            <div class="ag-shop-head">
-              <h2 id="h-shop">Shop this part</h2>
-            </div>
-            <ul class="ag-shop-grid" role="list">
-              {shopCards.map((p) => (
-                <li>
-                  <a href={routes.shop(routes.product(p.slug))}>
-                    <PartImage image={p.thumb} product={p} sizes="(min-width: 700px) 160px, 45vw" />
-                    <span class="ag-shop-n">{p.name}</span>
-                    {p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase()) && <span class="ag-shop-b">{p.brand}</span>}
-                    <span class="ag-shop-v">View part <Icon name="arrow-right" size={14} /></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p class="ag-shop-all">
-              {shopMore.map((c) => <a class="link-arrow" href={routes.shop(routes.category(c.slug))}>See all {c.name.toLowerCase()} <Icon name="arrow-right" size={16} /></a>)}
-            </p>
-          </aside>
-        )}
-
         {parts.length > 0 && (
           <section class="ag-block" aria-labelledby="h-parts">
             <h2 id="h-parts">Parts for this job</h2>
@@ -206,14 +176,7 @@ const ld = [
 </ArticlesLayout>
 
 <script>
-  // "Shop this part" sits after the second section of the text (it stays after the text without JS).
-  const shop = document.querySelector<HTMLElement>('[data-ag-shop]');
   const proseEl = document.querySelector<HTMLElement>('[data-ag-prose]');
-  if (shop && proseEl) {
-    const h2s = proseEl.querySelectorAll<HTMLElement>(':scope > h2');
-    const third = h2s[2];
-    if (third) third.before(shop); else if (h2s.length === 2) proseEl.append(shop);
-  }
   // Wide tables scroll sideways on phones: a focusable scroll area (axe scrollable-region-focusable) with a
   // fade and arrow on the side that has more (articles.css .ag-scroll).
   proseEl?.querySelectorAll<HTMLElement>(':scope > table').forEach((t) => {

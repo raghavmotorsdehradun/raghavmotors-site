@@ -46,8 +46,6 @@ The car used to pull away briskly. Now it is dull on the flat, struggles on slop
 
 An engine makes power by burning the right mix of air and fuel at the right time and pushing the exhaust out freely. Anything that restricts air, starves fuel, weakens the spark, blocks the exhaust or stops power reaching the wheels will make the car feel slow.
 
-This guide explains the common causes, what to check, whether you can keep driving, and what the repair options are.
-
 ## What are the signs and likely causes?
 
 | Symptom | When it happens | Likely cause |
@@ -118,8 +116,6 @@ If the power loss is mild and nothing is flashing, you can drive carefully to a 
 - **Repair or replace the catalytic converter or exhaust**
 - **Regenerate or replace the DPF** (diesel)
 - **Replace the clutch** if it is slipping
-
-If you are in Dehradun, we can check the filter and plug part numbers for your car.
 
 ## What should Indian and hill drivers know?
 

@@ -4,6 +4,7 @@ description: "How to choose a roof rack, crossbars or roof box: load limits, fit
 topic: buying
 type: buying
 published: 2026-12-06
+updated: 2026-12-25
 featured: false
 difficulty: "Basic tools"
 quickAnswer: "Check your car's roof load limit in the owner's manual first. Subtract the weight of the rack or box itself, and what remains is what you can carry. Choose crossbars and a carrier that are made for your exact car, fit them firmly, and drive slower with a load. A Gujarat transport department letter says the Motor Vehicles Act does not prohibit luggage carriers on private cars, but ask your RTO about local rules."
@@ -46,8 +47,6 @@ sources:
 
 Family trips to the hills, a wedding with a boot already full, a camping weekend: sooner or later the luggage stops fitting inside the car. A roof carrier is the obvious answer, and a bad choice or a careless load is where it goes wrong.
 
-This guide explains what the options are, how to work out what your car can carry, and what to look for when you buy.
-
 ## What does a roof carrier do?
 
 It moves bulky, light luggage from the cabin to the roof. It does not make the car stronger. The roof, the fixing points, the bars and the carrier all have limits, and the lowest one decides how much you can carry.
@@ -84,7 +83,7 @@ Three limits apply, and the lowest wins: the car's roof limit, the rack's rating
 
 CarToq quotes a Gujarat Transport Department letter saying that the Motor Vehicles Act, 1988 does not prohibit luggage carriers on private four-wheelers and that no prior RTO permission is needed. The report adds that the view applies nationwide since the Act is central law, but that is the magazine's reading. Tata AIG's page also says it is not illegal to fit luggage carriers.
 
-We did not find official figures for height, width or overhang of a private car's roof load. State rules and local checks can differ, and an insurer may ask about modifications. Check with your RTO, your insurer and your car's manual. Keep any load inside the width of the car.
+State rules and local checks on height, width and overhang can differ, and an insurer may ask about modifications. Check with your RTO, your insurer and your car's manual. Keep any load inside the width of the car.
 
 ## How to pick the right one
 
@@ -113,8 +112,6 @@ Carriers made specifically for your car usually come with a fitting list and cle
 Hill roads such as the climb to Mussoorie bring tight turns, and a loaded roof raises the centre of gravity, so slow down for bends. Potholes and speed breakers shock the fittings, so recheck them. In the monsoon, an open basket needs a proper cover, and a box needs a good seal.
 
 Your car's height changes, so watch low gateways, parking structures and toll plaza barriers. The RAC and Thule both advise checking the total height. Our [long road trip checklist](/articles/long-road-trip-checklist) and [hill driving tips](/articles/hill-driving-tips) cover related preparation, and extra weight also means checking [tyre pressure](/articles/tyre-pressure-guide).
-
-If you are in Dehradun, we can help you with accessories and tools for fitting.
 
 ## Quick checklist
 

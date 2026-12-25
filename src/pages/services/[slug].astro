@@ -14,6 +14,7 @@ import ServicePhoto from '../../components/services/ServicePhoto.astro';
 import ServiceTiles, { type ServiceTile } from '../../components/services/ServiceTiles.astro';
 import { serviceIcon } from '../../components/services/ServiceIcon.astro';
 import Faq from '../../components/seo/Faq.astro';
+import CustomerWords from '../../components/seo/CustomerWords.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { altPhones, displayPhone, shortAddress } from '../../lib/format';
@@ -106,6 +107,8 @@ const wa = `Hi Raghav Motors, I need ${c.need}.\nMy car (make, model, year):`;
       </div>
     </div>
   </div>
+
+  {c.proof && <CustomerWords id="h-words" quotes={c.proof.quotes} jobs={c.proof.jobs} />}
 
   <Faq items={faqs} split="1.15fr 1fr" />
 

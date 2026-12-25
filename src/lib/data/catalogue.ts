@@ -18,6 +18,7 @@ import { keySpecOf } from '../specs';
 import { getOverlay } from './overlay-fetch';
 import { buildRawProduct, type RawCatalogue, type RawCtx, type RawFit, type RawProduct } from './overlay-merge';
 import type { Overlay } from './overlay-types';
+import { SAME_PART_TYPES, isSamePart, type SamePartInput } from './same-part';
 import { asSiteTheme, type SiteTheme } from '../theme';
 import { NO_SAVED_COUNTS, type ReviewCountFields } from '../review-counts';
 import type {
@@ -924,13 +925,15 @@ function createBaseSource(): DataSource {
       const me = bySlug.get(product.slug);
       if (!me) return [];
       const mine = me.models;
-      const shared = (p: P) => (mine.size ? [...mine].filter((m) => p.models.has(m)).length : 1);
-      // Best first: fits more of the same cars, then has a real photo, then position (front/rear) and name match.
+      const shared = (p: P) => [...mine].filter((m) => p.models.has(m)).length;
+      const input = (p: P): SamePartInput => ({ name: p.r[2], partNumber: p.r[5], oeNumbers: p.r[6], type: SUBS[p.r[4]]!.name, specs: (p.r[15] ?? {}) as Record<string, unknown>, models: p.models });
+      const meIn = input(me);
+      if (!SAME_PART_TYPES.has(meIn.type)) return [];
+      // Only parts proven to be the same (same-part.ts). Best first: fits more of the same cars, then has a real photo.
       const scored = PRODUCTS
-        .filter((p) => p !== me && p.r[4] === me.r[4] && p.r[3] !== me.r[3])
+        .filter((p) => p !== me && p.r[4] === me.r[4] && p.r[3] !== me.r[3] && isSamePart(meIn, input(p)))
         .map((p) => ({ p, s: shared(p) }))
-        .filter((x) => x.s > 0)
-        .sort((a, b) => b.s - a.s || Number(!!b.p.r[14]) - Number(!!a.p.r[14]));
+        .sort((x, y) => y.s - x.s || Number(!!y.p.r[14]) - Number(!!x.p.r[14]));
       // Mix brands (Boodmo's "Replacements" shows a spread): one per brand per round, best first.
       const byBrand = new Map<number, P[]>();
       for (const { p } of scored) { const k = p.r[3] as number; byBrand.set(k, [...(byBrand.get(k) ?? []), p]); }

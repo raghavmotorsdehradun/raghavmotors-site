@@ -48,8 +48,6 @@ The dipstick is lower than it was a few weeks ago, and you have topped it up aga
 
 Engine oil lubricates, cools and cleans the engine. A small amount does get used, since a thin film on the cylinder walls burns off, but a steady or rising loss means oil is either burning inside the engine or leaking outside it.
 
-This guide explains what normal oil use looks like, the signs and causes of excess use, whether you can keep driving and what the repair options are.
-
 ## How much oil use is normal?
 
 There is no single figure. It depends on the maker, the engine, the driving and the age of the car. Cars.com says the manual often does not state an acceptable amount, and cites a study of about ten years ago in which more than 98 per cent of cars did not need oil added between changes. Some manufacturers still accept adding a quart (roughly a litre) every 2,000 miles (about 3,200 km). A small steady drop can be normal. A car that suddenly uses more than before needs a check.
@@ -163,5 +161,3 @@ Consumption often rises with high mileage, heavy traffic and hard use. Cars that
 - Keep the engine from overheating
 - Check the level monthly and before long trips
 - Have the PCV system looked at during major services
-
-If you are in Dehradun, we can help match the right oil and filter to your engine.

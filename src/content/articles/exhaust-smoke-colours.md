@@ -43,8 +43,6 @@ You come out of the gate and look in the mirror. There is a cloud behind the car
 
 Exhaust gas is mostly invisible. When you can see it, the colour tells you what else is passing through the engine: water, fuel or oil. That makes smoke a useful early warning, as long as you read it correctly.
 
-This guide explains each colour, what normally causes it, and when it is a reason to stop driving.
-
 ## What does each exhaust smoke colour mean?
 
 | Colour | Usually means | Urgency |
@@ -115,7 +113,7 @@ That note alone helps a workshop narrow down the cause.
 
 ## Fix it yourself or see a mechanic?
 
-An air filter is a basic job on most cars. Oil level checks and topping up are simple too. Everything else, including seals, rings, injectors, turbochargers and head gaskets, is workshop work. If you are in Dehradun, we can help you find the right oil, air filter or glow plug for your engine once the workshop has found the cause.
+An air filter is a basic job on most cars. Oil level checks and topping up are simple too. Everything else, including seals, rings, injectors, turbochargers and head gaskets, is workshop work.
 
 ## On Indian and hill roads
 

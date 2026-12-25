@@ -46,8 +46,6 @@ Your pedal judders when you brake, or the workshop says the discs are "below spe
 
 A brake disc is the steel plate the pads grip. It provides a flat friction surface and soaks up the heat of braking. Every stop wears a thin layer from the disc as well as from the pad, so over tens of thousands of kilometres it becomes thinner, grooved and prone to warping.
 
-This guide explains how disc thickness is checked, when skimming is acceptable, when you must replace, and how to decide.
-
 ## How do you know if a brake disc needs replacing?
 
 | Symptom | When it happens | Likely cause |
@@ -112,7 +110,7 @@ Skimming shaves a thin layer off each face so the disc is flat again and new pad
 
 ## What does a disc replacement involve?
 
-Replacement needs the caliper bracket removed and refitted at the right torque, new pads, and a gentle bedding-in drive. Measuring a disc needs a micrometer and care. For most owners this is a workshop job. If you are in Dehradun, we can check the part number for your car.
+Replacement needs the caliper bracket removed and refitted at the right torque, new pads, and a gentle bedding-in drive. Measuring a disc needs a micrometer and care. For most owners this is a workshop job.
 
 ## How do Indian and hill roads affect brake discs?
 

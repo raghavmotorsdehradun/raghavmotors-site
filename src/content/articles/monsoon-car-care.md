@@ -44,8 +44,6 @@ The first heavy rain exposes every weakness in a car. A worn wiper that was fine
 
 Water also changes how the car behaves on the road. Stopping distances grow, tyres can float over water, and a flooded dip in the road can stall an engine in seconds.
 
-This guide explains what to check before the monsoon, how to drive in heavy rain, how to handle puddles and waterlogging, and what to do afterwards.
-
 ## What should you check before the monsoon?
 
 ### Tyres

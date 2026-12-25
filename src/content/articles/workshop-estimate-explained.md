@@ -46,8 +46,6 @@ You hand over the car with a problem and come back to a sheet of lines you canno
 
 You do not need to know mechanics to read an estimate. You need to know what each kind of line is for, and a handful of questions to ask. A good workshop will be glad to answer them, because clear answers prevent arguments later.
 
-This guide explains what a fair estimate and bill look like and what to ask, without quoting any prices, since those depend on your car and the job.
-
 ## What should the estimate contain?
 
 AAA recommends insisting on a written estimate even where the law does not require one. A good one describes the work, lists the parts and labour, and says the shop will not go past the figure by a stated amount without your approval. Once you sign it, it acts as an agreement.
@@ -110,5 +108,3 @@ Ask before the work starts, not after. The Minnesota guide says you may ask for 
 ## On Indian roads
 
 Many problems here are caused by speed breakers, potholes, heat, dust and monsoon water, so ask what was found and why. If a part failed early, it may point to a fault elsewhere, such as alignment or a worn mount, and a good mechanic should say so.
-
-If you are in Dehradun and want help matching a part number to your car before you approve a job, we can check it with you.

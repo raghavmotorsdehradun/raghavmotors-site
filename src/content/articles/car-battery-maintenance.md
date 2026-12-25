@@ -49,8 +49,6 @@ A car battery asks for very little, so it gets forgotten until the day it fails.
 
 The battery gives the starter a big burst of current and steadies the car's electrics. Its connections have to be clean and tight to carry that current, and it has to be kept topped up by regular driving.
 
-This guide explains how to check and clean the battery safely, how to keep it charged, and how to store a car that will stand unused for weeks.
-
 ## What do you need to look after a battery?
 
 - Safety glasses and rubber or nitrile gloves
@@ -121,4 +119,4 @@ Stop and see a workshop if the case is cracked, swollen or leaking, if the termi
 
 ## What matters on Indian and hill roads?
 
-Heat and dust are the usual enemies. Park in shade where you can, and wipe dust and moisture off the top of the battery before the monsoon. Rain and humidity speed up corrosion on terminals, so a quick look after the rains is worthwhile. Exide Care also suggests parking in covered, ventilated spots because heat strains the battery. If the car stays at the foot of the hills while you are away for weeks, follow the storage steps above. If you are in Dehradun, we can help you choose the right battery or charger for your car.
+Heat and dust are the usual enemies. Park in shade where you can, and wipe dust and moisture off the top of the battery before the monsoon. Rain and humidity speed up corrosion on terminals, so a quick look after the rains is worthwhile. Exide Care also suggests parking in covered, ventilated spots because heat strains the battery. If the car stays at the foot of the hills while you are away for weeks, follow the storage steps above.

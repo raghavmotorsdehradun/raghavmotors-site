@@ -49,8 +49,6 @@ You press the brake pedal and something squeals, grinds, clicks or rumbles. Some
 
 Your brakes press pads against a spinning disc, or shoes against a drum, and a few clips, shims and springs hold everything in place. Noise normally comes from the friction surfaces, from loose or worn hardware, or from a nearby part such as a wheel bearing that only sounds like a brake fault.
 
-This guide explains what each brake noise usually means, which ones can wait, which ones mean stop now, and what the workshop will do about each.
-
 ## What does each brake noise mean?
 
 | Sound | When it happens | Likely cause | How urgent |
@@ -122,8 +120,6 @@ Clicks come from a pad shifting in its bracket because a clip, shim or spring is
 | New pads and discs | Deep grooves, cracks, discs at their minimum |
 | Caliper repair or replacement | Sticking piston or seized guide pins |
 | Wheel bearing replacement | Hum or grind that is not tied to braking |
-
-If you are in Dehradun, we can check the pad part number for your car.
 
 ## What brake noises are common on Indian and hill roads?
 

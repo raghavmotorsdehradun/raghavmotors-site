@@ -107,8 +107,6 @@ If you can, include a slope. A car that struggles on a gradient may have problem
 
 The RAC and Consumer Reports both recommend a professional inspection if you are not confident. Hidden accident or flood damage is hard to see even for experienced buyers. A trained mechanic can also tell you which wear items, such as tyres, brake pads, battery or suspension parts, are due soon. Our guide on [car service schedules](/articles/car-service-schedule-explained) helps you plan what comes next.
 
-If you are in Dehradun, we can check part numbers once you know which car you are buying.
-
 ## Quick checklist
 
 - Papers match the car and the seller

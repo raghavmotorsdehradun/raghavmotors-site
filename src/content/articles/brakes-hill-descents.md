@@ -45,8 +45,6 @@ Coming down from Mussoorie, the road drops and the car wants to run. Your foot g
 
 Brakes turn movement into heat. Used lightly and briefly, the heat disperses. Used continuously on a long slope, it builds faster than it can escape, and the brakes begin to lose their bite.
 
-This guide explains how to use your gearbox to share the work, how to brake on a descent, how to spot brake fade early, and what to do if it happens.
-
 ## What is brake fade?
 
 Brake fade is the loss of stopping power from too much heat. The driver manual of the US state of Georgia describes it simply: excessive heat from overusing the brakes means you must press harder for the same effect, and if you keep braking hard, it can progress until you cannot slow the vehicle.
@@ -117,8 +115,6 @@ If the brakes fail while moving, pump the pedal, change down through the gears, 
 The roads out of Dehradun to Mussoorie, Rishikesh and Uttarkashi mean long climbs, long descents and sharp bends, often with trucks, buses and cars close together. Fully loaded cars, with a family and luggage, build heat faster. Fog and rain make the surface slippery, so gentle gear changes matter more.
 
 On the way up, notice which gear you use. Use the same or a lower one on the way down. Stay back from the vehicle ahead so you do not have to brake hard in the middle of a bend. Do not rely on the handbrake as a speed control.
-
-If you are in Dehradun, we can check the part numbers for the pads and brake fluid your car uses.
 
 ## What to tell the mechanic
 

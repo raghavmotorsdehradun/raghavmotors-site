@@ -48,7 +48,9 @@ async function urlsFor(name: SitemapName): Promise<Url[]> {
         // model + one top category with at least 3 parts: the same rule the model page uses to index itself
         const typed = (md: (typeof live)[number]) => {
           const row = perModel?.get(md.id);
-          return row ? tree.filter((c) => (row[c.id] ?? 0) >= 3).map((c) => ({ path: `${routes.model(m.slug, md.slug)}?category=${c.slug}` })) : [];
+          // all of its parts in one category: that view repeats the car's own page (canonical points there)
+          if (!row || tree.filter((c) => (row[c.id] ?? 0) > 0).length < 2) return [];
+          return tree.filter((c) => (row[c.id] ?? 0) >= 3).map((c) => ({ path: `${routes.model(m.slug, md.slug)}?category=${c.slug}` }));
         };
         return [{ path: routes.make(m.slug) }, ...live.flatMap((md) => [{ path: routes.model(m.slug, md.slug) }, ...typed(md)])];
       });

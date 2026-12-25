@@ -45,8 +45,6 @@ Indian roads are busy, unpredictable and often disputed after a bump. A dash cam
 
 A dash cam is simple in principle: a small camera records the road ahead, saves the footage on a memory card and keeps the important clips when something happens. But specifications, power options and installation choices make some far more useful than others.
 
-This guide explains which features matter, how to power and install a dash cam, and what to keep in mind on Indian roads.
-
 ## What should a dash cam do?
 
 At a minimum it should:
@@ -148,5 +146,3 @@ Most dash cams record audio by default. Conversations in the car are then on the
 - Power options and cut-off if you want parking mode.
 - Easy to mount and remove.
 - Clear, quick clip review on the screen or app.
-
-If you are in Dehradun, we can help you find the right fuses and a suitable battery for your car if you plan a hardwire fit.

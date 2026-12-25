@@ -4,6 +4,7 @@ description: "Why car windows mist up inside, the fastest way to clear a fogged 
 topic: lights
 type: how-to
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Switch on the demister, turn the air conditioning on, turn recirculation off so drier outside air comes in, aim the vents at the glass and, if you can, crack a window. Do not wipe the inside with your hand or sleeve. Do not move off until the glass is fully clear. To stop it returning, keep the glass clean inside and out and keep the cabin dry."
@@ -28,7 +29,7 @@ faq:
   - q: "What if my car fogs up all the time?"
     a: "Auto Express says constant misting can point to a fault, such as worn weather seals or a faulty heating system. Damp carpets or a water leak are other common causes, so have it checked."
   - q: "Is it illegal to drive with a misted windscreen?"
-    a: "Auto Express reports that in the UK driving with impaired visibility can bring a fine. We have not confirmed an Indian rule on this, but the safety point is the same: never drive until the glass is clear."
+    a: "We cannot give legal advice, but do not do it. You cannot see hazards in time, so wait until the glass is clear."
 sources:
   - title: "The best ways to defog your vehicle's windows"
     publisher: "AAA Club Alliance"
@@ -44,8 +45,6 @@ sources:
 You get in on a wet morning, shut the door and within a minute the windscreen is white. You cannot see the road, the school bus or the scooter on your left. Wiping with your sleeve only smears it.
 
 Fogging happens when warm, moist air inside the car hits glass that has been cooled by the air outside. The moisture condenses into tiny droplets. Your breath, wet umbrellas, damp mats and a closed cabin all add to it.
-
-This guide explains how to clear a fogged windscreen quickly, why it happens inside in winter and outside in summer, and how to keep it from coming back.
 
 ## How do you clear a foggy windscreen fast?
 
@@ -101,8 +100,6 @@ If your car has no AC, use the heater at a warm setting with the fresh-air mode 
 - **Have the cabin filter and AC checked**
 - **Check for water leaks and worn door or windscreen seals**
 - **Have the heater and demister repaired** if they do not work
-
-If you are in Dehradun, we can check the cabin filter and wiper blade size for your car.
 
 ## What should Indian and hill drivers know?
 

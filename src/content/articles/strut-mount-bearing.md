@@ -46,8 +46,6 @@ You turn into a parking space and hear a dry creak from the front. Or a sharp cl
 
 The strut mount is the connection between the top of the front strut and the car body. On most front-wheel-drive cars it also holds a bearing, so the strut can pivot as the wheels steer. It is a small part with two jobs: carry load and let the steering turn.
 
-This guide explains how the mount and bearing work, what a worn one sounds and feels like, and what a workshop will do about it.
-
 ## What does a strut mount do?
 
 Most Indian hatchbacks, sedans and compact SUVs have MacPherson struts at the front. In this design the spring and damper form one unit, and the top of that unit is bolted to the body through the mount.
@@ -109,7 +107,7 @@ There is no repair for a worn mount. The bearing and rubber are replaced, and on
 - **Mount with strut or spring:** the usual approach when the strut is old, since the assembly is taken apart anyway. ZF and Delphi both advise replacing the mount when the strut or spring is changed.
 - **Both sides:** Left and right mounts wear at a similar rate, so replacing them as a pair keeps the car balanced. ZF recommends pairs.
 
-Some parts suppliers sell the mount together with the bearing, dust cover and bump stop as a kit. Whatever you choose, the part must match your car's model and year. If you are in Dehradun, we can check the part number against your car before anything is fitted.
+Some parts suppliers sell the mount together with the bearing, dust cover and bump stop as a kit. Whatever you choose, the part must match your car's model and year.
 
 After the strut is taken out and refitted, the wheel angles can shift slightly. An alignment afterwards is commonly recommended, so ask the workshop about it. See our guide on wheel alignment and balancing for what happens during one.
 

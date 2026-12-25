@@ -45,8 +45,6 @@ Open the bonnet and the coolant tank may show green, pink, orange or blue liquid
 
 Coolant, often called antifreeze, carries heat from the engine to the radiator. It also prevents corrosion, lubricates the water pump and raises the boiling point of the liquid in the system. Over time its additives wear out, and old coolant starts to attack the metal parts it was meant to protect.
 
-This guide explains the types of coolant, why colour is a poor guide, how to mix and top up safely and when to change it.
-
 ## What are the main types of coolant?
 
 | Type | What it is | Typical life | Notes |
@@ -160,5 +158,3 @@ Summer heat and traffic make the cooling system work all day, and a weak coolant
 - Change it on schedule, by distance or time
 - Fix leaks as soon as you see them
 - Keep a note of the date and distance of the last change
-
-If you are in Dehradun, bring your car's details and we can help you find the right coolant specification.

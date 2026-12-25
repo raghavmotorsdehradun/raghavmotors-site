@@ -46,8 +46,6 @@ On a dark road you either see the tarmac clearly, or you see the treetops and ge
 
 Headlights are aimed with adjusting screws on the headlamp, and the aim drifts. Potholes, speed breakers, a new bulb, a repair, even a heavy load in the boot all shift it. Too low and you lose seeing distance. Too high and you dazzle people. HELLA puts it plainly: set too low, the field of vision is limited in darkness; too high, they dazzle and impair the view of other road users.
 
-This guide explains the signs of a poorly aimed headlight, how to check the aim at home with a wall and a tape measure, and when to hand the job to a workshop.
-
 ## How do you know your headlights need adjusting?
 
 - Oncoming drivers flash their lights or honk at you
@@ -114,7 +112,7 @@ Low beams are shaped to dip on the side facing oncoming traffic, so the two patt
 
 ## What should hill and highway drivers know?
 
-On winding hill roads, poorly aimed lights dazzle oncoming drivers around bends, and on unlit highways they cut your seeing distance. If you often carry heavy loads or drive with a full car, set the levelling dial where the manual shows. Keep lenses clean and clear, because a cloudy lens also scatters light. Hyundai's owner's manual notes that dirty or improperly aimed headlights make it much harder to see at night. If you are in Dehradun, we can check the headlamp and bulb type for your car.
+On winding hill roads, poorly aimed lights dazzle oncoming drivers around bends, and on unlit highways they cut your seeing distance. If you often carry heavy loads or drive with a full car, set the levelling dial where the manual shows. Keep lenses clean and clear, because a cloudy lens also scatters light. Hyundai's owner's manual notes that dirty or improperly aimed headlights make it much harder to see at night.
 
 ## How can you keep headlights aimed correctly?
 

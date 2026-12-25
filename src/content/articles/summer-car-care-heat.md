@@ -4,6 +4,7 @@ description: "How heat stresses coolant, battery, tyres, AC and the cabin, with 
 topic: care
 type: guide
 published: 2026-12-03
+updated: 2026-12-25
 featured: false
 difficulty: "Anyone can check"
 quickAnswer: "Heat attacks the battery, coolant, tyres and AC first. Before summer, get the battery tested, check the coolant level when cold, set tyre pressure to the manual figure, have the AC checked, and park in shade with a windscreen sunshade. Watch the temperature gauge on long climbs."
@@ -27,7 +28,7 @@ faq:
   - q: "How should I cool the cabin quickly?"
     a: "Open the windows and run the blower on high for a minute or two to push out hot air, then close the windows and switch on the AC."
   - q: "What should I do if the temperature gauge rises in traffic?"
-    a: "Switch off the AC, and if it keeps rising pull over safely, switch off the engine and wait at least 15 minutes before checking coolant on a cold system."
+    a: "Switch off the AC, and if it keeps rising pull over safely, switch off the engine and wait at least 30 minutes, until the engine is cool to the touch, before checking the coolant. Never open a hot cap."
   - q: "How often should I check the battery in summer?"
     a: "Have it tested before summer and again mid-season if it is more than a few years old. Keep terminals clean and tight."
 sources:
@@ -45,8 +46,6 @@ sources:
 Peak summer in northern India is hard on a car. The cabin turns into an oven, the engine and AC work flat out in traffic, and tyres and batteries run close to their limits.
 
 Most summer breakdowns are cooling faults, weak batteries and tyre failures. All three give warning signs earlier, and most checks take little time.
-
-This guide explains what heat does to each part of your car, what to check before summer, how to park and cool the cabin, and what to do if the engine overheats.
 
 ## What does heat do to a car?
 
@@ -86,7 +85,7 @@ Before turning on the AC, open the windows and run the fan on high for a minute 
 ## How should you drive in extreme heat?
 
 - Check the temperature gauge on long climbs and in slow traffic. A needle moving above its normal position is a signal to act.
-- If the temperature warning appears, pull over safely, switch off, and wait at least 15 minutes. Check the coolant level only when it is cool, and look for leaks. If it is low or leaking, call for help instead of driving on.
+- If the temperature warning appears, pull over safely, switch off, and wait at least 30 minutes. Check the coolant level only when the engine is cool to the touch, and look for leaks. If it is low or leaking, call for help instead of driving on.
 - Avoid potholes and be cautious on freshly laid tar, which softens in heat.
 - Take breaks. Heat causes fatigue and dehydration, and tired drivers react slowly.
 - Carry water, a torch, a towel and spare coolant. See our guide on engine overheating for more.
