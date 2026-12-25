@@ -27,6 +27,7 @@ import { routes } from '../../lib/routes';
 import { contextMessage } from '../../components/product/wa';
 import { breadcrumbSchema } from '../../components/seo/schema';
 import Faq from '../../components/seo/Faq.astro';
+import CustomerWords from '../../components/seo/CustomerWords.astro';
 import { categoryCopy, categoryTitle, faqPage } from '../../content/seo-copy';
 import { PAGE_SIZE, carName, findModel, listingTitle, modelKey, pageNumber, pageOverflow, pickBrands, pickSizes, sampleDrawing, withQuery, withoutTrailingSlash } from '../../components/catalogue/lib';
 
@@ -157,6 +158,9 @@ const canon = only ? routes.category(top.slug) : here;
 // Intro and FAQ (src/content/seo-copy.ts): only on the plain, unfiltered first page.
 const copy = !filtered && page === 1 ? categoryCopy[category.slug] ?? (only ? categoryCopy[only.slug] : undefined) : undefined;
 if (copy) ld.push(faqPage(copy.faqs));
+// Other ranges people look for here (car accessories: music systems, LED bulbs, horns...).
+const moreCats = picker && copy?.more ? (await data.getCategoryTree()).flatMap((t) => t.children) : [];
+const moreLinks = (copy?.more ?? []).flatMap((s) => { const c = moreCats.find((x) => x.slug === s); return c ? [{ label: c.name, href: routes.category(c.slug) }] : []; });
 // Description: the written intro where there is one; otherwise the part type with its best-stocked brands, so no two category pages share a description.
 const topBrands = facets.brands.slice(0, 3).flatMap((f) => { const b = brandById.get(f.id); return b ? [b.name] : []; });
 const brandText = topBrands.length > 1 ? ` from ${topBrands.slice(0, -1).join(', ')} and ${topBrands[topBrands.length - 1]}` : topBrands.length ? ` from ${topBrands[0]}` : '';
@@ -168,7 +172,7 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
 ---
 <Base settings={settings} title={page > 1 ? `${title}, page ${page}` : title} description={desc} jsonLd={ld} noindex={filtered} barText={barText}
   path={page > 1 && !filtered ? withQuery(canon, { all: isTop ? allFlag : null, page }) : picker ? here : withQuery(canon, { all: isTop ? allFlag : null })}>
-  <PageBand title={category.name} crumbs={crumbs} art={art} short={!picker} />
+  <PageBand title={category.name} text={picker ? copy?.lead : undefined} crumbs={crumbs} art={art} short={!picker} />
   <Steps label="Category steps" steps={steps} />
   {picker ? (
     <section class="wrap block" aria-labelledby="h-types" data-car-listing>
@@ -184,6 +188,12 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
         <div class="brands">
           <h3 class="bh">Brands</h3>
           <Chips chips={brandLinks} label={`${top.name} brands`} />
+        </div>
+      )}
+      {moreLinks.length > 0 && (
+        <div class="brands">
+          <h3 class="bh">Also for your car</h3>
+          <Chips chips={moreLinks} label="Also for your car" />
         </div>
       )}
       <div class="end" data-reveal><RequestBox category={category.name} /></div>
@@ -226,7 +236,8 @@ const barText = contextMessage({ what: category.name, car: car ? carName(car) : 
     {!empty && <div class="end" data-reveal><RequestBox category={category.name} /></div>}
   </Listing>
   )}
-  {copy && <p class="wrap intro">{copy.intro}</p>}
+  {picker && copy?.proof && <CustomerWords id="h-words" quotes={copy.proof.quotes} jobs={copy.proof.jobs} />}
+  {copy && !(picker && copy.lead) && <p class="wrap intro">{copy.intro}</p>}
   {copy && <Faq items={copy.faqs} />}
   <div class="wrap"><GuideLinks title={`Guides for ${category.name}`} categories={[category.slug, parent?.slug]} /></div>
 </Base>

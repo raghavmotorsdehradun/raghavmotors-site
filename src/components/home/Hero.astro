@@ -14,7 +14,8 @@
  *   2. the call-outs and blueprint lines release (fade and lift) well before the header,
  *   3. the car drives forward out of frame while the floor lines stream past at three speeds
  *      and the category band slides; the words lift and fade.
- * On load (CSS only, every visit): the car drives in from the left (white spanner wheels, a faint lime ghost
+ * On load (CSS only, once per visit: Base.astro adds html.intro-done when the home page was already
+ * seen in this tab, and everything then stands finished from the first frame): the car drives in from the left (white spanner wheels, a faint lime ghost
  * of the body and a light trail on the floor), brakes with a small settle of the body, then its
  * lines draw over the ghost and the blueprint and call-outs follow. Translate / opacity /
  * stroke-dashoffset only; the individual `translate` property is used so the scroll script's
@@ -298,7 +299,7 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   .bp { will-change: opacity; }
   .car { will-change: transform; }
 
-  /* the car. Intro, every load: it drives in from the left (white spanner wheels, a faint lime ghost of the body,
+  /* the car. Intro, once per visit: it drives in from the left (white spanner wheels, a faint lime ghost of the body,
      a light trail on the floor), brakes with a small nose dip, then its fine light lines draw over
      the ghost. `translate` / `rotate` (individual properties) so the scroll script's inline
      `transform` on [data-car] composes with it instead of overriding it. */
@@ -582,6 +583,14 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
     .dot { fill: var(--accent); }
     .halo { opacity: 1; transform: none; }
   }
+  /* Home page seen already in this visit: no intro, the finished drawing and the words are there at once.
+     The scroll motion and the lit call-outs work as after the intro. */
+  :global(html.intro-done) :is(.t-hero, .eyebrow, .proof, .acts, .hours, .season, .facts, .light, .grain, .floor, .stage, .car-svg, .sway) { animation: none; }
+  :global(html.intro-done .site-header[data-mode='hero']), :global(html.intro-done body:has([data-hero]) .contact-bar) { animation: none; }
+  :global(html.intro-done) :is(.ln, .ld) { stroke-dashoffset: 0; opacity: 1; animation: none; }
+  :global(html.intro-done) :is(.aux, .dot, .lab) { opacity: 1; animation: none; }
+  :global(html.intro-done) :is(.ghost, .trail) { display: none; }
+  :global(html.intro-done) .refl { opacity: 0.11; animation: none; }
   /* ---- LIGHT THEME (html[data-theme='light']): the same showroom by day. A pale, softly lit room; the
      car drawn in black ink with lime spanner wheels; blueprint lines and the floor in faint ink; lime only
      as fills (trail, ghost, spanners) and olive for the lit marks. Dark rules above stay untouched. ---- */
