@@ -77,7 +77,7 @@ const anyBadge = items.some((p) => !!p.badge);
     .pick:hover .art { transform: translateY(-3px); }
   }
 
-  /* ---- car maker badges: the chrome mark stands on a softly lit stage, with a contact shadow ---- */
+  /* ---- car maker badges: the maker's logo stands on a softly lit stage, with a contact shadow ---- */
   .stage {
     --box: 64px; position: relative; display: flex; align-items: center; justify-content: center;
     height: calc(var(--box) + 28px); margin: -2px -2px 2px; perspective: 600px;
@@ -115,8 +115,11 @@ const anyBadge = items.some((p) => !!p.badge);
   @media (hover: hover) {
     .pick:hover .stage::before { opacity: 1; }
     .lg .pick:hover .stage img.badge { transform: translateY(-5px) rotateX(10deg) scale(1.04); }
-    .lg .pick:hover .stage::after { transform: translateX(-50%) scale(0.86); opacity: 0.75; }
+    .lg .pick:hover .stage::after { transform: translateX(-50%) scale(0.86); opacity: 0.28; }
   }
+  /* light floor shadow on light; on dark the logos keep their own colours (some are black), so they stand on a light plate */
+  .stage::after { opacity: 0.4; }
+  :global(html:not([data-theme='light'])) .stage { background: #f4f3ef; border-radius: var(--r-sm); }
   @media (prefers-reduced-motion: reduce) {
     .pick .stage img.badge, .stage::after { transition: none; }
     .lg .pick:hover .stage img.badge { transform: none; }

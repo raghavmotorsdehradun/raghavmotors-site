@@ -1,51 +1,50 @@
 /**
- * Car maker badges for Shop by car (garv, 3 Dec 2026: "add their logos ... in an aesthetic way ...
- * remove the background, make it 3D, add shadows, add depth").
+ * Car maker logos for Shop by car, in the makers' own colours (garv and his brother, 27 Dec 2026: "original
+ * logo with color, like Honda's red one"), and still 3D like the chrome badges of 3 Dec 2026 they replaced
+ * (garv, same day: "3D-fied, the shadows, a premium feeling, not 2D").
  *
- * Every maker's own mark (Simple Icons vectors, worldvectorlogo, Wikimedia Commons), turned into a
- * chrome car badge the way it sits on a grille: background removed, a metal gradient, a real bevel
- * (lit from the top left) and a soft shadow, all baked into the file so the browser does no filter
- * work. Files: public/makes/<slug>.webp (168 px tall, for tiles) and <slug>-sm.webp (72 px, for
- * small rows) and <slug>-xl.webp (280 px, the large badge on the maker's own pages), transparent.
- * Ashok Leyland is from the maker's site (tagline dropped); Hindustan Motors is the HM mark from its
- * Wikimedia artwork (white bars and yellow chevrons become the chrome). A maker with no entry shows
- * its name only. Keyed by the make slug in the catalogue.
+ * The bevel, the thickness and a soft shadow are baked into the file, so the browser does no filter work.
+ * Transparent, mark only where the maker has one (the tile prints the name). Audi, Kia, Opel and Renault are black because that is their logo today. Files in public/makes/:
+ * <slug>-c.webp (168 px tall, tiles), -c-sm.webp (72 px, small rows, dropdown) and -c-xl.webp (280 px,
+ * the maker's own pages). Made by scripts/make-logos.mjs, which lists where each one comes from. A maker with
+ * no entry shows its name only. Keyed by the make slug in the catalogue.
+ *
+ * Several are dark, so on the dark theme they stand on a light plate (in each component).
  *
  * Sizes: `w`/`h` are the file's pixels. `badgeSize` gives a display size, in units of the box
  * height, so a square emblem and a long wordmark carry about the same visual weight.
  */
 import { img } from '../lib/img';
 const FILES: Record<string, [number, number, number, number]> = {
-  'ashok-leyland': [360, 66, 520, 99],
-  'audi': [360, 140, 520, 207],
-  'bmw': [168, 168, 280, 280],
-  'byd': [260, 168, 435, 280],
-  'chevrolet': [360, 138, 520, 201],
-  'citroen': [141, 168, 235, 280],
-  'daewoo': [360, 76, 520, 114],
-  'datsun': [290, 168, 483, 280],
-  'fiat': [168, 168, 282, 280],
-  'force': [243, 168, 407, 280],
-  'ford': [360, 152, 520, 222],
-  'hindustan-motors': [309, 168, 514, 280],
-  'honda': [200, 168, 334, 280],
-  'hyundai': [300, 168, 502, 280],
-  'isuzu': [305, 168, 510, 280],
-  'jeep': [360, 161, 520, 235],
-  'kia': [360, 103, 520, 151],
-  'mahindra': [360, 69, 520, 103],
-  'maruti-suzuki': [163, 168, 271, 280],
-  'mercedes-benz': [166, 168, 278, 280],
-  'mg': [174, 168, 289, 280],
-  'mitsubishi': [188, 168, 314, 280],
-  'nissan': [195, 168, 326, 280],
-  'opel': [242, 168, 403, 280],
-  'premier': [360, 92, 520, 134],
-  'renault': [132, 168, 218, 280],
-  'skoda': [166, 168, 278, 280],
-  'tata': [238, 168, 399, 280],
+  'audi': [360, 141, 520, 204],
+  'bmw': [164, 168, 273, 280],
+  'byd': [360, 84, 520, 122],
+  'chevrolet': [360, 120, 520, 173],
+  'citroen': [135, 168, 226, 280],
+  'daewoo': [240, 168, 400, 280],
+  'datsun': [288, 168, 480, 280],
+  'fiat': [228, 168, 380, 280],
+  'force': [164, 168, 273, 280],
+  'ford': [360, 152, 520, 220],
+  'hindustan-motors': [268, 168, 447, 280],
+  'honda': [198, 168, 329, 280],
+  'hyundai': [300, 168, 500, 280],
+  'isuzu': [360, 72, 520, 104],
+  'jeep': [360, 162, 520, 234],
+  'kia': [360, 100, 520, 144],
+  'mahindra': [331, 168, 520, 264],
+  'maruti-suzuki': [162, 168, 271, 280],
+  'mercedes-benz': [164, 168, 273, 280],
+  'mg': [164, 168, 273, 280],
+  'mitsubishi': [187, 168, 312, 280],
+  'nissan': [193, 168, 321, 280],
+  'opel': [253, 168, 422, 280],
+  'premier': [360, 152, 520, 220],
+  'renault': [128, 168, 213, 280],
+  'skoda': [164, 168, 273, 280],
+  'tata': [237, 168, 394, 280],
   'toyota': [233, 168, 389, 280],
-  'volkswagen': [166, 168, 278, 280],
+  'volkswagen': [164, 168, 273, 280],
 };
 
 // srcXl stays on the site (no img()): the glint on the maker pages uses it as a CSS mask, which needs CORS, and the image CDN sends no CORS header.
@@ -53,7 +52,7 @@ export interface MakeBadge { src: string; srcSm: string; srcXl: string; w: numbe
 
 export function makeBadge(slug: string): MakeBadge | null {
   const f = FILES[slug];
-  return f ? { src: img(`/makes/${slug}.webp`), srcSm: img(`/makes/${slug}-sm.webp`), srcXl: `/makes/${slug}-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
+  return f ? { src: img(`/makes/${slug}-c.webp`), srcSm: img(`/makes/${slug}-c-sm.webp`), srcXl: `/makes/${slug}-c-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
 }
 
 /** Display size as fractions of the box height, for a box `ratio` times wider than tall. */

@@ -3,7 +3,7 @@
  * components/IconUse.astro (one sprite symbol per icon, for pages that use an icon many times).
  * Add new icons here only.
  */
-export type IconName = 'search' | 'menu' | 'close' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'check' | 'clock' | 'filter' | 'chevron-down' | 'pin' | 'share' | 'bolt' | 'locate' | 'copy' | 'car' | 'pump' | 'drop' | 'cylinder' | 'leaf' | 'plug' | 'list' | 'camera';
+export type IconName = 'search' | 'menu' | 'close' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'arrow-up-right' | 'whatsapp' | 'phone' | 'check' | 'clock' | 'filter' | 'chevron-down' | 'chevron-right' | 'pin' | 'share' | 'bolt' | 'locate' | 'copy' | 'car' | 'pump' | 'drop' | 'cylinder' | 'leaf' | 'plug' | 'list' | 'camera';
 
 export const iconPaths: Record<IconName, string> = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
@@ -19,6 +19,7 @@ export const iconPaths: Record<IconName, string> = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   filter: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   'chevron-down': '<path d="M6 9l6 6 6-6"/>',
+  'chevron-right': '<path d="M9 6l6 6-6 6"/>',
   pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   share: '<path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/>',
   copy: '<path d="M9 9h11v11H9z"/><path d="M15 5V4H4v11h1"/>',

@@ -7,7 +7,8 @@
  * each hidden at its own end. Nothing moves by itself.
  *
  * Tiles come in through the slot as <li> elements. `per` sets how many tiles show at once:
- * [phone, tablet, desktop]; a fraction on phones lets the next tile peek in.
+ * [phone, tablet, desktop]; a fraction on phones lets the next tile peek in. Slot "over" sits on top of
+ * the row, for a second row that takes its place (FindByCar).
  */
 import Icon from '../IconUse.astro';
 
@@ -52,6 +53,7 @@ const style = `--per-p:${per[0]};--per-t:${per[1]};--per-d:${per[2]}`;
     <button type="button" class="rail-btn glass-btn next" data-rail-next aria-label={`More ${label ?? title}`} hidden>
       <Icon name="arrow-right" size={20} />
     </button>
+    <slot name="over" />
   </div>
   <div class="rail-foot">
     {href && <a class="link-arrow rail-all-m" href={href} {...ext}>{linkText} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={18} /></a>}

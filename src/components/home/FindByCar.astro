@@ -1,19 +1,21 @@
 ---
 /**
- * HOME: "Find parts for your car" (garv, 7 Dec 2026: first section after the hero's three steps; was "Shop by car brand") shelf (garv, 6 Dec 2026, after autodecode.in: square badge tiles in a sideways row, see Rail.astro).
- * Earlier notes: "Shop by car" (first after the hero, then Shop by category, then Reviews; owner, 3 Dec 2026).
- * Head: the title, and beside it Make / Model / Show parts for people who know their model (after
- * Boodmo's "Search by vehicle"; no frame, no glow). Then the chrome maker badges with names and the
- * pointer light ([data-light]); a tap fills Make and opens the Model list right here (owner, 3 Dec 2026; the link to that maker's
- * page stays for no-JS), and a lime "All cars" tile (no count; owner). Picking a make opens the Model
- * list (scripts/find-by-car.ts, which also remembers the car as "My car" and pre-fills both fields).
- * Without JS the form is a GET to /cars/go. Nothing varies per visitor (edge-cacheable).
+ * HOME: "Find parts for your car" (garv, 7 Dec 2026: first section after the hero's three steps).
+ * Make / Model / Show parts on top, for people who know their model: two dropdowns in the site's own look
+ * (scripts/pick-list.ts turns the plain selects into them), then a row of car brands in their own colours.
+ * Tapping a brand (garv, 27 Dec 2026) no longer opens the Model list: the other brands leave, the brand moves
+ * to the front and its cars come in beside it, best known first (content/popular-cars.ts), two to a column.
+ * A car opens its parts; "All brands", or the phone's Back button, brings the brands back.
+ * scripts/find-by-car.ts does all of it, and remembers the car as "My car", which pre-fills both dropdowns.
+ * Without JS each brand is a link to its page and the form is a GET to /cars/go. Nothing varies per
+ * visitor (edge-cacheable).
  */
 import Icon from '../IconUse.astro';
 import Rail from './Rail.astro';
 import { getData } from '../../lib/data';
 import { routes } from '../../lib/routes';
 import { makeBadge, badgeSize } from '../../content/make-logos';
+import '../../styles/pick-list.css';
 
 const data = getData();
 const [all, home] = await Promise.all([data.getMakes(), data.getHomeMakes()]);
@@ -30,7 +32,7 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
       <label class="sr-only" for="fbc-make">Make</label>
       <select id="fbc-make" name="make" class="input sel" data-fbc-make>
         <option value="">Make</option>
-        {makes.map((m) => <option value={m.slug}>{m.name}</option>)}
+        {makes.map((m) => <option value={m.slug} data-logo={makeBadge(m.slug)?.srcSm}>{m.name}</option>)}
       </select>
       <label class="sr-only" for="fbc-model">Model</label>
       <select id="fbc-model" name="model" class="input sel" data-fbc-model disabled>
@@ -48,6 +50,19 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
       );
     })}
     <li><a class="make all glass-card glass-press" href={routes.cars} data-light><span class="all-n">{makes.length}</span><span class="mk-name">All car brands <Icon name="arrow-right" size={18} class="arrow" /></span></a></li>
+    <div slot="over" class="cars" data-fbc-cars hidden>
+      <button type="button" class="back glass-card glass-press" data-fbc-back>
+        <span class="mk-stage"><img alt="" data-fbc-logo /></span>
+        <span class="mk-name" data-fbc-name></span>
+        <span class="back-t"><Icon name="arrow-left" size={15} />All brands</span>
+      </button>
+      <div class="cars-view" data-rail>
+        <ul class="cars-track" role="list" data-rail-track data-fbc-list></ul>
+        <button type="button" class="rail-btn glass-btn prev" data-rail-prev aria-label="Previous cars" hidden><Icon name="arrow-left" size={20} /></button>
+        <button type="button" class="rail-btn glass-btn next" data-rail-next aria-label="More cars" hidden><Icon name="arrow-right" size={20} /></button>
+      </div>
+      <p class="sr-only" role="status" data-fbc-live></p>
+    </div>
   </Rail>
 )}
 <script>
@@ -56,15 +71,15 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
 <style is:global>
   .fbc-sec:focus { outline: none; }
 
-  /* square tiles: the maker's chrome badge on a lit stage, the name under it */
+  /* square tiles: the maker's logo in its own colours, raised like a car badge, the name under it */
   .fbc-sec .make {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
     aspect-ratio: 1 / 1.05; padding: 12px 10px 14px;
     color: var(--text); text-decoration: none; text-align: center;
   }
-  .fbc-sec .mk-stage { --box: 46px; position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
-  .fbc-sec .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 6%; width: calc(var(--bw) * var(--box) * 0.9); height: 7px;
-    transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent); }
+  .fbc-sec .mk-stage { --box: 50px; position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .fbc-sec .mk-stage::after { content: ''; position: absolute; left: 50%; bottom: 7%; width: calc(var(--bw) * var(--box) * 0.86); height: 7px;
+    transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(28, 26, 20, 0.24), transparent); }
   .fbc-sec .mk-stage img { position: relative; z-index: 1; width: calc(var(--bw) * var(--box)); height: calc(var(--bh) * var(--box)); max-width: 92%;
     object-fit: contain; transition: transform var(--dur) var(--ease-out); }
   .fbc-sec .mk-name { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 1.2; }
@@ -72,8 +87,6 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
   html:root .fbc-sec .make.all { border-color: var(--accent); background: var(--tint-lime), var(--card-bg); }
   .fbc-sec .all-n { font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.03em; }
   .fbc-sec .make.all .mk-name { font-weight: 600; }
-  html:root .fbc-sec .make.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-2); }
-  .fbc-sec .make.is-picked .mk-name { color: var(--accent); }
   @media (hover: hover) {
     .fbc-sec .make:hover { color: var(--text); transform: translateY(var(--lift)); }
     .fbc-sec .make:hover .mk-stage img { transform: translateY(-3px) scale(1.05); }
@@ -81,10 +94,45 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
   }
   @media (prefers-reduced-motion: reduce) { .fbc-sec .make:hover, .fbc-sec .make:hover .mk-stage img { transform: none; } }
 
+  /* ---- the cars of one brand, on top of the brand row (same height, so nothing below moves) ---- */
+  .fbc-sec .rail-view.is-cars > .rail-track { visibility: hidden; }
+  .fbc-sec .rail-view.is-cars > .rail-btn { display: none; }
+  .fbc-sec .cars { position: absolute; inset: 4px calc(var(--gutter) * -1) 14px 0; display: flex; gap: 10px; }
+  .fbc-sec .cars[hidden] { display: none; }
+  .fbc-sec .back { flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px;
+    padding: 10px 6px 12px; color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+  .fbc-sec .back .mk-stage { --box: 38px; }
+  .fbc-sec .back .mk-name { font-size: 14px; }
+  .fbc-sec .back-t { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+  .fbc-sec .back .ic { transition: transform var(--dur) var(--ease-out); }
+  .fbc-sec .cars-view { position: relative; flex: 1; min-width: 0; }
+  .fbc-sec .cars-track {
+    --w: 128px; height: 100%; margin: 0; padding: 0 var(--gutter) 0 0; list-style: none; border-radius: var(--r-sm) 0 0 var(--r-sm);
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-columns: var(--w); gap: 8px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .fbc-sec .cars-track.few { grid-template-rows: minmax(0, 1fr); }
+  .fbc-sec .cars-track::-webkit-scrollbar { display: none; }
+  .fbc-sec .cars-track > li { min-width: 0; display: flex; scroll-snap-align: start; }
+  .fbc-sec .car { --card-r: var(--r-sm); flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    padding: 6px 12px; color: var(--text); text-decoration: none; }
+  html:root .fbc-sec .car { box-shadow: none; }
+  .fbc-sec .car b { font-size: 16px; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  .fbc-sec .car span { font-size: 12px; line-height: 1.2; color: var(--text-muted); white-space: nowrap; font-variant-numeric: var(--num); }
+  .fbc-sec .car:focus-visible, .fbc-sec .back:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .fbc-sec .cars-view .rail-btn, .fbc-sec .cars-view .rail-btn.prev { top: 50%; left: auto; right: auto; }
+  .fbc-sec .cars-view .rail-btn.prev { left: -25px; }
+  .fbc-sec .cars-view .rail-btn.next { right: 3px; }
+  @media (hover: hover) {
+    html:root .fbc-sec :is(.car, .back):hover { border-color: var(--accent-line); box-shadow: var(--shadow-2); }
+    .fbc-sec .back:hover .back-t { color: var(--text); }
+    .fbc-sec .back:hover .ic { transform: translateX(-3px); }
+  }
+
   /* for people who know their model: Make / Model / Show parts, under the heading */
-  .fbc-sec .finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 8px; padding: 8px; }
-  .fbc-sec .finder .sel { box-shadow: none; }
-  .fbc-sec .finder .sel:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+  .fbc-sec .finder { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 8px; padding: 8px; }
+  .fbc-sec .finder .input { box-shadow: none; }
+  .fbc-sec .finder .input:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
   .fbc-sec .finder .go, .fbc-sec .finder .go:hover { box-shadow: none; }
   .fbc-sec .finder .go { background: transparent; grid-column: 1 / -1; justify-content: center; }
   @media (hover: hover) { .fbc-sec .finder .go:hover { background: var(--accent-fill); } }
@@ -92,18 +140,27 @@ const tiles = [...homeFirst, ...withBadge.filter((m) => !homeFirst.includes(m))]
   @media (min-width: 768px) {
     .fbc-sec .finder { grid-template-columns: minmax(0, 14rem) minmax(0, 14rem) auto; justify-content: start; gap: 10px; margin-bottom: 20px; }
     .fbc-sec .finder .go { grid-column: auto; padding-inline: 22px; }
-    .fbc-sec .mk-stage { --box: 52px; }
+    .fbc-sec .mk-stage { --box: 58px; }
     .fbc-sec .mk-name { font-size: 16px; }
+    .fbc-sec .cars { inset: 4px 0 16px; gap: 12px; }
+    .fbc-sec .back { flex-basis: 152px; padding: 14px 10px 16px; }
+    .fbc-sec .back .mk-stage { --box: 50px; }
+    .fbc-sec .back .mk-name { font-size: 16px; }
+    .fbc-sec .cars-track { --w: 160px; padding: 0; gap: 10px; }
+    .fbc-sec .car { padding: 8px 16px; }
+    .fbc-sec .car b { font-size: 18px; }
+    .fbc-sec .car span { font-size: 13px; }
+    .fbc-sec .cars-view .rail-btn.prev { left: -23px; }
+    .fbc-sec .cars-view .rail-btn.next { right: -23px; }
   }
+  /* dark: the logos keep their own colours, so they stand on a light plate */
+  html:not([data-theme='light']) .fbc-sec .make:not(.all) .mk-stage, html:not([data-theme='light']) .fbc-sec .back .mk-stage { background: #f4f3ef; border-radius: var(--r-sm); }
   /* ---- light theme (html[data-theme='light'], tokens in styles/theme-light.css) ---- */
-  html[data-theme='light'] .fbc-sec .mk-stage::after { background: radial-gradient(closest-side, rgba(28, 26, 20, 0.22), transparent); }
   html:root[data-theme='light'] .fbc-sec .make.all { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
   @media (hover: hover) { html[data-theme='light'] .fbc-sec .make.all:hover { color: var(--accent-ink); } }
-  html:root[data-theme='light'] .fbc-sec .make.is-picked { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow-2); }
-  html[data-theme='light'] .fbc-sec .make.is-picked .mk-name { color: var(--text); }
   /* light: white fields, a lime "Show parts" pill */
-  html[data-theme='light'] .fbc-sec .finder .sel { border-color: var(--line-strong); background-color: #ffffff; }
-  html[data-theme='light'] .fbc-sec .finder .sel:focus-visible { outline: 2px solid var(--focus); border-color: var(--focus); }
+  html[data-theme='light'] .fbc-sec .finder .input { border-color: var(--line-strong); background-color: #ffffff; }
+  html[data-theme='light'] .fbc-sec .finder .input:focus-visible { outline: 2px solid var(--focus); border-color: var(--focus); }
   html[data-theme='light'] .fbc-sec .finder .go { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
   html[data-theme='light'] .fbc-sec .finder .go svg { color: var(--accent-ink); }
   @media (hover: hover) { html[data-theme='light'] .fbc-sec .finder .go:hover { background: var(--text); border-color: var(--text); color: #ffffff; } html[data-theme='light'] .fbc-sec .finder .go:hover svg { color: var(--accent-fill); } }

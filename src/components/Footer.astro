@@ -6,6 +6,9 @@
  * on the Shop and Help column lines. 768 to 1279: brand strip, Shop | Help, Visit | Call.
  * Phones: Shop | Help, open-now, one-line address, numbers 2 x 2 on the Shop | Help lines.
  * Socials and the delivery line sit in the base row on every size.
+ * Links read as links without being loud (garv, 27 Dec 2026: "not bold or highlighted, but intuitive that these
+ * are clickable"): Shop and Help are rows with a hairline and a small chevron on phones, a chevron after the
+ * words on wider screens; an arrow pointing out means a new tab; everything else has a thin underline.
  */
 import Icon from './Icon.astro';
 import IconSprite from './IconSprite.astro';
@@ -82,7 +85,7 @@ const help: { href: string; label: string; blank?: boolean }[] = [
       <h2 id="ft-shop" class="eyebrow">Shop</h2>
       <ul role="list">
         {shop.map((n) => (
-          <li><a href={n.href}>{n.label}{n.bolt && <Icon name="bolt" size={15} stroke={1.8} class="bolt" />}</a></li>
+          <li><a href={n.href}><span class="t">{n.label}{n.bolt && <Icon name="bolt" size={15} stroke={1.8} class="bolt" />}</span><Icon name="chevron-right" size={14} class="chev" /></a></li>
         ))}
       </ul>
     </nav>
@@ -90,7 +93,7 @@ const help: { href: string; label: string; blank?: boolean }[] = [
     <nav class="col links" aria-labelledby="ft-help">
       <h2 id="ft-help" class="eyebrow">Help</h2>
       <ul role="list">
-        {help.map((n) => <li><a href={n.href} target={n.blank ? '_blank' : undefined} rel={n.blank ? 'noopener' : undefined}>{n.label}</a></li>)}
+        {help.map((n) => <li><a href={n.href} target={n.blank ? '_blank' : undefined} rel={n.blank ? 'noopener' : undefined}><span class="t">{n.label}</span><Icon name={n.blank ? 'arrow-up-right' : 'chevron-right'} size={14} class="chev" /></a></li>)}
       </ul>
     </nav>
 
@@ -157,7 +160,19 @@ const help: { href: string; label: string; blank?: boolean }[] = [
     transition: color var(--dur-fast) var(--ease-out);
   }
   .col a:hover, .socials a:hover, .deliv a:hover { color: var(--accent); }
-  .col :global(.bolt) { color: var(--accent); }
+  .col :global(.bolt) { display: inline-block; color: var(--accent); margin-left: 6px; vertical-align: -2px; }
+  /* Shop and Help: one row per link, hairline under it, chevron at the end of the row */
+  .links li + li { border-top: 1px solid var(--line); }
+  .links a { display: flex; justify-content: space-between; gap: 8px; padding-block: 8px; line-height: 1.3; }
+  .links a :global(.chev) { flex: none; color: var(--text-muted); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .links a:active { color: var(--accent); }
+  .links a:active :global(.chev) { transform: translateX(3px); color: var(--accent); }
+  @media (hover: hover) {
+    .links a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .links a:hover :global(.chev) { transform: translateX(3px); color: var(--accent); }
+  }
+  /* numbers, address, socials: the same thin underline as the delivery line */
+  .contact a, .socials a { text-decoration: underline; text-decoration-color: var(--line-input); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
   /* open / closed line; the text is replaced in the browser, the static hours stay without JS (OpenNowScript.astro) */
   .open-line { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-muted); }
@@ -200,6 +215,9 @@ const help: { href: string; label: string; blank?: boolean }[] = [
     .brand .wordmark, .brand .line { display: revert; }
     .brand .wordmark { display: inline-flex; }
     .links ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 32px; }
+    .links li + li { border-top: 0; }
+    .links a { display: inline-flex; justify-content: flex-start; gap: 5px; padding-block: 0; }
+    .links .t { white-space: nowrap; }
     .contact { grid-template-columns: subgrid; row-gap: 24px; column-gap: normal; }
     .nums { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
     .open-note { display: inline; }

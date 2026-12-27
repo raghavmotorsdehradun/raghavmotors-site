@@ -1,0 +1,57 @@
+/*
+ * The site's own dropdown (scripts/pick-list.ts): a field that opens a glass panel with a search box and a
+ * list. The panel is placed on the nearest positioned ancestor of the field (the finder card on home), full
+ * width on phones, under its own field on wider screens.
+ */
+.pl-src { display: none !important; }
+.pl-btn { display: flex; align-items: center; gap: 10px; text-align: left; font-family: inherit; cursor: pointer; }
+.pl-btn:disabled { cursor: default; color: var(--text-muted); }
+.pl-val { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-btn .pl-chev { flex: none; color: var(--text-2); transition: transform var(--dur) var(--ease-out); }
+.pl-btn[aria-expanded='true'] .pl-chev { transform: rotate(180deg); }
+.pl-btn:disabled .pl-chev { opacity: 0.45; }
+.pl-logo { flex: none; width: 26px; height: 22px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.pl-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+
+.pl-panel {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 8px);
+  display: flex; flex-direction: column; max-height: min(348px, 60vh); overflow: hidden;
+  border-radius: var(--r-md); transform-origin: 50% 0;
+}
+/* names must stay readable over whatever is behind: a little more solid than the other sheets */
+html:root .pl-panel.glass-sheet { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pl-panel[hidden] { display: none; }
+.pl-panel.is-in { animation: pl-in 260ms var(--ease-expo) both; }
+@keyframes pl-in { from { opacity: 0; transform: translateY(-8px) scale(0.985); } }
+.pl-find { position: relative; flex: none; padding: 8px 8px 0; }
+.pl-find svg { position: absolute; left: 22px; top: calc(50% + 4px); transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.pl-find input {
+  width: 100%; height: 44px; padding: 0 14px 0 42px; border: 1px solid transparent; border-radius: var(--r-sm);
+  background: var(--surface-3); color: var(--text); font: inherit; font-size: 16px; /* 16px: no iOS zoom */
+}
+.pl-find input::placeholder { color: var(--text-muted); opacity: 1; }
+.pl-find input:focus { outline: none; border-color: var(--focus); }
+.pl-list { margin: 0; padding: 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.pl-list:focus { outline: none; }
+.pl-opt {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 12px; border-radius: var(--r-sm);
+  color: var(--text); font-size: 16px; line-height: 1.2; cursor: pointer; scroll-margin-block: 8px; -webkit-tap-highlight-color: transparent;
+}
+.pl-opt .pl-logo { width: 34px; height: 26px; }
+.pl-opt .pl-n { flex: 1; min-width: 0; }
+.pl-opt .pl-m { flex: none; font-size: 13px; color: var(--text-muted); font-variant-numeric: var(--num); }
+.pl-opt.is-on { background: var(--surface-3); }
+.pl-opt[aria-selected='true'], .pl-opt[aria-selected='true'] .pl-m { background: var(--accent-fill); color: var(--accent-ink); }
+.pl-opt[aria-selected='true'].is-on { box-shadow: inset 0 0 0 1px rgba(11, 11, 12, 0.28); }
+.pl-opt[aria-selected='true'] { font-weight: 600; }
+.pl-none { margin: 0; padding: 14px 20px 20px; color: var(--text-2); font-size: 15px; }
+.pl-none a { color: var(--text); font-weight: 500; }
+.pl-none[hidden] { display: none; }
+/* dark: maker logos keep their own colours, so they stand on a light plate */
+html:not([data-theme='light']) .pl-logo { background: #f4f3ef; border-radius: 6px; padding: 3px; }
+/* half-width field on a phone: the whole name matters more than the logo */
+@media (max-width: 767.98px) { .pl-btn { padding-inline: 12px; } .pl-btn .pl-logo { display: none; } }
+@media (min-width: 768px) {
+  .pl-panel { left: var(--pl-x, 0); right: auto; width: 320px; max-height: 380px; transform-origin: 20% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-panel.is-in { animation: none; } .pl-btn .pl-chev { transition: none; } }

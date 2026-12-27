@@ -64,6 +64,9 @@ These come from the owner's review rules (28 Nov 2026) and later decisions by ga
 - WhatsApp green only on WhatsApp actions, distinguishable from the lime.
 - Motion: parallax and premium scroll motion are wanted (owner overrode the design-quality ban), but only `transform`/`opacity`, no scroll-jacking, light on low-end Android, full `prefers-reduced-motion` support.
 - All tokens (colours, spacing, type, shadows) live only in `src/styles/tokens.css`.
+- Car maker logos (garv, 27 Dec 2026): the makers' own colours, not chrome, but still 3D with bevel and shadow. Audi, Kia, Opel and Renault are black because that is their real logo. Rebuild with `scripts/make-logos.mjs`.
+- Home "Find parts for your car" (garv, 27 Dec 2026): tapping a brand swaps the brand row for that brand's cars, famous ones first (`src/content/popular-cars.ts`); it does not open the Model dropdown.
+- Footer links must read as clickable without bold or highlight (garv, 27 Dec 2026): hairline rows with a small chevron on phones, a chevron after the words on wider screens.
 - Product photos are square (1:1), cut out on a clean background.
 - RM shop codes (RM1001...) exist in data but are **hidden from customers** now (the earlier "shown" decision was reversed).
 - Logo: line-drawn lime car with a white spanner as the wheels, "RAGHAV MOTORS" in spaced caps. Copies for social profiles are in [`docs/brand-assets/`](brand-assets/). Source SVGs and build scripts: project shared folder `raghavmotors/design/logo/` (final set in `final/`).

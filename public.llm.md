@@ -17,7 +17,7 @@ Static files copied as is into the build output and served by the Cloudflare Wor
 - `cat-art/` (about 100 SVGs): drawings per category or part type, `<slug>.svg`. NO LONGER used on category or type tiles (those use real photos, `src/lib/category-photo.ts`); still used by `NoPhoto` (no-photo placeholder for products) through `src/lib/category-art.ts`.
 - `cat-photo/`: processed openly licensed photos for category tiles with no catalogue photo (`more-parts-800/400.webp`), with `CREDITS.txt` (author, licence, source URL). Same square light-studio style as `catalogue-img/`.
 - `brands/`: brand logos `<brand-slug>.webp` (transparent, 112 px tall, shown at 60 px or less). Listed and sized in `src/content/brands.ts`. `brands/light/`: light-theme twins of the logos whose lettering is off-white on transparency (lettering set back to near-black; listed in `LIGHT_TWINS` in brands.ts). Regenerate a twin when its logo changes.
-- `makes/`: car maker chrome badges `<make>.webp`, `<make>-sm.webp`, `<make>-xl.webp`. Registered in `src/content/make-logos.ts`.
+- `makes/`: car maker logos in their own colours with a baked bevel and shadow, `<make>-c.webp`, `<make>-c-sm.webp`, `<make>-c-xl.webp`, made by `scripts/make-logos.mjs`. Registered in `src/content/make-logos.ts`.
 - `instagram/`: reel cover frames `<reelId>.webp` (432x768). Listed in `src/content/instagram.ts`.
 - `photos/`: service photos `<name>-{720,1200,1600}.webp` (Pexels licence, `CREDITS.txt`). Used by `components/services/ServicePhoto.astro`; names are set in `src/content/service-copy.ts`. New photo, new name (cached 30 days).
 - `articles/img/` (about 650 files): car guide images `<slug>-{400,800,1200}.webp`, referenced from article front matter (`hero.src` must match `/articles/img/<slug>-1200.webp`).
