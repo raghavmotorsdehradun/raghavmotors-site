@@ -47,7 +47,7 @@ These come from the owner's review rules (28 Nov 2026) and later decisions by ga
 6. **Phone format**: plain 10 digits, no spaces or +91 in visible text (9719191710, 7536013474, 9368646889). `tel:`/`wa.me` links use +91 / 91 internally.
 7. **English only.**
 8. **Every product leads to "Ask on WhatsApp"** (prefilled with product name, part number and link) or a call. No cart, no checkout, no online payment.
-9. **Forms stay bare**: no helper lines, no notices. **No privacy page, no analytics or tracking, no lead alerts, no uptime monitoring, no WhatsApp Business setup, no tickers with pause buttons** (all declined by the owner).
+9. **Forms stay bare**: no helper lines, no notices. **No privacy page, no analytics or tracking** (one exception since 28 Dec 2026, asked for by garv: Cloudflare's own cookie-free visitor counter on public pages, never in the admin)**, no lead alerts, no uptime monitoring, no WhatsApp Business setup, no tickers with pause buttons** (all declined by the owner).
 10. **Free tiers only** (Cloudflare Workers free, Supabase free, R2 free). Keep per-request CPU tiny (10 ms Worker limit).
 11. Jump start gets an easy-to-find pointer and a short form, but the site is about parts, not jump start. Services are a short quiet list, never a product section.
 12. Google Business Profile name should be plain "Raghav Motors" (keyword-stuffed names risk suspension).
@@ -173,7 +173,7 @@ Open (needs garv or a sign-in):
 2. **Google**: Search Console domain property + sitemap submit + request indexing of key pages; Bing import; website link on the Business Profile; profile rename to "Raghav Motors"; categories and service area (steps in shared `go-live/google-search-console.md` and `expert-review-2/seo/off-site-steps.md`).
 3. **Justdial**: correct year and hours, add website. Confirm whether "Est. 1990" is right (our facts: Das Sons ~50 years ago, Raghav Motors 2000).
 4. **Apple Business Connect** and **Bing Places**: claim.
-5. **Cloudflare settings** (each needs OK): Crawler Hints on; turn off Web Analytics auto-injection on the zone (CSP blocks it on admin, analytics was declined); delete or fix the Workers Builds trigger for branch `claude/project-thread-32hpkz` (runs invalid `npx wrangler preview`); HSTS `includeSubDomains`; consider `workers_dev: false`.
+5. **Cloudflare settings** (each needs OK): Crawler Hints on; keep Web Analytics auto-injection on (garv, 28 Dec 2026: the public pages' CSP allows it, admin still blocks it); delete or fix the Workers Builds trigger for branch `claude/project-thread-32hpkz` (runs invalid `npx wrangler preview`); HSTS `includeSubDomains`; consider `workers_dev: false`.
 6. **Admin security**: Supabase TOTP 2FA for both admin logins; minimum password length ≥ 10. Two TEST lead rows awaiting delete confirmation.
 7. **Upgrade**: Astro 7 + `@astrojs/cloudflare` 14 after launch (advisories, low exposure), then hash-based CSP.
 8. **Workshops trade terms** (GST bill, trade rate on WhatsApp, account terms, cut-off time) are drafted but **held until the owner confirms**. Don't publish them.

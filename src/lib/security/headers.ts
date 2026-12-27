@@ -1,15 +1,18 @@
 /**
  * Security response headers for everything the Worker renders (pages, APIs, redirects, 404s).
  * Called from src/middleware.ts. Files served straight from dist/ (the prerendered /admin pages,
- * /_astro, fonts, photos) never reach the Worker: public/_headers gives them the SAME policy, so
- * when this list changes, change the "/*" block there too.
+ * /_astro, fonts, photos) never reach the Worker: public/_headers gives them the same policy, so
+ * when this list changes, change the "/*" block there too. One difference on purpose: the visitor
+ * counter below is allowed on public pages only, never in the admin.
  *
  * CSP notes
  *  - script-src keeps 'unsafe-inline': Astro inlines small module scripts into every page and the
  *    pages are cached at the edge, so per-request nonces are not possible and build hashes would
  *    need Astro's CSP feature. Everything else is locked down: no foreign script hosts except
- *    Turnstile, no plugins, no <base> tricks, no framing, forms post only to this site, and
+ *    Turnstile and the visitor counter, no plugins, no <base> tricks, no framing, forms post only to this site, and
  *    fetch/XHR may reach only this site, Supabase and Turnstile (stolen data has nowhere to go).
+ *  - Visitor counter (garv, 28 Dec 2026): Cloudflare Web Analytics adds its script to every page at the
+ *    edge. Only that script's own folder is allowed; it reports to this site's /cdn-cgi/rum ('self').
  *  - 'wasm-unsafe-eval' lets the admin's photo tools (WebP encoder, cut-out model) compile WASM.
  *    It allows WebAssembly only, not eval().
  *  - Supabase: *.supabase.co covers the project URL (REST, Auth, Storage). A custom Supabase
@@ -20,6 +23,7 @@ import { IMG_BASE } from '../img';
 
 const TURNSTILE = 'https://challenges.cloudflare.com';
 const SUPABASE = 'https://*.supabase.co';
+const VISITOR_COUNTER = 'https://static.cloudflareinsights.com/beacon.min.js/';
 
 function extraSupabaseOrigin(): string {
   try {
@@ -38,7 +42,7 @@ function imgOrigin(): string {
 
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${TURNSTILE}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${TURNSTILE} ${VISITOR_COUNTER}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${SUPA}${imgOrigin()}`,
   "font-src 'self'",

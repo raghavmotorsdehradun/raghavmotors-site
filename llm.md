@@ -15,7 +15,7 @@ Shop facts (phones, address, hours, links) live in one file: `src/content/shop.t
 - Never use the word "counter" in customer-facing text; say shop or store.
 - Never invent facts, ratings or reviews. Real ratings: Google 4.9, Justdial 5.0; the shop sets both review counts in the admin (More > Review counts), and `src/content/reviews.ts` (470, 756) is the fallback. Print counts only through `reviewsFrom(settings)` / `getReviews()` (`src/lib/review-counts.ts`). Not a Hyundai authorised retailer.
 - Phones shown as plain 10 digits (9719191710, 7536013474; 9368646889 calls only). English only.
-- Every product leads to "Ask on WhatsApp" (prefilled with name, part number, link) or a call. Forms stay bare: no helper lines, no notices. No privacy page, no analytics, no tickers with pause buttons.
+- Every product leads to "Ask on WhatsApp" (prefilled with name, part number, link) or a call. Forms stay bare: no helper lines, no notices. No privacy page, no analytics except Cloudflare's visitor counter on public pages, no tickers with pause buttons.
 - Design: dark theme by default, black with a lime accent, Google Sans Flex font (self-hosted in `public/fonts/`, sentence-case semibold headings, rules in `src/styles/type.css`); an optional light theme (`<html data-theme="light">`, tokens in `src/styles/theme-light.css`, chosen by `settings.site_theme` or previewed per tab with `?theme=light`). On light, lime is only a fill behind black ink and lime-coloured text is olive. WhatsApp green only on WhatsApp actions. All motion uses transform/opacity and respects `prefers-reduced-motion`.
 - Free tiers only (Cloudflare Workers free, Supabase free). Keep per-request CPU tiny (10 ms limit).
 
