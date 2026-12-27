@@ -1,5 +1,5 @@
 /**
- * GET /api/cars -> { makes: [{ slug, name, models: [[key, slug, name, years]], top: [index, ...] }] }
+ * GET /api/cars -> { makes: [{ slug, name, logo, models: [[key, slug, name, years]], top: [index, ...] }] }
  * Makes and models with listed parts (makes in list order, models A to Z), for the "My car"
  * picker (scripts/my-car.ts), which loads it only when the visitor opens the picker, and for the home
  * car finder (scripts/find-by-car.ts). `top` is the same models best known first, as indexes into
@@ -10,6 +10,7 @@ import type { APIRoute } from 'astro';
 import { getData } from '../../lib/data';
 import { modelKey } from '../../components/catalogue/lib';
 import { byPopularity } from '../../content/popular-cars';
+import { makeBadge } from '../../content/make-logos';
 
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -32,6 +33,7 @@ export const GET: APIRoute = async () => {
           return {
             slug: m.slug,
             name: m.name,
+            logo: makeBadge(m.slug)?.srcSm,
             models: models.map((x) => [modelKey(makes, m, x), x.slug, x.name, years(x.year_from, x.year_to)]),
             top: byPopularity(m.slug, models, (x) => counts.models.get(x.id) ?? 0).map((x) => models.indexOf(x)),
           };

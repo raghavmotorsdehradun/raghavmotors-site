@@ -4,8 +4,8 @@
  * (<html data-v>): a new deploy changes the version and refetches. No version, private mode or
  * corrupt data: silently use the network.
  */
-/** `top`: the same models, best known first, as indexes into `models` (which is A to Z). */
-export type Make = { slug: string; name: string; models: [key: string, slug: string, name: string, years: string][]; top: number[] };
+/** `top`: the same models, best known first, as indexes into `models` (which is A to Z). `logo`: small picture, if there is one. */
+export type Make = { slug: string; name: string; logo?: string; models: [key: string, slug: string, name: string, years: string][]; top: number[] };
 
 let makes: Promise<Make[]> | null = null;
 const CARS_KEY = 'rm-cars';

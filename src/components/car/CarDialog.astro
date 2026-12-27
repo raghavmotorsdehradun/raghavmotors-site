@@ -2,9 +2,10 @@
 /**
  * "My car" picker: make and model, then Save (or Remove). One per page (Base.astro); opened by
  * any [data-car-change] button. The model lists load from /api/cars when it first opens
- * (scripts/my-car.ts), so pages carry no car list. A bottom sheet on phones, a side panel from 768px.
+ * (scripts/my-car.ts), so pages carry no car list, and so does the site's own dropdown (scripts/pick-list.ts). A bottom sheet on phones, a side panel from 768px.
  */
 import Icon from '../Icon.astro';
+import '../../styles/pick-list.css';
 ---
 <dialog class="cardlg glass-sheet" aria-labelledby="cardlg-h" data-car-dialog>
   <form method="dialog" class="form" data-car-form>
@@ -13,13 +14,13 @@ import Icon from '../Icon.astro';
       <button type="button" class="x" data-car-close aria-label="Close"><Icon name="close" size={20} /></button>
     </header>
     <div class="body">
-      <div class="field">
+      <div class="field pl-host">
         <label class="field-label" for="cardlg-make">Car make</label>
         <select id="cardlg-make" class="input sel" data-car-make required>
           <option value="">Choose make</option>
         </select>
       </div>
-      <div class="field">
+      <div class="field pl-host">
         <label class="field-label" for="cardlg-model">Model</label>
         <select id="cardlg-model" class="input sel" data-car-model required disabled>
           <option value="">Choose model</option>

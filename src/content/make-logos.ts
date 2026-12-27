@@ -55,6 +55,9 @@ export function makeBadge(slug: string): MakeBadge | null {
   return f ? { src: img(`/makes/${slug}-c.webp`), srcSm: img(`/makes/${slug}-c-sm.webp`), srcXl: `/makes/${slug}-c-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
 }
 
+/** The same, for lists that only have the make's name (the enquiry forms). */
+export const badgeByName = (name: string): MakeBadge | null => makeBadge(name.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+
 /** Display size as fractions of the box height, for a box `ratio` times wider than tall. */
 export function badgeSize(b: { w: number; h: number }, ratio = 2.2): { w: number; h: number } {
   const a = b.w / b.h;

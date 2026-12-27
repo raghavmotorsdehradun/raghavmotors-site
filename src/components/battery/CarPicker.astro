@@ -1,10 +1,12 @@
 ---
 /**
- * "Your car" step of /car-battery: ONE native select, the car models grouped by make, and a GET form to
- * /cars/go?car=<make>/<model>&category=<battery category slug>. It works without JavaScript: the list is in the HTML (grouped, so a phone shows its own picker). The visitor lands on the
+ * "Your car" step of /car-battery: ONE list, the car models grouped by make, and a GET form to
+ * /cars/go?car=<make>/<model>&category=<battery category slug>. It works without JavaScript: the list is in the HTML in a plain select, which scripts/pick-list.ts turns into the site's own dropdown. The visitor lands on the
  * model page filtered to the battery category. A car the visitor saved earlier is already chosen. Bare form: no helper lines.
  */
 import Icon from '../Icon.astro';
+import { makeBadge } from '../../content/make-logos';
+import '../../styles/pick-list.css';
 import type { MakeWithModels } from '../../lib/data/types';
 interface Props { makes: MakeWithModels[]; category: string; id?: string }
 const { makes, category, id = 'bp-car' } = Astro.props;
@@ -12,12 +14,12 @@ const groups = makes.filter((m) => m.models.length > 0);
 ---
 <form class="picker" action="/cars/go" method="get" aria-label="Find batteries for your car">
   <input type="hidden" name="category" value={category} />
-  <div class="field">
+  <div class="field pl-host">
     <label class="field-label" for={id}>Your car</label>
     <select id={id} name="car" class="input sel" required>
       <option value="">Choose make and model</option>
       {groups.map((m) => (
-        <optgroup label={m.name}>
+        <optgroup label={m.name} data-logo={makeBadge(m.slug)?.srcSm}>
           {m.models.map((md) => <option value={`${m.slug}/${md.slug}`}>{md.name}</option>)}
         </optgroup>
       ))}
@@ -31,11 +33,18 @@ const groups = makes.filter((m) => m.models.length > 0);
 </style>
 <script>
   import { getCar } from '../../scripts/car-context';
+  import { pickList } from '../../scripts/pick-list';
+  import { routes } from '../../lib/routes';
   const sel = document.querySelector<HTMLSelectElement>('.picker select[name="car"]');
+  const list = sel && pickList(sel, {
+    label: 'Your car', search: 'Search your car', host: sel.closest<HTMLElement>('.pl-host')!,
+    none: { text: "Can't find your car?", link: 'Ask us', href: routes.request },
+  });
+  sel?.form?.addEventListener('submit', (e) => { if (!sel.value) { e.preventDefault(); list!.open(); } });
   const fill = () => {
     const c = getCar();
     const v = c?.modelSlug ? `${c.makeSlug}/${c.modelSlug}` : '';
-    if (sel && v && [...sel.options].some((o) => o.value === v)) sel.value = v;
+    if (sel && v && [...sel.options].some((o) => o.value === v)) { sel.value = v; list!.sync(); }
   };
   fill();
   document.addEventListener('rm:car', fill);

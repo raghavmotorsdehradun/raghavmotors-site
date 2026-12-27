@@ -8,6 +8,8 @@
  */
 import { carKey, carLabel, fitsCar, getCar, markCarRemoved, setCar, type CarContext, type FitRow } from './car-context';
 import { loadMakes, type Make } from './cars-list';
+import type { PickList } from './pick-list';
+import { routes } from '../lib/routes';
 
 /* ---------- strips ---------- */
 function fillStrips() {
@@ -93,14 +95,35 @@ if (dlg && typeof dlg.showModal === 'function') {
   const rmBtn = dlg.querySelector<HTMLButtonElement>('[data-car-remove]')!;
   let list: Make[] = [];
   let opener: HTMLElement | null = null;
+  // The site's own dropdown, loaded when the picker first opens: this script is on every page. If it cannot
+  // load, the plain selects stay and work the same.
+  let lists: { make: PickList; model: PickList } | null = null;
+  const dress = async () => {
+    if (lists) return;
+    try {
+      const { pickList } = await import('./pick-list');
+      const none = { text: "Can't find your car?", link: 'Ask us', href: routes.request };
+      lists ??= {
+        make: pickList(makeSel, { label: 'Car make', search: 'Search car makes', none, host: makeSel.parentElement! }),
+        model: pickList(modelSel, { label: 'Model', search: 'Search models', none, host: modelSel.parentElement! }),
+      };
+    } catch { /* plain selects */ }
+  };
+  const syncLists = () => { lists?.make.sync(); lists?.model.sync(); };
+  const focusOn = (w: 'make' | 'model') => (lists ? lists[w].focus() : (w === 'make' ? makeSel : modelSel).focus());
 
   const fillModels = (slug: string, keep = '') => {
     const m = list.find((x) => x.slug === slug);
-    modelSel.replaceChildren(new Option('Choose model', ''), ...(m?.models ?? []).map(([key, , name]) => new Option(name, key)));
+    modelSel.replaceChildren(new Option('Choose model', ''), ...(m?.models ?? []).map(([key, , name, years]) => {
+      const x = new Option(name, key);
+      if (years) x.dataset.meta = years;
+      return x;
+    }));
     modelSel.disabled = !m;
     modelSel.value = keep && m?.models.some(([k]) => k === keep) ? keep : '';
+    syncLists();
   };
-  makeSel.addEventListener('change', () => { fillModels(makeSel.value); if (makeSel.value) modelSel.focus(); });
+  makeSel.addEventListener('change', () => { fillModels(makeSel.value); if (makeSel.value) focusOn('model'); });
 
   const open = async (from: HTMLElement | null) => {
     opener = from;
@@ -111,14 +134,19 @@ if (dlg && typeof dlg.showModal === 'function') {
     try {
       if (!list.length) {
         makeSel.replaceChildren(new Option('Loading cars…', ''));
-        list = await loadMakes();
-        makeSel.replaceChildren(new Option('Choose make', ''), ...list.map((m) => new Option(m.name, m.slug)));
+        [list] = await Promise.all([loadMakes(), dress()]);
+        makeSel.replaceChildren(new Option('Choose make', ''), ...list.map((m) => {
+          const x = new Option(m.name, m.slug);
+          if (m.logo) x.dataset.logo = m.logo;
+          return x;
+        }));
       }
       makeSel.value = car && list.some((m) => m.slug === car.makeSlug) ? car.makeSlug : '';
       fillModels(makeSel.value, car ? carKey(car) : '');
-      makeSel.focus();
+      focusOn('make');
     } catch {
       makeSel.replaceChildren(new Option('Choose make', ''));
+      syncLists();
       err.hidden = false;
     }
   };
@@ -133,7 +161,7 @@ if (dlg && typeof dlg.showModal === 'function') {
     e.preventDefault();
     const m = list.find((x) => x.slug === makeSel.value);
     const md = m?.models.find(([k]) => k === modelSel.value);
-    if (!m || !md) { (m ? modelSel : makeSel).focus(); return; }
+    if (!m || !md) { const w = m ? 'model' : 'make'; if (lists) lists[w].open(); else focusOn(w); return; }
     const prev = getCar();
     const same = prev && prev.makeSlug === m.slug && prev.modelSlug === md[1];
     const car: CarContext = { makeSlug: m.slug, makeName: m.name, modelSlug: md[1], modelName: md[2], year: same ? prev.year : null, modelKey: md[0] };

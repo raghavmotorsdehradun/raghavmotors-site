@@ -14,6 +14,8 @@ import AltNumbers from '../components/enquiry/AltNumbers.astro';
 import JumpFigure from '../components/figures/JumpFigure.astro';
 import EnquiryFields from '../components/enquiry/EnquiryFields.astro';
 import ModelField from '../components/enquiry/ModelField.astro';
+import { badgeByName } from '../content/make-logos';
+import '../styles/pick-list.css';
 import { withEnquiry } from '../components/enquiry/message';
 import { FUEL_TYPES, fuelOf, jumpMessage, MAPS_LINK } from '../components/jump/message';
 import { jumpStart } from '../content/shop';
@@ -110,12 +112,12 @@ const faqs: FaqItem[] = [
             <p id="loc-status" class="status" role="status" aria-live="polite" data-loc-status></p>
           </div>
 
-          <div class="pair">
+          <div class="pair pl-host">
             <div class="field">
               <label class="field-label" for="make">Car make</label>
               <select id="make" name="make" class="input sel">
                 <option value="">Make</option>
-                {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+                {cars.map((m) => <option value={m.name} selected={m.name === f.make} data-logo={badgeByName(m.name)?.srcSm}>{m.name}</option>)}
                 <option value="Other" selected={f.make === 'Other'}>Other</option>
               </select>
             </div>

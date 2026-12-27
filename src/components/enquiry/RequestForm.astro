@@ -11,6 +11,8 @@ import FormStep from './FormStep.astro';
 import EnquiryFields from './EnquiryFields.astro';
 import AltNumbers from './AltNumbers.astro';
 import ModelField from './ModelField.astro';
+import { badgeByName } from '../../content/make-logos';
+import '../../styles/pick-list.css';
 import PhotoPicker from './PhotoPicker.astro';
 import { requestMessage, withEnquiry, type RequestFields } from './message';
 import { displayPhone } from '../../lib/format';
@@ -55,12 +57,12 @@ const submitted = sp.has('make') || sp.has('part') || sp.has('model');
 >
   <div class="steps">
     <FormStep n={1} title={order ? 'Your car and parts' : 'Your car and part'} id="st-car">
-      <div class="pair">
+      <div class="pair pl-host">
         <div class="field">
           <label class="field-label" for="make">Car make</label>
           <select id="make" name="make" class="input sel">
             <option value="">Make</option>
-            {cars.map((m) => <option value={m.name} selected={m.name === f.make}>{m.name}</option>)}
+            {cars.map((m) => <option value={m.name} selected={m.name === f.make} data-logo={badgeByName(m.name)?.srcSm}>{m.name}</option>)}
             <option value="Other" selected={f.make === 'Other'}>Other</option>
           </select>
         </div>
