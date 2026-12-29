@@ -11,6 +11,7 @@ const { value, variant = 'inline', label = true } = Astro.props;
     <span class="k">Part no.</span>
     <span class="v mono">{value}</span>
     <span class="ico" aria-hidden="true"><Icon name="copy" size={15} /></span>
+    <svg class="tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.8l4.6 4.6L19 7.5" pathLength="1" /></svg>
     <span class="done" aria-live="polite"></span>
   </button>
 ) : variant === 'box' ? (
@@ -58,5 +59,10 @@ const { value, variant = 'inline', label = true } = Astro.props;
   .done { font-size: 12px; color: var(--accent); white-space: nowrap; }
   .pn-chip.is-done { border-color: var(--accent); }
   .pn-chip.is-done .ico { display: none; }
+  /* light theme: a tick draws itself beside "Copied" */
+  .tick { display: none; flex: none; color: var(--accent); }
+  :global(html[data-theme='light']) .is-done .tick { display: block; }
+  .tick path { stroke-dasharray: 1; animation: tick 380ms var(--ease-out) both; }
+  @keyframes tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) { .pn-chip { transition: none; } }
 </style>

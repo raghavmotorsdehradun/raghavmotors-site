@@ -153,15 +153,21 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         var N = 'part-photo';
         var path = function (u) { try { return new URL(u, location.href).pathname; } catch (e) { return ''; } };
         var isPart = function (p) { return p.indexOf('/part/') === 0; };
+        // pages with one large picture that also stands on the tile leading there: a part, a category, a car make
+        var has = function (p) { return isPart(p) || /^\/(category|cars)\/[^\/]+$/.test(p); };
         var onScreen = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
         var card = function (p) {
-          var a = d.querySelectorAll('main a[href="' + p + '"] .stage');
+          var l = 'main a[href="' + p + '"] ';
+          var a = d.querySelectorAll(isPart(p) ? l + '.stage' : l + '.cphoto,' + l + 'img.badge');
           for (var i = 0; i < a.length; i++) if (onScreen(a[i])) return a[i];
           return null;
         };
         var photo = function () {
           var g = d.querySelector('[data-gallery]');
-          if (!g) return null;
+          if (!g) { // category or car make: the picture in the page band
+            var b = d.querySelector('.band:not(.has-group) .art, .band .mk-img');
+            return b && onScreen(b) ? b : null;
+          }
           var t = g.querySelector('[data-track]');
           if (t && t.scrollLeft > 8) return null; // swiped to another photo: no morph
           var el = g.querySelector('[data-slide] img') || g.querySelector('.stage');
@@ -185,8 +191,8 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           if (!t || !a || !a.entry) return;
           var to = path(a.entry.url), here = location.pathname;
           // leaving: a card for the part we are going to wins; otherwise our own product photo
-          var el = isPart(to) && to !== here ? card(to) : null;
-          if (!el && isPart(here) && to !== here) el = photo();
+          var el = has(to) && to !== here ? card(to) : null;
+          if (!el && has(here) && to !== here) el = photo();
           tag(t, el);
         });
         addEventListener('pagereveal', function (e) {
@@ -199,7 +205,11 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           var here = location.pathname;
           if (!from || from === here) return;
           // arriving: on a product page our photo; otherwise the card of the part we came from
-          tag(t, isPart(here) ? photo() : isPart(from) ? card(from) : null);
+          var tile = has(from) ? card(from) : null; // back on the page with the tile
+          if (tile) { tag(t, tile); return; }
+          if (!has(here)) return;
+          c.add('morph'); // the band's picture has made its entrance already (liquid.css)
+          tag(t, photo());
         });
       })(document, window);
     </script>

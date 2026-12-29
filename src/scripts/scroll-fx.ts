@@ -6,7 +6,8 @@
  *     Anything already on screen is left alone, so first paint and LCP are untouched.
  *  2. Echo type: [data-fx-echo] sections get a decorative, aria-hidden, outlined copy of their own
  *     title that drifts sideways with the scroll (wide screens), through the shared scroll engine.
- *  3. Pointer light: ONE delegated pointermove for every [data-light] tile (mouse only). Writes
+ *  3. Pointer light: ONE delegated pointermove for every [data-light] tile, tappable .glass-card and the header's
+ *     glass (mouse only). Writes
  *     --mx / --my once per frame; the lime highlight itself is CSS (::before, opacity fade).
  *  4. Grids: tiles of [data-fx-grid] below the fold rise in by COLUMN (stagger = index modulo
  *     column count, capped at 6) so a long grid does not ripple row after row.
@@ -117,7 +118,10 @@ if (!reduced) {
     };
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      const t = (e.target as Element).closest<HTMLElement>('[data-light]');
+      const el = e.target as Element;
+      // tiles light up under the pointer; over the header it is the rim of its glass (styles/liquid.css)
+      const t = el.closest<HTMLElement>('[data-light], a.glass-card, button.glass-card')
+        ?? el.closest('.site-header, .ag-header')?.querySelector<HTMLElement>(':scope > span.glass');
       if (!t) return;
       target = t;
       px = e.clientX;

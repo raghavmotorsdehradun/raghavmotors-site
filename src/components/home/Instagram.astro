@@ -12,7 +12,8 @@
  * The video is muted, looped, `playsinline`, `preload="none"` with a poster; src/scripts/work-video.ts plays it
  * only while on screen and pauses it off screen, and does not start it under prefers-reduced-motion or Save-Data
  * (poster plus a play button instead). Covers are self-hosted (no Instagram script or embed). Light theme:
- * rounded cards like the rest of the light theme. Motion: none besides the video itself and a hover scale.
+ * rounded cards like the rest of the light theme. Motion: the covers open one after another as they come on screen
+ * (on phones also as they are swiped in), the play mark last (styles/liquid.css, light theme); a hover scale.
  */
 import Icon from '../IconUse.astro';
 import { img } from '../../lib/img';
@@ -72,7 +73,7 @@ const LINE = 'Jump starts, battery changes and servicing on cars across Dehradun
     </div>
     <ul class="wk-strip" role="list">
       {strip.map((r) => (
-        <li>
+        <li data-img-reveal>
           <a class="wk-reel" href={reelHref(r.id)} target="_blank" rel="noopener" aria-label={`${r.caption}. Watch on Instagram (opens in a new tab)`}>
             <img src={img(`/instagram/${r.id}.webp`)} alt="" width="432" height="768" loading="lazy" decoding="async" />
             <span class="wk-tp" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>

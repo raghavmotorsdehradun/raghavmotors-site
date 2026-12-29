@@ -66,3 +66,81 @@ html[data-theme='light'] body::before { height: 200vh; height: 200lvh; }
    section's edge: room for the shadow inside, taken back outside, so nothing moves ---- */
 html[data-theme='light'] main :is(.svcs, .hs).cv { padding-bottom: 72px; margin-bottom: -72px; }
 html[data-theme='light'] main .hs.last.cv { margin-bottom: -64px; }
+
+/* ---- 6. section transitions (home). The next block comes up like a pane being laid on the page: tied to the
+   scroll itself (view timeline, off the main thread). Without support the blocks simply use the normal reveal. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-theme='light'] main .hiw-list { animation: pane-up linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    html[data-theme='light'] main .ask { animation: panel-up linear both; animation-timeline: view(); animation-range: cover 0% cover 26%; }
+  }
+  /* shelves slide in sideways, the way they are swiped; everything else keeps rising (reveal.ts arms .rv) */
+  html.js[data-theme='light'] .rail.rv .rail-track > li {
+    opacity: 0; translate: 56px 0;
+    transition: opacity 500ms var(--ease-out), translate 900ms var(--ease-expo); transition-delay: calc(80ms + var(--rail-i, 5) * 60ms);
+  }
+  html.js[data-theme='light'] .rail.rv.is-in .rail-track > li { opacity: 1; translate: 0 0; }
+}
+@keyframes pane-up { from { transform: translate3d(0, 44px, 0) scale(0.965); } to { transform: none; } }
+@keyframes panel-up { from { transform: translate3d(0, 64px, 0) scale(0.92); } to { transform: none; } }
+.rail-track > :nth-child(1) { --rail-i: 0; } .rail-track > :nth-child(2) { --rail-i: 1; } .rail-track > :nth-child(3) { --rail-i: 2; }
+.rail-track > :nth-child(4) { --rail-i: 3; } .rail-track > :nth-child(5) { --rail-i: 4; }
+
+/* ---- 7. micro interactions: glass buttons give under the finger and spring back ---- */
+html { --spring: cubic-bezier(0.3, 1.5, 0.5, 1); }
+@supports (transition-timing-function: linear(0, 1)) {
+  html { --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1); }
+}
+html[data-theme='light'] :is(.btn-primary, .btn-ghost, .bar-outline, .btn-wa, .btn-call, .desk-wa, .desk-call, .glass-btn, .glass-press) {
+  transition: scale 650ms var(--spring), transform var(--dur) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease-out), --lit 300ms var(--ease-out);
+}
+html[data-theme='light'] :is(.btn-primary, .btn-ghost, .bar-outline, .btn-wa, .btn-call, .desk-wa, .desk-call, .glass-btn):active { transform: none; scale: 0.95; transition-duration: 110ms; }
+html[data-theme='light'] .rail .rail-btn:active { transform: translateY(-50%); }
+html[data-theme='light'] .glass-press:active { scale: 0.972; transition-duration: 110ms; }
+/* solid pills: a wet highlight along the top and a faint one underneath */
+html[data-theme='light'] :is(.btn-call, .btn-primary) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -10px 14px -12px rgba(255, 255, 255, 0.4), var(--glow-lime); }
+html[data-theme='light'] :is(.btn-wa, .desk-wa) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -10px 14px -12px rgba(255, 255, 255, 0.6), 0 10px 22px -12px rgba(31, 160, 80, 0.55); }
+/* the quiet button is a clear pane */
+html[data-theme='light'] main .btn-ghost:not(.ink-panel *) { background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 1.5px 0 #ffffff, inset 0 -1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px -10px rgba(28, 26, 20, 0.35); }
+html[data-theme='light'] .glass-btn { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7)); }
+
+/* ---- 8. pointer light on cards (mouse only). The glow sits BEHIND the clear pane: strong on the 1px edge,
+   soft through the glass. Replaces the flat lime spot of scroll-fx.css on this theme. ---- */
+@property --lit { syntax: '<number>'; inherits: false; initial-value: 0; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme='light'] :is(a, button).glass-card[data-light]::before { content: none; }
+  html[data-theme='light'] :is(a, button).glass-card {
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+      radial-gradient(210px circle at var(--mx, 50%) var(--my, 50%), rgba(186, 226, 24, calc(var(--lit) * 0.95)), rgba(212, 245, 66, calc(var(--lit) * 0.4)) 42%, transparent 74%) border-box;
+  }
+  html[data-theme='light'] :is(a, button).glass-card:hover { --lit: 1; }
+  html[data-theme='light'] :is(.site-header, .ag-header):hover > span.glass::after { opacity: 1; }
+}
+
+/* ---- 9. "See us at work": the shop's own job photos open one after another, the play mark lands last ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-theme='light'] .wk-strip .fx-arm:not(.fx-in) .wk-reel { clip-path: inset(16% 20% round 28px); opacity: 0; }
+  html.js[data-theme='light'] .wk-strip .fx-in { --d: calc(var(--fx-i, 0) * 110ms); }
+  html.js[data-theme='light'] .wk-strip .fx-in .wk-reel { animation: reel-open 1000ms var(--ease-expo) var(--d) backwards; }
+  html.js[data-theme='light'] .wk-strip .fx-in img { animation: reel-zoom 1300ms var(--ease-expo) var(--d) backwards; }
+  html.js[data-theme='light'] .wk-strip .fx-in .wk-tp { animation: reel-play 650ms var(--spring) calc(var(--d) + 520ms) backwards; }
+}
+@keyframes reel-open { from { clip-path: inset(16% 20% round 28px); opacity: 0; } to { clip-path: inset(0 round 12px); opacity: 1; } }
+@keyframes reel-zoom { from { scale: 1.22; } to { scale: 1; } }
+@keyframes reel-play { from { scale: 0; } to { scale: 1; } }
+html[data-theme='light'] .wk .wk-strip .wk-tp {
+  width: 30px; height: 30px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58)); border: 0;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 6px 14px -6px rgba(0, 0, 0, 0.5); transition: scale 650ms var(--spring);
+}
+html[data-theme='light'] .wk .wk-strip .wk-tp svg { width: 13px; height: 13px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { html[data-theme='light'] .wk .wk-strip .wk-reel:hover .wk-tp { scale: 1.16; } }
+
+/* ---- 10. page transitions: the tapped category photo or car logo becomes the picture in the next page's band
+   (names set by the head script in Base.astro), so the band's own entrance is skipped ---- */
+html.morph .band :is(.art, .mk-in) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='light'] :is(.btn-primary, .btn-ghost, .bar-outline, .btn-wa, .btn-call, .desk-wa, .desk-call, .glass-btn, .glass-press):active { scale: none; }
+  html[data-theme='light'] .desk-nav .nav-pill { transition: none; }
+}

@@ -67,6 +67,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       </a>
     )}
     <nav class="desk-nav" aria-label="Main">
+      <span class="nav-pill" aria-hidden="true"></span>
       {sections.map((n) => (
         <a href={n.href} class:list={{ 'is-js': n.bolt }} aria-current={isOn(n.match) ? 'page' : undefined}>
           {n.label}{n.bolt && <Icon name="bolt" size={15} stroke={1.8} />}
@@ -193,6 +194,22 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     addEventListener('resize', watch, { passive: true });
     const logos = () => header.querySelectorAll<HTMLImageElement>('img.lg-o[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); });
     if (document.documentElement.dataset.theme === 'light') addEventListener('scroll', logos, { once: true, passive: true });
+  }
+
+  // Desktop, light theme: one glass pill glides under the link the mouse is on (styles below).
+  const nav = document.querySelector<HTMLElement>('.desk-nav');
+  const pill = nav?.querySelector<HTMLElement>('.nav-pill');
+  if (nav && pill && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    nav.addEventListener('pointerover', (e) => {
+      const a = (e.target as Element).closest('a');
+      if (!a) return;
+      if (!nav.classList.contains('is-on')) { pill.style.transition = 'opacity 150ms'; void pill.offsetWidth; }
+      pill.style.width = `${a.offsetWidth - 6}px`;
+      pill.style.transform = `translate3d(${a.offsetLeft + 3}px, -50%, 0)`;
+      if (!nav.classList.contains('is-on')) { void pill.offsetWidth; pill.style.transition = ''; }
+      nav.classList.add('is-on');
+    });
+    nav.addEventListener('pointerleave', () => nav.classList.remove('is-on'));
   }
 
   // Exit animation for a <dialog> / <details>: add .is-closing, wait for the CSS animation, then finish.
@@ -394,7 +411,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     padding: 3px 4px; margin-right: auto; margin-left: -4px;
     background: var(--sample); color: var(--accent-ink);
   }
-  .desk-nav, .desk-call, .desk-wa { display: none; }
+  .desk-nav, .desk-call, .desk-wa, .nav-pill { display: none; }
 
   /* ---- phone / tablet: fixed section row under the logo row ---- */
   .sub-nav {
@@ -517,6 +534,16 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     }
     .desk-nav .is-js :global(svg) { color: var(--accent); }
     .sub-nav { display: none; }
+    :global(html[data-theme='light']) .desk-nav { position: relative; isolation: isolate; }
+    :global(html[data-theme='light']) .desk-nav .nav-pill {
+      display: block; position: absolute; z-index: -1; left: 0; top: 50%; width: 80px; height: 38px; border-radius: var(--r-pill);
+      transform: translate3d(0, -50%, 0); opacity: 0; pointer-events: none;
+      background: rgba(255, 255, 255, 0.62); box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(28, 26, 20, 0.07), 0 4px 10px -6px rgba(28, 26, 20, 0.35);
+      transition: transform 420ms var(--ease-expo), width 420ms var(--ease-expo), opacity 200ms var(--ease-out);
+    }
+    :global(html[data-theme='light']) .site-header[data-over='dark'] .nav-pill { background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+    :global(html[data-theme='light']) .desk-nav.is-on .nav-pill { opacity: 1; }
+    :global(html[data-theme='light']) .desk-nav a:not([aria-current='page'])::after { content: none; }
   }
 
   .menu-panel {
