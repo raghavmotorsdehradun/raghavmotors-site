@@ -47,12 +47,20 @@ const FILES: Record<string, [number, number, number, number]> = {
   'volkswagen': [164, 168, 273, 280],
 };
 
+/**
+ * Makers whose picture was replaced: the ending of its files instead of "c" (pictures are cached for 30 days, so a
+ * new picture needs a new name). Maruti Suzuki: the silver emblem the shop picked (garv, 30 Dec 2026).
+ */
+const LOOK: Record<string, string> = { 'maruti-suzuki': 'c2' };
+
 // srcXl stays on the site (no img()): the glint on the maker pages uses it as a CSS mask, which needs CORS, and the image CDN sends no CORS header.
 export interface MakeBadge { src: string; srcSm: string; srcXl: string; w: number; h: number; xw: number; xh: number }
 
 export function makeBadge(slug: string): MakeBadge | null {
   const f = FILES[slug];
-  return f ? { src: img(`/makes/${slug}-c.webp`), srcSm: img(`/makes/${slug}-c-sm.webp`), srcXl: `/makes/${slug}-c-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] } : null;
+  if (!f) return null;
+  const name = `/makes/${slug}-${LOOK[slug] ?? 'c'}`;
+  return { src: img(`${name}.webp`), srcSm: img(`${name}-sm.webp`), srcXl: `${name}-xl.webp`, w: f[0], h: f[1], xw: f[2], xh: f[3] };
 }
 
 /** The same, for lists that only have the make's name (the enquiry forms). */

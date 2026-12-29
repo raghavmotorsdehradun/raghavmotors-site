@@ -1,6 +1,6 @@
 /**
  * Car maker logos in their own colours for Shop by car (garv, 27 Dec 2026; replaced the chrome badges).
- *   node scripts/make-logos.mjs <source folder>
+ *   node scripts/make-logos.mjs <source folder> [slug]     (one maker only, if given)
  * writes public/makes/<slug>-c.webp (tiles), -c-sm.webp (small rows) and -c-xl.webp (maker pages), all
  * transparent, and prints the FILES table for src/content/make-logos.ts. Nothing here runs in the build.
  *
@@ -12,6 +12,10 @@
  * a rounded bevel lit from the top left on every edge, inner colour edges included, a gloss over the top half,
  * a thickness under the mark and a soft shadow. All baked into the file, so the browser does no filter work.
  * `real` marks artwork that is already a 3D badge: it gets the thickness and shadow only.
+ *
+ * `silver` is a grey emblem on a plain coloured ground, in a picture sent by the shop (scripts/logo-src/): [left, top,
+ * width, height] is the emblem with some ground around it. The ground is taken out by its colour and the emblem
+ * kept in pure greys. Its files end in the maker's entry in LOOK in make-logos.ts, not -c.
  */
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -21,12 +25,13 @@ const src = process.argv[2];
 if (!src) { console.error('usage: node scripts/make-logos.mjs <source folder>'); process.exit(1); }
 const si = (name, color) => ({ svg: `si/${name}.svg`, color });
 const png = (name, emblem = false, real = false) => ({ png: `orig/${name}.png`, emblem, real });
+const silver = (file, box, end) => ({ file: `scripts/logo-src/${file}`, box, end, real: true });
 const LOGOS = {
   audi: si('audi', '#000000'), bmw: png('bmw'), byd: png('byd'), chevrolet: png('chevrolet', true, true),
   citroen: si('citroen', '#DA291C'), daewoo: png('daewoo', false, true), datsun: png('datsun', false, true), fiat: png('fiat'),
   force: png('force-motors', true), ford: png('ford'), 'hindustan-motors': png('hindustan-motors', true),
   honda: si('honda', '#E40521'), hyundai: si('hyundai', '#002C5E'), isuzu: png('isuzu'), jeep: png('jeep'),
-  kia: si('kia', '#05141F'), mahindra: png('mahindra', true), 'maruti-suzuki': si('suzuki', '#E30613'),
+  kia: si('kia', '#05141F'), mahindra: png('mahindra', true), 'maruti-suzuki': silver('maruti-suzuki.jpg', [180, 143, 200, 204], 'c2'), // garv, 30 Dec 2026
   'mercedes-benz': png('mercedes-benz', true, true), mg: png('mg', false, true), mitsubishi: si('mitsubishi', '#E60012'),
   nissan: si('nissan', '#C3002F'), opel: si('opel', '#000000'), premier: png('premier'),
   renault: si('renault', '#000000'), skoda: si('skoda', '#0E3A2F'), tata: si('tata', '#486AAE'),
@@ -49,6 +54,31 @@ async function mark(def) {
     if (!ink) return trim(await sharp(input).extract({ left: 0, top: 0, width: info.width, height: y }).png().toBuffer());
   }
   return input;
+}
+
+/** A grey emblem lifted off a coloured ground: how much of the ground's colour a pixel has says how much of it is ground. */
+async function lift(file, [left, top, width, height]) {
+  const k = 5, w = width * k, h = height * k; // worked large, so the edge comes out clean
+  const { data } = await sharp(await sharp(file).extract({ left, top, width, height }).png().toBuffer())
+    .resize(w, h, { kernel: 'cubic' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const N = w * h, tint = new Float64Array(N), lum = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const [r, g, b] = [data[i * 3], data[i * 3 + 1], data[i * 3 + 2]];
+    tint[i] = b - (r + g) / 2; lum[i] = 0.3 * r + 0.59 * g + 0.11 * b;
+  }
+  // the ground changes slowly from left to right: read it off the first and last rows
+  const at = (a, x) => { let t = 0; for (let y = 0; y < 4 * k; y++) t += a[y * w + x] + a[(h - 1 - y) * w + x]; return t / (8 * k); };
+  const gt = Array.from({ length: w }, (_, x) => at(tint, x)), gl = Array.from({ length: w }, (_, x) => at(lum, x));
+  const part = blur(tint.map((t, i) => clamp(1 - t / gt[i % w])), w, h, 2);
+  const edge = blur(part, w, h, 5); // evens out the steps a small JPEG leaves along the outline
+  const out = Buffer.alloc(N * 4);
+  for (let i = 0; i < N; i++) {
+    const a = part[i], v = a > 0.05 ? clamp((lum[i] - (1 - a) * gl[i % w]) / a, 0, 255) : 0;
+    out[i * 4] = out[i * 4 + 1] = out[i * 4 + 2] = Math.round(v);
+    out[i * 4 + 3] = Math.round(255 * smooth(0.46, 0.64, edge[i]));
+  }
+  return sharp(await sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer())
+    .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 4 }).png().toBuffer();
 }
 
 /** Exact Euclidean distance from each pixel to the nearest `edge` pixel (Felzenszwalb and Huttenlocher). */
@@ -165,11 +195,13 @@ async function raise(buf, real) {
   return sharp(b).extract({ left: cut, top: Math.round(unit * 5), width: w - cut * 2, height: h - Math.round(unit * 5) }).png().toBuffer();
 }
 
+const only = process.argv[3];
 for (const [slug, def] of Object.entries(LOGOS)) {
-  const m = await raise(await mark(def), def.real);
+  if (only && slug !== only) continue;
+  const m = await raise(def.box ? await lift(def.file, def.box) : await mark(def), def.real);
   const dims = [];
   for (const [suffix, width, height] of SIZES) {
-    const o = await sharp(m).resize({ width, height, fit: 'inside' }).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile(`public/makes/${slug}-c${suffix}.webp`);
+    const o = await sharp(m).resize({ width, height, fit: 'inside' }).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile(`public/makes/${slug}-${def.end ?? 'c'}${suffix}.webp`);
     if (suffix !== '-sm') dims.push(o.width, o.height);
   }
   console.log(`  '${slug}': [${dims.join(', ')}],`);
