@@ -130,7 +130,10 @@ async function load(): Promise<void> {
     capture_exceptions: false,
     capture_dead_clicks: false,
     disable_surveys: true,
-    advanced_disable_flags: true, // no flags or experiments yet: turn on with the first A/B test
+    // No flags or experiments yet: drop these two with the first A/B test, and clean the first-visit URL the /flags
+    // request carries. Never use advanced_disable_flags here: it also stops the project settings, so replay never starts.
+    advanced_disable_feature_flags: true,
+    advanced_disable_feature_flags_on_first_load: true,
     mask_all_element_attributes: true, // links can carry the visitor's message
     enable_recording_console_log: false,
     session_recording: {
