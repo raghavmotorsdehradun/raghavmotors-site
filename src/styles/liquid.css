@@ -81,7 +81,7 @@ html[data-theme='light'] main .hs.last.cv { margin-bottom: -64px; }
   }
   html.js[data-theme='light'] .rail.rv.is-in .rail-track > li { opacity: 1; translate: 0 0; }
 }
-@keyframes pane-up { from { transform: translate3d(0, 44px, 0) scale(0.965); } to { transform: none; } }
+@keyframes pane-up { from { transform: translate3d(0, 14px, 0) scale(0.965); } to { transform: none; } }
 @keyframes panel-up { from { transform: translate3d(0, 64px, 0) scale(0.92); } to { transform: none; } }
 .rail-track > :nth-child(1) { --rail-i: 0; } .rail-track > :nth-child(2) { --rail-i: 1; } .rail-track > :nth-child(3) { --rail-i: 2; }
 .rail-track > :nth-child(4) { --rail-i: 3; } .rail-track > :nth-child(5) { --rail-i: 4; }
