@@ -13,6 +13,7 @@
  *    the sheet off for 30 days: the button then opens WhatsApp directly.
  *  - Without JavaScript the page button is still a plain WhatsApp link.
  */
+import { productRef, track } from './analytics';
 import { trackTap } from './taps';
 import { backCloses } from './back-closes';
 import { EMAIL_ERROR, isEmail, isJunkPhone, normalisePhone, saveEnquiry } from '../lib/data/enquiries';
@@ -44,7 +45,7 @@ if (root && triggers.length) {
   const skipA = root.querySelector<HTMLAnchorElement>('[data-lead-skip]')!;
   let current: HTMLAnchorElement | null = null;
   let opener: HTMLElement | null = null;
-  const back = backCloses(() => hide());
+  const back = backCloses(() => { gaveUp(); hide(); });
 
   const setErr = (el: HTMLInputElement, msg: string) => {
     const p = document.getElementById(`${el.id}-err`)!;
@@ -75,7 +76,6 @@ if (root && triggers.length) {
     trackTap('whatsapp', s ?? 'product', /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pid) ? pid : null);
   };
 
-  const productRef = () => (/^\/part\/([a-z0-9-]+)\/?$/.exec(location.pathname)?.[1] ?? '').slice(0, 120);
   const productName = () => (document.getElementById('pname')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
 
   function open(t: HTMLAnchorElement) {
@@ -104,8 +104,10 @@ if (root && triggers.length) {
     current = opener = null;
     from?.focus?.({ preventScroll: true });
   }
+  /** Closed without going on to WhatsApp. */
+  function gaveUp() { if (!root!.hidden) track('price_sheet_closed', { product_ref: productRef(), typed: !!(nameEl.value || phoneEl.value || emailEl.value) }); }
   /** The X, the backdrop, Escape. */
-  function close() { hide(); back.closed(); }
+  function close() { gaveUp(); hide(); back.closed(); }
   /** WhatsApp is opening. */
   function sent() { hide(); back.keep(); }
 
@@ -122,13 +124,15 @@ if (root && triggers.length) {
     if (!phone && !mail) return;
     void saveEnquiry({
       type: 'product', source: 'product_price', name, phone, email: mail,
-      product_ref: productRef(), product_name: productName(),
+      product_ref: productRef() ?? '', product_name: productName(),
     });
   }
 
   triggers.forEach((t) => t.addEventListener('click', (e) => {
     const m = read();
-    if ((m.mutedUntil ?? 0) > Date.now()) { fireTap(t); return; } // chose Skip twice: straight to WhatsApp
+    const muted = (m.mutedUntil ?? 0) > Date.now();
+    track('price_tapped', { product_ref: productRef(), sheet: !muted });
+    if (muted) { fireTap(t); return; } // chose Skip twice: straight to WhatsApp
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     open(t);
@@ -138,6 +142,9 @@ if (root && triggers.length) {
   sendA.addEventListener('click', (e) => {
     const t = current; if (!t) return;
     if (!valid()) { e.preventDefault(); return; }
+    track('price_sheet_submitted', {
+      product_ref: productRef(), has_phone: !!phoneEl.value.trim(), has_email: !!emailEl.value.trim(),
+    });
     fireTap(t);
     save();
     setTimeout(sent, 0);
@@ -147,6 +154,7 @@ if (root && triggers.length) {
     fireTap(t);
     const m = read();
     const skips = (m.skips ?? 0) + 1;
+    track('price_sheet_skipped', { product_ref: productRef(), muted: skips >= SKIPS_TO_MUTE });
     write(skips >= SKIPS_TO_MUTE ? { ...m, skips: 0, mutedUntil: Date.now() + MUTE_DAYS * 86_400_000 } : { ...m, skips });
     setTimeout(sent, 0);
   });

@@ -25,7 +25,7 @@ RLS and grants on the live database, headers/CSP, secrets, dependencies and the 
   (JSON-LD escapes `<`).
 - **Headers**: CSP, HSTS, nosniff, DENY framing, COOP, Permissions-Policy on Worker responses and the
   same set in `public/_headers` for static files (admin included). One difference: Cloudflare's visitor
-  counter script is allowed on Worker pages only (garv, 28 Dec 2026), never in the admin. Admin is `no-store` + noindex.
+  counter script is allowed on Worker pages only (garv, 28 Dec 2026), never in the admin; PostHog's event hosts likewise (`docs/analytics.md`). Admin is `no-store` + noindex.
 - **Secrets**: only public values in `.env.production` (site URL, Turnstile site key, Supabase URL and
   publishable key). Turnstile secret and lead-gate secret are Worker secrets. No keys in the repo.
 - **Dev routes**: `/dev/*` answer 404 in every build.

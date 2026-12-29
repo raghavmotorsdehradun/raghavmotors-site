@@ -11,6 +11,7 @@
  * its brand's cars again. If the car list cannot load, the tiles are plain links to the maker's page and the
  * form is its plain GET (/cars/go). The hero's "Find parts for your car" (href="#find-car") scrolls here.
  */
+import { track as trackEvent } from './analytics';
 import { getCar, markCarRemoved, setCar } from './car-context';
 import { loadMakes, type Make } from './cars-list';
 import { pickList } from './pick-list';
@@ -55,6 +56,7 @@ if (root) {
     const same = prev && prev.makeSlug === m.slug && prev.modelSlug === md[1];
     setCar({ makeSlug: m.slug, makeName: m.name, modelSlug: md[1], modelName: md[2], year: same ? prev.year : null, modelKey: md[0] });
     markCarRemoved(false);
+    trackEvent('car_selected', { car_make: m.slug, car_model: md[1], source: 'home_find_by_car' });
   };
 
   /* ---------- the row: brands, or one brand's cars ---------- */
@@ -207,7 +209,11 @@ if (root) {
     const m = list.find((x) => x.slug === makeSel.value);
     if (!m) { makeList.open(); return; }
     const md = m.models.find(([k]) => k === modelSel.value);
-    if (!md) { location.assign(routes.make(m.slug)); return; }
+    if (!md) {
+      trackEvent('car_selected', { car_make: m.slug, source: 'home_find_by_car' });
+      location.assign(routes.make(m.slug));
+      return;
+    }
     remember(m, md);
     location.assign(routes.model(m.slug, md[1]));
   });

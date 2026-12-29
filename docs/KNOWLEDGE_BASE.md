@@ -47,7 +47,7 @@ These come from the owner's review rules (28 Nov 2026) and later decisions by ga
 6. **Phone format**: plain 10 digits, no spaces or +91 in visible text (9719191710, 7536013474, 9368646889). `tel:`/`wa.me` links use +91 / 91 internally.
 7. **English only.**
 8. **Every product leads to "Ask on WhatsApp"** (prefilled with product name, part number and link) or a call. No cart, no checkout, no online payment.
-9. **Forms stay bare**: no helper lines, no notices. **No privacy page, no analytics or tracking** (one exception since 28 Dec 2026, asked for by garv: Cloudflare's own cookie-free visitor counter on public pages, never in the admin)**, no lead alerts, no uptime monitoring, no WhatsApp Business setup, no tickers with pause buttons** (all declined by the owner).
+9. **Forms stay bare**: no helper lines, no notices. **No privacy page, no analytics or tracking** (two exceptions, asked for by garv, both on public pages only and never in the admin: Cloudflare's own cookie-free visitor counter, 28 Dec 2026, and PostHog with masked session replay, 30 Dec 2026, see `docs/analytics.md`; a privacy page is drafted in `docs/privacy-draft.md` and waits for a decision)**, no lead alerts, no uptime monitoring, no WhatsApp Business setup, no tickers with pause buttons** (all declined by the owner).
 10. **Free tiers only** (Cloudflare Workers free, Supabase free, R2 free). Keep per-request CPU tiny (10 ms Worker limit).
 11. Jump start gets an easy-to-find pointer and a short form, but the site is about parts, not jump start. Services are a short quiet list, never a product section.
 12. Google Business Profile name should be plain "Raghav Motors" (keyword-stuffed names risk suspension).
@@ -107,7 +107,7 @@ These come from the owner's review rules (28 Nov 2026) and later decisions by ga
 
 Key commands: `npm install`, `npm run dev`, `npm run build` (runs the free-plan asset guard), `npx astro check` (must stay 0 errors, 0 warnings), `npm run preview`. Tests: `bash supabase/tests/run.sh`, `cd catalogue && python3 -m pytest tests`, `cd workers/weekly-job && npm test`. Page checks with Playwright at 360 px and 1440 px.
 
-Env var names (values in `.env.production` are public by design; secrets are Worker secrets): `PUBLIC_SITE_URL`, `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_INDEXABLE`, `PUBLIC_IMG_BASE`, `PUBLIC_ARTICLES_URL`, `PUBLIC_SHOW_DRAFTS`, `PUBLIC_CATALOGUE_SOURCE`. Worker secrets: `TURNSTILE_SECRET`, `LEAD_GATE_SECRET`. Public values are inlined at build time: changing one needs a rebuild.
+Env var names (values in `.env.production` are public by design; secrets are Worker secrets): `PUBLIC_SITE_URL`, `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_INDEXABLE`, `PUBLIC_IMG_BASE`, `PUBLIC_ARTICLES_URL`, `PUBLIC_SHOW_DRAFTS`, `PUBLIC_CATALOGUE_SOURCE`, `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST`. Worker secrets: `TURNSTILE_SECRET`, `LEAD_GATE_SECRET`. Public values are inlined at build time: changing one needs a rebuild.
 
 Common edits:
 - Phone, hours, address, delivery towns, services: `src/content/shop.ts`.

@@ -7,6 +7,7 @@
  * The save itself is src/lib/data/enquiries.ts. Opening WhatsApp uses location.href after the
  * awaits: window.open after an await is blocked as a pop-up on iPhones (contract 13.3, step 4).
  */
+import { track } from './analytics';
 import { trackTap } from './taps';
 import {
   EMAIL_ERROR, NAME_ERROR, PHONE_ERROR, isEmail, normalisePhone, saveEnquiry,
@@ -27,7 +28,11 @@ export interface DetailsApi {
   usable(): boolean;
 }
 
+/** Which form this is, for analytics: request, jump_start or workshops. */
+const formName = () => location.pathname.replace(/^\/|\/+$/g, '').replace(/-/g, '_');
+
 export function bindDetails(root: HTMLElement): DetailsApi {
+  (root.closest('form') ?? root).addEventListener('input', () => track('form_started', { form: formName() }), { once: true });
   const q = <T extends HTMLInputElement>(s: string) => root.querySelector<T>(s)!;
   const name = q('[data-enq-name]');
   const phone = q('[data-enq-phone]');
@@ -60,6 +65,7 @@ export function bindDetails(root: HTMLElement): DetailsApi {
       check(name, !strict || !!v.name, NAME_ERROR);
       check(phone, !strict && !v.phone ? true : !!normalisePhone(v.phone), PHONE_ERROR);
       check(email, !v.email || isEmail(v.email), EMAIL_ERROR);
+      if (bad.length) track('form_error', { form: formName(), fields: bad.map((el) => (el === name ? 'name' : el === phone ? 'phone' : 'email')) });
       if (focus) bad[0]?.focus();
       return { ok: bad.length === 0, values: v };
     },

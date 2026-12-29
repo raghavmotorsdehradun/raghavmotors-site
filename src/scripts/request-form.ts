@@ -4,6 +4,7 @@
  * Without JS the page is a GET form with a ready link (nothing is saved, no photos).
  * WhatsApp opens even when the save fails; only missing part / name / mobile stop the send.
  */
+import { track } from './analytics';
 import { requestMessage, withEnquiry } from '../components/enquiry/message';
 import { waHref } from '../lib/whatsapp';
 import { bindDetails, sendEnquiry, takeOverTap } from './enquiry';
@@ -69,7 +70,7 @@ if (form) {
     err.hidden = !noPart;
     if (noPart) part.setAttribute('aria-invalid', 'true'); else part.removeAttribute('aria-invalid');
     const d = details.validate(true, !noPart);
-    if (noPart) part.focus();
+    if (noPart) { part.focus(); track('form_error', { form: 'request', fields: ['part'] }); }
     if (noPart || !d.ok) return;
     sending = true;
     busy(true, 'Getting your photos ready');
