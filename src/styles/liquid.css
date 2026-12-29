@@ -1,0 +1,68 @@
+/*
+ * Liquid glass, LIGHT THEME ONLY (garv, 30 Dec 2026: "the glass design of apple"). Loaded by both public
+ * layouts right after glass.css. The dark theme is untouched: every visual rule here is under
+ * html[data-theme='light']. Tokens (alphas, blur, canvas) are in theme-light.css.
+ *
+ * Same two layers as glass.css: only the floating layer blurs what is behind it (at most 3 blurred surfaces on
+ * a phone). Cards are clear panes with a lit edge and NO blur: Apple keeps glass to the controls too.
+ * No refraction (SVG backdrop filters): Safari, so every iPhone, does not support it.
+ * Motion: transform / opacity / individual transform properties; all of it off under reduced motion.
+ */
+
+/* ---- 1. rim: a hairline of light, brightest where light would catch the lens. Childless glass spans only ---- */
+html[data-theme='light'] span.glass { border-color: transparent; }
+html[data-theme='light'] span.glass::before,
+html[data-theme='light'] span.glass::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+html[data-theme='light'] span.glass::before {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 18%, rgba(28, 26, 20, 0.16) 42%, rgba(28, 26, 20, 0.12) 60%, rgba(255, 255, 255, 0.7) 84%, #ffffff 100%);
+}
+/* the light that follows the pointer along the rim (scroll-fx.ts writes --mx / --my) */
+html[data-theme='light'] span.glass::after {
+  opacity: 0; transition: opacity 300ms var(--ease-out);
+  background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), #b4dc12, rgba(180, 220, 18, 0.35) 45%, transparent 75%);
+}
+
+/* ---- 2. words on a bar are full ink (see the contrast note in theme-light.css) ---- */
+html[data-theme='light'] :is(.site-header, .ag-header) { --text-2: var(--text); }
+/* ...but the menu panel in the header is a sheet, where the softer ink is fine */
+html[data-theme='light'] :is(.menu-panel, .ag-panel) { --text-2: #3b3a36; }
+
+/* ---- 3. the header over a black block (html [data-over='dark'], set in Header.astro): smoked glass, light ink ---- */
+html[data-theme='light'] .site-header[data-over='dark']:not(.is-menu) {
+  --text: #f7f6f2; --text-2: #f7f6f2; --accent: #d4f542; --surface-1: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.26);
+  --glass-bg: linear-gradient(180deg, rgba(34, 34, 38, 0.72), rgba(20, 20, 23, 0.66)); --glass-edge: rgba(255, 255, 255, 0.18);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+html[data-theme='light'] .site-header[data-over='dark']:not(.is-menu) span.glass::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 35%, rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0.5));
+}
+html[data-theme='light'].glass-lite .site-header[data-over='dark']:not(.is-menu) { --glass-bg: #1b1b1f; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-theme='light'] .site-header[data-over='dark']:not(.is-menu) { --glass-bg: #1b1b1f; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='light'] .site-header[data-over='dark']:not(.is-menu) { --glass-bg: #1b1b1f; }
+}
+
+/* the light lockup drawn for black (assets/logo/lockup-*-over.svg, same shape, so nothing shifts) */
+html[data-theme='light'] .site-header[data-over='dark']:not(.is-menu) .logo .lg-l { opacity: 0; }
+html[data-theme='light'] .site-header[data-over='dark']:not(.is-menu) .logo .lg-o { opacity: 1; }
+
+/* ---- 4. canvas: twice the screen tall and drawn up slowly while the page scrolls, so the light behind the
+   glass keeps changing (parallax). Scroll timeline = off the main thread, no script; elsewhere it stands still. ---- */
+html[data-theme='light'] body::before { height: 200vh; height: 200lvh; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    html[data-theme='light'] body::before { animation: canvas-drift linear both; animation-timeline: scroll(root block); }
+  }
+}
+@keyframes canvas-drift { to { transform: translate3d(0, -50%, 0); } }
+
+/* ---- 5. sections that skip painting while off screen (content-visibility) also cut their shadows flat at the
+   section's edge: room for the shadow inside, taken back outside, so nothing moves ---- */
+html[data-theme='light'] main :is(.svcs, .hs).cv { padding-bottom: 72px; margin-bottom: -72px; }
+html[data-theme='light'] main .hs.last.cv { margin-bottom: -64px; }

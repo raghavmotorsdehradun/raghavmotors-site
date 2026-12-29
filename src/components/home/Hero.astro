@@ -594,7 +594,11 @@ const leader = (sx: number, sy: number, ax: number, ay: number) => `M${sx} ${sy 
   /* ---- LIGHT THEME (html[data-theme='light']): the same showroom by day. A pale, softly lit room; the
      car drawn in black ink with lime spanner wheels; blueprint lines and the floor in faint ink; lime only
      as fills (trail, ghost, spanners) and olive for the lit marks. Dark rules above stay untouched. ---- */
-  :global(html[data-theme='light']) .hero { --warm: 255, 255, 255; }
+  /* the room has no back wall edge: it fades out at the foot, so the hero melts into the page canvas (30 Dec 2026) */
+  :global(html[data-theme='light']) .hero { --warm: 255, 255, 255; background: transparent; }
+  :global(html[data-theme='light']) :is(.light, .grain) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 98%); mask-image: linear-gradient(to bottom, #000 58%, transparent 98%);
+  }
   :global(html[data-theme='light']) .light {
     background:
       linear-gradient(to bottom, rgba(243, 242, 238, 0.85) 0%, rgba(243, 242, 238, 0) 26%, rgba(243, 242, 238, 0) 64%, rgba(236, 234, 228, 0.9) 100%),

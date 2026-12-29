@@ -62,7 +62,7 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
     ) : (
       <a class="wordmark" href={routes.home} aria-label={`${settings.shop_name}, home`}>
         <span class="lg" data-lg>
-          <span class="lg-car"><Logo variant="car" /></span><span class="lg-name"><Logo variant="name" /></span>
+          <span class="lg-car"><Logo variant="car" over /></span><span class="lg-name"><Logo variant="name" over /></span>
         </span>
       </a>
     )}
@@ -172,6 +172,27 @@ const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + '/
       { rootMargin: '-200px 0px 0px 0px', threshold: 0 },
     );
     io.observe(hero);
+  }
+
+  // Over a black block ([data-over-dark]) the header's glass turns smoked and its ink light (styles/liquid.css).
+  // The watched line is the middle of the header; the logo for black is fetched only on pages that need it.
+  const blocks = document.querySelectorAll<HTMLElement>('[data-over-dark]');
+  if (header && blocks.length && 'IntersectionObserver' in window) {
+    const over = new Set<Element>();
+    let io: IntersectionObserver | null = null;
+    const watch = () => {
+      io?.disconnect(); over.clear();
+      const mid = Math.round(header.offsetHeight / 2);
+      io = new IntersectionObserver((es) => {
+        for (const e of es) e.isIntersecting ? over.add(e.target) : over.delete(e.target);
+        if (over.size) header.dataset.over = 'dark'; else delete header.dataset.over;
+      }, { rootMargin: `-${mid}px 0px ${mid + 1 - window.innerHeight}px 0px`, threshold: 0 });
+      blocks.forEach((b) => io!.observe(b));
+    };
+    watch();
+    addEventListener('resize', watch, { passive: true });
+    const logos = () => header.querySelectorAll<HTMLImageElement>('img.lg-o[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); });
+    if (document.documentElement.dataset.theme === 'light') addEventListener('scroll', logos, { once: true, passive: true });
   }
 
   // Exit animation for a <dialog> / <details>: add .is-closing, wait for the CSS animation, then finish.

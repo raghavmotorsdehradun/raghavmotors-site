@@ -27,10 +27,14 @@ import stackedL from '../assets/logo/lockup-stacked-light.svg?url';
 import markL from '../assets/logo/mark-small-light.svg?url';
 import carL from '../assets/logo/lockup-car-light.svg?url';
 import nameHalfL from '../assets/logo/lockup-name-light.svg?url';
+// the light lockup in light ink: the header shows it while its glass sits over a black block (styles/liquid.css)
+import carO from '../assets/logo/lockup-car-over.svg?url';
+import nameO from '../assets/logo/lockup-name-over.svg?url';
 import { themeOf } from '../lib/theme';
 
-interface Props { variant?: 'horizontal' | 'stacked' | 'mark' | 'car' | 'name'; class?: string; name?: string }
-const { variant = 'horizontal', class: cls, name = 'Raghav Motors' } = Astro.props;
+interface Props { variant?: 'horizontal' | 'stacked' | 'mark' | 'car' | 'name'; class?: string; name?: string; /** halves only: also carry the copy for black backgrounds */ over?: boolean }
+const { variant = 'horizontal', class: cls, name = 'Raghav Motors', over = false } = Astro.props;
+const overSrc = !over ? null : variant === 'car' ? carO : variant === 'name' ? nameO : null;
 // viewBox width x height of each file, so the image keeps its shape before it loads (no layout shift)
 const FILES = {
   horizontal: { src: horizontal, light: horizontalL, w: 500.33, h: 83.73, wl: 476.25, hl: 82.63 },
@@ -46,9 +50,12 @@ const half = variant === 'car' || variant === 'name';
 const theme = themeOf(Astro.locals);
 const w = Math.round(f.w), h = Math.round(f.h), wl = Math.round(f.wl), hl = Math.round(f.hl), alt = half ? '' : name;
 ---
-<span class:list={['logo', `logo-${variant}`, cls]}><img class="lg-d" src={f.src} width={w} height={h} alt={alt} decoding="async" loading={theme === 'dark' ? undefined : 'lazy'} /><img class="lg-l" src={f.light} width={wl} height={hl} alt={alt} decoding="async" loading={theme === 'light' ? undefined : 'lazy'} /></span>
+<span class:list={['logo', `logo-${variant}`, cls]}><img class="lg-d" src={f.src} width={w} height={h} alt={alt} decoding="async" loading={theme === 'dark' ? undefined : 'lazy'} /><img class="lg-l" src={f.light} width={wl} height={hl} alt={alt} decoding="async" loading={theme === 'light' ? undefined : 'lazy'} />{overSrc && <img class="lg-o" data-src={overSrc} width={wl} height={hl} alt="" decoding="async" />}</span>
 <style>
-  .logo { display: inline-flex; line-height: 0; }
+  .logo { position: relative; display: inline-flex; line-height: 0; }
+  .logo :global(img.lg-o) { position: absolute; inset: 0; opacity: 0; }
+  .logo :global(img.lg-l), .logo :global(img.lg-o) { transition: opacity var(--dur) var(--ease-out); }
+  :global(html:not([data-theme='light'])) .logo .lg-o { display: none; }
   .logo :global(img) { height: 100%; width: auto; display: block; }
   .logo .lg-l, :global(html[data-theme='light']) .logo .lg-d { display: none; }
   :global(html[data-theme='light']) .logo .lg-l { display: block; }
