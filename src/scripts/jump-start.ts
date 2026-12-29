@@ -4,10 +4,11 @@
  * "Use my location". WhatsApp is NEVER blocked: the send link works at every moment, with
  * whatever location or area is known when it is tapped (denied, timed out, or still waiting).
  */
+import { track } from './analytics';
 import { jumpMessage, mapsLink, type JumpFields } from '../components/jump/message';
 import { withEnquiry } from '../components/enquiry/message';
 import { waHref } from '../lib/whatsapp';
-import { bindDetails, openWhatsApp, sendEnquiry } from './enquiry';
+import { bindDetails, openWhatsApp, sendEnquiry, takeOverTap } from './enquiry';
 import { bindModelField } from './model-field';
 
 export { openWhatsApp };
@@ -42,6 +43,7 @@ if (form) {
   const send = $<HTMLAnchorElement>('[data-send]');
   const wa = form.dataset.wa || '';
   const details = bindDetails($<HTMLElement>('[data-enq-fields]'));
+  const tap = takeOverTap(send); // counted when WhatsApp really opens, not when a typing mistake stops it
 
   const update = () => {
     const msg = buildJumpMessage(form);
@@ -68,7 +70,7 @@ if (form) {
   /*
    * Nothing blocks the green button. With a usable name and number the enquiry is saved first
    * (short timeout, WhatsApp opens whatever the result); otherwise the plain link just works and
-   * nothing is saved. The tap is counted by the link's own data-tap, as before.
+   * nothing is saved.
    */
   let sending = false;
   send.addEventListener('click', (e) => {
@@ -76,7 +78,7 @@ if (form) {
     // Nothing is required, but a number or email that was typed must be right: same inline error
     // as the other forms, focus on it. Empty fields never block the green button.
     if (!details.validate(false).ok) { e.preventDefault(); return; }
-    if (!details.usable()) return; // the link opens WhatsApp itself, nothing is saved
+    if (!details.usable()) { tap.fire(); return; } // the link opens WhatsApp itself, nothing is saved
     e.preventDefault();
     sending = true;
     const v = details.read();
@@ -89,6 +91,7 @@ if (form) {
     void sendEnquiry({
       wa,
       baseMessage: jumpMessage(f),
+      tap,
       timeoutMs: 1500, // the person is stranded: WhatsApp opens within 1.5 s whatever the save does
       onStatus: (t) => { give('Please wait'); sendStatus.textContent = t; },
       enquiry: {
@@ -112,6 +115,7 @@ if (form) {
 
   locate.addEventListener('click', () => {
     if (!window.isSecureContext || !navigator.geolocation) {
+      track('jump_start_location_failed', { reason: 'unsupported' });
       say("Location isn't available on this phone or browser. Type your area or a landmark below.", true);
       return;
     }
@@ -122,6 +126,7 @@ if (form) {
       (pos) => {
         idle();
         showLoc(mapsLink(pos.coords.latitude, pos.coords.longitude));
+        track('jump_start_location_shared'); // never the coordinates
         // The box already says "Location added": clear the status line and move focus into the box,
         // since the button that had focus is now hidden (a screen reader reads the box).
         say('');
@@ -129,6 +134,9 @@ if (form) {
       },
       (err) => {
         idle();
+        track('jump_start_location_failed', {
+          reason: err.code === err.PERMISSION_DENIED ? 'denied' : err.code === err.TIMEOUT ? 'timeout' : 'unavailable',
+        });
         say(
           err.code === err.PERMISSION_DENIED
             ? "Location is blocked, so we couldn't read it. Type your area or a landmark below."

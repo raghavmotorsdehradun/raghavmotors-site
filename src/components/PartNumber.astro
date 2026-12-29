@@ -22,11 +22,13 @@ const { value, variant = 'inline', label = true } = Astro.props;
 ))}
 {variant === 'chip' && value && (
   <script>
+    import { track } from '../scripts/analytics';
     document.addEventListener('click', async (e) => {
       const b = (e.target as Element | null)?.closest?.<HTMLButtonElement>('.pn-chip');
       if (!b) return;
       try {
         await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        track('part_number_copied', { part_number: b.dataset.copy });
         const d = b.querySelector('.done');
         b.classList.add('is-done');
         if (d) d.textContent = 'Copied';

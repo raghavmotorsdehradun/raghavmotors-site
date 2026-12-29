@@ -6,6 +6,7 @@
  *   - a listing ([data-car-listing]) or any URL with ?model=: same URL with the new ?model= (or none);
  *   - anything else (categories, a product): reloads, so links and fit notes pick up the car.
  */
+import { track } from './analytics';
 import { carKey, carLabel, fitsCar, getCar, markCarRemoved, setCar, type CarContext, type FitRow } from './car-context';
 import { loadMakes, type Make } from './cars-list';
 import type { PickList } from './pick-list';
@@ -167,6 +168,7 @@ if (dlg && typeof dlg.showModal === 'function') {
     const car: CarContext = { makeSlug: m.slug, makeName: m.name, modelSlug: md[1], modelName: md[2], year: same ? prev.year : null, modelKey: md[0] };
     setCar(car);
     markCarRemoved(false);
+    track('car_selected', { car_make: car.makeSlug, car_model: car.modelSlug, source: 'car_dialog' });
     opener = null;
     dlg.close();
     follow(car);

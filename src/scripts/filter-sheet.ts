@@ -8,6 +8,7 @@
  *  - Rail: applies each change straight away (a GET submit, so the URL stays the source of truth).
  * Without this script both are plain GET forms (see FilterSheet.astro and FilterRail.astro).
  */
+import { track } from './analytics';
 import { getCar, setCar, type CarContext } from './car-context';
 
 /** Returns a function that puts the page's own car back (a sheet closed without applying). */
@@ -61,6 +62,10 @@ function wireCar(form: HTMLFormElement, onChange: () => void): () => void {
     const o = modelSel.selectedOptions[0];
     if (!modelSel.value || !o?.dataset.make) { setCar(null); return; }
     const y = yearIn ? Number.parseInt(yearIn.value, 10) : NaN;
+    // the rail submits on every tick: only a change of car counts as choosing one
+    if (getCar()?.modelKey !== modelSel.value) {
+      track('car_selected', { car_make: o.dataset.make, car_model: modelSel.value.split('~').pop(), source: 'listing_filter' });
+    }
     setCar({
       makeSlug: o.dataset.make, makeName: o.dataset.makeName ?? '', modelSlug: modelSel.value.split('~').pop()!,
       modelName: o.dataset.name ?? '', year: y >= 1980 && y <= 2100 ? y : null, modelKey: modelSel.value,

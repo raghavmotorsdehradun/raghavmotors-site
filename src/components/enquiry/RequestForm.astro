@@ -99,13 +99,13 @@ const submitted = sp.has('make') || sp.has('part') || sp.has('model');
   <div class="side">
     <FormStep n={2} title="Your details" id="st-you" class="you send-step">
       <EnquiryFields prefix="rq" nameValue={f.name} showLegend={false} />
-      <div class="preview" hidden={!ready}>
+      <div class="preview ph-no-capture" hidden={!ready}>
         <span class="eyebrow">WhatsApp will open with</span>
         <span class="msg" data-preview>{ready ? message : ''}</span>
       </div>
       <div class="actions">
         <p class="status" data-send-status role="status" aria-live="polite"></p>
-        <a id="send" class="btn-wa send" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
+        <a id="send" class="btn-wa send ph-no-capture" href={sendHref} data-send data-tap={ready ? 'whatsapp' : undefined} data-source="cant_find" target={ready ? '_blank' : undefined} rel="noopener" aria-disabled={ready ? undefined : 'true'}>
           <Icon name="whatsapp" size={22} stroke={1.8} /><span data-send-label>Send on WhatsApp</span>
         </a>
         <button type="submit" class="btn-ghost nojs-only">{submitted ? 'Update the message' : 'Show my message'}</button>

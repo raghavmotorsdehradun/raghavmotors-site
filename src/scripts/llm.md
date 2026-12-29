@@ -4,6 +4,7 @@ Client-side vanilla TypeScript for the public pages (no framework). Astro bundle
 
 ## Files
 Always loaded (from `layouts/Base.astro`; the first four also from `layouts/ArticlesLayout.astro`):
+- `analytics.ts`: PostHog, public pages only. Exports `track(event, props)`, `productRef`, `redact`, `cleanUrl`; queues events until the library loads on idle. Off outside the live host unless `?phtest=1`; `?notrack=1` opts a browser out. Read `docs/analytics.md` before adding an event.
 - `taps.ts`: one delegated click listener for `[data-tap]` links (`data-source`, `data-product`); fire-and-forget keepalive fetch to PostgREST `enquiry_taps`. No-op in SAMPLE mode. Exports `trackTap` (used by enquiry.ts, lead-sheet.ts). Uses `lib/config`.
 - `reveal.ts`: one IntersectionObserver. Blocks below the fold (`main section`, `[data-reveal]`, `a.card`, `a.row`, `li.bin`) get `.rv` then `.is-in`; kids cascade (`.rv-kid`, `--si`); `[data-stagger]` children; section titles and `.sec-head` lines. Skips `[data-hero]`, `[data-df]`, `[data-band]`, `[data-feat]`, dialogs, `[data-no-reveal]`. CSS in `styles/motion.css`. Content stays visible without JS.
 - `parallax.ts`: `[data-parallax="0.12"]` (px per px scrolled) and optional `data-parallax-rotate`; writes the `translate`/`rotate` properties; via scroll-engine.

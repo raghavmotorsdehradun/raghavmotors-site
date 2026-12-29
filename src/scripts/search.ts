@@ -2,6 +2,7 @@
  * Search type-ahead: an ARIA combobox over /api/search (debounced 250 ms, max 6).
  * The page works without this: the form submits GET /search.
  */
+import { track } from './analytics';
 import { routes } from '../lib/routes';
 
 interface Item { name: string; slug: string; meta: string; thumb: string | null }
@@ -86,6 +87,11 @@ if (input && list) {
     else if (e.key === 'ArrowUp' && !list.hidden && n) { e.preventDefault(); mark(active <= 0 ? n - 1 : active - 1); }
     else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); setOpen(false); }
     else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); (list.children[active]!.querySelector('a') as HTMLAnchorElement).click(); }
+  });
+  // Enter on a highlighted row clicks its link, so this counts keyboard picks too
+  list.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[role="option"]:not(.sg-all)');
+    if (a) track('search_suggestion_selected', { product_slug: a.pathname.split('/').filter(Boolean).pop(), position: Number(a.id.split('-')[1]) + 1, surface: 'search_page' });
   });
   document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) setOpen(false); });
   input.addEventListener('focus', () => { if (items.length && input.value.trim().length >= 2) setOpen(true); });

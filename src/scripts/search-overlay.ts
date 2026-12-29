@@ -8,6 +8,7 @@
  * Keyboard: Arrow Down / Up move through the suggestions, Enter opens the highlighted one.
  * Escape is handled by the dialog owner (Header.astro): one press closes the overlay.
  */
+import { track } from './analytics';
 import { routes } from '../lib/routes';
 
 interface Item { name: string; slug: string; meta: string }
@@ -28,6 +29,8 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
   let ctl: AbortController | null = null;
   // answers already fetched on this page (query string -> response), oldest dropped at 50
   const cache = new Map<string, Answer>();
+  // one search_no_results per dead end, not one per keystroke
+  let deadEnd = false;
 
   const setOpen = (o: boolean) => {
     list.hidden = !o;
@@ -67,8 +70,11 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
       setOpen(false);
       showNone(q, help);
       status.textContent = `No parts found for ${q}.`;
+      if (!deadEnd) track('search_no_results', { query_length: q.length, surface: 'header_search' });
+      deadEnd = true;
       return;
     }
+    deadEnd = false;
     items.forEach((it, i) => {
       const li = document.createElement('li');
       li.setAttribute('role', 'none');
@@ -137,12 +143,18 @@ export function initSearchOverlay(dlg: HTMLDialogElement) {
   input.addEventListener('focus', () => { if (list.children.length && input.value.trim().length >= 2) setOpen(true); });
   // a tap on a suggestion must not first blur and rebuild anything: let the link navigate
   list.addEventListener('pointerdown', (e) => e.preventDefault());
+  // Enter on a highlighted row clicks its link, so this counts keyboard picks too
+  list.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[role="option"]:not(.sg-all)');
+    if (a) track('search_suggestion_selected', { product_slug: a.pathname.split('/').filter(Boolean).pop(), position: Number(a.id.split('-')[1]) + 1, surface: 'header_search' });
+  });
 
   return {
     /** Back to the empty state (called when the overlay closes). */
     reset() {
       clearTimeout(timer); ctl?.abort();
       input.value = '';
+      deadEnd = false;
       list.replaceChildren();
       setOpen(false); showNone(null); say('');
       status.textContent = '';

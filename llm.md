@@ -15,7 +15,7 @@ Shop facts (phones, address, hours, links) live in one file: `src/content/shop.t
 - Never use the word "counter" in customer-facing text; say shop or store.
 - Never invent facts, ratings or reviews. Real ratings: Google 4.9, Justdial 5.0; the shop sets both review counts in the admin (More > Review counts), and `src/content/reviews.ts` (470, 756) is the fallback. Print counts only through `reviewsFrom(settings)` / `getReviews()` (`src/lib/review-counts.ts`). Not a Hyundai authorised retailer.
 - Phones shown as plain 10 digits (9719191710, 7536013474; 9368646889 calls only). English only.
-- Every product leads to "Ask on WhatsApp" (prefilled with name, part number, link) or a call. Forms stay bare: no helper lines, no notices. No privacy page, no analytics except Cloudflare's visitor counter on public pages, no tickers with pause buttons.
+- Every product leads to "Ask on WhatsApp" (prefilled with name, part number, link) or a call. Forms stay bare: no helper lines, no notices. No privacy page, no analytics except Cloudflare's visitor counter and PostHog (`docs/analytics.md`) on public pages, no tickers with pause buttons.
 - Design: dark theme by default, black with a lime accent, Google Sans Flex font (self-hosted in `public/fonts/`, sentence-case semibold headings, rules in `src/styles/type.css`); an optional light theme (`<html data-theme="light">`, tokens in `src/styles/theme-light.css`, chosen by `settings.site_theme` or previewed per tab with `?theme=light`). On light, lime is only a fill behind black ink and lime-coloured text is olive. WhatsApp green only on WhatsApp actions. All motion uses transform/opacity and respects `prefers-reduced-motion`.
 - Free tiers only (Cloudflare Workers free, Supabase free). Keep per-request CPU tiny (10 ms limit).
 
@@ -69,7 +69,7 @@ Supabase: Postgres + Auth + Storage. Schema in supabase/migrations. Photos serve
 - Database tests: `bash supabase/tests/run.sh`. Weekly job tests: `cd workers/weekly-job && npm test`. Catalogue tests: `cd catalogue && python3 -m pytest tests`.
 - Page checks: Playwright with the pre-installed Chromium at 360 px and 1440 px (never run `playwright install`).
 
-Env vars (names only, see `.env.example`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_SITE_URL`, `PUBLIC_INDEXABLE`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_ARTICLES_URL`, `PUBLIC_SHOW_DRAFTS`, `PUBLIC_CATALOGUE_SOURCE`. Worker secrets: `TURNSTILE_SECRET`, `LEAD_GATE_SECRET`. Public values are inlined at BUILD time, so changing one needs a rebuild. Never commit secrets (`.env` is gitignored).
+Env vars (names only, see `.env.example`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_SITE_URL`, `PUBLIC_INDEXABLE`, `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_ARTICLES_URL`, `PUBLIC_SHOW_DRAFTS`, `PUBLIC_CATALOGUE_SOURCE`, `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST`. Worker secrets: `TURNSTILE_SECRET`, `LEAD_GATE_SECRET`. Public values are inlined at BUILD time, so changing one needs a rebuild. Never commit secrets (`.env` is gitignored).
 
 ## Deploy
 `main` on GitHub auto-deploys through Cloudflare's build to the Worker `raghavmotors-site`. Work on a branch; whoever owns the release merges to `main`. Every build gets a new `__BUILD_ID__`, which changes every edge cache key, so a deploy refreshes all cached pages.

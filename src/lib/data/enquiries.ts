@@ -10,6 +10,7 @@
  * In SAMPLE mode (no Supabase configured) nothing is sent: it logs and resolves "not saved".
  */
 import { SAMPLE_MODE, SUPABASE_URL, supabaseKeyHeaders } from '../config';
+import { track } from '../../scripts/analytics';
 import { getTurnstileToken, takeTurnstileToken, warmTurnstile } from '../turnstile';
 
 // Start the invisible spam check the first time anything on the page gets focus (never on page load).
@@ -176,7 +177,11 @@ export async function saveEnquiry(input: EnquiryInput, opts: SaveOptions = {}): 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...row, token: token ?? undefined, hp: '' }),
     });
-    insert.catch(() => {});
+    // Second goal: a lead reached the shop. What it was about, never who sent it.
+    insert.then((r) => {
+      if (r.ok) track('lead_saved', { type: input.type, source: input.source, has_phone: !!phone, has_email: !!email });
+      else track('lead_save_failed', { type: input.type, status: r.status });
+    }, () => track('lead_save_failed', { type: input.type, status: 0 }));
     const ms = opts.timeoutMs ?? 4000;
     const r = await Promise.race([
       insert,
